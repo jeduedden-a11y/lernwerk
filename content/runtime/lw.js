@@ -117,6 +117,148 @@
   }
   LW.math = math;
 
+  // ------------------------------------------------------------------ formulas wider than the screen
+  // A display formula that does not fit breaks at its relations (=, ≤, ⇔ …) into aligned rows; if that is not
+  // enough it gets smaller, down to 72 percent. Only what is still too wide scrolls sideways.
+  const FIT_REL = "=<>";
+  const FIT_CMD = new Set(["le", "leq", "ge", "geq", "ne", "neq", "approx", "equiv", "Leftrightarrow", "iff", "Rightarrow", "implies", "Longrightarrow", "Longleftrightarrow", "coloneqq", "cong", "sim", "lt", "gt",
+    // reaction arrows of chemistry
+    "rightarrow", "longrightarrow", "rightleftharpoons", "leftrightarrow", "xrightarrow", "xrightleftharpoons", "to"]);
+  // first only at arrows between statements (and reaction arrows), then at every relation
+  const FIT_MAJOR = new Set(["Rightarrow", "Leftrightarrow", "iff", "implies", "Longrightarrow", "Longleftrightarrow",
+    "rightarrow", "longrightarrow", "rightleftharpoons", "leftrightarrow", "xrightarrow", "xrightleftharpoons"]);
+  function texRelSplit(tex, majorOnly) {
+    if (/\\begin|&|\\\\/.test(tex)) return null;
+    // a reaction written as one \mathrm{…}: the arrows come out of the group, so the equation can break there
+    const mm = /^\s*\\mathrm\{([\s\S]*)\}\s*$/.exec(tex);
+    if (mm) {
+      let d = 0, out = "", ok = true;
+      const s = mm[1];
+      for (let i = 0; i < s.length; i++) {
+        const c = s[i];
+        if (c === "\\") {
+          const m = /^\\([A-Za-z]+)/.exec(s.slice(i));
+          if (m && d === 0 && /^(to|rightarrow|longrightarrow|rightleftharpoons|leftrightarrow)$/.test(m[1])) { out += "}" + m[0] + "\\mathrm{"; i += m[0].length - 1; continue; }
+          const w = m ? m[0] : s.slice(i, i + 2);
+          out += w; i += w.length - 1; continue;
+        }
+        if (c === "{") d++;
+        else if (c === "}") { d--; if (d < 0) { ok = false; break; } }
+        out += c;
+      }
+      if (ok && d === 0 && out !== s) tex = "\\mathrm{" + out + "}";
+    }
+    const parts = [], rels = [];
+    let depth = 0, lr = 0, cur = "";
+    for (let i = 0; i < tex.length; i++) {
+      const c = tex[i];
+      if (c === "\\") {
+        const m = /^\\([A-Za-z]+)/.exec(tex.slice(i));
+        if (!m) { cur += tex.slice(i, i + 2); i++; continue; }
+        if (m[1] === "left") lr++;
+        else if (m[1] === "right") lr = Math.max(0, lr - 1);
+        if (depth === 0 && lr === 0 && (majorOnly ? FIT_MAJOR : FIT_CMD).has(m[1])) { parts.push(cur); rels.push(m[0]); cur = ""; }
+        // a wide space between two statements (»… = 0:\quad …«) starts a new row as well
+        else if (depth === 0 && lr === 0 && (m[1] === "quad" || m[1] === "qquad") && cur.trim()) { parts.push(cur); rels.push(""); cur = ""; }
+        else cur += m[0];
+        i += m[0].length - 1;
+        continue;
+      }
+      if (c === "{") depth++;
+      else if (c === "}") depth = Math.max(0, depth - 1);
+      if (!majorOnly && depth === 0 && lr === 0 && FIT_REL.includes(c)) { parts.push(cur); rels.push(c); cur = ""; continue; }
+      cur += c;
+    }
+    parts.push(cur);
+    // »A\quad\Rightarrow\quad B«: the wide space only frames the arrow, the arrow breaks the row
+    for (let k = 0; k < rels.length;) {
+      if (!rels[k] && !parts[k + 1].trim()) { rels.splice(k, 1); parts.splice(k + 1, 1); } else k++;
+    }
+    for (let k = 0; k < parts.length; k++) parts[k] = parts[k].replace(/^\s*(\\q?quad\s*)+/, "").replace(/(\\q?quad\s*)+$/, "");
+    if (!rels.length || parts.slice(1).some((x) => !x.trim())) return null;
+    const rows = [];
+    if (!parts[0].trim()) rows.push("&" + rels[0] + " " + parts[1]);
+    else if (rels.length === 1 || !rels[0]) rows.push("& " + parts[0], "&" + rels[0] + " " + parts[1]);
+    else rows.push(parts[0] + " &" + rels[0] + " " + parts[1]);
+    for (let k = 1; k < rels.length; k++) rows.push("&" + rels[k] + " " + parts[k + 1]);
+    return "\\begin{aligned}" + rows.join(" \\\\ ") + "\\end{aligned}";
+  }
+  LW.texRelSplit = texRelSplit;
+  /** A formula that is mostly words (\text{…} pieces with a little mathematics) as running text with inline
+   *  formulas, so it wraps like a sentence. null when there is no text piece at the top level. */
+  function texAsSentence(tex) {
+    if (/\\begin|&|\\\\/.test(tex)) return null;
+    const pieces = [];
+    let depth = 0, cur = "", hasText = false;
+    for (let i = 0; i < tex.length; i++) {
+      if (depth === 0 && tex.startsWith("\\text{", i)) {
+        let d = 1, j = i + 6;
+        while (j < tex.length && d > 0) { if (tex[j] === "{") d++; else if (tex[j] === "}") d--; j++; }
+        if (cur.trim()) pieces.push({ m: cur });
+        pieces.push({ t: tex.slice(i + 6, j - 1) });
+        cur = "";
+        hasText = true;
+        i = j - 1;
+        continue;
+      }
+      const c = tex[i];
+      if (c === "\\" && i + 1 < tex.length) { cur += c + tex[i + 1]; i++; continue; }
+      if (c === "{") depth++;
+      else if (c === "}") depth = Math.max(0, depth - 1);
+      cur += c;
+    }
+    if (cur.trim()) pieces.push({ m: cur });
+    if (!hasText) return null;
+    return pieces.map((p) => (p.t != null ? esc(p.t.replace(/\\[,;: ]|~/g, " ")) : math(p.m.replace(/^\s*(\\[,;:!]|\\quad|\\qquad|\\ )+|(\\[,;:!]|\\quad|\\qquad|\\ )+\s*$/g, ""), false))).join(" ");
+  }
+  const fitOrig = new WeakMap();
+  function fitDisplay(kd) {
+    const w = kd.clientWidth;
+    if (!w || kd._fitW === w) return;
+    kd._fitW = w;
+    if (fitOrig.has(kd)) { kd.innerHTML = fitOrig.get(kd); kd.style.fontSize = ""; }
+    delete kd.dataset.fit;
+    if (kd.scrollWidth <= w + 1) return;
+    if (!fitOrig.has(kd)) fitOrig.set(kd, kd.innerHTML);
+    const k = kd.querySelector(".katex");
+    const tex = (k && k.getAttribute("data-tex")) || "";
+    const fits = () => kd.scrollWidth <= w + 1;
+    const display = (t) => {
+      const tmp = document.createElement("div");
+      tmp.innerHTML = math(t, true);
+      const inner = tmp.querySelector(".katex-display");
+      if (inner) kd.innerHTML = inner.innerHTML;
+    };
+    // 1. break at the arrows between statements, 2. at every relation, 3. mostly words: as a sentence that wraps
+    const major = texRelSplit(tex, true), all = texRelSplit(tex, false);
+    if (major) { display(major); kd.dataset.fit = "umbruch"; if (fits()) return; }
+    if (all && all !== major) { display(all); kd.dataset.fit = "umbruch"; if (fits()) return; }
+    const sentence = texAsSentence(tex);
+    if (sentence) {
+      kd.innerHTML = '<div class="lw-fit-sentence">' + sentence + "</div>";
+      kd.dataset.fit = "satz";
+      if (fits()) return;
+      // back to the rows (or the formula as it was) and smaller
+      if (all || major) { display(all || major); kd.dataset.fit = "umbruch"; } else { kd.innerHTML = fitOrig.get(kd); delete kd.dataset.fit; }
+    }
+    kd.style.fontSize = Math.max(0.72, (w - 2) / kd.scrollWidth).toFixed(3) + "em";
+    // read by the dev page: still wider than the screen after the smaller size
+    kd.dataset.fit = kd.scrollWidth > kd.clientWidth + 1 ? "scrollt" : (kd.dataset.fit ? kd.dataset.fit + " kleiner" : "kleiner");
+  }
+  LW.fitDisplay = fitDisplay;
+  let fitRO = null;
+  function watchMath(root) {
+    if (!window.ResizeObserver || !window.MutationObserver) return;
+    if (!fitRO) fitRO = new ResizeObserver((entries) => entries.forEach((e) => fitDisplay(e.target)));
+    const scan = (node) => {
+      if (node.nodeType !== 1) return;
+      if (node.classList.contains("katex-display")) fitRO.observe(node);
+      node.querySelectorAll(".katex-display").forEach((x) => fitRO.observe(x));
+    };
+    scan(root);
+    new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach(scan))).observe(root, { childList: true, subtree: true });
+  }
+
   // ------------------------------------------------------------------ markdown (Obsidian-flavoured subset)
 
   const CALLOUT_ICON = {
@@ -1548,6 +1690,7 @@
   }
 
   R.proof = function (step, ctx) {
+    if (selfDeriving(step)) return selfDerive(step, ctx);
     if (step.mode === "gaps") return proofGaps(step, ctx);
     if (step.mode === "justify") return proofJustify(step, ctx);
     const card = shell(step, ctx);
@@ -1626,6 +1769,710 @@
       lock() { locked = true; },
     };
   };
+
+  // ------------------------------------------------------------------ prove it yourself (Selbst herleiten)
+  //
+  // In the university courses (Analysis I, Lineare Algebra I, Stochastik I) a "proof" step is not put together from
+  // blocks. The learner first writes the approach in words, then the derivation line by line, every line with its
+  // reason (»Warum darf ich das?«). Lines are typed with a symbol bar over the system keyboard or with the own math
+  // keyboard; the switch is remembered. Checking: equations and chains the runtime can evaluate are tested at random
+  // values (a wrong transformation is named with a counterexample); quantifiers, sets and limits are compared with
+  // the model proof step by step, ticked off by the learner, each model step with its reason to unfold. The blocks of
+  // the proof stay as help: »Ich komme nicht weiter« gives the hints, then the blocks to order (counts as help).
+  // Optional fields of the proof step: task (task text instead of md), hints, vars ({"n": [1, 9, "int"], "x": [-2, 2]}),
+  // approach (core idea of the model proof, else explain), selbst (false keeps the blocks, true forces this form).
+  const SELF_LESSON = /^(ana1|la1|st1)-/;
+  const SELF_COURSES = ["analysis-1", "lineare-algebra-1", "stochastik-1"];
+  function selfCourse(step) {
+    const lid = (step && step.lessonId) || (S.lesson && S.lesson.id) || "";
+    if (SELF_LESSON.test(lid)) return true;
+    const cid = (step && step.courseId) || (S.practice && S.practice.courseId) || "";
+    return SELF_COURSES.includes(cid);
+  }
+  function selfDeriving(step) {
+    if (S.mode === "exam" || step.selbst === false) return false;
+    return step.selbst === true || selfCourse(step);
+  }
+  /** Derivations of the university courses show their reasons folded (»Warum?« to tap), elsewhere open. */
+  LW.compactWhy = function () {
+    const st = S.steps && S.steps[S.cur];
+    return !!st && S.mode !== "exam" && selfCourse(st);
+  };
+
+  // typed mathematics: what the learner types, as TeX for the preview and as expressions for the check
+  const MT_OPS = [["<=>", "⇔"], ["|->", "↦"], ["<=", "≤"], [">=", "≥"], ["!=", "≠"], ["=>", "⇒"], ["->", "→"], [":=", "≔"], ["...", "…"]];
+  const MT_SYM = {
+    "∀": "\\forall ", "∃": "\\exists ", "∄": "\\nexists ", "¬": "\\neg ", "∧": "\\land ", "∨": "\\lor ",
+    "⇒": "\\Rightarrow ", "⇐": "\\Leftarrow ", "⇔": "\\Leftrightarrow ", "→": "\\to ", "↦": "\\mapsto ",
+    "∈": "\\in ", "∉": "\\notin ", "⊆": "\\subseteq ", "⊂": "\\subset ", "⊇": "\\supseteq ", "∪": "\\cup ", "∩": "\\cap ", "∖": "\\setminus ", "∅": "\\emptyset ",
+    "×": "\\times ", "·": "\\cdot ", "*": "\\cdot ", "∘": "\\circ ", "±": "\\pm ", "≤": "\\le ", "≥": "\\ge ", "≠": "\\ne ", "≈": "\\approx ", "≡": "\\equiv ", "≅": "\\cong ", "≔": "\\coloneqq ",
+    "∞": "\\infty ", "∂": "\\partial ", "∑": "\\sum ", "∏": "\\prod ", "∫": "\\int ", "⊥": "\\perp ", "⊕": "\\oplus ", "…": "\\dots ", "⟨": "\\langle ", "⟩": "\\rangle ", "‖": "\\| ",
+    "ℕ": "\\mathbb{N}", "ℤ": "\\mathbb{Z}", "ℚ": "\\mathbb{Q}", "ℝ": "\\mathbb{R}", "ℂ": "\\mathbb{C}", "²": "^{2}", "³": "^{3}",
+    "α": "\\alpha ", "β": "\\beta ", "γ": "\\gamma ", "δ": "\\delta ", "ε": "\\varepsilon ", "ζ": "\\zeta ", "η": "\\eta ", "θ": "\\theta ", "κ": "\\kappa ",
+    "λ": "\\lambda ", "μ": "\\mu ", "ν": "\\nu ", "ξ": "\\xi ", "π": "\\pi ", "ρ": "\\rho ", "σ": "\\sigma ", "τ": "\\tau ", "φ": "\\varphi ", "χ": "\\chi ", "ψ": "\\psi ", "ω": "\\omega ",
+    "Γ": "\\Gamma ", "Δ": "\\Delta ", "Θ": "\\Theta ", "Λ": "\\Lambda ", "Σ": "\\Sigma ", "Φ": "\\Phi ", "Ψ": "\\Psi ", "Ω": "\\Omega ",
+    "{": "\\{", "}": "\\}", "%": "\\%", "&": "\\&", "#": "\\#", "~": "\\sim ", "$": "", "‸": "",
+  };
+  const MT_FN = {
+    sin: "\\sin", cos: "\\cos", tan: "\\tan", cot: "\\cot", arcsin: "\\arcsin", arccos: "\\arccos", arctan: "\\arctan", sinh: "\\sinh", cosh: "\\cosh", tanh: "\\tanh",
+    ln: "\\ln", log: "\\log", exp: "\\exp", lim: "\\lim", limsup: "\\limsup", liminf: "\\liminf", sup: "\\sup", inf: "\\inf", max: "\\max", min: "\\min",
+    det: "\\det", dim: "\\dim", deg: "\\deg", ker: "\\ker", arg: "\\arg", gcd: "\\gcd", sum: "\\sum", prod: "\\prod", int: "\\int", mod: "\\bmod",
+    sgn: "\\operatorname{sgn}", ggT: "\\operatorname{ggT}", kgV: "\\operatorname{kgV}", Rang: "\\operatorname{Rang}", rang: "\\operatorname{rang}", rank: "\\operatorname{rank}",
+    Kern: "\\operatorname{Kern}", Bild: "\\operatorname{Bild}", Spur: "\\operatorname{Spur}", span: "\\operatorname{span}", Var: "\\operatorname{Var}", Cov: "\\operatorname{Cov}",
+    Re: "\\operatorname{Re}", Im: "\\operatorname{Im}", id: "\\operatorname{id}",
+  };
+  const MT_STRUCT = new Set(["sqrt", "abs", "norm", "frac", "mat", "vec"]);
+  // two-letter words that are words, not products of two letters
+  const MT_WORD2 = new Set(["ab", "an", "am", "da", "so", "es", "zu", "in", "im", "ob", "um", "je", "er", "du", "ja", "wo", "is", "if", "of", "or", "on", "to", "be"]);
+  // A word is text, not a product of letters: three letters or more, or a two-letter word standing alone
+  // (»ab« in »gilt ab n = 3« is a word, in »2ab« a product). Letters right after a digit are always a product.
+  // before / after: the neighbouring characters, then (beforeSig / afterSig) the nearest ones that are not spaces;
+  // a two-letter word next to an operator (»+ ab«, »ab =«) is a product as well.
+  const MT_OPCHARS = "+-*/·×=<>≤≥≠^_()|²³";
+  const mtIsWord = (w, before, after, beforeSig, afterSig) => {
+    if (MT_FN[w] || MT_STRUCT.has(w) || /\d/.test(before || "")) return false;
+    if (w.length >= 3) return true;
+    if (!MT_WORD2.has(w) || /[^\s,;:.]/.test(before || " ") || /[^\s,;:.]/.test(after || " ")) return false;
+    return !MT_OPCHARS.includes(beforeSig || " ") && !MT_OPCHARS.includes(afterSig || " ");
+  };
+  const mtSig = (s, i, d) => { while (i >= 0 && i < s.length && /\s/.test(s[i])) i += d; return s[i] || ""; };
+
+  function mtPrep(src) {
+    let s = String(src || "");
+    for (const [a, b] of MT_OPS) s = s.split(a).join(b);
+    return s.replace(/[−–]/g, "-");
+  }
+
+  /** Splits at the given characters where no bracket is open. */
+  function mtSplitTop(s, chars) {
+    const out = [];
+    let depth = 0, cur = "";
+    for (const c of s) {
+      if ("([{".includes(c)) depth++;
+      else if (")]}".includes(c)) depth = Math.max(0, depth - 1);
+      if (depth === 0 && chars.includes(c)) { out.push(cur); cur = ""; continue; }
+      cur += c;
+    }
+    out.push(cur);
+    return out;
+  }
+
+  /** The typed line as TeX: x^2, a_(n+1), (a+b)/(c), √(x), |x|, sum_(k=1)^n, lim_(n→∞), mat(1, 2; 3, 4), vec(1, 2),
+   *  words as text, Unicode signs (∀, ∈, ℝ, ε, ≤ …) as TeX. A line with a backslash is taken as TeX. */
+  function mtTex(src) {
+    const s0 = mtPrep(src);
+    if (s0.includes("\\")) return s0.replace(/[^\x00-\x7f]/g, (c) => (MT_SYM[c] != null ? MT_SYM[c] : c));
+    const t = [];
+    for (let i = 0; i < s0.length;) {
+      const c = s0[i], rest = s0.slice(i);
+      let m;
+      if (c === " " || c === "\t") { t.push({ k: "sp", r: c }); i++; }
+      else if (c === '"' || c === "„" || c === "“") {
+        const end = s0.slice(i + 1).search(/["“”]/);
+        const txt = end < 0 ? s0.slice(i + 1) : s0.slice(i + 1, i + 1 + end);
+        t.push({ k: "txt", v: txt, r: c + txt + (end < 0 ? "" : s0[i + 1 + end]) });
+        i += txt.length + (end < 0 ? 1 : 2);
+      } else if ((m = /^\d+(?:[.,]\d+)?/.exec(rest))) { t.push({ k: "num", v: m[0], r: m[0] }); i += m[0].length; }
+      else if ((m = /^[A-Za-zÄÖÜäöüß]+/.exec(rest))) { t.push({ k: "word", v: m[0], r: m[0] }); i += m[0].length; }
+      else if (c === "(") { t.push({ k: "open", r: c }); i++; }
+      else if (c === ")") { t.push({ k: "close", r: c }); i++; }
+      else { t.push({ k: "sym", v: c, r: c }); i++; }
+    }
+    let p = 0;
+    const num = (v) => v.replace(",", "{,}");
+    const textTex = (w) => "\\;\\text{" + w.replace(/[\\{}$&#%_^~]/g, "") + "}\\;";
+    const word = (w, before, after, bs, as) => (MT_FN[w] ? { tex: MT_FN[w] + " " } : mtIsWord(w, before, after, bs, as) ? { tex: textTex(w) } : { tex: w, atom: true });
+    const skipSp = () => { while (t[p] && t[p].k === "sp") p++; };
+    function rawGroup() {
+      // the source between "(" (already taken) and its ")"
+      let depth = 0, raw = "";
+      while (p < t.length) {
+        const tk = t[p++];
+        if (tk.k === "open") depth++;
+        if (tk.k === "close") { if (depth === 0) break; depth--; }
+        raw += tk.r;
+      }
+      return raw;
+    }
+    function group() { const inner = seq(true); if (t[p] && t[p].k === "close") p++; return inner; }
+    function operand() {
+      skipSp();
+      const tk = t[p];
+      if (!tk) return "\\square";
+      p++;
+      if (tk.k === "open") { const g = group(); return g.trim() ? g : "\\square"; }
+      if (tk.k === "num") return num(tk.v);
+      if (tk.k === "word") {
+        if (tk.v.length > 1 && !MT_FN[tk.v] && !mtIsWord(tk.v, "x", "x")) { t.splice(p, 0, { k: "word", v: tk.v.slice(1), r: tk.v.slice(1) }); return tk.v[0]; }
+        return word(tk.v).tex;
+      }
+      if (tk.k === "sym" && (tk.v === "-" || tk.v === "+")) return tk.v + operand();
+      if (tk.k === "sym") return MT_SYM[tk.v] != null ? MT_SYM[tk.v] : tk.v;
+      return "\\square";
+    }
+    function struct(w) {
+      p++;
+      if (w === "mat" || w === "vec" || w === "frac") {
+        const raw = rawGroup();
+        if (w === "frac") { const [a, b] = mtSplitTop(raw, ","); return "\\frac{" + (mtTex(a || "") || "\\square") + "}{" + (mtTex(b || "") || "\\square") + "}"; }
+        const rows = w === "vec" ? mtSplitTop(raw, ",;").map((x) => [x]) : mtSplitTop(raw, ";").map((r) => mtSplitTop(r, ","));
+        return "\\begin{pmatrix}" + rows.map((r) => r.map((x) => mtTex(x) || "\\square").join(" & ")).join(" \\\\ ") + "\\end{pmatrix}";
+      }
+      const inner = group() || "\\square";
+      if (w === "sqrt") return "\\sqrt{" + inner + "}";
+      if (w === "abs") return "\\left|" + inner + "\\right|";
+      return "\\left\\|" + inner + "\\right\\|";
+    }
+    function seq(inGroup) {
+      const items = [];
+      while (p < t.length) {
+        const tk = t[p];
+        if (tk.k === "close") { if (inGroup) break; p++; items.push({ tex: ")" }); continue; }
+        p++;
+        if (tk.k === "sp") continue;
+        if (tk.k === "open") { const g = group(); items.push({ tex: "\\left(" + (g || "\\,") + "\\right)", inner: g || "\\square", atom: true }); continue; }
+        if (tk.k === "num") { items.push({ tex: num(tk.v), atom: true }); continue; }
+        if (tk.k === "txt") { items.push({ tex: textTex(tk.v) }); continue; }
+        if (tk.k === "word") {
+          if (MT_STRUCT.has(tk.v) && t[p] && t[p].k === "open") { items.push({ tex: struct(tk.v), atom: true }); continue; }
+          const prev = t[p - 2], next = t[p];
+          let pb = p - 2, pa = p;
+          while (t[pb] && t[pb].k === "sp") pb--;
+          while (t[pa] && t[pa].k === "sp") pa++;
+          items.push(word(tk.v, prev ? prev.r.slice(-1) : "", next ? next.r[0] : "", t[pb] ? t[pb].r.slice(-1) : "", t[pa] ? t[pa].r[0] : ""));
+          continue;
+        }
+        const v = tk.v;
+        if (v === "^" || v === "_") {
+          const o = operand();
+          const last = items[items.length - 1];
+          if (last) { last.tex = last.tex.replace(/\s+$/, "") + v + "{" + o + "}"; last.inner = null; }
+          else items.push({ tex: "{}" + v + "{" + o + "}" });
+          continue;
+        }
+        if (v === "/") {
+          const last = items.pop();
+          const o = operand();
+          items.push(last ? { tex: "\\frac{" + (last.inner || last.tex) + "}{" + o + "}", atom: true } : { tex: "/" + o });
+          continue;
+        }
+        if (v === "√") { items.push({ tex: "\\sqrt{" + operand() + "}", atom: true }); continue; }
+        items.push({ tex: MT_SYM[v] != null ? MT_SYM[v] : v });
+      }
+      return items.map((x) => x.tex).join(" ").trim();
+    }
+    try { return seq(false); } catch (e) { return textTex(s0); }
+  }
+  LW.typedTex = mtTex;
+
+  // the check: equations and chains with evaluable sides, tested at random values
+  const MT_REL = "=≔≤<≥>≠";
+  const MT_INT = new Set(["n", "k", "m", "i", "j", "l", "N", "M", "K"]);
+  /** The clauses of a line (pieces between words, commas and logical arrows), each split into sides and relations. */
+  function mtClauses(src) {
+    const s = mtPrep(src).replace(/(\d),(\d)/g, "$1.$2");
+    const pieces = [];
+    let cur = "", depth = 0;
+    const flush = () => { if (cur.trim()) pieces.push(cur.trim()); cur = ""; };
+    const re = /[A-Za-zÄÖÜäöüß]+|\s+|[\s\S]/g;
+    let m;
+    while ((m = re.exec(s))) {
+      const x = m[0];
+      if ("([".includes(x)) depth++;
+      if (")]".includes(x)) depth = Math.max(0, depth - 1);
+      if (depth === 0 && ("⇒⇔⇐,;:∧∨".includes(x) || (/^[A-Za-zÄÖÜäöüß]+$/.test(x) && mtIsWord(x, s[m.index - 1], s[m.index + x.length], mtSig(s, m.index - 1, -1), mtSig(s, m.index + x.length, 1))))) { flush(); continue; }
+      cur += x;
+    }
+    flush();
+    return pieces.map((c) => {
+      const segs = [], rels = [];
+      let d = 0, part = "";
+      for (const ch of c) {
+        if ("([{".includes(ch)) d++;
+        if (")]}".includes(ch)) d = Math.max(0, d - 1);
+        if (d === 0 && MT_REL.includes(ch)) { segs.push(part); rels.push(ch); part = ""; continue; }
+        part += ch;
+      }
+      segs.push(part);
+      return { src: c, segs, rels };
+    });
+  }
+  /** A side as an expression of the runtime, or null when it holds something the check cannot evaluate. */
+  function mtEvalPrep(seg, G) {
+    let s = String(seg || "").trim();
+    if (!s) return null;
+    if (/[_∑∏∫∞∈∉⊆⊂⊇∪∩∅∀∃∄{}\[\]'‖⟨⟩→↦…ℕℤℚℝℂ"“„]/.test(s)) return null;
+    if (/(^|[^A-Za-z])(lim|limsup|liminf|sup|inf|max|min|sum|prod|int|det|dim|mat|vec|norm|frac|Var|Cov)([^A-Za-z]|$)/.test(s)) return null;
+    // f(x), P(A), E(X): functions the check does not know
+    if (/(^|[^A-Za-z])[fghFGHPEQXY]\s*\(/.test(s)) return null;
+    // capital letters are matrices, sets, events or random variables: a test with numbers would prove nothing
+    if (/[A-Z]/.test(s)) return null;
+    s = s.replace(/²/g, "^2").replace(/³/g, "^3").replace(/[·×*]/g, "*").replace(/π/g, "pi")
+      .replace(/√\s*\(/g, "sqrt(").replace(/√\s*([A-Za-z0-9.]+)/g, "sqrt($1)");
+    const bars = (s.match(/\|/g) || []).length;
+    if (bars % 2) return null;
+    let open = true;
+    s = s.replace(/\|/g, () => { const r = open ? "abs(" : ")"; open = !open; return r; });
+    // Greek letters stand in as latin letters the derivation does not use
+    s = s.replace(/[α-ωΑ-Ω]/g, (g) => {
+      if (!G.map[g]) {
+        const free = "QWUVRSTZBCDLOHGAJ".split("").find((x) => !G.used.has(x));
+        if (!free) return "§";
+        G.used.add(free);
+        G.map[g] = free;
+        G.back[free] = g;
+      }
+      return G.map[g];
+    });
+    if (/[^A-Za-z0-9.+\-*/^()!\s]/.test(s)) return null;
+    const n = LW.labMath && LW.labMath.normalize ? LW.labMath.normalize(s, []) : s;
+    let f;
+    try { f = expr(n); } catch (e) { return null; }
+    const vars = [...new Set((n.match(/[A-Za-z]+/g) || []).filter((w) => w.length === 1 && w !== "e"))];
+    return { src: n, f, vars, raw: String(seg).trim() };
+  }
+  const mtVal = (v) => {
+    const r = Math.round(v * 1e6) / 1e6;
+    return (Number.isInteger(r) ? String(r) : String(Math.round(v * 1e4) / 1e4)).replace("-", "−").replace(".", ",");
+  };
+  /** Tests one pair of sides with relation rel at random values; definitions (x = …) of earlier lines are used. */
+  function mtPair(A, B, rel, defs, rnd, ranges, G) {
+    const defined = new Set(defs.map((d) => d.v));
+    const free = new Set();
+    [A, B].concat(defs).forEach((x) => x.vars.forEach((v) => { if (!defined.has(v)) free.add(v); }));
+    const usesDef = A.vars.concat(B.vars).some((v) => defined.has(v));
+    const constant = !A.vars.concat(B.vars).some((v) => !defined.has(v)) && !usesDef;
+    // real variables take both signs; a pair that fails only with a negative value may rest on an assumption
+    // such as x > 0 and stays open, one that fails with positive values is wrong
+    let valid = 0, fail = null, failPos = false, failNeg = false;
+    for (let k = 0; k < 12 && valid < 8; k++) {
+      const scope = {};
+      let neg = false;
+      free.forEach((v) => {
+        const g = G.back[v];
+        const rg = ranges[v] || (g && ranges[g]);
+        if (rg) scope[v] = rg[2] === "int" ? Math.round(rg[0] + rnd() * (rg[1] - rg[0])) : rg[0] + rnd() * (rg[1] - rg[0]);
+        else if (MT_INT.has(v)) scope[v] = 1 + Math.floor(rnd() * 8);
+        else {
+          const sign = k % 2 === 1 && rnd() < 0.7 ? -1 : 1;
+          if (sign < 0) neg = true;
+          scope[v] = sign * Math.round((0.35 + rnd() * 2.9) * 1000) / 1000;
+        }
+      });
+      let a, b;
+      try {
+        defs.forEach((d) => { scope[d.v] = d.f(scope); });
+        a = A.f(scope); b = B.f(scope);
+      } catch (e) { continue; }
+      if (typeof a !== "number" || typeof b !== "number" || !isFinite(a) || !isFinite(b)) continue;
+      valid++;
+      const tol = 1e-7 * Math.max(1, Math.abs(a), Math.abs(b));
+      const ok = rel === "=" || rel === "≔" ? Math.abs(a - b) <= tol : rel === "≤" ? a <= b + tol : rel === "<" ? a < b + tol : rel === "≥" ? a >= b - tol : rel === ">" ? a > b - tol : true;
+      if (!ok) {
+        if (neg) failNeg = true;
+        else {
+          failPos = true;
+          if (!fail) fail = { scope: Object.assign({}, scope), a, b, show: [...free].filter((v) => A.vars.includes(v) || B.vars.includes(v)) };
+        }
+      }
+    }
+    if (valid < 3 || rel === "≠") return { status: "open" };
+    return { status: failPos ? "fail" : failNeg ? "open" : "ok", fail, usesDef, constant };
+  }
+  /** Checks all lines; per line ok (a computation was confirmed), fail (with counterexample) or open (not checkable). */
+  function mtCheckLines(lines, seedStr, ranges) {
+    const rnd = rng(hash(seedStr));
+    const G = { map: {}, back: {}, used: new Set((lines.join(" ").match(/[A-Za-z]/g) || [])) };
+    const defs = [];
+    let prev = null;
+    return lines.map((raw) => {
+      const res = { ok: 0, open: 0, fail: null };
+      if (!String(raw || "").trim()) return res;
+      mtClauses(raw).forEach((c) => {
+        const segs = c.segs.slice(), rels = c.rels.slice();
+        let cont = false;
+        if (rels.length && !segs[0].trim()) {
+          if (prev) { segs[0] = prev; cont = true; } else { segs.shift(); rels.shift(); }
+        }
+        prev = segs[segs.length - 1].trim() || prev;
+        if (!rels.length) return;
+        const E = segs.map((x) => mtEvalPrep(x, G));
+        // a definition: a single letter = an expression without it (Sei n = 2k + 1, Wähle δ := ε/2)
+        if (!cont && rels.length === 1 && (rels[0] === "=" || rels[0] === "≔") && E[0] && E[1] && /^[A-Za-z]$/.test(E[0].src) && !E[1].vars.includes(E[0].src)) {
+          defs.push({ v: E[0].src, f: E[1].f, vars: E[1].vars });
+          return;
+        }
+        for (let j = 1; j < segs.length; j++) {
+          if (!E[j - 1] || !E[j]) { res.open++; continue; }
+          const rel = rels[j - 1];
+          const r = mtPair(E[j - 1], E[j], rel, defs, rnd, ranges || {}, G);
+          if (r.status === "ok") { res.ok++; continue; }
+          // a failed equation is a mistake when it is a transformation: inside a chain, continuing the line
+          // before, built on a definition, or between numbers; a first equation alone may be a condition (x² = 4)
+          const transform = j > 1 || cont || r.usesDef || r.constant;
+          if (r.status === "fail" && (rel === "=" || r.constant) && transform) {
+            if (!res.fail) res.fail = { a: E[j - 1].raw, b: E[j].raw, rel, sample: r.fail, back: G.back };
+          } else res.open++;
+        }
+      });
+      return res;
+    });
+  }
+  LW.checkTypedLines = mtCheckLines;
+
+  // the keys: symbol bar over the system keyboard, or the own math keyboard
+  const MT_PREF = "lw-matheingabe";
+  const mtMode = () => { try { return localStorage.getItem(MT_PREF) === "tastatur" ? "pad" : "bar"; } catch (e) { return "bar"; } };
+  const K_ = (t, i, n) => ({ t, i: i == null ? t : i, n: n || t });
+  const MT_BAR = [K_("\\forall", "∀", "für alle"), K_("\\exists", "∃", "es gibt"), K_("\\varepsilon", "ε", "Epsilon"), K_("\\delta", "δ", "Delta"),
+    K_("\\le", "≤", "kleiner gleich"), K_("\\ge", "≥", "größer gleich"), K_("\\ne", "≠", "ungleich"), K_("\\Rightarrow", "⇒", "folgt"), K_("\\Leftrightarrow", "⇔", "genau dann"),
+    K_("\\in", "∈", "Element von"), K_("\\mathbb{N}", "ℕ", "natürliche Zahlen"), K_("\\mathbb{R}", "ℝ", "reelle Zahlen"), K_("\\infty", "∞", "unendlich"),
+    K_("\\frac{\\square}{\\square}", "(‸)/()", "Bruch"), K_("\\square^{\\square}", "^(‸)", "hoch"), K_("\\square_{\\square}", "_(‸)", "Index"),
+    K_("\\sqrt{\\square}", "√(‸)", "Wurzel"), K_("\\left|\\square\\right|", "|‸|", "Betrag"), K_("\\sum", "∑_(‸)^() ", "Summe"),
+    K_("\\lim", "lim_(‸→∞) ", "Limes"), K_("\\cdot", "·", "mal"), K_("\\to", "→", "gegen"), K_("\\subseteq", "⊆", "Teilmenge"), K_("\\cup", "∪", "vereinigt"), K_("\\cap", "∩", "geschnitten")];
+  const MT_PAD = {
+    "123": ["7", "8", "9", "(", ")", "+", "4", "5", "6", "·", K_("\\frac{\\square}{\\square}", "(‸)/()", "Bruch"), "-", "1", "2", "3", K_("\\square^{\\square}", "^(‸)", "hoch"), K_("\\square_{\\square}", "_(‸)", "Index"), "=",
+      "0", K_("{,}", ",", "Komma"), K_(".", ".", "Punkt"), K_("<", "<", "kleiner"), K_(">", ">", "größer"), K_("\\le", "≤", "kleiner gleich")].map((x) => (typeof x === "string" ? K_(x === "·" ? "\\cdot" : x, x) : x)),
+    "f(x)": [K_("\\frac{\\square}{\\square}", "(‸)/()", "Bruch"), K_("\\square^{2}", "²", "Quadrat"), K_("\\square^{\\square}", "^(‸)", "hoch"), K_("\\square_{\\square}", "_(‸)", "Index"),
+      K_("\\sqrt{\\square}", "√(‸)", "Wurzel"), K_("\\left|\\square\\right|", "|‸|", "Betrag"), K_("\\sum", "∑_(‸)^() ", "Summe"), K_("\\prod", "∏_(‸)^() ", "Produkt"),
+      K_("\\int", "∫_(‸)^() ", "Integral"), K_("\\lim", "lim_(‸→∞) ", "Limes"), K_("\\sin", "sin(‸)", "Sinus"), K_("\\cos", "cos(‸)", "Kosinus"),
+      K_("\\ln", "ln(‸)", "Logarithmus"), K_("e^{\\square}", "e^(‸)", "e hoch"), K_("n!", "!", "Fakultät"), K_("\\infty", "∞", "unendlich"),
+      K_("\\left\\|\\square\\right\\|", "‖‸‖", "Norm"), K_("\\begin{pmatrix}\\square\\end{pmatrix}", "mat(‸)", "Matrix, Zeilen mit Semikolon"), K_("\\vec{v}", "vec(‸)", "Vektor"),
+      K_("f'", "'", "Strich"), K_("\\{\\square\\}", "{‸}", "Menge"), K_("\\dots", "…", "Punkte"), K_("\\sup", "sup ", "Supremum"), K_("\\inf", "inf ", "Infimum")],
+    "∀∃": ["∀", "∃", "∄", "¬", "∧", "∨", "⇒", "⇔", "∈", "∉", "⊆", "⊂", "∪", "∩", "∖", "∅", "ℕ", "ℤ", "ℚ", "ℝ", "ℂ", "↦", "→", "≤", "≥", "≠", "≈", "≔", "×", "∘"].map((c) => K_(MT_SYM[c].trim(), c)),
+    "αβ": ["α", "β", "γ", "δ", "ε", "η", "θ", "λ", "μ", "ν", "ξ", "π", "ρ", "σ", "τ", "φ", "χ", "ψ", "ω", "Γ", "Δ", "Λ", "Σ", "Φ", "Ω"].map((c) => K_(MT_SYM[c].trim(), c)),
+    "ab": "x y z n k m i j a b c d f g h p q r s t u v w A B C M N P X Y".split(" ").map((c) => K_(c, c)),
+  };
+  const MT_PAGES = [["123", "123"], ["f(x)", "f(x)"], ["∀∃", "∀ ∃"], ["αβ", "α β"], ["ab", "a b"]];
+
+  /** Keys for the fields of one card. bind(input, kind, after): kind "math" follows the chosen input, "text" always
+   *  gets the system keyboard with the symbol bar. The keys sit below the field that has the focus. */
+  function mathTools(card) {
+    let mode = mtMode(), target = null, kind = "math", page = "123", hideTimer = null;
+    const box = el("div", { class: "lw-mt", role: "toolbar", "aria-label": "Mathematische Zeichen" });
+    const anchors = new Map();
+    const keyBtn = (k, cls) => {
+      const b = el("button", { class: "lw-mt-key" + (cls ? " " + cls : ""), type: "button", "aria-label": k.n, html: k.html || math(k.t) });
+      // pointerdown with preventDefault keeps the focus in the field, so the caret stays where it is
+      b.addEventListener("pointerdown", (e) => { e.preventDefault(); k.act ? k.act() : insert(k.i); });
+      b.addEventListener("click", (e) => { e.preventDefault(); if (e.detail === 0) (k.act ? k.act() : insert(k.i)); });
+      return b;
+    };
+    function insert(tpl) {
+      const inp = target;
+      if (!inp || inp.readOnly) return;
+      const v = inp.value;
+      const s0 = inp.selectionStart == null ? v.length : inp.selectionStart, s1 = inp.selectionEnd == null ? s0 : inp.selectionEnd;
+      const sel = v.slice(s0, s1);
+      const at = tpl.indexOf("‸");
+      const text = at >= 0 ? tpl.replace("‸", sel) : tpl;
+      const caret = at >= 0 ? s0 + at + sel.length : s0 + text.length;
+      inp.value = v.slice(0, s0) + text + v.slice(s1);
+      try { inp.setSelectionRange(caret, caret); } catch (e) { /* older WebKit */ }
+      inp.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    function move(d) {
+      const inp = target;
+      if (!inp) return;
+      const c = Math.max(0, Math.min(inp.value.length, (inp.selectionStart || 0) + d));
+      try { inp.setSelectionRange(c, c); } catch (e) { /* older WebKit */ }
+    }
+    function erase() {
+      const inp = target;
+      if (!inp || inp.readOnly) return;
+      const v = inp.value;
+      const s0 = inp.selectionStart == null ? v.length : inp.selectionStart, s1 = inp.selectionEnd == null ? s0 : inp.selectionEnd;
+      if (s0 === s1 && s0 === 0) return;
+      const a0 = s0 === s1 ? s0 - 1 : s0;
+      inp.value = v.slice(0, a0) + v.slice(s1);
+      try { inp.setSelectionRange(a0, a0); } catch (e) { /* older WebKit */ }
+      inp.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    const apply = (inp) => inp.setAttribute("inputmode", mode === "pad" ? "none" : "text");
+    function setMode(m) {
+      mode = m;
+      try { localStorage.setItem(MT_PREF, m === "pad" ? "tastatur" : "leiste"); } catch (e) { /* private mode */ }
+      anchors.forEach((a, inp) => { if (a.kind === "math") apply(inp); });
+      paint();
+      // the new input mode takes effect when the field gets the focus again, still inside the tap
+      if (target) { const t0 = target; t0.blur(); t0.focus(); }
+    }
+    function paint() {
+      box.innerHTML = "";
+      const pad = mode === "pad" && kind === "math";
+      box.classList.toggle("pad", pad);
+      if (!pad) {
+        const row = el("div", { class: "lw-mt-bar" });
+        MT_BAR.forEach((k) => row.append(keyBtn(k)));
+        box.append(row);
+        if (kind === "math") box.append(el("div", { class: "lw-mt-foot" }, [keyBtn({ n: "Mathe-Tastatur", html: "Mathe-Tastatur", act: () => setMode("pad") }, "wide")]));
+        return;
+      }
+      const grid = el("div", { class: "lw-mt-grid" });
+      MT_PAD[page].forEach((k) => grid.append(keyBtn(k)));
+      const tabs = el("div", { class: "lw-mt-tabs" });
+      MT_PAGES.forEach(([id, label]) => {
+        const b = keyBtn({ n: "Seite " + label, html: esc(label), act: () => { page = id; paint(); } }, "tab" + (id === page ? " on" : ""));
+        tabs.append(b);
+      });
+      const ctl = el("div", { class: "lw-mt-ctl" }, [
+        keyBtn({ n: "Leerzeichen", html: "Leer", act: () => insert(" ") }, "wide"),
+        keyBtn({ n: "Zeichen nach links", html: "←", act: () => move(-1) }),
+        keyBtn({ n: "Zeichen nach rechts", html: "→", act: () => move(1) }),
+        keyBtn({ n: "Zeichen löschen", html: "⌫", act: erase }),
+        keyBtn({ n: "Systemtastatur", html: "Tastatur", act: () => setMode("bar") }, "wide"),
+      ]);
+      box.append(tabs, grid, ctl);
+    }
+    function show(inp) {
+      clearTimeout(hideTimer);
+      target = inp;
+      const a = anchors.get(inp);
+      kind = a.kind;
+      a.after.after(box);
+      box.classList.remove("hidden");
+      paint();
+    }
+    function bind(inp, k, after) {
+      anchors.set(inp, { kind: k, after: after || inp });
+      if (k === "math") apply(inp);
+      inp.addEventListener("focus", () => show(inp));
+      inp.addEventListener("blur", () => {
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => { if (!anchors.has(document.activeElement)) box.classList.add("hidden"); }, 200);
+      });
+    }
+    return {
+      bind,
+      unbind(inp) { anchors.delete(inp); if (target === inp) { target = null; box.remove(); } },
+      hide() { box.remove(); target = null; },
+      insert,
+    };
+  }
+
+  function selfTask(step) {
+    if (step.task) return step.task;
+    const keep = splitSentences(step.md || "").filter((x) => !/Baustein|Wähle für|Ordne|Lücke|Fülle|Begründung wählen|Begründung aus/i.test(x));
+    const t = keep.join(" ").replace(/\bBaue\b/g, "Führe").trim();
+    return t || "Beweise die Behauptung selbst.";
+  }
+
+  function selfDerive(step, ctx) {
+    const card = shell(Object.assign({}, step, { md: null, label: step.selfLabel || "Selbst herleiten" }), ctx);
+    card.classList.add("lw-hl");
+    card.append(mdEl(selfTask(step)));
+    // selfGiven / selfClaim: what the task states when it is not built from blocks (null hides the line), so the
+    // head does not give away the approach (the assumption of a proof by contradiction, say)
+    proofHead(Object.assign({}, step, "selfGiven" in step ? { given: step.selfGiven } : {}, "selfClaim" in step ? { claim: step.selfClaim } : {}), card);
+    const fb = feedbackBox();
+    const tools = mathTools(card);
+    const model = proofBlocks(step.steps, "s");
+    const canSort = model.length >= 2;
+    let locked = false, phase = "write", slips = 0, sortHelp = false;
+    const marks = model.map(() => null);
+    const changed = () => { fb.hide(); ctx.changed(); };
+
+    // 1. the approach in words
+    const approach = el("textarea", { class: "lw-input lw-hl-approach", rows: "3", autocapitalize: "sentences", "aria-label": "Dein Ansatz",
+      placeholder: "Welche Idee trägt den Beweis? Womit fängst du an, worauf willst du hinaus?" });
+    approach.addEventListener("input", changed);
+    const secA = el("div", { class: "lw-hl-sec" }, [el("div", { class: "lw-hl-title", text: "1 · Dein Ansatz" }), approach]);
+    tools.bind(approach, "text");
+
+    // 2. the derivation, one line after the other
+    const list = el("ol", { class: "lw-hl-lines" });
+    const rows = [];
+    const renumber = () => rows.forEach((r, i) => { r.n.textContent = String(i + 1); });
+    // display mode, so a line too wide for the phone breaks at its relations like every other formula
+    const paintTex = (r) => { const v = r.input.value.trim(); r.tex.innerHTML = v ? math(mtTex(v), true) : ""; };
+    const clearMarks = () => rows.forEach((r) => { r.li.classList.remove("correct", "wrong"); r.state.innerHTML = ""; });
+    function addLine(text, why, focus) {
+      const n = el("span", { class: "n" });
+      const input = el("input", { class: "lw-input lw-hl-math", type: "text", autocomplete: "off", autocorrect: "off", autocapitalize: "off", spellcheck: "false",
+        "aria-label": "Zeile", placeholder: rows.length ? "Nächste Zeile, z. B. = …" : "Erste Zeile, z. B. Sei n = 2k + 1" });
+      input.value = text || "";
+      const tex = el("div", { class: "lw-hl-tex", "aria-hidden": "true" });
+      const state = el("div", { class: "lw-hl-state" });
+      const whyIn = el("input", { class: "lw-input lw-hl-why", type: "text", autocomplete: "off", autocapitalize: "sentences", "aria-label": "Begründung", placeholder: "Warum darf ich das?" });
+      whyIn.value = why || "";
+      const del = el("button", { class: "lw-hl-del", type: "button", "aria-label": "Zeile löschen", html: ICON_CROSS });
+      const li = el("li", { class: "lw-hl-line" }, [n, el("div", { class: "body" }, [el("div", { class: "lw-hl-row" }, [input, del]), tex, whyIn, state])]);
+      const row = { li, n, input, why: whyIn, tex, state };
+      input.addEventListener("input", () => { paintTex(row); clearMarks(); changed(); });
+      whyIn.addEventListener("input", () => { clearMarks(); changed(); });
+      const next = (e) => {
+        if (e.key !== "Enter") return;
+        e.preventDefault();
+        if (e.target === input) { whyIn.focus(); return; }
+        const k = rows.indexOf(row);
+        if (k === rows.length - 1) addLine("", "", true); else rows[k + 1].input.focus();
+      };
+      input.addEventListener("keydown", next);
+      whyIn.addEventListener("keydown", next);
+      del.addEventListener("click", () => {
+        if (locked) return;
+        if (rows.length === 1) { input.value = ""; whyIn.value = ""; paintTex(row); }
+        else { rows.splice(rows.indexOf(row), 1); tools.unbind(input); tools.unbind(whyIn); li.remove(); renumber(); }
+        clearMarks(); changed();
+      });
+      rows.push(row);
+      list.append(li);
+      tools.bind(input, "math", tex);
+      tools.bind(whyIn, "text");
+      renumber();
+      paintTex(row);
+      if (focus) input.focus();
+      return row;
+    }
+    const add = el("button", { class: "lw-hl-add", type: "button", text: "Zeile hinzufügen" });
+    add.addEventListener("click", () => { if (!locked) addLine("", "", true); });
+    const secB = el("div", { class: "lw-hl-sec" }, [
+      el("div", { class: "lw-hl-title", text: "2 · Deine Herleitung" }),
+      el("div", { class: "lw-hl-note", text: "Eine Aussage oder Umformung pro Zeile, darunter, warum sie gilt. Eine Zeile mit = am Anfang setzt die vorige fort. Rechnungen prüft die App selbst." }),
+      list, add]);
+    addLine("", "");
+
+    // help: hints first, then the blocks of the proof to order
+    const hints = [].concat(step.hints || (step.hint ? [step.hint] : [])).filter(Boolean);
+    let shownHints = 0;
+    const help = el("div", { class: "lw-help lw-hl-help" });
+    const helpBtn = el("button", { class: "lw-hint-btn", type: "button" });
+    const helpLabel = () => (shownHints < hints.length ? (shownHints ? "Noch ein Tipp" : "Ich komme nicht weiter") : canSort ? (hints.length ? "Bausteine zeigen" : "Ich komme nicht weiter: Bausteine zeigen") : "");
+    helpBtn.textContent = helpLabel();
+    function showBlocks() {
+      sortHelp = true;
+      S.helped = true;
+      const sub = Object.assign({}, step, { selbst: false, md: "Ordne die Bausteine zu einem Beweis. Danach schreibst du ihn oben in eigenen Worten.", label: "Hilfe: Bausteine",
+        hint: null, hints: null, way: [], explain: "", given: null, claim: null, image: null, chart: null, level: null });
+      const inst = R.proof(sub, Object.assign({}, ctx, { changed() {} }));
+      inst.el.classList.add("lw-hl-blocks");
+      const go = el("button", { class: "lw-hl-add", type: "button", text: "Reihenfolge prüfen" });
+      go.addEventListener("click", () => {
+        if (!inst.canCheck()) return;
+        const r = inst.check();
+        if (r && r.correct) { if (inst.lock) inst.lock(); go.remove(); }
+      });
+      help.append(inst.el, go);
+    }
+    helpBtn.addEventListener("click", () => {
+      if (locked) return;
+      if (shownHints < hints.length) {
+        help.append(el("div", { class: "lw-help-item hint" }, [el("div", { class: "lw-help-label", text: hints.length > 1 ? "Tipp " + (shownHints + 1) : "Tipp" }), mdEl(hints[shownHints])]));
+        shownHints++;
+      } else if (canSort) showBlocks();
+      const l = helpLabel();
+      if (l && !sortHelp) helpBtn.textContent = l; else helpBtn.remove();
+    });
+
+    // 3. the comparison with the model proof
+    const secC = el("div", { class: "lw-hl-sec lw-hl-compare", style: "display:none" });
+    function openCompare(note) {
+      secC.innerHTML = "";
+      secC.append(el("div", { class: "lw-hl-title", text: "3 · Vergleich mit der Musterlösung" }));
+      if (note) secC.append(el("div", { class: "lw-hl-note", text: note }));
+      if (approach.value.trim()) secC.append(el("div", { class: "lw-hl-mine" }, [el("div", { class: "lw-help-label", text: "Dein Ansatz" }), el("div", { class: "lw-hl-mine-text", text: approach.value.trim() })]));
+      const idea = step.approach || step.explain;
+      if (idea) secC.append(el("div", { class: "lw-hl-idea" }, [el("div", { class: "lw-help-label", text: "Kernidee" }), mdEl(idea)]));
+      if (model.length) secC.append(el("div", { class: "lw-hl-note", text: "Steht dieser Schritt sinngemäß in deiner Herleitung? Ein eigener Weg zählt, wenn er dasselbe leistet." }));
+      const ol = el("ol", { class: "lw-hl-model" });
+      model.forEach((m, i) => {
+        const body = el("div", { class: "body" }, [mdEl(m.md)]);
+        const why = m.why || m.by;
+        if (why) body.append(el("details", { class: "lw-hl-fold" }, [el("summary", { text: "Warum?" }), mdEl(why)]));
+        const yes = el("button", { class: "lw-hl-tog good", type: "button", text: "Habe ich" });
+        const no = el("button", { class: "lw-hl-tog bad", type: "button", text: "Fehlt" });
+        const li = el("li", { class: "lw-hl-mstep" }, [el("span", { class: "n", text: String(i + 1) }), body]);
+        const set = (v) => {
+          if (locked) return;
+          marks[i] = v;
+          yes.classList.toggle("on", v === true); no.classList.toggle("on", v === false);
+          li.classList.toggle("have", v === true); li.classList.toggle("miss", v === false);
+          ctx.changed();
+        };
+        yes.addEventListener("click", () => set(true));
+        no.addEventListener("click", () => set(false));
+        if (phase === "compare") body.append(el("div", { class: "lw-hl-togs" }, [no, yes]));
+        li.append(body);
+        ol.append(li);
+      });
+      secC.append(ol);
+      secC.style.display = "";
+    }
+    const freeze = () => {
+      // empty lines go; the rest shows as typeset formulas with their reasons
+      rows.slice().forEach((r) => { if (!r.input.value.trim() && rows.length > 1) { rows.splice(rows.indexOf(r), 1); r.li.remove(); } });
+      renumber();
+      approach.readOnly = true;
+      rows.forEach((r) => { r.input.readOnly = true; r.why.readOnly = true; });
+      card.classList.add("lw-hl-frozen");
+      tools.hide();
+      helpBtn.remove();
+      add.remove();
+    };
+
+    card.append(secA, secB, helpBtn, help, secC, fb.el);
+    const filled = () => rows.filter((r) => r.input.value.trim());
+    return {
+      el: card,
+      question: true,
+      selfCheck: true,
+      primaryLabel: () => (phase === "compare" ? "Vergleich abschließen" : "Herleitung prüfen"),
+      canCheck() {
+        if (locked) return false;
+        if (phase === "compare") return marks.every((m) => m != null);
+        return approach.value.trim().length >= 8 && filled().length > 0 && filled().every((r) => r.why.value.trim());
+      },
+      check() {
+        if (phase === "write") {
+          const res = mtCheckLines(rows.map((r) => r.input.value), ctx.seed + step.id + "|" + slips, step.vars);
+          let first = -1, confirmed = 0;
+          res.forEach((x, i) => {
+            const r = rows[i];
+            if (x.fail) {
+              r.li.classList.add("wrong");
+              r.state.innerHTML = ICON_CROSS + " <span>Diese Umformung stimmt nicht</span>";
+              if (first < 0) first = i;
+            } else if (x.ok) {
+              confirmed++;
+              r.li.classList.add("correct");
+              r.state.innerHTML = ICON_CHECK + " <span>Rechnung stimmt</span>";
+            }
+          });
+          if (first >= 0) {
+            slips++;
+            const f = res[first].fail;
+            const name = (v) => (f.back[v] || v);
+            const where = f.sample.show.length ? "Für " + f.sample.show.map((v) => "$" + mtTex(name(v)) + " = " + mtVal(f.sample.scope[v]).replace(",", "{,}") + "$").join(", ") + " ist" : "Hier ist";
+            fb.show(false, "Zeile " + (first + 1) + " stimmt so nicht",
+              where + " $" + mtTex(f.a) + "$ gleich " + mtVal(f.sample.a) + ", $" + mtTex(f.b) + "$ aber " + mtVal(f.sample.b) + ". Prüfe die Umformung und ändere die Zeile.");
+            return { invalid: true };
+          }
+          phase = "compare";
+          freeze();
+          openCompare(confirmed ? "Die Rechnungen, die die App prüfen kann, stimmen (" + confirmed + (confirmed === 1 ? " Zeile" : " Zeilen") + "). Den Rest vergleichst du selbst." : "Deine Zeilen enthalten keine Rechnung, die die App selbst prüfen kann. Vergleiche Schritt für Schritt.");
+          secC.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" });
+          return { pending: true };
+        }
+        const all = marks.every((m) => m === true);
+        const ok = all && !sortHelp;
+        if (sortHelp) S.helped = true;
+        const missing = marks.filter((m) => m === false).length;
+        fb.show(ok, ok ? "Herleitung vollständig" : sortHelp ? "Mit Hilfe der Bausteine" : missing === 1 ? "Ein Schritt fehlt noch" : missing + " Schritte fehlen noch",
+          (ok ? "" : sortHelp ? "Schreibe den Beweis beim nächsten Mal ohne Bausteine. " : "Die Aufgabe kommt in der Wiederholung wieder. ") + (step.explain || ""));
+        return { correct: ok, self: true, attempts: 1 + slips };
+      },
+      reveal() {
+        if (phase === "write") { phase = "shown"; freeze(); }
+        openCompare("");
+        fb.show(true, "Lösung", step.explain || "");
+      },
+      lock() {
+        locked = true;
+        freeze();
+        secC.querySelectorAll("button").forEach((b) => b.setAttribute("disabled", ""));
+      },
+    };
+  }
 
   // ------------------------------------------------------------------ estimate on a slider
   //
@@ -3466,6 +4313,7 @@
     document.body.innerHTML = "";
     S.root = el("main", { class: "lw-lesson" });
     document.body.append(S.root);
+    watchMath(S.root);
     await preloadFormulas(o.formulaUrls);
     if (S.mode === "formulas") {
       S.steps = [];

@@ -493,6 +493,8 @@
   LW.widget("derivation", {
     mount(host, p, ctx) {
       const lines = p.lines || [];
+      // university courses: the reason of a line folds away behind »Warum?«, the formula stays in front
+      const fold = !!(LW.compactWhy && LW.compactWhy());
       let k = p.start != null ? p.start : lines.length;
       const box = LW.el("div", { class: "lw-derivation" });
       host.append(box);
@@ -511,7 +513,14 @@
           const it = LW.el("div", { class: "lw-der-line" });
           const words = derWords(l.tex);
           it.append(words != null ? LW.el("div", { class: "lw-der-math lw-der-text", text: words }) : LW.el("div", { class: "lw-der-math", html: LW.math(l.tex, true) }));
-          if (l.why) it.append(LW.el("div", { class: "lw-der-why lw-md", html: LW.md(l.why) }));
+          if (l.why) {
+            const why = LW.el("div", { class: "lw-der-why lw-md", html: LW.md(l.why) });
+            if (fold) {
+              const d = LW.el("details", { class: "lw-der-fold" });
+              d.append(LW.el("summary", { text: "Warum?" }), why);
+              it.append(d);
+            } else it.append(why);
+          }
           items[i] = it;
         }
         return items[i];
