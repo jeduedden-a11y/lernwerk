@@ -66,6 +66,8 @@
     <select id="lab" title="Labor"></select>
     <button id="labstart">Labor frei</button>
     <button id="labtasks">Laboraufgaben</button>
+    <select id="puzzle" title="Rätsel"></select>
+    <button id="puzzlestart">Rätsel starten</button>
     <button id="gens">Generatoren prüfen</button>
     <button id="formulas">Formeln</button>
     <button id="path">Lernpfad</button>
@@ -491,6 +493,25 @@
     frame.contentWindow.LW.start({
       mode: "practice", theme: { accent: c.color }, insets: { top: 112, bottom: 120 }, formulaUrls: formulaUrls(),
       practice: { title: x.title, kicker: "Labor", topicId: "lab-" + x.id, courseId: cid, gens: x.tasks, level: +$("level").value, count: x.count || 5 },
+    });
+  };
+
+  // puzzles: one file per tier, listed in ../puzzles/index.json; the picker shows them in tier order
+  const tierNames = ["", "Leicht", "Mittel", "Schwer", "Experte"], tierColors = ["", "#26A65B", "#E8930C", "#E5484D", "#8E4EC6"];
+  const puzzleList = [];
+  fetch("../puzzles/index.json").then((r) => r.json()).then(async (pi) => {
+    for (const f of pi.files || []) {
+      const d = await fetch("../" + f).then((r) => r.json());
+      for (const p of d.puzzles || []) puzzleList.push(Object.assign({ file: f }, p));
+    }
+    $("puzzle").innerHTML = puzzleList.map((p, i) => `<option value="${i}">${tierNames[p.tier]}: ${p.title}</option>`).join("");
+  }).catch(() => { $("puzzle").hidden = true; $("puzzlestart").hidden = true; });
+  $("puzzlestart").onclick = () => {
+    const p = puzzleList[+$("puzzle").value];
+    if (!p) return;
+    frame.contentWindow.LW.start({
+      mode: "puzzle", theme: { accent: tierColors[p.tier] }, insets: { top: 112, bottom: 120 }, formulaUrls: formulaUrls(),
+      puzzle: { url: "../" + p.file, id: p.id, kicker: "Puzzle · " + tierNames[p.tier], points: 10 << (p.tier - 1) },
     });
   };
 

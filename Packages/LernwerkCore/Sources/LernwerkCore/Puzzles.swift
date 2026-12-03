@@ -1,0 +1,271 @@
+import Foundation
+
+// Puzzles: riddles without a clock. They come over the air like the lessons (content/puzzles/), the runtime shows
+// them with an answer field, hints and the full solution. Solved puzzles give points by their tier; the points make
+// the puzzle level, and every day with at least one puzzle solved without looking at the solution keeps the puzzle
+// streak alive. The records travel with the progress file to the other devices (ProgressSync.swift).
+
+/// puzzles/index.json: the categories and the files with the puzzles, one per tier.
+public struct PuzzleIndex: Codable, Sendable, Equatable {
+    public var schema: Int
+    public var categories: [PuzzleCategory]
+    /// Paths below content/, e.g. "puzzles/leicht.json".
+    public var files: [String]
+
+    public init(schema: Int = 1, categories: [PuzzleCategory], files: [String]) {
+        self.schema = schema
+        self.categories = categories
+        self.files = files
+    }
+}
+
+public struct PuzzleCategory: Codable, Hashable, Sendable, Identifiable {
+    public var id: String
+    public var title: String
+    /// SF Symbol for the category.
+    public var symbol: String
+    public var blurb: String?
+
+    public init(id: String, title: String, symbol: String, blurb: String? = nil) {
+        self.id = id
+        self.title = title
+        self.symbol = symbol
+        self.blurb = blurb
+    }
+}
+
+/// One puzzle file. The app reads only what the lists need; task, answer, hints and solution are for the runtime.
+public struct PuzzleFile: Codable, Sendable, Equatable {
+    public var tier: Int
+    public var puzzles: [PuzzleRef]
+
+    public init(tier: Int, puzzles: [PuzzleRef]) {
+        self.tier = tier
+        self.puzzles = puzzles
+    }
+}
+
+public struct PuzzleRef: Codable, Hashable, Sendable, Identifiable {
+    public var id: String
+    public var title: String
+    /// 1 Leicht, 2 Mittel, 3 Schwer, 4 Experte.
+    public var tier: Int
+    public var category: String
+    /// One line for the list, without giving anything away.
+    public var teaser: String?
+    /// Path of the file below content/, filled in when the index is read.
+    public var file: String?
+
+    public init(id: String, title: String, tier: Int, category: String, teaser: String? = nil, file: String? = nil) {
+        self.id = id
+        self.title = title
+        self.tier = tier
+        self.category = category
+        self.teaser = teaser
+        self.file = file
+    }
+}
+
+/// What the runtime reports about the puzzle on screen: after a hint, after the solution was shown, after solving.
+/// hints counts the hints opened in this attempt, including those shown again from earlier attempts.
+public struct PuzzleInfo: Codable, Sendable, Equatable {
+    public var id: String
+    public var solved: Bool
+    public var hints: Int
+    public var revealed: Bool
+    public var attempts: Int
+
+    public init(id: String, solved: Bool, hints: Int, revealed: Bool, attempts: Int) {
+        self.id = id
+        self.solved = solved
+        self.hints = hints
+        self.revealed = revealed
+        self.attempts = attempts
+    }
+
+    enum CodingKeys: String, CodingKey { case id, solved, hints, revealed, attempts }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(String.self, forKey: .id)
+        solved = (try? c.decode(Bool.self, forKey: .solved)) ?? false
+        hints = (try? c.decode(Int.self, forKey: .hints)) ?? 0
+        revealed = (try? c.decode(Bool.self, forKey: .revealed)) ?? false
+        attempts = (try? c.decode(Int.self, forKey: .attempts)) ?? 0
+    }
+}
+
+/// The learner's state of one puzzle.
+public struct PuzzleRecord: Codable, Hashable, Sendable {
+    public var tier: Int
+    /// First time the right answer was entered.
+    public var solvedAt: Date?
+    /// Calendar day of solvedAt (yyyy-MM-dd), for the streak.
+    public var solvedDay: String?
+    /// Points of the first solve; nothing more comes from solving it again.
+    public var points: Int = 0
+    /// Most hints opened before the puzzle was solved.
+    public var hints: Int = 0
+    /// The solution was shown before the puzzle was solved: solving it afterwards brings no points.
+    public var revealed: Bool = false
+    /// Answers checked in the attempt that solved it.
+    public var attempts: Int = 0
+    public var updatedAt: Date
+
+    public init(tier: Int, updatedAt: Date = Date()) {
+        self.tier = tier
+        self.updatedAt = updatedAt
+    }
+
+    public var isSolved: Bool { solvedAt != nil }
+    /// Solved by oneself: the solution was not shown first. Only these count for the streak.
+    public var solvedOwn: Bool { solvedAt != nil && points > 0 }
+
+    enum CodingKeys: String, CodingKey { case tier, solvedAt, solvedDay, points, hints, revealed, attempts, updatedAt }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        tier = (try? c.decode(Int.self, forKey: .tier)) ?? 1
+        solvedAt = try? c.decodeIfPresent(Date.self, forKey: .solvedAt)
+        solvedDay = try? c.decodeIfPresent(String.self, forKey: .solvedDay)
+        points = (try? c.decode(Int.self, forKey: .points)) ?? 0
+        hints = (try? c.decode(Int.self, forKey: .hints)) ?? 0
+        revealed = (try? c.decode(Bool.self, forKey: .revealed)) ?? false
+        attempts = (try? c.decode(Int.self, forKey: .attempts)) ?? 0
+        updatedAt = (try? c.decode(Date.self, forKey: .updatedAt)) ?? .distantPast
+    }
+
+    /// Two devices: the earlier solve stands with its points; before that, hints and a shown solution add up.
+    public static func merged(_ a: PuzzleRecord, _ b: PuzzleRecord) -> PuzzleRecord {
+        switch (a.solvedAt, b.solvedAt) {
+        case let (x?, y?):
+            if x != y { return x < y ? a : b }
+            return a.points >= b.points ? a : b
+        case (_?, nil): return a
+        case (nil, _?): return b
+        case (nil, nil):
+            var r = a.updatedAt >= b.updatedAt ? a : b
+            r.hints = max(a.hints, b.hints)
+            r.revealed = a.revealed || b.revealed
+            r.updatedAt = max(a.updatedAt, b.updatedAt)
+            return r
+        }
+    }
+}
+
+public enum PuzzleScore {
+    public static let tierNames = ["Leicht", "Mittel", "Schwer", "Experte"]
+
+    public static func tierName(_ tier: Int) -> String { tierNames[max(1, min(4, tier)) - 1] }
+
+    /// Points of a tier: 10, 20, 40, 80.
+    public static func base(tier: Int) -> Int { 10 << (max(1, min(4, tier)) - 1) }
+
+    /// With a hint half the points, after the solution was shown none.
+    public static func points(tier: Int, hints: Int, revealed: Bool) -> Int {
+        if revealed { return 0 }
+        return hints > 0 ? base(tier: tier) / 2 : base(tier: tier)
+    }
+}
+
+/// The puzzle level from all points: the first step takes 50 points, every further one 25 more than the one before.
+public struct PuzzleLevel: Equatable, Sendable {
+    public var level: Int
+    public var total: Int
+    /// Points since the current level began, and how many the next one needs.
+    public var into: Int
+    public var needed: Int
+
+    public static func step(_ level: Int) -> Int { 50 + 25 * (max(1, level) - 1) }
+
+    public static func of(points: Int) -> PuzzleLevel {
+        var level = 1
+        var rest = max(0, points)
+        while rest >= step(level) {
+            rest -= step(level)
+            level += 1
+        }
+        return PuzzleLevel(level: level, total: max(0, points), into: rest, needed: step(level))
+    }
+
+    /// Points from the start of a level (level 1 starts at 0).
+    public static func threshold(_ level: Int) -> Int { (1..<max(1, level)).reduce(0) { $0 + step($1) } }
+
+    public var share: Double { needed == 0 ? 0 : Double(into) / Double(needed) }
+    public var missing: Int { needed - into }
+
+    public static let titles = ["Neuling", "Grübler", "Tüftler", "Knobler", "Denker", "Kombinierer", "Stratege", "Analytiker",
+                                "Logiker", "Meisterdenker", "Großmeister"]
+    public var title: String { Self.titles[min(level, Self.titles.count) - 1] }
+}
+
+extension LearnerState {
+    /// All points from puzzles.
+    public var puzzlePoints: Int { puzzles.values.reduce(0) { $0 + $1.points } }
+
+    public var puzzleLevel: PuzzleLevel { PuzzleLevel.of(points: puzzlePoints) }
+
+    public var puzzlesSolved: Int { puzzles.values.filter(\.isSolved).count }
+
+    /// Days with at least one puzzle solved without the solution.
+    public var puzzleDays: Set<String> { Set(puzzles.values.filter(\.solvedOwn).compactMap(\.solvedDay)) }
+
+    /// Days in a row with a solved puzzle; today counts once one is solved, until then the streak of yesterday holds.
+    public func puzzleStreak(now: Date = Date(), calendar: Calendar = .current) -> Int {
+        let days = puzzleDays
+        var count = 0
+        var day = calendar.startOfDay(for: now)
+        if !days.contains(DayKey.key(for: day, calendar: calendar)) {
+            day = calendar.date(byAdding: .day, value: -1, to: day) ?? day
+        }
+        while days.contains(DayKey.key(for: day, calendar: calendar)) {
+            count += 1
+            guard let prev = calendar.date(byAdding: .day, value: -1, to: day) else { break }
+            day = prev
+        }
+        return count
+    }
+
+    /// The longest streak so far.
+    public func bestPuzzleStreak(calendar: Calendar = .current) -> Int {
+        let dates = puzzleDays.compactMap { DayKey.date($0, calendar: calendar) }.map { calendar.startOfDay(for: $0) }.sorted()
+        var best = 0, run = 0
+        var last: Date?
+        for d in dates {
+            if let last, let next = calendar.date(byAdding: .day, value: 1, to: last), calendar.isDate(next, inSameDayAs: d) {
+                run += 1
+            } else {
+                run = 1
+            }
+            best = max(best, run)
+            last = d
+        }
+        return best
+    }
+
+    public func puzzleSolvedToday(now: Date = Date(), calendar: Calendar = .current) -> Bool {
+        puzzleDays.contains(DayKey.key(for: now, calendar: calendar))
+    }
+
+    /// Takes a report of the runtime in. Returns the points this report brought (only at the first solve).
+    /// It can run any number of times with the same report: a solved puzzle stays as it is.
+    @discardableResult
+    public mutating func recordPuzzle(_ info: PuzzleInfo, tier: Int, now: Date = Date(), calendar: Calendar = .current) -> Int {
+        var r = puzzles[info.id] ?? PuzzleRecord(tier: tier, updatedAt: now)
+        guard !r.isSolved else { return 0 }
+        r.tier = max(1, min(4, tier))
+        r.hints = max(r.hints, info.hints)
+        r.revealed = r.revealed || info.revealed
+        r.updatedAt = now
+        var gained = 0
+        if info.solved {
+            r.solvedAt = now
+            r.solvedDay = DayKey.key(for: now, calendar: calendar)
+            r.attempts = info.attempts
+            r.points = PuzzleScore.points(tier: r.tier, hints: r.hints, revealed: r.revealed)
+            gained = r.points
+        }
+        puzzles[info.id] = r
+        return gained
+    }
+}

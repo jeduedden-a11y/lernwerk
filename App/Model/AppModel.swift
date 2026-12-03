@@ -45,7 +45,7 @@ struct GenPick: Equatable, Hashable {
 
 /// One run of the lesson player: a single lesson, a mixed review, a training round, an exam or the daily mix.
 struct LessonSession: Identifiable, Equatable {
-    enum Mode: Equatable { case lesson, review, practice, exam, mix }
+    enum Mode: Equatable { case lesson, review, practice, exam, mix, puzzle }
     let id = UUID()
     var mode: Mode
     var course: Course?
@@ -80,6 +80,8 @@ struct LessonSession: Identifiable, Equatable {
     var seed: Int = Int.random(in: 1...999_983)
     /// Questions from the library (the standard notes of the vault): a review of steps that come complete.
     var library = false
+    /// A puzzle (mode .puzzle): no clock, as many answers as wanted, hints and the full solution.
+    var puzzle: PuzzleRef? = nil
 }
 
 enum AppTab: String, Hashable {
@@ -185,6 +187,74 @@ final class AppModel {
                                   color: "#8E8E93", courses: rest))
         }
         subjects = groups
+        reloadPuzzles()
+    }
+
+    // MARK: puzzles
+
+    /// Categories and files of content/puzzles/; nil while the content has no puzzles yet.
+    private(set) var puzzleIndex: PuzzleIndex?
+    /// Every puzzle, by tier and then in the order of its file.
+    private(set) var puzzles: [PuzzleRef] = []
+
+    func reloadPuzzles() {
+        guard let index = locator.decode(PuzzleIndex.self, "puzzles/index.json") else {
+            puzzleIndex = nil
+            puzzles = []
+            return
+        }
+        puzzleIndex = index
+        let all = index.files.flatMap { path -> [PuzzleRef] in
+            guard let file = locator.decode(PuzzleFile.self, path) else { return [] }
+            return file.puzzles.map { p in
+                var p = p
+                p.file = path
+                return p
+            }
+        }
+        // stable: by tier, inside a tier in the order of the files
+        puzzles = all.enumerated().sorted { a, b in
+            a.element.tier != b.element.tier ? a.element.tier < b.element.tier : a.offset < b.offset
+        }.map(\.element)
+    }
+
+    func puzzleCategory(_ id: String) -> PuzzleCategory? { puzzleIndex?.categories.first { $0.id == id } }
+
+    func puzzleRecord(_ puzzle: PuzzleRef) -> PuzzleRecord? { state.puzzles[puzzle.id] }
+
+    /// The next puzzle to try: the first one not solved and not looked up in the lowest tier that still has one;
+    /// after `current`, the next of that kind behind it.
+    func nextPuzzle(after current: PuzzleRef? = nil) -> PuzzleRef? {
+        let isOpen = { (p: PuzzleRef) -> Bool in
+            guard let r = self.state.puzzles[p.id] else { return true }
+            return !r.isSolved && !r.revealed
+        }
+        if let current, let i = puzzles.firstIndex(where: { $0.id == current.id }),
+           let later = puzzles[(i + 1)...].first(where: isOpen) {
+            return later
+        }
+        return puzzles.first { $0.id != current?.id && isOpen($0) }
+    }
+
+    var puzzleStreak: Int { state.puzzleStreak() }
+
+    func puzzleTierHex(_ tier: Int) -> String { ["#26A65B", "#E8930C", "#E5484D", "#8E4EC6"][max(1, min(4, tier)) - 1] }
+
+    func puzzleURL(_ puzzle: PuzzleRef) -> String { "lw://app/" + (puzzle.file ?? "puzzles/index.json") }
+
+    func startPuzzle(_ puzzle: PuzzleRef) {
+        var session = LessonSession(mode: .puzzle, title: puzzle.title, accentHex: puzzleTierHex(puzzle.tier))
+        session.puzzle = puzzle
+        presentedLesson = session
+    }
+
+    /// A report of the runtime about the puzzle on screen; returns the points it brought.
+    @discardableResult
+    func notePuzzle(_ info: PuzzleInfo, session: LessonSession) -> Int {
+        guard let puzzle = session.puzzle, puzzle.id == info.id else { return 0 }
+        let gained = state.recordPuzzle(info, tier: puzzle.tier)
+        scheduleSave()
+        return gained
     }
 
     func course(_ id: String) -> Course? { courses.first { $0.id == id } }
@@ -804,7 +874,7 @@ final class AppModel {
 
     // MARK: links for shortcuts on the home screen
 
-    /// lernwerk://weiter, lernwerk://wiederholen, lernwerk://tagesmix
+    /// lernwerk://weiter, lernwerk://wiederholen, lernwerk://tagesmix, lernwerk://puzzle
     func open(_ url: URL) {
         guard url.scheme == "lernwerk", presentedLesson == nil else { return }
         switch url.host() ?? "" {
@@ -813,6 +883,9 @@ final class AppModel {
         case "tagesmix":
             selectedTab = .review
             startMix()
+        case "puzzle":
+            selectedTab = .review
+            if let next = nextPuzzle() { startPuzzle(next) }
         default:
             selectedTab = .learn
             if let target = continueTarget { start(target.course, target.lesson) }
@@ -829,6 +902,11 @@ final class AppModel {
     func finish(_ session: LessonSession, result: FinishedLesson) -> Int {
         // a free lab is a playground: nothing is recorded
         if session.labURL != nil { return 0 }
+        // a puzzle keeps its own record (points, level, streak); no cards, no lesson points
+        if session.mode == .puzzle {
+            if let info = result.puzzle { notePuzzle(info, session: session) }
+            return 0
+        }
         // the short test of a skipped lesson: its questions have no cards yet, only the pass counts
         if let lessonID = session.skipTest, let course = session.course {
             var gained = 0

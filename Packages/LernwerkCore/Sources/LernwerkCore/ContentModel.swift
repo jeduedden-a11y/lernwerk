@@ -397,6 +397,8 @@ public enum RuntimeMessage: Sendable, Equatable {
     case practice(courseId: String, topicId: String, level: Int)
     /// An exam part begins (or the exam ends): which aids are allowed now.
     case tools(calculator: Bool, formulas: Bool)
+    /// A puzzle changed: a hint was opened, the solution shown, or it was solved.
+    case puzzle(PuzzleInfo)
     case unknown
 
     public static func parse(_ body: Any) -> RuntimeMessage {
@@ -422,6 +424,10 @@ public enum RuntimeMessage: Sendable, Equatable {
             let calculator = (dict["calculator"] as? NSNumber)?.boolValue ?? true
             let formulas = (dict["formulas"] as? NSNumber)?.boolValue ?? true
             return .tools(calculator: calculator, formulas: formulas)
+        case "puzzle":
+            guard let data = try? JSONSerialization.data(withJSONObject: dict),
+                  let info = try? JSONDecoder().decode(PuzzleInfo.self, from: data) else { return .unknown }
+            return .puzzle(info)
         case "finished":
             // a wrong generated task comes along as an object; it is kept as JSON text
             var d = dict
@@ -597,8 +603,11 @@ public struct FinishedLesson: Codable, Sendable, Equatable {
     public var practice: PracticeInfo?
     /// Set for exams.
     public var exam: ExamInfo?
+    /// Set for a puzzle.
+    public var puzzle: PuzzleInfo?
 
-    public init(lessonId: String?, mode: String, results: [StepResult], score: Double, seconds: Int? = nil, practice: PracticeInfo? = nil, exam: ExamInfo? = nil) {
+    public init(lessonId: String?, mode: String, results: [StepResult], score: Double, seconds: Int? = nil, practice: PracticeInfo? = nil, exam: ExamInfo? = nil,
+                puzzle: PuzzleInfo? = nil) {
         self.lessonId = lessonId
         self.mode = mode
         self.results = results
@@ -606,6 +615,7 @@ public struct FinishedLesson: Codable, Sendable, Equatable {
         self.seconds = seconds
         self.practice = practice
         self.exam = exam
+        self.puzzle = puzzle
     }
 }
 

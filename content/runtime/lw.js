@@ -1000,15 +1000,21 @@
       return items[shown - 1] && items[shown - 1].kind === "way" ? "Nächster Schritt" : "Lösungsweg Schritt für Schritt";
     };
     b.textContent = label();
-    b.addEventListener("click", () => {
+    const open = (quiet) => {
       const it = items[shown];
       if (!it) return;
       box.append(el("div", { class: "lw-help-item " + it.kind }, [el("div", { class: "lw-help-label", text: it.label }), mdEl(it.md)]));
       shown += 1;
       if (it.kind === "way") S.helped = true;
+      if (it.kind === "hint") S.hints = (S.hints || 0) + 1;
       if (shown >= items.length) b.remove(); else b.textContent = label();
-    });
+      // a puzzle remembers its hints at once (they halve the points), and the solution button may appear now
+      if (S.mode === "puzzle" && !quiet) { puzzlePost(false); announce(); }
+    };
+    b.addEventListener("click", () => open(false));
     card.append(b, box);
+    // a puzzle opened again shows the hints that were already read
+    for (let k = 0; k < Math.min(step.hintsOpen || 0, hints.length); k++) open(true);
   }
 
   // ------------------------------------------------------------------ math keys
@@ -3389,11 +3395,13 @@
     }
     if (S.phase === "answering" && inst.question) {
       const label = inst.primaryLabel ? inst.primaryLabel() : S.attempts > 0 ? "Erneut prüfen" : "Prüfen";
+      // a puzzle has no limit of tries; the solution is there once the learner has tried or opened a hint
+      if (S.mode === "puzzle") return { label, enabled: !!inst.canCheck() && !S.needsChange, style: "check", canGiveUp: S.attempts > 0 || (S.hints || 0) > 0, giveUpLabel: "Lösung zeigen" };
       // After a wrong answer the learner has to change something before checking again.
       return { label, enabled: !!inst.canCheck() && !S.needsChange, style: "check", canGiveUp: S.attempts > 0 };
     }
     if (last) {
-      const label = { review: "Fertig", mix: "Fertig", practice: "Training abschließen" }[S.mode] || "Lektion abschließen";
+      const label = { review: "Fertig", mix: "Fertig", practice: "Training abschließen", puzzle: "Fertig" }[S.mode] || "Lektion abschließen";
       return { label, enabled: true, style: "finish" };
     }
     return { label: "Weiter", enabled: true, style: "continue" };
@@ -3929,6 +3937,7 @@
     S.attempts = 0;
     S.needsChange = false;
     S.helped = false;
+    S.hints = 0;
     let step = S.steps[i];
     let inst;
     if (step.type === "gen") {
@@ -3997,12 +4006,13 @@
     // an exam from a file scores by its points, everything else by the answers right at the first try
     const score = S.exam && S.exam.spec ? S.exam.share || 0 : q.length ? q.filter((r) => r.firstTry || (r.self && r.correct)).length / q.length : 1;
     S.phase = "finished";
-    const endText = { review: "Wiederholung abgeschlossen.", practice: "Training abgeschlossen.", exam: "Klausur ausgewertet.", mix: "Tagesmix abgeschlossen." }[S.mode] || "Lektion abgeschlossen.";
+    const endText = { review: "Wiederholung abgeschlossen.", practice: "Training abgeschlossen.", exam: "Klausur ausgewertet.", mix: "Tagesmix abgeschlossen.", puzzle: "Rätsel beendet." }[S.mode] || "Lektion abgeschlossen.";
     S.root.append(el("div", { class: "lw-end", text: endText }));
     const msg = {
       type: "finished", lessonId: S.mode === "lesson" ? S.lesson && S.lesson.id : null, mode: S.mode, results: S.results, score,
       seconds: Math.round((Date.now() - S.startedAt) / 1000),
     };
+    if (S.puzzle) msg.puzzle = puzzleInfo();
     if (S.practice) msg.practice = { topicId: S.practice.topicId || null, courseId: S.practice.courseId || null, level: S.practice.level };
     if (S.exam) {
       msg.exam = { title: S.exam.title, courseId: S.exam.courseId || null, chapterId: S.exam.chapterId || null, timeUp: !!S.exam.timeUp, minutes: S.exam.minutes, format: S.exam.format || null };
@@ -4055,6 +4065,7 @@
         }
       }
       if (S.phase === "done") variantButton(inst.el, S.steps[S.cur].genSource);
+      if (S.phase === "done" && S.mode === "puzzle") puzzleSettled(inst, !!(r && r.correct));
       announce();
       return;
     }
@@ -4077,8 +4088,66 @@
     S.phase = "done";
     S.needsChange = false;
     variantButton(inst.el, S.steps[S.cur].genSource);
+    if (S.mode === "puzzle") { S.puzzle.revealed = true; puzzleSettled(inst, false); }
     announce();
   };
+
+  // ------------------------------------------------------------------ puzzles
+  // puzzles/<tier>.json: { tier, puzzles: [{ id, title, tier, category, teaser, md, image, answer: { type: "numeric" |
+  //   "choice" | "cloze", ...the fields of that step type }, hints: [md], solution: md, more: md }] }
+  // No clock and no limit of tries. Hints halve the points, the solution shown first leaves none; the app keeps the
+  // score. Every change (hint, solution, solve) is reported at once with { type: "puzzle" }, so closing early loses
+  // nothing.
+
+  function puzzleInfo() {
+    const P = S.puzzle;
+    return { id: P.id, solved: !!P.solved, hints: S.hints || 0, revealed: !!P.revealed, attempts: S.attempts || 0 };
+  }
+
+  function puzzlePost() {
+    if (!S.puzzle) return;
+    post(Object.assign({ type: "puzzle" }, puzzleInfo()));
+  }
+
+  /** Solved or given up: the full solution comes under the task, the app hears of it. */
+  function puzzleSettled(inst, solved) {
+    const P = S.puzzle;
+    if (!P || P.settled) return;
+    P.settled = true;
+    P.solved = !!solved;
+    const box = el("div", { class: "lw-help" }, [
+      el("div", { class: "lw-help-item way" }, [el("div", { class: "lw-help-label", text: solved ? "So geht es" : "Lösung" }), mdEl(P.solution || "")]),
+    ]);
+    inst.el.append(box);
+    if (P.more) inst.el.append(el("div", { class: "lw-help" }, [el("div", { class: "lw-help-item hint" }, [el("div", { class: "lw-help-label", text: "Weiterdenken" }), mdEl(P.more)])]));
+    puzzlePost();
+  }
+
+  async function startPuzzle(X) {
+    const file = await fetchJSON(X.url);
+    const p = (file.puzzles || []).find((q) => q.id === X.id);
+    if (!p) throw new Error("Rätsel nicht gefunden: " + X.id);
+    const tier = clampLevel(p.tier || file.tier || 1);
+    S.puzzle = { id: p.id, solution: p.solution, more: p.more, solved: false, revealed: !!X.revealedBefore, settled: false };
+    S.lesson = { id: "puzzle-" + p.id, title: p.title };
+    const ans = p.answer || {};
+    S.steps = [Object.assign({}, ans, {
+      id: p.id, md: p.md, image: p.image, alt: p.alt, label: "Rätsel", hints: p.hints || [], hintsOpen: X.hintsShown || 0,
+      attempts: 1e9, way: null, explain: ans.explain || null, review: false, lessonId: null, level: null,
+      wrong: ans.wrong || "Noch nicht. Lass dir Zeit, es läuft keine Uhr.",
+    })];
+    S.base = String(X.url).replace(/[^/]*$/, "");
+    const pts = X.points || 0;
+    const note = X.solvedBefore ? "Schon gelöst. Noch einmal lösen bringt keine neuen Punkte."
+      : X.revealedBefore ? "Die Lösung hast du schon gesehen. Lösen zählt jetzt ohne Punkte."
+      : (pts ? pts + " Punkte, mit Tipp die Hälfte. " : "") + "Keine Uhr, beliebig viele Versuche.";
+    S.root.append(el("header", { class: "lw-head practice lv" + tier }, [
+      el("div", { class: "lw-level-band", "aria-hidden": "true" }),
+      el("div", { class: "lw-kicker", text: X.kicker || "Puzzle" }),
+      el("div", { class: "lw-title", text: p.title }),
+      el("div", { class: "lw-subtitle" }, [levelChip(tier), el("span", { text: " " + note })]),
+    ]));
+  }
 
   LW.setInsets = function (ins) {
     const r = document.documentElement.style;
@@ -4283,7 +4352,8 @@
   }
 
   /**
-   * options: { lesson | lessonUrl, mode: "lesson" | "review" | "practice" | "exam" | "mix", items: [{lessonUrl, stepId}],
+   * options: { lesson | lessonUrl, mode: "lesson" | "review" | "practice" | "exam" | "mix" | "puzzle", items: [{lessonUrl, stepId}],
+   *            puzzle: {url, id, kicker, points, hintsShown, revealedBefore, solvedBefore},
    *            practice: {title, kicker, topicId, courseId, gens: [name | {gen, params}], level, count},
    *            exam: {title, kicker, courseId, chapterId, minutes, count, gens: [{gen, level, topicId, topicTitle, courseId}]}
    *                  or {url | spec, examId, title, kicker, courseId, format} for an exam from a file,
@@ -4307,6 +4377,8 @@
     S.helped = false;
     if (S.exam && S.exam.timer) clearInterval(S.exam.timer);
     S.exam = null;
+    S.puzzle = null;
+    S.hints = 0;
     S.logMistakes = !!o.logMistakes;
     LW.setTheme(o.theme || {});
     LW.setInsets(o.insets || {});
@@ -4343,6 +4415,9 @@
           el("div", { class: "lw-subtitle" }, [levelChip(level), el("span", { text: " " + count + " Aufgaben, jedes Mal neu gemischt" })]),
         ]);
         S.root.append(head);
+      } else if (S.mode === "puzzle") {
+        // puzzle: { url, id, kicker, points, hintsShown, revealedBefore, solvedBefore }
+        await startPuzzle(o.puzzle || {});
       } else if (S.mode === "exam" && o.exam && (o.exam.url || o.exam.spec)) {
         // exam from a file: { url | spec, examId, title, kicker, courseId, format, minutes }
         await startSpecExam(o.exam);

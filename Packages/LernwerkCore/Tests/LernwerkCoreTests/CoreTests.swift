@@ -396,6 +396,95 @@ final class CoreTests: XCTestCase {
         XCTAssertFalse(phone.merge([(ProgressSnapshot(state: pad, name: "iPad"), "p9")], now: now))
     }
 
+    func testPuzzlePointsHintsAndReveal() throws {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = TimeZone(identifier: "UTC")!
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        var s = LearnerState()
+        XCTAssertEqual([1, 2, 3, 4].map { PuzzleScore.base(tier: $0) }, [10, 20, 40, 80])
+        // solved straight away: full points, a second report changes nothing
+        XCTAssertEqual(s.recordPuzzle(PuzzleInfo(id: "a", solved: true, hints: 0, revealed: false, attempts: 1), tier: 3, now: now, calendar: cal), 40)
+        XCTAssertEqual(s.recordPuzzle(PuzzleInfo(id: "a", solved: true, hints: 0, revealed: false, attempts: 1), tier: 3, now: now, calendar: cal), 0)
+        // a hint in an earlier attempt still halves the points
+        s.recordPuzzle(PuzzleInfo(id: "b", solved: false, hints: 1, revealed: false, attempts: 0), tier: 2, now: now, calendar: cal)
+        XCTAssertEqual(s.recordPuzzle(PuzzleInfo(id: "b", solved: true, hints: 0, revealed: false, attempts: 2), tier: 2, now: now, calendar: cal), 10)
+        // after the solution was shown, solving brings nothing and does not count for the streak
+        s.recordPuzzle(PuzzleInfo(id: "c", solved: false, hints: 0, revealed: true, attempts: 1), tier: 4, now: now, calendar: cal)
+        XCTAssertEqual(s.recordPuzzle(PuzzleInfo(id: "c", solved: true, hints: 0, revealed: false, attempts: 1), tier: 4, now: now, calendar: cal), 0)
+        XCTAssertTrue(s.puzzles["c"]?.isSolved ?? false)
+        XCTAssertFalse(s.puzzles["c"]?.solvedOwn ?? true)
+        XCTAssertEqual(s.puzzlePoints, 50)
+        XCTAssertEqual(s.puzzlesSolved, 3)
+        // the runtime's report comes through the message bridge
+        guard case .puzzle(let info) = RuntimeMessage.parse(["type": "puzzle", "id": "d", "solved": true, "hints": 2, "revealed": false, "attempts": 3]) else {
+            return XCTFail("puzzle message not parsed")
+        }
+        XCTAssertEqual(info, PuzzleInfo(id: "d", solved: true, hints: 2, revealed: false, attempts: 3))
+    }
+
+    func testPuzzleStreakAndLevel() {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = TimeZone(identifier: "UTC")!
+        let day: TimeInterval = 86_400
+        let today = cal.startOfDay(for: Date(timeIntervalSince1970: 1_800_000_000)).addingTimeInterval(12 * 3600)
+        var s = LearnerState()
+        // three days in a row up to yesterday, a gap, then two older days
+        for (i, back) in [1, 2, 3, 5, 6].enumerated() {
+            s.recordPuzzle(PuzzleInfo(id: "p\(i)", solved: true, hints: 0, revealed: false, attempts: 1), tier: 1,
+                           now: today.addingTimeInterval(-Double(back) * day), calendar: cal)
+        }
+        // until today's puzzle is solved, yesterday's streak holds
+        XCTAssertEqual(s.puzzleStreak(now: today, calendar: cal), 3)
+        XCTAssertFalse(s.puzzleSolvedToday(now: today, calendar: cal))
+        // a puzzle solved after looking at the solution keeps no streak
+        s.recordPuzzle(PuzzleInfo(id: "seen", solved: false, hints: 0, revealed: true, attempts: 1), tier: 1, now: today, calendar: cal)
+        s.recordPuzzle(PuzzleInfo(id: "seen", solved: true, hints: 0, revealed: false, attempts: 1), tier: 1, now: today, calendar: cal)
+        XCTAssertEqual(s.puzzleStreak(now: today, calendar: cal), 3)
+        s.recordPuzzle(PuzzleInfo(id: "own", solved: true, hints: 1, revealed: false, attempts: 1), tier: 1, now: today, calendar: cal)
+        XCTAssertEqual(s.puzzleStreak(now: today, calendar: cal), 4)
+        XCTAssertEqual(s.bestPuzzleStreak(calendar: cal), 4)
+        // a missed day ends it
+        XCTAssertEqual(s.puzzleStreak(now: today.addingTimeInterval(2 * day), calendar: cal), 0)
+
+        // level steps: 50, 75, 100, ...
+        XCTAssertEqual(PuzzleLevel.of(points: 0), PuzzleLevel(level: 1, total: 0, into: 0, needed: 50))
+        XCTAssertEqual(PuzzleLevel.of(points: 49).level, 1)
+        XCTAssertEqual(PuzzleLevel.of(points: 50), PuzzleLevel(level: 2, total: 50, into: 0, needed: 75))
+        XCTAssertEqual(PuzzleLevel.of(points: 130), PuzzleLevel(level: 3, total: 130, into: 5, needed: 100))
+        XCTAssertEqual(PuzzleLevel.threshold(3), 125)
+        XCTAssertEqual(PuzzleLevel.of(points: 1_000_000).title, "Großmeister")
+    }
+
+    func testPuzzlesMergeAcrossDevices() throws {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        var phone = LearnerState()
+        var pad = LearnerState()
+        // the pad solved it first, the phone later: the pad's solve stands
+        pad.recordPuzzle(PuzzleInfo(id: "a", solved: true, hints: 1, revealed: false, attempts: 2), tier: 2, now: now)
+        phone.recordPuzzle(PuzzleInfo(id: "a", solved: true, hints: 0, revealed: false, attempts: 1), tier: 2, now: now.addingTimeInterval(60))
+        // unsolved on both: hints and a shown solution add up
+        phone.recordPuzzle(PuzzleInfo(id: "b", solved: false, hints: 2, revealed: false, attempts: 1), tier: 1, now: now)
+        pad.recordPuzzle(PuzzleInfo(id: "b", solved: false, hints: 0, revealed: true, attempts: 1), tier: 1, now: now.addingTimeInterval(5))
+        for i in 0..<2 {
+            phone.merge([(ProgressSnapshot(state: pad, name: "iPad"), "p\(i)")], now: now)
+            pad.merge([(ProgressSnapshot(state: phone, name: "iPhone"), "f\(i)")], now: now)
+        }
+        XCTAssertEqual(phone.puzzles, pad.puzzles)
+        XCTAssertEqual(phone.puzzles["a"]?.points, 10)
+        XCTAssertEqual(phone.puzzles["a"]?.solvedAt, now)
+        XCTAssertEqual(phone.puzzles["b"]?.hints, 2)
+        XCTAssertEqual(phone.puzzles["b"]?.revealed, true)
+        XCTAssertEqual(phone.puzzlePoints, 10)
+        // packed and back, and a state without puzzles still reads
+        let snap = ProgressSnapshot(state: phone, name: "iPhone", savedAt: now)
+        XCTAssertEqual(try ProgressSnapshot.unpacked(try snap.packed()), snap)
+        let old = try JSONDecoder().decode(LearnerState.self, from: Data(#"{"days":{}}"#.utf8))
+        XCTAssertTrue(old.puzzles.isEmpty)
+        // a reset clears the puzzles too
+        phone.resetProgress(now: now.addingTimeInterval(100))
+        XCTAssertTrue(phone.puzzles.isEmpty)
+    }
+
     func testResetReachesOtherDevices() throws {
         let course = Course(id: "c", title: "C", color: "#000000", symbol: "x", chapters: [Chapter(id: "k", title: "K", lessons: [LessonRef(id: "a", title: "A")])])
         let now = Date()

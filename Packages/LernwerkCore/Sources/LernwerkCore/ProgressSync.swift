@@ -3,7 +3,7 @@ import Foundation
 // Learning progress across devices, through the same private data repo as the vault bridge.
 // Every installation writes only its own file, lernwerk/fortschritt/<deviceID>.tw (encrypted like the inbox),
 // and reads the files of the others. Merging is order-free and can run any number of times:
-// lessons and cards go by the newer change, exams and mistakes are joined, and day and training
+// lessons and cards go by the newer change, puzzles by the earlier solve, exams and mistakes are joined, and day and training
 // figures are the sum of what each device learned itself (ownDays, ownPractice), so nothing counts twice.
 // A reset on one device clears all devices: files from before the newest reset are left out.
 // The Tagwerk Bridge plugin only reads inbox/ and the wiki copy, so this folder stays the app's.
@@ -54,6 +54,8 @@ public struct ProgressSnapshot: Codable, Equatable, Sendable {
     public var resolvedMistakes: [String]
     public var lastLesson: String?
     public var lastLessonAt: Date?
+    /// Puzzles; missing in files of older app versions.
+    public var puzzles: [String: PuzzleRecord]?
 
     public init(state: LearnerState, name: String, savedAt: Date? = nil) {
         device = state.deviceID
@@ -69,6 +71,7 @@ public struct ProgressSnapshot: Codable, Equatable, Sendable {
         resolvedMistakes = state.resolvedMistakes
         lastLesson = state.lastLesson
         lastLessonAt = state.lastLessonAt
+        puzzles = state.puzzles.isEmpty ? nil : state.puzzles
     }
 
     /// Compressed JSON, the plain text inside the envelope.
@@ -185,6 +188,7 @@ extension LearnerState {
             guard current else { continue }
             for (id, p) in snap.lessons { lessons[id] = lessons[id].map { LessonProgress.merged($0, p) } ?? p }
             for (id, c) in snap.cards { cards[id] = cards[id].map { ReviewCard.merged($0, c) } ?? c }
+            for (id, r) in snap.puzzles ?? [:] { puzzles[id] = puzzles[id].map { PuzzleRecord.merged($0, r) } ?? r }
             var examIDs = Set(exams.map(\.id))
             for e in snap.exams where !examIDs.contains(e.id) { exams.append(e); examIDs.insert(e.id) }
             for id in snap.resolvedMistakes { markResolved(id) }

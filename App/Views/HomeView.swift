@@ -36,6 +36,8 @@ struct HomeView: View {
                             .appearOnce(1)
                             HomeActions()
                                 .appearOnce(2)
+                            PuzzleHomeCard()
+                                .appearOnce(2)
                             VStack(alignment: .leading, spacing: 10) {
                                 SectionTitle(title: "Fächer")
                                 VStack(spacing: 10) {
@@ -88,6 +90,9 @@ struct HomeView: View {
             }
             .navigationDestination(for: PathRoute.self) { route in
                 PathView(subject: route.subject)
+            }
+            .navigationDestination(for: PuzzleRoute.self) { route in
+                PuzzleListView(route: route)
             }
             .refreshable {
                 await model.syncProgress()

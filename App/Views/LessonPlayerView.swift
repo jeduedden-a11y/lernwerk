@@ -49,6 +49,9 @@ struct LessonPlayerView: View {
     @State private var nextRound: Int?
     @State private var trainAfterFinish: PracticeTopic?
     @State private var reviewAfterFinish = false
+    /// Puzzle: points of this attempt (given at the solve), and the puzzle to open after this one.
+    @State private var puzzleGain = 0
+    @State private var puzzleAfterFinish: PuzzleRef?
     @State private var showPad = false
     /// iPhone: the vault note is written in a panel above the buttons, the lesson stays readable above it.
     @State private var notePanel = false
@@ -157,21 +160,30 @@ struct LessonPlayerView: View {
             }
         }
         .sheet(item: $finished, onDismiss: afterCompletion) { f in
-            CompletionView(session: session, result: f.result, xp: f.xp, onNote: {
-                noteAfterFinish = true
-                finished = nil
-            }, onRound: { level in
-                nextRound = level
-                finished = nil
-            }, onTrain: { topic in
-                trainAfterFinish = topic
-                finished = nil
-            }, onReview: {
-                reviewAfterFinish = true
-                finished = nil
-            })
-            .environment(model)
-            .presentationDetents([.medium, .large])
+            if session.mode == .puzzle, let puzzle = session.puzzle {
+                PuzzleCompletionView(puzzle: puzzle, info: f.result.puzzle, gained: f.xp, onNext: { next in
+                    puzzleAfterFinish = next
+                    finished = nil
+                })
+                .environment(model)
+                .presentationDetents([.medium, .large])
+            } else {
+                CompletionView(session: session, result: f.result, xp: f.xp, onNote: {
+                    noteAfterFinish = true
+                    finished = nil
+                }, onRound: { level in
+                    nextRound = level
+                    finished = nil
+                }, onTrain: { topic in
+                    trainAfterFinish = topic
+                    finished = nil
+                }, onReview: {
+                    reviewAfterFinish = true
+                    finished = nil
+                })
+                .environment(model)
+                .presentationDetents([.medium, .large])
+            }
         }
         .alert("Fehler in der Lektion", isPresented: Binding(get: { runtimeError != nil }, set: { if !$0 { runtimeError = nil } })) {
             Button("OK", role: .cancel) {}
@@ -308,6 +320,13 @@ struct LessonPlayerView: View {
                 try? await Task.sleep(nanoseconds: 550_000_000)
                 model.startPractice(course, topic, level: model.examLevel(course, topic))
             }
+        } else if let next = puzzleAfterFinish {
+            puzzleAfterFinish = nil
+            dismiss()
+            Task { @MainActor in
+                try? await Task.sleep(nanoseconds: 550_000_000)
+                model.startPuzzle(next)
+            }
         } else if reviewAfterFinish {
             // the evaluated exam stays open: every task with its solution, the table per topic on top
             reviewAfterFinish = false
@@ -331,7 +350,7 @@ struct LessonPlayerView: View {
                 .buttonStyle(.glass)
                 .buttonBorderShape(.circle)
                 .controlSize(.large)
-                .accessibilityLabel(session.mode == .exam ? "Klausur schließen" : "Lektion schließen")
+                .accessibilityLabel(session.mode == .exam ? "Klausur schließen" : session.mode == .puzzle ? "Rätsel schließen" : "Lektion schließen")
 
                 StepBars(index: stepIndex, total: stepTotal, answered: answered, tint: accent, animated: !reduceMotion)
                     .padding(.horizontal, 14)
@@ -587,6 +606,21 @@ struct LessonPlayerView: View {
                 "items": session.reviewItems.map(\.json),
                 "gens": session.picks.map(\.json),
             ] as [String: Any]
+        case .puzzle:
+            // the runtime loads the puzzle from its file; hints opened earlier are shown again, an earlier look at
+            // the solution or an earlier solve is named, so the points stay honest
+            guard let puzzle = session.puzzle else { return options }
+            let record = model.puzzleRecord(puzzle)
+            let category = model.puzzleCategory(puzzle.category)?.title
+            options["mode"] = "puzzle"
+            options["puzzle"] = [
+                "url": model.puzzleURL(puzzle), "id": puzzle.id,
+                "kicker": (["Puzzle", PuzzleScore.tierName(puzzle.tier)] + (category.map { [$0] } ?? [])).joined(separator: " · "),
+                "points": PuzzleScore.base(tier: puzzle.tier),
+                "hintsShown": record?.hints ?? 0,
+                "revealedBefore": record?.revealed ?? false,
+                "solvedBefore": record?.isSolved ?? false,
+            ] as [String: Any]
         }
         return options
     }
@@ -606,8 +640,12 @@ struct LessonPlayerView: View {
         case .feedback(let correct, let selfCheck, let invalid):
             if invalid { return }
             if correct { success += 1 } else if !selfCheck { failure += 1 }
+        case .puzzle(let info):
+            guard session.mode == .puzzle else { return }
+            puzzleGain += model.notePuzzle(info, session: session)
         case .finished(let result):
-            let xp = model.finish(session, result: result)
+            var xp = model.finish(session, result: result)
+            if session.mode == .puzzle { xp = puzzleGain }
             isFinished = true
             completed += 1
             speaker.stop()
@@ -864,6 +902,7 @@ struct CompletionView: View {
             if session.format == "tmua" || session.format == "tara" { return "Paper ausgewertet" }
             return "Klausur ausgewertet"
         case .mix: return "Tagesmix abgeschlossen"
+        case .puzzle: return "Rätsel beendet"
         }
     }
 
@@ -920,7 +959,7 @@ struct CompletionView: View {
             return "\(time)\(correct) von \(n) Aufgaben richtig. Unter den Aufgaben stehen alle Lösungen."
         case .mix:
             return "\(correct) von \(n) Aufgaben sofort gelöst. Die Wiederholungen sind neu eingeplant, die neuen Aufgaben zählen für dein Training."
-        case .lesson, .review:
+        case .lesson, .review, .puzzle:
             return "\(correct) von \(n) Aufgaben sicher gelöst. Die übrigen kommen bald in der Wiederholung."
         }
     }

@@ -1,0 +1,817 @@
+{
+  "tier": 2,
+  "puzzles": [
+    {
+      "id": "m-vorletzter-fahrgast",
+      "title": "Der vorletzte Fahrgast",
+      "tier": 2,
+      "category": "wahrscheinlichkeit",
+      "teaser": "Ein Flugzeug, ein verlorener Platz.",
+      "md": "Ein Flugzeug hat 50 Plätze, 50 Fahrgäste haben je einen festen Platz und steigen der Reihe nach ein. Fahrgast 1 hat seine Karte verloren und setzt sich auf einen zufälligen Platz. Jeder weitere setzt sich auf seinen eigenen Platz, wenn er frei ist, sonst auf einen zufälligen freien.\n\nWie groß ist die Wahrscheinlichkeit, dass **Fahrgast 49** auf seinem eigenen Platz sitzt?",
+      "answer": {
+        "type": "numeric",
+        "answer": "2/3",
+        "tolerance": 0.0005,
+        "placeholder": "Zahl oder Bruch, z. B. 3/8"
+      },
+      "hints": [
+        "Wer verdrängt wird, setzt sich zufällig. Welche Plätze können am Ende überhaupt noch frei sein, wenn Fahrgast 49 an der Reihe ist?",
+        "Betrachte nur die Plätze 1, 49 und 50. Welcher davon wird zuerst von einem »Zufallssitzer« belegt?"
+      ],
+      "solution": "Jeder, der sich zufällig setzt, wählt gleich wahrscheinlich unter den freien Plätzen. Solange niemand Platz 1, 49 oder 50 belegt, geht das Spiel weiter. Entscheidend ist, welcher der drei Plätze **zuerst** genommen wird, und alle drei sind dabei gleichberechtigt:\n\n- Platz 1 zuerst: Danach sitzen alle richtig.\n- Platz 50 zuerst: Fahrgast 49 bekommt trotzdem seinen Platz.\n- Platz 49 zuerst: Fahrgast 49 hat Pech.\n\nAlso $P=\\frac23$.",
+      "more": "Für den letzten Fahrgast bleiben nur Platz 1 und 50 im Spiel, das gibt die berühmte $\\frac12$. Allgemein bekommt Fahrgast $k$ seinen Platz mit $\\frac{n-k+1}{n-k+2}$."
+    },
+    {
+      "id": "m-alle-seiten",
+      "title": "Alle sechs Seiten",
+      "tier": 2,
+      "category": "wahrscheinlichkeit",
+      "teaser": "Sammeln, bis die Serie voll ist.",
+      "md": "Du würfelst so lange, bis jede der sechs Augenzahlen **mindestens einmal** gefallen ist. Wie viele Würfe brauchst du im Mittel?",
+      "answer": {
+        "type": "numeric",
+        "answer": 14.7,
+        "answerText": "14,7",
+        "tolerance": 0.01,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Teile die Wartezeit in Etappen: Warten auf die erste neue Zahl, dann auf die zweite neue, und so weiter.",
+        "Wenn du schon $k$ verschiedene Zahlen hast, ist ein Wurf mit Wahrscheinlichkeit $\\frac{6-k}{6}$ neu."
+      ],
+      "solution": "Hast du schon $k$ verschiedene Zahlen, ist jeder Wurf mit $\\frac{6-k}6$ neu, die Wartezeit darauf ist im Mittel $\\frac6{6-k}$. Summe über alle Etappen:\n\n$$\\frac66+\\frac65+\\frac64+\\frac63+\\frac62+\\frac61=6\\left(1+\\tfrac12+\\tfrac13+\\tfrac14+\\tfrac15+\\tfrac16\\right)=14{,}7.$$\n\nDas ist das Sammelbilderproblem: Die letzte fehlende Zahl kostet allein schon 6 Würfe im Mittel."
+    },
+    {
+      "id": "m-zwei-sechsen",
+      "title": "Zwei Sechsen hintereinander",
+      "tier": 2,
+      "category": "wahrscheinlichkeit",
+      "teaser": "Die Serie reißt immer wieder.",
+      "md": "Du würfelst so lange, bis **zweimal direkt hintereinander** eine 6 fällt. Wie viele Würfe brauchst du im Mittel?",
+      "answer": {
+        "type": "numeric",
+        "answer": 42,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Führe zwei Unbekannte ein: $E_0$ für den Start und $E_1$, wenn der letzte Wurf eine 6 war."
+      ],
+      "solution": "Sei $E_0$ die erwartete Restzahl vom Start und $E_1$ nach einer einzelnen 6.\n\n$$E_1=1+\\tfrac56E_0,\\qquad E_0=1+\\tfrac16E_1+\\tfrac56E_0.$$\n\nAus der zweiten Gleichung: $\\frac16E_0=1+\\frac16E_1$, also $E_0=6+E_1$. Einsetzen: $E_1=1+\\frac56(6+E_1)=6+\\frac56E_1$, also $E_1=36$ und $E_0=42$.",
+      "more": "Allgemein braucht man für $k$ Sechsen in Folge im Mittel $6+6^2+\\dots+6^k$ Würfe."
+    },
+    {
+      "id": "m-kopf-kopf",
+      "title": "Kopf, Kopf",
+      "tier": 2,
+      "category": "wahrscheinlichkeit",
+      "teaser": "Wie lange bis zur Doppelung?",
+      "md": "Du wirfst eine faire Münze, bis zum ersten Mal **zweimal hintereinander Kopf** fällt. Wie viele Würfe brauchst du im Mittel?",
+      "answer": {
+        "type": "numeric",
+        "answer": 6,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Unterscheide: Start oder letzter Wurf war Zahl, und letzter Wurf war Kopf."
+      ],
+      "solution": "Sei $E_0$ der Erwartungswert vom Start (oder nach Zahl), $E_1$ nach einem einzelnen Kopf.\n\n$$E_0=1+\\tfrac12E_1+\\tfrac12E_0,\\qquad E_1=1+\\tfrac12\\cdot0+\\tfrac12E_0.$$\n\nAus der ersten: $E_0=2+E_1$. Eingesetzt: $E_1=1+\\frac12(2+E_1)$, also $E_1=4$ und $E_0=6$.",
+      "more": "Auf Kopf-Zahl wartet man nur 4 Würfe im Mittel, obwohl beide Muster gleich wahrscheinlich sind. Der Grund: Ein misslungenes Kopf-Kopf (Kopf, dann Zahl) wirft dich ganz zurück, ein misslungenes Kopf-Zahl (Kopf, Kopf) nicht."
+    },
+    {
+      "id": "m-muster-wette",
+      "title": "Musterwette",
+      "tier": 2,
+      "category": "wahrscheinlichkeit",
+      "teaser": "Welche Zweierfolge kommt zuerst?",
+      "md": "Eine faire Münze wird immer wieder geworfen. Lea gewinnt, wenn zuerst **Kopf, Kopf** hintereinander erscheint, Tom, wenn zuerst **Zahl, Kopf** erscheint. Mit welcher Wahrscheinlichkeit gewinnt **Tom**?",
+      "answer": {
+        "type": "numeric",
+        "answer": "3/4",
+        "tolerance": 0.0005,
+        "placeholder": "Zahl oder Bruch, z. B. 3/8"
+      },
+      "hints": [
+        "Wann kann Lea überhaupt noch gewinnen, wenn irgendwann einmal Zahl gefallen ist?"
+      ],
+      "solution": "Sobald einmal Zahl gefallen ist, kommt vor jedem Kopf-Kopf unvermeidlich Zahl-Kopf: Der erste Kopf nach der Zahl vollendet Toms Muster. Lea gewinnt also nur, wenn die ersten beiden Würfe Kopf, Kopf sind, mit $\\frac14$.\n\nTom gewinnt mit $1-\\frac14=\\frac34$."
+    },
+    {
+      "id": "m-stab-dreieck",
+      "title": "Ein Stab, drei Teile",
+      "tier": 2,
+      "category": "wahrscheinlichkeit",
+      "teaser": "Wird es ein Dreieck?",
+      "md": "Ein Stab der Länge 1 wird an zwei zufälligen Stellen gebrochen, beide unabhängig und gleichverteilt. Wie groß ist die Wahrscheinlichkeit, dass sich aus den drei Teilen ein **Dreieck** legen lässt?",
+      "answer": {
+        "type": "numeric",
+        "answer": "1/4",
+        "tolerance": 0.0005,
+        "placeholder": "Zahl oder Bruch, z. B. 3/8"
+      },
+      "hints": [
+        "Drei Strecken bilden ein Dreieck, wenn keine länger als die Hälfte der Gesamtlänge ist.",
+        "Zeichne die beiden Bruchstellen $x$ und $y$ als Punkt im Einheitsquadrat und markiere die günstigen Punkte."
+      ],
+      "solution": "Drei Teile bilden genau dann ein Dreieck, wenn jedes kürzer als $\\frac12$ ist. Für $x<y$ heißt das $x<\\frac12$, $y-x<\\frac12$ und $y>\\frac12$. Im Dreieck $x<y$ des Einheitsquadrats (Fläche $\\frac12$) ist das ein kleineres Dreieck der Fläche $\\frac18$. Genauso für $x>y$.\n\n$$P=\\frac{2\\cdot\\frac18}{1}=\\frac14.$$"
+    },
+    {
+      "id": "m-cafe",
+      "title": "Treffen im Café",
+      "tier": 2,
+      "category": "wahrscheinlichkeit",
+      "teaser": "Jeder wartet eine Viertelstunde.",
+      "md": "Mia und Noah wollen sich zwischen 12 und 13 Uhr im Café treffen. Jeder kommt zu einer zufälligen, gleichverteilten Zeit in dieser Stunde, wartet 15 Minuten und geht dann (spätestens um 13 Uhr). Wie groß ist die Wahrscheinlichkeit, dass sie sich treffen?",
+      "answer": {
+        "type": "numeric",
+        "answer": "7/16",
+        "tolerance": 0.0005,
+        "placeholder": "Zahl oder Bruch, z. B. 3/8"
+      },
+      "hints": [
+        "Trage die beiden Ankunftszeiten als Punkt im Quadrat $[0,60]\\times[0,60]$ ein. Wo liegen die Punkte mit $|x-y|\\le15$?"
+      ],
+      "solution": "Sie treffen sich, wenn $|x-y|\\le 15$ Minuten. Im $60\\times60$-Quadrat liegen außerhalb dieses Streifens zwei rechtwinklige Dreiecke mit Katheten 45, zusammen $45^2$.\n\n$$P=1-\\frac{45^2}{60^2}=1-\\frac{9}{16}=\\frac{7}{16}.$$"
+    },
+    {
+      "id": "m-urnen-umfuellen",
+      "title": "Eine Kugel wandert",
+      "tier": 2,
+      "category": "wahrscheinlichkeit",
+      "teaser": "Zwei Urnen, ein Umweg.",
+      "md": "Urne A enthält 3 rote und 2 blaue Kugeln, Urne B 2 rote und 3 blaue. Du ziehst blind eine Kugel aus A und legst sie in B. Dann ziehst du eine Kugel aus B. Wie groß ist die Wahrscheinlichkeit, dass sie **rot** ist?",
+      "answer": {
+        "type": "numeric",
+        "answer": "13/30",
+        "tolerance": 0.0005,
+        "placeholder": "Zahl oder Bruch, z. B. 3/8"
+      },
+      "hints": [
+        "Unterscheide, welche Farbe die gewanderte Kugel hatte. Wie viele Kugeln liegen danach in B?"
+      ],
+      "solution": "Nach dem Umfüllen liegen 6 Kugeln in B.\n\n- Rote Kugel gewandert ($\\frac35$): B hat 3 rote von 6.\n- Blaue gewandert ($\\frac25$): B hat 2 rote von 6.\n\n$$P=\\tfrac35\\cdot\\tfrac36+\\tfrac25\\cdot\\tfrac26=\\tfrac{9}{30}+\\tfrac{4}{30}=\\tfrac{13}{30}.$$"
+    },
+    {
+      "id": "m-test-positiv",
+      "title": "Ein positiver Test",
+      "tier": 2,
+      "category": "wahrscheinlichkeit",
+      "teaser": "Wie viel sagt das Ergebnis wirklich?",
+      "md": "Eine seltene Krankheit hat 1 % der Bevölkerung. Ein Test erkennt Kranke in 90 % der Fälle, schlägt aber auch bei 9 % der Gesunden an. Eine zufällig getestete Person ist **positiv**.\n\nWie groß ist die Wahrscheinlichkeit, dass sie wirklich krank ist?",
+      "answer": {
+        "type": "numeric",
+        "answer": "10/109",
+        "answerText": "10/109, etwa 0,092",
+        "tolerance": 0.001,
+        "placeholder": "Zahl oder Bruch, z. B. 3/8"
+      },
+      "hints": [
+        "Stell dir 1000 getestete Personen vor. Wie viele sind krank und positiv, wie viele gesund und positiv?"
+      ],
+      "solution": "Von 1000 Personen sind 10 krank, davon 9 positiv. Von den 990 Gesunden sind 9 % positiv, also 89,1. Positiv sind zusammen 98,1.\n\n$$P(\\text{krank}\\mid\\text{positiv})=\\frac{9}{98{,}1}=\\frac{10}{109}\\approx 9{,}2\\,\\%.$$\n\nObwohl der Test gut klingt, ist nur etwa jedes elfte positive Ergebnis ein echter Fall, weil es so viel mehr Gesunde gibt."
+    },
+    {
+      "id": "m-briefe",
+      "title": "Zehn Briefe, zehn Umschläge",
+      "tier": 2,
+      "category": "wahrscheinlichkeit",
+      "teaser": "Wie viele landen richtig?",
+      "md": "Zehn Briefe werden zufällig in zehn adressierte Umschläge gesteckt, jeder Brief in einen anderen Umschlag. Wie viele Briefe landen **im Mittel** im richtigen Umschlag?",
+      "answer": {
+        "type": "numeric",
+        "answer": 1,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Du musst nicht wissen, wie die Anzahl verteilt ist. Wie wahrscheinlich landet ein einzelner Brief richtig?"
+      ],
+      "solution": "Jeder einzelne Brief landet mit $\\frac1{10}$ richtig. Der Erwartungswert einer Summe ist die Summe der Erwartungswerte, auch wenn die Ereignisse abhängig sind:\n\n$$E=10\\cdot\\frac1{10}=1.$$\n\nDas gilt für jede Anzahl von Briefen."
+    },
+    {
+      "id": "m-maximum-zweier-wuerfel",
+      "title": "Der höhere Würfel",
+      "tier": 2,
+      "category": "wahrscheinlichkeit",
+      "teaser": "Zwei Würfel, du nimmst den besseren.",
+      "md": "Du wirfst zwei faire Würfel und notierst die **größere** Augenzahl. Welchen Wert hat sie im Mittel?",
+      "answer": {
+        "type": "numeric",
+        "answer": "161/36",
+        "answerText": "161/36, etwa 4,47",
+        "tolerance": 0.001,
+        "placeholder": "Zahl oder Bruch, z. B. 3/8"
+      },
+      "hints": [
+        "Wie viele der 36 Paare haben das Maximum höchstens $k$? Daraus bekommst du, wie viele es genau $k$ haben."
+      ],
+      "solution": "Das Maximum ist höchstens $k$ in $k^2$ Fällen, also genau $k$ in $k^2-(k-1)^2=2k-1$ Fällen:\n\n$$E=\\frac{1\\cdot1+2\\cdot3+3\\cdot5+4\\cdot7+5\\cdot9+6\\cdot11}{36}=\\frac{161}{36}\\approx4{,}47.$$"
+    },
+    {
+      "id": "m-drei-gegen-zwei",
+      "title": "Drei Münzen gegen zwei",
+      "tier": 2,
+      "category": "wahrscheinlichkeit",
+      "teaser": "Eine Münze mehr, ein klarer Vorteil.",
+      "md": "Carla wirft drei faire Münzen, David zwei. Mit welcher Wahrscheinlichkeit wirft Carla **mehr** Kopf als David?",
+      "answer": {
+        "type": "numeric",
+        "answer": "1/2",
+        "tolerance": 0.0005,
+        "placeholder": "Zahl oder Bruch, z. B. 3/8"
+      },
+      "hints": [
+        "Carla hat eine Münze mehr. Kann sie gleichzeitig mehr Kopf **und** mehr Zahl haben als David? Kann sie keins von beiden haben?",
+        "Kopf und Zahl sind bei fairen Münzen vertauschbar."
+      ],
+      "solution": "Schreibe $K$ für Kopf und $Z$ für Zahl. Weil $K_C+Z_C=3$ und $K_D+Z_D=2$ ist, gilt\n\n$$K_C>K_D\\iff 3-Z_C>2-Z_D\\iff Z_C\\le Z_D.$$\n\nCarla hat also **entweder** mehr Kopf **oder** mehr Zahl als David, genau eins von beiden. Da Kopf und Zahl vertauschbar sind, sind beide Fälle gleich wahrscheinlich:\n\n$$P(\\text{mehr Kopf})=P(\\text{mehr Zahl})=\\frac12.$$\n\nDas gilt für $n+1$ gegen $n$ Münzen bei jedem $n$."
+    },
+    {
+      "id": "m-beide-seiten",
+      "title": "Beide Seiten sehen",
+      "tier": 2,
+      "category": "wahrscheinlichkeit",
+      "teaser": "Bis Kopf und Zahl gefallen sind.",
+      "md": "Du wirfst eine faire Münze so lange, bis du **beide** Seiten mindestens einmal gesehen hast. Wie viele Würfe brauchst du im Mittel?",
+      "answer": {
+        "type": "numeric",
+        "answer": 3,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Der erste Wurf ist immer neu. Wie lange wartest du danach auf die andere Seite?"
+      ],
+      "solution": "Der erste Wurf zeigt irgendeine Seite. Danach wartest du auf die andere, die jedes Mal mit $\\frac12$ kommt, im Mittel 2 Würfe. Zusammen $1+2=3$."
+    },
+    {
+      "id": "m-noch-einmal-wuerfeln",
+      "title": "Noch einmal würfeln",
+      "tier": 2,
+      "category": "wahrscheinlichkeit",
+      "teaser": "Behalten oder riskieren.",
+      "md": "Du würfelst einmal und bekommst so viele Euro, wie der Würfel zeigt. Wenn dir das Ergebnis nicht gefällt, darfst du **einmal** neu würfeln, musst dann aber das neue Ergebnis nehmen.\n\nWie viele Euro bekommst du im Mittel, wenn du optimal entscheidest?",
+      "answer": {
+        "type": "numeric",
+        "answer": 4.25,
+        "answerText": "4,25",
+        "tolerance": 0.001,
+        "unit": "€",
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Ein zweiter Wurf bringt im Mittel 3,5 €. Welche ersten Ergebnisse solltest du also behalten?"
+      ],
+      "solution": "Ein neuer Wurf ist im Mittel $3{,}5$ € wert. Also behältst du 4, 5 und 6 und würfelst bei 1, 2 und 3 neu:\n\n$$E=\\tfrac36\\cdot3{,}5+\\tfrac16(4+5+6)=1{,}75+2{,}5=4{,}25.$$",
+      "more": "Mit zwei Chancen zum Neuwürfeln steigt der Wert auf $\\frac{14}3\\approx4{,}67$ €. Das nächste Rätsel fragt danach."
+    },
+    {
+      "id": "m-drei-versuche",
+      "title": "Drei Versuche",
+      "tier": 2,
+      "category": "wahrscheinlichkeit",
+      "teaser": "Wann ist ein Ergebnis gut genug?",
+      "md": "Wie im Rätsel »Noch einmal würfeln« bekommst du so viele Euro, wie der Würfel zeigt. Diesmal darfst du aber **bis zu dreimal** würfeln und nach jedem Wurf entscheiden, ob du aufhörst. Das letzte Ergebnis zählt.\n\nWie viele Euro bekommst du bei optimaler Strategie im Mittel?",
+      "answer": {
+        "type": "numeric",
+        "answer": "14/3",
+        "answerText": "14/3, etwa 4,67",
+        "tolerance": 0.001,
+        "unit": "€",
+        "placeholder": "Zahl oder Bruch, z. B. 3/8"
+      },
+      "hints": [
+        "Rechne von hinten: Mit nur noch einem Wurf ist der Wert 3,5 €, mit zwei Würfen 4,25 €.",
+        "Nach dem ersten Wurf behältst du ein Ergebnis nur, wenn es mehr ist als der Wert der restlichen zwei Würfe."
+      ],
+      "solution": "Von hinten gerechnet: Ein letzter Wurf ist $3{,}5$ € wert, zwei Würfe $4{,}25$ €. Nach dem ersten von drei Würfen lohnt sich Aufhören nur bei mehr als $4{,}25$, also bei 5 oder 6:\n\n$$E=\\tfrac16(5+6)+\\tfrac46\\cdot4{,}25=\\tfrac{11}{6}+\\tfrac{17}{6}=\\tfrac{28}{6}=\\tfrac{14}{3}\\approx4{,}67.$$"
+    },
+    {
+      "id": "m-dienstagsjunge",
+      "title": "Ein Junge, an einem Dienstag geboren",
+      "tier": 2,
+      "category": "wahrscheinlichkeit",
+      "teaser": "Eine scheinbar nutzlose Information.",
+      "md": "Eine Familie hat zwei Kinder. Du erfährst: **Mindestens eines ist ein Junge, der an einem Dienstag geboren ist.** Jungen und Mädchen sind gleich wahrscheinlich, alle Wochentage auch, und alles ist unabhängig.\n\nWie groß ist die Wahrscheinlichkeit, dass **beide** Kinder Jungen sind?",
+      "answer": {
+        "type": "numeric",
+        "answer": "13/27",
+        "tolerance": 0.0005,
+        "placeholder": "Zahl oder Bruch, z. B. 3/8"
+      },
+      "hints": [
+        "Jedes Kind hat $2\\cdot7=14$ gleich wahrscheinliche Typen (Geschlecht, Wochentag). Zähle die Paare mit mindestens einem Dienstagsjungen.",
+        "Wie viele dieser Paare bestehen aus zwei Jungen?"
+      ],
+      "solution": "Jedes Kind ist einer von 14 Typen, ein Paar einer von $14^2=196$. Mindestens ein Dienstagsjunge: $196-13^2=27$ Paare.\n\nDavon zwei Jungen: Paare aus 7 Jungentypen mit mindestens einem Dienstag, $7^2-6^2=13$.\n\n$$P=\\frac{13}{27}.$$\n\nOhne den Dienstag wäre es $\\frac13$. Die Zusatzinformation macht es wahrscheinlicher, dass es zwei Jungen gibt, weil zwei Jungen zwei Chancen auf einen Dienstag haben."
+    },
+    {
+      "id": "m-unregelmaessiger-bus",
+      "title": "Unregelmäßiger Bus",
+      "tier": 2,
+      "category": "wahrscheinlichkeit",
+      "teaser": "Mal kurz, mal lang.",
+      "md": "Ein Bus fährt im Wechsel nach 5 und nach 15 Minuten ab, also um 0, 5, 20, 25, 40, 45 Minuten nach der vollen Stunde und so weiter. Du kommst zu einer zufälligen Zeit an die Haltestelle. Wie viele Minuten wartest du im Mittel?",
+      "answer": {
+        "type": "numeric",
+        "answer": 6.25,
+        "answerText": "6,25",
+        "tolerance": 0.01,
+        "unit": "min",
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "In welcher Lücke landest du mit welcher Wahrscheinlichkeit? Die lange Lücke ist dreimal so lang."
+      ],
+      "solution": "Ein Zyklus dauert 20 Minuten. Mit $\\frac{5}{20}=\\frac14$ landest du in einer 5-Minuten-Lücke und wartest im Mittel 2,5 Minuten, mit $\\frac34$ in einer 15-Minuten-Lücke und wartest im Mittel 7,5 Minuten:\n\n$$E=\\tfrac14\\cdot2{,}5+\\tfrac34\\cdot7{,}5=6{,}25.$$\n\nObwohl der Bus im Mittel alle 10 Minuten fährt, wartest du länger als 5 Minuten: Lange Lücken erwischt man öfter.",
+      "more": "Das nennt man Wartezeitparadox. Bei einem Bus, der völlig zufällig (Poisson) mit mittlerem Abstand 10 Minuten fährt, wartet man sogar im Mittel volle 10 Minuten."
+    },
+    {
+      "id": "m-pferde",
+      "title": "25 Pferde, keine Stoppuhr",
+      "tier": 2,
+      "category": "denksport",
+      "teaser": "Die drei schnellsten finden.",
+      "md": "Du hast 25 Pferde und willst die **drei schnellsten** finden. Eine Rennbahn fasst 5 Pferde, eine Uhr gibt es nicht: Du siehst nur die Reihenfolge im Ziel. Jedes Pferd läuft immer gleich schnell.\n\nWie viele Rennen brauchst du mindestens?",
+      "answer": {
+        "type": "numeric",
+        "answer": 7,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Lass zuerst alle Pferde in fünf Gruppen laufen. Was sagt ein sechstes Rennen der Gruppensieger?",
+        "Welche Pferde können nach dem sechsten Rennen überhaupt noch Platz 2 oder 3 belegen?"
+      ],
+      "solution": "Fünf Rennen mit je fünf Pferden ordnen jede Gruppe. Rennen 6: die fünf Gruppensieger. Der Sieger ist das schnellste Pferd überhaupt.\n\nFür Platz 2 und 3 kommen nur noch infrage: Zweiter und Dritter aus Rennen 6, die Nummern 2 und 3 aus der Gruppe des Gesamtsiegers und die Nummer 2 aus der Gruppe des Zweiten aus Rennen 6. Das sind genau fünf Pferde, also reicht **ein siebtes** Rennen.\n\nWeniger geht nicht: Fünf Rennen braucht es, damit jedes Pferd einmal läuft. Ein sechstes kann zwar den Schnellsten bestimmen, doch danach bleiben stets mehr als zwei Kandidaten für die Plätze 2 und 3."
+    },
+    {
+      "id": "m-zuendschnuere",
+      "title": "Zwei Zündschnüre",
+      "tier": 2,
+      "category": "denksport",
+      "teaser": "Ungleichmäßig, aber eine Stunde lang.",
+      "md": "Du hast zwei Zündschnüre, die jeweils genau eine Stunde lang brennen, aber **ungleichmäßig**: Die Hälfte der Länge brennt nicht unbedingt in einer halben Stunde ab. Wie misst du damit genau **45 Minuten**?",
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "md": "Schnur A an beiden Enden und B an einem Ende anzünden; wenn A abgebrannt ist, B auch am zweiten Ende anzünden.",
+            "correct": true,
+            "why": "A brennt von zwei Seiten in 30 Minuten ab. B hat dann noch 30 Minuten Brenndauer, von zwei Seiten sind es 15."
+          },
+          {
+            "md": "Beide Schnüre in der Mitte durchschneiden und eine Hälfte plus ein Viertel abbrennen.",
+            "correct": false,
+            "why": "Wegen des ungleichmäßigen Brennens sagt die Länge nichts über die Zeit."
+          },
+          {
+            "md": "Schnur A an einem Ende anzünden und bei drei Vierteln der Länge stoppen.",
+            "correct": false,
+            "why": "Auch hier fehlt der Zusammenhang zwischen Länge und Zeit."
+          },
+          {
+            "md": "Mit zwei Schnüren lässt sich das nicht messen.",
+            "correct": false
+          }
+        ]
+      },
+      "hints": [
+        "Wenn eine Schnur an beiden Enden gleichzeitig brennt, wie lange dauert es dann, egal wie ungleichmäßig sie ist?"
+      ],
+      "solution": "Brennt eine Schnur von beiden Enden, treffen sich die Flammen nach genau der halben Brenndauer, egal wo. Also:\n\n1. A an beiden Enden, B an einem Ende anzünden.\n2. Nach 30 Minuten ist A abgebrannt, B hat noch genau 30 Minuten Brenndauer übrig.\n3. Jetzt B auch am anderen Ende anzünden: Der Rest brennt in 15 Minuten ab.\n\nZusammen $30+15=45$ Minuten."
+    },
+    {
+      "id": "m-rechte-winkel",
+      "title": "Rechte Winkel auf der Uhr",
+      "tier": 2,
+      "category": "denksport",
+      "teaser": "Wie oft stehen die Zeiger senkrecht?",
+      "md": "Wie oft bilden Stunden- und Minutenzeiger in 12 Stunden (von 12:00 Uhr bis kurz vor 24:00 Uhr) einen **rechten Winkel**?",
+      "answer": {
+        "type": "numeric",
+        "answer": 22,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Der Minutenzeiger gewinnt pro Stunde $330^\\circ$ auf den Stundenzeiger. Wie oft ist der Abstand $90^\\circ$ oder $270^\\circ$?"
+      ],
+      "solution": "Relativ zum Stundenzeiger macht der Minutenzeiger in 12 Stunden 11 Runden. In jeder Runde steht er zweimal senkrecht zum Stundenzeiger (bei $90^\\circ$ und bei $270^\\circ$ Abstand). Das gibt $2\\cdot11=22$.\n\nDie naheliegende Antwort 24 (zweimal pro Stunde) übersieht, dass der Stundenzeiger mitwandert: Zwischen 2 und 4 Uhr gibt es nur drei rechte Winkel, etwa um 2:27, 3:00 und 3:33 Uhr."
+    },
+    {
+      "id": "m-hut-im-fluss",
+      "title": "Der Hut im Fluss",
+      "tier": 2,
+      "category": "denksport",
+      "teaser": "Ein Ruderer und ein verlorener Hut.",
+      "md": "Ein Ruderer fährt flussaufwärts und verliert dabei seinen Hut, der sofort mit der Strömung treibt. Nach 10 Minuten bemerkt er es, wendet sofort und rudert mit gleicher Kraft flussabwärts. Er fischt den Hut 1 km unterhalb der Stelle heraus, an der er ihn verloren hat.\n\nWie schnell fließt der Fluss?",
+      "answer": {
+        "type": "numeric",
+        "answer": 3,
+        "unit": "km/h",
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Betrachte alles vom treibenden Hut aus, also im Bezugssystem des Wassers."
+      ],
+      "solution": "Im Bezugssystem des Wassers liegt der Hut still, und der Ruderer entfernt sich 10 Minuten lang von ihm und kommt mit gleicher Kraft zurück, braucht also wieder 10 Minuten. Insgesamt treibt der Hut 20 Minuten lang.\n\nIn 20 Minuten hat er 1 km zurückgelegt, also fließt der Fluss mit $3$ km/h."
+    },
+    {
+      "id": "m-ameise-wuerfel",
+      "title": "Ameise auf dem Würfel",
+      "tier": 2,
+      "category": "denksport",
+      "teaser": "Der kürzeste Weg über die Oberfläche.",
+      "md": "Eine Ameise sitzt an einer Ecke eines Würfels mit Kantenlänge 1 und will über die Oberfläche zur **gegenüberliegenden** Ecke. Wie lang ist der kürzeste Weg?",
+      "answer": {
+        "type": "numeric",
+        "answer": 2.2360679775,
+        "answerText": "√5, etwa 2,236",
+        "tolerance": 0.001,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Klappe zwei benachbarte Seitenflächen in eine Ebene auf."
+      ],
+      "solution": "Klappt man zwei aneinandergrenzende Flächen auf, entsteht ein Rechteck $1\\times2$, und Start und Ziel liegen an gegenüberliegenden Ecken. Der kürzeste Weg ist die Diagonale:\n\n$$\\sqrt{1^2+2^2}=\\sqrt5\\approx2{,}236.$$\n\nDer Weg über eine Kante und dann die Flächendiagonale ($1+\\sqrt2\\approx2{,}414$) ist länger."
+    },
+    {
+      "id": "m-fliege-zwischen-zuegen",
+      "title": "Die Fliege zwischen zwei Zügen",
+      "tier": 2,
+      "category": "denksport",
+      "teaser": "Unendlich viele Strecken, eine einfache Summe.",
+      "md": "Zwei Züge sind 100 km voneinander entfernt und fahren auf demselben Gleis mit je 50 km/h aufeinander zu. Eine Fliege startet an der Spitze des einen Zuges, fliegt mit 75 km/h zum anderen, kehrt sofort um und pendelt so lange, bis die Züge sich treffen.\n\nWie viele Kilometer fliegt sie insgesamt?",
+      "answer": {
+        "type": "numeric",
+        "answer": 75,
+        "unit": "km",
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Wie lange dauert es, bis die Züge sich treffen?"
+      ],
+      "solution": "Die Züge nähern sich mit $100$ km/h und treffen sich nach einer Stunde. So lange fliegt die Fliege mit 75 km/h, also **75 km**.\n\nMan kann auch die unendlich vielen Teilstrecken als geometrische Reihe aufsummieren und kommt zum selben Ergebnis, nur mühsamer."
+    },
+    {
+      "id": "m-wasser-und-saft",
+      "title": "Wasser und Saft",
+      "tier": 2,
+      "category": "denksport",
+      "teaser": "Ein Löffel hin, ein Löffel zurück.",
+      "md": "Ein Glas enthält Wasser, ein zweites gleich viel Orangensaft. Du nimmst einen Löffel Saft, gibst ihn ins Wasser und rührst um. Dann nimmst du einen Löffel der Mischung und gibst ihn zurück in den Saft. Was stimmt jetzt?",
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "md": "Im Wasserglas ist genau so viel Saft wie Wasser im Saftglas.",
+            "correct": true,
+            "why": "Beide Gläser haben am Ende wieder ihr Anfangsvolumen. Was im Wasserglas an Saft fehlt, muss als Wasser im Saftglas stecken."
+          },
+          {
+            "md": "Im Wasserglas ist mehr Saft als Wasser im Saftglas.",
+            "correct": false
+          },
+          {
+            "md": "Im Saftglas ist mehr Wasser als Saft im Wasserglas.",
+            "correct": false
+          },
+          {
+            "md": "Das hängt davon ab, wie gut du umrührst.",
+            "correct": false,
+            "why": "Nicht einmal das spielt eine Rolle."
+          }
+        ]
+      },
+      "hints": [
+        "Wie viel Flüssigkeit ist am Ende in jedem Glas?"
+      ],
+      "solution": "Beide Gläser enthalten am Ende wieder ihre ursprüngliche Menge. Fehlt dem Wasserglas eine Menge $w$ Wasser, dann wurde sie durch genau so viel Saft ersetzt. Und dieses fehlende Wasser ist ins Saftglas gewandert, wo es denselben Anteil Saft verdrängt. Die Mengen sind also gleich, wie gründlich auch gerührt wurde."
+    },
+    {
+      "id": "m-rueckwaerts-uhr",
+      "title": "Die Uhr mit dem rückwärts laufenden Zeiger",
+      "tier": 2,
+      "category": "denksport",
+      "teaser": "Ein Zeiger läuft verkehrt herum.",
+      "md": "Bei einer kaputten Uhr läuft der Minutenzeiger normal, der Stundenzeiger aber mit normaler Geschwindigkeit **rückwärts**. Um 12:00 Uhr stehen beide auf der 12. Wie oft treffen sich die Zeiger in den folgenden 12 Stunden, wenn man das Treffen um 12:00 Uhr mitzählt, das um 24:00 Uhr aber nicht?",
+      "answer": {
+        "type": "numeric",
+        "answer": 13,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Wie schnell entfernen sich die Zeiger voneinander, wenn sie in entgegengesetzte Richtungen laufen?"
+      ],
+      "solution": "Der Minutenzeiger dreht $360^\\circ$ pro Stunde, der Stundenzeiger $30^\\circ$ pro Stunde in die Gegenrichtung. Ihr Abstand wächst also um $390^\\circ$ pro Stunde. Ein Treffen gibt es nach je $360^\\circ$, also alle $\\frac{12}{13}$ Stunden.\n\nIn 12 Stunden sind das $\\frac{12\\cdot390}{360}=13$ Runden, mit dem Treffen um 12:00 Uhr also **13** Treffen."
+    },
+    {
+      "id": "m-ritter-und-luegner",
+      "title": "Ehrliche und Lügner",
+      "tier": 2,
+      "category": "denksport",
+      "teaser": "Drei Aussagen, eine sichere Folgerung.",
+      "md": "Auf einer Insel sagen Ehrliche immer die Wahrheit, Lügner lügen immer. Du triffst A, B und C.\n\nA sagt: »B ist ein Lügner.«\n\nB sagt: »A und C gehören zur selben Sorte.«\n\nWas ist C?",
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "md": "C ist ein Lügner.",
+            "correct": true
+          },
+          {
+            "md": "C ist ehrlich.",
+            "correct": false
+          },
+          {
+            "md": "Das lässt sich nicht entscheiden.",
+            "correct": false,
+            "why": "Beide möglichen Fälle für A führen zum selben Ergebnis für C."
+          }
+        ]
+      },
+      "hints": [
+        "Probiere beide Fälle durch: A ist ehrlich, oder A lügt."
+      ],
+      "solution": "**Fall 1, A ehrlich:** Dann lügt B. Also gehören A und C zu verschiedenen Sorten, C lügt.\n\n**Fall 2, A lügt:** Dann ist B ehrlich. Also gehören A und C zur selben Sorte, C lügt.\n\nIn beiden Fällen ist **C ein Lügner**, auch wenn wir über A und B nichts sicher wissen."
+    },
+    {
+      "id": "m-nim-drei-haufen",
+      "title": "Drei Haufen",
+      "tier": 2,
+      "category": "strategie",
+      "teaser": "Nim mit 3, 4 und 5.",
+      "md": "Drei Haufen mit 3, 4 und 5 Steinen liegen auf dem Tisch. Abwechselnd nimmt jeder beliebig viele Steine, mindestens einen, aber nur aus **einem** Haufen. Wer den letzten Stein nimmt, gewinnt. Du beginnst. Welcher Zug gewinnt sicher?",
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "md": "2 Steine vom Haufen mit 3",
+            "correct": true,
+            "why": "Danach liegen 1, 4 und 5, und $1\\oplus4\\oplus5=0$."
+          },
+          {
+            "md": "1 Stein vom Haufen mit 5",
+            "correct": false,
+            "why": "Danach liegen 3, 4, 4. Der Gegner nimmt den Dreierhaufen ganz und spiegelt dich danach."
+          },
+          {
+            "md": "2 Steine vom Haufen mit 4",
+            "correct": false
+          },
+          {
+            "md": "Den ganzen Haufen mit 5",
+            "correct": false,
+            "why": "Danach liegen 3 und 4, der Gegner gleicht auf 3 und 3 aus."
+          }
+        ]
+      },
+      "hints": [
+        "Schreib die Haufengrößen im Zweiersystem untereinander und addiere jede Stelle ohne Übertrag (gerade oder ungerade)."
+      ],
+      "solution": "Die Gewinnregel beim Nim: Hinterlasse eine Lage, in der die Haufengrößen binär stellenweise ohne Übertrag addiert 0 ergeben (Nim-Summe 0).\n\n$3=011$, $4=100$, $5=101$, Nim-Summe $3\\oplus4\\oplus5=010=2$. Du musst einen Haufen $h$ durch $h\\oplus2$ ersetzen, und das geht nur beim Dreierhaufen: $3\\oplus2=1$. Also nimmst du **2 Steine vom Haufen mit 3**.\n\nAus Nim-Summe 0 kann der Gegner nur in eine Lage mit Nim-Summe ungleich 0 ziehen, und du stellst die 0 wieder her, bis alle Haufen leer sind."
+    },
+    {
+      "id": "m-piraten",
+      "title": "Fünf Piraten",
+      "tier": 2,
+      "category": "strategie",
+      "teaser": "Wer teilt, riskiert etwas.",
+      "md": "Fünf Piraten A, B, C, D, E (nach Rang) teilen 100 Goldstücke. Der ranghöchste schlägt eine Aufteilung vor, alle stimmen ab. Bekommt der Vorschlag **mindestens die Hälfte** der Stimmen (der Vorschlagende stimmt mit), gilt er. Sonst geht der Vorschlagende über Bord, und der nächste schlägt vor.\n\nJeder will vor allem überleben, dann möglichst viel Gold; bei gleichem Gold sieht er lieber jemanden über Bord gehen. Wie viele Goldstücke behält A?",
+      "answer": {
+        "type": "numeric",
+        "answer": 98,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Rechne von hinten. Was passiert, wenn nur noch D und E übrig sind?",
+        "Wer bekommt bei drei Piraten etwas, und wer geht leer aus? Wen kann A dann billig auf seine Seite ziehen?"
+      ],
+      "solution": "Von hinten:\n\n- **D, E:** D behält alles, seine eigene Stimme ist die Hälfte. E bekommt 0.\n- **C, D, E:** C braucht eine Stimme. E bekommt sonst 0, also reicht ihm 1. C 99, D 0, E 1.\n- **B, C, D, E:** B braucht eine weitere Stimme. D bekäme sonst 0, also gibt B ihm 1: B 99, C 0, D 1, E 0.\n- **A bis E:** A braucht zwei weitere Stimmen. C und E bekämen sonst 0, also je 1 Stück: **A 98**, B 0, C 1, D 0, E 1."
+    },
+    {
+      "id": "m-rote-karte",
+      "title": "Stopp vor der roten Karte",
+      "tier": 2,
+      "category": "strategie",
+      "teaser": "Gibt es einen günstigen Moment?",
+      "md": "Ein gemischter Stapel mit 26 roten und 26 schwarzen Karten wird Karte für Karte aufgedeckt. Irgendwann, auch ganz am Anfang, darfst du einmal »jetzt« sagen. Ist die **nächste** Karte rot, gewinnst du. Welche Gewinnwahrscheinlichkeit erreichst du mit der besten Strategie?",
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "md": "Genau $\\frac12$, egal wie man spielt.",
+            "correct": true
+          },
+          {
+            "md": "Etwas mehr als $\\frac12$: Warte, bis mehr schwarze als rote Karten aufgedeckt sind.",
+            "correct": false,
+            "why": "Es kann auch passieren, dass dieser Moment nie kommt, und das gleicht den Vorteil genau aus."
+          },
+          {
+            "md": "Etwa $\\frac23$, wenn man bis zur letzten Karte wartet.",
+            "correct": false
+          },
+          {
+            "md": "Weniger als $\\frac12$, weil man zu früh oder zu spät sagen kann.",
+            "correct": false
+          }
+        ]
+      },
+      "hints": [
+        "Wie groß ist der Anteil roter Karten im Rest des Stapels im Mittel, egal wann du stoppst?",
+        "Vergleiche »die nächste Karte« mit »die letzte Karte des Stapels«."
+      ],
+      "solution": "Wenn du »jetzt« sagst, ist die nächste Karte so wahrscheinlich rot wie die **letzte** Karte des Stapels, denn alle noch verdeckten Karten sind gleich verteilt. Die letzte Karte ist aber von deiner Strategie völlig unabhängig und mit $\\frac12$ rot.\n\nJede Strategie gewinnt also mit genau $\\frac12$. Warten bringt nichts."
+    },
+    {
+      "id": "m-bruecke",
+      "title": "Die Brücke bei Nacht",
+      "tier": 2,
+      "category": "strategie",
+      "teaser": "Eine Lampe, vier Leute.",
+      "md": "Vier Leute müssen nachts über eine Brücke, die höchstens zwei gleichzeitig trägt. Sie haben eine Lampe, die bei jeder Überquerung dabei sein muss. Die vier brauchen allein 1, 2, 5 und 10 Minuten; zu zweit gehen sie im Tempo des Langsameren.\n\nIn wie vielen Minuten schaffen es alle **mindestens**?",
+      "answer": {
+        "type": "numeric",
+        "answer": 17,
+        "unit": "min",
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Die beiden Langsamsten sollten zusammen gehen.",
+        "Wer bringt die Lampe zurück? Am besten die beiden Schnellsten."
+      ],
+      "solution": "1. 1 und 2 gehen hinüber: 2 Minuten.\n2. 1 bringt die Lampe zurück: 1 Minute.\n3. 5 und 10 gehen zusammen: 10 Minuten.\n4. 2 bringt die Lampe zurück: 2 Minuten.\n5. 1 und 2 gehen hinüber: 2 Minuten.\n\nZusammen $2+1+10+2+2=17$ Minuten. Die naheliegende Lösung, dass die 1 alle begleitet, braucht $10+1+5+1+2=19$."
+    },
+    {
+      "id": "m-zwoelf-muenzen",
+      "title": "Zwölf Münzen",
+      "tier": 2,
+      "category": "strategie",
+      "teaser": "Eine falsche, schwerer oder leichter.",
+      "md": "Unter zwölf gleich aussehenden Münzen ist genau eine falsch, sie ist **schwerer oder leichter**, du weißt nicht was. Mit einer Balkenwaage: Wie viele Wägungen brauchst du **mindestens**, um die falsche Münze sicher zu finden und zu sagen, ob sie schwerer oder leichter ist?",
+      "answer": {
+        "type": "numeric",
+        "answer": 3,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Es gibt 24 mögliche Antworten (welche Münze, schwerer oder leichter). Wie viele Ausgänge haben $k$ Wägungen?",
+        "Lege beim ersten Mal vier gegen vier."
+      ],
+      "solution": "Es gibt $12\\cdot2=24$ Möglichkeiten, $k$ Wägungen haben $3^k$ Ausgänge. Zwei Wägungen ($9$ Ausgänge) reichen nicht, drei ($27$) können reichen, und mit geschickter Wahl reichen sie auch:\n\n1. 1 bis 4 gegen 5 bis 8. Bei Gleichgewicht ist die falsche unter 9 bis 12; dann 9, 10, 11 gegen drei echte Münzen, und eine dritte Wägung klärt den Rest.\n2. Neigt sich die Waage (etwa links schwer), dann wiege 1, 2, 5 gegen 3, 6 und eine echte. Jeder der drei Ausgänge lässt höchstens drei Möglichkeiten übrig, die eine dritte Wägung trennt.\n\nAlso **3** Wägungen."
+    },
+    {
+      "id": "m-gewichte-drei",
+      "title": "Vier Gewichte",
+      "tier": 2,
+      "category": "diskret",
+      "teaser": "Beide Schalen dürfen benutzt werden.",
+      "md": "Du hast vier Gewichte mit 1 g, 3 g, 9 g und 27 g und eine Balkenwaage. Gewichte dürfen auf **beide** Schalen gelegt werden. Bis zu welchem Gewicht kannst du **jedes ganze Grammgewicht** ab 1 g abwiegen, ohne Lücke?",
+      "answer": {
+        "type": "numeric",
+        "answer": 40,
+        "unit": "g",
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Jedes Gewicht liegt links, rechts oder gar nicht. Wie viele Kombinationen gibt es?"
+      ],
+      "solution": "Jedes Gewicht hat drei Möglichkeiten: zur Ware, auf die andere Seite oder weg. Das entspricht Ziffern $-1,0,1$ im Dreiersystem, und damit lässt sich jede ganze Zahl von $-40$ bis $40$ darstellen. Bis zur Summe $1+3+9+27=40$ geht also jedes Gewicht ohne Lücke.\n\nBeispiel 20 g: $20=27-9+3-1$, also die Ware mit 9 g und 1 g auf eine Seite, 27 g und 3 g auf die andere."
+    },
+    {
+      "id": "m-gitterwege",
+      "title": "Wege durch das Gitter",
+      "tier": 2,
+      "category": "diskret",
+      "teaser": "Nur nach rechts und nach oben.",
+      "md": "Auf einem Gitter willst du von $(0,0)$ nach $(4,4)$, und zwar nur mit Schritten der Länge 1 nach rechts oder nach oben. Wie viele verschiedene Wege gibt es?",
+      "answer": {
+        "type": "numeric",
+        "answer": 70,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Jeder Weg besteht aus 8 Schritten. Wie viele davon gehen nach rechts?"
+      ],
+      "solution": "Jeder Weg hat 8 Schritte, davon 4 nach rechts. Ein Weg ist also festgelegt durch die Wahl, welche 4 der 8 Schritte nach rechts gehen:\n\n$$\\binom84=70.$$"
+    },
+    {
+      "id": "m-teiler-360",
+      "title": "Teiler von 360",
+      "tier": 2,
+      "category": "diskret",
+      "teaser": "Ohne alle aufzuschreiben.",
+      "md": "Wie viele positive Teiler hat die Zahl 360?",
+      "answer": {
+        "type": "numeric",
+        "answer": 24,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Zerlege 360 in Primfaktoren."
+      ],
+      "solution": "$360=2^3\\cdot3^2\\cdot5$. Ein Teiler wählt jeden Exponenten unabhängig: $2^0$ bis $2^3$ (4 Möglichkeiten), $3^0$ bis $3^2$ (3), $5^0$ oder $5^1$ (2). Zusammen $4\\cdot3\\cdot2=24$."
+    },
+    {
+      "id": "m-letzte-ziffer",
+      "title": "Die letzte Ziffer",
+      "tier": 2,
+      "category": "diskret",
+      "teaser": "Eine sehr große Potenz.",
+      "md": "Welche Ziffer steht am Ende der Zahl $7^{2026}$?",
+      "answer": {
+        "type": "numeric",
+        "answer": 9,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Schreib die letzten Ziffern von $7^1,7^2,7^3,7^4,7^5$ auf. Fällt dir etwas auf?"
+      ],
+      "solution": "Die Endziffern von $7^n$ wiederholen sich mit Periode 4: $7,9,3,1,7,9,\\dots$ Weil $2026=4\\cdot506+2$, endet $7^{2026}$ wie $7^2=49$ auf **9**."
+    },
+    {
+      "id": "m-rest-sieben",
+      "title": "Rest bei Division durch 7",
+      "tier": 2,
+      "category": "diskret",
+      "teaser": "Zweierpotenzen im Kreis.",
+      "md": "Welchen Rest lässt $2^{100}$ bei Division durch 7?",
+      "answer": {
+        "type": "numeric",
+        "answer": 2,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Welchen Rest lässt $2^3$ bei Division durch 7?"
+      ],
+      "solution": "$2^3=8$ lässt den Rest 1. Also lässt $2^{3k}$ den Rest 1, und $2^{100}=2^{99}\\cdot2=(2^3)^{33}\\cdot2$ lässt den Rest $1\\cdot2=2$."
+    },
+    {
+      "id": "m-zehneck-diagonalen",
+      "title": "Diagonalen im Zehneck",
+      "tier": 2,
+      "category": "diskret",
+      "teaser": "Jede Ecke mit jeder, nur nicht mit den Nachbarn.",
+      "md": "Wie viele Diagonalen hat ein konvexes Zehneck?",
+      "answer": {
+        "type": "numeric",
+        "answer": 35,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Von jeder Ecke aus gehen Diagonalen zu allen Ecken außer zu sich selbst und zu den beiden Nachbarn."
+      ],
+      "solution": "Von jeder der 10 Ecken gehen $10-3=7$ Diagonalen aus. Jede Diagonale hat zwei Enden, also\n\n$$\\frac{10\\cdot7}{2}=35.$$\n\nAllgemein hat ein $n$-Eck $\\frac{n(n-3)}2$ Diagonalen."
+    },
+    {
+      "id": "m-geschenke-tauschen",
+      "title": "Wichteln ohne eigenes Geschenk",
+      "tier": 2,
+      "category": "diskret",
+      "teaser": "Niemand bekommt sein eigenes zurück.",
+      "md": "Fünf Leute bringen je ein Geschenk mit, die Geschenke werden neu verteilt, jeder bekommt genau eins. Bei wie vielen Verteilungen bekommt **niemand** sein eigenes Geschenk?",
+      "answer": {
+        "type": "numeric",
+        "answer": 44,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Zähle mit Ein- und Ausschluss: alle Verteilungen, minus die mit mindestens einem eigenen Geschenk, und so weiter.",
+        "Für die Anzahl $D_n$ gilt auch $D_n=(n-1)(D_{n-1}+D_{n-2})$ mit $D_1=0$, $D_2=1$."
+      ],
+      "solution": "Mit $D_1=0$, $D_2=1$ und $D_n=(n-1)(D_{n-1}+D_{n-2})$:\n\n$$D_3=2(1+0)=2,\\quad D_4=3(2+1)=9,\\quad D_5=4(9+2)=44.$$\n\nMit Ein- und Ausschluss: $5!\\left(1-\\frac1{1!}+\\frac1{2!}-\\frac1{3!}+\\frac1{4!}-\\frac1{5!}\\right)=120-120+60-20+5-1=44$.",
+      "more": "Der Anteil $\\frac{D_n}{n!}$ nähert sich sehr schnell $\\frac1e\\approx0{,}368$."
+    },
+    {
+      "id": "m-treppe",
+      "title": "Eine Treppe mit zehn Stufen",
+      "tier": 2,
+      "category": "diskret",
+      "teaser": "Eine oder zwei Stufen auf einmal.",
+      "md": "Du steigst eine Treppe mit 10 Stufen hinauf und nimmst bei jedem Schritt entweder eine oder zwei Stufen. Wie viele verschiedene Arten gibt es, oben anzukommen?",
+      "answer": {
+        "type": "numeric",
+        "answer": 89,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Wie kommst du auf Stufe $n$? Entweder von Stufe $n-1$ oder von Stufe $n-2$."
+      ],
+      "solution": "Sei $W_n$ die Anzahl der Arten für $n$ Stufen. Der letzte Schritt kommt von Stufe $n-1$ oder $n-2$, also $W_n=W_{n-1}+W_{n-2}$ mit $W_1=1$, $W_2=2$:\n\n$$1,2,3,5,8,13,21,34,55,89.$$\n\nFür 10 Stufen also **89**, die Fibonacci-Zahlen."
+    },
+    {
+      "id": "m-ohne-nachbarn",
+      "title": "Keine Nachbarn",
+      "tier": 2,
+      "category": "diskret",
+      "teaser": "Teilmengen mit Abstand.",
+      "md": "Wie viele Teilmengen von $\\{1,2,\\dots,10\\}$ enthalten **keine zwei aufeinanderfolgenden** Zahlen? Die leere Menge zählt mit.",
+      "answer": {
+        "type": "numeric",
+        "answer": 144,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Sei $T_n$ die Anzahl für $\\{1,\\dots,n\\}$. Unterscheide, ob $n$ in der Teilmenge liegt oder nicht."
+      ],
+      "solution": "Liegt $n$ nicht in der Teilmenge, bleibt eine beliebige gültige Teilmenge von $\\{1,\\dots,n-1\\}$: $T_{n-1}$ Möglichkeiten. Liegt $n$ drin, darf $n-1$ nicht drin sein, also $T_{n-2}$. Damit $T_n=T_{n-1}+T_{n-2}$ mit $T_1=2$ und $T_2=3$:\n\n$$2,3,5,8,13,21,34,55,89,144.$$\n\nAlso **144**, wieder Fibonacci."
+    }
+  ]
+}

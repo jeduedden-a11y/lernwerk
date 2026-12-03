@@ -286,6 +286,8 @@ public struct LearnerState: Codable, Sendable {
     /// Ids of solved or removed mistakes, so another device does not bring them back.
     public var resolvedMistakes: [String] = []
     public var progressSync = ProgressSyncMeta()
+    /// Puzzles worked on, by puzzle id (see Puzzles.swift). Merged across devices like the lessons.
+    public var puzzles: [String: PuzzleRecord] = [:]
 
     public init() {}
 
@@ -315,6 +317,7 @@ public struct LearnerState: Codable, Sendable {
         peers = (try? c.decode([String: ProgressPeer].self, forKey: .peers)) ?? [:]
         resolvedMistakes = (try? c.decode([String].self, forKey: .resolvedMistakes)) ?? []
         progressSync = (try? c.decode(ProgressSyncMeta.self, forKey: .progressSync)) ?? ProgressSyncMeta()
+        puzzles = (try? c.decode([String: PuzzleRecord].self, forKey: .puzzles)) ?? [:]
     }
 
     // MARK: derived values

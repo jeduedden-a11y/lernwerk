@@ -410,6 +410,83 @@ def check_exams(cid: str, cdir: Path, course: dict, listed: set, widgets: set[st
             problem(f"courses/{cid}/exams/{f.name}", "steht nicht unter exams in course.json")
 
 
+PUZZLE_COUNT = [0]
+PUZZLE_ID = re.compile(r"[a-z0-9-]+")
+
+
+def check_puzzles(widgets: set[str]) -> None:
+    """The puzzle area: content/puzzles/index.json names the categories and one file per tier (1 to 4)."""
+    pdir = ROOT / "puzzles"
+    if not pdir.is_dir():
+        return
+    index = load(pdir / "index.json") if (pdir / "index.json").is_file() else None
+    if not isinstance(index, dict):
+        problem("puzzles/index.json", "fehlt oder ist kein Objekt")
+        return
+    cats = set()
+    for c in index.get("categories") or []:
+        if not isinstance(c, dict) or not c.get("id") or not c.get("title") or not c.get("symbol"):
+            problem("puzzles/index.json", f"Kategorie braucht id, title und symbol: {c!r}")
+            continue
+        if c["id"] in cats:
+            problem("puzzles/index.json", f"Kategorie {c['id']} doppelt")
+        cats.add(c["id"])
+    files = index.get("files") or []
+    if not files:
+        problem("puzzles/index.json", "files fehlt")
+    seen: dict[str, str] = {}
+    tiers = set()
+    for rel in files:
+        path = ROOT / str(rel)
+        if not str(rel).startswith("puzzles/") or not path.is_file():
+            problem("puzzles/index.json", f"Datei {rel} fehlt")
+            continue
+        data = load(path)
+        if not isinstance(data, dict):
+            continue
+        tier = data.get("tier")
+        if not isinstance(tier, int) or not 1 <= tier <= 4:
+            problem(rel, "tier muss 1 bis 4 sein")
+        elif tier in tiers:
+            problem(rel, f"Stufe {tier} gibt es schon in einer anderen Datei")
+        tiers.add(tier)
+        for i, p in enumerate(data.get("puzzles") or []):
+            pid = p.get("id") if isinstance(p, dict) else None
+            where = f"{rel} Rätsel {i + 1} ({pid})"
+            if not isinstance(pid, str) or not PUZZLE_ID.fullmatch(pid):
+                problem(where, "id fehlt oder enthält andere Zeichen als a-z, 0-9 und -")
+                continue
+            if pid in seen:
+                problem(where, f"id gibt es schon in {seen[pid]}")
+            seen[pid] = rel
+            PUZZLE_COUNT[0] += 1
+            if p.get("tier") != tier:
+                problem(where, f"tier {p.get('tier')!r} passt nicht zur Datei")
+            if p.get("category") not in cats:
+                problem(where, f"Kategorie {p.get('category')!r} steht nicht im Index")
+            for key in ("title", "md", "solution"):
+                if not isinstance(p.get(key), str) or not p[key].strip():
+                    problem(where, f"{key} fehlt")
+            hints = p.get("hints")
+            if not isinstance(hints, list) or not hints or not all(isinstance(h, str) and h.strip() for h in hints):
+                problem(where, "hints braucht mindestens einen Tipp")
+            texts = [p.get("title"), p.get("teaser"), p.get("solution"), p.get("more")] + (hints if isinstance(hints, list) else [])
+            for t in texts:
+                if isinstance(t, str):
+                    if EMOJI.search(t) and not ALLOWED_SYMBOLS.search(t):
+                        problem(where, "Emoji gefunden")
+                    if t.count("$$") % 2:
+                        problem(where, "$$ nicht geschlossen")
+            answer = p.get("answer")
+            if not isinstance(answer, dict) or answer.get("type") not in ("numeric", "choice", "multi", "truefalse"):
+                problem(where, "answer braucht type numeric, choice, multi oder truefalse")
+            else:
+                check_step(where, dict(answer, md=p.get("md", "")), widgets)
+    for f in pdir.glob("*.json"):
+        if f.name != "index.json" and f"puzzles/{f.name}" not in files:
+            problem(f"puzzles/{f.name}", "steht nicht in puzzles/index.json")
+
+
 def main() -> int:
     runtime = ROOT / "runtime"
     widget_files = sorted((runtime / "widgets").glob("*.js"))
@@ -606,12 +683,14 @@ def main() -> int:
             if cid not in placed:
                 problem("courses/index.json", f"Kurs {cid} liegt in keinem Fach")
 
+    check_puzzles(widgets)
+
     if problems:
         print(f"{len(problems)} Probleme:")
         for p in problems:
             print(" -", p)
         return 1
-    print(f"Inhalte in Ordnung: {len(index.get('courses', []))} Kurse, {lesson_count} Lektionen, {EXAM_COUNT[0]} Klausuren, {LAB_COUNT[0]} Labore, {len(widgets)} Widgets")
+    print(f"Inhalte in Ordnung: {len(index.get('courses', []))} Kurse, {lesson_count} Lektionen, {EXAM_COUNT[0]} Klausuren, {LAB_COUNT[0]} Labore, {PUZZLE_COUNT[0]} Rätsel, {len(widgets)} Widgets")
     return 0
 
 

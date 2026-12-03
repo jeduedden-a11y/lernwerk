@@ -31,6 +31,8 @@ struct ReviewView: View {
                     }
                     TrainingSection(target: $practiceTarget)
                         .appearOnce(2)
+                    PuzzleSection()
+                        .appearOnce(3)
                     LabSection(practiceTarget: $practiceTarget)
                         .appearOnce(3)
                     ExamCenterSection(examTarget: $examTarget)
@@ -52,6 +54,9 @@ struct ReviewView: View {
             }
             .background { TintBackground(tints: [Color.accentColor]) }
             .navigationTitle("Üben")
+            .navigationDestination(for: PuzzleRoute.self) { route in
+                PuzzleListView(route: route)
+            }
             .practiceLauncher($practiceTarget)
             .examLauncher($examTarget)
         }
