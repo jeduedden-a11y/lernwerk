@@ -520,6 +520,336 @@
         "Eine Zahl $N$ hat $\\lfloor\\lg N\\rfloor+1$ Ziffern."
       ],
       "solution": "$\\lg2^{100}=100\\cdot0{,}30103=30{,}103$. Also liegt $2^{100}$ zwischen $10^{30}$ und $10^{31}$ und hat $30+1=$ **31** Ziffern. Tatsächlich ist $2^{100}\\approx1{,}27\\cdot10^{30}$."
+    },
+    {
+      "id": "s-nur-gerade-wuerfe",
+      "title": "Nur gerade Würfe",
+      "tier": 3,
+      "category": "wahrscheinlichkeit",
+      "teaser": "Eine Bedingung mit Überraschung.",
+      "md": "Du würfelst so lange, bis die erste 6 fällt. Hinterher erfährst du: **Alle Würfe** waren gerade (2, 4 oder 6). Wie viele Würfe waren es unter dieser Bedingung im Mittel?",
+      "answer": {
+        "type": "numeric",
+        "answer": 1.5,
+        "answerText": "1,5",
+        "tolerance": 0.001,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Die naheliegende Antwort 3 (wie beim Warten auf eine 6 unter drei geraden Zahlen) ist falsch. Lange Folgen werden durch die Bedingung stark bestraft.",
+        "Betrachte stattdessen das Würfeln, bis die erste 1, 3, 5 **oder** 6 fällt."
+      ],
+      "solution": "Eine Folge mit $k$ Würfen erfüllt die Bedingung mit Wahrscheinlichkeit $\\left(\\frac26\\right)^{k-1}\\cdot\\frac16$. Diese Gewichte fallen wie $\\left(\\frac13\\right)^{k-1}$, die Würfelanzahl ist unter der Bedingung also geometrisch mit Erfolgswahrscheinlichkeit $\\frac23$:\n\n$$E=\\frac{1}{2/3}=\\frac32.$$\n\nAnschaulich: Man würfelt, bis eine 1, 3, 5 oder 6 fällt, das dauert im Mittel $\\frac32$ Würfe, und behält nur die Fälle, in denen dieser Wurf die 6 war. Das Behalten hängt nicht von der Länge ab."
+    },
+    {
+      "id": "s-ruin-mit-vorteil",
+      "title": "Ruin mit Vorteil",
+      "tier": 3,
+      "category": "wahrscheinlichkeit",
+      "teaser": "Ein leicht günstiges Spiel.",
+      "md": "Du hast 2 € und spielst Runden um je 1 €. Jede Runde gewinnst du mit Wahrscheinlichkeit $0{,}6$ und verlierst mit $0{,}4$. Du hörst auf, sobald du 0 € oder 5 € hast. Wie groß ist die Wahrscheinlichkeit, dass du die 5 € erreichst? Bruch oder drei Nachkommastellen.",
+      "answer": {
+        "type": "numeric",
+        "answer": "135/211",
+        "tolerance": 0.0005,
+        "placeholder": "Zahl oder Bruch, z. B. 3/8"
+      },
+      "hints": [
+        "Sei $p_k$ die Gewinnwahrscheinlichkeit mit $k$ €. Dann gilt $p_k=0{,}6\\,p_{k+1}+0{,}4\\,p_{k-1}$ mit $p_0=0$, $p_5=1$.",
+        "Die Lösung hat die Form $p_k=c\\,(1-r^k)$ mit $r=\\frac{0{,}4}{0{,}6}$."
+      ],
+      "solution": "Mit $r=\\frac{q}{p}=\\frac23$ löst $p_k=\\frac{1-r^k}{1-r^5}$ die Gleichung und erfüllt beide Ränder. Für $k=2$:\n\n$$p_2=\\frac{1-\\frac49}{1-\\frac{32}{243}}=\\frac{5/9}{211/243}=\\frac{135}{211}\\approx0{,}640.$$\n\nIm fairen Spiel wären es nur $\\frac25$."
+    },
+    {
+      "id": "s-halbkreis",
+      "title": "Alle auf einer Hälfte",
+      "tier": 3,
+      "category": "wahrscheinlichkeit",
+      "teaser": "Vier Punkte auf einem Kreis.",
+      "md": "Vier Punkte werden unabhängig und gleichverteilt auf einem Kreis gewählt. Wie groß ist die Wahrscheinlichkeit, dass alle vier auf **einem Halbkreis** liegen?",
+      "answer": {
+        "type": "numeric",
+        "answer": "1/2",
+        "tolerance": 0.0005,
+        "placeholder": "Zahl oder Bruch, z. B. 3/8"
+      },
+      "hints": [
+        "Liegen alle auf einem Halbkreis, gibt es genau einen Punkt, von dem aus im Uhrzeigersinn alle anderen innerhalb eines Halbkreises folgen."
+      ],
+      "solution": "Für einen festen Punkt $i$ ist die Wahrscheinlichkeit, dass die drei anderen im Halbkreis direkt im Uhrzeigersinn hinter ihm liegen, $\\left(\\frac12\\right)^3$. Liegen alle auf einem Halbkreis, trifft das für genau einen der vier Punkte zu, den ersten im Uhrzeigersinn. Die Ereignisse schließen sich also aus:\n\n$$P=4\\cdot\\frac18=\\frac12.$$\n\nAllgemein $\\frac{n}{2^{n-1}}$ für $n$ Punkte."
+    },
+    {
+      "id": "s-rekorde",
+      "title": "Neue Rekorde",
+      "tier": 3,
+      "category": "wahrscheinlichkeit",
+      "teaser": "Wie oft wird die Bestleistung verbessert?",
+      "md": "Zehn Läuferinnen mit verschiedenen Zeiten laufen in zufälliger Reihenfolge nacheinander. Ein **Rekord** ist jeder Lauf, der schneller ist als alle davor; der erste Lauf zählt als Rekord. Wie viele Rekorde gibt es im Mittel? Gib drei Nachkommastellen an.",
+      "answer": {
+        "type": "numeric",
+        "answer": "7381/2520",
+        "answerText": "2,929",
+        "tolerance": 0.0005,
+        "placeholder": "Zahl oder Bruch, z. B. 3/8"
+      },
+      "hints": [
+        "Wie wahrscheinlich ist es, dass der $k$-te Lauf der schnellste der ersten $k$ ist?"
+      ],
+      "solution": "Der $k$-te Lauf ist ein Rekord, wenn er der schnellste unter den ersten $k$ ist. Bei zufälliger Reihenfolge ist jeder der ersten $k$ gleich wahrscheinlich der schnellste, also mit $\\frac1k$. Mit Linearität:\n\n$$E=1+\\frac12+\\frac13+\\dots+\\frac1{10}=\\frac{7381}{2520}\\approx2{,}929.$$\n\nDie Zahl der Rekorde wächst nur wie $\\ln n$."
+    },
+    {
+      "id": "s-polya-urne",
+      "title": "Die wachsende Urne",
+      "tier": 3,
+      "category": "wahrscheinlichkeit",
+      "teaser": "Wer zieht, bekommt mehr davon.",
+      "md": "In einer Urne liegen eine rote und eine blaue Kugel. Du ziehst zehnmal: Jedes Mal ziehst du eine Kugel, legst sie zurück und legst **eine weitere Kugel derselben Farbe** dazu. Wie groß ist die Wahrscheinlichkeit, dass du **genau fünfmal** Rot gezogen hast?",
+      "answer": {
+        "type": "numeric",
+        "answer": "1/11",
+        "tolerance": 0.0005,
+        "placeholder": "Zahl oder Bruch, z. B. 3/8"
+      },
+      "hints": [
+        "Berechne die Wahrscheinlichkeit einer bestimmten Folge mit $k$ roten Zügen, etwa erst alle roten, dann alle blauen. Hängt sie von der Reihenfolge ab?"
+      ],
+      "solution": "Eine bestimmte Folge mit $k$ roten und $10-k$ blauen Zügen hat die Wahrscheinlichkeit\n\n$$\\frac{k!\\,(10-k)!}{11!},$$\n\nweil die Zähler $1\\cdot2\\cdots k$ für Rot und $1\\cdots(10-k)$ für Blau sind und die Nenner $2\\cdot3\\cdots11$, egal in welcher Reihenfolge. Mit $\\binom{10}{k}$ Folgen:\n\n$$P(k)=\\binom{10}{k}\\frac{k!\\,(10-k)!}{11!}=\\frac{1}{11}.$$\n\nJede Anzahl von 0 bis 10 ist gleich wahrscheinlich, also auch genau fünf."
+    },
+    {
+      "id": "s-muster-rennen",
+      "title": "KZK gegen KKZ",
+      "tier": 3,
+      "category": "wahrscheinlichkeit",
+      "teaser": "Welches Muster kommt zuerst?",
+      "md": "Eine faire Münze wird immer wieder geworfen. Lena gewinnt, wenn zuerst **Kopf, Zahl, Kopf** direkt hintereinander erscheint, Max, wenn zuerst **Kopf, Kopf, Zahl** erscheint. Mit welcher Wahrscheinlichkeit gewinnt **Lena**?",
+      "answer": {
+        "type": "numeric",
+        "answer": "1/3",
+        "tolerance": 0.0005,
+        "placeholder": "Zahl oder Bruch, z. B. 3/8"
+      },
+      "hints": [
+        "Sobald zwei Köpfe hintereinander gefallen sind, kann Lena nicht mehr gewinnen. Warum?",
+        "Sei $x$ Lenas Gewinnwahrscheinlichkeit nach einem einzelnen K am Ende, $y$ nach KZ."
+      ],
+      "solution": "Nach KK gewinnt Max sicher: Es folgen weitere K, bis die erste Z kommt, und dann steht KKZ da, bevor KZK möglich ist.\n\nSei $x$ Lenas Chance nach einem K, $y$ nach KZ. Vom Start bis zum ersten K ändert sich nichts.\n\n$$x=\\tfrac12\\cdot0+\\tfrac12y\\quad(\\text{K führt zu KK, Z zu KZ}),\\qquad y=\\tfrac12\\cdot1+\\tfrac12x\\quad(\\text{K gewinnt, Z beginnt von vorn}).$$\n\nDas gibt $x=\\frac13$. Lena gewinnt also nur mit $\\frac13$.",
+      "more": "Auch einzeln gesucht kommt KKZ schneller: im Mittel nach 8 Würfen, KZK erst nach 10. Das Rennen folgt aber nicht immer den Wartezeiten: ZKK und KKZ brauchen einzeln beide im Mittel 8 Würfe, trotzdem kommt ZKK mit $\\frac34$ zuerst."
+    },
+    {
+      "id": "s-zehn-koepfe",
+      "title": "Zehn Köpfe im Dunkeln",
+      "tier": 3,
+      "category": "strategie",
+      "teaser": "Zwei Häufchen ohne hinzusehen.",
+      "md": "Auf dem Tisch liegen 100 Münzen, genau 10 davon zeigen Kopf. Du hast verbundene Augen und kannst nicht ertasten, welche Seite oben liegt. Du darfst Münzen verschieben und umdrehen. Wie teilst du sie in zwei Häufchen mit **gleich vielen Köpfen**?",
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "md": "10 beliebige Münzen abtrennen und alle 10 umdrehen.",
+            "correct": true,
+            "why": "Hat das kleine Häufchen $k$ Köpfe, hat das große $10-k$, und nach dem Umdrehen hat das kleine $10-k$."
+          },
+          {
+            "md": "Zwei Häufchen zu je 50 bilden.",
+            "correct": false,
+            "why": "Die Köpfe verteilen sich dabei zufällig."
+          },
+          {
+            "md": "10 beliebige Münzen abtrennen, ohne umzudrehen.",
+            "correct": false,
+            "why": "Das klappt nur zufällig."
+          },
+          {
+            "md": "Alle 100 Münzen umdrehen und dann halbieren.",
+            "correct": false
+          }
+        ]
+      },
+      "hints": [
+        "Die Häufchen müssen nicht gleich groß sein. Wie viele Münzen könnte das kleinere haben?"
+      ],
+      "solution": "Trenne 10 beliebige Münzen ab. Liegen darunter $k$ Köpfe, enthält der große Rest $10-k$ Köpfe. Drehst du alle 10 Münzen des kleinen Häufchens um, werden aus $k$ Köpfen und $10-k$ Zahlen genau $10-k$ Köpfe. Beide Häufchen haben dann $10-k$ Köpfe, obwohl du $k$ nie kennst."
+    },
+    {
+      "id": "s-groessere-zahl",
+      "title": "Die größere Zahl",
+      "tier": 3,
+      "category": "strategie",
+      "teaser": "Mehr als raten, ohne etwas zu wissen.",
+      "md": "Jemand schreibt zwei **verschiedene** reelle Zahlen auf zwei Zettel, nach einer Regel, die du nicht kennst. Du deckst einen zufällig gewählten Zettel auf und musst sagen, ob die andere Zahl größer oder kleiner ist. Was stimmt?",
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "md": "Mit einer selbst zufällig gezogenen Schwelle kommst du bei jeder Wahl der Zahlen auf mehr als $\\frac12$.",
+            "correct": true,
+            "why": "Fällt die Schwelle zwischen die beiden Zahlen, liegst du sicher richtig, sonst mit $\\frac12$."
+          },
+          {
+            "md": "Ohne Wissen über die Zahlen ist mehr als $\\frac12$ unmöglich.",
+            "correct": false,
+            "why": "Eine zufällige Schwelle schafft es."
+          },
+          {
+            "md": "Wer immer »größer« sagt, liegt in $\\frac12$ der Fälle richtig, und das ist das Beste.",
+            "correct": false
+          },
+          {
+            "md": "Man kommt sicher auf $\\frac34$.",
+            "correct": false,
+            "why": "Der Vorteil hängt von den Zahlen ab und kann winzig sein."
+          }
+        ]
+      },
+      "hints": [
+        "Ziehe eine eigene Zufallszahl $T$, zum Beispiel aus einer Normalverteilung. Sag »die andere ist kleiner«, wenn die aufgedeckte größer als $T$ ist."
+      ],
+      "solution": "Ziehe eine Zufallszahl $T$ aus einer Verteilung mit positiver Dichte auf ganz $\\mathbb R$. Ist die aufgedeckte Zahl größer als $T$, tippe, dass die andere kleiner ist, sonst größer.\n\n- Liegt $T$ unter beiden oder über beiden Zahlen, tippst du in beiden Fällen gleich und liegst mit $\\frac12$ richtig.\n- Liegt $T$ **zwischen** den Zahlen, liegst du immer richtig.\n\nDas zweite passiert mit positiver Wahrscheinlichkeit $\\varepsilon$, also gewinnst du mit $\\frac12+\\frac\\varepsilon2>\\frac12$. Garantiert ist nur »mehr als die Hälfte«, nicht wie viel mehr."
+    },
+    {
+      "id": "s-gluehbirne",
+      "title": "Die Glühbirne im Hof",
+      "tier": 3,
+      "category": "strategie",
+      "teaser": "Ein Zähler ohne Uhr.",
+      "md": "Viele Gefangene werden einzeln in zufälliger Reihenfolge immer wieder in einen Raum geführt, jede irgendwann beliebig oft. Dort ist eine Lampe, die sie an- oder ausschalten können; sonst gibt es keine Verständigung, und keine weiß, wie oft andere schon dort waren. Sobald jemand **sicher** sagen kann, dass alle schon im Raum waren, kommen alle frei. Die Lampe ist am Anfang aus. Welche Strategie funktioniert?",
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "md": "Eine Zählerin schaltet aus und zählt mit; alle anderen schalten die Lampe genau einmal an, wenn sie aus ist.",
+            "correct": true,
+            "why": "Jedes Anschalten steht für eine neue Person; ist die Zahl $n-1$ erreicht, waren alle da."
+          },
+          {
+            "md": "Jede schaltet beim ersten Besuch an, die Lampe zeigt dann, dass alle da waren.",
+            "correct": false,
+            "why": "Nach dem ersten Anschalten ändert sich nichts mehr."
+          },
+          {
+            "md": "Jede schaltet bei jedem Besuch um.",
+            "correct": false,
+            "why": "Der Zustand sagt nichts über die Anzahl."
+          },
+          {
+            "md": "Mit nur einer Lampe ist das unmöglich.",
+            "correct": false
+          }
+        ]
+      },
+      "hints": [
+        "Eine Person sollte eine besondere Rolle bekommen."
+      ],
+      "solution": "Eine Gefangene ist die **Zählerin**. Findet sie die Lampe an, schaltet sie aus und zählt eins weiter. Jede andere schaltet die Lampe **genau einmal** an, beim ersten Besuch, bei dem sie aus ist, und rührt sie danach nie wieder an.\n\nJedes Anschalten stammt so von einer neuen Person. Hat die Zählerin bis $n-1$ gezählt, waren alle anderen da, und sie selbst ohnehin. Die Strategie ist sicher, kann aber sehr lange dauern."
+    },
+    {
+      "id": "s-damespiel-haufen",
+      "title": "Zwei Haufen und die Dame",
+      "tier": 3,
+      "category": "strategie",
+      "teaser": "Gleich viel von beiden ist erlaubt.",
+      "md": "Zwei Haufen mit 5 und 9 Steinen. Wer dran ist, nimmt entweder beliebig viele Steine aus **einem** Haufen oder **gleich viele** aus beiden, mindestens einen. Wer den letzten Stein nimmt, gewinnt. Du beginnst. Welcher Zug gewinnt sicher?",
+      "answer": {
+        "type": "choice",
+        "options": [
+          {
+            "md": "6 Steine vom Haufen mit 9",
+            "correct": true,
+            "why": "Er hinterlässt (5, 3), eine Verlustlage."
+          },
+          {
+            "md": "Je 2 Steine von beiden Haufen",
+            "correct": false,
+            "why": "(3, 7) ist eine Gewinnlage für den Gegner: Er zieht nach (3, 5)."
+          },
+          {
+            "md": "4 Steine vom Haufen mit 9",
+            "correct": false,
+            "why": "(5, 5) gewinnt der Gegner, indem er beide leert."
+          },
+          {
+            "md": "Den ganzen Haufen mit 5",
+            "correct": false,
+            "why": "Dann nimmt der Gegner alle 9."
+          }
+        ]
+      },
+      "hints": [
+        "Finde die Lagen, in denen der Ziehende verliert: $(0,0)$, $(1,2)$, dann die nächste mit Abstand 2, die nächste mit Abstand 3."
+      ],
+      "solution": "Verlustlagen für den, der dran ist, sind $(0,0),(1,2),(3,5),(4,7),(6,10),\\dots$: Jede Zahl kommt genau einmal vor, und der Abstand wächst um 1. Aus keiner kommt man in eine andere, und aus jeder anderen Lage erreicht man eine.\n\nVon $(5,9)$ aus erreicht man $(5,3)$, indem man **6 Steine vom Haufen mit 9** nimmt. Gleich viele von beiden zu nehmen hält den Abstand 4, und die Verlustlage mit Abstand 4 wäre $(6,10)$, die ist nicht erreichbar.",
+      "more": "Diese Lagen sind $(\\lfloor k\\varphi\\rfloor,\\lfloor k\\varphi^2\\rfloor)$ mit dem goldenen Schnitt $\\varphi$: Das Spiel heißt nach Willem Wythoff."
+    },
+    {
+      "id": "s-ameisen-stab",
+      "title": "Ameisen auf dem Stab",
+      "tier": 3,
+      "category": "denksport",
+      "teaser": "Zusammenstöße, die nichts ändern.",
+      "md": "Auf einem 1 m langen Stab sitzen 20 Ameisen an beliebigen Stellen, jede blickt nach links oder rechts. Alle laufen gleichzeitig mit 1 cm/s los. Treffen sich zwei, kehren beide sofort um. Am Ende fällt jede Ameise herunter.\n\nWie viele Sekunden dauert es **höchstens**, bis alle heruntergefallen sind?",
+      "answer": {
+        "type": "numeric",
+        "answer": 100,
+        "unit": "s",
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Was ändert sich, wenn man sich vorstellt, dass zwei Ameisen beim Treffen einfach aneinander vorbeilaufen?"
+      ],
+      "solution": "Kehren zwei Ameisen beim Treffen um, sieht das genauso aus, als liefen sie aneinander vorbei und tauschten nur die Namen. Für die Frage, wann der Stab leer ist, spielen die Namen keine Rolle. Also läuft jede »Bewegung« einfach geradeaus bis zum Rand, höchstens 100 cm weit.\n\nNach höchstens **100 s** sind alle unten, und so lange dauert es, wenn eine Ameise ganz am Ende sitzt und zum anderen Ende blickt."
+    },
+    {
+      "id": "s-muenze-um-muenze",
+      "title": "Münze um Münze",
+      "tier": 3,
+      "category": "denksport",
+      "teaser": "Wie oft dreht sie sich?",
+      "md": "Zwei gleich große Münzen liegen nebeneinander. Die eine liegt fest, die andere rollt ohne zu rutschen einmal ganz um sie herum, bis sie wieder an ihrem Startplatz ist. Wie viele volle Umdrehungen um ihren eigenen Mittelpunkt macht die rollende Münze?",
+      "answer": {
+        "type": "numeric",
+        "answer": 2,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Der Mittelpunkt der rollenden Münze läuft auf einem Kreis. Wie groß ist dessen Radius im Vergleich zum Münzradius?"
+      ],
+      "solution": "Der Mittelpunkt der rollenden Münze läuft auf einem Kreis mit dem **doppelten** Radius $2r$, also eine Strecke von $2\\pi\\cdot2r$. Beim Rollen ohne Rutschen dreht sich eine Münze für jede Strecke $2\\pi r$ ihres Mittelpunkts einmal:\n\n$$\\frac{4\\pi r}{2\\pi r}=2.$$\n\nDie naheliegende Antwort 1 zählt nur das Abrollen am Rand und vergisst, dass die Münze dabei auch noch einmal um die feste Münze herumgeführt wird."
+    },
+    {
+      "id": "s-kreis-teilen",
+      "title": "Punkte auf dem Kreis",
+      "tier": 3,
+      "category": "diskret",
+      "teaser": "Das Muster bricht.",
+      "md": "Auf einem Kreis liegen 6 Punkte so, dass sich nie drei Verbindungsstrecken in einem Punkt schneiden. Alle Punkte werden miteinander verbunden. In wie viele Gebiete zerfällt die Kreisscheibe?",
+      "answer": {
+        "type": "numeric",
+        "answer": 31,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Bei 1, 2, 3, 4, 5 Punkten sind es 1, 2, 4, 8, 16 Gebiete. Verlass dich nicht auf das Muster.",
+        "Jede neue Strecke und jeder innere Schnittpunkt fügen genau ein Gebiet hinzu."
+      ],
+      "solution": "Startet man mit der ganzen Scheibe, erhöht jede gezeichnete Strecke die Anzahl um 1 plus die Zahl der Schnittpunkte, die sie mit früheren Strecken hat. Insgesamt also\n\n$$1+(\\text{Strecken})+(\\text{innere Schnittpunkte})=1+\\binom62+\\binom64=1+15+15=31.$$\n\nJe vier Punkte bestimmen genau einen inneren Schnittpunkt, nämlich den der beiden Diagonalen ihres Vierecks. Das Verdoppeln $1,2,4,8,16$ endet hier, die 32 kommt nicht."
+    },
+    {
+      "id": "s-ohne-eins",
+      "title": "Keine Eins",
+      "tier": 3,
+      "category": "diskret",
+      "teaser": "Ziffern zählen mit Nullen davor.",
+      "md": "Wie viele der Zahlen von 1 bis 1000 enthalten **keine einzige Ziffer 1**?",
+      "answer": {
+        "type": "numeric",
+        "answer": 728,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Schreib die Zahlen von 0 bis 999 dreistellig mit führenden Nullen. Wie viele Möglichkeiten hat jede Stelle?"
+      ],
+      "solution": "Dreistellig mit führenden Nullen hat jede Stelle 9 erlaubte Ziffern, das gibt $9^3=729$ Zahlen von 000 bis 999 ohne 1. Davon fällt die 000 weg, und die 1000 enthält eine 1:\n\n$$729-1=728.$$"
     }
   ]
 }

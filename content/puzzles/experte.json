@@ -134,6 +134,84 @@
         "Rechne mit der Summe aller Zahlen modulo 7."
       ],
       "solution": "Person $i$ (mit $i=0,\\dots,6$) nimmt an, die Summe **aller** sieben Zahlen lasse bei Division durch 7 den Rest $i$. Sie kennt die anderen sechs Zahlen und rät die eigene so, dass das stimmt.\n\nDie tatsächliche Summe hat genau einen Rest $r$. Person $r$ rät deshalb richtig, alle anderen falsch. Es rät also **immer genau einer** richtig.\n\nDas ist optimal verteilt: Jede Person rät in genau $\\frac17$ der Fälle richtig, zusammen deckt das alle Fälle genau einmal ab."
+    },
+    {
+      "id": "x-abstand-im-quadrat",
+      "title": "Abstand im Quadrat",
+      "tier": 4,
+      "category": "wahrscheinlichkeit",
+      "teaser": "Zwei Zufallspunkte, ein Integral.",
+      "md": "Zwei Punkte werden unabhängig und gleichverteilt im Einheitsquadrat gewählt. Wie groß ist ihr Abstand im Mittel? Gib drei Nachkommastellen an.",
+      "answer": {
+        "type": "numeric",
+        "answer": 0.5214054,
+        "answerText": "0,521",
+        "tolerance": 0.001,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Die Differenzen $X=|x_1-x_2|$ und $Y=|y_1-y_2|$ sind unabhängig mit Dichte $2(1-t)$ auf $[0,1]$.",
+        "Berechne $\\int_0^1\\!\\int_0^1 4(1-s)(1-t)\\sqrt{s^2+t^2}\\,ds\\,dt$, am besten in Polarkoordinaten auf den beiden Dreiecken unter und über der Diagonale."
+      ],
+      "solution": "Die Koordinatendifferenzen $s=|x_1-x_2|$ und $t=|y_1-y_2|$ sind unabhängig mit Dichte $2(1-s)$ und $2(1-t)$. Also\n\n$$E=\\int_0^1\\!\\!\\int_0^1 4(1-s)(1-t)\\sqrt{s^2+t^2}\\,ds\\,dt.$$\n\nMit der Symmetrie in $s,t$ und Polarkoordinaten auf dem Dreieck $0\\le t\\le s\\le1$ lässt sich das Integral geschlossen ausrechnen:\n\n$$E=\\frac{2+\\sqrt2+5\\ln(1+\\sqrt2)}{15}\\approx0{,}5214.$$\n\nEine Simulation mit vielen Zufallspaaren bestätigt den Wert.",
+      "more": "Für zwei Punkte auf einer Strecke der Länge 1 ist der mittlere Abstand $\\frac13$, im Würfel etwa $0{,}6617$."
+    },
+    {
+      "id": "x-sekretaerin-hundert",
+      "title": "Hundert Bewerbungen",
+      "tier": 4,
+      "category": "strategie",
+      "teaser": "Die Kunst, rechtzeitig zuzusagen.",
+      "md": "Wie bei den vier Bewerbern, nur mit **100**: Sie stellen sich in zufälliger Reihenfolge vor, du kennst nach jedem Gespräch nur die Rangfolge unter den bisherigen und musst sofort zu- oder absagen. Du willst die beste der hundert einstellen.\n\nWie groß ist die beste erreichbare Erfolgswahrscheinlichkeit? Gib drei Nachkommastellen an.",
+      "answer": {
+        "type": "numeric",
+        "answer": 0.371,
+        "answerText": "0,371",
+        "tolerance": 0.001,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Die beste Strategie lässt die ersten $r-1$ vorbeiziehen und nimmt dann die erste, die besser ist als alle davor.",
+        "Die Erfolgswahrscheinlichkeit dieser Strategie ist $\\frac{r-1}{n}\\sum_{i=r-1}^{n-1}\\frac1i$."
+      ],
+      "solution": "Lässt man die ersten $r-1$ vorbeiziehen und nimmt dann die erste, die alle bisherigen übertrifft, gewinnt man mit\n\n$$P(r)=\\frac{r-1}{100}\\sum_{i=r-1}^{99}\\frac1i.$$\n\nDenn die Beste steht an Stelle $i+1$ mit $\\frac1{100}$, und man nimmt sie genau dann, wenn die beste der ersten $i$ unter den ersten $r-1$ liegt, mit $\\frac{r-1}{i}$. Das Maximum liegt bei $r=38$ (37 Absagen) mit\n\n$$P\\approx0{,}371.$$\n\nFür große $n$ strebt das gegen $\\frac1e\\approx0{,}368$: Man sagt etwa dem ersten Drittel ab, genauer einem Anteil von $\\frac1e$."
+    },
+    {
+      "id": "x-inselaugen",
+      "title": "Die Insel der Blauäugigen",
+      "tier": 4,
+      "category": "denksport",
+      "teaser": "Ein Satz, den alle schon wussten.",
+      "md": "Auf einer Insel leben 100 Menschen mit blauen und einige mit braunen Augen. Niemand kennt die eigene Augenfarbe, es gibt keine Spiegel, und niemand spricht darüber. Jeder sieht alle anderen. Wer sicher weiß, dass er blaue Augen hat, verlässt die Insel in der folgenden Nacht. Alle denken vollkommen logisch und wissen das voneinander.\n\nEines Tages sagt eine Besucherin vor allen: »Ich sehe hier jemanden mit blauen Augen.« In der wievielten Nacht danach verlassen die Blauäugigen die Insel?",
+      "answer": {
+        "type": "numeric",
+        "answer": 100,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Beginne mit nur einem Blauäugigen. Was weiß er nach dem Satz?",
+        "Bei zwei Blauäugigen: Was schließt jeder, wenn der andere in der ersten Nacht **nicht** geht?"
+      ],
+      "solution": "Mit $k$ Blauäugigen gehen alle in der $k$-ten Nacht. Beweis durch Induktion:\n\n- $k=1$: Er sieht keine blauen Augen, also meint die Besucherin ihn. Er geht in Nacht 1.\n- Gilt die Aussage für $k$, dann denkt bei $k+1$ jeder Blauäugige: »Wenn ich braune Augen habe, sind es $k$, und die gehen in Nacht $k$.« Gehen sie nicht, hat er selbst blaue Augen und geht in Nacht $k+1$, zusammen mit allen anderen.\n\nBei 100 Blauäugigen also in der **100.** Nacht.\n\nDas Merkwürdige: Jeder wusste vorher schon, dass es Blauäugige gibt. Neu ist, dass jetzt jeder weiß, dass jeder es weiß, dass jeder es weiß, und so weiter, hundert Stufen tief."
+    },
+    {
+      "id": "x-quersumme-hoch",
+      "title": "Dreifache Quersumme",
+      "tier": 4,
+      "category": "diskret",
+      "teaser": "Eine Zahl mit über 16 000 Stellen.",
+      "md": "Sei $A$ die Quersumme von $4444^{4444}$, $B$ die Quersumme von $A$ und $C$ die Quersumme von $B$. Wie groß ist $C$?",
+      "answer": {
+        "type": "numeric",
+        "answer": 7,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Eine Zahl und ihre Quersumme lassen bei Division durch 9 denselben Rest.",
+        "Schätze ab, wie groß $A$ und $B$ höchstens sein können."
+      ],
+      "solution": "**Größe.** $4444^{4444}<10^{4\\cdot4444}$ hat höchstens 17 776 Stellen, also $A\\le9\\cdot17\\,776<160\\,000$. Dann hat $A$ höchstens 6 Stellen, und $B\\le1+5\\cdot9=46$. Unter den Zahlen bis 46 hat $39$ die größte Quersumme, also $C\\le12$.\n\n**Rest modulo 9.** $4444\\equiv16\\equiv7$, und $7^3=343\\equiv1\\pmod 9$. Mit $4444=3\\cdot1481+1$ ist\n\n$$4444^{4444}\\equiv7^{4444}\\equiv7^1=7\\pmod9.$$\n\nQuersummen erhalten den Rest, also $C\\equiv7$. Die einzige Zahl bis 12 mit diesem Rest ist $C=7$.",
+      "more": "Die Aufgabe stammt aus der Internationalen Mathematik-Olympiade 1975."
     }
   ]
 }
