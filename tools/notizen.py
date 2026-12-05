@@ -207,8 +207,9 @@ def convert(text: str) -> tuple[str | None, list[dict]]:
     sections = merged
     out = []
     for s in sections:
-        # the course section the app writes into the hubs is about the app, not the subject
-        if not s["blocks"] or (s["title"] or "").strip().lower() == "lernwerk-kurs":
+        # the course section the app writes into the hubs is about the app, not the subject; the questions under
+        # "Abfrage" are review cards of their own, and a lesson would show their answers open
+        if not s["blocks"] or (s["title"] or "").strip().lower() in ("lernwerk-kurs", "abfrage"):
             continue
         sec = {"title": s["title"]} if s["title"] else {}
         sec["blocks"] = s["blocks"]
