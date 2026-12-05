@@ -264,7 +264,7 @@
   const CALLOUT_ICON = {
     info: "i", note: "i", tip: "?", hint: "?", important: "!", warning: "!", caution: "!", danger: "!",
     error: "!", success: "✓", check: "✓", definition: "D", satz: "S", beispiel: "B", example: "B",
-    question: "?", quote: "”", abstract: "≡", summary: "≡",
+    question: "?", quote: "”", abstract: "≡", summary: "≡", artikel: "A",
   };
 
   function inline(src, stash) {
@@ -292,6 +292,8 @@
     text = text.replace(/`([^`\n]+)`/g, (m, code) => keep("<code>" + esc(code) + "</code>"));
     text = text.replace(/(^|[^\\$])\$(?!\s)([^$\n]+?)\$(?!\d)/g, (m, pre, tex) => pre + keep(math(tex, false)));
     text = text.replace(/\\\$/g, "$");
+    // \* is a literal asterisk, as in Obsidian: reconstructed forms like \*ph₂tḗr
+    text = text.replace(/\\\*/g, () => keep("*"));
     return blocks(text, stash);
   }
 
@@ -2540,6 +2542,7 @@
   // { "type": "timeline", "md": "…", "items": [{"md": "…", "year": 1776}], "start": 1700, "end": 2000,
   //   "tolerance": 10, "explain": "…" }
   // Tap an event, then the spot on the axis. Each event counts within ± tolerance years.
+  // Years before Christ are negative (−3300 is 3300 v. Chr.); an axis that ends before year 0 counts backwards.
   const SVGNS = "http://www.w3.org/2000/svg";
   const sv = (tag, attrs, parent) => { const n = document.createElementNS(SVGNS, tag); for (const k in attrs || {}) n.setAttribute(k, attrs[k]); if (parent) parent.append(n); return n; };
   R.timeline = function (step, ctx) {
@@ -2553,13 +2556,16 @@
     const yearOf = (x) => Math.round(from + ((x - X0) / (X1 - X0)) * (to - from));
     const svg = sv("svg", { viewBox: "0 0 " + W + " " + H, class: "lw-tl-svg", role: "img", "aria-label": "Zeitstrahl von " + from + " bis " + to });
     const span = to - from;
-    const major = span > 600 ? 100 : span > 250 ? 50 : span > 120 ? 20 : span > 50 ? 10 : 5;
+    const major = span > 8000 ? 2000 : span > 4000 ? 1000 : span > 1200 ? 500 : span > 600 ? 100 : span > 250 ? 50 : span > 120 ? 20 : span > 50 ? 10 : 5;
+    const bce = to <= 0;
+    const yr = (y) => (y < 0 ? -y + " v. Chr." : String(y));
     sv("line", { x1: X0, y1: AY, x2: X1, y2: AY, class: "lw-tl-axis" }, svg);
     for (let y = Math.ceil(from / major) * major; y <= to; y += major) {
       sv("line", { x1: xOf(y), y1: AY - 4, x2: xOf(y), y2: AY + 4, class: "lw-tl-tick" }, svg);
       const t = sv("text", { x: xOf(y), y: AY + 18, class: "lw-tl-year" }, svg);
-      t.textContent = String(y);
+      t.textContent = bce ? String(-y) : y < 0 ? -y + " v." : String(y);
     }
+    if (bce) { const t = sv("text", { x: X1, y: AY - 10, class: "lw-tl-year lw-tl-era" }, svg); t.textContent = "v. Chr."; }
     const marks = sv("g", null, svg);
     const placed = new Map();
     let picked = items.length ? 0 : null;
@@ -2610,10 +2616,10 @@
         c.classList.toggle("paired", placed.has(k));
         c.classList.remove("correct", "wrong");
         const when = c.querySelector(".lw-tl-when");
-        when.textContent = placed.has(k) ? String(placed.get(k)) : "";
+        when.textContent = placed.has(k) ? yr(placed.get(k)) : "";
         if (judged || solved) {
           c.classList.add(good(it) ? "correct" : "wrong");
-          if (!good(it) && placed.has(k)) when.textContent = placed.get(k) + (placed.get(k) > it.year ? ", früher" : ", später");
+          if (!good(it) && placed.has(k)) when.textContent = yr(placed.get(k)) + (placed.get(k) > it.year ? ", früher" : ", später");
         }
       });
     }
