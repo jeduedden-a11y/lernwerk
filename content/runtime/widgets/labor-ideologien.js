@@ -11,6 +11,8 @@
  *             target    id (pick, place), [a, b] (axes), [ids] (mark)
  *             start     [x, y] where the dot to place starts (place)
  *             select    [ids] chosen at the start
+ *             thesen    true (free mode only): theses above the map; the answers give one's own place »Du« on all six
+ *                       axes and the currents nearest to it
  *     scope:  n (chosen), is_<id> (1 if chosen); right, wrong, total (mark); moved, off_x, off_y (place: distance to the
  *             true place on each axis); d (distance of the pair on the current axes), same (1 if both axes are equal)
  *     solve:  goal.solve = {select: [ids]}, {place: [x, y]} or {axes: [x, y]}
@@ -133,9 +135,15 @@
       let judgedOk = false;
       let solved = false;
       let locked = false;
+      const thesen = !task && p.thesen ? D.THESEN : null;
+      const answers = thesen ? thesen.map(() => null) : null; // +2 (stimme zu) to −2 (lehne ab), null: open or skipped
+      let ti = 0; // the thesis shown
+      let meCompare = false; // free mode with theses: a current side by side with one's own place
 
       const root = LW.el("div", { class: "lw-ik" });
       host.append(root);
+      const thesisBox = thesen ? LW.el("div", { class: "lw-ik-thesis" }) : null;
+      if (thesisBox) root.append(thesisBox);
 
       // ---------------------------------------------------------- axis pickers
       const axRow = LW.el("div", { class: "lw-ik-axes" });
@@ -283,8 +291,105 @@
           dot.style.fill = FAM[c.fam].color;
           reqs.push({ parent: gTop, x: px, y: py, text: c.short + (place.moved ? "" : " ?"), cls: "ik-label strong acc" });
         }
+        const me = mePoint();
+        if (me) {
+          obst.push(me);
+          K.svg("path", { d: "M" + f1(me.x) + "," + f1(me.y - 8.5) + "L" + f1(me.x + 8.5) + "," + f1(me.y) + "L" + f1(me.x) + "," + f1(me.y + 8.5) + "L" + f1(me.x - 8.5) + "," + f1(me.y) + "Z", class: "ik-me" }, gTop);
+          reqs.push({ parent: gTop, x: me.x, y: me.y, text: "Du", cls: "ik-label strong acc" });
+        }
         labelled.forEach((d) => reqs.push({ parent: gDots, x: d.x, y: d.y, text: d.c.short, cls: "ik-label" + (strong(d) ? " strong" : "") }));
         placeLabels(reqs, obst);
+      }
+
+      // ---------------------------------------------------------- one's own place from the theses
+      /** the mean of answer times direction on every axis; null where no thesis of the axis is answered */
+      function youPos() {
+        if (!thesen) return null;
+        const sum = {}, n = {};
+        thesen.forEach((t, i) => {
+          if (answers[i] == null) return;
+          sum[t.dim] = (sum[t.dim] || 0) + answers[i] * t.dir;
+          n[t.dim] = (n[t.dim] || 0) + 1;
+        });
+        return Object.fromEntries(D.DIMS.map((d) => [d.id, n[d.id] ? K.clamp(sum[d.id] / n[d.id], -2, 2) : null]));
+      }
+      function mePoint() {
+        const me = youPos();
+        return me && me[xd] != null && me[yd] != null ? { x: sx(me[xd]), y: sy(me[yd]) } : null;
+      }
+      const SCALE = [[2, "stimme zu"], [1, "eher ja"], [0, "neutral"], [-1, "eher nein"], [-2, "lehne ab"]];
+      function paintThesis() {
+        if (!thesisBox) return;
+        thesisBox.innerHTML = "";
+        const btn = (text, fn) => { const b = LW.el("button", { type: "button", class: "w-btn", text }); b.addEventListener("click", () => { if (!locked) fn(); }); return b; };
+        if (ti >= thesen.length) {
+          const done = answers.filter((a) => a != null).length;
+          thesisBox.append(
+            LW.el("div", { class: "lw-ik-th-head", text: "Alle " + thesen.length + " Thesen durchgegangen, " + done + " beantwortet" }),
+            LW.el("div", { class: "lw-ik-th-text plain", text: "Dein Punkt »Du« steht auf der Karte, darunter die Strömungen, die dir über alle Achsen am nächsten liegen. Wechsle die Achsen und öffne die Steckbriefe." }),
+            LW.el("div", { class: "w-btns" }, [btn("Zurück", () => { ti = thesen.length - 1; paint(); }), btn("Neu beginnen", () => { answers.fill(null); ti = 0; focus = null; meCompare = false; paint(); })]),
+          );
+          return;
+        }
+        const t = thesen[ti];
+        thesisBox.append(
+          LW.el("div", { class: "lw-ik-th-head", text: "These " + (ti + 1) + " von " + thesen.length + " · " + DIM[t.dim].name }),
+          LW.el("div", { class: "lw-ik-th-text", text: "»" + t.text + "«" }),
+        );
+        const scale = LW.el("div", { class: "lw-ik-th-scale" });
+        SCALE.forEach(([v, label]) => {
+          const on = answers[ti] === v;
+          const b = LW.el("button", { type: "button", class: "lw-km-chip" + (on ? " on" : ""), "aria-pressed": on ? "true" : "false", text: label });
+          b.addEventListener("click", () => { if (locked) return; answers[ti] = v; ti += 1; paint(); });
+          scale.append(b);
+        });
+        thesisBox.append(scale);
+        const nav = [];
+        if (ti > 0) nav.push(btn("Zurück", () => { ti -= 1; paint(); }));
+        nav.push(btn(answers[ti] == null ? "Überspringen" : "Weiter", () => { ti += 1; paint(); }));
+        thesisBox.append(LW.el("div", { class: "w-btns" }, nav));
+      }
+      function standort() {
+        const me = youPos();
+        const box = LW.el("div", { class: "lw-ik-prof" });
+        box.append(LW.el("div", { class: "lw-km-name", text: "Dein Standort" }));
+        const k = D.DIMS.filter((d) => me[d.id] != null).length;
+        if (!k) {
+          box.append(LW.el("div", { class: "lw-km-sub", text: "Beantworte die Thesen über der Karte, dann erscheint hier deine Lage auf den sechs Achsen." }));
+          return box;
+        }
+        const dims = LW.el("div", { class: "lw-ik-dims" });
+        D.DIMS.forEach((d) => {
+          const v = me[d.id];
+          dims.append(LW.el("div", { class: "lw-ik-dim" + (d.id === xd || d.id === yd ? " cur" : "") }, [
+            LW.el("span", { class: "n", text: d.name }),
+            LW.el("span", { class: "t" }, [
+              LW.el("span", { class: "lw-ik-track" }, v == null ? [] : [LW.el("i", { class: "me", style: "left:" + ((v + 2) / 4) * 100 + "%" })]),
+              LW.el("span", { class: "lw-ik-poles" }, [LW.el("span", { text: d.poles[0] }), LW.el("span", { text: d.poles[1] })]),
+            ]),
+            LW.el("span", { class: "v", text: v == null ? "–" : fmtV(Math.round(v * 10) / 10) }),
+          ]));
+        });
+        box.append(dims);
+        // the nearest currents: mean squared distance over the axes answered so far
+        const near = D.CURRENTS.map((c) => {
+          let s = 0;
+          D.DIMS.forEach((d) => { if (me[d.id] != null) s += (me[d.id] - c.pos[d.id]) ** 2; });
+          return { c, d: Math.sqrt(s / k) };
+        }).sort((a, b) => a.d - b.d).slice(0, 3);
+        box.append(LW.el("div", { class: "lw-ik-near-h", text: "Am nächsten" + (k < D.DIMS.length ? ", nach " + k + " von " + D.DIMS.length + " Achsen" : "") }));
+        const list = LW.el("div", { class: "lw-ik-near" });
+        near.forEach(({ c }) => {
+          const b = LW.el("button", { type: "button", class: "lw-ik-near-it" }, [
+            LW.el("i", { style: "background:" + FAM[c.fam].color }),
+            LW.el("span", { class: "nm", text: c.name }),
+            LW.el("span", { class: "who", text: c.who.join(", ") }),
+          ]);
+          b.addEventListener("click", () => { focus = c.id; comparing = false; compareA = null; meCompare = false; paint(); });
+          list.append(b);
+        });
+        box.append(list, LW.el("div", { class: "lw-km-src", text: "Die Thesen sind grob, und ein Ort auf sechs Achsen ist kein Etikett: Lies die Steckbriefe, oft trennt die Begründung mehr als der Abstand auf der Karte." }));
+        return box;
       }
 
       // ---------------------------------------------------------- legend, panel, readout
@@ -347,10 +452,12 @@
         const t = LW.el("table", { class: "lw-km-cmp" });
         t.append(LW.el("tr", null, [LW.el("th"), LW.el("th", { text: a.short }), LW.el("th", { text: b.short })]));
         let near = 0;
+        const val = (v) => (v == null ? "–" : fmtV(Math.round(v * 10) / 10));
         D.DIMS.forEach((d) => {
-          const diff = Math.abs(a.pos[d.id] - b.pos[d.id]);
-          if (diff <= 0.5) near += 1;
-          t.append(LW.el("tr", { class: diff >= 1 ? "diff" : "same" }, [LW.el("td", { text: d.name }), LW.el("td", { text: fmtV(a.pos[d.id]) }), LW.el("td", { text: fmtV(b.pos[d.id]) })]));
+          const va = a.pos[d.id], vb = b.pos[d.id], known = va != null && vb != null; // one's own place may miss axes
+          const diff = known ? Math.abs(va - vb) : 0;
+          if (known && diff <= 0.5) near += 1;
+          t.append(LW.el("tr", { class: known && diff >= 1 ? "diff" : "same" }, [LW.el("td", { text: d.name }), LW.el("td", { text: val(va) }), LW.el("td", { text: val(vb) })]));
         });
         box.append(LW.el("div", { class: "lw-km-name", text: "Vergleich" }), t,
           LW.el("div", { class: "lw-km-sub", text: "Nah beieinander (höchstens eine halbe Stufe) auf " + near + " von " + D.DIMS.length + " Achsen; Unterschiede ab einer Stufe sind hervorgehoben." }));
@@ -368,12 +475,23 @@
         }
         if (task === "axes" && pair.length === 2 && !focus) { panel.append(comparison(BY_ID[pair[0]], BY_ID[pair[1]])); return; }
         const c = focus ? BY_ID[focus] : null;
-        if (!c) { panel.style.display = "none"; return; }
+        const button = (text, fn, on) => { const b = LW.el("button", { type: "button", class: "w-btn" + (on ? " on" : ""), text }); b.addEventListener("click", fn); return b; };
+        const toMe = () => button("Dein Standort", () => { focus = null; comparing = false; compareA = null; meCompare = false; paint(); });
+        if (thesen && c && meCompare) {
+          panel.append(comparison({ short: "Du", pos: youPos() }, c), LW.el("div", { class: "w-btns" }, [button("Vergleich beenden", () => { meCompare = false; paint(); }), toMe()]));
+          return;
+        }
+        if (!c) {
+          if (thesen) { panel.append(standort()); return; }
+          panel.style.display = "none";
+          return;
+        }
         panel.append(profile(c, (task === "pick" || task === "mark") && !solved));
         if (!task) {
-          const b = LW.el("button", { type: "button", class: "w-btn" + (comparing ? " on" : ""), text: comparing ? "Zweite Strömung antippen" : "Vergleichen" });
-          b.addEventListener("click", () => { comparing = !comparing; compareA = comparing ? c.id : null; paint(); });
-          panel.append(LW.el("div", { class: "w-btns" }, [b]));
+          const btns = [button(comparing ? "Zweite Strömung antippen" : "Vergleichen", () => { comparing = !comparing; compareA = comparing ? c.id : null; paint(); }, comparing)];
+          if (thesen && answers.some((a) => a != null)) btns.push(button("Mit mir vergleichen", () => { meCompare = true; comparing = false; compareA = null; paint(); }));
+          if (thesen) btns.push(toMe());
+          panel.append(LW.el("div", { class: "w-btns" }, btns));
         }
       }
 
@@ -388,7 +506,12 @@
         else if (task === "mark") readout.set(LW.esc(sel.length ? sel.length + (sel.length === 1 ? " Strömung" : " Strömungen") + " markiert. Erneutes Antippen hebt die Markierung auf." : "Tippe Strömungen an, um sie zu markieren."));
         else if (task === "place") readout.set(LW.esc(place.moved ? "Gesetzt: " + DIM[xd].name + " " + fmtV(place.x) + ", " + DIM[yd].name + " " + fmtV(place.y) + "." : "Ziehe den Punkt an seinen Platz oder tippe auf die Stelle."));
         else if (task === "axes") readout.set(LW.esc(xd === yd ? "Wähle zwei verschiedene Achsen." : "Abstand von " + BY_ID[pair[0]].short + " und " + BY_ID[pair[1]].short + " auf diesen Achsen: " + K.fmt(dist(), 2) + " Stufen."));
-        else readout.set(LW.esc((shown.size ? n + " von " + D.CURRENTS.length + " Strömungen sichtbar. " : D.CURRENTS.length + " Strömungen. ") + (comparing ? "Tippe die zweite Strömung für den Vergleich an." : "Tippe eine an, um ihren Steckbrief zu sehen.")));
+        else {
+          const me = youPos();
+          const missing = me ? [xd, yd].filter((k, i) => me[k] == null && (i === 0 || yd !== xd)).map((k) => DIM[k].name) : [];
+          readout.set(LW.esc((shown.size ? n + " von " + D.CURRENTS.length + " Strömungen sichtbar. " : D.CURRENTS.length + " Strömungen. ") + (comparing ? "Tippe die zweite Strömung für den Vergleich an." : "Tippe eine an, um ihren Steckbrief zu sehen.")
+            + (missing.length ? " Dein Punkt erscheint, sobald du eine These zu " + missing.join(" und zu ") + " beantwortet hast." : "")));
+        }
       }
 
       function paint() {
@@ -396,6 +519,7 @@
         drawGrid();
         drawLines();
         drawDots();
+        paintThesis();
         paintLegend();
         paintPanel();
         paintReadout();
@@ -423,11 +547,19 @@
             const dd = Math.hypot(d.x - pt.x, d.y - pt.y);
             if (dd < 16 && (!best || dd < best.dd)) best = { d, dd };
           });
+          // one's own point (drawn on top, so it wins a tie) brings back one's own place
+          const me = mePoint();
+          if (me && Math.hypot(me.x - pt.x, me.y - pt.y) <= Math.min(16, best ? best.dd : 16)) {
+            focus = null; comparing = false; compareA = null; meCompare = false;
+            paint();
+            return;
+          }
           if (best) tap(best.d.c.id);
         });
       }
       function tap(id) {
         judged = false;
+        meCompare = false;
         if (task === "pick") sel = sel[0] === id ? [] : [id];
         else if (task === "mark") sel = sel.includes(id) ? sel.filter((x) => x !== id) : sel.concat([id]);
         focus = sel.includes(id) || !task || task === "axes" ? (task === "axes" && focus === id ? null : id) : sel.length ? sel[sel.length - 1] : null;

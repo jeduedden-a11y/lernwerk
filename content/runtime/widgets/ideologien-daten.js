@@ -5,7 +5,8 @@
  *   the core of each current at the time it arose, not of parties today; why says in one sentence why it stands there.
  *   works: [author, title, year as text, usable in the quiz (the title does not name the current)].
  *   kenn: a characteristic claim that does not name the current (quiz). from: year of origin, negative before Christ.
- * LINKS: descent (herkunft: from a to b) and famous disputes (streit: between a and b). */
+ * LINKS: descent (herkunft: from a to b) and famous disputes (streit: between a and b).
+ * THESEN: statements for placing oneself, four per axis. */
 (function () {
   "use strict";
 
@@ -352,6 +353,35 @@
     { a: "neoliberal", b: "sozialliberal", kind: "streit", text: "Hayek gegen Keynes: In den 1930er Jahren stritten sie über Krisen, Geld und Staatseingriffe." },
   ];
 
+  // theses for one's own place: four per axis, two pointing to each pole (dir +1: agreeing moves towards the second
+  // pole), in a mixed order. The place on an axis is the mean of answer times dir (answers from +2 to −2).
+  const THESEN = [
+    { dim: "wirtschaft", dir: 1, text: "Preise auf freien Märkten verteilen Güter besser, als ein Staat es planen könnte." },
+    { dim: "herrschaft", dir: -1, text: "Jeder Staat beruht auf Zwang; man sollte so viel wie möglich ohne ihn regeln." },
+    { dim: "gleichheit", dir: -1, text: "Große Unterschiede bei Einkommen und Vermögen sind ungerecht, auch wenn sie durch Leistung entstanden sind." },
+    { dim: "wandel", dir: 1, text: "Bewährte Einrichtungen und Traditionen sollte man nur behutsam verändern." },
+    { dim: "gemeinschaft", dir: -1, text: "Jeder soll leben dürfen, wie er will, solange er anderen nicht schadet." },
+    { dim: "menschenbild", dir: -1, text: "Ohne Gesetze und Strafen würden die meisten Menschen vor allem an sich denken." },
+    { dim: "wirtschaft", dir: -1, text: "Große Unternehmen, Banken und Energieversorger sollten der Allgemeinheit gehören." },
+    { dim: "herrschaft", dir: 1, text: "In einer schweren Krise sollte eine Regierung auch ohne Parlament entscheiden dürfen." },
+    { dim: "gleichheit", dir: 1, text: "Manche Menschen sind zum Führen geeignet, andere zum Folgen; eine gute Ordnung erkennt das an." },
+    { dim: "wandel", dir: -1, text: "Unsere Gesellschaftsordnung ist so ungerecht, dass sie von Grund auf umgebaut werden muss." },
+    { dim: "gemeinschaft", dir: 1, text: "Jeder hat Pflichten gegenüber seiner Gemeinschaft, die er sich nicht selbst ausgesucht hat." },
+    { dim: "menschenbild", dir: 1, text: "Mit guter Bildung und fairen Verhältnissen werden die meisten Menschen vernünftig und hilfsbereit." },
+    { dim: "wirtschaft", dir: 1, text: "Der Staat sollte sich aus der Wirtschaft so weit wie möglich heraushalten." },
+    { dim: "herrschaft", dir: -1, text: "Gegen ungerechte Gesetze ist ziviler Ungehorsam berechtigt." },
+    { dim: "gleichheit", dir: -1, text: "Eine gerechte Gesellschaft gleicht Nachteile aus, die Menschen durch ihre Herkunft haben." },
+    { dim: "wandel", dir: -1, text: "Große Fortschritte kamen meist durch Umbrüche, nicht durch kleine Reformen." },
+    { dim: "gemeinschaft", dir: -1, text: "Der Staat sollte nicht festlegen, was ein gutes Leben ist." },
+    { dim: "menschenbild", dir: -1, text: "Der Mensch ändert sich nicht; Politik muss mit seinen Schwächen rechnen." },
+    { dim: "wirtschaft", dir: -1, text: "Wohnen, Gesundheit und Bildung dürfen nicht nach den Regeln des Marktes verteilt werden." },
+    { dim: "herrschaft", dir: 1, text: "Eine starke Führung, die keine Wahlen fürchten muss, kann mehr für ein Land erreichen." },
+    { dim: "gleichheit", dir: 1, text: "Eine Gesellschaft braucht Eliten, die mehr zu sagen haben als die Übrigen." },
+    { dim: "wandel", dir: 1, text: "In vielem war die Gesellschaft früher besser geordnet; daran sollte man wieder anknüpfen." },
+    { dim: "gemeinschaft", dir: 1, text: "Das Wohl des Ganzen geht dem Wohl des Einzelnen vor." },
+    { dim: "menschenbild", dir: 1, text: "Verbrechen haben vor allem soziale Ursachen und lassen sich durch bessere Verhältnisse verringern." },
+  ];
+
   const keys = DIMS.map((d) => d.id);
   const CURRENTS = ROWS.map((r) => Object.assign({}, r, {
     pos: Object.fromEntries(keys.map((k, i) => [k, r.pos[i]])),
@@ -359,5 +389,5 @@
   }));
 
   window.LW = window.LW || {};
-  window.LW.ideologien = { DIMS, FAMS, CURRENTS, LINKS };
+  window.LW.ideologien = { DIMS, FAMS, CURRENTS, LINKS, THESEN };
 })();
