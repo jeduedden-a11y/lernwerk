@@ -6,7 +6,8 @@
  *   works: [author, title, year as text, usable in the quiz (the title does not name the current)].
  *   kenn: a characteristic claim that does not name the current (quiz). from: year of origin, negative before Christ.
  * LINKS: descent (herkunft: from a to b) and famous disputes (streit: between a and b).
- * THESEN: statements for placing oneself, four per axis. */
+ * THESEN: statements for placing oneself, four per axis of the map (dim, dir); ax and adir (default dir) give the axis of
+ *   the space of ideas (ideenraum-daten.js) a thesis also counts for; the last ones count only there. */
 (function () {
   "use strict";
 
@@ -356,30 +357,48 @@
   // theses for one's own place: four per axis, two pointing to each pole (dir +1: agreeing moves towards the second
   // pole), in a mixed order. The place on an axis is the mean of answer times dir (answers from +2 to −2).
   const THESEN = [
-    { dim: "wirtschaft", dir: 1, text: "Preise auf freien Märkten verteilen Güter besser, als ein Staat es planen könnte." },
-    { dim: "herrschaft", dir: -1, text: "Jeder Staat beruht auf Zwang; man sollte so viel wie möglich ohne ihn regeln." },
-    { dim: "gleichheit", dir: -1, text: "Große Unterschiede bei Einkommen und Vermögen sind ungerecht, auch wenn sie durch Leistung entstanden sind." },
-    { dim: "wandel", dir: 1, text: "Bewährte Einrichtungen und Traditionen sollte man nur behutsam verändern." },
-    { dim: "gemeinschaft", dir: -1, text: "Jeder soll leben dürfen, wie er will, solange er anderen nicht schadet." },
-    { dim: "menschenbild", dir: -1, text: "Ohne Gesetze und Strafen würden die meisten Menschen vor allem an sich denken." },
-    { dim: "wirtschaft", dir: -1, text: "Große Unternehmen, Banken und Energieversorger sollten der Allgemeinheit gehören." },
-    { dim: "herrschaft", dir: 1, text: "In einer schweren Krise sollte eine Regierung auch ohne Parlament entscheiden dürfen." },
-    { dim: "gleichheit", dir: 1, text: "Manche Menschen sind zum Führen geeignet, andere zum Folgen; eine gute Ordnung erkennt das an." },
-    { dim: "wandel", dir: -1, text: "Unsere Gesellschaftsordnung ist so ungerecht, dass sie von Grund auf umgebaut werden muss." },
-    { dim: "gemeinschaft", dir: 1, text: "Jeder hat Pflichten gegenüber seiner Gemeinschaft, die er sich nicht selbst ausgesucht hat." },
-    { dim: "menschenbild", dir: 1, text: "Mit guter Bildung und fairen Verhältnissen werden die meisten Menschen vernünftig und hilfsbereit." },
-    { dim: "wirtschaft", dir: 1, text: "Der Staat sollte sich aus der Wirtschaft so weit wie möglich heraushalten." },
-    { dim: "herrschaft", dir: -1, text: "Gegen ungerechte Gesetze ist ziviler Ungehorsam berechtigt." },
-    { dim: "gleichheit", dir: -1, text: "Eine gerechte Gesellschaft gleicht Nachteile aus, die Menschen durch ihre Herkunft haben." },
-    { dim: "wandel", dir: -1, text: "Große Fortschritte kamen meist durch Umbrüche, nicht durch kleine Reformen." },
-    { dim: "gemeinschaft", dir: -1, text: "Der Staat sollte nicht festlegen, was ein gutes Leben ist." },
-    { dim: "menschenbild", dir: -1, text: "Der Mensch ändert sich nicht; Politik muss mit seinen Schwächen rechnen." },
-    { dim: "wirtschaft", dir: -1, text: "Wohnen, Gesundheit und Bildung dürfen nicht nach den Regeln des Marktes verteilt werden." },
-    { dim: "herrschaft", dir: 1, text: "Eine starke Führung, die keine Wahlen fürchten muss, kann mehr für ein Land erreichen." },
-    { dim: "gleichheit", dir: 1, text: "Eine Gesellschaft braucht Eliten, die mehr zu sagen haben als die Übrigen." },
-    { dim: "wandel", dir: 1, text: "In vielem war die Gesellschaft früher besser geordnet; daran sollte man wieder anknüpfen." },
-    { dim: "gemeinschaft", dir: 1, text: "Das Wohl des Ganzen geht dem Wohl des Einzelnen vor." },
-    { dim: "menschenbild", dir: 1, text: "Verbrechen haben vor allem soziale Ursachen und lassen sich durch bessere Verhältnisse verringern." },
+    { dim: "wirtschaft", dir: 1, ax: "mkt", text: "Preise auf freien Märkten verteilen Güter besser, als ein Staat es planen könnte." },
+    { dim: "herrschaft", dir: -1, ax: "sta", text: "Jeder Staat beruht auf Zwang; man sollte so viel wie möglich ohne ihn regeln." },
+    { dim: "gleichheit", dir: -1, ax: "equ", text: "Große Unterschiede bei Einkommen und Vermögen sind ungerecht, auch wenn sie durch Leistung entstanden sind." },
+    { dim: "wandel", dir: 1, ax: "his", text: "Bewährte Einrichtungen und Traditionen sollte man nur behutsam verändern." },
+    { dim: "gemeinschaft", dir: -1, ax: "ind", text: "Jeder soll leben dürfen, wie er will, solange er anderen nicht schadet." },
+    { dim: "menschenbild", dir: -1, ax: "men", adir: 1, text: "Ohne Gesetze und Strafen würden die meisten Menschen vor allem an sich denken." },
+    { dim: "wirtschaft", dir: -1, ax: "own", text: "Große Unternehmen, Banken und Energieversorger sollten der Allgemeinheit gehören." },
+    { dim: "herrschaft", dir: 1, ax: "plu", text: "In einer schweren Krise sollte eine Regierung auch ohne Parlament entscheiden dürfen." },
+    { dim: "gleichheit", dir: 1, ax: "equ", text: "Manche Menschen sind zum Führen geeignet, andere zum Folgen; eine gute Ordnung erkennt das an." },
+    { dim: "wandel", dir: -1, ax: "his", text: "Unsere Gesellschaftsordnung ist so ungerecht, dass sie von Grund auf umgebaut werden muss." },
+    { dim: "gemeinschaft", dir: 1, ax: "ind", text: "Jeder hat Pflichten gegenüber seiner Gemeinschaft, die er sich nicht selbst ausgesucht hat." },
+    { dim: "menschenbild", dir: 1, ax: "men", adir: -1, text: "Mit guter Bildung und fairen Verhältnissen werden die meisten Menschen vernünftig und hilfsbereit." },
+    { dim: "wirtschaft", dir: 1, ax: "mkt", text: "Der Staat sollte sich aus der Wirtschaft so weit wie möglich heraushalten." },
+    { dim: "herrschaft", dir: -1, ax: "sta", text: "Gegen ungerechte Gesetze ist ziviler Ungehorsam berechtigt." },
+    { dim: "gleichheit", dir: -1, ax: "equ", text: "Eine gerechte Gesellschaft gleicht Nachteile aus, die Menschen durch ihre Herkunft haben." },
+    { dim: "wandel", dir: -1, ax: "his", text: "Große Fortschritte kamen meist durch Umbrüche, nicht durch kleine Reformen." },
+    { dim: "gemeinschaft", dir: -1, ax: "ind", text: "Der Staat sollte nicht festlegen, was ein gutes Leben ist." },
+    { dim: "menschenbild", dir: -1, ax: "men", adir: 1, text: "Der Mensch ändert sich nicht; Politik muss mit seinen Schwächen rechnen." },
+    { dim: "wirtschaft", dir: -1, ax: "mkt", text: "Wohnen, Gesundheit und Bildung dürfen nicht nach den Regeln des Marktes verteilt werden." },
+    { dim: "herrschaft", dir: 1, ax: "plu", text: "Eine starke Führung, die keine Wahlen fürchten muss, kann mehr für ein Land erreichen." },
+    { dim: "gleichheit", dir: 1, ax: "equ", text: "Eine Gesellschaft braucht Eliten, die mehr zu sagen haben als die Übrigen." },
+    { dim: "wandel", dir: 1, ax: "his", text: "In vielem war die Gesellschaft früher besser geordnet; daran sollte man wieder anknüpfen." },
+    { dim: "gemeinschaft", dir: 1, ax: "ind", text: "Das Wohl des Ganzen geht dem Wohl des Einzelnen vor." },
+    { dim: "menschenbild", dir: 1, ax: "men", adir: -1, text: "Verbrechen haben vor allem soziale Ursachen und lassen sich durch bessere Verhältnisse verringern." },
+    // only for the space of ideas: the axes the six dimensions of the map do not cover
+    { ax: "own", dir: 1, text: "Privateigentum an Land und Unternehmen ist eine Grundlage der Freiheit." },
+    { ax: "eth", dir: 1, text: "Für ein wirklich großes Ziel darf man auch die Rechte Einzelner verletzen." },
+    { ax: "gen", dir: -1, text: "Frauen und Männer sollten Erwerbsarbeit und Familienarbeit gleich verteilen." },
+    { ax: "bel", dir: -1, text: "Wer hier lebt, die Gesetze achtet und die Sprache lernt, gehört dazu, gleich woher er stammt." },
+    { ax: "sol", dir: 1, text: "Zuerst muss ein Staat für die eigenen Leute sorgen, dann für den Rest der Welt." },
+    { ax: "nat", dir: -1, text: "Wirtschaftswachstum muss enden, wo es die natürlichen Lebensgrundlagen zerstört." },
+    { ax: "wor", dir: 1, text: "Eine Gesellschaft ohne gemeinsamen Glauben verliert ihren Halt." },
+    { ax: "vio", dir: -1, text: "Gewalt ist in der Politik immer ein Zeichen des Scheiterns." },
+    { ax: "sta", dir: 1, text: "Der Staat sollte viele Bereiche des Lebens regeln, damit Ordnung und Sicherheit herrschen." },
+    { ax: "plu", dir: -1, text: "Opposition, freie Presse und Wahlen mit echter Auswahl sind wichtiger als eine Regierung, die schnell handeln kann." },
+    { ax: "eth", dir: -1, text: "Folter ist auch dann falsch, wenn sie einen Anschlag verhindern könnte." },
+    { ax: "gen", dir: 1, text: "Männer und Frauen haben von Natur aus verschiedene Aufgaben in Familie und Gesellschaft." },
+    { ax: "bel", dir: 1, text: "Zu einem Volk gehört man durch Abstammung, nicht durch einen Pass." },
+    { ax: "sol", dir: -1, text: "Das Leben eines Menschen am anderen Ende der Welt zählt so viel wie das meines Nachbarn." },
+    { ax: "nat", dir: 1, text: "Mit Technik und Wachstum wird die Menschheit auch ihre Umweltprobleme lösen." },
+    { ax: "wor", dir: -1, text: "Gesetze sollten sich nur auf Gründe stützen, die man ohne religiösen Glauben nachvollziehen kann." },
+    { ax: "vio", dir: 1, text: "Ein Volk, das nicht mehr kämpfen will, geht unter." },
   ];
 
   const keys = DIMS.map((d) => d.id);

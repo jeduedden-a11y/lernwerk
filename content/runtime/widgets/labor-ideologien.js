@@ -13,6 +13,9 @@
  *             select    [ids] chosen at the start
  *             thesen    true (free mode only): theses above the map; the answers give one's own place »Du« on all six
  *                       axes and the currents nearest to it
+ *             raum      true (free mode only): a switch between this map and the space of ideas (labor-ideenraum.js,
+ *                       15 axes); the map asks the theses with a map axis (dim), the space all theses with an axis of
+ *                       the space (ax); an answer counts in both, and in the space it sets one's own star
  *     scope:  n (chosen), is_<id> (1 if chosen); right, wrong, total (mark); moved, off_x, off_y (place: distance to the
  *             true place on each axis); d (distance of the pair on the current axes), same (1 if both axes are equal)
  *     solve:  goal.solve = {select: [ids]}, {place: [x, y]} or {axes: [x, y]}
@@ -137,11 +140,34 @@
       let locked = false;
       const thesen = !task && p.thesen ? D.THESEN : null;
       const answers = thesen ? thesen.map(() => null) : null; // +2 (stimme zu) to −2 (lehne ab), null: open or skipped
-      let ti = 0; // the thesis shown
+      let ti = 0; // the thesis shown, counted in the list of the current mode
       let meCompare = false; // free mode with theses: a current side by side with one's own place
+      // the space of ideas next to the map: switched on with raum, built at the first switch
+      const RAUM = LW.ideenraum && LW.ideenraumView ? LW.ideenraum : null;
+      const RAX = RAUM ? Object.fromEntries(RAUM.AXES.map((a) => [a.id, a])) : {};
+      const raumOk = !task && !!p.raum && !!RAUM;
+      let mode = "karte";
+      let raumView = null;
+      /** the theses of the current mode as indexes into thesen */
+      const list = () => (thesen ? thesen.map((_, i) => i).filter((i) => (mode === "raum" ? RAX[thesen[i].ax] : DIM[thesen[i].dim])) : []);
 
       const root = LW.el("div", { class: "lw-ik" });
       host.append(root);
+      let modeSeg = null;
+      if (raumOk) {
+        const row = LW.el("div", { class: "lw-ir-mode" });
+        root.append(row);
+        modeSeg = K.segmented(row, [
+          { id: "karte", label: "Karte · " + D.DIMS.length + " Achsen" },
+          { id: "raum", label: "Ideenraum · " + RAUM.AXES.length + " Achsen" },
+        ], mode, (m) => {
+          if (locked || m === mode) { modeSeg.set(mode); return; }
+          mode = m;
+          // the list changes: go on with the first thesis of the new list that is still open
+          if (thesen) { const L = list(), k = L.findIndex((i) => answers[i] == null); ti = k < 0 ? L.length : k; }
+          paint();
+        });
+      }
       const thesisBox = thesen ? LW.el("div", { class: "lw-ik-thesis" }) : null;
       if (thesisBox) root.append(thesisBox);
 
@@ -179,6 +205,9 @@
       const panel = LW.el("div", { class: "lw-km-panel" });
       root.append(legend, tools, panel);
       const readout = K.readout(root);
+      const raumHost = raumOk ? LW.el("div", { class: "lw-ir-host" }) : null;
+      if (raumHost) root.append(raumHost);
+      const karteParts = [axRow, mapHost, legend, tools, panel, readout.el];
 
       // ---------------------------------------------------------- positions: equal places become a small ring
       let dots = [];
@@ -307,11 +336,22 @@
         if (!thesen) return null;
         const sum = {}, n = {};
         thesen.forEach((t, i) => {
-          if (answers[i] == null) return;
+          if (answers[i] == null || !DIM[t.dim]) return;
           sum[t.dim] = (sum[t.dim] || 0) + answers[i] * t.dir;
           n[t.dim] = (n[t.dim] || 0) + 1;
         });
         return Object.fromEntries(D.DIMS.map((d) => [d.id, n[d.id] ? K.clamp(sum[d.id] / n[d.id], -2, 2) : null]));
+      }
+      /** one's own place in the space: on every axis 5 plus 2.5 times the mean of answer times direction (adir where the
+       *  space counts the other way round than the map), from 0 to 10; null where no thesis of the axis is answered */
+      function youRaum() {
+        const sum = {}, n = {};
+        thesen.forEach((t, i) => {
+          if (answers[i] == null || !RAX[t.ax]) return;
+          sum[t.ax] = (sum[t.ax] || 0) + answers[i] * (t.adir != null ? t.adir : t.dir);
+          n[t.ax] = (n[t.ax] || 0) + 1;
+        });
+        return RAUM.AXES.map((a) => (n[a.id] ? K.clamp(5 + (2.5 * sum[a.id]) / n[a.id], 0, 10) : null));
       }
       function mePoint() {
         const me = youPos();
@@ -322,31 +362,34 @@
         if (!thesisBox) return;
         thesisBox.innerHTML = "";
         const btn = (text, fn) => { const b = LW.el("button", { type: "button", class: "w-btn", text }); b.addEventListener("click", () => { if (!locked) fn(); }); return b; };
-        if (ti >= thesen.length) {
-          const done = answers.filter((a) => a != null).length;
+        const L = list(), raum = mode === "raum";
+        if (ti >= L.length) {
+          const done = L.filter((i) => answers[i] != null).length;
           thesisBox.append(
-            LW.el("div", { class: "lw-ik-th-head", text: "Alle " + thesen.length + " Thesen durchgegangen, " + done + " beantwortet" }),
-            LW.el("div", { class: "lw-ik-th-text plain", text: "Dein Punkt »Du« steht auf der Karte, darunter die Strömungen, die dir über alle Achsen am nächsten liegen. Wechsle die Achsen und öffne die Steckbriefe." }),
-            LW.el("div", { class: "w-btns" }, [btn("Zurück", () => { ti = thesen.length - 1; paint(); }), btn("Neu beginnen", () => { answers.fill(null); ti = 0; focus = null; meCompare = false; paint(); })]),
+            LW.el("div", { class: "lw-ik-th-head", text: "Alle " + L.length + " Thesen durchgegangen, " + done + " beantwortet" }),
+            LW.el("div", { class: "lw-ik-th-text plain", text: raum
+              ? "Dein Stern steht im Raum, sobald du zu mindestens drei Achsen geantwortet hast. Tippe ihn an: Dann siehst du deine Lage auf allen Achsen und die Strömungen, die dir am nächsten liegen."
+              : "Dein Punkt »Du« steht auf der Karte, darunter die Strömungen, die dir über alle Achsen am nächsten liegen. Wechsle die Achsen und öffne die Steckbriefe." }),
+            LW.el("div", { class: "w-btns" }, [btn("Zurück", () => { ti = L.length - 1; paint(); }), btn("Neu beginnen", () => { answers.fill(null); ti = 0; focus = null; meCompare = false; paint(); })]),
           );
           return;
         }
-        const t = thesen[ti];
+        const k = L[ti], t = thesen[k];
         thesisBox.append(
-          LW.el("div", { class: "lw-ik-th-head", text: "These " + (ti + 1) + " von " + thesen.length + " · " + DIM[t.dim].name }),
+          LW.el("div", { class: "lw-ik-th-head", text: "These " + (ti + 1) + " von " + L.length + " · " + (raum ? RAX[t.ax].name : DIM[t.dim].name) }),
           LW.el("div", { class: "lw-ik-th-text", text: "»" + t.text + "«" }),
         );
         const scale = LW.el("div", { class: "lw-ik-th-scale" });
         SCALE.forEach(([v, label]) => {
-          const on = answers[ti] === v;
+          const on = answers[k] === v;
           const b = LW.el("button", { type: "button", class: "lw-km-chip" + (on ? " on" : ""), "aria-pressed": on ? "true" : "false", text: label });
-          b.addEventListener("click", () => { if (locked) return; answers[ti] = v; ti += 1; paint(); });
+          b.addEventListener("click", () => { if (locked) return; answers[k] = v; ti += 1; paint(); });
           scale.append(b);
         });
         thesisBox.append(scale);
         const nav = [];
         if (ti > 0) nav.push(btn("Zurück", () => { ti -= 1; paint(); }));
-        nav.push(btn(answers[ti] == null ? "Überspringen" : "Weiter", () => { ti += 1; paint(); }));
+        nav.push(btn(answers[k] == null ? "Überspringen" : "Weiter", () => { ti += 1; paint(); }));
         thesisBox.append(LW.el("div", { class: "w-btns" }, nav));
       }
       function standort() {
@@ -515,11 +558,19 @@
       }
 
       function paint() {
+        paintThesis();
+        const raum = mode === "raum";
+        karteParts.forEach((el) => { el.style.display = raum ? "none" : ""; });
+        if (raumHost) raumHost.style.display = raum ? "" : "none";
+        if (raum) {
+          if (!raumView) raumView = LW.ideenraumView(raumHost, { view: "stern" });
+          raumView.setMe(thesen ? youRaum() : null);
+          return;
+        }
         dots = layout();
         drawGrid();
         drawLines();
         drawDots();
-        paintThesis();
         paintLegend();
         paintPanel();
         paintReadout();
@@ -626,7 +677,7 @@
           solved = true;
           paint();
         },
-        lock() { locked = true; selX.disabled = true; selY.disabled = true; },
+        lock() { locked = true; selX.disabled = true; selY.disabled = true; if (raumView) raumView.lock(); },
         getVar(name) { return scope()[name]; },
       };
     },
