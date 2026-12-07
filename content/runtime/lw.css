@@ -1261,12 +1261,61 @@ body {
 .lw-kv-m.minus .sym { background: var(--red); color: #fff; }
 .lw-kv-why { margin-top: 8px; padding-top: 8px; border-top: 0.5px solid var(--separator); font-size: 0.86em; color: var(--label-2); }
 
-/* Culture map lab (labor-kulturen.js): societies by feature, filters, profile and comparison, expansions under a time slider */
-.lw-km-seg .w-btns { margin-top: 0; gap: 6px; }
-.lw-km-seg .w-btn { padding: 6px 11px; font-size: 0.82em; }
-.lw-km-seg + .lw-km-map, .lw-km-map + .lw-km-seg { margin-top: 8px; }
-.lw-km-map svg { touch-action: manipulation; }
-.geo .km-dot { stroke: var(--card-solid); stroke-width: 1.3; }
+/* Culture map lab (labor-kulturen.js): societies by feature, filters, profile and comparison, expansions under a time slider,
+   culture areas of the Ethnographic Atlas. A muted base map, translucent areas blurred into each other and cut at the coasts,
+   glass controls on the map. Colour tokens per appearance: Apple system hues, some stepped in lightness so that the values of
+   one feature stay apart on the area map for colour-blind readers as well (checked with a palette validator, all pairs,
+   light and dark). Legend, chips, panel and comparison are shared with the ideology map; their rules stay as they were. */
+.lw-km {
+  --km-land: #f3f1ec; --km-sea: #d4e3ef; --km-space: #e9eff5; --km-grat: rgba(60, 100, 150, 0.13); --km-rim: rgba(60, 100, 150, 0.22);
+  --km-text-halo: rgba(243, 241, 236, 0.92); --km-edge: #fff; --km-shade: rgba(0, 0, 0, 0.14); --km-coast: rgba(60, 95, 135, 0.42);
+  --km-indigo: #5856d6; --km-mint: #0cc1b8; --km-yellow: #cca306; --km-pink: #ff2d55; --km-blue: #007aff;
+  --km-orange: #f18d04; --km-purple: #af52de; --km-gray: #8e8e93;
+  --km-pol0: #949efb; --km-pol1: #777fd9; --km-pol2: #5b61b8; --km-pol3: #414398;
+  --km-glass: rgba(255, 255, 255, 0.66); --km-glass-edge: rgba(255, 255, 255, 0.7);
+  --km-glass-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.08), 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+@media (prefers-color-scheme: dark) {
+  .lw-km {
+    --km-land: #3a3a3c; --km-sea: #1b2531; --km-space: #141a21; --km-grat: rgba(150, 180, 220, 0.11); --km-rim: rgba(150, 180, 220, 0.2);
+    --km-text-halo: rgba(40, 40, 42, 0.88); --km-edge: rgba(255, 255, 255, 0.95); --km-shade: rgba(0, 0, 0, 0.5); --km-coast: rgba(150, 185, 225, 0.3);
+    --km-indigo: #5e5ce6; --km-mint: #07cdc9; --km-yellow: #d4b109; --km-pink: #ff375f; --km-blue: #0a84ff;
+    --km-orange: #f99a00; --km-purple: #bf5af2; --km-gray: #98989d;
+    --km-pol0: #636ac2; --km-pol1: #7d85e0; --km-pol2: #97a1ff; --km-pol3: #b3beff;
+    --km-glass: rgba(44, 44, 46, 0.62); --km-glass-edge: rgba(255, 255, 255, 0.14);
+    --km-glass-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 22px rgba(0, 0, 0, 0.38);
+  }
+}
+/* segmented controls as on iOS: one track, the chosen segment raised; scrolls sideways only where it cannot fit */
+.lw-km-seg { container-type: inline-size; }
+.lw-km-seg .w-btns {
+  margin-top: 0; gap: 2px; padding: 2px; border-radius: 10px; background: var(--fill); flex-wrap: nowrap;
+  overflow-x: auto; scrollbar-width: none;
+}
+.lw-km-seg .w-btns::-webkit-scrollbar { display: none; }
+.lw-km-seg .w-btn {
+  flex: 1 0 auto; padding: 6px 5px; border-radius: 8px; background: transparent; color: var(--label);
+  font-size: 0.765em; font-size: max(0.66em, min(0.765em, 3.9cqi)); font-weight: 600; white-space: nowrap; transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.lw-km-seg .w-btn.on { background: var(--card-solid); color: var(--label); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.04); }
+@media (prefers-color-scheme: dark) { .lw-km-seg .w-btn.on { background: #636366; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); } }
+.lw-km-seg + .lw-km-map, .lw-km-map + .lw-km-seg { margin-top: 10px; }
+.lw-km-stage { position: relative; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 0.5px var(--separator), 0 1px 3px rgba(0, 0, 0, 0.05); }
+.lw-km-map svg { touch-action: manipulation; overflow: hidden; }
+/* the base map, muted so the culture layers stand out */
+.lw-km .geo .geo-sea-frame { fill: var(--km-space); }
+.lw-km .geo .geo-sea { fill: var(--km-sea); stroke: var(--km-rim); stroke-width: 0.6; vector-effect: non-scaling-stroke; }
+.lw-km .geo .km-land, .lw-km .geo .geo-land { fill: var(--km-land); stroke: none; }
+.lw-km .geo .km-coast { fill: none; stroke: var(--km-coast); stroke-width: 0.7; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
+.lw-km .geo .geo-water { fill: var(--km-sea); }
+.lw-km .geo .km-grat { fill: none; stroke: var(--km-grat); stroke-width: 0.6; vector-effect: non-scaling-stroke; }
+.lw-km .geo .km-grat.eq { stroke-width: 1; }
+.lw-km .geo .km-ocean {
+  fill: color-mix(in srgb, var(--km-blue) 38%, var(--label-2)); font-family: -apple-system, system-ui, sans-serif;
+  font-style: italic; font-weight: 500; letter-spacing: 0.06em; opacity: 0.75; pointer-events: none;
+}
+/* societies as dots */
+.lw-km .geo .km-dot { stroke: var(--card-solid); stroke-width: 1.4; }
 .geo .km-dot.dim { opacity: 0.2; }
 .geo .km-ring { fill: none; stroke: var(--label); stroke-width: 1.8; }
 .geo .km-ring.ok { stroke: var(--green); stroke-width: 2.2; }
@@ -1276,17 +1325,94 @@ body {
 .geo .km-label { font-size: 9px; font-weight: 600; }
 .geo .km-label.strong { font-weight: 750; }
 .geo .km-ctx { fill: var(--label-3); opacity: 0.55; }
-.geo .km-path { fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.geo .km-way.done { opacity: 0.38; }
+/* expansions: a soft glow under each line, light running along the routes still under way */
+.geo .km-glow { fill: none; stroke: var(--c); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; opacity: 0.16; }
+.geo .km-path { fill: none; stroke: var(--c); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.geo .km-flow {
+  fill: none; stroke: rgba(255, 255, 255, 0.9); stroke-width: 1.3; stroke-linecap: round; stroke-dasharray: 0.1 7;
+  animation: km-flow 1.1s linear infinite;
+}
+@keyframes km-flow { to { stroke-dashoffset: -7.1; } }
+.geo .km-head { fill: var(--c); }
+.geo .km-front {
+  fill: var(--c); stroke: var(--card-solid); stroke-width: 1.2; transform-box: fill-box; transform-origin: center;
+  animation: km-breathe 1.6s ease-in-out infinite;
+}
+@keyframes km-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+.geo .km-way.done { opacity: 0.42; }
 .geo .km-way.done .km-path { stroke-width: 1.6; }
-.geo .km-way.faded { opacity: 0.15; }
+.geo .km-way.done .km-glow { opacity: 0.08; }
+.geo .km-way.faded { opacity: 0.14; }
 .geo .km-way.focus .km-path { stroke-width: 3.2; }
+.geo .km-way.focus .km-glow { stroke-width: 11; opacity: 0.22; }
+@media (prefers-reduced-motion: reduce) { .geo .km-flow { display: none; } .geo .km-front { animation: none; } }
+/* culture areas: fills blurred together and cut at the coasts; regions on the world map, Murdock's areas when closer */
+.lw-km-svg .km-area, .lw-km-svg .km-halo { transition: fill 0.5s ease, stroke 0.5s ease; }
+.lw-km-svg .km-bleed .km-area { fill: none; stroke-linejoin: round; }
+.lw-km-svg .km-solid .km-area { stroke-width: 1px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.lw-km-svg .km-halo { opacity: 0.5; }
+.lw-km-svg .km-area.a, .lw-km-svg .km-halo.a { display: none; }
+.lw-km-svg.fine .km-area.a, .lw-km-svg.fine .km-halo.a { display: inline; }
+.lw-km-svg.fine .km-area.g, .lw-km-svg.fine .km-halo.g { display: none; }
+.lw-km-svg.lite.moving .km-fills, .lw-km-svg.lite.moving .km-halos { filter: none; }
+.lw-km-svg .km-sel-shade { fill: none; stroke: var(--km-shade); stroke-width: 3.4; stroke-linejoin: round; stroke-linecap: round; }
+.lw-km-svg .km-sel { fill: none; stroke: var(--km-edge); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.lw-km-svg .km-hover { fill: none; stroke: var(--km-edge); stroke-opacity: 0.85; stroke-width: 1.2; stroke-linejoin: round; }
+.lw-km-svg .km-socpin { fill: var(--label); stroke: var(--card-solid); stroke-width: 1.5; }
+.lw-km-svg .km-alabels { transition: opacity 0.2s ease; }
+.lw-km-svg .km-alabels.hide { opacity: 0; transition: none; }
+.lw-km-svg .km-alabel {
+  fill: color-mix(in srgb, var(--label) 80%, transparent); font-family: -apple-system, system-ui, sans-serif; font-weight: 600;
+  paint-order: stroke; stroke: var(--km-text-halo); stroke-linejoin: round; pointer-events: none;
+}
+.lw-km-svg .km-alabel.big { font-weight: 650; letter-spacing: 0.08em; fill: color-mix(in srgb, var(--label) 62%, transparent); }
+.lw-km-svg .km-alabel.strong { fill: var(--label); font-weight: 750; }
+/* glass controls on the map (the functional layer above the content): back to the whole map, zoom; a name under the pointer */
+.lw-km-ctl { position: absolute; inset: 0; pointer-events: none; }
+.lw-km-glass {
+  pointer-events: auto; position: absolute; display: inline-flex; align-items: center; justify-content: center; color: var(--label);
+  background: var(--km-glass); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
+  border: 0.5px solid var(--km-glass-edge); box-shadow: var(--km-glass-shadow);
+}
+.lw-km-back {
+  top: 8px; left: 8px; height: 34px; padding: 0 13px 0 11px; gap: 6px; border-radius: 999px; font: inherit; font-size: 0.82em;
+  font-weight: 600; cursor: pointer; opacity: 0; visibility: hidden; transform: scale(0.92);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+.lw-km-back.show { opacity: 1; visibility: visible; transform: none; }
+.lw-km-back svg { width: 7px; height: 12px; display: block; overflow: visible; flex: none; }
+.lw-km-zoom { right: 8px; bottom: 8px; height: 32px; border-radius: 999px; overflow: hidden; }
+.lw-km-zoom button {
+  appearance: none; border: 0; background: transparent; color: var(--label); width: 38px; height: 32px; padding: 0;
+  font: inherit; font-size: 1.15em; font-weight: 500; line-height: 1; cursor: pointer;
+}
+.lw-km-zoom button:disabled { color: var(--label-3); cursor: default; }
+.lw-km-zoom i { display: block; width: 0.5px; height: 16px; background: var(--separator); }
+.lw-km-back.show:active, .lw-km-zoom button:active:not(:disabled) { transform: scale(0.94); }
+.lw-km-tip {
+  position: absolute; left: 0; top: 0; pointer-events: none; display: flex; flex-direction: column; gap: 1px; max-width: 160px;
+  padding: 6px 10px; border-radius: 10px; font-size: 0.78em; line-height: 1.3; opacity: 0; transition: opacity 0.12s ease;
+  background: var(--km-glass); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
+  border: 0.5px solid var(--km-glass-edge); box-shadow: var(--km-glass-shadow);
+}
+.lw-km-tip.show { opacity: 1; }
+.lw-km-tip b { font-weight: 650; }
+.lw-km-tip span { color: var(--label-2); }
+@media (prefers-reduced-transparency: reduce) {
+  .lw-km-glass, .lw-km-tip { background: var(--card-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  .lw-km-glass, .lw-km-tip { background: var(--card-solid); border: 1px solid var(--label-2); }
+  .lw-km-svg .km-sel { stroke-width: 2.4; }
+}
+/* legend, filters, key */
 .lw-km-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .lw-km-chip {
   display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; cursor: pointer;
   border: 1.5px solid var(--separator); background: var(--card-solid); color: var(--label); font: inherit; font-size: 0.84em;
 }
 .lw-km-chip i, .lw-km-none i, .lw-km-attrs dd i { flex: none; width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.lw-km-chip i.hollow { background: transparent !important; box-shadow: inset 0 0 0 1.5px var(--label-3); }
 .lw-km-chip .c { color: var(--label-3); font-weight: 650; font-variant-numeric: tabular-nums; }
 .lw-km-chip.on { border-color: var(--accent); background: var(--accent-soft); }
 .lw-km-chip.off { opacity: 0.45; }
@@ -1296,6 +1422,14 @@ body {
 .lw-km-def { margin-top: 8px; }
 .lw-km-fline { margin-top: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .lw-km-x { font: inherit; font-size: 0.95em; border: 0; border-radius: 999px; padding: 3px 9px; background: var(--fill); color: var(--label); cursor: pointer; }
+.lw-km-key { margin-top: 9px; display: grid; gap: 5px; }
+.lw-km-key .ramp { display: block; height: 8px; border-radius: 4px; box-shadow: inset 0 0 0 0.5px var(--separator); }
+.lw-km-key .ends { display: flex; justify-content: space-between; gap: 6px; font-size: 0.92em; color: var(--label-3); font-variant-numeric: tabular-nums; }
+.lw-km-key .tiers { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.lw-km-key .tiers > span { display: inline-flex; align-items: center; gap: 5px; }
+.lw-km-key .tiers i { width: 14px; height: 9px; border-radius: 3px; display: inline-block; }
+.lw-km-key .cap { line-height: 1.35; }
+/* profile: a society, a comparison, an expansion or a culture area */
 .lw-km-panel { margin-top: 10px; padding: 10px 12px; border-radius: var(--radius-s); background: var(--fill); font-size: 0.92em; }
 .lw-km-panel .w-btns { margin-top: 8px; }
 .lw-km-name { font-weight: 700; }
@@ -1311,6 +1445,44 @@ body {
 .lw-km-cmp td:first-child { color: var(--label-2); }
 .lw-km-cmp tr.diff td:not(:first-child) { color: var(--accent); font-weight: 650; }
 .lw-km-events { margin: 8px 0 0; padding-left: 1.1em; color: var(--label-2); font-size: 0.92em; }
+.lw-km-areale .lw-km-panel { padding: 12px 14px; }
+.lw-km-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.lw-km-head .lw-km-name { font-size: 1.12em; line-height: 1.25; }
+.lw-km-code {
+  flex: none; font-size: 0.78em; font-weight: 650; color: var(--label-2); padding: 2px 8px; border-radius: 999px;
+  background: var(--fill); font-variant-numeric: tabular-nums;
+}
+.lw-km-bars { display: grid; gap: 2px; margin: 10px 0 2px; }
+.lw-km-bars .row {
+  appearance: none; display: grid; grid-template-columns: 6.4em 1fr; column-gap: 10px; row-gap: 3px; align-items: center;
+  text-align: left; padding: 6px 8px; margin: 0 -8px; border: 0; border-radius: 10px; background: transparent; color: inherit;
+  font: inherit; cursor: pointer;
+}
+.lw-km-bars .row .k { grid-column: 1; grid-row: 1 / 3; font-weight: 600; font-size: 0.92em; }
+.lw-km-bars .row .bar { grid-column: 2; grid-row: 1; display: flex; gap: 2px; height: 10px; border-radius: 4px; overflow: hidden; }
+.lw-km-bars .row .bar i { display: block; min-width: 2px; }
+.lw-km-bars .row .bar i.none { background: var(--fill-2); }
+.lw-km-bars .row .t { grid-column: 2; grid-row: 2; font-size: 0.84em; color: var(--label-2); font-variant-numeric: tabular-nums; }
+.lw-km-bars .row.cur { background: var(--accent-soft); }
+.lw-km-bars .row.cur .k { color: var(--accent); }
+.lw-km-alist { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
+.lw-km-alist .h, .lw-km-classic .h {
+  display: block; width: 100%; font-size: 0.76em; font-weight: 650; letter-spacing: 0.05em; text-transform: uppercase; color: var(--label-3);
+}
+.lw-km-soc {
+  appearance: none; font: inherit; font-size: 0.84em; padding: 4px 10px; border-radius: 999px; border: 0; background: var(--card-solid);
+  color: var(--label); cursor: pointer; box-shadow: 0 0 0 0.5px var(--separator);
+}
+.lw-km-soc.on { background: var(--label); color: var(--card-solid); }
+.lw-km-soc.more { background: transparent; color: var(--accent); box-shadow: none; font-weight: 600; }
+.lw-km-socline { margin-top: 8px; font-size: 0.9em; color: var(--label-2); }
+.lw-km-socline b { color: var(--label); }
+.lw-km-classic { margin-top: 12px; display: grid; gap: 4px; font-size: 0.9em; }
+.lw-km-classic b { font-weight: 650; }
+.lw-km-areale .lw-km-src { margin-top: 10px; }
+.lw-km-rise { animation: km-rise 0.28s ease both; }
+@keyframes km-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .lw-km-rise { animation: none; } }
 /* the date can be long (»vor etwa 72.000 Jahren«): label and date in one line, the slider below across the full width */
 .lw-km-time { display: grid; grid-template-columns: auto 1fr; row-gap: 0; column-gap: 12px; }
 .lw-km-time label { grid-row: 1; grid-column: 1; min-width: 0; }

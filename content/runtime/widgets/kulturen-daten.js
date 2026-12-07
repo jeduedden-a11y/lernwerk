@@ -40,7 +40,7 @@
       { id: "haeuptling", name: "Häuptlingstum", text: "Rangordnung mit erblicher Spitze" },
       { id: "staat", name: "Staat", text: "Gewaltmonopol, Verwaltung, Abgaben" },
     ] },
-    { id: "ehe", name: "Eheform", short: "Eheform", cats: [
+    { id: "ehe", name: "Eheform", short: "Eheform", seg: "Ehe", cats: [
       { id: "monogamie", name: "Monogamie", text: "nur eine Ehe zur Zeit" },
       { id: "polygynie", name: "Polygynie", text: "ein Mann darf mehrere Frauen haben, oft tun es nur wenige" },
       { id: "polyandrie", name: "Polyandrie", text: "eine Frau hat mehrere Männer, meist Brüder" },
@@ -259,5 +259,19 @@
   });
   const EVENTS = MIGRATIONS.flatMap((m) => m.paths.flatMap((p) => p.filter((w) => w[3]).map((w) => ({ text: w[3], year: w[2], migration: m.id }))));
 
-  window.LW.kulturen = { ATTRS, KONT, KEYS, CULTURES, MIGRATIONS, EVENTS };
+  // titles of the course's lessons, for references from the map (the classic ethnographies of an area)
+  const LESSONS = {
+    "eth-ahnen": "Ahnen und Tote", "eth-big-man": "Big Man und Häuptling", "eth-boas": "Franz Boas",
+    "eth-brautpreis": "Brautpreis und Mitgift", "eth-communitas": "Liminalität und Communitas", "eth-ethik-feld": "Ethik der Feldforschung",
+    "eth-familienformen": "Familienformen", "eth-funktionalismus": "Funktionalismus", "eth-geertz": "Interpretative Ethnologie",
+    "eth-heirat": "Heirat und Allianz", "eth-hexerei": "Hexerei als Erklärung", "eth-kula": "Der Kula-Ring",
+    "eth-kultur-persoenlichkeit": "Kultur und Persönlichkeit", "eth-matrilinear": "Matrilineare Gesellschaften",
+    "eth-new-kinship": "Neue Verwandtschaftsforschung", "eth-politik": "Gesellschaften ohne Staat", "eth-potlatch": "Der Potlatch",
+    "eth-residenz": "Wohnfolge nach der Heirat", "eth-sphaeren": "Tauschsphären und Geld",
+    "eth-staat": "Bands, Stämme, Häuptlingstümer, Staaten", "eth-terminologie": "Verwandtschaftsterminologien",
+    "eth-totemismus": "Totemismus", "eth-umwelt": "Umwelt und Ontologien", "eth-verwandtschaft": "Abstammung und Lineages",
+    "eth-wirtschaftsformen": "Jagen, Hüten, Pflanzen: Wirtschaftsformen",
+  };
+
+  window.LW.kulturen = { ATTRS, KONT, KEYS, CULTURES, MIGRATIONS, EVENTS, LESSONS };
 })();
