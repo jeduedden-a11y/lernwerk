@@ -2,7 +2,8 @@
  * its sample solution meets it.
  *   lab-kulturen  1 find a society from two features that only it combines
  *                 2 choose a pair for a comparison: same in one feature, different in another, or alike on two continents
- *                 3 set the time slider between two events of the large expansions, or to a time when several ran at once
+ *                 3 set the time slider between two events of the large expansions, or to a time when several ran at once,
+ *                   or date a spread on the language map: the year it reached an area
  *                 4 mark every society with a combination of features, with what the pattern says */
 (function () {
   "use strict";
@@ -96,8 +97,40 @@
   }
 
   // ---------------------------------------------------------------- 3: the time slider
+  /** The language map: move the time until a spread reaches an area. The area is framed on the map; it counts from its
+   *  first society on, and the answer may lie up to a few slider steps after that. */
+  function spreadTask(G) {
+    const KK = LW.kulturkarte;
+    const sps = KK.spreads ? KK.spreads() : [];
+    const T = sps.length ? KK.atlas() : null;
+    const cands = [];
+    sps.forEach((sp) => sp.zones.forEach((z) => {
+      if (z.first == null || !sp.area) return;
+      // the first position of the slider at or after the arrival; the task needs room before it
+      let p = KK.langPosOf(z.first);
+      while (p < KK.SLIDER_MAX && KK.langYearAt(p) < z.first) p += 1;
+      if (KK.langYearAt(p) < z.first || p - KK.langPosOf(sp.start) < 20) return;
+      cands.push({ sp, z, year: KK.langYearAt(p) });
+    }));
+    if (!cands.length) return null;
+    const { sp, z, year } = G.pick(cands);
+    const win = z.first < 0 ? 150 : z.first < 1000 ? 100 : 60;
+    const v = "since_" + sp.id + "_" + z.id;
+    const i0 = z.mem.reduce((a, i) => (sp.year[i] < sp.year[a] ? i : a), z.mem[0]), s0 = T.soc[i0];
+    const exact = !!sp.at && sp.at[s0.id] != null;
+    const when = exact ? KK.fmtYear(z.first) : "um " + KK.fmtYear(Math.round(z.first / 10) * 10);
+    return task("Schiebe die Zeit, bis " + sp.area + " **" + z.name + "** erreicht. Der Rahmen auf der Karte zeigt das Gebiet; es zählt die erste Gesellschaft darin.",
+      { layer: "sprachen", spread: sp.id, zone: z.id, task: "time" },
+      goal([{ when: v + " >= 0", show: z.name + " erreicht" }, { when: v + " <= " + win, show: "höchstens " + win + " Jahre nach der Ankunft" }], { year }),
+      "Ziehe den Regler, bis sich im Rahmen die erste Fläche färbt: Gerade erreichte Gesellschaften leuchten kräftiger. Eine gefärbte Fläche zeigt beim Antippen ihr Jahr.",
+      "Zuerst erreicht " + sp.area + " dort **" + s0.name + "**, " + (exact ? "belegt " : "im Modell ") + when + (when.endsWith(".") ? " " : ". ") + sp.note);
+  }
   function timeTask(G) {
     const KK = LW.kulturkarte;
+    if (G.chance(0.4)) {
+      const t = spreadTask(G);
+      if (t) return t;
+    }
     if (G.chance(0.6)) {
       const evs = D.EVENTS.slice().sort((a, b) => a.year - b.year);
       const pairs = [];
