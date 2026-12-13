@@ -23,6 +23,20 @@
     return tex.slice(0, m.index) + "\\" + (m[1] || "") + "frac{" + den + "}{" + num + "}" + tex.slice(j);
   }
 
+  /** "Wie lautet die Formel?" as a question the app checks: the formula among its typical slips (stored wrong
+   *  versions, numerator and denominator swapped) and formulas of the same group. */
+  function recall(f, others, G, withGroup) {
+    const wrong = (f.wrong || []).map((w) => ({ md: inl(w), why: "Diese Fassung ist falsch. Richtig ist " + inl(f.tex) + "." }));
+    const swapped = fracSwap(f.tex);
+    if (swapped && swapped !== f.tex) wrong.push({ md: inl(swapped), why: "Zähler und Nenner sind vertauscht." });
+    const near = others.filter((o) => o.tex !== f.tex).map((o) => ({ md: inl(o.tex), why: "Das ist " + o.name + "." }));
+    const seen = new Set([inl(f.tex)]);
+    const pool = G.shuffle(wrong).concat(near).filter((o) => (seen.has(o.md) ? false : (seen.add(o.md), true)));
+    return { type: "choice", md: "Wie lautet die Formel?\n\n**" + f.name + "**" + (withGroup && f.group ? " (" + f.group + ")" : ""),
+      options: G.options({ md: inl(f.tex), why: f.note || null }, pool),
+      explain: f.name + ": " + inl(f.tex) + (vars(f) ? " mit " + vars(f) + "." : ".") + abiNote(f) };
+  }
+
   function card(level, G, params) {
     const list = LW.formulaList(params.course);
     const f = list.find((x) => x.id === params.id) || (list.length ? G.pick(list) : null);
@@ -42,8 +56,8 @@
       return { type: "match", md: "Was bedeuten die Größen in " + inl(f.tex) + "?", pairs: vs.map(([s, n]) => [inl(s), n]),
         explain: vars(f) + "." + abiNote(f) };
     }
-    return { type: "reveal", md: "Wie lautet die Formel?\n\n**" + f.name + "**" + (f.group ? " (" + f.group + ")" : ""),
-      solution: disp(f.tex) + (vars(f) ? vars(f) + "." : "") + abiNote(f), explain: f.name + ": " + inl(f.tex) + abiNote(f) };
+    const sameGroup = others.filter((x) => x.group === f.group);
+    return recall(f, G.shuffle(sameGroup).concat(G.shuffle(others.filter((x) => x.group !== f.group))), G, true);
   }
   LW.generator("formelkarte", { title: "Formelkarte", make(level, G, params) { return card(level, G, params || {}); } });
 
@@ -101,7 +115,7 @@
           return { type: "spot", md: "Genau eine Formel ist falsch. Welche?", lines: lines.map((l) => ({ md: l.md, why: l.why })),
             answer: lines.findIndex((l) => l.bad), explain: bad.name + " lautet " + inl(bad.tex) + "." + abiNote(bad) };
         }
-        return { type: "reveal", md: "Wie lautet die Formel?\n\n**" + f.name + "**", solution: disp(f.tex) + vars(f), explain: f.name + ": " + inl(f.tex) };
+        return recall(f, others, G, false);
       },
     };
   }

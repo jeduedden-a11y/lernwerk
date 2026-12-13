@@ -1784,9 +1784,10 @@
   // blocks. The learner first writes the approach in words, then the derivation line by line, every line with its
   // reason (»Warum darf ich das?«). Lines are typed with a symbol bar over the system keyboard or with the own math
   // keyboard; the switch is remembered. Checking: equations and chains the runtime can evaluate are tested at random
-  // values (a wrong transformation is named with a counterexample); quantifiers, sets and limits are compared with
-  // the model proof step by step, ticked off by the learner, each model step with its reason to unfold. The blocks of
-  // the proof stay as help: »Ich komme nicht weiter« gives the hints, then the blocks to order (counts as help).
+  // values (a wrong transformation is named with a counterexample). What the runtime cannot evaluate (quantifiers,
+  // sets, limits) is checked through the structure: the learner puts the steps of the model proof in order, false
+  // blocks left out, and the app grades that; then the model proof shows, each step with its reason to unfold. The
+  // blocks stay as help before that: »Ich komme nicht weiter« gives the hints, then the blocks to order (counts as help).
   // Optional fields of the proof step: task (task text instead of md), hints, vars ({"n": [1, 9, "int"], "x": [-2, 2]}),
   // approach (core idea of the model proof, else explain), selbst (false keeps the blocks, true forces this form).
   const SELF_LESSON = /^(ana1|la1|st1)-/;
@@ -2276,8 +2277,7 @@
     const tools = mathTools(card);
     const model = proofBlocks(step.steps, "s");
     const canSort = model.length >= 2;
-    let locked = false, phase = "write", slips = 0, sortHelp = false;
-    const marks = model.map(() => null);
+    let locked = false, phase = "write", slips = 0, sortHelp = false, helpSolved = false, orderInst = null;
     const changed = () => { fb.hide(); ctx.changed(); };
 
     // 1. the approach in words
@@ -2358,7 +2358,7 @@
       go.addEventListener("click", () => {
         if (!inst.canCheck()) return;
         const r = inst.check();
-        if (r && r.correct) { if (inst.lock) inst.lock(); go.remove(); }
+        if (r && r.correct) { helpSolved = true; if (inst.lock) inst.lock(); go.remove(); }
       });
       help.append(inst.el, go);
     }
@@ -2372,36 +2372,33 @@
       if (l && !sortHelp) helpBtn.textContent = l; else helpBtn.remove();
     });
 
-    // 3. the comparison with the model proof
+    // 3. the check the app evaluates: the steps of the model proof in order, the false blocks left out
+    const secO = el("div", { class: "lw-hl-sec lw-hl-order", style: "display:none" });
+    function openOrder(note) {
+      secO.innerHTML = "";
+      secO.append(el("div", { class: "lw-hl-title", text: "3 · Prüfung: Schritte ordnen" }));
+      if (note) secO.append(el("div", { class: "lw-hl-note", text: note }));
+      const sub = Object.assign({}, step, { selbst: false, mode: null, md: "Bring die Schritte des Beweises in die richtige Reihenfolge. Nicht jeder Baustein gehört dazu.", label: "Prüfung",
+        hint: null, hints: null, way: [], explain: "", given: null, claim: null, image: null, chart: null, level: null });
+      orderInst = R.proof(sub, Object.assign({}, ctx, { changed: () => { fb.hide(); ctx.changed(); } }));
+      orderInst.el.classList.add("lw-hl-blocks");
+      secO.append(orderInst.el);
+      secO.style.display = "";
+    }
+    // 4. the model proof to read, after the check
     const secC = el("div", { class: "lw-hl-sec lw-hl-compare", style: "display:none" });
-    function openCompare(note) {
+    function openCompare() {
       secC.innerHTML = "";
-      secC.append(el("div", { class: "lw-hl-title", text: "3 · Vergleich mit der Musterlösung" }));
-      if (note) secC.append(el("div", { class: "lw-hl-note", text: note }));
+      secC.append(el("div", { class: "lw-hl-title", text: (orderInst ? "4" : "3") + " · Musterlösung" }));
       if (approach.value.trim()) secC.append(el("div", { class: "lw-hl-mine" }, [el("div", { class: "lw-help-label", text: "Dein Ansatz" }), el("div", { class: "lw-hl-mine-text", text: approach.value.trim() })]));
       const idea = step.approach || step.explain;
       if (idea) secC.append(el("div", { class: "lw-hl-idea" }, [el("div", { class: "lw-help-label", text: "Kernidee" }), mdEl(idea)]));
-      if (model.length) secC.append(el("div", { class: "lw-hl-note", text: "Steht dieser Schritt sinngemäß in deiner Herleitung? Ein eigener Weg zählt, wenn er dasselbe leistet." }));
       const ol = el("ol", { class: "lw-hl-model" });
       model.forEach((m, i) => {
         const body = el("div", { class: "body" }, [mdEl(m.md)]);
         const why = m.why || m.by;
         if (why) body.append(el("details", { class: "lw-hl-fold" }, [el("summary", { text: "Warum?" }), mdEl(why)]));
-        const yes = el("button", { class: "lw-hl-tog good", type: "button", text: "Habe ich" });
-        const no = el("button", { class: "lw-hl-tog bad", type: "button", text: "Fehlt" });
-        const li = el("li", { class: "lw-hl-mstep" }, [el("span", { class: "n", text: String(i + 1) }), body]);
-        const set = (v) => {
-          if (locked) return;
-          marks[i] = v;
-          yes.classList.toggle("on", v === true); no.classList.toggle("on", v === false);
-          li.classList.toggle("have", v === true); li.classList.toggle("miss", v === false);
-          ctx.changed();
-        };
-        yes.addEventListener("click", () => set(true));
-        no.addEventListener("click", () => set(false));
-        if (phase === "compare") body.append(el("div", { class: "lw-hl-togs" }, [no, yes]));
-        li.append(body);
-        ol.append(li);
+        ol.append(el("li", { class: "lw-hl-mstep" }, [el("span", { class: "n", text: String(i + 1) }), body]));
       });
       secC.append(ol);
       secC.style.display = "";
@@ -2418,16 +2415,19 @@
       add.remove();
     };
 
-    card.append(secA, secB, helpBtn, help, secC, fb.el);
+    card.append(secA, secB, helpBtn, help, secO, secC, fb.el);
     const filled = () => rows.filter((r) => r.input.value.trim());
+    const done = (head) => {
+      openCompare();
+      fb.show(true, head, (sortHelp ? "Schreibe den Beweis beim nächsten Mal ohne Bausteine. " : "") + (step.explain || ""));
+    };
     return {
       el: card,
       question: true,
-      selfCheck: true,
-      primaryLabel: () => (phase === "compare" ? "Vergleich abschließen" : "Herleitung prüfen"),
+      primaryLabel: () => (phase === "order" ? "Reihenfolge prüfen" : "Herleitung prüfen"),
       canCheck() {
         if (locked) return false;
-        if (phase === "compare") return marks.every((m) => m != null);
+        if (phase === "order") return !!orderInst && orderInst.canCheck();
         return approach.value.trim().length >= 8 && filled().length > 0 && filled().every((r) => r.why.value.trim());
       },
       check() {
@@ -2455,29 +2455,34 @@
               where + " $" + mtTex(f.a) + "$ gleich " + mtVal(f.sample.a) + ", $" + mtTex(f.b) + "$ aber " + mtVal(f.sample.b) + ". Prüfe die Umformung und ändere die Zeile.");
             return { invalid: true };
           }
-          phase = "compare";
           freeze();
-          openCompare(confirmed ? "Die Rechnungen, die die App prüfen kann, stimmen (" + confirmed + (confirmed === 1 ? " Zeile" : " Zeilen") + "). Den Rest vergleichst du selbst." : "Deine Zeilen enthalten keine Rechnung, die die App selbst prüfen kann. Vergleiche Schritt für Schritt.");
-          secC.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" });
+          // the blocks were already put in order as help: that was the check, it counts as helped
+          if (helpSolved) { phase = "done"; done("Mit Hilfe der Bausteine"); return { correct: true, attempts: 1 + slips }; }
+          phase = "order";
+          openOrder((confirmed ? "Die Rechnungen, die die App prüfen kann, stimmen (" + confirmed + (confirmed === 1 ? " Zeile" : " Zeilen") + "). " : "")
+            + "Zum Schluss prüft die App, ob du den Aufbau des Beweises kennst.");
+          secO.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" });
           return { pending: true };
         }
-        const all = marks.every((m) => m === true);
-        const ok = all && !sortHelp;
-        if (sortHelp) S.helped = true;
-        const missing = marks.filter((m) => m === false).length;
-        fb.show(ok, ok ? "Herleitung vollständig" : sortHelp ? "Mit Hilfe der Bausteine" : missing === 1 ? "Ein Schritt fehlt noch" : missing + " Schritte fehlen noch",
-          (ok ? "" : sortHelp ? "Schreibe den Beweis beim nächsten Mal ohne Bausteine. " : "Die Aufgabe kommt in der Wiederholung wieder. ") + (step.explain || ""));
-        return { correct: ok, self: true, attempts: 1 + slips };
+        const r = orderInst.check();
+        if (r && r.correct) {
+          phase = "done";
+          done(sortHelp ? "Mit Hilfe der Bausteine" : "Herleitung geprüft");
+          return { correct: true, attempts: S.attempts + slips };
+        }
+        return { correct: false };
       },
       reveal() {
-        if (phase === "write") { phase = "shown"; freeze(); }
-        openCompare("");
+        if (phase === "write") freeze();
+        if (orderInst) orderInst.reveal();
+        phase = "done";
+        openCompare();
         fb.show(true, "Lösung", step.explain || "");
       },
       lock() {
         locked = true;
         freeze();
-        secC.querySelectorAll("button").forEach((b) => b.setAttribute("disabled", ""));
+        if (orderInst && orderInst.lock) orderInst.lock();
       },
     };
   }
@@ -2838,39 +2843,57 @@
       return box;
     });
     const count = el("div", { class: "lw-note-count" });
-    const self = el("div", { class: "lw-self", style: "display:none" });
-    const good = el("button", { class: "good", type: "button", text: step.goodLabel || "Sitzt" });
-    const bad = el("button", { class: "bad", type: "button", text: step.badLabel || "Muss ich wiederholen" });
-    self.append(bad, good);
-    card.append(...secs, count, self);
+    card.append(...secs, count);
+    // the question about the note: any question type ("check": { "type": "choice", … }), evaluated like a task of
+    // its own. It appears once every section has been read; without one the note is reading only.
+    const spec = step.check && R[step.check.type] && step.check.type !== "note" ? step.check : null;
+    let sub = null;
+    if (spec) {
+      try {
+        sub = R[spec.type](Object.assign({ label: "Frage zur Notiz" }, spec, { id: (step.id || "notiz") + "-frage" }), ctx);
+      } catch (e) {
+        sub = null;
+        post({ type: "error", message: "Frage zur Notiz " + (step.id || "") + ": " + e.message });
+      }
+    }
+    if (sub) {
+      sub.el.classList.add("lw-note-check");
+      sub.el.style.display = "none";
+      card.append(sub.el);
+    }
     let shown = Math.min(1, secs.length);
-    let rating = null;
     const paint = () => {
       count.textContent = secs.length > 1 ? "Abschnitt " + shown + " von " + secs.length : "";
-      if (shown >= secs.length) self.style.display = "flex";
+      if (sub && shown >= secs.length) sub.el.style.display = "";
     };
-    const rate = (r) => { rating = r; good.classList.toggle("on", r === true); bad.classList.toggle("on", r === false); ctx.changed(); };
-    good.addEventListener("click", () => rate(true));
-    bad.addEventListener("click", () => rate(false));
     paint();
+    const openNext = () => {
+      const next = secs[shown++];
+      next.classList.add("open");
+      paint();
+      requestAnimationFrame(() => next.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" }));
+    };
+    if (!sub) {
+      // reading only (a note whose question is not written yet): every section open, nothing to rate
+      secs.forEach((x) => x.classList.add("open"));
+      count.textContent = "";
+      return { el: card, question: false };
+    }
     return {
       el: card,
       question: true,
-      selfCheck: true,
-      primaryLabel: () => (shown < secs.length ? "Weiterlesen" : rating == null ? "Einschätzen" : "Weiter"),
-      canCheck: () => shown < secs.length || rating != null,
+      primaryLabel: () => (shown < secs.length ? "Weiterlesen" : sub.primaryLabel ? sub.primaryLabel() : S.attempts > 0 ? "Erneut prüfen" : "Prüfen"),
+      canCheck: () => shown < secs.length || sub.canCheck(),
       check() {
         if (shown < secs.length) {
-          const next = secs[shown++];
-          next.classList.add("open");
-          paint();
-          requestAnimationFrame(() => next.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" }));
+          openNext();
+          if (shown >= secs.length) requestAnimationFrame(() => sub.el.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "nearest" }));
           return { pending: true };
         }
-        return { correct: rating === true, self: true };
+        return sub.check();
       },
-      reveal() { secs.forEach((s) => s.classList.add("open")); shown = secs.length; paint(); },
-      lock() { good.setAttribute("disabled", ""); bad.setAttribute("disabled", ""); },
+      reveal() { secs.forEach((x) => x.classList.add("open")); shown = secs.length; paint(); if (sub.reveal) sub.reveal(); },
+      lock() { if (sub.lock) sub.lock(); },
     };
   };
 
@@ -2905,6 +2928,45 @@
     };
   };
 
+  // ------------------------------------------------------------------ check questions of a written task
+  // A written task (rubric, essay) is not marked by the learner: "check" holds one question or a list of questions
+  // (any evaluated type) about the core of the task, and the app grades those. Points follow the share answered right.
+  function checkPart(specs, ctx, baseId, title, note) {
+    const list = [].concat(specs || []).filter((q) => q && R[q.type] && !["note", "rubric", "essay", "reveal"].includes(q.type));
+    const box = el("div", { class: "lw-check-part" });
+    if (title) box.append(el("div", { class: "lw-subtitle", text: title }));
+    if (note) box.append(el("div", { class: "lw-hl-note", text: note }));
+    const subs = [];
+    list.forEach((q, k) => {
+      try {
+        const inst = R[q.type](Object.assign({ label: list.length > 1 ? "Frage " + (k + 1) : "Frage" }, q, { id: baseId + "-frage" + (k + 1) }), ctx);
+        inst.el.classList.add("lw-note-check");
+        box.append(inst.el);
+        subs.push({ inst, ok: false });
+      } catch (e) {
+        post({ type: "error", message: "Prüffrage " + baseId + ": " + e.message });
+      }
+    });
+    return {
+      el: box,
+      count: subs.length,
+      canCheck: () => subs.length > 0 && subs.every((x) => x.ok || x.inst.canCheck()),
+      check() {
+        subs.forEach((x) => {
+          if (x.ok) return;
+          let r = null;
+          try { r = x.inst.check(); } catch (e) { r = null; }
+          x.ok = !!(r && r.correct);
+          if (x.ok && x.inst.lock) x.inst.lock();
+        });
+        const k = subs.filter((x) => x.ok).length;
+        return { k, n: subs.length };
+      },
+      reveal() { subs.forEach((x) => { if (!x.ok && x.inst.reveal) x.inst.reveal(); }); },
+      lock() { subs.forEach((x) => { if (x.inst.lock) x.inst.lock(); }); },
+    };
+  }
+
   // ------------------------------------------------------------------ exam task with a marking scheme (Abitur)
   // { "type": "rubric", "part": "1.2", "md": "task", "points": 6, "solution": "Erwartungshorizont",
   //   "criteria": [{ "md": "…", "points": 2 }, …] }
@@ -2921,6 +2983,29 @@
     if (step.part) label.append(el("span", { class: "lw-be", text: "Aufgabe " + step.part }));
     if (!plain) label.append(el("span", { class: "lw-be", text: max + " " + unit }));
     if (step.operator) card.append(el("div", { class: "lw-operator lw-md", html: md("**" + step.operator.word + "**: " + step.operator.means) }));
+    if (step.check && !plain) {
+      // the app grades the questions about the core; the expected solution follows as reading
+      const part = checkPart(step.check, ctx, step.id || step.part || "aufgabe", "Prüfung",
+        "Löse die Aufgabe auf Papier oder im Notizblatt. Dann beantworte die Frage dazu, die App wertet sie aus.");
+      const sol = el("div", { class: "lw-reveal lw-rubric-sol" }, [el("div", { class: "lw-rubric-head", text: "Erwartungshorizont" }), mdEl(step.solution || "")]);
+      if (crits.length) sol.append(el("ul", { class: "lw-rubric-list" }, crits.map((c) => el("li", { class: "lw-md", html: md(c.md) + (c.points ? " (" + c.points + " " + unit + ")" : "") }))));
+      card.append(part.el, sol);
+      let last = null;
+      return {
+        el: card,
+        question: true,
+        canCheck: () => part.canCheck(),
+        check() {
+          const r = part.check();
+          const ok = r.n > 0 && r.k === r.n;
+          if (ok) sol.classList.add("open");
+          last = { correct: ok, points: r.n ? (max * r.k) / r.n : 0, max };
+          return last;
+        },
+        reveal() { part.reveal(); sol.classList.add("open"); },
+        lock() { part.lock(); },
+      };
+    }
     const sol = el("div", { class: "lw-reveal lw-rubric-sol" }, [el("div", { class: "lw-rubric-head", text: plain ? "Das gehört zur Antwort" : "Erwartungshorizont" }), mdEl(step.solution || "")]);
     const box = el("div", { class: "lw-rubric", style: "display:none" });
     let awarded = 0, opened = false, locked = false;
@@ -2992,6 +3077,9 @@
     const crits = step.criteria || [];
     const max = step.points || crits.reduce((s, c) => s + (c.points || 1), 0) || 1;
     let chosen = prompts.length <= 1 ? 0 : -1, opened = false, locked = false, awarded = 0;
+    // check questions (per statement in "prompts[i].check", else "check"): the app grades them, no checklist
+    const checked = prompts.some((p) => p.check) || !!step.check;
+    let part = null, partFor = -1;
     const text = el("textarea", { class: "lw-essay-text", rows: plan ? "7" : "14", spellcheck: "false", autocapitalize: "sentences",
       placeholder: plan ? "1. What the statement means: …\n2. The strongest argument against it: …\n3. How far I agree, and why: …"
         : "Write your answer here, or on paper …",
@@ -3004,10 +3092,11 @@
       const b = el("button", { class: "lw-option" + (i === chosen ? " selected" : ""), type: "button", role: "radio", "aria-checked": i === chosen ? "true" : "false" },
         [el("span", { class: "mark", text: String(i + 1) }), el("span", { class: "body" }, [mdEl(p.md)])]);
       b.addEventListener("click", () => {
-        if (locked || opened) return;
+        if (locked || opened || (checked && text.readOnly)) return;
         chosen = i;
         buttons.forEach((x, k) => { x.classList.toggle("selected", k === i); x.setAttribute("aria-checked", k === i ? "true" : "false"); });
         area.hidden = false;
+        if (checked && S.mode === "exam") buildPart();
         ctx.changed();
       });
       list.append(b);
@@ -3062,6 +3151,45 @@
       box.style.display = "";
       text.readOnly = true;
     };
+    const partHolder = el("div", { class: "lw-essay-check" });
+    function buildPart() {
+      const k = chosen >= 0 ? chosen : 0;
+      if (part && partFor === k) return;
+      partHolder.innerHTML = "";
+      const p = prompts[k] || {};
+      part = checkPart(p.check || step.check, ctx, (step.id || "writing") + "-" + k, "Prüfung",
+        plan ? "Die App prüft, ob du den Kern der Aufgabe triffst." : "Dein Text bleibt bei dir. Die App prüft, ob du den Kern der Aufgabe triffst.");
+      partFor = k;
+      partHolder.append(part.el);
+    }
+    if (checked) {
+      card.insertBefore(partHolder, sol);
+      box.remove();
+      if (S.mode === "exam" && chosen >= 0) buildPart();
+      let asked = S.mode === "exam";
+      const showSol = () => { open(); box.style.display = "none"; };
+      return {
+        el: card,
+        question: true,
+        primaryLabel: () => (asked ? (S.attempts > 0 ? "Erneut prüfen" : "Prüfen") : plan ? "Gliederung fertig" : "Text fertig"),
+        canCheck: () => !locked && chosen >= 0 && (!asked || (!!part && part.canCheck())),
+        check() {
+          if (!asked) {
+            asked = true;
+            text.readOnly = true;
+            buildPart();
+            requestAnimationFrame(() => partHolder.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "nearest" }));
+            return { pending: true };
+          }
+          const r = part.check();
+          const ok = r.n > 0 && r.k === r.n;
+          if (ok) showSol();
+          return { correct: ok, points: r.n ? (max * r.k) / r.n : 0, max };
+        },
+        reveal() { buildPart(); part.reveal(); showSol(); },
+        lock() { locked = true; text.readOnly = true; if (part) part.lock(); },
+      };
+    }
     return {
       el: card,
       question: true,
@@ -3743,7 +3871,8 @@
         let r = { correct: false };
         try { r = inst.check() || r; } catch (e) { /* a broken task counts as wrong */ }
         item.correct = !!r.correct;
-        item.points = item.correct ? m.points : 0;
+        // a written task graded by its check questions scores the share answered right
+        item.points = typeof r.points === "number" && r.max ? (m.points * r.points) / r.max : item.correct ? m.points : 0;
         inst.el.classList.add(item.correct ? "state-correct" : "state-wrong");
         if (!item.correct && inst.reveal) inst.reveal();
         if (inst.lock) inst.lock();
@@ -3797,7 +3926,7 @@
     ]);
     const tara = E.format === "tara";
     // TARA: the multiple-choice questions count, the Writing Task is checked apart
-    const mcq = E.items.filter((x) => !x.self), okMcq = mcq.filter((x) => x.correct).length;
+    const mcq = E.items.filter((x) => !x.m.self), okMcq = mcq.filter((x) => x.correct).length;
     const amount = tara ? okMcq + " von " + mcq.length + " Fragen richtig"
       : E.format === "tmua" ? T.ok + " von " + T.total + " richtig" : fmtPts(T.got) + " von " + fmtPts(T.max) + (E.unit === "P." ? " Punkten" : " BE");
     const pct = tara ? (mcq.length ? (100 * okMcq) / mcq.length : 0) : g.pct;
@@ -4045,7 +4174,8 @@
       if (!inst.canCheck()) return;
       S.attempts += 1;
       const r = inst.check();
-      if (r && r.pending) { announce(); return; }
+      // a step that only opened more of itself (next section, the solution) has not been answered yet
+      if (r && r.pending) { S.attempts -= 1; announce(); return; }
       if (r && r.invalid) { S.attempts -= 1; post({ type: "feedback", correct: false, invalid: true }); announce(); return; }
       post({ type: "feedback", correct: !!(r && r.correct), self: !!(r && r.self) });
       if (r && r.correct) {

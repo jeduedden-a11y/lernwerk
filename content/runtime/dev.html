@@ -210,7 +210,9 @@
     });
     return out;
   }
-  function checkLesson(L, LW) {
+  // question types that can be asked about a vault note (key "check" of a note step)
+  const CHECK_TYPES = ["choice", "multi", "truefalse", "numeric", "cloze", "order", "match", "sort", "spot", "estimate", "timeline", "quadrant"];
+  function checkLesson(L, LW, courseId) {
     const errs = [];
     if (!L.id || !L.title) errs.push("id oder title fehlt");
     if (!Array.isArray(L.steps) || !L.steps.length) errs.push("keine Schritte");
@@ -219,12 +221,12 @@
       const at = "Schritt " + (i + 1) + " (" + s.type + ")";
       const id = s.id || "s" + (i + 1);
       if (ids.has(id)) errs.push(at + ": doppelte id " + id); ids.add(id);
-      errs.push(...checkStep(s, at, LW));
+      errs.push(...checkStep(s, at, LW, courseId));
     });
     return errs;
   }
   /** Checks one step; generated steps are realised with several seeds on every level they are used on. */
-  function checkStep(s, at, LW) {
+  function checkStep(s, at, LW, courseId) {
     const errs = [];
     if (s.type === "gen") {
       if (!LW.generators[s.gen]) return [at + ": Generator " + s.gen + " fehlt"];
@@ -250,7 +252,15 @@
       if (s.type === "cloze") { const n = (String(s.md).match(/\{\{\d+\}\}/g) || []).length; if (n !== (s.blanks || []).length) errs.push(at + ": " + n + " Lücken, aber " + (s.blanks || []).length + " blanks"); }
       if (s.type === "order" && (s.items || []).length < 2) errs.push(at + ": zu wenige items");
       if (s.type === "match" && (s.pairs || []).length < 2) errs.push(at + ": zu wenige pairs");
-      if (s.type === "reveal" && !s.solution) errs.push(at + ": solution fehlt");
+      if (s.type === "reveal") errs.push(at + ": reveal bewertet nur selbst; als Frage bauen");
+      if ("goodLabel" in s || "badLabel" in s) errs.push(at + ": goodLabel und badLabel gehören zur abgelösten Selbsteinschätzung");
+      if (s.type === "note") {
+        const c = s.check;
+        if (!c || typeof c !== "object") errs.push(at + ": Frage zur Notiz fehlt (check)");
+        else if (!CHECK_TYPES.includes(c.type)) errs.push(at + ": check hat den Typ " + c.type);
+        else errs.push(...checkStep(Object.assign({ id: "frage" }, c), at + " Frage", LW));
+        if (courseId === "tmua" && c && (c.type !== "choice" || (c.options || []).length !== 8)) errs.push(at + ": TMUA-Frage zur Notiz braucht eine Auswahl mit 8 Optionen");
+      }
       if (s.type === "note" && !(s.sections || []).length) errs.push(at + ": sections fehlen");
       if (s.type === "note") (s.sections || []).forEach((sec, i) => { if (!(sec.blocks || []).length) errs.push(at + ": Abschnitt " + (i + 1) + " ohne blocks"); });
       if (s.type === "rubric" && (!s.solution || !(s.points || (s.criteria || []).length))) errs.push(at + ": rubric braucht solution und points oder criteria");
@@ -380,7 +390,7 @@
         if (l.status === "soon") continue;
         total++;
         let errs;
-        try { const lesson = await fetchJSON("../courses/" + id + "/lessons/" + l.id + ".json"); errs = checkLesson(lesson, LW).concat(goalErrors(lesson, LW)); }
+        try { const lesson = await fetchJSON("../courses/" + id + "/lessons/" + l.id + ".json"); errs = checkLesson(lesson, LW, id).concat(goalErrors(lesson, LW)); }
         catch (e) { errs = [String(e.message || e)]; }
         const d = document.createElement("div");
         d.className = errs.length ? "err" : "ok";

@@ -5,8 +5,13 @@ lesson as a "note" step: frontmatter, comments and plugin blocks (dataview, data
 and is split into sections at the level-2 headings. Embedded graphics become image blocks (vault:Datei.svg, the file
 itself stays in the vault), chart blocks of the Charts plugin become chart blocks the runtime draws.
 
-Run it again after changing notes: note steps already in a lesson are refreshed in place, missing ones go in before
-the first question of the lesson.
+Run it again after changing notes: note steps already in a lesson are refreshed in place (only "sections" and
+"title"; the question "check" stays), missing ones go in before the first question of the lesson.
+
+Every note step needs a question about the note under "check", one of the types the app grades (choice, multi,
+truefalse, numeric, cloze, order, match, sort, spot, estimate, timeline, quadrant; in TMUA a choice with 8 options).
+This tool does not write it: a new note step comes in without one, the runtime shows it as reading only, and
+scripts/check_content.py reports it until the question is written.
 
     python tools/notizen.py --kurs physik                 # one course
     python tools/notizen.py --kurs physik --lektion phy-bohr

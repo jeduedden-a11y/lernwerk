@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parent.parent / "content"
 TYPES = {"text", "widget", "choice", "multi", "truefalse", "numeric", "cloze", "order", "match", "sort", "reveal", "summary", "anim", "gen",
          "spot", "proof", "estimate", "timeline", "quadrant", "rubric", "grade", "note", "essay"}
 EXAM_FORMATS = {"abitur", "uni", "tmua", "tara"}
+# question types that can be asked about a vault note (step type "note", key "check"); all checked by the app
+CHECK_TYPES = {"choice", "multi", "truefalse", "numeric", "cloze", "order", "match", "sort", "spot", "estimate", "timeline", "quadrant"}
 EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿]")
 ALLOWED_SYMBOLS = re.compile("[✓←-⇿]")  # check mark and arrows are fine
 NUMBER = re.compile(r"^\s*[-−]?\d+([.,]\d+)?\s*(/\s*\d+([.,]\d+)?)?\s*$")
@@ -45,6 +47,12 @@ def text_fields(step: dict):
                 for key in ("md", "caption"):
                     if isinstance(b, dict) and isinstance(b.get(key), str):
                         yield f"Abschnitt {i + 1} Block {k + 1} {key}", b[key]
+    # the question about a note, the check questions of a written task (one or a list)
+    checks = step.get("check")
+    for n, chk in enumerate(checks if isinstance(checks, list) else [checks]):
+        if isinstance(chk, dict):
+            for key, value in text_fields(chk):
+                yield (f"Frage {n + 1} {key}" if isinstance(checks, list) else f"Frage {key}"), value
     for i, o in enumerate(step.get("options") or []):
         if isinstance(o, dict):
             for key in ("md", "why"):
@@ -146,9 +154,19 @@ def check_step(where: str, s: dict, widgets: set[str]) -> None:
         problem(where, "zu wenige items")
     if t == "match" and len(s.get("pairs") or []) < 2:
         problem(where, "zu wenige pairs")
-    if t == "reveal" and not s.get("solution"):
-        problem(where, "solution fehlt")
+    if t == "reveal":
+        # self-assessment ("Hatte ich", "Noch unsicher") is replaced by questions the app checks
+        problem(where, "reveal bewertet nur selbst; als Frage bauen (choice, numeric, cloze, ...)")
+    if "goodLabel" in s or "badLabel" in s:
+        problem(where, "goodLabel und badLabel gehören zur abgelösten Selbsteinschätzung")
     if t == "note":
+        check = s.get("check")
+        if not isinstance(check, dict):
+            problem(where, "Frage zur Notiz fehlt (check)")
+        elif check.get("type") not in CHECK_TYPES:
+            problem(where, f"check hat den Typ {check.get('type')!r}, erlaubt sind {', '.join(sorted(CHECK_TYPES))}")
+        else:
+            check_step(where + " Frage", check, widgets)
         secs = s.get("sections") or []
         if not secs:
             problem(where, "sections fehlen")
@@ -174,7 +192,20 @@ def check_step(where: str, s: dict, widgets: set[str]) -> None:
                 problem(where, f"Kategorie von Eintrag {k + 1} unbekannt")
     if t == "widget" and s.get("widget") not in widgets:
         problem(where, f"Widget {s.get('widget')!r} gibt es in der Runtime nicht")
+    if t == "rubric":
+        # a written task is graded by the app through questions about its core, not ticked off by the learner
+        checks = s.get("check")
+        checks = checks if isinstance(checks, list) else [checks] if checks is not None else []
+        if not checks:
+            problem(where, "Prüffrage fehlt (check): ein schriftlicher Teil wird über eine Frage zum Kern ausgewertet")
+        for n, chk in enumerate(checks):
+            if not isinstance(chk, dict) or chk.get("type") not in CHECK_TYPES:
+                problem(where, f"Prüffrage {n + 1} hat den Typ {chk.get('type') if isinstance(chk, dict) else chk!r}, erlaubt sind {', '.join(sorted(CHECK_TYPES))}")
+            else:
+                check_step(f"{where} Prüffrage {n + 1}", chk, widgets)
     if t == "essay":
+        if not s.get("check") and not all(isinstance(p, dict) and p.get("check") for p in s.get("prompts") or []):
+            problem(where, "Prüffrage fehlt: check am Schritt oder an jeder Aussage (prompts[i].check)")
         prompts = s.get("prompts") or []
         if not prompts:
             problem(where, "prompts fehlen")
@@ -569,6 +600,10 @@ def main() -> int:
                         problem(swhere, f"doppelte id {sid}")
                     ids.add(sid)
                     check_step(swhere, s, widgets)
+                    # TMUA asks like the real test: one answer out of eight (A to H)
+                    chk = s.get("check") if s.get("type") == "note" else None
+                    if cid == "tmua" and isinstance(chk, dict) and (chk.get("type") != "choice" or len(chk.get("options") or []) != 8):
+                        problem(swhere, "TMUA-Frage zur Notiz braucht eine Auswahl mit 8 Optionen")
                 for link in lesson.get("vault") or []:
                     if not str(link.get("path", "")).endswith(".md") or not link.get("title"):
                         problem(lwhere, f"vault-Link unvollständig: {link}")

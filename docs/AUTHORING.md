@@ -81,7 +81,7 @@ Fragen kommen nach der Lektion in die Wiederholung. `"review": false` nimmt eine
 | `order` | `items` in richtiger Reihenfolge, die App mischt |
 | `match` | `pairs: [[links, rechts], …]` |
 | `sort` | `categories`, `items: [{ md, cat }]` |
-| `reveal` | `md` (Frage), `solution`; man bewertet sich selbst |
+| `note` | Vault-Notiz als Aufgabe (von `tools/notizen.py` geschrieben): `title`, `path`, `sections: [{ title, blocks }]` und `check`, eine Frage zur Notiz in einem der geprüften Typen (`choice`, `multi`, `truefalse`, `numeric`, `cloze`, `order`, `match`, `sort`, `spot`, `estimate`, `timeline`, `quadrant`). Die Frage erscheint, wenn alle Abschnitte gelesen sind, und wird wie eine eigene Aufgabe ausgewertet. Im TMUA-Kurs ist sie eine Auswahl mit genau 8 Optionen. |
 | `widget` | `widget`, `params`, optional `goal`, `after` (Text unter der Grafik) |
 | `anim` | `widget`, `params`, `timeline` (Szenen), optional `int`; siehe unten |
 | `gen` | `gen` (Name des Generators), `level` 1 bis 4, optional `params`; siehe unten |
@@ -92,6 +92,8 @@ Fragen kommen nach der Lektion in die Wiederholung. `"review": false` nimmt eine
 | `quadrant` | **Vierfeldertafel:** `x`, `y` (je zwei Beschriftungen), `xLabel`, `yLabel`, optional `cells` (Namen der vier Felder, zeilenweise), `items: [{ md, cell }]` mit `cell` 0 bis 3. |
 
 Nach einer falschen Antwort muss etwas geändert werden, bevor erneut geprüft wird. Nach zwei Fehlversuchen bietet die App die Lösung an.
+
+**Keine Selbsteinschätzung.** Jede Aufgabe wertet die App selbst aus; Knöpfe wie »Sitzt« oder »Hatte ich« gibt es in Kursen nicht mehr. `reveal`, `goodLabel` und `badLabel` lehnt `check_content.py` ab. Lässt sich eine Aufgabe nicht automatisch prüfen (ein freier Beweis, ein Text, eine Erörterung), bekommt sie eine Prüffrage zum Kern unter `check`. Nur die Bibliothek der App (freie Fragen zu Büchern) lässt sich weiter selbst bewerten.
 
 ## Text und Formeln
 
@@ -214,6 +216,10 @@ LW.proofGen("beweis-zahlen", "Beweise mit ganzen Zahlen", [
 - Jeder Beweis braucht mindestens zwei `distractors` (für `next`) und sollte ein `flaw` haben. Die Zeilen sollten aufeinander aufbauen, damit »wie geht es weiter« eindeutig ist.
 - `LW.forms.proofs(pool, plan, o)` liefert dieselben Formen zum Anhängen an einen bestehenden Generator mit `LW.extend`; so bekommen Physik und Chemie Herleitungen, Python Programme zum Zusammensetzen (Einrückung mit geschützten Leerzeichen ` `).
 - Die Pools liegen in `generators/beweise.js`; `scripts/check_content.py` erkennt Generatoren, die mit `LW.proofGen` angelegt sind.
+
+**Selbst herleiten** (Analysis I, Lineare Algebra I, Stochastik I, sonst mit `"selbst": true`): Ein `proof`-Schritt wird als eigener Beweis geschrieben, mit Ansatz in Worten und Zeilen samt Begründung. Rechnungen in den Zeilen prüft die App an Zufallswerten. Was sie so nicht prüfen kann (Quantoren, Mengen, Grenzwerte), prüft sie über den Aufbau: Zum Schluss ordnet man die `steps` der Musterlösung, die `distractors` bleiben draußen, und die App wertet die Reihenfolge aus. Erst danach erscheint die Musterlösung zum Nachlesen. Wer vorher die Bausteine als Hilfe geordnet hat, ist fertig, aber die Aufgabe zählt als mit Hilfe gelöst. Jeder `proof`-Schritt braucht deshalb mindestens zwei `steps`.
+
+**TARA Writing Task** (`essay`, aus `generators/tara.js`): Den Text schreibt man hier oder auf Papier. Danach fragt die App den Kern der Aufgabe ab: Welche der vier Aussagen ist ein begründetes Argument gegen die gewählte These? Zur Wahl stehen der Einwand aus der Mustergliederung, ihre Paraphrase, die eigene Position und ein Einwand gegen eine andere These. Die Frage steht pro These unter `prompts[i].check` oder für alle unter `check`. Erst danach erscheint die Mustergliederung. In einer TARA-Probeklausur zählt die Writing Task nicht zu den Fragen.
 
 ## Klausur, Tagesmix, Vorlesen, Rechenzeichen
 
@@ -345,7 +351,7 @@ Daraus entstehen ohne weitere Arbeit: die Formelspalte neben jeder Lektion (iPad
 
 ## Abitur: Klausuraufgaben mit Erwartungshorizont
 
-- `rubric`: `{ "type": "rubric", "part": "1.2", "operator": { "word", "means" }, "md", "solution", "criteria": [{ "md", "points" }], "review": false }`. Erst auf Papier lösen, dann Erwartungshorizont zeigen und abhaken; ohne `criteria` vergibt man 0 bis `points` BE.
+- `rubric`: `{ "type": "rubric", "part": "1.2", "operator": { "word", "means" }, "md", "solution", "criteria": [{ "md", "points" }], "check": { … } | [{ … }, …], "review": false }`. Man löst auf Papier oder im Notizblatt und beantwortet dann die Prüffrage oder -fragen unter `check` (geprüfte Typen wie bei `note`, etwa das Ergebnis als `numeric` oder der Kern der Begründung als `choice`). Die App wertet sie aus; danach öffnet sich der Erwartungshorizont mit den Kriterien zum Lesen. In Klausuren gibt es Teilpunkte nach dem Anteil richtiger Prüffragen: bei zwei Fragen und einer richtigen die Hälfte der BE. Ohne `check` lehnt `check_content.py` die Aufgabe ab.
 - `grade`: am Ende einer Probeklausur; addiert die BE und rechnet nach dem Notenschlüssel der Oberstufe in Notenpunkte um.
 - Die Ampel im Fortschritt bewertet jedes Kapitel (in der Oberstufe ein Themenfeld) aus geschafften Lektionen, Wiederholung und Training.
 

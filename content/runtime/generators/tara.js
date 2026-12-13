@@ -628,9 +628,32 @@
       { md: "Ein Beispiel steht bereit.", points: 1 },
     ];
     const QUESTION = "Explain what you think the statement means. Give a reasoned argument against it. Discuss the extent to which you agree with it.";
+    // the parts of a model outline: **Meaning:** … **Against:** … **How far I agree:** … **Example:** …
+    const outlinePart = (outline, name) => {
+      const m = outline.match(new RegExp("\\*\\*" + name + ":\\*\\*\\s*([^*]+?)\\s*(?=\\*\\*|$)"));
+      return m ? m[1].trim() : "";
+    };
+    // the core of the Writing Task the app can grade: telling a reasoned objection from a paraphrase, a verdict
+    // and an objection to another statement
+    function againstCheck(statement, outline, G) {
+      const against = outlinePart(outline, "Against"), meaning = outlinePart(outline, "Meaning"), agree = outlinePart(outline, "How far I agree");
+      const other = G.pick(PROMPTS.filter(([s]) => s !== statement));
+      const otherAgainst = outlinePart(other[1], "Against");
+      return {
+        type: "choice", lang: "en", label: "Kern der Aufgabe",
+        md: "Your statement: “" + statement + "” Which of these is a **reasoned argument against** it?",
+        options: [
+          { md: cap(against), correct: true },
+          { md: cap(meaning), why: "Das erklärt, was die Aussage meint. Ein Argument dagegen ist es nicht." },
+          { md: cap(agree), why: "Das ist die eigene Position, wie weit man zustimmt. Sie folgt erst nach dem Gegenargument." },
+          { md: cap(otherAgainst), why: "Das ist ein Einwand gegen eine andere Aussage: “" + other[0] + "”" },
+        ],
+        explain: "Die Aufgabe hat drei Teile: was die Aussage meint, ein **begründetes** Argument dagegen und wie weit du zustimmst. Das Gegenargument nennt einen Grund, warum die Aussage falsch oder zu stark sein könnte: " + against,
+      };
+    }
     function wt(plan, level, G) {
       const picks = G.pickN(PROMPTS, plan ? 1 : 3);
-      const prompts = picks.map(([s, outline]) => ({ md: "“" + s + "”", outline }));
+      const prompts = picks.map(([s, outline]) => ({ md: "“" + s + "”", outline, check: againstCheck(s, outline, G) }));
       return plan
         ? { type: "essay", mode: "plan", lang: "en", label: "Writing Task: Gliederung", points: 4, criteria: PLAN_CRITERIA, prompts,
           md: "**" + QUESTION + "**\n\nNimm dir **8 Minuten**: Gliedere die Antwort in drei Teile, je zwei oder drei Stichpunkte. Danach vergleichst du mit einer Mustergliederung.",
