@@ -199,6 +199,55 @@ public struct PuzzleLevel: Equatable, Sendable {
     public var title: String { Self.titles[min(level, Self.titles.count) - 1] }
 }
 
+/// A random puzzle that fits the puzzle level: levels 1 to 3 mostly Leicht, 4 to 6 Mittel, 7 to 9 Schwer, from 10 on
+/// Experte, and now and then one tier lighter or harder. Only open puzzles count (not solved, solution not shown).
+public enum PuzzlePick {
+    /// The tier that fits a puzzle level.
+    public static func tier(level: Int) -> Int { min(4, (max(1, level) - 1) / 3 + 1) }
+
+    /// Shares of the four tiers: the fitting tier 70 percent, one harder 20, one lighter 10. At the edges the share of
+    /// the missing neighbour goes to the fitting tier.
+    public static func weights(level: Int) -> [Double] {
+        let home = tier(level: level)
+        var w = [0.0, 0.0, 0.0, 0.0]
+        w[home - 1] = 0.7
+        if home < 4 { w[home] = 0.2 } else { w[home - 1] += 0.2 }
+        if home > 1 { w[home - 2] = 0.1 } else { w[home - 1] += 0.1 }
+        return w
+    }
+
+    public static func isOpen(_ record: PuzzleRecord?) -> Bool {
+        guard let record else { return true }
+        return !record.isSolved && !record.revealed
+    }
+
+    /// First a tier by the shares (tiers without an open puzzle drop out, the others keep their proportion), then a
+    /// puzzle of that tier, each equally likely. If only tiers far from the level have open puzzles, the nearest one.
+    /// Nil when no puzzle is open.
+    public static func random<G: RandomNumberGenerator>(from puzzles: [PuzzleRef], records: [String: PuzzleRecord], level: Int,
+                                                        excluding: String? = nil, using rng: inout G) -> PuzzleRef? {
+        let open = puzzles.filter { $0.id != excluding && isOpen(records[$0.id]) }
+        guard !open.isEmpty else { return nil }
+        let byTier = Dictionary(grouping: open) { max(1, min(4, $0.tier)) }
+        var w = weights(level: level)
+        for t in 1...4 where byTier[t] == nil { w[t - 1] = 0 }
+        let sum = w.reduce(0, +)
+        let home = tier(level: level)
+        var pick: Int
+        if sum > 0 {
+            pick = (1...4).last { w[$0 - 1] > 0 } ?? home
+            var x = Double.random(in: 0..<sum, using: &rng)
+            for t in 1...4 where w[t - 1] > 0 {
+                if x < w[t - 1] { pick = t; break }
+                x -= w[t - 1]
+            }
+        } else {
+            pick = byTier.keys.min { (abs($0 - home), $0) < (abs($1 - home), $1) } ?? home
+        }
+        return (byTier[pick] ?? open).randomElement(using: &rng)
+    }
+}
+
 extension LearnerState {
     /// All points from puzzles.
     public var puzzlePoints: Int { puzzles.values.reduce(0) { $0 + $1.points } }

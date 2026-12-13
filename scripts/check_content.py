@@ -445,6 +445,33 @@ PUZZLE_COUNT = [0]
 PUZZLE_ID = re.compile(r"[a-z0-9-]+")
 
 
+def check_blanks(where: str, blanks) -> None:
+    """Puzzle gaps are typed answers: each gap names its solution first, because the app shows accept[0] when revealing."""
+    if not isinstance(blanks, list) or not blanks:
+        problem(where, "cloze braucht blanks")
+        return
+    for k, b in enumerate(blanks):
+        accept = b.get("accept") if isinstance(b, dict) else None
+        if not isinstance(accept, list) or not accept:
+            problem(where, f"Lücke {k} braucht accept mit der Lösung zuerst")
+            continue
+        if b.get("numeric"):
+            if not all(is_number(a) for a in accept):
+                problem(where, f"Lücke {k}: accept muss aus Zahlen bestehen")
+        elif not all(isinstance(a, str) and a.strip() for a in accept):
+            problem(where, f"Lücke {k}: accept braucht Text")
+        rx = b.get("regex")
+        if rx is not None:
+            try:
+                pattern = re.compile(rx, re.I)
+            except (re.error, TypeError) as e:
+                problem(where, f"Lücke {k}: regex ungültig ({e})")
+                continue
+            for a in accept:
+                if not pattern.search(str(a).strip()):
+                    problem(where, f"Lücke {k}: regex passt nicht auf {a!r}")
+
+
 def check_puzzles(widgets: set[str]) -> None:
     """The puzzle area: content/puzzles/index.json names the categories and one file per tier (1 to 4)."""
     pdir = ROOT / "puzzles"
@@ -509,10 +536,12 @@ def check_puzzles(widgets: set[str]) -> None:
                     if t.count("$$") % 2:
                         problem(where, "$$ nicht geschlossen")
             answer = p.get("answer")
-            if not isinstance(answer, dict) or answer.get("type") not in ("numeric", "choice", "multi", "truefalse"):
-                problem(where, "answer braucht type numeric, choice, multi oder truefalse")
+            if not isinstance(answer, dict) or answer.get("type") not in ("numeric", "cloze", "choice", "multi", "truefalse"):
+                problem(where, "answer braucht type numeric, cloze, choice, multi oder truefalse")
             else:
                 check_step(where, dict(answer, md=p.get("md", "")), widgets)
+                if answer.get("type") == "cloze":
+                    check_blanks(where, answer.get("blanks"))
     for f in pdir.glob("*.json"):
         if f.name != "index.json" and f"puzzles/{f.name}" not in files:
             problem(f"puzzles/{f.name}", "steht nicht in puzzles/index.json")

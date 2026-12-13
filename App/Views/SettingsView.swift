@@ -109,6 +109,8 @@ struct SettingsView: View {
                     LabeledContent("Weiter lernen", value: "lernwerk://weiter")
                     LabeledContent("Wiederholen", value: "lernwerk://wiederholen")
                     LabeledContent("Tagesmix", value: "lernwerk://tagesmix")
+                    LabeledContent("Nächstes Rätsel", value: "lernwerk://puzzle")
+                    LabeledContent("Zufallsrätsel", value: "lernwerk://zufallsraetsel")
                 } header: {
                     Text("Kurzbefehle")
                 } footer: {

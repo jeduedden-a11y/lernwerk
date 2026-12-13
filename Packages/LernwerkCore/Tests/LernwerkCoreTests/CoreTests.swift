@@ -455,6 +455,52 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(PuzzleLevel.of(points: 1_000_000).title, "Großmeister")
     }
 
+    func testRandomPuzzleFitsLevel() {
+        // level 1 to 3 Leicht, 4 to 6 Mittel, 7 to 9 Schwer, from 10 Experte
+        XCTAssertEqual([1, 3, 4, 6, 7, 9, 10, 15].map { PuzzlePick.tier(level: $0) }, [1, 1, 2, 2, 3, 3, 4, 4])
+        for level in 1...12 {
+            XCTAssertEqual(PuzzlePick.weights(level: level).reduce(0, +), 1, accuracy: 1e-9)
+        }
+        XCTAssertEqual(PuzzlePick.weights(level: 5), [0.1, 0.7, 0.2, 0])
+        for (w, e) in zip(PuzzlePick.weights(level: 1), [0.8, 0.2, 0, 0]) { XCTAssertEqual(w, e, accuracy: 1e-9) }
+        for (w, e) in zip(PuzzlePick.weights(level: 11), [0, 0, 0.1, 0.9]) { XCTAssertEqual(w, e, accuracy: 1e-9) }
+
+        let puzzles = (1...4).flatMap { t in (0..<5).map { PuzzleRef(id: "t\(t)-\($0)", title: "R", tier: t, category: "c") } }
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        var records: [String: PuzzleRecord] = [:]
+        var solved = PuzzleRecord(tier: 2, updatedAt: now)
+        solved.solvedAt = now
+        records["t2-0"] = solved
+        var seen = PuzzleRecord(tier: 2, updatedAt: now)
+        seen.revealed = true
+        records["t2-1"] = seen
+
+        var rng = SeededGenerator(seed: 42)
+        var perTier = [0, 0, 0, 0]
+        for _ in 0..<10_000 {
+            guard let p = PuzzlePick.random(from: puzzles, records: records, level: 5, excluding: "t2-2", using: &rng) else {
+                return XCTFail("nothing picked")
+            }
+            XCTAssertFalse(["t2-0", "t2-1", "t2-2"].contains(p.id))
+            perTier[p.tier - 1] += 1
+        }
+        // level 5 fits Mittel: about 70 percent, Schwer 20, Leicht 10, never Experte
+        XCTAssertEqual(Double(perTier[1]) / 10_000, 0.7, accuracy: 0.03)
+        XCTAssertEqual(Double(perTier[2]) / 10_000, 0.2, accuracy: 0.03)
+        XCTAssertEqual(Double(perTier[0]) / 10_000, 0.1, accuracy: 0.03)
+        XCTAssertEqual(perTier[3], 0)
+
+        // a tier without open puzzles drops out, the nearest one with open puzzles takes over
+        let onlyHard = puzzles.filter { $0.tier >= 3 }
+        for _ in 0..<50 {
+            XCTAssertEqual(PuzzlePick.random(from: onlyHard, records: [:], level: 1, using: &rng)?.tier, 3)
+        }
+        // nothing open: nil
+        var all: [String: PuzzleRecord] = [:]
+        for p in puzzles { all[p.id] = solved }
+        XCTAssertNil(PuzzlePick.random(from: puzzles, records: all, level: 8, using: &rng))
+    }
+
     func testPuzzlesMergeAcrossDevices() throws {
         let now = Date(timeIntervalSince1970: 1_800_000_000)
         var phone = LearnerState()
@@ -616,5 +662,18 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(CalcEngine.answerText(-2.5), "-2,5")
         XCTAssertEqual(CalcEngine.inputText(3e-9), "3ᴇ−9")
         XCTAssertEqual(try CalcEngine().evaluate(CalcEngine.inputText(1.234_5e-12)), 1.234_5e-12, accuracy: 1e-24)
+    }
+}
+
+/// A small reproducible generator (SplitMix64) for tests of random choices.
+private struct SeededGenerator: RandomNumberGenerator {
+    var state: UInt64
+    init(seed: UInt64) { state = seed }
+    mutating func next() -> UInt64 {
+        state &+= 0x9E37_79B9_7F4A_7C15
+        var z = state
+        z = (z ^ (z >> 30)) &* 0xBF58_476D_1CE4_E5B9
+        z = (z ^ (z >> 27)) &* 0x94D0_49BB_1331_11EB
+        return z ^ (z >> 31)
     }
 }

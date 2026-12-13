@@ -105,29 +105,11 @@
       "tier": 4,
       "category": "denksport",
       "teaser": "Sieben Leute, jeder rät die eigene Zahl.",
-      "md": "Sieben Leute bekommen je einen Hut mit einer Zahl von 0 bis 6, Wiederholungen erlaubt und völlig beliebig verteilt. Jeder sieht die Zahlen der anderen, nicht die eigene. Gleichzeitig schreibt jeder eine Vermutung für seine eigene Zahl auf, ohne Verständigung. Vorher dürfen sie eine Strategie absprechen.\n\nWie groß ist die beste **garantierte** Wahrscheinlichkeit, dass mindestens einer richtig rät?",
+      "md": "Sieben Leute bekommen je einen Hut mit einer Zahl von 0 bis 6, Wiederholungen erlaubt und völlig beliebig verteilt. Jeder sieht die Zahlen der anderen, nicht die eigene. Gleichzeitig schreibt jeder eine Vermutung für seine eigene Zahl auf, ohne Verständigung. Vorher dürfen sie eine Strategie absprechen.\n\nWie groß ist die beste **garantierte** Wahrscheinlichkeit, dass mindestens einer richtig rät? Gib eine Zahl zwischen 0 und 1 an.",
       "answer": {
-        "type": "choice",
-        "options": [
-          {
-            "md": "100 Prozent: Es gibt eine Strategie, bei der immer genau einer richtig rät.",
-            "correct": true
-          },
-          {
-            "md": "$1-\\left(\\frac67\\right)^7\\approx66\\,\\%$, wenn jeder zufällig rät.",
-            "correct": false,
-            "why": "Zufällig raten ist viel schlechter als eine abgesprochene Strategie."
-          },
-          {
-            "md": "Genau $\\frac17$, denn jeder Einzelne rät nur mit $\\frac17$ richtig.",
-            "correct": false,
-            "why": "Der Einzelne rät mit $\\frac17$ richtig, aber die Treffer lassen sich so legen, dass sie sich nie überschneiden."
-          },
-          {
-            "md": "50 Prozent.",
-            "correct": false
-          }
-        ]
+        "type": "numeric",
+        "answer": 1,
+        "placeholder": "Zahl zwischen 0 und 1"
       },
       "hints": [
         "Jeder Einzelne rät in genau $\\frac17$ aller Verteilungen richtig. Wie müssten die Treffer verteilt sein, damit es immer klappt?",
@@ -212,6 +194,303 @@
       ],
       "solution": "**Größe.** $4444^{4444}<10^{4\\cdot4444}$ hat höchstens 17 776 Stellen, also $A\\le9\\cdot17\\,776<160\\,000$. Dann hat $A$ höchstens 6 Stellen, und $B\\le1+5\\cdot9=46$. Unter den Zahlen bis 46 hat $39$ die größte Quersumme, also $C\\le12$.\n\n**Rest modulo 9.** $4444\\equiv16\\equiv7$, und $7^3=343\\equiv1\\pmod 9$. Mit $4444=3\\cdot1481+1$ ist\n\n$$4444^{4444}\\equiv7^{4444}\\equiv7^1=7\\pmod9.$$\n\nQuersummen erhalten den Rest, also $C\\equiv7$. Die einzige Zahl bis 12 mit diesem Rest ist $C=7$.",
       "more": "Die Aufgabe stammt aus der Internationalen Mathematik-Olympiade 1975."
+    },
+    {
+      "id": "x-teilerfremd",
+      "title": "Zwei teilerfremde Zahlen",
+      "tier": 4,
+      "category": "wahrscheinlichkeit",
+      "teaser": "Jede Primzahl muss einzeln ausweichen.",
+      "md": "Wähle zwei natürliche Zahlen zufällig aus $1,\\dots,N$, für sehr großes $N$. Mit welcher Wahrscheinlichkeit sind sie **teilerfremd**, haben also keinen gemeinsamen Teiler außer 1? Gemeint ist der Grenzwert für $N\\to\\infty$.\n\nGib drei Nachkommastellen an oder einen exakten Ausdruck.",
+      "answer": {
+        "type": "numeric",
+        "answer": 0.6079271,
+        "tolerance": 0.001,
+        "placeholder": "Zahl oder Ausdruck",
+        "answerText": "6/π² ≈ 0,608"
+      },
+      "hints": [
+        "Für eine Primzahl $p$: Mit welcher Wahrscheinlichkeit sind beide Zahlen durch $p$ teilbar?",
+        "Das Produkt $\\prod_p\\left(1-\\frac1{p^2}\\right)$ ist der Kehrwert von $\\sum_{n\\ge1}\\frac1{n^2}=\\frac{\\pi^2}{6}$."
+      ],
+      "solution": "Beide Zahlen sind mit Wahrscheinlichkeit $\\frac1{p^2}$ durch die Primzahl $p$ teilbar. Teilerfremd sind sie, wenn das für **keine** Primzahl passiert, und für große $N$ verhalten sich die Primzahlen dabei unabhängig:\n\n$$P=\\prod_p\\left(1-\\frac1{p^2}\\right).$$\n\nNach Euler ist $\\prod_p\\left(1-\\frac1{p^2}\\right)^{-1}=\\sum_{n\\ge1}\\frac1{n^2}=\\frac{\\pi^2}6$, denn beim Ausmultiplizieren der geometrischen Reihen $\\frac1{1-p^{-2}}$ entsteht jedes $\\frac1{n^2}$ genau einmal. Also\n\n$$P=\\frac6{\\pi^2}\\approx0{,}608.$$",
+      "more": "Eine Zählung aller Paare bis $N=1500$ ergibt tatsächlich etwa $60{,}8\\,\\%$ teilerfremde Paare. Erstaunlich ist, dass $\\pi$ hier auftaucht, obwohl nirgends ein Kreis vorkommt."
+    },
+    {
+      "id": "x-auszaehlung",
+      "title": "Immer vorn bei der Auszählung",
+      "tier": 4,
+      "category": "wahrscheinlichkeit",
+      "teaser": "Jeder Gleichstand lässt sich spiegeln.",
+      "md": "Bei einer Wahl bekommt Anna 7 Stimmen, Ben 4. Die 11 Stimmzettel werden in zufälliger Reihenfolge einzeln ausgezählt.\n\nWie groß ist die Wahrscheinlichkeit, dass Anna **während der ganzen Auszählung** echt vorne liegt, vom ersten Zettel an?",
+      "answer": {
+        "type": "numeric",
+        "answer": "3/11",
+        "tolerance": 0.0005,
+        "placeholder": "Zahl oder Bruch, z. B. 3/8"
+      },
+      "hints": [
+        "Der erste Zettel muss für Anna sein. Zähle die Reihenfolgen, die mit einem Anna-Zettel beginnen und irgendwann einen Gleichstand erreichen.",
+        "Spiegle das Stück bis zum ersten Gleichstand: Anna- und Ben-Zettel tauschen. Was für eine Folge entsteht?"
+      ],
+      "solution": "Schlecht sind die Reihenfolgen, in denen irgendwann Gleichstand herrscht oder Ben vorne liegt. Dazu gehören alle, die mit einem Ben-Zettel beginnen: Anteil $\\frac4{11}$.\n\nBeginnt die Folge mit Anna und erreicht später einen Gleichstand, tausche alle Zettel bis zum ersten Gleichstand (aus Anna wird Ben und umgekehrt). So entsteht umkehrbar eine Folge, die mit Ben beginnt. Also gibt es genauso viele schlechte Folgen mit Anna-Anfang wie Folgen mit Ben-Anfang, nochmals $\\frac4{11}$. Damit\n\n$$P=1-2\\cdot\\frac{4}{11}=\\frac{3}{11}.$$\n\nAllgemein liefert dieses **Wahlproblem** $\\frac{a-b}{a+b}$."
+    },
+    {
+      "id": "x-drei-geburtstage",
+      "title": "Drei am selben Tag",
+      "tier": 4,
+      "category": "wahrscheinlichkeit",
+      "teaser": "Dreifache Treffer brauchen viel mehr Leute als doppelte.",
+      "md": "Ab wie vielen Personen ist die Wahrscheinlichkeit größer als $\\frac12$, dass **drei** von ihnen am selben Tag Geburtstag haben? Nimm 365 gleich wahrscheinliche Tage an.",
+      "answer": {
+        "type": "numeric",
+        "answer": 88,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Eine grobe Schätzung: Bei $n$ Personen gibt es $\\binom n3$ Dreiergruppen, jede mit Wahrscheinlichkeit $\\frac1{365^2}$ am selben Tag.",
+        "Genau wird es mit einer Tabelle: Verfolge nach jeder Person, wie viele Tage genau einmal und wie viele genau zweimal belegt sind."
+      ],
+      "solution": "**Schätzung:** Bei $n$ Personen gibt es $\\binom n3$ Dreiergruppen, jede hat mit $\\frac1{365^2}$ denselben Geburtstag. Setzt man $P(\\text{kein Treffer})\\approx e^{-\\lambda}$ mit $\\lambda=\\binom n3/365^2$ gleich $\\frac12$, erhält man $\\lambda\\approx0{,}69$ und $n\\approx83$. Die Schätzung ist zu optimistisch, weil sich Dreiergruppen überlappen und Treffer deshalb gehäuft auftreten.\n\n**Genau:** Man verfolgt Person für Person, wie viele Tage einfach und wie viele doppelt belegt sind, und summiert die Wahrscheinlichkeit, dass nie ein Tag dreifach wird. Das liefert\n\n- 87 Personen: $0{,}499$,\n- 88 Personen: $0{,}511$.\n\nAb **88** Personen ist ein dreifacher Geburtstag wahrscheinlicher als keiner."
+    },
+    {
+      "id": "x-kreisdreieck",
+      "title": "Das Dreieck im Kreis",
+      "tier": 4,
+      "category": "wahrscheinlichkeit",
+      "teaser": "Halte einen Punkt fest und integriere über die anderen.",
+      "md": "Drei Punkte werden unabhängig und gleichverteilt auf einem Kreis mit Radius 1 gewählt. Welchen **Flächeninhalt** hat das Dreieck aus diesen Punkten im Mittel?\n\nGib drei Nachkommastellen an oder einen exakten Ausdruck.",
+      "answer": {
+        "type": "numeric",
+        "answer": 0.4774648,
+        "tolerance": 0.001,
+        "placeholder": "Zahl oder Ausdruck",
+        "answerText": "3/(2π) ≈ 0,477"
+      },
+      "hints": [
+        "Lege einen Punkt bei Winkel 0 fest. Die beiden anderen Punkte bilden mit ihm Bögen $a$, $b$, $c$ mit $a+b+c=2\\pi$.",
+        "Die Fläche ist $\\frac12(\\sin a+\\sin b+\\sin c)$, wenn $a$, $b$, $c$ die drei Bögen zwischen den Punkten sind."
+      ],
+      "solution": "Teilen die drei Punkte den Kreis in Bögen mit den Mittelpunktswinkeln $a$, $b$, $c$ ($a+b+c=2\\pi$), dann setzt sich das Dreieck aus drei Dreiecken mit dem Mittelpunkt zusammen, und es gilt\n\n$$A=\\frac12(\\sin a+\\sin b+\\sin c).$$\n\nDas stimmt auch, wenn der Mittelpunkt außerhalb liegt, denn dann ist ein Bogen größer als $\\pi$ und sein Sinus negativ. Aus Symmetrie ist $E[A]=\\frac32E[\\sin a]$. Der Bogen $a$ zwischen zwei Nachbarpunkten hat die Dichte $\\frac{2\\pi-a}{2\\pi^2}$ auf $[0,2\\pi]$:\n\n$$E[\\sin a]=\\int_0^{2\\pi}\\sin a\\cdot\\frac{2\\pi-a}{2\\pi^2}\\,da=\\frac{1}{2\\pi^2}\\cdot2\\pi=\\frac1\\pi.$$\n\nAlso $E[A]=\\frac{3}{2\\pi}\\approx0{,}477$. Das größte Dreieck im Kreis, das gleichseitige, hat etwa $1{,}299$: Im Mittel erreicht ein Zufallsdreieck gut ein Drittel davon."
+    },
+    {
+      "id": "x-fuenf-karten",
+      "title": "Der Kartentrick mit fünf Karten",
+      "tier": 4,
+      "category": "strategie",
+      "teaser": "Die Reihenfolge der vier gezeigten Karten trägt Information.",
+      "md": "Ein Kartenstapel hat $N$ verschiedene Karten. Das Publikum zieht 5 davon und gibt sie einer Assistentin. Sie behält eine zurück und legt die anderen vier **in einer von ihr gewählten Reihenfolge** offen aus. Ein Zauberer, der nur diese vier Karten in ihrer Reihenfolge sieht, nennt die fünfte. Beide haben vorher eine Strategie abgesprochen.\n\nWie groß darf der Stapel **höchstens** sein, damit das immer klappt?",
+      "answer": {
+        "type": "numeric",
+        "answer": 124,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Zähle die möglichen Botschaften (geordnete Viererfolgen) und die möglichen Handkarten (Fünfermengen). Jede Botschaft darf zu höchstens einer Hand gehören.",
+        "Dass die obere Grenze auch erreicht wird, folgt aus dem Heiratssatz von Hall."
+      ],
+      "solution": "Eine Botschaft ist eine geordnete Folge von 4 verschiedenen Karten, davon gibt es $N(N-1)(N-2)(N-3)$. Da der Zauberer die fünfte Karte eindeutig nennen muss, gehört jede Botschaft zu höchstens einer Hand. Jede der $\\binom N5$ Hände braucht eine eigene Botschaft:\n\n$$N(N-1)(N-2)(N-3)\\ \\ge\\ \\frac{N(N-1)(N-2)(N-3)(N-4)}{120}\\ \\Rightarrow\\ N-4\\le120.$$\n\nAlso $N\\le124$. Für $N=124$ gibt es tatsächlich eine Strategie: Jede Botschaft passt zu $N-4=120$ Händen, und jede Hand hat $5\\cdot4!=120$ mögliche Botschaften. In diesem regelmäßigen Zuordnungsgraphen findet man nach dem Heiratssatz eine vollständige Zuordnung. Ein normales Blatt mit 52 Karten ist also weit unter der Grenze.",
+      "more": "Für 52 Karten gibt es eine elegante Version: Unter 5 Karten haben zwei dieselbe Farbe. Eine davon wird zurückbehalten, die andere zeigt die Farbe an und wird zuerst gelegt, und die Reihenfolge der übrigen drei kodiert einen Abstand von 1 bis 6 im Kreis der 13 Werte."
+    },
+    {
+      "id": "x-vier-waegungen",
+      "title": "Vier Wägungen",
+      "tier": 4,
+      "category": "strategie",
+      "teaser": "Jede Wägung hat drei Ausgänge.",
+      "md": "Unter $N$ gleich aussehenden Münzen ist genau eine falsch, sie ist etwas **schwerer oder leichter**, du weißt nicht was. Mit einer Balkenwaage ohne Gewichte willst du in höchstens **vier** Wägungen die falsche Münze finden **und** sagen, ob sie schwerer oder leichter ist. Eine zusätzliche echte Münze hast du nicht.\n\nWie groß darf $N$ **höchstens** sein?",
+      "answer": {
+        "type": "numeric",
+        "answer": 39,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Die erste Wägung legt $k$ gegen $k$ Münzen. Kippt sie, wie viele Fälle (Münze und Richtung) sind noch möglich? Drei Wägungen unterscheiden höchstens $3^3=27$ Fälle.",
+        "Bleibt die erste Wägung im Gleichgewicht, liegt die falsche Münze unter den übrigen $N-2k$. Mit drei Wägungen und echten Vergleichsmünzen schafft man höchstens 13 Münzen, denn »immer Gleichgewicht« zeigt keinen Fall an."
+      ],
+      "solution": "Die erste Wägung legt $k$ gegen $k$ Münzen.\n\n- **Sie kippt:** Dann ist eine der $k$ Münzen auf der schweren Seite schwerer oder eine der $k$ auf der leichten Seite leichter, das sind $2k$ Fälle. Drei weitere Wägungen haben $3^3=27$ Ausgänge, also $2k\\le27$ und $k\\le13$.\n- **Sie bleibt im Gleichgewicht:** Die falsche Münze liegt unter den $N-2k$ übrigen, jede kann schwerer oder leichter sein: $2(N-2k)$ Fälle. Die Folge »dreimal Gleichgewicht« kann keinen Fall anzeigen, weil die falsche Münze sonst nie auf der Waage lag und ihre Richtung unbekannt bliebe. Also $2(N-2k)\\le26$ und $N-2k\\le13$.\n\nZusammen $N\\le2\\cdot13+13=39$. Freeman Dyson hat gezeigt, dass $\\frac{3^w-3}{2}$ Münzen mit $w$ Wägungen tatsächlich gehen, für $w=4$ also **39**. Für drei Wägungen gibt die Formel 12, das bekannte Zwölf-Münzen-Rätsel."
+    },
+    {
+      "id": "x-muenzbrett",
+      "title": "Das Münzbrett",
+      "tier": 4,
+      "category": "strategie",
+      "teaser": "Ein einziger Wurf muss jedes Feld anzeigen können.",
+      "md": "Ein Brett hat $n$ Felder, auf jedem liegt eine Münze mit Kopf oder Zahl nach oben, beliebig verteilt. Ein Wächter zeigt Anna, unter welchem Feld ein Schlüssel liegt. Anna muss **genau eine** Münze umdrehen und geht. Dann kommt Ben, sieht nur das Brett und muss das Feld mit dem Schlüssel nennen. Vorher dürfen Anna und Ben eine Strategie absprechen.\n\nWie viele Felder darf das Brett **höchstens** haben, wenn es höchstens 200 Felder sind und die Strategie für jede Verteilung funktionieren soll?",
+      "answer": {
+        "type": "numeric",
+        "answer": 128,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Bens Strategie ist eine Funktion von den $2^n$ Brettstellungen auf die $n$ Felder. Von jeder Stellung aus erreicht Anna genau $n$ Stellungen. Was muss für diese $n$ Stellungen gelten?",
+        "Zähle Paare (Stellung, Nachbarstellung), bei denen Ben das Feld $k$ nennt, auf zwei Arten."
+      ],
+      "solution": "Ben ordnet jeder Stellung ein Feld zu. Von jeder Stellung aus kann Anna durch einen Wurf $n$ Nachbarstellungen erreichen, und darunter muss jedes Feld genau einmal angezeigt werden.\n\nZähle für ein festes Feld $k$ die Paare aus einer Stellung und einer Nachbarstellung, für die Ben $k$ nennt. Von jeder der $2^n$ Stellungen aus gibt es genau eine solche Nachbarstellung. Umgekehrt hat jede der $m_k$ Stellungen mit Antwort $k$ genau $n$ Nachbarn:\n\n$$2^n=n\\cdot m_k.$$\n\nAlso teilt $n$ die Zahl $2^n$, und $n$ muss eine **Zweierpotenz** sein. Für Zweierpotenzen klappt es: Nummeriere die Felder $0,\\dots,n-1$, Ben nennt die XOR-Summe der Nummern aller Kopf-Felder, und Anna dreht die Münze auf dem Feld (alte Summe) XOR (Schlüsselfeld) um. Die größte Zweierpotenz bis 200 ist **128**."
+    },
+    {
+      "id": "x-morra",
+      "title": "Gerade oder ungerade",
+      "tier": 4,
+      "category": "strategie",
+      "teaser": "Ein faires Spiel, das nicht fair ist.",
+      "md": "Anna und Ben zeigen gleichzeitig einen oder zwei Finger. Ist die Summe der Finger **gerade**, zahlt Ben an Anna so viele Euro, wie die Summe beträgt. Ist sie **ungerade**, zahlt Anna an Ben die Summe.\n\nBeide spielen optimal, auch mit Zufall. Wie viele Euro gewinnt Anna **im Mittel pro Runde**? Ein Verlust ist negativ.",
+      "answer": {
+        "type": "numeric",
+        "answer": "-1/12",
+        "tolerance": 0.0005,
+        "placeholder": "Zahl oder Bruch, z. B. -1/4"
+      },
+      "hints": [
+        "Anna zeigt mit Wahrscheinlichkeit $p$ einen Finger. Berechne ihren mittleren Gewinn, wenn Ben immer einen beziehungsweise immer zwei Finger zeigt.",
+        "Im Gleichgewicht macht Anna Ben gleichgültig: Beide Werte müssen gleich sein."
+      ],
+      "solution": "Die Auszahlungen an Anna: $(1,1)\\to+2$, $(1,2)\\to-3$, $(2,1)\\to-3$, $(2,2)\\to+4$.\n\nZeigt Anna mit Wahrscheinlichkeit $p$ einen Finger, gewinnt sie gegen »Ben zeigt 1« im Mittel $2p-3(1-p)=5p-3$ und gegen »Ben zeigt 2« im Mittel $-3p+4(1-p)=4-7p$. Ben wählt das Schlechtere für sie, also macht Anna beides gleich:\n\n$$5p-3=4-7p\\ \\Rightarrow\\ p=\\frac{7}{12},\\qquad \\text{Wert}=5\\cdot\\frac7{12}-3=-\\frac1{12}.$$\n\nBen spielt aus Symmetrie ebenfalls mit $\\frac7{12}$ einen Finger und kann Anna nicht mehr abnehmen. Das Spiel sieht fair aus, die Summen auf beiden Seiten sind $2+4=6$ gegen $3+3=6$, und doch verliert Anna im Mittel gut **8 Cent** pro Runde."
+    },
+    {
+      "id": "x-summe-produkt",
+      "title": "Summe und Produkt",
+      "tier": 4,
+      "category": "denksport",
+      "teaser": "Jedes »Ich weiß es nicht« streicht Möglichkeiten.",
+      "md": "Zwei ganze Zahlen $x$ und $y$ mit $1<x<y$ und $x+y\\le100$ sind gewählt. Petra erfährt nur ihr **Produkt**, Sven nur ihre **Summe**. Beide kennen diese Regeln.\n\n- Sven: »Ich weiß, dass du die Zahlen nicht kennst.«\n- Petra: »Dann kenne ich sie jetzt.«\n- Sven: »Dann kenne ich sie jetzt auch.«\n\nDie kleinere Zahl ist {{0}}, die größere {{1}}.",
+      "answer": {
+        "type": "cloze",
+        "blanks": [
+          {
+            "accept": [
+              "4"
+            ],
+            "numeric": true,
+            "placeholder": "x"
+          },
+          {
+            "accept": [
+              "13"
+            ],
+            "numeric": true,
+            "placeholder": "y"
+          }
+        ]
+      },
+      "hints": [
+        "Sven ist sicher, dass Petra die Zahlen nicht kennt. Seine Summe lässt sich also nie als Summe zweier Primzahlen schreiben. Welche Summen bleiben?",
+        "Die möglichen Summen sind 11, 17, 23, 27, 29, 35, 37, 41, 47, 53. Teste die Zerlegungen von 17."
+      ],
+      "solution": "**Svens erste Aussage.** Wäre die Summe als $p+q$ mit zwei Primzahlen darstellbar, könnte Petras Produkt $pq$ sein, und dann kennte sie die Zahlen. Svens Summe hat also keine solche Zerlegung, und auch keine, deren Produkt sonst eindeutig ist. Übrig bleiben die Summen\n\n$$11,\\ 17,\\ 23,\\ 27,\\ 29,\\ 35,\\ 37,\\ 41,\\ 47,\\ 53.$$\n\n**Petras Aussage.** Von allen Zerlegungen ihres Produkts passt nur eine zu einer dieser Summen.\n\n**Svens zweite Aussage.** Unter den Zerlegungen seiner Summe erfüllt nur eine Petras Bedingung. Das trifft nur auf die Summe 17 zu: Von $2+15,\\ 3+14,\\ 4+13,\\ \\dots$ ist nur bei $4\\cdot13=52$ die Lage für Petra eindeutig, denn $52=2\\cdot26$ hat die Summe 28, die nicht auf der Liste steht.\n\nDie Zahlen sind **4 und 13**. Ein Programm, das alle Paare durchgeht, findet nur diese Lösung.",
+      "more": "Das Rätsel stammt von Hans Freudenthal (1969). Ändert man die Obergrenze, kann sich die Lösung ändern oder ganz verschwinden."
+    },
+    {
+      "id": "x-seil-anheben",
+      "title": "Ein Seil an einem Punkt anheben",
+      "tier": 4,
+      "category": "denksport",
+      "teaser": "Ein Meter mehr, aber nur an einer Stelle hochgezogen.",
+      "md": "Ein Seil liegt straff um den Äquator der Erde (Radius $6378$ km). Es wird um **1 m** verlängert. Diesmal wird es nicht gleichmäßig angehoben, sondern an **einem einzigen Punkt** so weit nach oben gezogen wie möglich, bis es wieder straff ist. Es berührt die Erde dann überall außer in einem Bereich um diesen Punkt, wo es in zwei geraden Stücken zur Spitze läuft.\n\nWie viele Meter hoch kommt die Spitze? Eine Genauigkeit von einem Meter reicht.",
+      "answer": {
+        "type": "numeric",
+        "answer": 121.5,
+        "tolerance": 1,
+        "placeholder": "Zahl eingeben",
+        "answerText": "≈ 121,5 m",
+        "unit": "m"
+      },
+      "hints": [
+        "Die geraden Stücke berühren die Erde tangential. Mit dem halben Mittelpunktswinkel $\\theta$ des freien Bereichs ist jedes Stück $R\\tan\\theta$ lang und ersetzt einen Bogen der Länge $R\\theta$.",
+        "Löse $R(\\tan\\theta-\\theta)=0{,}5$ m näherungsweise mit $\\tan\\theta-\\theta\\approx\\frac{\\theta^3}{3}$. Die Höhe ist $R\\left(\\frac1{\\cos\\theta}-1\\right)\\approx\\frac{R\\theta^2}{2}$."
+      ],
+      "solution": "Die beiden geraden Stücke berühren die Erde tangential. Gehört zu jedem Stück der Mittelpunktswinkel $\\theta$, ist es $R\\tan\\theta$ lang und ersetzt einen Bogen der Länge $R\\theta$. Der zusätzliche Meter verteilt sich auf beide Seiten:\n\n$$2R(\\tan\\theta-\\theta)=1\\text{ m}.$$\n\nMit $\\tan\\theta-\\theta\\approx\\frac{\\theta^3}3$ und $R=6\\,378\\,000$ m:\n\n$$\\theta^3\\approx\\frac{1{,}5}{R}\\ \\Rightarrow\\ \\theta\\approx0{,}00617.$$\n\nDie Höhe der Spitze ist\n\n$$h=R\\left(\\frac1{\\cos\\theta}-1\\right)\\approx\\frac{R\\theta^2}2\\approx121{,}5\\text{ m}.$$\n\nBeim gleichmäßigen Anheben sind es nur 16 cm. Am Punkt hochgezogen reicht derselbe Meter für die Höhe eines Hochhauses, und die geraden Stücke sind jeweils fast 40 km lang."
+    },
+    {
+      "id": "x-ziege",
+      "title": "Die Ziege auf der runden Wiese",
+      "tier": 4,
+      "category": "denksport",
+      "teaser": "Zwei Kreise, deren Schnittfläche die Hälfte sein soll.",
+      "md": "Eine kreisrunde Wiese hat den Radius 1. Am Zaun, also auf dem Rand des Kreises, ist eine Ziege mit einem Seil angebunden. Wie lang muss das Seil sein, damit die Ziege **genau die Hälfte** der Wiese abgrasen kann?\n\nGib drei Nachkommastellen an.",
+      "answer": {
+        "type": "numeric",
+        "answer": 1.1587285,
+        "tolerance": 0.001,
+        "placeholder": "Zahl eingeben",
+        "answerText": "≈ 1,159"
+      },
+      "hints": [
+        "Die abgrasbare Fläche ist die Schnittfläche zweier Kreise: Radius 1 um die Wiesenmitte, Radius $r$ um den Pflock.",
+        "Mit $r=2\\cos\\alpha$ (der Winkel $\\alpha$ liegt am Pflock zwischen Seil zum Schnittpunkt und Durchmesser) wird die Fläche $r^2\\alpha+\\pi-2\\alpha-r\\sin\\alpha$. Löse numerisch."
+      ],
+      "solution": "Die Ziege grast die Schnittfläche zweier Kreise ab: der Wiese (Radius 1, Mittelpunkt $M$) und des Seilkreises (Radius $r$, Mittelpunkt im Pflock $P$ auf dem Rand). Sei $S$ ein Schnittpunkt der Kreise und $\\alpha$ der Winkel zwischen $PS$ und $PM$. Im gleichschenkligen Dreieck $PMS$ gilt $r=2\\cos\\alpha$.\n\nDie Schnittfläche setzt sich aus einem Kreissektor um $P$ und einem Kreisabschnitt der Wiese zusammen:\n\n$$A(r)=r^2\\alpha+\\pi-2\\alpha-r\\sin\\alpha.$$\n\nDie Bedingung $A(r)=\\frac{\\pi}2$ lässt sich nicht geschlossen lösen. Mit Intervallhalbierung erhält man\n\n$$r\\approx1{,}1587.$$\n\nDas Seil ist also deutlich länger als der Radius der Wiese. Grob verständlich: Ein Teil des Seilkreises liegt außerhalb der Wiese und bringt nichts."
+    },
+    {
+      "id": "x-maus-kaese",
+      "title": "Die Maus im Käsewürfel",
+      "tier": 4,
+      "category": "diskret",
+      "teaser": "Färbe die kleinen Würfel wie ein Schachbrett.",
+      "md": "Ein Käsewürfel besteht aus $3\\times3\\times3$ kleinen Würfeln. Eine Maus beginnt in einem **Eckwürfel**, frisst ihn und geht immer in einen Nachbarwürfel mit gemeinsamer Fläche weiter. Sie will jeden der 27 Würfel genau einmal fressen.\n\nIn wie vielen verschiedenen Würfeln kann ihr Weg enden?",
+      "answer": {
+        "type": "numeric",
+        "answer": 13,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Färbe die Würfel abwechselnd hell und dunkel, so dass Nachbarn verschiedene Farben haben. Wie viele sind dunkel, wenn die Ecken dunkel sind?",
+        "Die Maus wechselt bei jedem Schritt die Farbe. Welche Farbe hat der 27. Würfel?"
+      ],
+      "solution": "Färbe den Würfel $(x,y,z)$ dunkel, wenn $x+y+z$ gerade ist. Dunkel sind dann die 8 Ecken und die 6 Flächenmitten, zusammen 14. Hell sind die 12 Kantenmitten und der Mittelwürfel, zusammen 13.\n\nDie Maus wechselt bei jedem Schritt die Farbe. Sie beginnt dunkel, also sind der 1., 3., ..., 27. Würfel dunkel: Der Weg endet in einem **dunklen** Würfel. Der Mittelwürfel ist also unmöglich, und auch der Startwürfel scheidet aus. Bleiben die 13 anderen dunklen Würfel: 7 Ecken und 6 Flächenmitten.\n\nEine Computersuche über alle Wege bestätigt, dass jeder dieser **13** Würfel tatsächlich als Ende vorkommt."
+    },
+    {
+      "id": "x-halsketten",
+      "title": "Armbänder aus sechs Perlen",
+      "tier": 4,
+      "category": "diskret",
+      "teaser": "Drehen und Wenden machen viele Muster gleich.",
+      "md": "Ein Armband besteht aus 6 Perlen im Kreis, jede ist schwarz oder weiß. Zwei Armbänder gelten als gleich, wenn man das eine durch **Drehen oder Umdrehen** in das andere überführen kann.\n\nWie viele verschiedene Armbänder gibt es?",
+      "answer": {
+        "type": "numeric",
+        "answer": 13,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Sortiere nach der Zahl der schwarzen Perlen: 0, 1, 2, 3, 4, 5, 6. Bei 2 schwarzen Perlen kommt es nur auf ihren Abstand an.",
+        "Bei 3 schwarzen Perlen gibt es drei Muster: alle nebeneinander, zwei nebeneinander, keine nebeneinander."
+      ],
+      "solution": "Ordne nach der Zahl $k$ der schwarzen Perlen:\n\n- $k=0$ und $k=6$: je 1.\n- $k=1$ und $k=5$: je 1.\n- $k=2$ (und genauso $k=4$): Abstand 1, 2 oder 3 zwischen den schwarzen Perlen, je 3.\n- $k=3$: alle drei nebeneinander, zwei nebeneinander und eine getrennt, oder abwechselnd: 3.\n\nZusammen $1+1+3+3+3+1+1=13$.\n\nOhne Umdrehen wären es 14: Bei $k=3$ sind die Muster »zwei nebeneinander, eine im Abstand 2 rechts« und »im Abstand 2 links« dann verschieden. Das Lemma von Burnside liefert beide Zahlen auch ohne Fallunterscheidung."
+    },
+    {
+      "id": "x-ramsey",
+      "title": "Freunde oder Fremde",
+      "tier": 4,
+      "category": "diskret",
+      "teaser": "Eine Person hat zu mindestens drei anderen dieselbe Beziehung.",
+      "md": "Bei einer Feier kennen sich je zwei Gäste oder sind sich fremd. Wie viele Gäste braucht man **mindestens**, damit es **sicher** drei gibt, die sich alle gegenseitig kennen, oder drei, die sich alle gegenseitig fremd sind?",
+      "answer": {
+        "type": "numeric",
+        "answer": 6,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Nimm eine Person A. Zu den anderen fünf hat sie mindestens dreimal dieselbe Beziehung.",
+        "Für 5 Gäste: Setz sie in einen Kreis, Nachbarn kennen sich, Nicht-Nachbarn nicht."
+      ],
+      "solution": "**Sechs reichen.** Nimm einen Gast A. Unter den fünf anderen kennt A mindestens drei, oder mindestens drei sind A fremd. Sagen wir, A kennt B, C, D. Kennen sich zwei davon, bilden sie mit A ein Trio von Bekannten. Kennt sich keiner von ihnen, sind B, C, D einander fremd. Im anderen Fall genauso.\n\n**Fünf reichen nicht.** Setz fünf Gäste in einen Kreis: Jeder kennt genau seine beiden Nachbarn. Drei gegenseitige Bekannte gibt es dann nicht, und drei gegenseitig Fremde auch nicht, denn unter drei von fünf Plätzen sind immer zwei Nachbarn.\n\nAlso **6**. Das ist die Ramsey-Zahl $R(3,3)$."
+    },
+    {
+      "id": "x-quadrate-schraeg",
+      "title": "Schräge Quadrate",
+      "tier": 4,
+      "category": "diskret",
+      "teaser": "Ein Quadrat muss nicht achsenparallel liegen.",
+      "md": "Ein Punktgitter besteht aus $4\\times4$ Punkten. Wie viele Quadrate gibt es, deren **vier Ecken** Gitterpunkte sind? Schräg liegende Quadrate zählen mit.",
+      "answer": {
+        "type": "numeric",
+        "answer": 20,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Jedes Quadrat passt in ein kleinstes achsenparalleles Quadrat, das es umschließt. Wie viele schräge Quadrate stecken in einem umschließenden Quadrat der Seitenlänge $s$?"
+      ],
+      "solution": "Jedes Gitterquadrat liegt in einem kleinsten achsenparallelen umschließenden Quadrat mit Seitenlänge $s$, und darin stecken genau $s$ Quadrate: das achsenparallele und $s-1$ schräge, deren Ecken auf den Seiten des umschließenden Quadrats liegen.\n\nIm $4\\times4$-Punktgitter gibt es umschließende Quadrate der Seitenlänge 1, 2, 3, und zwar $9$, $4$ und $1$ Stück:\n\n$$9\\cdot1+4\\cdot2+1\\cdot3=20.$$"
     }
   ]
 }

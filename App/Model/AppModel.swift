@@ -82,6 +82,8 @@ struct LessonSession: Identifiable, Equatable {
     var library = false
     /// A puzzle (mode .puzzle): no clock, as many answers as wanted, hints and the full solution.
     var puzzle: PuzzleRef? = nil
+    /// The puzzle was drawn at random by level; the next one after it is drawn the same way.
+    var puzzleRandom = false
 }
 
 enum AppTab: String, Hashable {
@@ -242,10 +244,31 @@ final class AppModel {
 
     func puzzleURL(_ puzzle: PuzzleRef) -> String { "lw://app/" + (puzzle.file ?? "puzzles/index.json") }
 
-    func startPuzzle(_ puzzle: PuzzleRef) {
+    func startPuzzle(_ puzzle: PuzzleRef, random: Bool = false) {
         var session = LessonSession(mode: .puzzle, title: puzzle.title, accentHex: puzzleTierHex(puzzle.tier))
         session.puzzle = puzzle
+        session.puzzleRandom = random
         presentedLesson = session
+    }
+
+    func isPuzzleOpen(_ puzzle: PuzzleRef) -> Bool { PuzzlePick.isOpen(state.puzzles[puzzle.id]) }
+
+    /// A random open puzzle that fits the puzzle level (mostly its tier, now and then one lighter or harder), from all
+    /// puzzles or from a filtered list. The current one is skipped as long as another is open.
+    func randomPuzzle(excluding current: PuzzleRef? = nil, in pool: [PuzzleRef]? = nil) -> PuzzleRef? {
+        var rng = SystemRandomNumberGenerator()
+        let list = pool ?? puzzles
+        let level = state.puzzleLevel.level
+        return PuzzlePick.random(from: list, records: state.puzzles, level: level, excluding: current?.id, using: &rng)
+            ?? PuzzlePick.random(from: list, records: state.puzzles, level: level, using: &rng)
+    }
+
+    /// Starts a random puzzle by level; false when none is open.
+    @discardableResult
+    func startRandomPuzzle(excluding current: PuzzleRef? = nil, in pool: [PuzzleRef]? = nil) -> Bool {
+        guard let p = randomPuzzle(excluding: current, in: pool) else { return false }
+        startPuzzle(p, random: true)
+        return true
     }
 
     /// A report of the runtime about the puzzle on screen; returns the points it brought.
@@ -874,7 +897,7 @@ final class AppModel {
 
     // MARK: links for shortcuts on the home screen
 
-    /// lernwerk://weiter, lernwerk://wiederholen, lernwerk://tagesmix, lernwerk://puzzle
+    /// lernwerk://weiter, lernwerk://wiederholen, lernwerk://tagesmix, lernwerk://puzzle, lernwerk://zufallsraetsel
     func open(_ url: URL) {
         guard url.scheme == "lernwerk", presentedLesson == nil else { return }
         switch url.host() ?? "" {
@@ -886,6 +909,9 @@ final class AppModel {
         case "puzzle":
             selectedTab = .review
             if let next = nextPuzzle() { startPuzzle(next) }
+        case "zufallsraetsel":
+            selectedTab = .review
+            startRandomPuzzle()
         default:
             selectedTab = .learn
             if let target = continueTarget { start(target.course, target.lesson) }

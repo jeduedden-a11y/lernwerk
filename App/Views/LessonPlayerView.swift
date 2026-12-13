@@ -161,7 +161,7 @@ struct LessonPlayerView: View {
         }
         .sheet(item: $finished, onDismiss: afterCompletion) { f in
             if session.mode == .puzzle, let puzzle = session.puzzle {
-                PuzzleCompletionView(puzzle: puzzle, info: f.result.puzzle, gained: f.xp, onNext: { next in
+                PuzzleCompletionView(puzzle: puzzle, info: f.result.puzzle, gained: f.xp, random: session.puzzleRandom, onNext: { next in
                     puzzleAfterFinish = next
                     finished = nil
                 })
@@ -325,7 +325,7 @@ struct LessonPlayerView: View {
             dismiss()
             Task { @MainActor in
                 try? await Task.sleep(nanoseconds: 550_000_000)
-                model.startPuzzle(next)
+                model.startPuzzle(next, random: session.puzzleRandom)
             }
         } else if reviewAfterFinish {
             // the evaluated exam stays open: every task with its solution, the table per topic on top
@@ -615,7 +615,7 @@ struct LessonPlayerView: View {
             options["mode"] = "puzzle"
             options["puzzle"] = [
                 "url": model.puzzleURL(puzzle), "id": puzzle.id,
-                "kicker": (["Puzzle", PuzzleScore.tierName(puzzle.tier)] + (category.map { [$0] } ?? [])).joined(separator: " · "),
+                "kicker": ([session.puzzleRandom ? "Zufallsrätsel" : "Puzzle", PuzzleScore.tierName(puzzle.tier)] + (category.map { [$0] } ?? [])).joined(separator: " · "),
                 "points": PuzzleScore.base(tier: puzzle.tier),
                 "hintsShown": record?.hints ?? 0,
                 "revealedBefore": record?.revealed ?? false,

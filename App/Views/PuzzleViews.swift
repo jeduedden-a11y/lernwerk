@@ -22,6 +22,18 @@ enum PuzzleText {
     }
 
     static func count(_ n: Int) -> String { n == 1 ? "1 Rätsel" : "\(n) Rätsel" }
+
+    /// What »Zufällig« draws at this level.
+    static func random(level: Int) -> String {
+        let tier = PuzzlePick.tier(level: level)
+        let other: String
+        switch tier {
+        case 1: other = "ab und zu Mittel"
+        case 4: other = "ab und zu Schwer"
+        default: other = "ab und zu eine Stufe leichter oder schwerer"
+        }
+        return "Zufällig passt zu Level \(level): meist \(PuzzleScore.tierName(tier)), \(other)."
+    }
 }
 
 /// Level ring with points to the next level and the streak.
@@ -106,7 +118,22 @@ struct PuzzleSection: View {
         if !model.puzzles.isEmpty {
             let solved = model.state.puzzlesSolved
             VStack(alignment: .leading, spacing: 12) {
-                SectionTitle(title: "Puzzle", trailing: "\(solved) von \(model.puzzles.count) gelöst")
+                HStack(alignment: .firstTextBaseline) {
+                    Text("Puzzle").font(.title3.bold())
+                    Spacer()
+                    NavigationLink(value: PuzzleRoute()) {
+                        HStack(spacing: 3) {
+                            Text("\(solved) von \(model.puzzles.count) gelöst")
+                            Image(systemName: "chevron.right").font(.caption.weight(.semibold))
+                        }
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Alle Rätsel, \(solved) von \(model.puzzles.count) gelöst")
+                }
+                .padding(.top, 6)
                 VStack(alignment: .leading, spacing: 14) {
                     Text("Rätsel ohne Uhr: Wahrscheinlichkeit, Strategie, Logik und Zahlen. In Ruhe nachdenken und so oft prüfen, wie du willst.")
                         .font(.subheadline)
@@ -114,27 +141,47 @@ struct PuzzleSection: View {
                         .fixedSize(horizontal: false, vertical: true)
                     PuzzleStatsRow()
                     PuzzleTierBars()
-                    HStack(spacing: 10) {
-                        if let next = model.nextPuzzle() {
+                    if let next = model.nextPuzzle() {
+                        HStack(spacing: 10) {
                             Button {
                                 model.startPuzzle(next)
                             } label: {
                                 Label("Nächstes Rätsel", systemImage: "play.fill")
                                     .font(.headline)
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.85)
                                     .frame(maxWidth: .infinity)
                             }
                             .buttonStyle(.glassProminent)
                             .tint(next.level.colors[0])
                             .accessibilityHint("\(next.title), \(next.level.name)")
+                            Button {
+                                model.startRandomPuzzle()
+                            } label: {
+                                Label("Zufällig", systemImage: "dice.fill")
+                                    .font(.headline)
+                                    .lineLimit(1)
+                                    .frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(.glass)
+                            .accessibilityLabel("Zufälliges Rätsel")
+                            .accessibilityHint(PuzzleText.random(level: model.state.puzzleLevel.level))
                         }
+                        .controlSize(.large)
+                        Text(PuzzleText.random(level: model.state.puzzleLevel.level))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityHidden(true)
+                    } else {
                         NavigationLink(value: PuzzleRoute()) {
-                            Text("Alle Rätsel")
+                            Label("Alle Rätsel", systemImage: "list.bullet")
                                 .font(.headline)
                                 .frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.glass)
+                        .controlSize(.large)
                     }
-                    .controlSize(.large)
                 }
                 .card()
             }
@@ -188,18 +235,33 @@ struct PuzzleHomeCard: View {
                 .buttonStyle(.plain)
                 .accessibilityHint("Öffnet alle Rätsel")
                 if let next {
-                    Button {
-                        model.startPuzzle(next)
-                    } label: {
-                        Image(systemName: "play.fill")
-                            .font(.body.weight(.semibold))
-                            .frame(width: 22, height: 22)
+                    GlassEffectContainer(spacing: 8) {
+                        HStack(spacing: 8) {
+                            Button {
+                                model.startRandomPuzzle()
+                            } label: {
+                                Image(systemName: "dice.fill")
+                                    .font(.body.weight(.semibold))
+                                    .frame(width: 22, height: 22)
+                            }
+                            .buttonStyle(.glass)
+                            .buttonBorderShape(.circle)
+                            .controlSize(.large)
+                            .accessibilityLabel("Zufälliges Rätsel passend zu Level \(lv.level)")
+                            Button {
+                                model.startPuzzle(next)
+                            } label: {
+                                Image(systemName: "play.fill")
+                                    .font(.body.weight(.semibold))
+                                    .frame(width: 22, height: 22)
+                            }
+                            .buttonStyle(.glassProminent)
+                            .buttonBorderShape(.circle)
+                            .tint(next.level.colors[0])
+                            .controlSize(.large)
+                            .accessibilityLabel("Nächstes Rätsel starten: \(next.title)")
+                        }
                     }
-                    .buttonStyle(.glassProminent)
-                    .buttonBorderShape(.circle)
-                    .tint(next.level.colors[0])
-                    .controlSize(.large)
-                    .accessibilityLabel("Nächstes Rätsel starten: \(next.title)")
                 }
             }
             .card(padding: 14, radius: 22)
@@ -297,6 +359,17 @@ struct PuzzleListView: View {
         .background { TintBackground(tints: [PuzzleStatsRow.tint]) }
         .navigationTitle("Puzzle")
         .navigationBarTitleDisplayMode(.large)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    model.startRandomPuzzle(in: list)
+                } label: {
+                    Label("Zufälliges Rätsel", systemImage: "dice")
+                }
+                .disabled(!list.contains { model.isPuzzleOpen($0) })
+                .accessibilityHint("Aus den angezeigten Rätseln, passend zu deinem Level")
+            }
+        }
         .animation(.smooth, value: tier)
         .animation(.smooth, value: category)
         .animation(.smooth, value: stand)
@@ -405,13 +478,15 @@ struct PuzzleCompletionView: View {
     let puzzle: PuzzleRef
     let info: PuzzleInfo?
     let gained: Int
+    /// Drawn at random by level: the next one is drawn the same way.
+    var random = false
     var onNext: (PuzzleRef) -> Void
 
     var body: some View {
         let lv = model.state.puzzleLevel
         let before = PuzzleLevel.of(points: lv.total - gained)
         let streak = model.puzzleStreak
-        let next = model.nextPuzzle(after: puzzle)
+        let next = random ? model.randomPuzzle(excluding: puzzle) : model.nextPuzzle(after: puzzle)
         VStack(spacing: 18) {
             ZStack {
                 GoalRing(value: lv.share, tint: PuzzleStatsRow.tint, lineWidth: 12)
@@ -450,13 +525,13 @@ struct PuzzleCompletionView: View {
                         Button {
                             onNext(next)
                         } label: {
-                            Label("Nächstes Rätsel", systemImage: "arrow.right")
+                            Label(random ? "Noch ein Zufallsrätsel" : "Nächstes Rätsel", systemImage: random ? "dice" : "arrow.right")
                                 .font(.headline)
                                 .frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.glass)
                         .controlSize(.large)
-                        .accessibilityHint("\(next.title), \(next.level.name)")
+                        .accessibilityHint(random ? PuzzleText.random(level: lv.level) : "\(next.title), \(next.level.name)")
                     }
                     Button {
                         dismiss()
