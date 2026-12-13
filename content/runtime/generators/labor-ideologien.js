@@ -107,7 +107,7 @@
       hint: "Schau auf die Achse Herrschaft: Wer liegt ganz unten?",
       why: "Anarchisten wollen den Staat durch freie Gemeinschaften ersetzen, Anarchokapitalisten durch Märkte. Marx und Lenin erwarteten zwar, dass der Staat in der klassenlosen Gesellschaft abstirbt, wollten ihn aber zuerst erobern." },
     { md: "Markiere alle Strömungen, die das **Privateigentum an Produktionsmitteln** abschaffen wollen.", ids: ["marxismus", "leninismus", "anarchismus"],
-      hint: "Schau auf die Achse Wirtschaft: Wer liegt beim Gemeineigentum?",
+      hint: "Schau auf die Achse Wirtschaft und lies die Begründungen: Gelenkt heißt noch nicht enteignet.",
       why: "Die Sozialdemokratie forderte das bis zum Godesberger Programm von 1959 ebenfalls. Bei Platon leben nur die Wächter ohne Eigentum, Bauern und Handwerker behalten es; der Faschismus ließ es bestehen und lenkte es." },
     { md: "Markiere alle Strömungen, die als **Antwort auf die Französische Revolution** entstanden.", ids: ["konservatismus", "reaktion"],
       hint: "Die Revolution begann 1789; gesucht sind zwei Antworten aus den 1790er Jahren.",

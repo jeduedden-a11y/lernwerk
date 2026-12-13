@@ -12,7 +12,7 @@
   "use strict";
 
   const DIMS = [
-    { id: "wirtschaft", name: "Wirtschaft", q: "Wer soll über Produktion und Verteilung entscheiden?", poles: ["Gemeineigentum", "freier Markt"] },
+    { id: "wirtschaft", name: "Wirtschaft", q: "Wer soll über Produktion und Verteilung entscheiden?", poles: ["gelenkt, Gemeineigentum", "freier Markt"] },
     { id: "herrschaft", name: "Herrschaft", q: "Wie viel Zwang darf die Ordnung kosten?", poles: ["herrschaftsfrei", "totale Herrschaft"] },
     { id: "gleichheit", name: "Gleichheit", q: "Wie viel Gleichheit verlangt Gerechtigkeit?", poles: ["Gleichheit", "Rangordnung"] },
     { id: "wandel", name: "Wandel", q: "Was soll aus der Ordnung ihrer Zeit werden?", poles: ["Umsturz", "Rückkehr"] },
@@ -54,9 +54,9 @@
       works: [["Jean Bodin", "Sechs Bücher über den Staat", "1576", true], ["Thomas Hobbes", "Leviathan", "1651", true]],
       kern: "Frieden braucht einen Souverän mit ungeteilter Macht. Bodin bestimmte die Souveränität als höchste, an keine menschlichen Gesetze gebundene Gewalt. Hobbes begründete sie mit einem Vertrag: Ohne Staat herrscht ein Krieg aller gegen alle, also übertragen alle ihre Macht einem Souverän.",
       kenn: "Ohne Staat herrschte ein Krieg aller gegen alle; deshalb sollen alle ihre Macht einem Souverän übertragen, dessen Gewalt ungeteilt bleibt.",
-      pos: [0, 1.5, 0.5, 1, 0, -2],
+      pos: [-0.5, 1.5, 0.5, 1, 0, -2],
       why: [
-        "Die Wirtschaftsordnung ist nicht ihr Thema; bei Hobbes besteht Eigentum nur, soweit der Souverän es sichert.",
+        "Merkantilismus: Der Staat lenkt Handel und Gewerbe mit Zöllen, Privilegien und Manufakturen; bei Hobbes besteht Eigentum nur, soweit der Souverän es sichert.",
         "Der Souverän ist an keine Gesetze gebunden und kann nicht abgesetzt werden; wo das Gesetz schweigt, bleiben die Untertanen frei.",
         "Hobbes hält die Menschen von Natur für gleich; vor dem Souverän sind alle Untertanen, Rang und Stände bleiben.",
         "Aufruhr und Bürgerkrieg gelten als schlimmstes Übel; die bestehende Ordnung soll gesichert werden.",
@@ -118,9 +118,9 @@
       works: [["Joseph de Maistre", "Betrachtungen über Frankreich", "1796", true], ["Joseph de Maistre", "Die Abende von Sankt Petersburg", "1821", true]],
       kern: "Aufklärung und Revolution gelten als Abfall von Gott. Legitim ist nur die von Gott gestiftete Ordnung aus Thron und Altar; Monarchie und Kirche sollen wiederhergestellt werden. Eine Verfassung, die Menschen aus Vernunft entwerfen, sei wertlos.",
       kenn: "Eine Verfassung, die Menschen am Schreibtisch entwerfen, ist wertlos; legitim ist nur die gottgewollte Ordnung aus Thron und Altar.",
-      pos: [0, 1.5, 1.5, 2, 1.5, -2],
+      pos: [-0.5, 1.5, 1.5, 2, 1.5, -2],
       why: [
-        "Die Wirtschaft ist kein eigenes Thema; Leitbild ist die ständische Ordnung vor 1789.",
+        "Leitbild ist die ständische Ordnung vor 1789 mit Zünften und Grundherrschaft statt Gewerbefreiheit und freiem Markt.",
         "Unbeschränkte Monarchie im Bund mit der Kirche; de Maistre nannte den Henker den Grundstein der Ordnung.",
         "Stände und Rang sind gottgewollt; Gleichheit gilt als Irrlehre der Revolution.",
         "Will hinter 1789 zurück: Monarchie und Kirche sollen wiederhergestellt werden.",
@@ -230,9 +230,9 @@
       works: [["Giovanni Gentile", "Manifest der faschistischen Intellektuellen", "1925", false], ["Benito Mussolini und Giovanni Gentile", "Die Lehre des Faschismus", "1932", false]],
       kern: "Die Nation gilt als lebendige Einheit, der sich alles unterordnet: »Alles im Staat, nichts außerhalb des Staates, nichts gegen den Staat« (Mussolini 1925). Liberalismus, Demokratie und Marxismus gelten als Verfall; ein Führer und eine Partei sollen die Nation durch Kampf und Opfer erneuern. Der Nationalsozialismus verband dies mit einem biologischen Rassismus bis zum Völkermord.",
       kenn: "Alles im Staat, nichts außerhalb des Staates, nichts gegen den Staat: Die Nation soll durch Kampf und Opfer wiedergeboren werden.",
-      pos: [0.5, 2, 2, -1.5, 2, -1.5],
+      pos: [-1.5, 2, 2, -1.5, 2, -1.5],
       why: [
-        "Korporativismus: Das Privateigentum bleibt, doch Staat und Korporationen lenken Arbeit und Kapital.",
+        "Lenkungswirtschaft: Das Privateigentum bleibt dem Namen nach, doch Staat und Korporationen entscheiden über Produktion, Preise, Löhne und Investitionen; Autarkie und Staatsholdings rücken den Faschismus näher an die Planwirtschaft als an den freien Markt.",
         "Totaler Staat: Führer, Einheitspartei, Terror gegen Gegner.",
         "Ungleichheit gilt als natürlich und fruchtbar, im Nationalsozialismus als Rangordnung von »Rassen«.",
         "Revolutionär gegen die liberale Ordnung, im Namen einer mythischen Wiedergeburt der Nation.",
