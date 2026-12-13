@@ -8,7 +8,8 @@ struct PathRoute: Hashable {
 }
 
 /// The learning path: subject overview and a skill tree per course, drawn by the runtime (runtime/overview.js),
-/// so its look can change without a new IPA. Lessons and training rounds start from here.
+/// so its look can change without a new IPA. Lessons, training rounds and labs (stations between the lessons) start
+/// from here; AppModel.openFromPath and practiceFromPath tell a lab from a lesson.
 struct PathView: View {
     @Environment(AppModel.self) private var model
     var subject: String?
@@ -35,8 +36,10 @@ struct PathView: View {
             "mode": "overview",
             "subject": subject ?? "",
             "progress": model.overviewProgress(),
-            "theme": ["accent": model.courses.first?.color ?? "#D2502C", "fontScale": UIFontMetrics.default.scaledValue(for: 17) / 17],
+            "theme": ["accent": model.courses.first?.color ?? "#BE4828", "fontScale": UIFontMetrics.default.scaledValue(for: 17) / 17],
             "insets": ["top": 6, "bottom": 6],
+            // labs as square stations after their lesson; they come back as open "lab:<id>" and practice "lab-<id>"
+            "labStations": true,
         ]
     }
 

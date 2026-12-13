@@ -203,7 +203,7 @@
           const val = mode === "joint" ? v.values[assign[v.id]] : isEv ? "= " + v.values[evidence[v.id]] : isQ ? "gesucht" : "unbekannt";
           const tv = K.text(g, v.x, v.y + 10, val, "s-text");
           if (mode === "joint") {
-            tv.style.fill = "var(--accent)"; tv.style.fontWeight = 650;
+            tv.style.fill = "var(--accent-text)"; tv.style.fontWeight = 650;
             K.text(g, v.x + BW / 2 - 4, v.y - BH / 2 - 8, "Faktor " + K.fmt(pr(v, assign), 2), "s-text", "end");
             box.style.cursor = locked ? "default" : "pointer";
             box.addEventListener("click", () => { if (locked) return; assign[v.id] = (assign[v.id] + 1) % v.values.length; paint(); ctx.changed(); });
@@ -951,7 +951,7 @@
             const x1 = tx(focus), y1 = ty(focus) - 13, x2 = tx(i), y2 = ty(i) - 13;
             const mxp = (x1 + x2) / 2, myp = Math.min(y1, y2) - 18 - Math.min(26, Math.abs(x2 - x1) * 0.12);
             K.svg("path", { d: "M" + x1 + "," + y1 + " Q" + mxp + "," + myp + " " + x2 + "," + y2, fill: "none", stroke: "var(--accent)", "stroke-width": 1 + 9 * wv, opacity: 0.15 + 0.85 * (wv / mx), "stroke-linecap": "round" }, g);
-            if (wv >= 0.08) K.text(g, x2, y2 - 22, K.fmt(100 * wv, 0) + " %", "s-text-strong").style.fill = "var(--accent)";
+            if (wv >= 0.08) K.text(g, x2, y2 - 22, K.fmt(100 * wv, 0) + " %", "s-text-strong").style.fill = "var(--accent-text)";
           });
         }
         toks.forEach((t, i) => {

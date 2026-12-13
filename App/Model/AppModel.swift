@@ -84,6 +84,10 @@ struct LessonSession: Identifiable, Equatable {
     var puzzle: PuzzleRef? = nil
     /// The puzzle was drawn at random by level; the next one after it is drawn the same way.
     var puzzleRandom = false
+    /// A video proof of a mistake-log entry: the entry's task as stored (JSON text). The session also carries labURL
+    /// (a lesson built from the task), so it runs and records nothing like a free lab; a player that knows the runtime
+    /// mode "videoproof" starts that instead (docs/council/videobeweis-vertrag.md).
+    var videoProofTask: String? = nil
 }
 
 enum AppTab: String, Hashable {
@@ -106,6 +110,8 @@ final class AppModel {
     private(set) var courses: [Course] = []
     /// Subject folders (Mathematik, Informatik, ...) as content/courses/index.json defines them.
     private(set) var subjects: [Subject] = []
+    /// Structure, preceding lesson and subjects of every lab, keyed "course/lab" (read from course.json beside LabRef).
+    private(set) var labExtras: [String: LabExtra] = [:]
     var state: LearnerState
     var contentPhase: Phase = .idle
     var vaultPhase: Phase = .idle
@@ -189,6 +195,14 @@ final class AppModel {
                                   color: "#8E8E93", courses: rest))
         }
         subjects = groups
+        // fields of the lab entries that LabRef does not carry: structure, the lesson a lab follows, its subjects
+        var extras: [String: LabExtra] = [:]
+        for c in courses where !c.labList.isEmpty {
+            for e in locator.decode(LabExtraFile.self, "courses/\(c.id)/course.json")?.labs ?? [] {
+                extras[c.id + "/" + e.id] = e
+            }
+        }
+        labExtras = extras
         reloadPuzzles()
     }
 
@@ -586,7 +600,7 @@ final class AppModel {
             return ReviewItem(lessonUrl: lessonURL(c, card.lessonId), stepId: card.stepId)
         }
         presentedLesson = LessonSession(mode: .review, course: course, reviewItems: items, title: "Wiederholung",
-                                        accentHex: course?.color ?? courses.first?.color ?? "#D2502C")
+                                        accentHex: course?.color ?? courses.first?.color ?? "#BE4828")
     }
 
     // MARK: training
@@ -637,15 +651,28 @@ final class AppModel {
         return ["done": done.sorted(), "skipped": skipped.sorted(), "started": started, "practice": practice, "streak": streak]
     }
 
-    /// Lesson or training round chosen on the learning path page.
+    /// Lesson or training round chosen on the learning path page. A lab station sends its lab as "lab:<id>".
     func openFromPath(courseId: String, lessonId: String) {
-        guard let c = course(courseId), let l = c.lessons.first(where: { $0.id == lessonId }) else { return }
+        guard let c = course(courseId) else { return }
+        if lessonId.hasPrefix("lab:") {
+            let labId = String(lessonId.dropFirst(4))
+            if let lab = c.labList.first(where: { $0.id == labId }) { startLab(c, lab) }
+            return
+        }
+        guard let l = c.lessons.first(where: { $0.id == lessonId }) else { return }
         start(c, l)
     }
 
+    /// A training round from the learning path: a training topic, or the build tasks of a lab station ("lab-<id>").
     func practiceFromPath(courseId: String, topicId: String, level: Int) {
-        guard let c = course(courseId), let t = c.practiceTopics.first(where: { $0.id == topicId }), isUnlocked(t) else { return }
-        startPractice(c, t, level: level)
+        guard let c = course(courseId) else { return }
+        if let t = c.practiceTopics.first(where: { $0.id == topicId }) {
+            if isUnlocked(t) { startPractice(c, t, level: level) }
+            return
+        }
+        if let t = c.labList.compactMap(\.taskTopic).first(where: { $0.id == topicId }) {
+            startPractice(c, t, level: level)
+        }
     }
 
     func startPractice(_ course: Course, _ topic: PracticeTopic, level: Int) {
@@ -689,6 +716,166 @@ final class AppModel {
             let items: [(course: Course, lab: LabRef)] = found.flatMap { c in c.labList.map { (course: c, lab: $0) } }
             return items.isEmpty ? nil : (subject: subject, items: items)
         }
+    }
+
+    // MARK: lab hub (Lernen) and lab stations (learning path)
+
+    /// Every lab with its extra fields, in the order of the subjects and courses.
+    var labItems: [LabItem] {
+        subjects.flatMap { subject in
+            subject.courses.compactMap { course($0) }.flatMap { c in
+                c.labList.map { LabItem(course: c, lab: $0, extra: labExtras[c.id + "/" + $0.id]) }
+            }
+        }
+    }
+
+    /// The labs by structure, in the fixed order of LabStructure.all; labs without a known structure come last.
+    var labStructureGroups: [LabGroup] {
+        let items = labItems
+        var groups: [LabGroup] = LabStructure.all.compactMap { s -> LabGroup? in
+            let list = items.filter { $0.extra?.struktur == s.id }
+            return list.isEmpty ? nil : LabGroup(id: "s:" + s.id, title: s.title, symbol: s.symbol, color: nil, items: list)
+        }
+        let known = Set(LabStructure.all.map(\.id))
+        let rest = items.filter { !known.contains($0.extra?.struktur ?? "") }
+        if !rest.isEmpty {
+            groups.append(LabGroup(id: "s:_weitere", title: "Weitere", symbol: "flask.fill", color: nil, items: rest))
+        }
+        return groups
+    }
+
+    /// The labs by subject, as the Üben tab lists them.
+    var labSubjectGroups: [LabGroup] {
+        labGroups.map { g in
+            LabGroup(id: "f:" + g.subject.id, title: g.subject.title, symbol: g.subject.symbol, color: g.subject.color,
+                     items: g.items.map { LabItem(course: $0.course, lab: $0.lab, extra: labExtras[$0.course.id + "/" + $0.lab.id]) })
+        }
+    }
+
+    /// The subjects a lab uses (its faecher, else the subject of its course), in the order of the subjects.
+    func labSubjects(_ item: LabItem) -> [Subject] {
+        if let ids = item.extra?.faecher, !ids.isEmpty {
+            let found = subjects.filter { ids.contains($0.id) }
+            if !found.isEmpty { return found }
+        }
+        return subject(of: item.course).map { [$0] } ?? []
+    }
+
+    /// The lesson after which the lab is a station on the learning path.
+    func labAfterLesson(_ item: LabItem) -> LessonRef? {
+        guard let id = item.extra?.after else { return nil }
+        return item.course.lessons.first { $0.id == id }
+    }
+
+    /// Highest level of the lab's build tasks passed (0 to 4); nil when the lab has no build tasks.
+    func labLevel(_ item: LabItem) -> Int? {
+        guard let topic = item.lab.taskTopic else { return nil }
+        return practiceStat(item.course, topic).highestMastered
+    }
+
+    /// Open cases for the lab hub: video proofs from the mistake logs (newest first), then the break points
+    /// ("Bruchstelle" lessons) that are not finished yet.
+    var openLabCases: [LabCase] { videoProofCases + breakPointCases.filter { !$0.isSettled } }
+
+    /// Every mistake-log entry with a video proof, newest first.
+    var videoProofCases: [LabCase] {
+        state.mistakes
+            .filter { $0.videoProof != nil }
+            .sorted { $0.date > $1.date }
+            .compactMap { m in course(m.courseId).map { LabCase(course: $0, kind: .videoProof(m), isSettled: false) } }
+    }
+
+    /// The break-point lessons of all courses ("Bruchstelle: ..."), open ones first.
+    var breakPointCases: [LabCase] {
+        let all = courses.flatMap { c in
+            c.lessons.filter { $0.isReady && ($0.id.contains("bruchstelle") || $0.title.hasPrefix("Bruchstelle")) }
+                .map { LabCase(course: c, kind: .breakPoint($0), isSettled: state.isSettled($0.id)) }
+        }
+        return all.filter { !$0.isSettled } + all.filter(\.isSettled)
+    }
+
+    /// Opens a case: a video proof, or the break-point lesson.
+    func openCase(_ labCase: LabCase) {
+        switch labCase.kind {
+        case .videoProof(let m): startVideoProof(labCase.course, m)
+        case .breakPoint(let l): start(labCase.course, l)
+        }
+    }
+
+    // MARK: video proof (mistake log)
+
+    /// Video proof of a logged mistake: the runtime explains the wrong number with the neighbouring question it answers.
+    /// Nothing is recorded; the entry stays in the mistake log until the task itself is solved there.
+    func startVideoProof(_ course: Course, _ mistake: Mistake) {
+        guard let proof = mistake.videoProof, let url = Self.videoProofLessonURL(proof) else {
+            toast = "Für diesen Eintrag gibt es keinen Videobeweis."
+            return
+        }
+        var session = LessonSession(mode: .lesson, course: course, title: "Videobeweis", accentHex: course.color)
+        session.videoProofTask = mistake.task
+        session.labURL = url
+        presentedLesson = session
+    }
+
+    /// The video proof as a lesson of two steps (the proof, then the same trap with new numbers), as a data URL the
+    /// runtime loads like a lab file. It mirrors LW.videoProof.lesson in widgets/videobeweis.js; the widget analyses
+    /// the numbers itself, so the texts here stay neutral about which trap it finds.
+    static func videoProofLessonURL(_ proof: [String: Any]) -> String? {
+        guard let ask = proof["ask"] as? String, let n = (proof["n"] as? NSNumber)?.intValue,
+              let p = (proof["p"] as? NSNumber)?.doubleValue else { return nil }
+        let k = (proof["k"] as? NSNumber)?.intValue
+        let a = (proof["a"] as? NSNumber)?.intValue
+        let b = (proof["b"] as? NSNumber)?.intValue
+        let tex: String
+        switch ask {
+        case "eq": tex = k.map { "P(X = \($0))" } ?? ""
+        case "le": tex = k.map { "P(X \\le \($0))" } ?? ""
+        case "lt": tex = k.map { "P(X < \($0))" } ?? ""
+        case "ge": tex = k.map { "P(X \\ge \($0))" } ?? ""
+        case "gt": tex = k.map { "P(X > \($0))" } ?? ""
+        case "between":
+            if let a, let b { tex = "P(\(a) \\le X \\le \(b))" } else { tex = "" }
+        default: tex = ""
+        }
+        guard !tex.isEmpty else { return nil }
+        // p with at most four decimals and no trailing zeros (0.3, not 0.30000000000000004), decimal comma
+        let pPlain = String(format: "%.4f", p).replacingOccurrences(of: "\\.?0+$", with: "", options: .regularExpression)
+        let pText = pPlain.replacingOccurrences(of: ".", with: "{,}")
+        let model = "X \\sim B(\(n);\\,\(pText))"
+        // the header line under the title, as plain text like the runtime's: "X ~ B(20; 0,3), gefragt war P(X < 7)"
+        let askedPlain = tex.replacingOccurrences(of: "\\le", with: "≤").replacingOccurrences(of: "\\ge", with: "≥")
+        let answered = (proof["answered"] as? String).flatMap { proof["trapLabel"] is String ? $0 : nil }
+        let subtitle = "X ~ B(\(n); \(pPlain.replacingOccurrences(of: ".", with: ","))), gefragt war " + askedPlain
+            + (answered.map { ". Deine Zahl gehört zu " + $0 + "." } ?? ".")
+        var params = proof
+        params["dist"] = "binom"
+        var transfer: [String: Any] = ["dist": "binom", "transfer": true, "ask": ask]
+        if let trap = proof["trap"] as? String { transfer["trap"] = trap }
+        if let note = proof["note"] as? [String: Any] { transfer["note"] = note }
+        let trapLabel = proof["trapLabel"] as? String
+        let lesson: [String: Any] = [
+            "id": "videoproof",
+            "title": trapLabel != nil ? "Deine Zahl beantwortet die Nachbarfrage" : "Richtig gegen deine Antwort",
+            "subtitle": subtitle,
+            "kicker": "Videobeweis",
+            "steps": [
+                [
+                    "id": "vb1", "type": "widget", "widget": "videobeweis", "label": "Videobeweis",
+                    "md": trapLabel != nil
+                        ? "Gestellt war $\(tex)$ mit $\(model)$. Das Bild legt die richtige Rechnung neben deine Zahl: richtig durchgezogen, deine Antwort gestrichelt, der Unterschied schraffiert. Benenne darunter, woran es lag."
+                        : "Gestellt war $\(tex)$ mit $\(model)$. Deine Zahl passt zu keiner der typischen Nachbarfragen; das Bild zeigt deshalb nur die richtige Rechnung. Wähle darunter den Ausdruck, der die gefragte Wahrscheinlichkeit ergibt.",
+                    "params": params, "goal": [String: Any](),
+                ] as [String: Any],
+                [
+                    "id": "vb2", "type": "widget", "widget": "videobeweis", "label": "Gleiche Falle, neue Zahlen",
+                    "md": "Dieselbe Falle mit neuen Zahlen. Wähle den Ausdruck, der die gefragte Wahrscheinlichkeit ergibt; danach zeigt das Labor die richtige Grenze und die Falle.",
+                    "params": transfer, "goal": [String: Any](),
+                ] as [String: Any],
+            ],
+        ]
+        guard JSONSerialization.isValidJSONObject(lesson),
+              let data = try? JSONSerialization.data(withJSONObject: lesson) else { return nil }
+        return "data:application/json;base64," + data.base64EncodedString()
     }
 
     // MARK: exams from files and the admission tests
@@ -888,7 +1075,7 @@ final class AppModel {
     func startMix() {
         let plan = mixPlan()
         guard !plan.items.isEmpty || !plan.picks.isEmpty else { return }
-        presentedLesson = LessonSession(mode: .mix, reviewItems: plan.items, title: "Tagesmix", accentHex: courses.first?.color ?? "#D2502C",
+        presentedLesson = LessonSession(mode: .mix, reviewItems: plan.items, title: "Tagesmix", accentHex: courses.first?.color ?? "#BE4828",
                                         picks: plan.picks, taskCount: plan.items.count + plan.picks.count)
     }
 
@@ -926,8 +1113,8 @@ final class AppModel {
 
     @discardableResult
     func finish(_ session: LessonSession, result: FinishedLesson) -> Int {
-        // a free lab is a playground: nothing is recorded
-        if session.labURL != nil { return 0 }
+        // a free lab is a playground, a video proof only explains a logged mistake: nothing is recorded
+        if session.labURL != nil || session.videoProofTask != nil { return 0 }
         // a puzzle keeps its own record (points, level, streak); no cards, no lesson points
         if session.mode == .puzzle {
             if let info = result.puzzle { notePuzzle(info, session: session) }
@@ -1221,6 +1408,93 @@ final class AppModel {
             box.end()
         }
     }
+}
+
+// MARK: labs: structure, stations, cases
+
+/// Fields of a lab entry in course.json beside those of LabRef: the structure it belongs to (LabStructure), the
+/// lesson after which it is a station on the learning path, and the subjects it uses (ids of index.json).
+struct LabExtra: Decodable, Hashable {
+    var id: String
+    var struktur: String?
+    var after: String?
+    var faecher: [String]?
+}
+
+/// course.json read only for its lab entries.
+private struct LabExtraFile: Decodable {
+    var labs: [LabExtra]?
+}
+
+/// A lab with its course and its extra fields.
+struct LabItem: Identifiable, Hashable {
+    var course: Course
+    var lab: LabRef
+    var extra: LabExtra?
+    var id: String { course.id + "/" + lab.id }
+}
+
+/// Labs under one heading of the hub: a structure or a subject.
+struct LabGroup: Identifiable {
+    var id: String
+    var title: String
+    var symbol: String
+    /// Subject colour (hex) for a subject heading; nil for a structure.
+    var color: String?
+    var items: [LabItem]
+}
+
+/// What a lab models, across subjects: equilibrium in chemistry and in a market is the same structure.
+struct LabStructure: Identifiable, Hashable {
+    let id: String
+    let title: String
+    let symbol: String
+
+    static let all: [LabStructure] = [
+        LabStructure(id: "wachstum", title: "Wachstum und Änderung", symbol: "chart.line.uptrend.xyaxis"),
+        LabStructure(id: "gleichgewicht", title: "Gleichgewicht und Bilanz", symbol: "scalemass.fill"),
+        LabStructure(id: "verteilung", title: "Verteilung und Zufall", symbol: "chart.bar.fill"),
+        LabStructure(id: "schwingung", title: "Schwingung und Welle", symbol: "waveform.path"),
+        LabStructure(id: "optimierung", title: "Optimierung", symbol: "scope"),
+        LabStructure(id: "grenzwert", title: "Grenzwert", symbol: "arrow.right.to.line"),
+        LabStructure(id: "logik", title: "Logik und Algorithmen", symbol: "switch.2"),
+        LabStructure(id: "netzwerke", title: "Netzwerke und Graphen", symbol: "point.3.connected.trianglepath.dotted"),
+        LabStructure(id: "raum", title: "Raum und Felder", symbol: "cube.transparent"),
+        LabStructure(id: "ordnen", title: "Ordnen und Vergleichen", symbol: "square.grid.3x3"),
+    ]
+}
+
+/// An open case for the lab hub: a video proof of a logged mistake, or a break-point lesson.
+struct LabCase: Identifiable {
+    enum Kind {
+        case videoProof(Mistake)
+        case breakPoint(LessonRef)
+    }
+
+    var course: Course
+    var kind: Kind
+    var isSettled: Bool
+
+    var id: String {
+        switch kind {
+        case .videoProof(let m): return "vb:" + m.id
+        case .breakPoint(let l): return "bs:" + l.id
+        }
+    }
+}
+
+extension Mistake {
+    /// The video proof the runtime attached when the task was logged (runtime 1.9.5 and later), if Jean had entered a
+    /// number: a generator may write videoProof without answer, that alone is no proof.
+    var videoProof: [String: Any]? {
+        guard let data = task.data(using: .utf8),
+              let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let proof = obj["videoProof"] as? [String: Any], proof["answer"] is NSNumber else { return nil }
+        return proof
+    }
+
+    /// Short name of the trap the runtime found ("Grenze +1"), nil when the number fits no neighbouring question.
+    var videoProofTrap: String? { videoProof?["trapLabel"] as? String }
 }
 
 /// Holds the id of a background task so both the expiry handler and the finished upload can end it, once.

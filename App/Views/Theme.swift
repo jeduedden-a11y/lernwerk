@@ -41,6 +41,118 @@ extension Color {
 
     /// Page colour in light mode: a warm off-white instead of the grey-lilac system background.
     static let warmPaper = Color(red: 0.969, green: 0.957, blue: 0.945)
+
+    /// A course colour as text or as a symbol beside text: the same hue and saturation (HSL), the lightness moved only
+    /// as far as needed for 4.6:1 against every ground it sits on, as LW.accentText does in the lesson runtime.
+    /// Light: white card, warm page (#FBF8F5, #F7F4F1) and 18 % of the colour on each (tinted capsules).
+    /// Dark: starts from the glow and checks it against #1C1C1E, black and 18 % of the colour on each.
+    /// Also the fill behind white labels (`dark: false`), since 4.6:1 against white holds both ways.
+    static func ink(_ hex: String, dark: Bool) -> Color { InkCache.shared.color(hex, dark: dark) }
+}
+
+/// Text variants are computed once per colour and appearance.
+private final class InkCache: @unchecked Sendable {
+    static let shared = InkCache()
+    private let lock = NSLock()
+    private var store: [String: Color] = [:]
+
+    func color(_ hex: String, dark: Bool) -> Color {
+        let key = (dark ? "d" : "l") + hex.uppercased()
+        lock.lock()
+        defer { lock.unlock() }
+        if let hit = store[key] { return hit }
+        let made = InkMath.ink(hex, dark: dark)
+        store[key] = made
+        return made
+    }
+}
+
+/// sRGB arithmetic for Color.ink, channel values 0...255 as in lw.js.
+private enum InkMath {
+    typealias RGB = [Double]
+
+    static let lightPages = ["#FFFFFF", "#FBF8F5", "#F7F4F1"]
+    static let darkPages = ["#1C1C1E", "#000000"]
+    static let tintShare = 0.18
+    static let target = 4.6
+
+    static func ink(_ hex: String, dark: Bool) -> Color {
+        guard let base = rgb(hex) else { return Color(hex: hex) }
+        let start: RGB = dark ? (glowRGB(hex) ?? base) : base
+        let pages = (dark ? darkPages : lightPages).compactMap { rgb($0) }
+        let grounds = pages + pages.map { mix(base, $0, tintShare) }
+        func ok(_ c: RGB) -> Bool {
+            let q = c.map(byte)
+            return grounds.allSatisfy { ratio(q, $0) >= target }
+        }
+        if ok(start) { return color(start.map(byte)) }
+        let hsl = hslOf(start.map(byte))
+        var lo = hsl[2], hi: Double = dark ? 1 : 0   // lo fails, hi (white or black) holds
+        for _ in 0..<24 {
+            let mid = (lo + hi) / 2
+            if ok(rgbOfHSL(hsl[0], hsl[1], mid)) { hi = mid } else { lo = mid }
+        }
+        return color(rgbOfHSL(hsl[0], hsl[1], hi).map(byte))
+    }
+
+    static func rgb(_ hex: String) -> RGB? {
+        var s = hex.trimmingCharacters(in: .whitespacesAndNewlines)
+        if s.hasPrefix("#") { s.removeFirst() }
+        guard s.count == 6, let v = UInt32(s, radix: 16) else { return nil }
+        return [Double((v >> 16) & 0xFF), Double((v >> 8) & 0xFF), Double(v & 0xFF)]
+    }
+
+    /// The glow of Color.glow in 0...255.
+    static func glowRGB(_ hex: String) -> RGB? {
+        var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+        guard UIColor(Color.glow(hex)).getRed(&r, green: &g, blue: &b, alpha: &a) else { return nil }
+        return [Double(r) * 255, Double(g) * 255, Double(b) * 255]
+    }
+
+    static func byte(_ v: Double) -> Double { max(0, min(255, v.rounded())) }
+
+    static func color(_ c: RGB) -> Color { Color(.sRGB, red: c[0] / 255, green: c[1] / 255, blue: c[2] / 255, opacity: 1) }
+
+    static func linear(_ v: Double) -> Double {
+        let x = v / 255
+        return x <= 0.04045 ? x / 12.92 : pow((x + 0.055) / 1.055, 2.4)
+    }
+
+    static func luminance(_ c: RGB) -> Double { 0.2126 * linear(c[0]) + 0.7152 * linear(c[1]) + 0.0722 * linear(c[2]) }
+
+    static func ratio(_ a: RGB, _ b: RGB) -> Double {
+        let x = luminance(a), y = luminance(b)
+        return (max(x, y) + 0.05) / (min(x, y) + 0.05)
+    }
+
+    static func mix(_ a: RGB, _ b: RGB, _ t: Double) -> RGB { (0..<3).map { a[$0] * t + b[$0] * (1 - t) } }
+
+    /// Hue in degrees, saturation and lightness in 0...1.
+    static func hslOf(_ c: RGB) -> [Double] {
+        let r = c[0] / 255, g = c[1] / 255, b = c[2] / 255
+        let mx = max(r, g, b), mn = min(r, g, b), l = (mx + mn) / 2, d = mx - mn
+        if d == 0 { return [0, 0, l] }
+        var h: Double
+        if mx == r {
+            h = ((g - b) / d).truncatingRemainder(dividingBy: 6)
+        } else if mx == g {
+            h = (b - r) / d + 2
+        } else {
+            h = (r - g) / d + 4
+        }
+        h *= 60
+        if h < 0 { h += 360 }
+        return [h, d / (1 - abs(2 * l - 1)), l]
+    }
+
+    static func rgbOfHSL(_ h: Double, _ s: Double, _ l: Double) -> RGB {
+        let c = (1 - abs(2 * l - 1)) * s
+        let x = c * (1 - abs((h / 60).truncatingRemainder(dividingBy: 2) - 1))
+        let m = l - c / 2
+        let table: [[Double]] = [[c, x, 0], [x, c, 0], [0, c, x], [0, x, c], [x, 0, c], [c, 0, x]]
+        let p = table[Int((h / 60).rounded(.down)) % 6]
+        return p.map { ($0 + m) * 255 }
+    }
 }
 
 extension Course {
@@ -48,12 +160,18 @@ extension Course {
     var glow: Color { Color.glow(color) }
     /// Strong pigment on light surfaces, bright pigment on dark ones (bars, lines, rings).
     func pigment(_ scheme: ColorScheme) -> Color { scheme == .dark ? glow : tint }
+    /// The course colour as text or as a symbol beside text, at least 4.5:1 in either appearance.
+    func ink(_ scheme: ColorScheme) -> Color { Color.ink(color, dark: scheme == .dark) }
+    /// The course colour behind white labels (prominent buttons, selected chips): white keeps 4.5:1 on it.
+    var plate: Color { Color.ink(color, dark: false) }
 }
 
 extension Subject {
     var tint: Color { Color(hex: color) }
     var glow: Color { Color.glow(color) }
     func pigment(_ scheme: ColorScheme) -> Color { scheme == .dark ? glow : tint }
+    func ink(_ scheme: ColorScheme) -> Color { Color.ink(color, dark: scheme == .dark) }
+    var plate: Color { Color.ink(color, dark: false) }
 }
 
 /// Lernwerk is dark unless the learner picks light or the system setting.
@@ -324,6 +442,16 @@ struct Level: Identifiable, Hashable {
         }
     }
 
+    /// Darker stops of the same hues for the badge, so its white label keeps at least 4.5:1 in both appearances.
+    var badgeColors: [Color] {
+        switch value {
+        case 1: return [Color(hex: "#1F864A"), Color(hex: "#198478")]
+        case 2: return [Color(hex: "#A56809"), Color(hex: "#BF5717")]
+        case 3: return [Color(hex: "#D24247"), Color(hex: "#C2255C")]
+        default: return [Color(hex: "#8E4EC6"), Color(hex: "#5B5BD6")]
+        }
+    }
+
     var gradient: LinearGradient { LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing) }
 
     /// The whole scale from Leicht to Experte.
@@ -369,7 +497,7 @@ struct LevelBadge: View {
         .foregroundStyle(.white)
         .padding(.horizontal, 12)
         .padding(.vertical, 5)
-        .background(level.gradient, in: .capsule)
+        .background(LinearGradient(colors: level.badgeColors, startPoint: .topLeading, endPoint: .bottomTrailing), in: .capsule)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Schwierigkeit \(level.name)")
     }

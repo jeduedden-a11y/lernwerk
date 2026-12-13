@@ -1,0 +1,109 @@
+{
+  "id": "lab-videobeweis",
+  "title": "Videobeweis",
+  "subtitle": "Deine Zahl beantwortet die Nachbarfrage",
+  "vault": [
+    {
+      "path": "02 Wiki/Mathematik/09 Stochastik/Aufgabentypen/Kumulierte Binomialverteilung.md",
+      "title": "Kumulierte Binomialverteilung"
+    }
+  ],
+  "steps": [
+    {
+      "id": "t1",
+      "type": "text",
+      "md": "Eine falsche Zahl bei der kumulierten Binomialverteilung ist selten Zufall. Meist ist sie die **richtige Antwort auf eine Nachbarfrage**: eine Grenze daneben, das Gegenereignis statt des Ereignisses, ein Einzelwert statt einer Summe.\n\nDer Videobeweis rechnet aus deiner Zahl rückwärts, welche Frage sie beantwortet, und legt beide Ereignisse übereinander: die richtige Grenze **durchgezogen**, deine **gestrichelt**, der Unterschied **schraffiert**. Mit dem Kamerawechsel siehst du denselben Fehler als Balken, als Tabellenzeile und als Häufigkeit in 1000 Stichproben."
+    },
+    {
+      "id": "w1",
+      "type": "widget",
+      "label": "Videobeweis",
+      "md": "$X \\sim B(20;\\,0{,}3)$, gesucht war $P(X < 7)$. Eingegeben wurde $0{,}7723$. Sieh dir an, welche Frage diese Zahl beantwortet, und benenne dann, woran es lag.",
+      "widget": "videobeweis",
+      "params": {
+        "dist": "binom",
+        "n": 20,
+        "p": 0.3,
+        "ask": "lt",
+        "k": 7,
+        "answer": 0.7723
+      },
+      "goal": {},
+      "hint": "Vergleiche die beiden senkrechten Linien. Welcher Balken liegt zwischen ihnen?",
+      "explain": "$P(X < 7) = P(X \\le 6) \\approx 0{,}6080$. Die Eingabe $0{,}7723$ ist $P(X \\le 7)$; der Abstand $0{,}1643$ ist genau der Balken $P(X = 7)$."
+    },
+    {
+      "id": "w2",
+      "type": "widget",
+      "label": "Videobeweis",
+      "md": "$X \\sim B(25;\\,0{,}2)$, gesucht war $P(X \\ge 6)$. Eingegeben wurde $0{,}2200$. Welche Frage beantwortet diese Zahl, und woran lag es?",
+      "widget": "videobeweis",
+      "params": {
+        "dist": "binom",
+        "n": 25,
+        "p": 0.2,
+        "ask": "ge",
+        "k": 6,
+        "answer": 0.22
+      },
+      "goal": {},
+      "hint": "Schreibe das Gegenereignis von »mindestens 6« in Worten auf. Bei welcher Zahl hört es auf?",
+      "explain": "$P(X \\ge 6) = 1 - P(X \\le 5) \\approx 0{,}3833$. Die Eingabe $0{,}2200$ ist $1 - P(X \\le 6) = P(X \\ge 7)$; es fehlt genau der Balken $P(X = 6) \\approx 0{,}1633$."
+    },
+    {
+      "id": "w3",
+      "type": "widget",
+      "label": "Videobeweis",
+      "md": "$X \\sim B(15;\\,0{,}4)$, gesucht war $P(X > 8)$. Eingegeben wurde $0{,}9050$. Was ist hier passiert?",
+      "widget": "videobeweis",
+      "params": {
+        "dist": "binom",
+        "n": 15,
+        "p": 0.4,
+        "ask": "gt",
+        "k": 8,
+        "answer": 0.905
+      },
+      "goal": {},
+      "hint": "Addiere deine Zahl und die richtige. Was kommt heraus?",
+      "explain": "$P(X > 8) = 1 - P(X \\le 8) \\approx 0{,}0950$. Die Eingabe $0{,}9050$ ist $P(X \\le 8)$, also das Gegenereignis: Beide zusammen ergeben $1$."
+    },
+    {
+      "id": "w4",
+      "type": "widget",
+      "label": "Gleiche Falle, neue Zahlen",
+      "md": "Jetzt die Falle aus dem ersten Beispiel mit neuen Zahlen, »weniger als k«: Wähle den Ausdruck, der die gefragte Wahrscheinlichkeit ergibt. Danach zeigt das Labor die richtige Grenze und die Falle.",
+      "widget": "videobeweis",
+      "params": {
+        "dist": "binom",
+        "transfer": true,
+        "ask": "lt",
+        "trap": "grenze+1"
+      },
+      "goal": {},
+      "hint": "Bei »weniger als k« gehört $k$ selbst nicht dazu.",
+      "explain": "$P(X < k) = P(X \\le k - 1)$. Die Grafik zeigt jetzt die richtige Grenze durchgezogen und die Falle gestrichelt."
+    },
+    {
+      "id": "w5",
+      "type": "widget",
+      "label": "Gleiche Falle, neue Zahlen",
+      "md": "Jetzt die Falle aus dem zweiten Beispiel, das Gegenereignis von »mindestens k«: Wähle den Ausdruck, der die gefragte Wahrscheinlichkeit ergibt.",
+      "widget": "videobeweis",
+      "params": {
+        "dist": "binom",
+        "transfer": true,
+        "ask": "ge",
+        "trap": "grenze+1"
+      },
+      "goal": {},
+      "hint": "Das Gegenteil von »mindestens k« ist »höchstens k − 1«.",
+      "explain": "$P(X \\ge k) = 1 - P(X \\le k - 1)$. Die Grafik zeigt jetzt die richtige Grenze durchgezogen und die Falle gestrichelt."
+    },
+    {
+      "id": "t2",
+      "type": "text",
+      "md": "**Drei Fragen vor jedem Ablesen in der Tabelle:** Gehört die Grenze dazu (»höchstens«, »mindestens«) oder nicht (»weniger als«, »mehr als«)? Lese ich das Ereignis oder sein Gegenereignis ab? Ist ein Balken gefragt oder eine Summe?"
+    }
+  ]
+}

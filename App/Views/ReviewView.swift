@@ -71,7 +71,7 @@ struct ReviewView: View {
 /// The daily mix: due repetitions and new tasks from every subject in one round, weak topics first.
 struct MixCard: View {
     @Environment(AppModel.self) private var model
-    static let colors = [Color(hex: "#D2502C"), Color(hex: "#C22B42")]
+    static let colors = [Color(hex: "#BE4828"), Color(hex: "#C22B42")]
 
     var body: some View {
         let plan = model.mixPlan()
@@ -292,7 +292,7 @@ struct CourseReviewRow: View {
                     Text("\(due) üben").font(.subheadline.weight(.semibold))
                 }
                 .buttonStyle(.glassProminent)
-                .tint(course.tint)
+                .tint(course.plate)
             } else {
                 Image(systemName: "checkmark.circle.fill")
                     .font(.title3)

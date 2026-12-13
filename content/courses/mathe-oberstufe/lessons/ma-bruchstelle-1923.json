@@ -1,0 +1,210 @@
+{
+  "id": "ma-bruchstelle-1923",
+  "title": "Bruchstelle: Hyperinflation 1923",
+  "subtitle": "Wo ein Exponentialmodell reißt",
+  "vault": [
+    {
+      "path": "02 Wiki/Mathematik/01 Formelsammlung/Exponentielles Wachstum und Zerfall.md",
+      "title": "Exponentielles Wachstum und Zerfall"
+    },
+    {
+      "path": "02 Wiki/Ökonomik/02 Makroökonomik/Lords of Finance/Reparationen und Hyperinflation.md",
+      "title": "Reparationen und Hyperinflation"
+    }
+  ],
+  "steps": [
+    {
+      "id": "t1",
+      "type": "text",
+      "label": "Worum es geht",
+      "md": "Von Januar 1922 bis November 1923 stieg der Dollarkurs der Mark im Monatsmittel von rund 190 auf 2,2 Billionen Mark. Ein Exponentialmodell, angepasst nur an 1922, wächst um den Faktor $q \\approx 1{,}43$ pro Monat. **Bis wann trägt es?**",
+      "more": "Auf einer logarithmischen Achse wird jedes Exponentialmodell zur Geraden: Aus $y = a \\cdot q^t$ wird $\\lg y = \\lg a + t \\cdot \\lg q$. Biegen die Punkte nach oben von der Geraden weg, bleibt der Wachstumsfaktor nicht gleich, sondern wächst selbst."
+    },
+    {
+      "id": "riss",
+      "type": "widget",
+      "label": "Bruchstelle",
+      "widget": "bruchstelle",
+      "md": "**Zieh den Riss** am Griff auf der Zeitachse an den ersten Monat, in dem die Daten das Modell klar verlassen, und wähle die Annahme, die dort bricht. Als klar gilt eine Abweichung von mehr als einer halben Zehnerpotenz, also mehr als etwa Faktor 3.",
+      "params": {
+        "labels": [
+          "Jan 22",
+          "Feb 22",
+          "Mär 22",
+          "Apr 22",
+          "Mai 22",
+          "Jun 22",
+          "Jul 22",
+          "Aug 22",
+          "Sep 22",
+          "Okt 22",
+          "Nov 22",
+          "Dez 22",
+          "Jan 23",
+          "Feb 23",
+          "Mär 23",
+          "Apr 23",
+          "Mai 23",
+          "Jun 23",
+          "Jul 23",
+          "Aug 23",
+          "Sep 23",
+          "Okt 23",
+          "Nov 23"
+        ],
+        "values": [
+          192,
+          208,
+          284,
+          291,
+          290,
+          317,
+          493,
+          1135,
+          1466,
+          3181,
+          7183,
+          7589,
+          17972,
+          27918,
+          21190,
+          24457,
+          47670,
+          109996,
+          353412,
+          4620455,
+          98860000,
+          25260208000,
+          2193600000000
+        ],
+        "log": true,
+        "fit": {
+          "from": 0,
+          "to": 11
+        },
+        "threshold": 0.5,
+        "start": 14,
+        "xTicks": [
+          0,
+          6,
+          12,
+          22
+        ],
+        "unit": "Mark je US-Dollar",
+        "assumptions": [
+          "Konstante Wachstumsrate",
+          "Fehlerfreie Daten",
+          "Glatter Verlauf"
+        ],
+        "modelLabel": "Modell aus 1922",
+        "legend": {
+          "data": "Monatsmittel",
+          "runaway": "läuft davon"
+        },
+        "source": "Statistisches Reichsamt (1925), Zahlen zur Geldentwertung in Deutschland 1914 bis 1923; Monatsmittel in Berlin, gerundet"
+      },
+      "goal": {
+        "when": "bruch == auto && annahme == 0",
+        "hints": [
+          {
+            "when": "bruch < auto",
+            "text": "An deinem Riss liegen Daten und Modell nur um den Faktor {faktor|1} auseinander, also unter Faktor 3. Der Bruch kommt später."
+          },
+          {
+            "when": "bruch > auto",
+            "text": "Schon vor deinem Riss liegen die Daten mehr als Faktor 3 über dem Modell. Prüfe die Monate davor."
+          },
+          {
+            "when": "annahme == 1",
+            "text": "Die Werte sind amtliche Monatsmittel. Messfehler erklären nicht, dass die Abweichung von Faktor {faktor|1} im Juli auf Faktor 49 im August wächst. Vergleiche den Faktor von Monat zu Monat mit den 1,43 des Modells."
+          },
+          {
+            "when": "annahme == 2",
+            "text": "Auch nach Juli steigen die Werte Monat für Monat weiter. Was sich ändert, ist der Faktor von Monat zu Monat: Vergleiche ihn mit den 1,43 des Modells."
+          }
+        ],
+        "solve": {
+          "annahme": 0
+        }
+      },
+      "explain": "Im Juli 1923 liegt der Kurs um den Faktor 5,4 über dem Modell, im August schon um den Faktor 49. Gebrochen ist die Annahme einer konstanten Wachstumsrate: Das Modell rechnet mit 1,43 pro Monat, von Juli auf August stieg der Kurs um den Faktor 13."
+    },
+    {
+      "id": "faktor",
+      "type": "numeric",
+      "label": "Rechnen",
+      "md": "Um welchen Faktor stieg der Dollarkurs von Juli 1923 (353.412 Mark) auf August 1923 (4.620.455 Mark)? Auf eine Nachkommastelle.",
+      "answer": 13.1,
+      "tolerance": 0.05,
+      "placeholder": "Faktor",
+      "explain": "$4\\,620\\,455 : 353\\,412 \\approx 13{,}1$. Das Modell aus 1922 rechnet mit etwa 1,43 pro Monat, die Wachstumsrate selbst ist also explodiert."
+    },
+    {
+      "id": "buch",
+      "type": "text",
+      "label": "Warum das Modell hier reißt",
+      "md": "Nach der Ruhrbesetzung im Januar 1923 bezahlt die Regierung den passiven Widerstand mit frisch gedrucktem Geld. Das Vertrauen in die Mark bricht weg, Preise richten sich nach dem Dollar, und jede Abwertung beschleunigt die nächste. Ab dem 20. November 1923 bleibt der Kurs bei 4,2 Billionen Mark je Dollar stehen, mit der Rentenmark endet die Hyperinflation. Mehr dazu in der Leseliste: *Lords of Finance*, Themenblock 3.",
+      "more": "Für das Modell heißt das: Die Ursache des Wachstums ändert sich mit dem Wachstum selbst. Ein Exponentialmodell setzt voraus, dass der Faktor pro Monat gleich bleibt. Sobald Erwartungen und Notenpresse sich gegenseitig antreiben, gilt diese Annahme nicht mehr."
+    },
+    {
+      "id": "urteil",
+      "type": "rubric",
+      "part": "a",
+      "review": false,
+      "md": "Beurteilen Sie die Eignung eines exponentiellen Modells für den Dollarkurs der Mark von Januar 1922 bis November 1923. (6 BE)",
+      "solution": "Für 1922 ist das Modell geeignet: Auf der logarithmischen Achse liegen die Monatswerte nahe einer Geraden, die Abweichungen erreichen höchstens etwa den Faktor 2. Bis Juni 1923 trägt es noch näherungsweise, die Abweichung bleibt unter einer halben Zehnerpotenz. Ab Juli 1923 versagt es: Der Kurs liegt um den Faktor 5,4 und im August um den Faktor 49 über dem Modell. Die Annahme einer konstanten Wachstumsrate ist verletzt, denn der Faktor pro Monat steigt von etwa 1,4 auf 13 von Juli auf August. Das Modell ist daher nur abschnittsweise geeignet; für 1923 bräuchte man ein Modell mit wachsender Rate.",
+      "criteria": [
+        {
+          "md": "Eignung für 1922 mit der log-Geraden und kleinen Abweichungen begründet",
+          "points": 2
+        },
+        {
+          "md": "Bruch ab Juli 1923 benannt und mit Faktoren belegt",
+          "points": 2
+        },
+        {
+          "md": "Verletzte Annahme der konstanten Wachstumsrate erklärt und Urteil formuliert",
+          "points": 2
+        }
+      ],
+      "operator": {
+        "word": "Beurteilen",
+        "means": "Zu einem Sachverhalt ein selbstständiges Urteil unter Verwendung von Fachwissen und Fachmethoden formulieren und begründen."
+      },
+      "check": {
+        "type": "choice",
+        "md": "Welche Beurteilung trifft den Kern?",
+        "options": [
+          {
+            "md": "Für 1922 geeignet; ab Juli 1923 liegt der Kurs mehr als eine halbe Zehnerpotenz über dem Modell, weil die Wachstumsrate selbst steigt.",
+            "correct": true
+          },
+          {
+            "md": "Über den ganzen Zeitraum geeignet; die Abweichungen 1923 sind Messfehler.",
+            "why": "Die Abweichung wächst von Monat zu Monat um Größenordnungen, das passt nicht zu zufälligen Messfehlern."
+          },
+          {
+            "md": "Schon 1922 ungeeignet, weil die Monatswerte nicht glatt steigen.",
+            "why": "1922 liegen die Werte höchstens etwa um den Faktor 2 neben dem Modell; auf der log-Achse bleiben sie nahe der Geraden."
+          },
+          {
+            "md": "Ab Juli 1923 ungeeignet, weil der Kurs langsamer steigt als das Modell.",
+            "why": "Der Kurs steigt ab Juli schneller, nicht langsamer: von Juli auf August um den Faktor 13."
+          }
+        ],
+        "explain": "Das Modell trägt, solange der Faktor pro Monat bei etwa 1,43 bleibt; von Juli auf August 1923 springt er auf rund 13."
+      }
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "md": "Das Wichtigste:",
+      "points": [
+        "Auf logarithmischer Achse ist ein Exponentialmodell eine Gerade.",
+        "Ein Modell gilt nur, solange seine Annahmen gelten, hier die konstante Wachstumsrate.",
+        "Die Bruchstelle findet man an der Abweichung, nicht nach Augenmaß: ab Juli 1923 mehr als eine halbe Zehnerpotenz.",
+        "Ab dort erklärt nicht mehr die Mathematik, sondern die Geschichte, warum die Rate wächst."
+      ]
+    }
+  ]
+}

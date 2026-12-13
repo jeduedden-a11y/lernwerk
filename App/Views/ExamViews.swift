@@ -46,6 +46,7 @@ struct ExamLauncher: ViewModifier {
 struct ExamFileSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var scheme
     let course: Course
     let exam: ExamRef
     var onStart: () -> Void
@@ -66,8 +67,8 @@ struct ExamFileSheet: View {
                     }
 
                     HStack(spacing: 12) {
-                        StatPill(value: "\(exam.minutes) Min.", label: "Zeit", symbol: "timer", tint: course.tint)
-                        StatPill(value: Self.formatName(exam.format), label: "Format", symbol: "doc.text", tint: course.tint)
+                        StatPill(value: "\(exam.minutes) Min.", label: "Zeit", symbol: "timer", tint: course.ink(scheme))
+                        StatPill(value: Self.formatName(exam.format), label: "Format", symbol: "doc.text", tint: course.ink(scheme))
                     }
 
                     if let about = exam.about {
@@ -83,7 +84,7 @@ struct ExamFileSheet: View {
                             Label {
                                 Text(rule.1).font(.subheadline).fixedSize(horizontal: false, vertical: true)
                             } icon: {
-                                Image(systemName: rule.0).foregroundStyle(course.tint)
+                                Image(systemName: rule.0).foregroundStyle(course.ink(scheme))
                             }
                         }
                     }
@@ -93,7 +94,7 @@ struct ExamFileSheet: View {
                         VStack(alignment: .leading, spacing: 10) {
                             Text("Bisher").font(.headline)
                             ForEach(history) { record in
-                                ExamResultRow(exam: record, tint: course.tint, showTitle: false)
+                                ExamResultRow(exam: record, tint: course.pigment(scheme), showTitle: false)
                             }
                         }
                         .card()
@@ -111,7 +112,7 @@ struct ExamFileSheet: View {
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.glassProminent)
-                .tint(course.tint)
+                .tint(course.plate)
                 .controlSize(.extraLarge)
                 .padding(.horizontal)
                 .padding(.bottom, 8)
@@ -179,6 +180,7 @@ extension View {
 struct ExamSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var scheme
     let course: Course
     let chapter: Chapter?
     var onStart: () -> Void
@@ -199,8 +201,8 @@ struct ExamSheet: View {
                     }
 
                     HStack(spacing: 12) {
-                        StatPill(value: "\(plan.count)", label: "Aufgaben", symbol: "list.number", tint: course.tint)
-                        StatPill(value: "\(plan.minutes) Min.", label: "Zeit", symbol: "timer", tint: course.tint)
+                        StatPill(value: "\(plan.count)", label: "Aufgaben", symbol: "list.number", tint: course.ink(scheme))
+                        StatPill(value: "\(plan.minutes) Min.", label: "Zeit", symbol: "timer", tint: course.ink(scheme))
                     }
 
                     VStack(alignment: .leading, spacing: 12) {
@@ -236,7 +238,7 @@ struct ExamSheet: View {
                         VStack(alignment: .leading, spacing: 10) {
                             Text("Bisher").font(.headline)
                             ForEach(history) { exam in
-                                ExamResultRow(exam: exam, tint: course.tint, showTitle: false)
+                                ExamResultRow(exam: exam, tint: course.pigment(scheme), showTitle: false)
                             }
                         }
                         .card()
@@ -254,7 +256,7 @@ struct ExamSheet: View {
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.glassProminent)
-                .tint(course.tint)
+                .tint(course.plate)
                 .controlSize(.extraLarge)
                 .disabled(plan.topics.isEmpty)
                 .padding(.horizontal)
@@ -276,7 +278,7 @@ struct ExamSheet: View {
         Label {
             Text(text).font(.subheadline).fixedSize(horizontal: false, vertical: true)
         } icon: {
-            Image(systemName: symbol).foregroundStyle(course.tint)
+            Image(systemName: symbol).foregroundStyle(course.ink(scheme))
         }
     }
 }

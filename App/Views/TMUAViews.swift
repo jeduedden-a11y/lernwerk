@@ -19,6 +19,7 @@ enum StageDates {
 /// Top of a course with a dated plan: the stage of this week, one tap away.
 struct WeekBanner: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.colorScheme) private var scheme
     var course: Course
     var chapter: Chapter
 
@@ -28,7 +29,7 @@ struct WeekBanner: View {
             HStack(spacing: 8) {
                 Label("Diese Woche", systemImage: "calendar")
                     .font(.footnote.weight(.bold))
-                    .foregroundStyle(course.tint)
+                    .foregroundStyle(course.ink(scheme))
                 Spacer()
                 if let range = StageDates.range(chapter) {
                     Text(range).font(.footnote.monospacedDigit()).foregroundStyle(.secondary)
@@ -44,7 +45,7 @@ struct WeekBanner: View {
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.glassProminent)
-                .tint(course.tint)
+                .tint(course.plate)
                 .controlSize(.large)
             } else if chapter.lessons.allSatisfy({ !$0.isReady }) {
                 Text("Die Lektion dieser Etappe kommt mit dem nächsten Inhaltsabgleich; das Training dazu läuft schon.")
@@ -63,6 +64,7 @@ struct WeekBanner: View {
 /// Timed papers with the last estimated score.
 struct PapersCard: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.colorScheme) private var scheme
     var course: Course
     var papers: [Paper]
     @State private var confirm: Paper?
@@ -71,7 +73,7 @@ struct PapersCard: View {
         VStack(alignment: .leading, spacing: 10) {
             Label("Papers auf Zeit", systemImage: "timer")
                 .font(.title3.bold())
-                .foregroundStyle(course.tint)
+                .foregroundStyle(course.ink(scheme))
             Text(papers.first?.testFormat == "tara"
                  ? "Wie im Test: Antworten A bis E, keine Rückmeldung bis zum Ende, kein Taschenrechner. Danach der Rohwert und alle Lösungen."
                  : "Wie im Test: Antworten A bis H, keine Rückmeldung bis zum Ende, kein Taschenrechner. Danach ein geschätzter Wert von 1 bis 9 und alle Lösungen.")
@@ -122,6 +124,7 @@ struct PapersCard: View {
 /// Wrong tasks of training and papers, asked again word for word until they sit.
 struct MistakeLogCard: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.colorScheme) private var scheme
     var course: Course
 
     var body: some View {
@@ -130,7 +133,7 @@ struct MistakeLogCard: View {
             HStack(alignment: .firstTextBaseline) {
                 Label("Fehlerprotokoll", systemImage: "list.bullet.clipboard")
                     .font(.title3.bold())
-                    .foregroundStyle(course.tint)
+                    .foregroundStyle(course.ink(scheme))
                 Spacer()
                 Text(list.count == 1 ? "1 Aufgabe" : "\(list.count) Aufgaben")
                     .font(.footnote.monospacedDigit())
@@ -148,6 +151,10 @@ struct MistakeLogCard: View {
                         Text([m.topicTitle, m.retries > 0 ? "\(m.retries)-mal wiederholt" : nil].compactMap { $0 }.joined(separator: " · "))
                             .font(.caption2)
                             .foregroundStyle(.secondary)
+                        if m.videoProof != nil {
+                            VideoProofButton(course: course, mistake: m)
+                                .padding(.top, 4)
+                        }
                     }
                 }
                 GlassEffectContainer(spacing: 10) {
@@ -160,7 +167,7 @@ struct MistakeLogCard: View {
                                 .frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.glassProminent)
-                        .tint(course.tint)
+                        .tint(course.plate)
                         NavigationLink {
                             MistakeListView(course: course)
                         } label: {
@@ -192,6 +199,10 @@ struct MistakeListView: View {
                         Text([m.topicTitle, m.date.formatted(date: .abbreviated, time: .omitted), m.retries > 0 ? "\(m.retries)-mal wiederholt" : nil].compactMap { $0 }.joined(separator: " · "))
                             .font(.caption)
                             .foregroundStyle(.secondary)
+                        if m.videoProof != nil {
+                            VideoProofButton(course: course, mistake: m)
+                                .padding(.top, 4)
+                        }
                     }
                     .swipeActions {
                         Button(role: .destructive) {
@@ -202,7 +213,9 @@ struct MistakeListView: View {
                     }
                 }
             } footer: {
-                Text("Richtig gelöst verschwindet eine Aufgabe von selbst. Wischen entfernt sie sofort.")
+                Text(list.contains(where: { $0.videoProof != nil })
+                     ? "Richtig gelöst verschwindet eine Aufgabe von selbst. Wischen entfernt sie sofort. Der Videobeweis zeigt, welche Nachbarfrage deine Zahl beantwortet; er ändert am Protokoll nichts."
+                     : "Richtig gelöst verschwindet eine Aufgabe von selbst. Wischen entfernt sie sofort.")
             }
         }
         .navigationTitle("Fehlerprotokoll")
@@ -217,5 +230,30 @@ struct MistakeListView: View {
                 }
             }
         }
+    }
+}
+
+/// "Videobeweis" for a logged binomial task with an entered number: the runtime shows which neighbouring question the
+/// number answers (docs/council/videobeweis-vertrag.md). Symbol and text, at least 44 pt high; in a list row only the
+/// button reacts, not the whole row.
+struct VideoProofButton: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.colorScheme) private var scheme
+    var course: Course
+    var mistake: Mistake
+
+    var body: some View {
+        let trap = mistake.videoProofTrap
+        Button {
+            model.startVideoProof(course, mistake)
+        } label: {
+            Label(trap.map { "Videobeweis · " + $0 } ?? "Videobeweis", systemImage: "film")
+                .font(.subheadline.weight(.semibold))
+        }
+        .buttonStyle(.bordered)
+        .controlSize(.large)
+        .tint(course.ink(scheme))
+        .accessibilityLabel(trap.map { "Videobeweis, erkannte Falle: " + $0 } ?? "Videobeweis")
+        .accessibilityHint("Zeigt, welche Frage deine Zahl beantwortet")
     }
 }

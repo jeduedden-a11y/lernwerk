@@ -34,6 +34,7 @@ struct CourseCard: View {
 /// All courses of one subject.
 struct SubjectView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.colorScheme) private var scheme
     @State private var showFormulas = false
     var subject: Subject
 
@@ -52,11 +53,11 @@ struct SubjectView: View {
                                 .foregroundStyle(.secondary)
                         }
                     }
-                    ProgressLine(value: model.progress(of: subject), tint: subject.tint)
+                    ProgressLine(value: model.progress(of: subject), tint: subject.pigment(scheme))
                     NavigationLink(value: PathRoute(subject: subject.id)) {
                         Label("Lernpfad ansehen", systemImage: "point.3.connected.trianglepath.dotted")
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(subject.tint)
+                            .foregroundStyle(subject.ink(scheme))
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .contentShape(.rect)
                     }

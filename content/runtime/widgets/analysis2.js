@@ -465,7 +465,7 @@
         K.svg("circle", { cx: x(pt[0]), cy: y(pt[1]), r: 7, class: "s-handle" }, g);
         hit.setAttribute("cx", x(pt[0])); hit.setAttribute("cy", y(pt[1]));
         const n1 = norm(pt, 1), n2 = norm(pt, 2), ni = norm(pt, "inf"), np = norm(pt, pp);
-        const pill = (name, v, col) => '<span style="color:' + col + ';font-weight:650">' + name + " = " + K.fmt(v, 3) + "</span>";
+        const pill = (name, v, col) => '<span style="color:' + (col === "var(--accent)" ? "var(--accent-text)" : col) + ';font-weight:650">' + name + " = " + K.fmt(v, 3) + "</span>";
         out.set("v = (" + K.fmt(pt[0], 2) + " | " + K.fmt(pt[1], 2) + ") &nbsp; " + pill("‖v‖₁", n1, COL["1"]) + " &nbsp; " + pill("‖v‖₂", n2, COL["2"]) + " &nbsp; " + pill("‖v‖∞", ni, COL.inf) +
           (p.pSlider ? " &nbsp; " + pill("‖v‖_p", np, COL.p) : "") + "<br>Jede Linie ist die Menge aller Punkte mit Norm 1 in ihrer Norm.");
         return { x: pt[0], y: pt[1], n1, n2, ninf: ni, np, p: pp };

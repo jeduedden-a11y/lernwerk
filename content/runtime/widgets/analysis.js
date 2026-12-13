@@ -72,7 +72,7 @@
       const handle = K.svg("circle", { cy: axisY - 44, r: 13, class: "s-handle" }, g);
       const label = K.text(g, 0, axisY - 44, "s", "s-text-strong");
       label.style.pointerEvents = "none";
-      label.style.fill = "var(--accent)";
+      label.style.fill = "var(--accent-text)";
       const hit = K.svg("rect", { y: axisY - 62, width: 48, height: 96, class: "s-hit" }, g);
 
       const out = K.readout(host);

@@ -388,7 +388,7 @@
         [[X[1], ph[0]], [(X[1] + X[3]) / 2, ph[1]], [X[3], ph[2]]].forEach(([xx, name], i) => {
           const on = phaseOf(t) === i + 1;
           const tx = K.text(g, xx, 116, name, on ? "s-text-strong" : "s-text");
-          if (on) tx.style.fill = i === 1 ? "var(--orange)" : "var(--accent)";
+          if (on) tx.style.fill = i === 1 ? "var(--orange)" : "var(--accent-text)";
           K.svg("line", { x1: xx, y1: 98, x2: xx, y2: 106, class: "s-axis" }, g);
         });
         K.text(g, (X[1] + X[3]) / 2, 22, "liminal: weder noch", "s-text").style.fill = "var(--orange)";

@@ -5,7 +5,7 @@ import LernwerkCore
 /// The library's way into the rest of the app: sessions with questions of the notes, scanned books, and the reading
 /// state on its way to the vault. Events go through the same outbox as the notes written in lessons.
 extension AppModel {
-    static let libraryAccent = "#D2502C"
+    static let libraryAccent = "#BE4828"
 
     /// Reads the Bücher folder and the notes of the vault copy again, then sends what waits for a card.
     func refreshLibrary() async {

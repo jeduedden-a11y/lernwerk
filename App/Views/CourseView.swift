@@ -3,6 +3,7 @@ import LernwerkCore
 
 struct CourseView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.colorScheme) private var scheme
     @State private var practiceTarget: PracticeTarget?
     @State private var examTarget: ExamTarget?
     var course: Course
@@ -27,7 +28,7 @@ struct CourseView: View {
                     VStack(alignment: .leading, spacing: 10) {
                         Label("Klausuren", systemImage: "doc.text")
                             .font(.title3.bold())
-                            .foregroundStyle(course.tint)
+                            .foregroundStyle(course.ink(scheme))
                         ForEach(course.examFiles) { exam in
                             Button {
                                 examTarget = ExamTarget(course: course, chapter: nil, exam: exam)
@@ -89,7 +90,7 @@ struct CourseView: View {
             if let d = course.description {
                 Text(d).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
-            ProgressLine(value: model.progress(of: course), tint: course.tint)
+            ProgressLine(value: model.progress(of: course), tint: course.pigment(scheme))
             // an exam over the whole course once two topics or more are open
             if model.examTopics(course).count >= 2 {
                 Divider().padding(.top, 2)
@@ -107,6 +108,7 @@ struct CourseView: View {
 
 struct ChapterSection: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.colorScheme) private var scheme
     var course: Course
     var chapter: Chapter
     var number: Int = 0
@@ -121,7 +123,7 @@ struct ChapterSection: View {
                 if number > 0 {
                     Text("\(number)")
                         .font(.footnote.weight(.bold).monospacedDigit())
-                        .foregroundStyle(course.tint)
+                        .foregroundStyle(course.ink(scheme))
                 }
                 Text(chapter.title).font(.title3.bold())
                 Spacer()
@@ -131,7 +133,7 @@ struct ChapterSection: View {
                         .padding(.horizontal, 8)
                         .padding(.vertical, 3)
                         .background(course.tint.opacity(0.18), in: .capsule)
-                        .foregroundStyle(course.tint)
+                        .foregroundStyle(course.ink(scheme))
                 } else if let ref = chapter.ref {
                     Text(ref).font(.footnote).foregroundStyle(.secondary)
                 }
@@ -210,6 +212,7 @@ struct ChapterSection: View {
 /// One node on the learning path of a chapter.
 struct LessonRow: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.colorScheme) private var scheme
     var course: Course
     var lesson: LessonRef
     var isFirst: Bool
@@ -241,7 +244,7 @@ struct LessonRow: View {
                 if lesson.isReady {
                     Image(systemName: done ? "arrow.counterclockwise" : "play.fill")
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(done ? Color.secondary : course.tint)
+                        .foregroundStyle(done ? Color.secondary : course.ink(scheme))
                 }
             }
             .padding(.horizontal, 8)
@@ -333,7 +336,7 @@ struct LessonRow: View {
                     if done {
                         Image(systemName: "checkmark").font(.footnote.weight(.bold)).foregroundStyle(.white)
                     } else if skipped {
-                        Image(systemName: "forward.end.fill").font(.caption.weight(.bold)).foregroundStyle(course.tint)
+                        Image(systemName: "forward.end.fill").font(.caption.weight(.bold)).foregroundStyle(course.pigment(scheme))
                     } else if !lesson.isReady {
                         Image(systemName: "hourglass").font(.caption2).foregroundStyle(.secondary)
                     }

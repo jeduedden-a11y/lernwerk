@@ -267,7 +267,7 @@
         return xx;
       }
       layout(tree, 0, []);
-      K.text(svg, 4, 27, "MAX", "s-text", "start").style.fill = "var(--accent)";
+      K.text(svg, 4, 27, "MAX", "s-text", "start").style.fill = "var(--accent-text)";
       if (D > 1) K.text(svg, 4, 105, "MIN", "s-text", "start").style.fill = "var(--orange)";
 
       let pruning = !!p.pruning;

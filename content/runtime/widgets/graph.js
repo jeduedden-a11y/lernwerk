@@ -12,6 +12,8 @@
 
   const COLORS = { accent: "var(--accent)", orange: "var(--orange)", green: "var(--green)", red: "var(--red)", teal: "var(--teal)", blue: "var(--blue)", label: "var(--label)", gray: "var(--label-2)", yellow: "var(--yellow)" };
   const col = (c) => COLORS[c] || c || "var(--accent)";
+  /** The same colour for text: the accent as --accent-text (contrast-safe in light and dark), the rest unchanged. */
+  const textCol = (c) => { const v = col(c); return v === "var(--accent)" ? "var(--accent-text)" : v; };
   let uid = 0;
 
   /** Compiles a value that may be a number or an expression string. */
@@ -207,12 +209,12 @@
           polyline(g, pts, { stroke: col(f.color), "stroke-width": f.width || 2.6, "stroke-dasharray": f.dashed ? "6 5" : null, "stroke-linejoin": "round" });
           if (f.label) {
             const lx = f.labelAt != null ? E(f.labelAt) : dom[0] + (dom[1] - dom[0]) * 0.86;
-            K.text(g, x(lx) + 4, y(scope.__f[f.name](lx)) - 11, f.label, "s-text-strong", "start").style.fill = col(f.color);
+            K.text(g, x(lx) + 4, y(scope.__f[f.name](lx)) - 11, f.label, "s-text-strong", "start").style.fill = textCol(f.color);
           }
         });
         const drawLine = (x1, y1, x2, y2, l) => {
           K.svg("line", { x1: x(x1), y1: y(y1), x2: x(x2), y2: y(y2), stroke: col(l.color || "orange"), "stroke-width": l.width || 2, "stroke-dasharray": l.dashed ? "6 5" : null }, g);
-          if (l.label) K.text(g, x(x2) + 4, y(y2) - 8, l.label, "s-text-strong", "start").style.fill = col(l.color || "orange");
+          if (l.label) K.text(g, x(x2) + 4, y(y2) - 8, l.label, "s-text-strong", "start").style.fill = textCol(l.color || "orange");
         };
         (p.tangents || []).forEach((t) => {
           const f = scope.__f[t.f], at = E(t.at);
@@ -248,7 +250,7 @@
           const hh = handles.find((z) => z.pt === pt);
           if (hh) { hh.h.setAttribute("cx", x(px)); hh.h.setAttribute("cy", y(py)); }
         });
-        (p.labels || []).forEach((l) => K.text(F.over, x(E(l.x)), y(E(l.y)), l.text, "s-text-strong", l.anchor || "middle").style.fill = col(l.color || "label"));
+        (p.labels || []).forEach((l) => K.text(F.over, x(E(l.x)), y(E(l.y)), l.text, "s-text-strong", l.anchor || "middle").style.fill = textCol(l.color || "label"));
         if (p.readout) out.el.innerHTML = template(p.readout, scope);
       }
       paint();
@@ -354,21 +356,23 @@
           if (s.label) {
             const cx = pts.reduce((a, q) => a + q[0], 0) / pts.length, cy = pts.reduce((a, q) => a + q[1], 0) / pts.length;
             const t = K.text(g, cx, cy, s.label, "s-text-strong");
-            t.style.fill = col(s.color);
+            t.style.fill = textCol(s.color);
             t.style.fontSize = "11px";
+            // halo in the card colour: on 22 % shade the accent text alone stays under 4.5:1
+            t.style.paintOrder = "stroke"; t.style.stroke = "var(--card-solid)"; t.style.strokeWidth = "3px"; t.style.strokeLinejoin = "round";
           }
         });
         (p.hlines || []).forEach((l) => {
           if (l.when && !E(l.when)) return;
           const yy = E(l.y);
           K.svg("line", { x1: x(xr[0]), y1: y(yy), x2: x(xr[1]), y2: y(yy), stroke: col(l.color || "red"), "stroke-width": 2, "stroke-dasharray": l.dashed === false ? null : "6 4" }, g);
-          if (l.label) K.text(g, x(xr[1]) - 4, y(yy) - 9, l.label, "s-text-strong", "end").style.fill = col(l.color || "red");
+          if (l.label) K.text(g, x(xr[1]) - 4, y(yy) - 9, l.label, "s-text-strong", "end").style.fill = textCol(l.color || "red");
         });
         (p.vlines || []).forEach((l) => {
           if (l.when && !E(l.when)) return;
           const xx = E(l.x);
           K.svg("line", { x1: x(xx), y1: y(yr[0]), x2: x(xx), y2: y(yr[1]), stroke: col(l.color || "red"), "stroke-width": 2, "stroke-dasharray": l.dashed === false ? null : "6 4" }, g);
-          if (l.label) K.text(g, x(xx) + 5, y(yr[1]) + 12, l.label, "s-text-strong", "start").style.fill = col(l.color || "red");
+          if (l.label) K.text(g, x(xx) + 5, y(yr[1]) + 12, l.label, "s-text-strong", "start").style.fill = textCol(l.color || "red");
         });
         lines.forEach((l) => {
           if (l.hidden) return;
@@ -391,7 +395,7 @@
             t = m < 0 ? K.clamp((yr[0] + 0.6 - (l.a(scope) + l.dy)) / m - 0.4, xr[0] + 0.3, xr[1] - 0.3) : K.clamp(top - 0.6, xr[0] + 0.3, xr[1] - 0.3);
           }
           const tt = K.text(F.over, x(t) + 8, y(lineY(l, t)) + (l.m(scope) < 0 ? -10 : 12), l.label + (l.dy !== 0 && l.ghost !== false ? "₁" : ""), "s-text-strong", "start");
-          tt.style.fill = col(l.color);
+          tt.style.fill = textCol(l.color);
         });
         (p.intersections || []).forEach((it) => {
           const ix = scope[it.id + "_x"], iy = scope[it.id + "_y"];

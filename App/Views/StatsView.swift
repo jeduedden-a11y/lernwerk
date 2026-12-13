@@ -130,7 +130,7 @@ struct WeakSpotRow: View {
                     .font(.subheadline.weight(.semibold))
             }
             .buttonStyle(.glassProminent)
-            .tint(course?.tint ?? .accentColor)
+            .tint(course?.plate ?? Color(hex: "#BE4828"))
             .accessibilityHint(isTopic ? "Öffnet die Stufen für dieses Thema" : "Startet die Lektion noch einmal von vorn")
         }
     }

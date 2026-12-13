@@ -118,7 +118,7 @@
         if (ctrl) ln([0, v.pc], [Qm, v.pc], "var(--red)", "4 4", 1.8);
         // curve names where the curves are inside the chart
         const qN = Math.min(Qm * 0.93, (a / b) * 0.9), qA = Math.min(Qm * 0.93, ((Pm - c) / d) * 0.93);
-        K.text(top, x(qN) + 4, y(a - b * qN) - 10, "N", "s-text-strong").style.fill = "var(--accent)";
+        K.text(top, x(qN) + 4, y(a - b * qN) - 10, "N", "s-text-strong").style.fill = "var(--accent-text)";
         K.text(top, x(qA) - 10, y(c + d * qA) - 2, "A", "s-text-strong").style.fill = "var(--blue)";
         if (t > 0) { const qT = Math.min(Qm * 0.7, ((Pm - c - t) / d) * 0.8); if (qT > 0) K.text(top, x(qT) - 16, y(c + t + d * qT) - 4, "A + t", "s-text").style.fill = "var(--blue)"; }
         if (ctrl) K.text(top, x(Qm) - 4, y(v.pc) - 9, ctrl === 1 ? "Höchstpreis" : "Mindestpreis", "s-text", "end").style.fill = "var(--red)";

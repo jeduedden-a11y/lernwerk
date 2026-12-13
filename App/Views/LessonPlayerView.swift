@@ -27,6 +27,7 @@ struct LessonPlayerView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.colorScheme) private var scheme
     @AppStorage("reduceMotion") private var reduceMotion = false
     @AppStorage("answerHaptics") private var answerHaptics = true
     let session: LessonSession
@@ -72,6 +73,8 @@ struct LessonPlayerView: View {
     @Namespace private var glass
 
     private var accent: Color { Color(hex: session.accentHex) }
+    /// Fill behind white labels and the calculator's keys: the course colour dark enough for 4.5:1 against white.
+    private var plate: Color { Color.ink(session.accentHex, dark: false) }
     /// iPad in full width: the scratch pad is a column beside or below the lesson. Otherwise a panel above the buttons.
     private var padAsColumn: Bool { sizeClass == .regular }
     /// iPad: a column (notepad, formulas, calculator, note, vault) is open and takes its share of the screen.
@@ -221,7 +224,7 @@ struct LessonPlayerView: View {
                             .transition(reduceMotion ? AnyTransition.opacity : AnyTransition.move(edge: .bottom).combined(with: .opacity))
                     }
                     if calcInline {
-                        CalculatorPanel(state: calc, accent: accent, compact: true, onInsert: insertFromCalculator) { calcPanel = false }
+                        CalculatorPanel(state: calc, accent: plate, accentText: Color.ink(session.accentHex, dark: scheme == .dark), compact: true, onInsert: insertFromCalculator) { calcPanel = false }
                             .frame(height: calcHeight)
                             .background(Color(uiColor: .systemBackground), in: RoundedRectangle(cornerRadius: 26, style: .continuous))
                             .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
@@ -451,7 +454,7 @@ struct LessonPlayerView: View {
                 }
             case .calc:
                 if calculatorAllowed {
-                    CalculatorPanel(state: calc, accent: accent, compact: false, onInsert: insertFromCalculator) { column = nil }
+                    CalculatorPanel(state: calc, accent: plate, accentText: Color.ink(session.accentHex, dark: scheme == .dark), compact: false, onInsert: insertFromCalculator) { column = nil }
                     Spacer(minLength: 0)
                 }
             case .note:
@@ -476,7 +479,7 @@ struct LessonPlayerView: View {
         } label: {
             Image(systemName: symbol)
                 .font(.body.weight(.semibold))
-                .foregroundStyle(active ? accent : Color.primary)
+                .foregroundStyle(active ? Color.ink(session.accentHex, dark: scheme == .dark) : Color.primary)
                 .frame(width: 40, height: 44)
                 .contentShape(.rect)
                 .contentTransition(.symbolEffect(.replace))
@@ -527,7 +530,7 @@ struct LessonPlayerView: View {
                         .contentTransition(.opacity)
                 }
                 .buttonStyle(.glassProminent)
-                .tint(primary.style == "finish" ? Color.green : accent)
+                .tint(primary.style == "finish" ? Color(hex: "#1F864A") : plate)
                 .controlSize(.extraLarge)
                 .disabled(!primary.enabled)
                 .glassEffectID("primary", in: glass)
@@ -549,12 +552,14 @@ struct LessonPlayerView: View {
             "seed": session.seed,
             "formulaUrls": model.formulaURLs,
             "logMistakes": session.logMistakes,
+            // widgets offer a button for their vault note; handle(.vault) opens it in the sheet
+            "vaultLinks": true,
         ]
         // a free lab: its file is a lesson with the lab widget
         if let lab = session.labURL {
             options["mode"] = "lesson"
             options["lessonUrl"] = lab
-            options["kicker"] = "Labor"
+            options["kicker"] = session.videoProofTask != nil ? "Videobeweis" : "Labor"
             return options
         }
         switch session.mode {
@@ -651,6 +656,8 @@ struct LessonPlayerView: View {
             speaker.stop()
             primary = PrimaryState(label: "Schließen", enabled: true, style: "finish")
             finished = FinishedSheet(result: result, xp: xp)
+        case .vault(let path, _):
+            vaultNote = VaultNoteTarget(path: model.wikiPath(forVaultPath: path))
         case .error(let text):
             runtimeError = text
         case .tools(let calculator, let formulas):
@@ -701,6 +708,7 @@ struct StepBars: View {
 struct CompletionView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var scheme
     let session: LessonSession
     let result: FinishedLesson
     let xp: Int
@@ -711,6 +719,10 @@ struct CompletionView: View {
 
     private var level: Level { Level(session.level) }
     private var accent: Color { session.mode == .practice ? level.colors[1] : Color(hex: session.accentHex) }
+    /// Fill behind the white label of the closing button.
+    private var plate: Color { session.mode == .practice ? level.badgeColors[1] : Color.ink(session.accentHex, dark: false) }
+    /// The accent as a symbol beside text.
+    private var accentInk: Color { session.mode == .practice ? accent : Color.ink(session.accentHex, dark: scheme == .dark) }
     private var correct: Int {
         session.mode == .exam ? result.results.filter(\.correct).count : result.results.filter { $0.quality >= 4 }.count
     }
@@ -774,7 +786,7 @@ struct CompletionView: View {
             }
 
             HStack(spacing: 12) {
-                StatPill(value: "+\(xp)", label: "Punkte", symbol: "bolt.fill", tint: accent)
+                StatPill(value: "+\(xp)", label: "Punkte", symbol: "bolt.fill", tint: accentInk)
                 StatPill(value: "\(model.streak)", label: model.streak == 1 ? "Tag in Folge" : "Tage in Folge", symbol: "flame.fill", tint: .orange)
             }
 
@@ -813,7 +825,7 @@ struct CompletionView: View {
                                         .frame(maxWidth: .infinity)
                                 }
                                 .buttonStyle(.glassProminent)
-                                .tint(Level(session.level + 1).colors[1])
+                                .tint(Level(session.level + 1).badgeColors[1])
                                 .controlSize(.large)
                             }
                         }
@@ -850,7 +862,7 @@ struct CompletionView: View {
                         Text("Fertig").font(.headline).frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.glassProminent)
-                    .tint(accent)
+                    .tint(plate)
                     .controlSize(.large)
                 }
             }
@@ -891,6 +903,7 @@ struct CompletionView: View {
     }
 
     private var title: String {
+        if session.videoProofTask != nil { return "Videobeweis abgeschlossen" }
         if session.labURL != nil { return "Labor beendet" }
         if session.skipTest != nil { return result.score >= 0.8 ? "Kurztest bestanden" : "Kurztest nicht bestanden" }
         switch session.mode {
@@ -914,6 +927,7 @@ struct CompletionView: View {
     }
 
     private var summary: String {
+        if session.videoProofTask != nil { return "Der Eintrag bleibt im Fehlerprotokoll, bis du die Aufgabe dort richtig löst." }
         if session.labURL != nil { return "Bauaufgaben auf vier Stufen findest du im Üben-Tab unter Labor." }
         let n = result.results.count
         if n == 0 { return "Keine Aufgaben in dieser Runde." }

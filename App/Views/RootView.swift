@@ -74,6 +74,7 @@ struct RootView: View {
 /// Above the tab bar: continue where you left off.
 struct ContinueAccessory: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         if let target = model.continueTarget {
@@ -94,7 +95,7 @@ struct ContinueAccessory: View {
                     Spacer(minLength: 0)
                     Image(systemName: "play.fill")
                         .font(.body.weight(.semibold))
-                        .foregroundStyle(target.course.tint)
+                        .foregroundStyle(target.course.ink(scheme))
                 }
                 .padding(.horizontal, 14)
                 .contentShape(.rect)

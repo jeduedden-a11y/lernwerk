@@ -4,7 +4,10 @@
  * LW.start({ mode: "overview", subject, progress: { done: [lessonId], skipped: [lessonId], started: {lessonId: step},
  *            practice: {"courseId/topicId": best level passed 0..4}, xp, streak }, theme, insets })
  * A skipped lesson counts as settled: it opens the lessons that build on it and its training topic.
- * posts { type: "open", courseId, lessonId } and { type: "practice", courseId, topicId, level }. */
+ * posts { type: "open", courseId, lessonId } and { type: "practice", courseId, topicId, level }.
+ * labStations: true (a shell that can open labs from here) draws every lab of course.json with an "after" lesson as
+ * a square station below that lesson, open once the lesson is settled; it posts { type: "open", courseId,
+ * lessonId: "lab:<id>" } and, for its build tasks, { type: "practice", courseId, topicId: "lab-<id>", level }. */
 (function () {
   "use strict";
   const LW = window.LW;
@@ -17,6 +20,48 @@
     return n;
   };
   const LEVEL_NAMES = ["", "Leicht", "Mittel", "Schwer", "Experte"];
+  /** Lab stations: their look lives here, beside the code that draws them (the rest of the overview is in lw.css). */
+  const LAB_CSS =
+    ".ov-line.lab{stroke:var(--label-3);stroke-dasharray:0.07 0.06;opacity:0.8;animation:ov-fade-in 0.6s ease-out both;animation-delay:var(--d,0ms)}" +
+    ".ov-line.lab.next,.ov-line.lab.lit{stroke:var(--cc-text);stroke-width:1.3;opacity:0.9}" +
+    ".ov-settled .ov-line.lab,.lw-reduce-motion .ov-line.lab{animation:none}" +
+    "@media (prefers-reduced-motion: reduce){.ov-line.lab{animation:none}}" +
+    ".ov-station .ov-hit{fill:transparent}" +
+    ".ov-station .ov-box-bg{fill:var(--sky)}" +
+    ".ov-station .ov-box{fill:color-mix(in srgb, var(--cc) 20%, var(--sky));stroke:var(--cc-text);stroke-width:1.8}" +
+    ".ov-station.used .ov-box{fill:var(--cc-text);stroke:var(--cc-text)}" +
+    ".ov-station.used .ov-box-in{fill:var(--sky)}" +
+    ".ov-station.later .ov-box{fill:none;stroke:var(--label-3);stroke-width:1.3;stroke-dasharray:2 1.6}" +
+    ".ov-station .ov-bar{fill:none;stroke:var(--label-3);stroke-width:0.9}" +
+    ".ov-station .ov-bar.on{fill:var(--cc-text);stroke:var(--cc-text)}" +
+    ".ov-station .ov-focus-ring{fill:none;stroke:var(--label);stroke-width:1.2;opacity:0}" +
+    ".ov-station.focus .ov-focus-ring,.ov-station:focus-visible .ov-focus-ring{opacity:0.8}" +
+    ".ov-station .ov-label{fill:var(--label-2);font-size:8.6px;font-weight:600;paint-order:stroke;stroke:var(--sky);stroke-width:3px}" +
+    ".ov-station.open .ov-label,.ov-station.used .ov-label{fill:var(--label)}" +
+    ".ov-station .ov-label.kind{font-size:7.4px;font-weight:700;letter-spacing:0.06em}" +
+    ".ov-station.later .ov-label{fill:var(--label-3)}" +
+    ".ov-key.lab i{border-radius:3px;border:2px solid var(--accent);background:color-mix(in srgb, var(--accent) 18%, transparent)}" +
+    // secondary text in the sheet: the label colour at 70 %, at least 4.5:1 on the sheet (label-2 and label-3 are less)
+    ".ov-sheet-text{font-size:0.88em;color:color-mix(in srgb, var(--label) 70%, transparent);margin-top:8px;line-height:1.35}" +
+    ".ov-sheet-label{color:color-mix(in srgb, var(--label) 70%, transparent)}" +
+    // touch targets of at least 44 pt in the sheet (close button, chips, buttons)
+    ".ov-sheet-close{width:44px;height:44px;top:4px;right:6px}" +
+    ".ov-chip{min-height:44px}" +
+    ".ov-btn{min-height:44px}";
+  function ensureLabStyle() {
+    if (document.getElementById("ov-lab-style")) return;
+    const st = document.createElement("style");
+    st.id = "ov-lab-style";
+    st.textContent = LAB_CSS;
+    document.head.appendChild(st);
+  }
+  /** The course colour on a node: --cc for areas and lines, --cc-text-light/-dark for text (see .ov-course in lw.css). */
+  const courseColor = (node, color) => {
+    const c = color || "#d2502c";
+    node.style.setProperty("--cc", c);
+    node.style.setProperty("--cc-text-light", LW.accentText(c, "light"));
+    node.style.setProperty("--cc-text-dark", LW.accentText(c, "dark"));
+  };
 
   async function fetchJSON(url) {
     const res = await fetch(url, { cache: "no-store" });
@@ -46,10 +91,11 @@
         const p = inside.length ? inside.reduce((x, m) => (m.order > x.order ? m : x)) : null;
         parent.set(l.id, p);
         depth.set(l.id, p ? depth.get(p.id) + 1 : 0);
-        if (p) edges.push([p.id, l.id]);
+        if (p) edges.push(l.isLab ? [p.id, l.id, "lab"] : [p.id, l.id]);
       });
       const roots = list.filter((l) => !parent.get(l.id));
       let row = 0;
+      // a chapter of one lesson swings aside; its station (if any) hangs below it like any other child
       if (list.length === 1) {
         pos.set(list[0].id, { x: MX + SWING[gi % SWING.length] * (W - 2 * MX), y: top + LABEL + FIRST, w: (W - 2 * MX) / 2.2, i: 0 });
         row = 1;
@@ -100,8 +146,9 @@
       // every other first star hangs on the one before it, so the chapter is one figure
       roots.forEach((r, k) => { if (k > 0) edges.push([roots[k - 1].id, r.id, "sib"]); });
       const bottom = top + LABEL + FIRST + (row - 1) * ROW + TAIL;
-      groups.push({ chapter: ch, index: ci, top, bottom, lessons: list });
-      prev = { lessons: list };
+      groups.push({ chapter: ch, index: ci, top, bottom, lessons: list.filter((l) => !l.isLab) });
+      // the path runs from lesson to lesson; stations hang off it and never carry it on
+      prev = { lessons: list.filter((l) => !l.isLab) };
       y = bottom + 4;
       gi += 1;
     });
@@ -167,7 +214,21 @@
         c.lessonsFlat.forEach((l) => { l.req = l.req.filter((r) => ids.has(r)); });
         c.lessonsFlat.forEach((l) => { l.next = c.lessonsFlat.filter((m) => m.req.includes(l.id)); });
         c.topics = c.practice || [];
+        // lab stations: after the lesson the lab entry names, in the same chapter, half a step later
+        c.stations = [];
+        if (o.labStations) {
+          (c.labs || []).forEach((lab, k) => {
+            const after = lab.after && c.lessonsFlat.find((l) => l.id === lab.after);
+            if (!after || !lab.id) return;
+            c.stations.push({ id: "lab:" + lab.id, isLab: true, lab, title: lab.title || "Labor", chapterIndex: after.chapterIndex,
+              order: after.order + 0.5 + k * 0.001, req: [after.id], after, course: c });
+          });
+          c.lessonsFlat.forEach((l) => { l.stations = c.stations.filter((x) => x.after === l); });
+        }
       });
+      ensureLabStyle();
+      const stationLevel = (x) => (x.lab.tasks && x.lab.tasks.length ? best(x.course, { id: "lab-" + x.lab.id }) : null);
+      const stationState = (x) => (!settled(x.after.id) ? "later" : stationLevel(x) > 0 ? "used" : "open");
       const stateOf = (l) => (done.has(l.id) ? "done" : skipped.has(l.id) ? "skipped" : started[l.id] > 0 ? "started" : l.req.every(settled) ? "ready" : "later");
       const best = (c, t) => Math.max(0, Math.min(4, +practice[c.id + "/" + t.id] || 0));
       const levelsOf = (list) => list.reduce((s, c) => s + c.topics.reduce((a, t) => a + best(c, t), 0), 0);
@@ -189,7 +250,9 @@
       root.append(tabs);
       root.append(el("div", { class: "ov-legend" }, [
         ["done", "abgeschlossen"], ["started", "begonnen"], ["ready", "als Nächstes frei"], ["later", "gesperrt"],
-      ].concat(skipped.size ? [["skipped", "übersprungen"]] : []).map(([k, t]) => el("span", { class: "ov-key " + k }, [el("i"), el("span", { text: t })]))));
+      ].concat(skipped.size ? [["skipped", "übersprungen"]] : [])
+        .concat(courses.some((c) => c.stations.length) ? [["lab", "Labor"]] : [])
+        .map(([k, t]) => el("span", { class: "ov-key " + k }, [el("i"), el("span", { text: t })]))));
       const treeBox = el("div", { class: "ov-trees" });
       root.append(treeBox);
       const sheet = el("div", { class: "ov-sheet", role: "dialog", "aria-live": "polite" });
@@ -240,7 +303,7 @@
         const list = selected === "alle" ? courses.filter((c) => subjects.some((s) => s.list.includes(c))) : (subjects.find((s) => s.id === selected) || { list: [] }).list;
         list.forEach((c) => {
           const sec = el("section", { class: "ov-course" });
-          sec.style.setProperty("--cc", c.color || "#d2502c");
+          courseColor(sec, c.color);
           const got = c.lessonsFlat.filter((l) => settled(l.id)).length;
           sec.append(el("div", { class: "ov-course-head" }, [
             el("span", { class: "ov-course-dot" }),
@@ -249,7 +312,7 @@
           ]));
           const W = 360;
           sec.classList.add("ov-sky");
-          const { pos, groups, edges, height } = skyLayout(c.lessonsFlat, c.chapters || [], W);
+          const { pos, groups, edges, height } = skyLayout(c.lessonsFlat.concat(c.stations), c.chapters || [], W);
           const svg = sv("svg", { viewBox: "0 0 " + W + " " + height, class: "ov-tree", role: "img", "aria-label": "Lernpfad " + c.title }, null);
           const back = sv("g", null, svg), lines = sv("g", null, svg), nodes = sv("g", null, svg);
           // faint background stars, always the same for a course
@@ -269,6 +332,12 @@
           const lit = (from, to) => settled(from) && (settled(to) || stateOf(lessonIndex.get(to)) === "started");
           edges.forEach(([from, to, kind], k) => {
             const a = pos.get(from), b = pos.get(to);
+            if (kind === "lab") {
+              const x = c.stations.find((m) => m.id === to), st = stationState(x);
+              sv("line", { x1: a.x.toFixed(1), y1: a.y.toFixed(1), x2: b.x.toFixed(1), y2: b.y.toFixed(1), pathLength: 1,
+                class: "ov-line lab" + (st === "used" ? " lit" : st === "open" ? " next" : ""), style: "--d:" + Math.min(900, 120 + k * 14) + "ms" }, lines);
+              return;
+            }
             const next = settled(from) && stateOf(lessonIndex.get(to)) === "ready";
             const ln = sv("line", { x1: a.x.toFixed(1), y1: a.y.toFixed(1), x2: b.x.toFixed(1), y2: b.y.toFixed(1), pathLength: 1,
               class: "ov-line" + (kind ? " " + kind : "") + (lit(from, to) ? " lit" : next ? " next" : ""), style: "--d:" + Math.min(900, 120 + k * 14) + "ms" }, lines);
@@ -322,6 +391,45 @@
             g.addEventListener("click", open);
             g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
           });
+          c.stations.forEach((x) => {
+            const q = pos.get(x.id), st = stationState(x), lvl = stationLevel(x);
+            const said = { later: "gesperrt bis zur Lektion " + x.after.title, open: "frei", used: "frei, geübt" }[st];
+            const g = sv("g", { class: "ov-node ov-station " + st + (focusId === x.id ? " focus" : ""), transform: "translate(" + q.x.toFixed(1) + "," + q.y.toFixed(1) + ")",
+              tabindex: "0", role: "button",
+              "aria-label": "Labor: " + x.title + ", " + said + (lvl != null ? ", " + (lvl > 0 ? "Bauaufgaben bestanden bis " + LEVEL_NAMES[lvl] : "noch keine Stufe bestanden") : "") }, nodes);
+            sv("rect", { x: -24, y: -24, width: 48, height: 48, rx: 10, class: "ov-hit" }, g);
+            // the sky behind the box, so the lines that pass by do not run through it
+            sv("rect", { x: -10, y: -10, width: 20, height: 20, rx: 4, class: "ov-box-bg" }, g);
+            if (st === "later") {
+              sv("rect", { x: -4.5, y: -4.5, width: 9, height: 9, rx: 1.6, class: "ov-box" }, g);
+            } else {
+              sv("rect", { x: -7, y: -7, width: 14, height: 14, rx: 2.6, class: "ov-box" }, g);
+              if (st === "used") sv("rect", { x: -2.2, y: -2.2, width: 4.4, height: 4.4, rx: 0.8, class: "ov-box-in" }, g);
+            }
+            sv("rect", { x: -12, y: -12, width: 24, height: 24, rx: 5, class: "ov-focus-ring" }, g);
+            // build-task levels: four rising strokes beside the box, filled up to the level passed, outlined above it
+            if (lvl != null && st !== "later") {
+              for (let k = 1; k <= 4; k++) {
+                const h = 2.5 + k * 1.6;
+                sv("rect", { x: 10.5 + (k - 1) * 3.2, y: (7 - h).toFixed(1), width: 2, height: h.toFixed(1), rx: 0.6, class: "ov-bar" + (k <= lvl ? " on" : "") }, g);
+              }
+            }
+            const kind = sv("text", { class: "ov-label kind", x: 0, y: -12 }, g);
+            kind.textContent = "LABOR";
+            const room = Math.max(10, Math.floor((q.w - 6) / 4.9));
+            wrapTitle(x.title, room).forEach((line, k) => {
+              const t = sv("text", { class: "ov-label", x: 0, y: 21 + k * 10.5 }, g);
+              t.textContent = line;
+            });
+            const open = () => {
+              focusId = x.id;
+              treeBox.querySelectorAll(".ov-node.focus").forEach((n) => n.classList.remove("focus"));
+              g.classList.add("focus");
+              showStation(x);
+            };
+            g.addEventListener("click", open);
+            g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+          });
           sec.append(svg);
           treeBox.append(sec);
         });
@@ -332,7 +440,7 @@
         const c = l.course, st = stateOf(l);
         const topic = c.topics.find((t) => t.after === l.id);
         sheet.innerHTML = "";
-        sheet.style.setProperty("--cc", c.color || "#d2502c");
+        courseColor(sheet, c.color);
         const close = el("button", { class: "ov-sheet-close", type: "button", "aria-label": "Schließen", text: "×" });
         close.addEventListener("click", () => { sheet.classList.remove("open"); focusId = null; treeBox.querySelectorAll(".ov-node.focus").forEach((n) => n.classList.remove("focus")); });
         const status = { done: "Abgeschlossen", skipped: "Übersprungen", started: "Begonnen", ready: "Als Nächstes frei", later: "Baut auf anderen Lektionen auf" }[st];
@@ -358,6 +466,13 @@
         chips("Baut auf", l.req.map((r) => lessonIndex.get(r)).filter(Boolean), true);
         chips("Führt zu", l.next, false);
         chips("Verbindung", l.links.map((r) => lessonIndex.get(r)).filter(Boolean), false);
+        if (l.stations && l.stations.length) {
+          sheet.append(el("div", { class: "ov-sheet-row" }, [el("span", { class: "ov-sheet-label", text: "Danach im Labor" })].concat(l.stations.map((x) => {
+            const b = el("button", { class: "ov-chip", type: "button", text: x.title });
+            b.addEventListener("click", () => { focusId = x.id; paint(); showStation(x); });
+            return b;
+          }))));
+        }
         const actions = el("div", { class: "ov-sheet-actions" });
         const go = el("button", { class: "ov-btn primary", type: "button", text: st === "done" ? "Wiederholen" : st === "started" ? "Fortsetzen" : st === "skipped" ? "Doch ansehen" : "Starten" });
         go.addEventListener("click", () => LW.post({ type: "open", courseId: c.id, lessonId: l.id }));
@@ -367,6 +482,43 @@
           const tr = el("button", { class: "ov-btn lv" + next, type: "button", text: "Training · " + LEVEL_NAMES[next] });
           tr.addEventListener("click", () => LW.post({ type: "practice", courseId: c.id, topicId: topic.id, level: next }));
           actions.append(tr);
+        }
+        sheet.append(actions);
+        sheet.classList.add("open");
+      }
+
+      /** The sheet of a lab station: what the lab does, the lesson it follows, and the two ways in once it is open. */
+      function showStation(x) {
+        const c = x.course, st = stationState(x), lvl = stationLevel(x);
+        sheet.innerHTML = "";
+        courseColor(sheet, c.color);
+        const close = el("button", { class: "ov-sheet-close", type: "button", "aria-label": "Schließen", text: "×" });
+        close.addEventListener("click", () => { sheet.classList.remove("open"); focusId = null; treeBox.querySelectorAll(".ov-node.focus").forEach((n) => n.classList.remove("focus")); });
+        const status = st === "later" ? "Öffnet sich nach der Lektion „" + x.after.title + "“"
+          : (lvl == null ? "Frei" : lvl > 0 ? "Frei · Bauaufgaben bestanden bis " + LEVEL_NAMES[lvl] : "Frei · noch keine Stufe bestanden");
+        sheet.append(close,
+          el("div", { class: "ov-sheet-kicker", text: c.title + " · Labor" }),
+          el("div", { class: "ov-sheet-title", text: x.title }),
+          el("div", { class: "ov-sheet-status " + (st === "later" ? "later" : "ready"), text: status }));
+        if (x.lab.summary) sheet.append(el("div", { class: "ov-sheet-text", text: x.lab.summary }));
+        const back = el("button", { class: "ov-chip" + (settled(x.after.id) ? " ok" : ""), type: "button", text: (done.has(x.after.id) ? "✓ " : skipped.has(x.after.id) ? "» " : "") + x.after.title });
+        back.addEventListener("click", () => { focusId = x.after.id; paint(); showSheet(x.after); });
+        sheet.append(el("div", { class: "ov-sheet-row" }, [el("span", { class: "ov-sheet-label", text: "Nach der Lektion" }), back]));
+        const actions = el("div", { class: "ov-sheet-actions" });
+        if (st === "later") {
+          const go = el("button", { class: "ov-btn primary", type: "button", text: "Zur Lektion" });
+          go.addEventListener("click", () => { focusId = x.after.id; paint(); showSheet(x.after); });
+          actions.append(go);
+        } else {
+          const go = el("button", { class: "ov-btn primary", type: "button", text: "Labor öffnen" });
+          go.addEventListener("click", () => LW.post({ type: "open", courseId: c.id, lessonId: "lab:" + x.lab.id }));
+          actions.append(go);
+          if (lvl != null) {
+            const next = Math.min(4, lvl + 1);
+            const tr = el("button", { class: "ov-btn lv" + next, type: "button", text: "Bauaufgaben · " + LEVEL_NAMES[next] });
+            tr.addEventListener("click", () => LW.post({ type: "practice", courseId: c.id, topicId: "lab-" + x.lab.id, level: next }));
+            actions.append(tr);
+          }
         }
         sheet.append(actions);
         sheet.classList.add("open");

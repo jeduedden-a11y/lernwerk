@@ -8,13 +8,16 @@
  *   page -> native: window.webkit.messageHandlers.lw.postMessage({type: ...})
  *     ready | progress {index,total} | primary {label,enabled,style} | feedback {correct}
  *     finished {lessonId, results, score} | error {message}
+ *     vault {path, title} (a widget asks to open a vault note; only sent when LW.start got vaultLinks: true)
+ *   A wrong generated task in finished.results[].task may carry entered (the numbers entered) and videoProof (see
+ *   LW.start mode "videoproof" and docs/council/videobeweis-vertrag.md).
  * Everything here ships over the air with the lessons, so new question types and widgets need no app update.
  */
 (function () {
   "use strict";
 
   const LW = (window.LW = window.LW || {});
-  LW.version = "1.9.4";
+  LW.version = "1.9.5";
   LW.api = 1;
   LW.widgets = LW.widgets || {};
   LW.widget = function (name, def) { LW.widgets[name] = def; };
@@ -59,6 +62,57 @@
   }
   LW.el = el;
   LW.esc = esc;
+
+  /** The accent as a text colour: same hue and saturation (HSL), the lightness moved only as far as needed for 4.6:1
+   * (WCAG relative luminance) against the page and against 14 % accent on it. mode "light": darker until it holds
+   * on #ffffff and #fbf8f5; mode "dark": lighter until it holds on #1c1c1e. Returns "#rrggbb"; anything that is not
+   * a hex colour comes back unchanged. Mirrored in Python for the contrast table, keep both in step. */
+  LW.accentText = (function () {
+    const rgbOf = (hex) => {
+      const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(hex == null ? "" : hex).trim());
+      if (!m) return null;
+      const h = m[1].length === 3 ? m[1].replace(/./g, "$&$&") : m[1];
+      return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+    };
+    const byte = (v) => Math.max(0, Math.min(255, Math.round(v)));
+    const hexOf = (c) => "#" + c.map((v) => byte(v).toString(16).padStart(2, "0")).join("");
+    const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    const lum = (c) => 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
+    const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const mix = (a, b, t) => a.map((v, i) => v * t + b[i] * (1 - t));
+    const hslOf = (c) => {
+      const r = c[0] / 255, g = c[1] / 255, b = c[2] / 255;
+      const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+      if (!d) return [0, 0, l];
+      let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+      h *= 60;
+      if (h < 0) h += 360;
+      return [h, d / (1 - Math.abs(2 * l - 1)), l];
+    };
+    const rgbOfHsl = (h, s, l) => {
+      const C = (1 - Math.abs(2 * l - 1)) * s, X = C * (1 - Math.abs(((h / 60) % 2) - 1)), m = l - C / 2;
+      const p = [[C, X, 0], [X, C, 0], [0, C, X], [0, X, C], [X, 0, C], [C, 0, X]][Math.floor(h / 60) % 6];
+      return p.map((v) => (v + m) * 255);
+    };
+    const PAGES = { light: ["#ffffff", "#fbf8f5"], dark: ["#1c1c1e"] };
+    return function (hex, mode) {
+      const c = rgbOf(hex);
+      if (!c) return hex;
+      const dark = mode === "dark";
+      const pages = PAGES[dark ? "dark" : "light"].map(rgbOf);
+      const grounds = pages.concat(pages.map((p) => mix(c, p, 0.14)));
+      const ok = (rgb) => { const q = rgb.map(byte); return grounds.every((g) => ratio(q, g) >= 4.6); };
+      if (ok(c)) return hexOf(c);
+      const hsl = hslOf(c);
+      let lo = hsl[2], hi = dark ? 1 : 0; // lo fails, hi (white or black) holds
+      for (let i = 0; i < 24; i++) {
+        const mid = (lo + hi) / 2;
+        if (ok(rgbOfHsl(hsl[0], hsl[1], mid))) hi = mid;
+        else lo = mid;
+      }
+      return hexOf(rgbOfHsl(hsl[0], hsl[1], hi));
+    };
+  })();
 
   function hash(str) {
     let h = 2166136261;
@@ -1211,7 +1265,8 @@
         input.classList.add(ok ? "correct" : "wrong");
         if (ok) fb.show(true, "Richtig", step.explain);
         else fb.show(false, "Nicht ganz", step.wrong || "Rechne noch einmal nach.");
-        return { correct: ok };
+        // entered: the number entered, kept with a wrong task in the mistake log (video proof)
+        return { correct: ok, entered: v };
       },
       reveal() {
         const a = answers[0];
@@ -3255,6 +3310,8 @@
     const wctx = {
       theme: ctx.theme,
       seed: ctx.seed + step.id,
+      // run: varies with every start (LW.start seed), for widgets that draw new numbers each time
+      run: S.run,
       md: md, math: math, el: el, expr: expr,
       changed() { touched = true; fb.hide(); paintGoalList(); ctx.changed(); },
       color(name) { return getComputedStyle(document.documentElement).getPropertyValue("--" + name).trim(); },
@@ -3280,6 +3337,8 @@
       canCheck: () => !locked && (touched || step.goal.allowUntouched === true),
       check() {
         const r = inst.check(step.goal) || { correct: false };
+        // invalid: nothing chosen yet; the attempt does not count (as with a number that cannot be read)
+        if (r.invalid) { fb.show(false, "Noch keine Antwort", r.detail || "Triff zuerst eine Auswahl."); return { correct: false, invalid: true }; }
         if (r.correct) fb.show(true, "Richtig", r.detail || step.explain);
         else fb.show(false, "Noch nicht", r.detail || step.wrong || "Verändere die Darstellung und prüfe erneut.");
         return { correct: !!r.correct };
@@ -3577,7 +3636,7 @@
       if (E.answered.has(i)) {
         let r = { correct: false };
         try { r = inst.check() || r; } catch (e) { /* a broken task counts as wrong */ }
-        record({ correct: !!r.correct, attempts: 1 }, i);
+        record({ correct: !!r.correct, attempts: 1, entered: r.entered }, i);
         inst.el.classList.add(r.correct ? "state-correct" : "state-wrong");
         if (!r.correct && inst.reveal) inst.reveal();
       } else {
@@ -3871,6 +3930,7 @@
         let r = { correct: false };
         try { r = inst.check() || r; } catch (e) { /* a broken task counts as wrong */ }
         item.correct = !!r.correct;
+        item.entered = r.entered;
         // a written task graded by its check questions scores the share answered right
         item.points = typeof r.points === "number" && r.max ? (m.points * r.points) / r.max : item.correct ? m.points : 0;
         inst.el.classList.add(item.correct ? "state-correct" : "state-wrong");
@@ -3977,7 +4037,7 @@
         if (x.inst.lock) x.inst.lock();
         if (x.answered) x.inst.el.classList.add(x.correct ? "state-correct" : "state-wrong");
       }
-      record({ correct: x.correct, attempts: 1, self: x.self, skipped: !x.answered, points: pts, max: x.max }, x.i);
+      record({ correct: x.correct, attempts: 1, self: x.self, skipped: !x.answered, points: pts, max: x.max, entered: x.entered }, x.i);
       const r = S.results[S.results.length - 1];
       r.part = x.m.label;
       if (!r.topicId && x.m.topicId) r.topicId = x.m.topicId;
@@ -4073,6 +4133,7 @@
     S.needsChange = false;
     S.helped = false;
     S.hints = 0;
+    S.entered = [];
     let step = S.steps[i];
     let inst;
     if (step.type === "gen") {
@@ -4130,7 +4191,20 @@
       try {
         const task = JSON.parse(JSON.stringify(step));
         delete task.alt;
+        // the numbers entered (numeric tasks; "entered", since proof steps already use "given" for their premise), and a
+        // video proof when the task can show which question they answer. A task asked again from the log brings its
+        // old numbers along; they are replaced, and only finite numbers go in (the app keeps the task as JSON text).
+        delete task.entered;
+        const entered = (result.entered != null ? [result.entered] : index == null ? (S.entered || []).slice() : []).filter((x) => typeof x === "number" && isFinite(x));
+        if (entered.length) task.entered = entered;
+        let vp = null;
+        try { vp = LW.videoProof && LW.videoProof.detect ? LW.videoProof.detect(task, entered) : null; } catch (e) { vp = null; }
+        // without a number of the learner there is nothing to explain: no video proof then (a generator's own
+        // videoProof without answer stays, an old one from an earlier logging goes)
+        if (vp && entered.length) task.videoProof = vp;
+        else { vp = null; if (task.videoProof && task.videoProof.answer !== undefined) delete task.videoProof; }
         S.results[S.results.length - 1].task = task;
+        if (vp) S.results[S.results.length - 1].videoProof = vp;
       } catch (e) { /* a task that cannot be copied is not logged */ }
     }
   }
@@ -4141,7 +4215,7 @@
     // an exam from a file scores by its points, everything else by the answers right at the first try
     const score = S.exam && S.exam.spec ? S.exam.share || 0 : q.length ? q.filter((r) => r.firstTry || (r.self && r.correct)).length / q.length : 1;
     S.phase = "finished";
-    const endText = { review: "Wiederholung abgeschlossen.", practice: "Training abgeschlossen.", exam: "Klausur ausgewertet.", mix: "Tagesmix abgeschlossen.", puzzle: "Rätsel beendet." }[S.mode] || "Lektion abgeschlossen.";
+    const endText = { review: "Wiederholung abgeschlossen.", practice: "Training abgeschlossen.", exam: "Klausur ausgewertet.", mix: "Tagesmix abgeschlossen.", puzzle: "Rätsel beendet.", videoproof: "Videobeweis abgeschlossen." }[S.mode] || "Lektion abgeschlossen.";
     S.root.append(el("div", { class: "lw-end", text: endText }));
     const msg = {
       type: "finished", lessonId: S.mode === "lesson" ? S.lesson && S.lesson.id : null, mode: S.mode, results: S.results, score,
@@ -4174,6 +4248,7 @@
       if (!inst.canCheck()) return;
       S.attempts += 1;
       const r = inst.check();
+      if (r && typeof r.entered === "number" && isFinite(r.entered)) (S.entered || (S.entered = [])).push(r.entered);
       // a step that only opened more of itself (next section, the solution) has not been answered yet
       if (r && r.pending) { S.attempts -= 1; announce(); return; }
       if (r && r.invalid) { S.attempts -= 1; post({ type: "feedback", correct: false, invalid: true }); announce(); return; }
@@ -4293,7 +4368,12 @@
 
   LW.setTheme = function (theme) {
     S.theme = Object.assign({}, S.theme, theme);
-    if (theme && theme.accent) document.documentElement.style.setProperty("--accent", theme.accent);
+    if (theme && theme.accent) {
+      const r = document.documentElement.style;
+      r.setProperty("--accent", theme.accent);
+      r.setProperty("--accent-text-light", LW.accentText(theme.accent, "light"));
+      r.setProperty("--accent-text-dark", LW.accentText(theme.accent, "dark"));
+    }
     if (theme && theme.fontScale) document.documentElement.style.setProperty("--fs", String(theme.fontScale));
     if (theme && theme.reduceMotion != null) {
       userReduceMotion = !!theme.reduceMotion;
@@ -4494,7 +4574,9 @@
    *            exam: {title, kicker, courseId, chapterId, minutes, count, gens: [{gen, level, topicId, topicTitle, courseId}]}
    *                  or {url | spec, examId, title, kicker, courseId, format} for an exam from a file,
    *            mix: {title, items: [{lessonUrl, stepId}], gens: [{gen, level, topicId, topicTitle, courseId}]},
-   *            theme: {accent, fontScale, reduceMotion, nativeKeys}, insets: {top, bottom}, resumeAt, seed }
+   *            videoProof: {dist, n, p, ask, k | a, b, answer, note} with mode "videoproof" (from task.videoProof of a
+   *                  mistake-log entry; docs/council/videobeweis-vertrag.md),
+   *            theme: {accent, fontScale, reduceMotion, nativeKeys}, insets: {top, bottom}, resumeAt, seed, vaultLinks }
    * seed varies the generated tasks; without it every start brings new numbers.
    */
   LW.start = async function (options) {
@@ -4516,6 +4598,8 @@
     S.puzzle = null;
     S.hints = 0;
     S.logMistakes = !!o.logMistakes;
+    // vaultLinks: the shell opens a vault note on {type: "vault", path}; widgets then offer a button for it
+    LW.vaultLinks = !!o.vaultLinks;
     LW.setTheme(o.theme || {});
     LW.setInsets(o.insets || {});
     document.body.innerHTML = "";
@@ -4646,6 +4730,22 @@
           el("div", { class: "lw-title", text: o.title || "Heute fällig" }),
           el("div", { class: "lw-subtitle", text: steps.length + (steps.length === 1 ? " Aufgabe" : " Aufgaben") }),
         ]));
+      } else if (S.mode === "videoproof") {
+        // videoProof: the parameters a mistake-log entry carries (task.videoProof, widgets/videobeweis.js)
+        if (!LW.videoProof || !LW.videoProof.lesson) throw new Error("Der Videobeweis braucht eine neuere Lernwerk-Version.");
+        // or task: the stored task itself (object or JSON text), for entries logged before the runtime knew video proofs
+        const vp = o.videoProof || (o.task ? LW.videoProof.detect(o.task) : null);
+        if (!vp) throw new Error("Für diesen Eintrag gibt es keinen Videobeweis.");
+        const lesson = LW.videoProof.lesson(vp);
+        S.lesson = lesson;
+        // no lesson progress and no review cards: the results only report how the proof went
+        S.steps = normalizeSteps(lesson).map((s) => Object.assign(s, { lessonId: null, review: false }));
+        S.base = "";
+        S.root.append(el("header", { class: "lw-head" }, [
+          el("div", { class: "lw-kicker", text: o.kicker || lesson.kicker || "Videobeweis" }),
+          el("div", { class: "lw-title", text: lesson.title }),
+          lesson.subtitle ? el("div", { class: "lw-subtitle", text: lesson.subtitle }) : null,
+        ]));
       } else {
         const lesson = o.lesson || (await fetchJSON(o.lessonUrl));
         S.lesson = lesson;
@@ -4689,5 +4789,6 @@
     return normalizeSteps(lesson).filter((s) => s.review !== false && QUESTION_TYPES.includes(s.type) || (s.type === "widget" && s.goal && s.review === true)).map((s) => s.id);
   };
 
-  post({ type: "loaded", version: LW.version, api: LW.api });
+  // features: modes and messages beyond api 1 that this runtime understands
+  post({ type: "loaded", version: LW.version, api: LW.api, features: ["videoproof", "vaultLinks"] });
 })();

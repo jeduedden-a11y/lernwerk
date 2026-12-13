@@ -243,6 +243,8 @@ final class CoreTests: XCTestCase {
     func testPathMessages() {
         XCTAssertEqual(RuntimeMessage.parse(["type": "open", "courseId": "ethnologie", "lessonId": "eth-gabe"]), .open(courseId: "ethnologie", lessonId: "eth-gabe"))
         XCTAssertEqual(RuntimeMessage.parse(["type": "practice", "courseId": "stochastik", "topicId": "schaetzen", "level": 7]), .practice(courseId: "stochastik", topicId: "schaetzen", level: 4))
+        XCTAssertEqual(RuntimeMessage.parse(["type": "vault", "path": "02 Wiki/A.md", "title": "A"]), .vault(path: "02 Wiki/A.md", title: "A"))
+        XCTAssertEqual(RuntimeMessage.parse(["type": "vault"]), .unknown)
         XCTAssertEqual(RuntimeMessage.parse(["type": "open", "courseId": "x"]), .unknown)
     }
 

@@ -84,7 +84,8 @@
   // ---------------------------------------------------------------- distributions lab
   LW.widget("verteilung", {
     mount(host, p, ctx) {
-      const allowed = (p.dists || ["binomial", "poisson", "geometrisch", "hypergeometrisch", "normal", "exponential"]).filter((d) => DISTS[d]);
+      let allowed = (p.dists || []).filter((d) => DISTS[d]);
+      if (!allowed.length) allowed = Object.keys(DISTS);
       let dist = allowed.includes(p.dist) ? p.dist : allowed[0];
       const P = { n: p.n != null ? p.n : 20, p: p.p != null ? p.p : 0.3, lambda: p.lambda != null ? p.lambda : 4, N: p.N != null ? p.N : 50, M: p.M != null ? p.M : 10, mu: p.mu != null ? p.mu : 100, sigma: p.sigma != null ? p.sigma : 15 };
       let mode = { links: 1, zwischen: 2, rechts: 3 }[p.mode || "zwischen"] || 2;
@@ -92,10 +93,22 @@
       const fixed = new Set(p.fixed || []);
       const ranges = p.ranges || {};
       const D = () => DISTS[dist];
+      /* Keep the parameters inside the domain of the distributions (not the slider ranges): counts are whole numbers, p a
+       * probability, lambda and sigma positive. Outside it E, Var or the pmf turn NaN or infinite and the drawing breaks. */
+      const num = (v, d) => (typeof v === "number" && isFinite(v) ? v : d);
       const clampP = () => {
+        P.n = Math.max(0, Math.round(num(P.n, 20)));
+        P.N = Math.max(1, Math.round(num(P.N, 50)));
+        P.M = Math.max(0, Math.round(num(P.M, 10)));
+        P.p = K.clamp(num(P.p, 0.3), 0, 1);
+        if (dist === "geometrisch" && !(P.p > 0)) P.p = PARAM.p.min;
+        if (!(num(P.lambda, 0) > 0)) P.lambda = PARAM.lambda.min;
+        if (!(num(P.sigma, 0) > 0)) P.sigma = PARAM.sigma.min;
+        P.mu = num(P.mu, 0);
         P.M = Math.min(P.M, P.N - 1);
         if (dist === "hypergeometrisch") P.n = Math.min(P.n, P.N);
       };
+      clampP();
       function defaults() {
         const d = D(), E = d.E(P), s = Math.sqrt(d.V(P));
         if (a == null || !isFinite(a)) a = d.discrete ? Math.max(d.lo(P), Math.round(E - s)) : +(E - s).toFixed(2);
@@ -103,7 +116,7 @@
       }
       defaults();
 
-      if (allowed.length > 1) K.segmented(host, allowed.map((id) => ({ id, label: DISTS[id].label })), dist, (id) => { dist = id; a = null; b = null; defaults(); buildSliders(); paint(); ctx.changed(); });
+      if (allowed.length > 1) K.segmented(host, allowed.map((id) => ({ id, label: DISTS[id].label })), dist, (id) => { dist = id; clampP(); a = null; b = null; defaults(); buildSliders(); paint(); ctx.changed(); });
       const sliderBox = LW.el("div", { class: "lw-lab-sliders" });
       host.append(sliderBox);
       let sliders = {};
@@ -238,12 +251,13 @@
           if (s.a != null) a = s.a;
           if (s.b != null) b = s.b;
           clampP();
+          defaults();
           buildSliders();
           modeSeg.set(String(mode));
           paint();
         },
         getVar: (k) => scope()[k],
-        setVar(k, v) { if (k in P) { P[k] = v; buildSliders(); } if (k === "a") a = v; if (k === "b") b = v; paint(); },
+        setVar(k, v) { if (k in P) { P[k] = v; clampP(); buildSliders(); } if (k === "a") a = v; if (k === "b") b = v; paint(); },
       };
     },
   });
@@ -272,12 +286,18 @@
       }
       let k, kl, kr;
       function recompute(keep) {
+        // n is a whole sample size of at least 1 (an empty pmf would put NaN into the bars); a bound that was never set
+        // (only k given, or only kl and kr) starts at the optimum instead of NaN
+        n = Number.isFinite(+n) ? Math.max(1, Math.round(+n)) : 50;
         pmf0 = pmfOf(p0); pmf1 = pmfOf(p1);
         const o = opt();
         if (!keep || auto) {
           k = side === 1 ? o.kL : o.kR;
           kl = o.kl2; kr = o.kr2;
         }
+        if (!Number.isFinite(k)) k = side === 1 ? o.kL : o.kR;
+        if (!Number.isFinite(kl)) kl = o.kl2;
+        if (!Number.isFinite(kr)) kr = o.kr2;
         k = K.clamp(k, -1, n + 1); kl = K.clamp(kl, -1, n); kr = K.clamp(kr, 0, n + 1);
       }
       k = p.k; kl = p.kl; kr = p.kr;
@@ -397,7 +417,7 @@
           if (s.p0 != null) p0 = s.p0;
           if (s.p1 != null) p1 = s.p1;
           if (s.level != null) level = s.level;
-          if (s.side) side = { links: 1, rechts: 2, beide: 3 }[s.side] || +s.side;
+          if (s.side) side = { links: 1, rechts: 2, beide: 3 }[s.side] || ([1, 2, 3].includes(+s.side) ? +s.side : side);
           recompute(false);
           if (s.k != null) k = s.k;
           if (s.kl != null) kl = s.kl;
@@ -430,7 +450,15 @@
       const rand = seeded(ctx.seed + "|ki");
       let samples = [];
       const z = () => Z[String(level)] || 1.96;
-      const ci = (kk, nn) => { const h = kk / nn, r = z() * Math.sqrt((h * (1 - h)) / nn); return [h - r, h + r]; };
+      /* n must be a sample size of at least 1 and k a hit count in 0..n, otherwise h = k/n leaves [0, 1], h(1 - h) turns
+       * negative and the interval becomes NaN. A k that no longer fits (a new n without a new k) keeps the old share h, as the
+       * n slider does; anything else is clamped. Valid states pass unchanged. */
+      function tidy(h0) {
+        if (!(n >= 1)) n = 1;
+        if (!(k >= 0 && k <= n)) k = typeof h0 === "number" && h0 >= 0 && h0 <= 1 ? Math.round(h0 * n) : K.clamp(Number.isFinite(+k) ? +k : 0, 0, n);
+      }
+      tidy();
+      const ci = (kk, nn) => { const h = nn > 0 ? K.clamp(kk / nn, 0, 1) : 0, r = nn > 0 ? z() * Math.sqrt((h * (1 - h)) / nn) : 0; return [h - r, h + r]; };
       const box = LW.el("div", { class: "lw-lab-sliders" });
       host.append(box);
       const sl = {};
@@ -498,8 +526,10 @@
         check: (goal) => checkGoal(goal, scope()),
         solve(goal) {
           const s = (goal && goal.solve) || {};
+          const h0 = k / n;
           if (s.n != null) n = s.n;
           if (s.k != null) k = s.k;
+          tidy(s.k == null ? h0 : null);
           if (s.level != null) level = s.level;
           if (s.p != null) { prob = s.p; samples = []; }
           if (s.draw) draw(s.draw);
@@ -546,8 +576,11 @@
   const PRESETS = { gleich: [1, 1, 1, 1, 1], schief: [16, 8, 4, 2, 1, 1], zweigipflig: [5, 1, 0, 1, 5], muenze: [12, 4, 1, 0, 0, 1] };
   LW.widget("zgslabor", {
     mount(host, p, ctx) {
-      let w = (p.pop || PRESETS.schief).slice();
-      let n = p.n || 1;
+      // weights are non-negative numbers, n a whole number of draws of at least 1 (n = 0 gives sigma·sqrt(n) = 0 and NaN bars)
+      const cleanPop = (a) => (Array.isArray(a) && a.length ? a.map((x) => (Number.isFinite(+x) && +x > 0 ? +x : 0)) : PRESETS.schief.slice());
+      const cleanN = (v) => (Number.isFinite(+v) ? Math.max(1, Math.round(+v)) : 1);
+      let w = cleanPop(p.pop);
+      let n = cleanN(p.n || 1);
       const editable = p.editable !== false;
       const nr = p.nRange || [1, 100];
       if (p.presets !== false) {
@@ -630,8 +663,8 @@
         check: (goal) => checkGoal(goal, scope()),
         solve(goal) {
           const s = (goal && goal.solve) || {};
-          if (Array.isArray(s.pop)) w = s.pop.slice();
-          if (s.n != null) { n = s.n; sl.set(n); }
+          if (Array.isArray(s.pop)) w = cleanPop(s.pop);
+          if (s.n != null) { n = cleanN(s.n); sl.set(n); }
           paint();
         },
         getVar: (name) => scope()[name],

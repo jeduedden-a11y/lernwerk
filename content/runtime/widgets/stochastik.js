@@ -1298,7 +1298,7 @@
           }
           if (nd.level === depth && shownLevels >= depth) {
             const t = K.text(g, colX(depth) + 16, nd.y, nd.path + (showProbs ? "  " + fracText(nd.pf) : ""), hitPaths.has(nd.path) ? "s-text-strong" : "s-text", "start");
-            if (hitPaths.has(nd.path)) t.style.fill = "var(--accent)";
+            if (hitPaths.has(nd.path)) t.style.fill = "var(--accent-text)";
           }
         });
         const hits = leaves.filter((nd) => hitPaths.has(nd.path));

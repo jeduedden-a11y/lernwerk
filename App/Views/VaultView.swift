@@ -112,6 +112,7 @@ struct VaultFolderIcon {
 
 struct VaultHome: View {
     @Environment(AppModel.self) private var store
+    @Environment(\.colorScheme) private var scheme
     @Binding var showSettings: Bool
 
     var body: some View {
@@ -181,7 +182,7 @@ struct VaultHome: View {
             let title = WikiText.fold(s.title), tag = WikiText.fold(s.tag ?? s.title)
             return f == title || f == tag || f.hasPrefix(title) || title.hasPrefix(f)
         }
-        return match.map { Color(hex: $0.color) } ?? Color.accentColor
+        return match.map { $0.ink(scheme) } ?? Color.accentColor
     }
 }
 

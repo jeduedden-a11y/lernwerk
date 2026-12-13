@@ -153,7 +153,7 @@ struct PuzzleSection: View {
                                     .frame(maxWidth: .infinity)
                             }
                             .buttonStyle(.glassProminent)
-                            .tint(next.level.colors[0])
+                            .tint(next.level.badgeColors[0])
                             .accessibilityHint("\(next.title), \(next.level.name)")
                             Button {
                                 model.startRandomPuzzle()
@@ -257,7 +257,7 @@ struct PuzzleHomeCard: View {
                             }
                             .buttonStyle(.glassProminent)
                             .buttonBorderShape(.circle)
-                            .tint(next.level.colors[0])
+                            .tint(next.level.badgeColors[0])
                             .controlSize(.large)
                             .accessibilityLabel("Nächstes Rätsel starten: \(next.title)")
                         }
@@ -539,7 +539,7 @@ struct PuzzleCompletionView: View {
                         Text("Fertig").font(.headline).frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.glassProminent)
-                    .tint(puzzle.level.colors[0])
+                    .tint(puzzle.level.badgeColors[0])
                     .controlSize(.large)
                 }
             }

@@ -12,6 +12,7 @@ struct HomeView: View {
     @State private var path = NavigationPath()
     @State private var handledLaunch = false
     @State private var highlighted: String?
+    @State private var practiceTarget: PracticeTarget?
     @Namespace private var zoom
 
     var body: some View {
@@ -50,6 +51,9 @@ struct HomeView: View {
                                     }
                                 }
                             }
+                            // the labs by structure, with the open cases as the way in
+                            LabHubSection(practiceTarget: $practiceTarget)
+                                .appearOnce(4)
                         }
                         if model.courses.isEmpty {
                             ContentUnavailableView("Noch keine Inhalte", systemImage: "icloud.and.arrow.down",
@@ -101,6 +105,7 @@ struct HomeView: View {
             .sheet(isPresented: $showSettings) {
                 SettingsView().environment(model)
             }
+            .practiceLauncher($practiceTarget)
         }
         .environment(\.zoomNamespace, zoom)
         .sensoryFeedback(.selection, trigger: path.count) { old, new in new > old }
@@ -399,7 +404,7 @@ struct SubjectLane: View {
                 }
                 .buttonStyle(.glassProminent)
                 .buttonBorderShape(.circle)
-                .tint(subject.tint)
+                .tint(subject.plate)
                 .accessibilityLabel("\(next.lesson.title) starten")
             }
         }

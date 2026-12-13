@@ -399,6 +399,8 @@ public enum RuntimeMessage: Sendable, Equatable {
     case tools(calculator: Bool, formulas: Bool)
     /// A puzzle changed: a hint was opened, the solution shown, or it was solved.
     case puzzle(PuzzleInfo)
+    /// A widget asks to open a vault note (only sent when LW.start got vaultLinks: true).
+    case vault(path: String, title: String?)
     case unknown
 
     public static func parse(_ body: Any) -> RuntimeMessage {
@@ -424,6 +426,9 @@ public enum RuntimeMessage: Sendable, Equatable {
             let calculator = (dict["calculator"] as? NSNumber)?.boolValue ?? true
             let formulas = (dict["formulas"] as? NSNumber)?.boolValue ?? true
             return .tools(calculator: calculator, formulas: formulas)
+        case "vault":
+            guard let path = dict["path"] as? String, !path.isEmpty else { return .unknown }
+            return .vault(path: path, title: dict["title"] as? String)
         case "puzzle":
             guard let data = try? JSONSerialization.data(withJSONObject: dict),
                   let info = try? JSONDecoder().decode(PuzzleInfo.self, from: data) else { return .unknown }

@@ -23,6 +23,8 @@ struct CalcEntry: Identifiable, Equatable {
 struct CalculatorPanel: View {
     let state: CalculatorState
     var accent: Color
+    /// The accent as text (second-function mark, operator keys); the plain accent when nil.
+    var accentText: Color? = nil
     var compact: Bool
     var onInsert: ((String) -> Void)?
     var onClose: () -> Void
@@ -106,7 +108,7 @@ struct CalculatorPanel: View {
                 if state.second {
                     Text("2nd")
                         .font(.caption2.weight(.bold))
-                        .foregroundStyle(accent)
+                        .foregroundStyle(accentText ?? accent)
                 }
                 Spacer(minLength: 4)
                 if state.showsResult, let last = state.history.first {
@@ -224,7 +226,7 @@ struct CalculatorPanel: View {
                 .minimumScaleFactor(0.6)
                 .frame(maxWidth: .infinity, minHeight: keyHeight, maxHeight: keyHeight)
         }
-        .buttonStyle(CalcKeyStyle(fill: fill(role), ink: role == .accent ? .white : role == .op ? accent : .primary))
+        .buttonStyle(CalcKeyStyle(fill: fill(role), ink: role == .accent ? .white : role == .op ? (accentText ?? accent) : .primary))
         .accessibilityLabel(label)
     }
 

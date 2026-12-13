@@ -133,6 +133,7 @@ struct SearchView: View {
 
 struct LessonSearchRow: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.colorScheme) private var scheme
     var course: Course
     var lesson: LessonRef
     var detail: String?
@@ -155,7 +156,7 @@ struct LessonSearchRow: View {
                 Spacer(minLength: 0)
                 if done {
                     Image(systemName: "checkmark.circle.fill")
-                        .foregroundStyle(course.tint)
+                        .foregroundStyle(course.ink(scheme))
                         .accessibilityLabel("abgeschlossen")
                 }
             }

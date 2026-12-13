@@ -75,7 +75,7 @@ struct TestCard: View {
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.glassProminent)
-                .tint(course.tint)
+                .tint(course.plate)
                 .controlSize(.large)
                 .accessibilityHint("Startet eine kurze Runde im Testtempo, schwache Fragetypen zuerst")
             }

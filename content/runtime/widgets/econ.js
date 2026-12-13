@@ -215,7 +215,7 @@
           const lx = 0.25 * ax + 0.5 * cx + 0.25 * bx, ly = 0.25 * ay + 0.5 * cy + 0.25 * by;
           const t = K.text(g, lx, ly, F.name + " " + K.fmt(vals[f], 0), on ? "s-text-strong" : "s-text");
           t.style.fontSize = "10.5px";
-          if (on) t.style.fill = color;
+          if (on) t.style.fill = color === "var(--accent)" ? "var(--accent-text)" : color;
         });
         sectors.forEach((s) => {
           const [name, sx, sy] = SECT[s];

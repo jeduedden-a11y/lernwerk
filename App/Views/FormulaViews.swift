@@ -63,6 +63,7 @@ struct FormulaSheet: View {
 /// On the course page: formula collection, formula training and the formula cards in the review.
 struct FormulaCard: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.colorScheme) private var scheme
     var course: Course
     var book: FormulaBook
     @Binding var practiceTarget: PracticeTarget?
@@ -76,7 +77,7 @@ struct FormulaCard: View {
             HStack(alignment: .firstTextBaseline) {
                 Label("Formeln", systemImage: "function")
                     .font(.title3.bold())
-                    .foregroundStyle(course.tint)
+                    .foregroundStyle(course.ink(scheme))
                 Spacer()
                 Text(total == 1 ? "1 Formel" : "\(total) Formeln")
                     .font(.footnote.monospacedDigit())
@@ -120,7 +121,7 @@ struct FormulaCard: View {
                         .font(.footnote.weight(.semibold))
                 }
                 .buttonStyle(.plain)
-                .foregroundStyle(course.tint)
+                .foregroundStyle(course.ink(scheme))
             }
         }
         .card()
