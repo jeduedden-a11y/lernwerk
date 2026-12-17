@@ -45,6 +45,24 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(f.lessonId, "l1")
     }
 
+    /// NaN and Infinity in a message ended the app inside JSONSerialization; now they arrive as null.
+    func testRuntimeMessagesWithNonFiniteNumbers() {
+        let body: [String: Any] = [
+            "type": "finished", "lessonId": NSNull(), "mode": "practice", "score": Double.nan, "seconds": 12,
+            "results": [[
+                "stepId": "p1", "type": "numeric", "correct": false, "firstTry": false, "attempts": 2, "revealed": false, "self": false,
+                "task": ["type": "numeric", "answer": Double.infinity, "md": "x"],
+                "videoProof": ["dist": "binom", "n": 2000, "right": Double.nan],
+            ] as [String: Any]],
+        ]
+        guard case .finished(let f) = RuntimeMessage.parse(body) else { return XCTFail("not parsed") }
+        XCTAssertEqual(f.score, 0)
+        XCTAssertEqual(f.results.count, 1)
+        XCTAssertEqual(f.results.first?.task?.contains("null"), true)
+        XCTAssertEqual(RuntimeMessage.parse(["type": "progress", "index": 2, "total": Double.infinity, "answered": true]),
+                       .progress(index: 2, total: 0, answered: true))
+    }
+
     func testRecordCreatesCardsAndXP() throws {
         let course = Course(id: "c", title: "Kurs", subtitle: nil, description: nil, color: "#000000", symbol: "book",
                             vault: nil, chapters: [Chapter(id: "k", title: "K", ref: nil, lessons: [LessonRef(id: "l1", title: "L", minutes: 5, ref: nil, status: nil)])])

@@ -24,10 +24,16 @@
 
   // ------------------------------------------------------------------ bridge
 
+  /** A message for the app goes through JSON once: NaN and Infinity become null, dates text, functions and undefined
+   *  drop out. The app serialises it again, and a value JSON cannot hold closed the app at the end of a round. */
+  function jsonSafe(msg) {
+    try { return JSON.parse(JSON.stringify(msg)); } catch (e) { return msg; }
+  }
+
   function post(msg) {
     try {
       const h = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.lw;
-      if (h) h.postMessage(msg);
+      if (h) h.postMessage(jsonSafe(msg));
       else if (typeof LW.devBridge === "function") LW.devBridge(msg);
     } catch (e) {
       /* the page must keep working even if the shell is gone */

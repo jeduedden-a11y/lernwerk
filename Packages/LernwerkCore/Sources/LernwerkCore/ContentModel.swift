@@ -403,8 +403,27 @@ public enum RuntimeMessage: Sendable, Equatable {
     case vault(path: String, title: String?)
     case unknown
 
+    /// A body from the page made safe for JSONSerialization: NaN and Infinity become null, dates ISO text, and what
+    /// JSON cannot hold drops out. JSONSerialization raises an Objective-C exception on such values, which `try?`
+    /// cannot catch; the app closed now and then at the end of a round.
+    static func jsonSafe(_ value: Any) -> Any? {
+        switch value {
+        case let s as String: return s
+        case let n as NSNumber: return n.doubleValue.isFinite ? n : NSNull()
+        case is NSNull: return value
+        case let d as [String: Any]:
+            var out: [String: Any] = [:]
+            for (k, v) in d { if let x = jsonSafe(v) { out[k] = x } }
+            return out
+        case let a as [Any]: return a.map { jsonSafe($0) ?? NSNull() }
+        case let date as Date: return ISO8601DateFormatter().string(from: date)
+        default: return nil
+        }
+    }
+
     public static func parse(_ body: Any) -> RuntimeMessage {
-        guard let dict = body as? [String: Any], let type = dict["type"] as? String else { return .unknown }
+        // made safe first: several cases serialise the body again
+        guard let dict = jsonSafe(body) as? [String: Any], let type = dict["type"] as? String else { return .unknown }
         func int(_ k: String) -> Int { (dict[k] as? NSNumber)?.intValue ?? 0 }
         func bool(_ k: String) -> Bool { (dict[k] as? NSNumber)?.boolValue ?? false }
         switch type {
@@ -430,7 +449,7 @@ public enum RuntimeMessage: Sendable, Equatable {
             guard let path = dict["path"] as? String, !path.isEmpty else { return .unknown }
             return .vault(path: path, title: dict["title"] as? String)
         case "puzzle":
-            guard let data = try? JSONSerialization.data(withJSONObject: dict),
+            guard JSONSerialization.isValidJSONObject(dict), let data = try? JSONSerialization.data(withJSONObject: dict),
                   let info = try? JSONDecoder().decode(PuzzleInfo.self, from: data) else { return .unknown }
             return .puzzle(info)
         case "finished":
@@ -445,7 +464,9 @@ public enum RuntimeMessage: Sendable, Equatable {
                 }
                 d["results"] = results
             }
-            guard let data = try? JSONSerialization.data(withJSONObject: d),
+            // a score that was not a finite number arrives as null; the round still counts, with 0
+            if !(d["score"] is NSNumber) { d["score"] = 0 }
+            guard JSONSerialization.isValidJSONObject(d), let data = try? JSONSerialization.data(withJSONObject: d),
                   let f = try? JSONDecoder().decode(FinishedLesson.self, from: data) else { return .unknown }
             return .finished(f)
         default: return .unknown
