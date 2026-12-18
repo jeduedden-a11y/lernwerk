@@ -1,0 +1,237 @@
+{
+  "id": "ma-transfer-benford",
+  "title": "Transfer: Benford und die Bilanzprüfung",
+  "subtitle": "Logarithmische Verteilung, Erwartungswert und Test auf Manipulation · 20 BE",
+  "steps": [
+    {
+      "id": "rahmen",
+      "type": "text",
+      "label": "Transferaufgabe",
+      "md": "**Transferaufgabe.** Die Situation kommt im Unterricht so nicht vor; du brauchst nur, was du kennst, in einem neuen Zusammenhang. Löse jede Teilaufgabe zuerst auf Papier oder im Notizblatt, dann prüft Lernwerk die Kontrollfrage, zeigt den **Erwartungshorizont**, und du hakst ab, was deine Lösung enthält."
+    },
+    {
+      "id": "material",
+      "type": "text",
+      "label": "Material",
+      "md": "**Material 1**: In vielen Datensätzen aus Wirtschaft und Natur (Rechnungsbeträge, Einwohnerzahlen, Flusslängen) ist die **erste Ziffer** $D$ einer Zahl nicht gleichverteilt. Nach dem **Benford-Gesetz** gilt $P(D = d) = \\lg\\left(1 + \\frac1d\\right)$ für $d = 1, \\dots, 9$ ($\\lg$ ist der Zehnerlogarithmus). Steuerprüfer nutzen das: Wer Beträge erfindet, verteilt die ersten Ziffern meist zu gleichmäßig.\n\n**Material 2**: Erklärung des Gesetzes: Streuen die Daten über mehrere Größenordnungen, so ist der Nachkommaanteil $\\{\\lg x\\}$ (die **Mantisse**, zum Beispiel $\\{\\lg 3{,}7\\cdot10^4\\} = \\lg 3{,}7$) näherungsweise **gleichverteilt** auf dem Intervall $[0; 1)$.\n\n**Material 3**: Eine Prüferin zieht zufällig $250$ Rechnungsbeträge aus der Buchhaltung eines Unternehmens und zählt die ersten Ziffern:\n\n| erste Ziffer | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |\n|---|---|---|---|---|---|---|---|---|---|\n| Anzahl | 61 | 38 | 33 | 27 | 24 | 20 | 17 | 16 | 14 |"
+    },
+    {
+      "id": "ta",
+      "type": "rubric",
+      "part": "a",
+      "review": false,
+      "operator": {
+        "word": "Beweisen",
+        "means": "Eine Aussage nach gültigen Schlussregeln unter Verwendung von Definitionen und Sätzen bestätigen; die Schlüsse werden vollständig angegeben."
+      },
+      "md": "Beweisen Sie, dass durch das Benford-Gesetz eine Wahrscheinlichkeitsverteilung gegeben ist und dass $P(D \\le d) = \\lg(d + 1)$ gilt. Zeigen Sie außerdem, dass die Wahrscheinlichkeiten mit $d$ streng fallen. (4 BE)",
+      "solution": "Alle Werte sind positiv, da $1 + \\frac1d > 1$. Wegen $\\lg\\left(1 + \\frac1d\\right) = \\lg(d+1) - \\lg d$ ist die Summe eine Teleskopsumme: $P(D \\le d) = \\sum_{j=1}^{d} \\big(\\lg(j+1) - \\lg j\\big) = \\lg(d+1) - \\lg 1 = \\lg(d+1)$. Für $d = 9$ ergibt sich $\\lg 10 = 1$: eine Wahrscheinlichkeitsverteilung. $1 + \\frac1d$ fällt streng mit $d$ und $\\lg$ ist streng monoton wachsend, also fallen die Wahrscheinlichkeiten streng, von $P(D = 1) = \\lg 2 \\approx 0{,}301$ bis $P(D = 9) \\approx 0{,}046$ (bei Gleichverteilung je $\\frac19 \\approx 0{,}111$).",
+      "criteria": [
+        {
+          "md": "Positivität der Werte",
+          "points": 1
+        },
+        {
+          "md": "Umformung $\\lg\\left(1 + \\frac1d\\right) = \\lg(d+1) - \\lg d$",
+          "points": 1
+        },
+        {
+          "md": "Teleskopsumme: $P(D \\le d) = \\lg(d+1)$, Summe $1$",
+          "points": 1
+        },
+        {
+          "md": "Strenge Monotonie über die Monotonie von $\\lg$",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "numeric",
+        "md": "Mit welcher Wahrscheinlichkeit ist die erste Ziffer höchstens $3$ (drei Dezimalen)?",
+        "answer": 0.6021,
+        "tolerance": 0.002,
+        "placeholder": "Zahl",
+        "explain": "$P(D \\le 3) = \\lg 4 \\approx 0{,}602$."
+      }
+    },
+    {
+      "id": "tb",
+      "type": "rubric",
+      "part": "b",
+      "review": false,
+      "operator": {
+        "word": "Begründen",
+        "means": "Einen angegebenen Sachverhalt auf Gesetzmäßigkeiten oder kausale Zusammenhänge zurückführen."
+      },
+      "md": "Begründen Sie mit Material 2 das Benford-Gesetz. Begründen Sie außerdem, dass die Verteilung der ersten Ziffern erhalten bleibt, wenn alle Beträge mit demselben Faktor $c > 0$ multipliziert werden (etwa bei einer Umrechnung von Euro in Dollar), während eine Gleichverteilung der ersten Ziffern diese Eigenschaft nicht haben kann. (4 BE)",
+      "solution": "Eine Zahl $x$ hat genau dann die erste Ziffer $d$, wenn $d\\cdot10^m \\le x < (d+1)\\cdot10^m$ für eine ganze Zahl $m$, also $\\lg d \\le \\{\\lg x\\} < \\lg(d+1)$. Ist die Mantisse gleichverteilt auf $[0; 1)$, so ist diese Wahrscheinlichkeit die Intervalllänge $\\lg(d+1) - \\lg d = \\lg\\left(1 + \\frac1d\\right)$. Multiplikation mit $c$: $\\lg(cx) = \\lg c + \\lg x$; die Mantisse wird um $\\{\\lg c\\}$ verschoben, und was über $1$ hinausgeht, beginnt wieder bei $0$. Eine Gleichverteilung auf $[0; 1)$ bleibt bei einer solchen Verschiebung gleichverteilt, also bleibt die Benford-Verteilung erhalten. Gleichverteilte erste Ziffern dagegen: Verdoppelt man alle Beträge, werden aus den ersten Ziffern $5$ bis $9$ lauter Beträge mit erster Ziffer $1$; dann hätte die $1$ mindestens die Wahrscheinlichkeit $\\frac59$, die Verteilung wäre nicht mehr gleich.",
+      "criteria": [
+        {
+          "md": "Erste Ziffer $d$ übersetzt in $\\lg d \\le \\{\\lg x\\} < \\lg(d+1)$",
+          "points": 1
+        },
+        {
+          "md": "Wahrscheinlichkeit als Intervalllänge",
+          "points": 1
+        },
+        {
+          "md": "Faktor $c$ verschiebt die Mantisse; Gleichverteilung bleibt",
+          "points": 1
+        },
+        {
+          "md": "Gegenbeispiel für gleichverteilte erste Ziffern (etwa Verdoppeln)",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "md": "Alle Beträge werden mit $1{,}08$ multipliziert. Was gilt für die ersten Ziffern benfordverteilter Daten?",
+        "options": [
+          {
+            "md": "Die Verteilung bleibt gleich, weil sich die gleichverteilte Mantisse nur verschiebt",
+            "correct": true
+          },
+          {
+            "md": "Die Verteilung wird flacher, weil alle Beträge größer werden"
+          },
+          {
+            "md": "Die Ziffer $1$ wird seltener, weil Beträge knapp unter $10^m$ zur $1$ wandern"
+          },
+          {
+            "md": "Die Verteilung geht in eine Gleichverteilung über"
+          }
+        ],
+        "explain": "$\\lg(1{,}08\\,x) = \\lg 1{,}08 + \\lg x$: Die Mantisse wird um $\\lg 1{,}08$ verschoben; eine Gleichverteilung auf $[0; 1)$ bleibt dabei gleichverteilt."
+      }
+    },
+    {
+      "id": "tc",
+      "type": "rubric",
+      "part": "c",
+      "review": false,
+      "operator": {
+        "word": "Berechnen",
+        "means": "Ergebnisse von einem Ansatz ausgehend durch Rechenoperationen gewinnen; der Rechenweg muss sichtbar sein."
+      },
+      "md": "Berechnen Sie den Erwartungswert der ersten Ziffer nach dem Benford-Gesetz und vergleichen Sie mit gleichverteilten ersten Ziffern. Zeigen Sie dazu, dass $E(D) = 9 - \\lg(9!)$ gilt. (3 BE)",
+      "solution": "Für eine Zufallsgröße mit Werten in $\\{1, \\dots, 9\\}$ gilt $E(D) = \\sum_{d=1}^{9} P(D \\ge d)$, denn der Wert $d$ wird in den Summanden $1$ bis $d$ je einmal gezählt. Mit Teil a: $P(D \\ge d) = 1 - P(D \\le d-1) = 1 - \\lg d$. Also $E(D) = \\sum_{d=1}^{9} (1 - \\lg d) = 9 - \\lg(1\\cdot2\\cdots9) = 9 - \\lg(9!) \\approx 9 - 5{,}560 = 3{,}44$. (Direkt: $\\sum d\\,\\lg\\left(1 + \\frac1d\\right) \\approx 3{,}44$.) Bei gleichverteilten ersten Ziffern wäre $E(D) = 5$; Benford-Daten beginnen im Mittel mit deutlich kleineren Ziffern.",
+      "criteria": [
+        {
+          "md": "Ansatz über $P(D \\ge d)$ oder direkt über $\\sum d\\,P(D = d)$",
+          "points": 1
+        },
+        {
+          "md": "$E(D) = 9 - \\lg(9!) \\approx 3{,}44$",
+          "points": 1
+        },
+        {
+          "md": "Vergleich mit $5$ bei Gleichverteilung",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "numeric",
+        "md": "Wie groß ist $E(D)$ (zwei Dezimalen)?",
+        "answer": 3.44,
+        "tolerance": 0.01,
+        "placeholder": "Zahl",
+        "explain": "$E(D) = 9 - \\lg(9!) \\approx 3{,}440$."
+      }
+    },
+    {
+      "id": "td",
+      "type": "rubric",
+      "part": "d",
+      "review": false,
+      "operator": {
+        "word": "Entwickeln",
+        "means": "Ein Verfahren oder eine Entscheidungsregel schrittweise aufstellen und begründen."
+      },
+      "md": "Die Prüferin möchte nur die Anzahl $X$ der Beträge mit erster Ziffer $1$ auswerten. Entwickeln Sie einen Test auf dem Signifikanzniveau $5\\,\\%$, der Manipulationen im Sinn von Material 1 aufdecken soll, und entscheiden Sie für die Daten aus Material 3. (5 BE)",
+      "solution": "$H_0$: Die Beträge folgen dem Benford-Gesetz, $p = \\lg 2 \\approx 0{,}301$. $H_1$: $p < \\lg 2$, denn erfundene Beträge sind zu gleichmäßig verteilt und beginnen zu selten mit $1$. Unter $H_0$ ist $X \\sim B(250;\\,0{,}301)$, $E(X) \\approx 75{,}3$. Linksseitiger Test: $P(X \\le 62) \\approx 0{,}0375 \\le 0{,}05$, $P(X \\le 63) \\approx 0{,}0507 > 0{,}05$; Ablehnungsbereich $\\{0, \\dots, 62\\}$. Beobachtet: $X = 61$ liegt im Ablehnungsbereich ($P(X \\le 61) \\approx 0{,}027$). $H_0$ wird verworfen: Die Daten weichen signifikant vom Benford-Gesetz ab, in der Richtung, die zu erfundenen Beträgen passt.",
+      "criteria": [
+        {
+          "md": "Hypothesen mit begründeter Richtung (zu wenige Einsen)",
+          "points": 1
+        },
+        {
+          "md": "$X \\sim B(250;\\,0{,}301)$ unter $H_0$",
+          "points": 1
+        },
+        {
+          "md": "Beide Grenzwahrscheinlichkeiten $P(X \\le 62)$ und $P(X \\le 63)$",
+          "points": 1
+        },
+        {
+          "md": "Ablehnungsbereich $\\{0, \\dots, 62\\}$",
+          "points": 1
+        },
+        {
+          "md": "Entscheidung im Sachzusammenhang",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "numeric",
+        "md": "Welche größte Anzahl gehört noch zum Ablehnungsbereich?",
+        "answer": 62,
+        "tolerance": 0.4,
+        "placeholder": "Anzahl",
+        "explain": "$P(X \\le 62) \\approx 0{,}0375$, aber $P(X \\le 63) \\approx 0{,}0507 > 0{,}05$."
+      }
+    },
+    {
+      "id": "te",
+      "type": "rubric",
+      "part": "e",
+      "review": false,
+      "operator": {
+        "word": "Beurteilen",
+        "means": "Zu einem Sachverhalt ein selbstständiges Urteil unter Verwendung von Fachwissen und Fachmethoden formulieren und begründen."
+      },
+      "md": "Ein Unternehmen erfindet $30\\,\\%$ seiner Beträge, und zwar mit gleichverteilter erster Ziffer; die übrigen folgen dem Benford-Gesetz. Beurteilen Sie, wie gut der Test aus Teil d eine solche Manipulation aufdeckt und was ein abgelehnter Test beweist. (4 BE)",
+      "solution": "Anteil der Einsen: $p' = 0{,}7\\cdot\\lg 2 + 0{,}3\\cdot\\frac19 \\approx 0{,}2441$. Wahrscheinlichkeit, die Manipulation zu erkennen: $P(X \\le 62) \\approx 0{,}591$ für $X \\sim B(250;\\,0{,}2441)$; Fehler 2. Art $\\approx 0{,}41$. Gut vier von zehn solcher Fälle bleiben unentdeckt (bei $50\\,\\%$ erfundenen Beträgen wären es nur etwa $5\\,\\%$). Umgekehrt wird ein ehrliches Unternehmen mit etwa $3{,}7\\,\\%$ Wahrscheinlichkeit verdächtigt; bei vielen geprüften Firmen gibt das eine Reihe falscher Verdachtsfälle. Außerdem setzt das Gesetz Daten über mehrere Größenordnungen voraus; Beträge mit Ober- oder Untergrenze (Freigabegrenzen, Festpreise) weichen auch ohne Betrug ab. Urteil: Der Test ist ein Suchwerkzeug, das Buchungen für eine genaue Prüfung auswählt, aber kein Beweis für Betrug.",
+      "criteria": [
+        {
+          "md": "$p' \\approx 0{,}244$ als Mischung",
+          "points": 1
+        },
+        {
+          "md": "Erkennungswahrscheinlichkeit $\\approx 0{,}59$, Fehler 2. Art",
+          "points": 1
+        },
+        {
+          "md": "Fehler 1. Art und Grenzen der Voraussetzung",
+          "points": 1
+        },
+        {
+          "md": "Begründetes Urteil: Verdacht, kein Beweis",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "numeric",
+        "md": "Mit welcher Wahrscheinlichkeit lehnt der Test bei $30\\,\\%$ erfundenen Beträgen ab (drei Dezimalen)?",
+        "answer": 0.5912,
+        "tolerance": 0.01,
+        "placeholder": "Zahl",
+        "explain": "$p' \\approx 0{,}2441$, $P(X \\le 62) \\approx 0{,}591$."
+      }
+    },
+    {
+      "id": "note",
+      "type": "grade",
+      "md": "Deine Bewertung:"
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "md": "Das Wichtigste:",
+      "points": [
+        "Benford: $P(D = d) = \\lg\\left(1 + \\frac1d\\right)$; die Summe ist eine Teleskopsumme, $P(D \\le d) = \\lg(d+1)$.",
+        "Das Gesetz folgt aus einer gleichverteilten Mantisse $\\{\\lg x\\}$ und übersteht jeden Umrechnungsfaktor.",
+        "$E(D) = \\sum P(D \\ge d) = 9 - \\lg(9!) \\approx 3{,}44$ statt $5$ bei Gleichverteilung.",
+        "Ein Test auf zu wenige Einsen findet grobe Manipulation zuverlässig, leichte nur oft; eine Ablehnung ist ein Verdacht, kein Beweis."
+      ]
+    }
+  ]
+}
