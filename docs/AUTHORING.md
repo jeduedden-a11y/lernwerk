@@ -8,7 +8,7 @@ Alles unter `content/` erreicht die App ohne Neuinstallation. Diese Anleitung be
 - Keine Emojis, nirgends. Hervorhebungen über Fettdruck oder Callouts.
 - Lektions-IDs beginnen nie mit `dev` (solche Dateien lädt die App nicht, sie sind für die Testumgebung reserviert).
 - Jede Lektion verweist mit `vault` auf die passenden Notizen im Vault (bestehende zuerst, Pfade ab `02 Wiki/`). Die erste ist das Ziel für die eigene Notiz.
-- Jede Lektion folgt demselben Bogen: **Animation** (`anim`) mit Erklärung in einfachen Worten, dann **Intuition** (`text`), **Definition** (`text` mit Callouts), interaktive Aufgaben, **Generator-Aufgaben** auf vier Stufen (`gen`), **Zusammenfassung** (`summary`).
+- Jede Lektion folgt demselben Bogen: **Animation** (`anim`) mit Erklärung in einfachen Worten, dann **Intuition** (`text`), **Definition** (`text` mit Callouts), interaktive Aufgaben, **Generator-Aufgaben** auf vier Stufen (`gen`), **Zusammenfassung** (`summary`). Umgebaute Lektionen der Uni-Kurse zeigen den Bogen in sechs Teilen: Film, Begriff, Satz, Beweis, Aufgabentypen, Übungsblatt (siehe »Lektion in Teilen«).
 - Vor dem Hochladen: Testumgebung öffnen (`tools/serve.ps1`, dann `http://localhost:8765`), **Alle Lektionen prüfen** und **Generatoren prüfen**. Auf GitHub prüft `scripts/check_content.py` die Struktur noch einmal.
 
 ## Kurse und Fächer
@@ -87,13 +87,14 @@ Fragen kommen nach der Lektion in die Wiederholung. `"review": false` nimmt eine
 | `gen` | `gen` (Name des Generators), `level` 1 bis 4, optional `params`; siehe unten |
 | `spot` | **Fehler finden:** `lines` (Text oder `{ md, why }`), `answer` (Index ab 0 oder Liste). `why` erklärt eine Zeile, beim Fehler was schiefgeht, sonst warum sie stimmt. Auch für »Welche Aussage urteilt ethnozentrisch?« |
 | `proof` | **Beweis bauen:** `given`, `claim`, `steps` in richtiger Reihenfolge, `distractors: [{ md, why }]` als falsche Bausteine. Gezeigt wird der erste falsche Schritt mit seinem `why`. Mit `"mode": "gaps"` steht der Beweis da und nur die Zeilen in `gaps` (ab 0) werden aus Bausteinen gefüllt; mit `"mode": "justify"` wählt man zu jeder Zeile mit `by` die Begründung aus einem Menü (alle `by` plus `reasons`). Siehe »Beweisaufgaben«. |
+| `gang` | **Geführter Beweis:** `titel`, `md`, `haben`, `wollen`, `zuege`, `reinschrift`, optional `szene`, `knoten`, `durchgang`. Siehe »Geführte Beweise«. |
 | `estimate` | **Schätzen:** `min`, `max`, `answer`, `tolerance` (absolut) oder `relTolerance`, optional `unit`, `digits`, `step`, `start`, `log` (logarithmische Skala). Nach dem Prüfen erscheint der wahre Wert auf der Skala, bei falscher Schätzung »Zu hoch« oder »Zu niedrig«. |
 | `timeline` | **Zeitstrahl:** `start`, `end` (Jahre), `items: [{ md, year }]`, `tolerance` in Jahren. Ereignis antippen, dann die Stelle auf dem Strahl; falsche zeigen »früher« oder »später«. (Nicht `from`/`to`: `from` belegt die Wiederholung.) |
 | `quadrant` | **Vierfeldertafel:** `x`, `y` (je zwei Beschriftungen), `xLabel`, `yLabel`, optional `cells` (Namen der vier Felder, zeilenweise), `items: [{ md, cell }]` mit `cell` 0 bis 3. |
 
-Nach einer falschen Antwort muss etwas geändert werden, bevor erneut geprüft wird. Nach zwei Fehlversuchen bietet die App die Lösung an.
+Nach einer falschen Antwort muss etwas geändert werden, bevor erneut geprüft wird. Nach zwei Fehlversuchen bietet die App die Lösung an. Ein geführter Beweis (`gang`) sperrt nichts: »Zug zeigen« steht bei jedem Zug bereit und zählt als Hilfe.
 
-**Keine Selbsteinschätzung.** Jede Aufgabe wertet die App selbst aus; Knöpfe wie »Sitzt« oder »Hatte ich« gibt es in Kursen nicht mehr. `reveal`, `goodLabel` und `badLabel` lehnt `check_content.py` ab. Lässt sich eine Aufgabe nicht automatisch prüfen (ein freier Beweis, ein Text, eine Erörterung), bekommt sie eine Prüffrage zum Kern unter `check`. Nur die Bibliothek der App (freie Fragen zu Büchern) lässt sich weiter selbst bewerten.
+**Keine Selbsteinschätzung.** Jede Aufgabe wertet die App selbst aus; Knöpfe wie »Sitzt« oder »Hatte ich« gibt es in Kursen nicht mehr. `reveal`, `goodLabel` und `badLabel` lehnt `check_content.py` ab. Lässt sich eine Aufgabe nicht automatisch prüfen (ein freier Beweis, ein Text, eine Erörterung), bekommt sie eine Prüffrage zum Kern unter `check`. Nur die Bibliothek der App (freie Fragen zu Büchern) lässt sich weiter selbst bewerten. Einzige Ausnahme in Kursen ist die Reinschrift eines geführten Beweises: Wer ihn auf Papier geschrieben hat, hakt die `kriterien` ab. Die Züge davor wertet die App selbst aus.
 
 ## Text und Formeln
 
@@ -221,6 +222,64 @@ LW.proofGen("beweis-zahlen", "Beweise mit ganzen Zahlen", [
 
 **TARA Writing Task** (`essay`, aus `generators/tara.js`): Den Text schreibt man hier oder auf Papier. Danach fragt die App den Kern der Aufgabe ab: Welche der vier Aussagen ist ein begründetes Argument gegen die gewählte These? Zur Wahl stehen der Einwand aus der Mustergliederung, ihre Paraphrase, die eigene Position und ein Einwand gegen eine andere These. Die Frage steht pro These unter `prompts[i].check` oder für alle unter `check`. Erst danach erscheint die Mustergliederung. In einer TARA-Probeklausur zählt die Writing Task nicht zu den Fragen.
 
+## Geführte Beweise
+
+Ein `gang` führt Zug für Zug durch einen Beweis. Oben steht, was man hat (`haben`), unten das Ziel (`wollen`); dazwischen wächst die Kette der Beweiszeilen. Bei jedem Zug wählt man den nächsten Schritt. Der gewählte Zug wird zur Zeile mit Begründung, und die Abbildung folgt.
+
+```json
+{
+  "id": "ana1-b07-1", "type": "gang", "teil": "blatt", "knoten": "b7-1", "label": "Blatt 7 · Aufgabe 1",
+  "titel": "Abstand gegen null",
+  "md": "Die Aufgabe in eigenen Worten.",
+  "haben": ["$d(x_n, y_n) \\to 0$", "$x_n \\to x$"],
+  "wollen": { "md": "$y_n \\to x$", "entpackt": "$\\forall \\varepsilon > 0\\ \\exists N\\ \\forall n \\ge N:\\ d(y_n, x) < \\varepsilon$" },
+  "szene": { "widget": "metrik-folgen", "params": { "spur": 7, "n": 3 }, "caption": "Untertitel der Abbildung" },
+  "zuege": [
+    { "frage": "Womit beginnt der Beweis?",
+      "wahl": [{ "md": "Ein beliebiges $\\varepsilon > 0$ festhalten", "richtig": true },
+               { "md": "Ein $N$ wählen", "warum": "$N$ darf von $\\varepsilon$ abhängen, also steht $\\varepsilon$ zuerst fest." }],
+      "zeile": "Sei $\\varepsilon > 0$.", "grund": "Das Ziel beginnt mit »für alle $\\varepsilon$«.",
+      "szene": { "to": { "eps": 1 }, "dur": 700, "caption": "Untertitel nach dem Zug" } },
+    { "frage": "Welche Indizes liegen in beiden Reihen?", "tippen": { "ziel": [6, 12], "reihen": [0, 2] },
+      "zeile": "…", "grund": "…" }
+  ],
+  "reinschrift": { "reihenfolge": [1, 2, 4, 5, 3, 6], "hinweis": "Warum die Reihenfolge auf Papier anders ist.", "kriterien": ["…", "…"] }
+}
+```
+
+- **Drei Durchgänge mit abnehmender Hilfe.** *Wahl*: Vorschläge zu jedem Zug. *Frage*: erst selbst überlegen, dann »Vorschläge zeigen«. *Papier*: den ganzen Beweis ohne Vorlage schreiben und an den `kriterien` prüfen. Ein Durchgang ohne Fehler und ohne »Zug zeigen« hebt den nächsten an. Den Stand speichert die App je Schritt-ID; deshalb ist die `id` eines `gang` in der ganzen App eindeutig (`check_content.py` prüft das). `durchgang` am Schritt legt einen Durchgang fest.
+- **Status:** offen (nie geführt), wackelt (geführt, aber ohne Papier oder nicht alle Kriterien), sicher (auf Papier mit allen Kriterien).
+- `wahl`: mindestens zwei Optionen, genau eine mit `richtig`, jede falsche mit `warum`. Die richtige Option darf weder durch ihre Länge auffallen noch als einzige eine Begründung tragen.
+- `zeile` ist die Beweiszeile, wie sie auf dem Papier stünde, `grund` die Begründung darunter.
+- `tippen` statt `wahl`: Der Zug wird in der Abbildung beantwortet (`index-raster`). `ziel` sind die richtigen Indizes, `reihen` die hervorgehobenen Reihen; `falsch` ist der Hinweis, wenn das Widget keinen eigenen liefert.
+- `szene` am Schritt startet die Abbildung; `szene` an einem Zug verändert sie wie eine Animationsszene (`set`, `to`, `dur`, `do`, `caption`).
+- `reinschrift.reihenfolge` gibt die Reihenfolge der Zeilen auf dem Papier an, wenn sie von der Zugfolge abweicht; `hinweis` sagt warum.
+- `knoten` verweist auf den Knoten im Satz-Netz. In Klausuren gehört kein `gang`, dort wird nichts geführt.
+- `stuetzt` an jedem Zug: die Knoten des Satz-Netzes, die der Zug benutzt (leer, wenn keiner). Daraus entstehen die Kanten des Netzes: Ein Knoten mit geführten Beweisen stützt sich genau auf das, was ihre Züge benutzen.
+- gang-IDs: `ana1-s-…` für einen Satz, `ana1-t-…` für einen Aufgabentyp, `ana1-bNN-…` für Blatt NN (zweistellig).
+- Abbildungen dafür: `metrik-folgen` (zwei Folgen in der Ebene mit ε-Kugel, Modus `ausreisser`), `rekursion` (Treppe einer Rekursion mit Schranke und Fixpunkt), `index-raster` (Indexmengen in Reihen, antippbar). Werte und Befehle stehen im Kommentar der Dateien.
+
+### Lektion in Teilen
+
+`teil` am Schritt ordnet ihn einem der sechs Teile zu: `film`, `begriff`, `satz`, `beweis`, `typen`, `blatt`. Wo der Teil wechselt, setzt die Lektion eine Überschrift (»Teil 2 von 6« mit Titel). `teile` an der Lektion gibt den Teilen Untertitel, als Text oder mit eigenem Titel:
+
+```json
+"teile": { "satz": "Grenzwerte sind eindeutig", "blatt": { "titel": "Übungsblatt 7", "md": "Vier Aufgaben, Zug für Zug bewiesen." } }
+```
+
+Die Teile stehen in dieser Reihenfolge, jeder als ein Block; die `summary` steht am Ende und gehört zum letzten Teil.
+
+### Satz-Netz
+
+`netz` in `course.json` (`"netz": "netz.json"`) gibt dem Kurs eine Karte: Grundlagen, Begriffe, Sätze und Blattaufgaben als Graph, ein Kapitel auf einmal. `netz.json` im Kursordner hält je Knoten `id`, `art` (`grundlage`, `begriff`, `satz`, `blatt`), `titel` (Klartext, ℝ und ε als Zeichen), `skript` (Nummer im Skript, etwa »Satz 9.21«), `lektion`, `auf` (worauf der Knoten aufbaut) und `md` (die Aussage in eigenen Worten). Das Kapitel eines Knotens ist das Kapitel seiner Lektion; ein Knoten stützt sich nur auf Knoten desselben oder früherer Kapitel, ohne Kreis.
+
+- `py -X utf8 tools/netz.py analysis-1` füllt die geführten Beweise ein (`gaenge`) und setzt `auf` jedes Knotens mit Beweisen aus deren `stuetzt`. `check_content.py` meldet ein veraltetes `netz.json`.
+- Die Seite zeigt das gewählte Kapitel, oben die Knoten früherer Kapitel, auf die es baut, und darunter die Aufgabentypen des Kapitels. Die Wahl des Kapitels merkt sie sich.
+
+### Aufgabentypen und verschobene Fragen
+
+- `aufgabentypen` am Kapitel in `course.json`: was man in Übung und Klausur zu diesem Stoff können muss, je Typ `{ "id", "titel", "quelle": ["Skript 9.21", "Blatt 8.3"], "lektion", "gang", "gens" }`. `gang` ist der geführte Beweis des Typs in seiner Lektion (oder `null`, wenn der Typ nur rechnet), `gens` die Generatoren zum Üben. Das Satz-Netz listet sie mit ihrem Stand.
+- Zieht eine Frage beim Teilen einer Lektion in eine andere, behält sie ihre `id`. Die alte Lektion nennt sie unter `"moved": { "schritt-id": "neue-lektion" }`, und `StepMoves.map` in `ContentModel.swift` trägt `"alte-lektion#schritt-id": "neue-lektion#schritt-id"`, damit die Wiederholungskarte mitzieht. `check_content.py` prüft beides.
 ## Klausur, Tagesmix, Vorlesen, Rechenzeichen
 
 Diese Funktionen steuert der native Rahmen; Lektionen brauchen dafür nichts Besonderes.
@@ -261,6 +320,7 @@ Die Parameter stehen jeweils als Kommentar über dem Widget in `content/runtime/
 | `graph.js` | `plot` (Funktionen mit Reglern, ziehbare Punkte, Tangenten, Sekanten, Flächen, Riemann-Summen, ε-Bänder), `curves` (verschiebbare Geraden mit Schnittpunkten, Flächen, Punkt setzen, für Ökonomik) |
 | `analysis.js` | `numberline`, `epsilon-band`, `nested-intervals`, `truth-table`, `induction` |
 | `analysis2.js` | `sequence` (Folgen und Reihen), `venn`, `mapping`, `cantor` (Zickzack und Diagonale), `complex` (Summe, Produkt, Einheitswurzeln), `unitball` (Normen), `derivation` (Herleitung Zeile für Zeile) |
+| `metrik-folgen.js`, `rekursion.js`, `index-raster.js` | Abbildungen der geführten Beweise: `metrik-folgen`, `rekursion`, `index-raster` |
 | `linalg.js` | `vector-span`, `matrix-transform` (mit Kern und Eigenvektoren), `modtable`, `gauss` |
 | `cs50ai.js` | `maze-search` (DFS, BFS, Greedy, A*), `minimax` (mit Alpha-Beta) |
 | `cs50ai2.js` | `model-check`, `bayesnet`, `markov` (Kette und HMM), `landscape` (Hill Climbing, Annealing), `csp`, `classifier` (k-NN, Perzeptron), `gridworld` (Q-Learning), `neuron`, `embedding`, `attention`, `ngram` |

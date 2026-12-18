@@ -56,6 +56,8 @@ public struct ProgressSnapshot: Codable, Equatable, Sendable {
     public var lastLessonAt: Date?
     /// Puzzles; missing in files of older app versions.
     public var puzzles: [String: PuzzleRecord]?
+    /// Guided proofs by step id; missing in files of older app versions.
+    public var gangs: [String: GangRecord]?
 
     public init(state: LearnerState, name: String, savedAt: Date? = nil) {
         device = state.deviceID
@@ -72,6 +74,7 @@ public struct ProgressSnapshot: Codable, Equatable, Sendable {
         lastLesson = state.lastLesson
         lastLessonAt = state.lastLessonAt
         puzzles = state.puzzles.isEmpty ? nil : state.puzzles
+        gangs = state.gangs.isEmpty ? nil : state.gangs
     }
 
     /// Compressed JSON, the plain text inside the envelope.
@@ -189,6 +192,7 @@ extension LearnerState {
             for (id, p) in snap.lessons { lessons[id] = lessons[id].map { LessonProgress.merged($0, p) } ?? p }
             for (id, c) in snap.cards { cards[id] = cards[id].map { ReviewCard.merged($0, c) } ?? c }
             for (id, r) in snap.puzzles ?? [:] { puzzles[id] = puzzles[id].map { PuzzleRecord.merged($0, r) } ?? r }
+            for (id, g) in snap.gangs ?? [:] { gangs[id] = gangs[id].map { GangRecord.merged($0, g) } ?? g }
             var examIDs = Set(exams.map(\.id))
             for e in snap.exams where !examIDs.contains(e.id) { exams.append(e); examIDs.insert(e.id) }
             for id in snap.resolvedMistakes { markResolved(id) }

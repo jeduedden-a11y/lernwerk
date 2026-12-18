@@ -2,17 +2,33 @@
   "id": "ana1-induktion",
   "title": "Vollständige Induktion",
   "subtitle": "Unendlich viele Aussagen in zwei Schritten beweisen",
-  "source": "Skript Jarohs, Def. 3.2 bis Bsp. 3.9, Satz 3.20, Satz 3.22; Übungsblatt 2",
+  "source": "Skript Jarohs, Kapitel 3 (Bemerkung 3.1 bis Beispiel 3.9, Definition 3.15, Korollar 3.17, Definition 3.18 (ii), Bemerkung 3.19, Satz 3.20); Übungsblatt 2, Aufgabe 3.1",
   "vault": [
     {
       "path": "02 Wiki/Mathematik/11 Analysis I/Vollständige Induktion.md",
       "title": "Vollständige Induktion"
     }
   ],
+  "teile": {
+    "film": "Dominosteine: Anfang und Schritt",
+    "begriff": "ℕ ist die kleinste induktive Menge",
+    "satz": "Anfang und Schritt genügen",
+    "beweis": "Warum das Prinzip gilt",
+    "typen": "Summen, Teilbarkeit, Startwerte, Fehler",
+    "blatt": {
+      "titel": "Übungsblatt 2",
+      "md": "Aufgabe 3.1: das Distributivgesetz für endlich viele Summanden"
+    }
+  },
+  "moved": {
+    "potenz": "ana1-potenzen",
+    "bernoulli-schritt": "ana1-ungleichungen"
+  },
   "steps": [
     {
       "id": "film",
       "type": "anim",
+      "teil": "film",
       "md": "Wie beweist man unendlich viele Aussagen $A(1), A(2), A(3), \\dots$ auf einmal? Man kann sie nicht einzeln prüfen. Man braucht nur zwei Dinge, und die Dominosteine zeigen, warum.",
       "widget": "induction",
       "params": {
@@ -65,84 +81,33 @@
       ]
     },
     {
-      "id": "induktiv",
+      "id": "intuition",
       "type": "text",
-      "md": "$M \\subset \\R$ heißt **induktiv**, wenn $1 \\in M$ und aus $n \\in M$ stets $n + 1 \\in M$ folgt. $\\N$ ist die **kleinste** induktive Menge. Daraus folgt das Induktionsprinzip: Eine induktive Teilmenge von $\\N$ ist ganz $\\N$.",
-      "more": "Im Skript wird $\\N$ nicht durch »$1, 2, 3, \\dots$« definiert, sondern präzise:\n\n> [!definition] Induktive Mengen (Def. 3.2, 3.4)\n> $M \\subset \\R$ heißt **induktiv**, wenn $1 \\in M$ und aus $n \\in M$ stets $n + 1 \\in M$ folgt. $\\N$ ist der Schnitt **aller** induktiven Teilmengen von $\\R$, also die kleinste induktive Menge.\n\nDaraus folgt sofort das **Induktionsprinzip**: Ist $M \\subset \\N$ induktiv, dann ist $M = \\N$. Genau darauf beruht jeder Induktionsbeweis."
+      "teil": "begriff",
+      "md": "Naheliegend wäre: $\\N$ besteht aus $1$, $2 := 1 + 1$, $3 := 2 + 1$ und so weiter (Bemerkung 3.1). Das »und so weiter« ist aber keine Definition, denn niemand schreibt unendlich viele Schritte auf. Das Skript ersetzt es durch eine Eigenschaft von Mengen: Wer $1$ enthält und mit jeder Zahl auch ihren Nachfolger, enthält alle natürlichen Zahlen. Genau diese Eigenschaft trägt später jeden Induktionsbeweis."
     },
     {
-      "id": "domino",
-      "type": "widget",
-      "label": "Ausprobieren",
-      "md": "Stell dir die Aussagen $A(1), A(2), \\dots$ als Dominosteine vor. Der **Induktionsanfang** stößt den ersten Stein an. Der **Induktionsschritt** garantiert, dass jeder fallende Stein den nächsten umwirft. Schalte die beiden Bausteine an und aus und stoße an.",
-      "widget": "induction",
-      "params": {
-        "n": 8
-      }
+      "id": "definition",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Induktive Menge (Definition 3.2)\n> $M \\subset \\R$ heißt **induktiv**, wenn $1 \\in M$ gilt und mit jedem $x \\in M$ auch $x + 1 \\in M$ liegt.\n\n> [!beispiel] Beispiel\n> $[c, \\infty)$ ist für jedes $c \\le 1$ induktiv (Beispiel 3.3): Wegen $c \\le 1$ liegt $1$ darin, und aus $x \\ge c$ folgt $x + 1 \\ge c$.\n\n> [!beispiel] Nichtbeispiele\n> $(1, \\infty)$ ist nicht induktiv, weil $1$ fehlt. $\\set{1, \\dots, 100}$ enthält $1$, aber mit $100$ nicht $101$.\n\n> [!definition] Natürliche Zahlen (Definition 3.4)\n> $\\N$ ist der Durchschnitt **aller** induktiven Teilmengen von $\\R$: Eine reelle Zahl heißt natürlich, wenn sie in jeder induktiven Menge liegt. Außerdem $\\N_0 := \\N \\cup \\set{0}$.\n\nBemerkung 3.5 zieht drei Folgerungen: $\\N$ ist selbst induktiv, also die **kleinste** induktive Menge. Da $[1, \\infty)$ induktiv ist, gilt $\\N \\subset [1, \\infty)$ und $\\min \\N = 1$. Und in Mengenform: Ist $M \\subset \\N$ induktiv, so ist $M = \\N$."
     },
     {
-      "id": "ve1",
-      "type": "anim",
-      "md": "**Gaußsche Summenformel** $1 + 2 + \\dots + n = \\tfrac{n(n+1)}{2}$ mit Induktion.",
-      "widget": "derivation",
-      "params": {
-        "start": 0,
-        "lines": [
-          {
-            "tex": "n = 1:\\ 1 = \\tfrac{1 \\cdot 2}{2}",
-            "why": "Die Formel stimmt für den ersten Wert."
-          },
-          {
-            "tex": "\\textstyle\\sum_{k=1}^{n+1} k = \\sum_{k=1}^{n} k + (n + 1)",
-            "why": "Den letzten Summanden abtrennen."
-          },
-          {
-            "tex": "= \\tfrac{n(n+1)}{2} + (n + 1)",
-            "why": "Hier steckt die Annahme $A(n)$."
-          },
-          {
-            "tex": "= \\tfrac{(n + 1)(n + 2)}{2}",
-            "why": "$(n + 1)$ ausklammern: Das ist $A(n + 1)$."
-          }
-        ]
-      },
-      "int": [
-        "k"
-      ],
-      "timeline": [
-        {
-          "caption": "Anfang.",
-          "to": {
-            "k": 1
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Abspalten.",
-          "to": {
-            "k": 2
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Voraussetzung.",
-          "to": {
-            "k": 3
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Ziel.",
-          "to": {
-            "k": 4
-          },
-          "dur": 900
-        }
-      ]
+      "id": "ganze-zahlen",
+      "type": "text",
+      "teil": "begriff",
+      "md": "Für Indexgrenzen und Startwerte unter $1$ braucht man die ganzen Zahlen.\n\n> [!definition] Ganze Zahlen (Definition 3.15)\n> $\\Z := \\N_0 \\cup (-\\N)$ mit $-\\N := \\set{-n : n \\in \\N}$.\n\n> [!beispiel] Beispiel\n> $-3 \\in \\Z$, weil $3 \\in \\N$.\n\n> [!beispiel] Nichtbeispiel\n> $\\tfrac12 \\notin \\Z$: Wegen $\\N \\subset [1, \\infty)$ ist $\\tfrac12 \\notin \\N$, wegen $-\\N \\subset (-\\infty, -1]$ ist $\\tfrac12 \\notin -\\N$, und $\\tfrac12 \\ne 0$."
+    },
+    {
+      "id": "definition2",
+      "type": "text",
+      "teil": "begriff",
+      "md": "Mit $\\N$ lassen sich Objekte für alle $n$ **rekursiv** festlegen: erst der Wert bei $1$, dann der Übergang von $n - 1$ zu $n$.\n\n> [!definition] Summe, Produkt, Fakultät (Definition 3.6)\n> Für $a_1, \\dots, a_n \\in \\R$ ist $\\sum_{k=1}^{1} a_k := a_1$ und $\\sum_{k=1}^{n} a_k := \\sum_{k=1}^{n-1} a_k + a_n$ für $n > 1$; das Produkt $\\prod_{k=1}^{n} a_k$ entsteht ebenso mit $\\cdot$ statt $+$. Dazu $n! := \\prod_{k=1}^{n} k$ und $0! := 1$.\n> Auch Potenzen $x^n$ sind so erklärt (Definition 3.6 (iii)); sie haben eine eigene Lektion.\n\n> [!definition] Beliebige Indexgrenzen (Definition 3.18 (ii), Bemerkung 3.19)\n> Für ganze $n \\le m$ ist $\\sum_{k=n}^{m} a_k := \\sum_{k=1}^{m-n+1} a_{k+n-1} = a_n + \\dots + a_m$, ebenso $\\prod_{k=n}^{m}$. Liegt die obere Grenze unter der unteren, ist die Summe leer und gleich $0$, das leere Produkt gleich $1$.\n\n> [!beispiel] Beispiel\n> $\\sum_{k=3}^{5} k^2 = \\sum_{k=1}^{3} (k+2)^2 = 9 + 16 + 25 = 50$ und $4! = 24$.\n\n> [!beispiel] Nichtbeispiel\n> $\\sum_{k=5}^{3} k$ ist nicht $5 + 4 + 3$, sondern die leere Summe $0$."
     },
     {
       "id": "notiz",
       "type": "note",
+      "teil": "begriff",
       "title": "Vollständige Induktion",
       "path": "02 Wiki/Mathematik/11 Analysis I/Vollständige Induktion.md",
       "review": false,
@@ -220,7 +185,51 @@
       }
     },
     {
+      "id": "induktiv-menge",
+      "type": "multi",
+      "teil": "begriff",
+      "md": "Welche Teilmengen von $\\R$ sind induktiv?",
+      "options": [
+        {
+          "md": "$[\\tfrac12, \\infty)$",
+          "correct": true,
+          "why": "Beispiel 3.3 mit $c = \\tfrac12 \\le 1$: $1$ liegt darin, und mit $x \\ge \\tfrac12$ ist $x + 1 \\ge \\tfrac12$."
+        },
+        {
+          "md": "$\\N_0$",
+          "correct": true,
+          "why": "$1 \\in \\N_0$. Mit $n \\in \\N$ ist $n + 1 \\in \\N$, und für $n = 0$ ist $0 + 1 = 1 \\in \\N_0$."
+        },
+        {
+          "md": "$(0, \\infty)$",
+          "correct": true,
+          "why": "$1 > 0$, und aus $x > 0$ folgt $x + 1 > 0$."
+        },
+        {
+          "md": "$(1, \\infty)$",
+          "why": "$1$ fehlt. Der Nachfolger-Teil gilt zwar, aber ohne die $1$ ist die Menge nicht induktiv."
+        },
+        {
+          "md": "$\\N \\cup \\set{\\tfrac12}$",
+          "why": "Mit $\\tfrac12$ müsste auch $\\tfrac32$ darin liegen, und $\\tfrac32 \\notin \\N$."
+        },
+        {
+          "md": "$\\set{1, \\dots, 100}$",
+          "why": "$100$ liegt darin, $101$ nicht. Endliche Mengen sind nie induktiv."
+        }
+      ],
+      "explain": "Induktiv heißt zweierlei: $1$ liegt in der Menge, und mit jedem Element auch das um $1$ größere. Eine induktive Menge darf mehr enthalten als $\\N$, etwa $\\tfrac12$ samt $\\tfrac32, \\tfrac52, \\dots$. Deshalb ist $\\N$ der Durchschnitt aller induktiven Mengen: die kleinste."
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 3.7 (Vollständige Induktion)\n> Für jedes $n \\in \\N$ sei $A(n)$ eine Aussage. Es gelte\n> - **Induktionsanfang (IA):** $A(1)$ ist wahr;\n> - **Induktionsschritt (IS):** Für jedes $n \\in \\N$ gilt: Ist $A(n)$ wahr, so auch $A(n+1)$.\n>\n> Dann ist $A(n)$ für alle $n \\in \\N$ wahr. Die Annahme »$A(n)$ ist wahr« im Schritt heißt **Induktionsvoraussetzung (IV)**; kurz schreibt man »$n = 1$« und »$n \\Rightarrow n + 1$« (Bemerkung 3.8).\n\nBeide Voraussetzungen sind nötig:\n- Ohne Anfang: $A(n)$ sei »$3$ teilt $3n + 1$«. Der Schritt gilt, denn $3(n+1) + 1 = (3n + 1) + 3$. Trotzdem ist $A(n)$ für kein $n$ wahr.\n- Schritt nicht für jedes $n$: $A(n)$ sei »$n < 4$«. Der Anfang gilt, der Schritt trägt von $1$ auf $2$ und von $2$ auf $3$, bricht aber von $3$ auf $4$.\n\n> [!satz] Satz 3.20 (Anfang bei beliebigem $n_0$)\n> Sei $n_0 \\in \\Z$. Gilt $A(n_0)$, und folgt für jedes ganze $n \\ge n_0$ aus $A(n)$ auch $A(n+1)$, so gilt $A(n)$ für alle ganzen $n \\ge n_0$.\n>\n> Beweisidee: $f(n) = n + n_0 - 1$ bildet $\\N$ bijektiv auf $\\set{n \\in \\Z : n \\ge n_0}$ ab (Korollar 3.17). Die Aussagen $B(n) :\\Leftrightarrow A(n + n_0 - 1)$ erfüllen Anfang und Schritt von Satz 3.7."
+    },
+    {
+      "id": "vq1",
       "type": "choice",
+      "teil": "satz",
       "md": "Was zeigt man im Induktionsschritt?",
       "options": [
         {
@@ -232,19 +241,20 @@
           "why": "Das ist die Behauptung selbst."
         },
         {
-          "md": "$A(n + 1)$ gilt für ein bestimmtes $n$."
+          "md": "$A(n + 1)$ gilt für ein bestimmtes $n$.",
+          "why": "Ein einzelner Fall sagt nichts über die anderen. Der Schritt ist eine Implikation, die für jedes $n \\ge n_0$ gelten muss."
         },
         {
-          "md": "$A(1)$ und $A(2)$ gelten."
+          "md": "$A(1)$ und $A(2)$ gelten.",
+          "why": "Das sind zwei Einzelfälle. $A(1)$ ist der Anfang; der Schritt verbindet jedes $n$ mit $n + 1$."
         }
       ],
-      "explain": "Mit dem Anfang $A(n_0)$ ergibt das eine Kette, die jedes $n \\ge n_0$ erreicht.",
-      "label": "Schritt",
-      "id": "vq1"
+      "explain": "Mit dem Anfang $A(n_0)$ ergibt das eine Kette, die jedes $n \\ge n_0$ erreicht."
     },
     {
       "id": "nur-schritt",
       "type": "choice",
+      "teil": "satz",
       "md": "Betrachte $A(n)$: »$n = n + 1$«. Aus $n = n + 1$ folgt durch Addition von $1$ sofort $n + 1 = n + 2$. Was folgt daraus?",
       "options": [
         {
@@ -267,16 +277,211 @@
       "explain": "Ein Induktionsschritt allein beweist gar nichts. Erst zusammen mit dem Anfang entsteht eine induktive Menge $M = \\set{n : A(n)}$."
     },
     {
-      "id": "gauss-zahl",
-      "type": "numeric",
-      "label": "Rechnen",
-      "md": "Nach Beispiel 3.9 gilt $\\displaystyle\\sum_{k=1}^{n} k = \\frac{n(n+1)}{2}$. Wie groß ist $1 + 2 + \\dots + 100$?",
-      "answer": 5050,
-      "explain": "$\\tfrac{100 \\cdot 101}{2} = 5050$."
+      "id": "ana1-s-induktion",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "ax-induktion",
+      "titel": "Warum Induktion trägt",
+      "md": "Satz 3.7: Aus Anfang und Schritt folgt $A(n)$ für jedes $n \\in \\N$. Der Beweis benutzt nur, wie $\\N$ definiert ist.",
+      "haben": [
+        "(IA): $A(1)$ ist wahr",
+        "(IS): Für jedes $n \\in \\N$ folgt aus $A(n)$ auch $A(n+1)$",
+        "$\\N$ ist der Durchschnitt aller induktiven Teilmengen von $\\R$ (Definition 3.4)"
+      ],
+      "wollen": {
+        "md": "$A(n)$ ist wahr für alle $n \\in \\N$"
+      },
+      "szene": {
+        "widget": "induction",
+        "params": {
+          "n": 8,
+          "ia": false
+        },
+        "caption": "Die Steine sind die Aussagen $A(1), A(2), \\dots$ Welche fallen, also welche $n$ liegen in $M$?"
+      },
+      "zuege": [
+        {
+          "frage": "Die Aussagen $A(n)$ sind keine Mengen. Wie machst du Definition 3.4 für sie nutzbar?",
+          "wahl": [
+            {
+              "md": "Die Menge $M := \\set{n \\in \\N : A(n) \\text{ ist wahr}}$ bilden",
+              "richtig": true
+            },
+            {
+              "md": "Per Induktion nach $n$ zeigen, dass jedes $A(n)$ gilt",
+              "warum": "Das wäre zirkulär: Induktion ist genau der Satz, der hier bewiesen wird."
+            },
+            {
+              "md": "Ein kleinstes $n$ mit falschem $A(n)$ annehmen",
+              "warum": "Dass es ein kleinstes gibt, ist das Wohlordnungsprinzip (Satz 3.21). Sein Beweis im Skript benutzt das Induktionsprinzip, der Weg wäre also zirkulär."
+            }
+          ],
+          "zeile": "Setze $M := \\set{n \\in \\N : A(n) \\text{ ist wahr}}$. Dann ist $M \\subset \\N$, und zu zeigen ist $M = \\N$.",
+          "grund": "Aus einer Aussage über alle $n$ wird eine Gleichheit von Mengen; über Teilmengen von $\\N$ sagt Definition 3.4 etwas.",
+          "stuetzt": [
+            "def-natuerlich"
+          ]
+        },
+        {
+          "frage": "Welche Eigenschaft von $M$ musst du nachweisen, damit Definition 3.4 greift?",
+          "wahl": [
+            {
+              "md": "$M$ ist induktiv: $1 \\in M$, und mit $n$ liegt $n + 1$ in $M$",
+              "richtig": true
+            },
+            {
+              "md": "$M$ ist unendlich, dann kann $M$ nicht kleiner als $\\N$ sein",
+              "warum": "Auch $\\set{2, 4, 6, \\dots}$ ist unendlich und trotzdem nicht $\\N$. Unendlich zu sein erzwingt keine Gleichheit."
+            },
+            {
+              "md": "$1, 2, 3, \\dots$ liegen der Reihe nach alle in $M$",
+              "warum": "Das ist genau das »und so weiter« aus Bemerkung 3.1, das keine Definition ist. Endlich viele Schritte erreichen nie alle $n$."
+            }
+          ],
+          "zeile": "Es genügt zu zeigen, dass $M$ induktiv ist. Nach (IA) ist $A(1)$ wahr, also $1 \\in M$.",
+          "grund": "$1 \\in \\N$, und (IA) liefert, dass $A(1)$ wahr ist; damit ist die erste Bedingung von Definition 3.2 erfüllt.",
+          "szene": {
+            "do": {
+              "ia": true,
+              "break": 0,
+              "reset": true
+            },
+            "caption": "$1 \\in M$: Der erste Stein wird angestoßen."
+          },
+          "stuetzt": [
+            "def-induktiv"
+          ]
+        },
+        {
+          "frage": "Sei $n \\in M$. Wie begründest du $n + 1 \\in M$?",
+          "wahl": [
+            {
+              "md": "$A(n)$ ist wahr, (IS) liefert $A(n+1)$, und $n + 1 \\in \\N$",
+              "richtig": true
+            },
+            {
+              "md": "$A(n + 1)$ ist wahr, weil $A$ für alle $n$ gilt",
+              "warum": "Dass $A$ für alle $n$ gilt, ist die Behauptung. Benutzt werden darf nur $A(n)$ für das eine $n \\in M$."
+            },
+            {
+              "md": "$n + 1 \\in \\N$ genügt, weil $\\N$ induktiv ist",
+              "warum": "$M$ enthält nur die $n$, für die $A(n)$ wahr ist. Dass $n + 1$ natürlich ist, sagt nichts über $A(n+1)$."
+            }
+          ],
+          "zeile": "Sei $n \\in M$. Dann ist $A(n)$ wahr, nach (IS) also auch $A(n+1)$. Da $\\N$ induktiv ist (Bemerkung 3.5), ist $n + 1 \\in \\N$, also $n + 1 \\in M$.",
+          "grund": "Beides gehört zu $n + 1 \\in M$: $n + 1$ ist natürlich, und $A(n+1)$ ist wahr.",
+          "stuetzt": [
+            "def-natuerlich",
+            "def-induktiv"
+          ]
+        },
+        {
+          "frage": "$M$ ist induktiv und $M \\subset \\N$. Wie schließt du auf $M = \\N$?",
+          "wahl": [
+            {
+              "md": "$\\N$ liegt in jeder induktiven Menge, also $\\N \\subset M$",
+              "richtig": true
+            },
+            {
+              "md": "Aus $M \\subset \\N$ allein folgt schon $M = \\N$",
+              "warum": "Auch $\\emptyset$ und $\\set{2, 4, 6, \\dots}$ sind Teilmengen von $\\N$. Die Inklusion in die andere Richtung fehlt."
+            },
+            {
+              "md": "$M$ ist induktiv, also unendlich, also $M = \\N$",
+              "warum": "Unendlich zu sein reicht nicht, wie $\\set{2, 4, 6, \\dots}$ zeigt. Gebraucht wird, dass $\\N$ die kleinste induktive Menge ist."
+            }
+          ],
+          "zeile": "Da $\\N$ der Durchschnitt aller induktiven Teilmengen von $\\R$ ist und $M$ eine davon, gilt $\\N \\subset M$. Mit $M \\subset \\N$ folgt $M = \\N$: $A(n)$ ist für jedes $n \\in \\N$ wahr.",
+          "grund": "Definition 3.4: Eine natürliche Zahl liegt in jeder induktiven Menge, also auch in $M$.",
+          "szene": {
+            "do": {
+              "ia": true,
+              "break": 0,
+              "run": true
+            },
+            "caption": "Anfang und Schritt zusammen: Alle Steine fallen, $M = \\N$."
+          },
+          "stuetzt": [
+            "def-natuerlich",
+            "def-induktiv"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$M := \\set{n \\in \\N : A(n) \\text{ wahr}}$ ist definiert, und das Ziel heißt $M = \\N$.",
+          "$1 \\in M$ ist mit (IA) begründet.",
+          "$n \\in M \\Rightarrow n + 1 \\in M$ ist mit (IS) begründet, einschließlich $n + 1 \\in \\N$.",
+          "$\\N \\subset M$ folgt aus Definition 3.4 (Durchschnitt aller induktiven Mengen), zusammen mit $M \\subset \\N$ also $M = \\N$."
+        ]
+      }
+    },
+    {
+      "id": "ve1",
+      "type": "anim",
+      "teil": "typen",
+      "label": "Summenformel per Induktion",
+      "md": "**Gaußsche Summenformel** $1 + 2 + \\dots + n = \\tfrac{n(n+1)}{2}$ mit Induktion (Beispiel 3.9).",
+      "widget": "derivation",
+      "params": {
+        "start": 0,
+        "lines": [
+          {
+            "tex": "n = 1:\\ 1 = \\tfrac{1 \\cdot 2}{2}",
+            "why": "Die Formel stimmt für den ersten Wert."
+          },
+          {
+            "tex": "\\textstyle\\sum_{k=1}^{n+1} k = \\sum_{k=1}^{n} k + (n + 1)",
+            "why": "Den letzten Summanden abtrennen."
+          },
+          {
+            "tex": "= \\tfrac{n(n+1)}{2} + (n + 1)",
+            "why": "Hier steckt die Annahme $A(n)$."
+          },
+          {
+            "tex": "= \\tfrac{(n + 1)(n + 2)}{2}",
+            "why": "$(n + 1)$ ausklammern: Das ist $A(n + 1)$."
+          }
+        ]
+      },
+      "int": [
+        "k"
+      ],
+      "timeline": [
+        {
+          "caption": "Anfang.",
+          "to": {
+            "k": 1
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Abspalten.",
+          "to": {
+            "k": 2
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Voraussetzung.",
+          "to": {
+            "k": 3
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Ziel.",
+          "to": {
+            "k": 4
+          },
+          "dur": 900
+        }
+      ]
     },
     {
       "id": "gauss-beweis",
       "type": "order",
+      "teil": "typen",
       "label": "Beweis ordnen",
       "md": "Ordne den Induktionsbeweis von $\\sum_{k=1}^{n} k = \\frac{n(n+1)}{2}$.",
       "items": [
@@ -289,9 +494,163 @@
       "explain": "Typisches Muster: Den letzten Summanden abspalten, auf den Rest die Induktionsvoraussetzung anwenden, dann umformen, bis die Formel für $n + 1$ dasteht."
     },
     {
+      "id": "ana1-t-summenformel",
+      "type": "gang",
+      "teil": "typen",
+      "label": "Summenformel per Induktion",
+      "titel": "Summe der Quadrate",
+      "md": "Zeige $\\sum_{k=1}^{n} k^2 = \\tfrac{n(n+1)(2n+1)}{6}$ für alle $n \\in \\N$.",
+      "haben": [
+        "Rekursive Summe (Definition 3.6): $\\sum_{k=1}^{j+1} a_k = \\sum_{k=1}^{j} a_k + a_{j+1}$ für jedes $j \\in \\N$"
+      ],
+      "wollen": {
+        "md": "$\\sum_{k=1}^{n} k^2 = \\tfrac{n(n+1)(2n+1)}{6}$ für alle $n \\in \\N$"
+      },
+      "zuege": [
+        {
+          "frage": "Was prüfst du im Induktionsanfang?",
+          "wahl": [
+            {
+              "md": "Bei $n = 1$: links $1^2 = 1$, rechts $\\tfrac{1 \\cdot 2 \\cdot 3}{6} = 1$",
+              "richtig": true
+            },
+            {
+              "md": "Bei $n = 1, 2, 3$ nachrechnen und das Muster fortsetzen",
+              "warum": "Drei Werte stützen eine Vermutung, beweisen aber nichts über alle $n$. Ohne Schritt bleibt jedes größere $n$ offen."
+            },
+            {
+              "md": "Bei $n = 1$: links $1$, rechts $\\tfrac{1 \\cdot 2}{2} = 1$",
+              "warum": "Das ist die Gaußsumme, nicht die zu zeigende Formel. Der Anfang prüft die Behauptung selbst bei $n = 1$."
+            }
+          ],
+          "zeile": "IA, $n = 1$: $\\sum_{k=1}^{1} k^2 = 1 = \\tfrac{1 \\cdot 2 \\cdot 3}{6}$.",
+          "grund": "Beide Seiten der Behauptung bei $n = 1$ ausgerechnet.",
+          "stuetzt": [
+            "def-summe"
+          ]
+        },
+        {
+          "frage": "IV: Die Formel gelte für ein $n \\in \\N$. Wie zerlegst du $\\sum_{k=1}^{n+1} k^2$?",
+          "wahl": [
+            {
+              "md": "$\\sum_{k=1}^{n} k^2 + (n+1)^2$",
+              "richtig": true
+            },
+            {
+              "md": "$\\sum_{k=1}^{n} k^2 + n^2$",
+              "warum": "Das neue Glied ist $(n+1)^2$. Mit $n^2$ wird ein Glied doppelt gezählt; für $n = 1$ ergäbe sich $2$ statt $5$."
+            },
+            {
+              "md": "$\\tfrac{(n+1)(n+2)(2n+3)}{6}$",
+              "warum": "Das ist die Formel für $n + 1$, also genau das, was der Schritt zeigen soll. Sie hier einzusetzen ist ein Zirkelschluss."
+            }
+          ],
+          "zeile": "IS: Gelte die Formel für ein $n \\in \\N$ (IV). Nach Definition 3.6 ist $\\sum_{k=1}^{n+1} k^2 = \\sum_{k=1}^{n} k^2 + (n+1)^2$.",
+          "grund": "Den letzten Summanden abspalten, damit die Summe bis $n$ dasteht, über die die IV etwas sagt.",
+          "stuetzt": [
+            "def-summe"
+          ]
+        },
+        {
+          "frage": "Was setzt du für $\\sum_{k=1}^{n} k^2$ ein?",
+          "wahl": [
+            {
+              "md": "Die IV: $\\tfrac{n(n+1)(2n+1)}{6}$",
+              "richtig": true
+            },
+            {
+              "md": "Das Quadrat der Gaußsumme: $\\bigl(\\tfrac{n(n+1)}{2}\\bigr)^2$",
+              "warum": "Die Summe der Quadrate ist nicht das Quadrat der Summe: Für $n = 2$ ist $1 + 4 = 5$, aber $(1 + 2)^2 = 9$."
+            },
+            {
+              "md": "Die Gaußsumme mal $n$: $n \\cdot \\tfrac{n(n+1)}{2}$",
+              "warum": "Dafür gibt es keinen Grund; für $n = 2$ ergibt sich $6$ statt $5$. Einsetzen darf man nur die IV."
+            }
+          ],
+          "zeile": "$= \\tfrac{n(n+1)(2n+1)}{6} + (n+1)^2$ nach IV.",
+          "grund": "Die IV ist die Formel für dieses $n$.",
+          "stuetzt": [
+            "ax-induktion"
+          ]
+        },
+        {
+          "frage": "Wie formst du $\\tfrac{n(n+1)(2n+1)}{6} + (n+1)^2$ geschickt um?",
+          "wahl": [
+            {
+              "md": "$(n+1)$ ausklammern: $\\tfrac{(n+1)\\,(n(2n+1) + 6(n+1))}{6}$",
+              "richtig": true
+            },
+            {
+              "md": "$(n+1)$ ausklammern: $(n+1)\\bigl(\\tfrac{n(2n+1)}{6} + 1\\bigr)$",
+              "warum": "Aus $(n+1)^2$ bleibt beim Ausklammern $(n+1)$ stehen, nicht $1$. Für $n = 1$ ergäbe sich $3$ statt $5$."
+            },
+            {
+              "md": "Hauptnenner: $\\tfrac{(n+1)\\,(n(2n+1) + (n+1))}{6}$",
+              "warum": "$(n+1)^2$ muss mit $6$ erweitert werden: $(n+1)^2 = \\tfrac{6(n+1)^2}{6}$. Für $n = 1$ ergäbe sich $\\tfrac53$ statt $5$."
+            }
+          ],
+          "zeile": "$= \\tfrac{(n+1)\\,(n(2n+1) + 6(n+1))}{6} = \\tfrac{(n+1)(2n^2 + 7n + 6)}{6}$.",
+          "grund": "Der Faktor $n + 1$ steht auch im Ziel; ausklammern statt ausmultiplizieren hält ihn sichtbar.",
+          "stuetzt": [
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Wie gleichst du das Ergebnis mit dem Ziel ab?",
+          "wahl": [
+            {
+              "md": "$2n^2 + 7n + 6 = (n+2)(2n+3)$, Ziel ist $\\tfrac{(n+1)(n+2)(2(n+1)+1)}{6}$",
+              "richtig": true
+            },
+            {
+              "md": "$2n^2 + 7n + 6 = (2n+1)(n+6)$, Ziel ist $\\tfrac{(n+1)(n+2)(2n+3)}{6}$",
+              "warum": "$(2n+1)(n+6) = 2n^2 + 13n + 6$. Die richtige Zerlegung ist $(n+2)(2n+3)$."
+            },
+            {
+              "md": "$2n^2 + 7n + 6 = (n+2)(2n+3)$, Ziel ist $\\tfrac{(n+1)(n+2)(2n+1)}{6}$",
+              "warum": "Im Ziel wird jedes $n$ durch $n + 1$ ersetzt, auch in $2n + 1$: Aus ihm wird $2(n+1) + 1 = 2n + 3$."
+            }
+          ],
+          "zeile": "Wegen $2n^2 + 7n + 6 = (n+2)(2n+3)$ ist $\\sum_{k=1}^{n+1} k^2 = \\tfrac{(n+1)(n+2)(2(n+1)+1)}{6}$, die Formel für $n + 1$. Nach Satz 3.7 gilt sie für alle $n \\in \\N$.",
+          "grund": "Ausmultiplizieren bestätigt $(n+2)(2n+3) = 2n^2 + 7n + 6$; Anfang und Schritt ergeben mit dem Induktionsprinzip die Behauptung.",
+          "stuetzt": [
+            "ax-induktion",
+            "ax-koerper"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Der Anfang $n = 1$ rechnet beide Seiten der Behauptung aus.",
+          "Die IV ist für ein festes $n$ formuliert, nicht für alle $n$.",
+          "Der letzte Summand $(n+1)^2$ ist abgespalten und die IV auf den Rest angewandt.",
+          "Die Umformung endet bei $\\tfrac{(n+1)(n+2)(2n+3)}{6}$, und der Schluss nennt das Induktionsprinzip."
+        ]
+      }
+    },
+    {
+      "id": "gauss-zahl",
+      "type": "numeric",
+      "teil": "typen",
+      "md": "Nach Beispiel 3.9 gilt $\\displaystyle\\sum_{k=1}^{n} k = \\frac{n(n+1)}{2}$. Wie groß ist $1 + 2 + \\dots + 100$?",
+      "answer": 5050,
+      "explain": "$\\tfrac{100 \\cdot 101}{2} = 5050$."
+    },
+    {
+      "id": "v3",
+      "type": "numeric",
+      "teil": "typen",
+      "md": "Berechne $\\sum_{k=1}^{6} k^3$.",
+      "answer": 441,
+      "tolerance": 0,
+      "placeholder": "Zahl",
+      "explain": "$\\bigl(\\tfrac{6 \\cdot 7}{2}\\bigr)^2 = 21^2 = 441$: Summe der Kuben ist das Quadrat der Summe."
+    },
+    {
       "id": "teilbar",
       "type": "proof",
-      "label": "Beweis bauen",
+      "teil": "typen",
+      "label": "Teilbarkeit per Induktion",
       "md": "Ein Induktionsbeweis für eine Teilbarkeit. Baue ihn aus den Bausteinen zusammen. Zwei Bausteine sind falsch.",
       "given": "$n \\in \\N$",
       "claim": "$n^3 - n$ ist durch $3$ teilbar.",
@@ -331,201 +690,209 @@
       ]
     },
     {
-      "id": "bernoulli-plot",
-      "type": "widget",
-      "label": "Ausprobieren",
-      "md": "**Bernoulli-Ungleichung (Satz 3.22):** Für $x > -1$, $x \\neq 0$ und $n \\ge 2$ gilt $(1 + x)^n > 1 + nx$. Verändere $n$ und vergleiche die Kurve mit der Geraden.",
-      "widget": "plot",
-      "params": {
-        "x": [
-          -1,
-          1.5
-        ],
-        "y": [
-          -2,
-          6
-        ],
-        "height": 250,
-        "vars": [
-          {
-            "name": "n",
-            "label": "n",
-            "min": 2,
-            "max": 8,
-            "step": 1,
-            "value": 3,
-            "digits": 0
-          }
-        ],
-        "functions": [
-          {
-            "name": "f",
-            "expr": "(1 + x)^n",
-            "domain": [
-              -1,
-              1.5
-            ],
-            "color": "accent",
-            "label": "(1+x)ⁿ",
-            "labelAt": 0.75
-          },
-          {
-            "name": "g",
-            "expr": "1 + n*x",
-            "color": "orange",
-            "label": "1+nx",
-            "labelAt": 1.05
-          }
-        ],
-        "points": [
-          {
-            "x": 0,
-            "on": "f",
-            "color": "label"
-          }
-        ],
-        "readout": "Bei $x = 0$ berühren sich beide. Für $n = {n|0}$ liegt die Kurve überall sonst oberhalb der Geraden."
-      }
-    },
-    {
-      "id": "bernoulli-schritt",
-      "type": "choice",
-      "md": "Im Induktionsschritt rechnet man $(1+x)^{n+1} = (1+x)^n (1+x) > (1+nx)(1+x)$. Wo genau wird $x > -1$ gebraucht?",
-      "options": [
+      "id": "ana1-t-teilbarkeit",
+      "type": "gang",
+      "teil": "typen",
+      "label": "Teilbarkeit per Induktion",
+      "titel": "Sieben teilt die Differenz",
+      "md": "Zeige: $7$ teilt $11^n - 4^n$ für jedes $n \\in \\N$.",
+      "haben": [
+        "$7$ teilt $b$ heißt: $b = 7q$ mit einem $q \\in \\Z$"
+      ],
+      "wollen": {
+        "md": "$7$ teilt $11^n - 4^n$ für alle $n \\in \\N$",
+        "entpackt": "$\\forall n \\in \\N\\ \\exists q \\in \\Z:\\ 11^n - 4^n = 7q$"
+      },
+      "zuege": [
         {
-          "md": "Beim Multiplizieren der Induktionsvoraussetzung mit $1 + x$: Nur weil $1 + x > 0$ ist, bleibt das Ungleichheitszeichen erhalten.",
-          "correct": true
+          "frage": "Der Anfang $11^1 - 4^1 = 7 = 7 \\cdot 1$ steht. Wie formulierst du die Induktionsvoraussetzung?",
+          "wahl": [
+            {
+              "md": "Für ein $n \\in \\N$ gibt es $q \\in \\Z$ mit $11^n - 4^n = 7q$",
+              "richtig": true
+            },
+            {
+              "md": "Für alle $n \\in \\N$ ist $11^n - 4^n$ durch $7$ teilbar",
+              "warum": "Das ist die Behauptung selbst. Die IV gilt nur für ein festes $n$, aus dem man auf $n + 1$ schließt."
+            },
+            {
+              "md": "Für ein $n \\in \\N$ sind $11^n$ und $4^n$ durch $7$ teilbar",
+              "warum": "Schon für $n = 1$ falsch: Weder $11$ noch $4$ ist durch $7$ teilbar, nur ihre Differenz."
+            }
+          ],
+          "zeile": "IA: $11^1 - 4^1 = 7 = 7 \\cdot 1$. IV: Für ein $n \\in \\N$ gebe es $q \\in \\Z$ mit $11^n - 4^n = 7q$.",
+          "grund": "Als Gleichung mit einem ganzen $q$ lässt sich die Teilbarkeit im Schritt einsetzen.",
+          "stuetzt": [
+            "def-ganze-zahlen"
+          ]
         },
         {
-          "md": "Damit $nx^2 > 0$ ist.",
-          "why": "Dafür reicht $x \\neq 0$, egal welches Vorzeichen."
+          "frage": "Wie machst du in $11^{n+1} - 4^{n+1}$ den Ausdruck $11^n - 4^n$ sichtbar?",
+          "wahl": [
+            {
+              "md": "$11 \\cdot 4^n$ abziehen und wieder addieren",
+              "richtig": true
+            },
+            {
+              "md": "Umschreiben zu $7\\,(11^n - 4^n)$",
+              "warum": "Schon für $n = 1$ falsch: links $121 - 16 = 105$, rechts $7 \\cdot 7 = 49$."
+            },
+            {
+              "md": "Umschreiben zu $11\\,(11^n - 4^n)$",
+              "warum": "Rechts steht $11^{n+1} - 11 \\cdot 4^n$; es fehlt $11 \\cdot 4^n - 4^{n+1} = 7 \\cdot 4^n$. Für $n = 1$: $105$ gegen $77$."
+            }
+          ],
+          "zeile": "IS: $11^{n+1} - 4^{n+1} = 11 \\cdot 11^n - 11 \\cdot 4^n + 11 \\cdot 4^n - 4 \\cdot 4^n = 11\\,(11^n - 4^n) + 7 \\cdot 4^n$.",
+          "grund": "Eine Null ($-11 \\cdot 4^n + 11 \\cdot 4^n$) einschieben, damit der Ausdruck der IV als Faktor auftaucht.",
+          "stuetzt": [
+            "ax-koerper"
+          ]
         },
         {
-          "md": "Im Induktionsanfang bei $n = 2$.",
-          "why": "Dort braucht man nur $x^2 > 0$, also $x \\neq 0$."
+          "frage": "Was ergibt das Einsetzen der IV?",
+          "wahl": [
+            {
+              "md": "$11 \\cdot 7q + 7 \\cdot 4^n = 7\\,(11q + 4^n)$",
+              "richtig": true
+            },
+            {
+              "md": "$11 \\cdot 7q + 4^n$, also durch $7$ teilbar",
+              "warum": "$11 \\cdot 4^n - 4 \\cdot 4^n = 7 \\cdot 4^n$, nicht $4^n$. Und $77q + 4^n$ ist für $n = 1$, $q = 1$ gleich $81$, nicht durch $7$ teilbar."
+            },
+            {
+              "md": "$11 \\cdot 7q$, weil $11 \\cdot 4^n - 4 \\cdot 4^n$ wegfällt",
+              "warum": "$11 \\cdot 4^n - 4 \\cdot 4^n = 7 \\cdot 4^n \\ne 0$. Für $n = 1$ fehlen $28$: $77 + 28 = 105$."
+            }
+          ],
+          "zeile": "Nach IV ist das $11 \\cdot 7q + 7 \\cdot 4^n = 7\\,(11q + 4^n)$.",
+          "grund": "$11^n - 4^n = 7q$ eingesetzt und $7$ ausgeklammert.",
+          "stuetzt": [
+            "ax-induktion",
+            "ax-koerper"
+          ]
         },
         {
-          "md": "Gar nicht, die Voraussetzung ist überflüssig.",
-          "why": "Für $x = -4$ und $n = 3$ ist $(1+x)^3 = -27$, aber $1 + 3x = -11$. Die Ungleichung bricht zusammen."
+          "frage": "Was fehlt noch, damit $7\\,(11q + 4^n)$ ein Vielfaches von $7$ im Sinn der Definition ist?",
+          "wahl": [
+            {
+              "md": "$11q + 4^n \\in \\Z$: Summe und Produkt ganzer Zahlen",
+              "richtig": true
+            },
+            {
+              "md": "Nichts, der Faktor $7$ steht schon vorne",
+              "warum": "Auch $7 \\cdot \\tfrac12$ hat den Faktor $7$ vorne und ist nicht durch $7$ teilbar. Der zweite Faktor muss ganz sein."
+            },
+            {
+              "md": "Ein Test bei $n = 2$: $105 = 7 \\cdot 15$",
+              "warum": "Ein Einzelfall ersetzt nicht den allgemeinen Schritt; der muss für jedes $n$ gelten."
+            }
+          ],
+          "zeile": "Da $q \\in \\Z$ und $4^n \\in \\N$ ist, liegt $11q + 4^n$ in $\\Z$ (Satz 3.16). Also teilt $7$ den Ausdruck $11^{n+1} - 4^{n+1}$, und nach Satz 3.7 gilt die Behauptung für alle $n \\in \\N$.",
+          "grund": "$\\Z$ ist unter Addition und Multiplikation abgeschlossen; damit ist die Teilbarkeit für $n + 1$ gezeigt.",
+          "stuetzt": [
+            "def-ganze-zahlen",
+            "ax-induktion"
+          ]
         }
       ],
-      "explain": "Danach geht es weiter mit $(1+nx)(1+x) = 1 + (n+1)x + nx^2 > 1 + (n+1)x$, weil $nx^2 > 0$."
+      "reinschrift": {
+        "kriterien": [
+          "Der Anfang $11 - 4 = 7 = 7 \\cdot 1$ steht da.",
+          "Die IV ist eine Gleichung $11^n - 4^n = 7q$ mit $q \\in \\Z$.",
+          "Im Schritt ist $11 \\cdot 4^n$ abgezogen und addiert (oder $4 \\cdot 11^n$), sodass die IV einsetzbar ist.",
+          "Das Ergebnis ist $7\\,(11q + 4^n)$ mit begründet ganzem zweitem Faktor."
+        ]
+      }
     },
     {
       "id": "start-n0",
       "type": "truefalse",
+      "teil": "typen",
+      "label": "Startwert der Induktion finden",
       "md": "Die Ungleichung $2^n > n^2$ gilt für alle $n \\ge 5$, aber nicht für alle $n \\ge 2$.",
       "answer": true,
       "whyNot": "Für $n = 2, 3, 4$ gilt $4 \\not> 4$, $8 \\not> 9$, $16 \\not> 16$. Ab $n = 5$ stimmt sie: $32 > 25$.",
       "explain": "Satz 3.20 erlaubt einen Induktionsanfang bei beliebigem $n_0$. Hier beginnt man bei $n_0 = 5$. Im Schritt: $2^{n+1} = 2 \\cdot 2^n > 2n^2 \\ge (n+1)^2$, und die letzte Ungleichung gilt für $n \\ge 3$."
     },
     {
-      "id": "potenz",
+      "id": "v2",
       "type": "choice",
-      "label": "Selbst beweisen",
-      "md": "Zeige $a^m \\cdot a^n = a^{m+n}$ für $m, n \\in \\N$. Wie gehst du vor?",
+      "teil": "typen",
+      "md": "Was ist der kleinste Startwert $n_0$, ab dem $2^n > n^3$ für alle $n \\ge n_0$ gilt?",
       "options": [
         {
-          "md": "$m$ festhalten, Induktion nach $n$; im Schritt $a^m \\cdot a^{n+1} = (a^m \\cdot a^n) \\cdot a$ mit Assoziativität und Definition $a^{k+1} = a^k \\cdot a$",
+          "md": "$n_0 = 10$",
           "correct": true
         },
         {
-          "md": "Induktion nach $m$ und $n$ gleichzeitig mit $m = n$"
+          "md": "$n_0 = 1$",
+          "why": "Bei $n = 1$ stimmt es zwar ($2 > 1$), aber bei $n = 2$ ist $4 < 8$."
         },
         {
-          "md": "Logarithmieren beider Seiten"
+          "md": "$n_0 = 4$",
+          "why": "$2^4 = 16 < 64 = 4^3$. Ab $4$ trägt nur der Schritt, der Anfang fehlt noch."
         },
         {
-          "md": "Direkt aus $a^m = e^{m \\ln a}$"
-        },
-        {
-          "md": "Induktion nach $a$"
+          "md": "$n_0 = 9$",
+          "why": "$2^9 = 512 < 729 = 9^3$."
         }
       ],
-      "explain": "Halte $m$ fest und führe Induktion nach $n$.\n\n**IA**, $n = 1$: $a^m \\cdot a^1 = a^m \\cdot a = a^{m+1}$ nach der rekursiven Definition $a^{k+1} := a^k \\cdot a$ (Def. 3.6).\n\n**IS**: $a^m \\cdot a^{n+1} = a^m \\cdot (a^n \\cdot a) = (a^m \\cdot a^n) \\cdot a \\overset{\\text{IV}}{=} a^{m+n} \\cdot a = a^{m+n+1}$.\n\nBenutzt werden nur Assoziativität und die Definition der Potenz. Für ganze Exponenten kommen die Fälle mit negativen Zahlen über $a^{-n} := (\\tfrac1a)^n$ dazu."
+      "explain": "Anfang und Schritt getrennt prüfen. **Anfang:** $2^{10} = 1024 > 1000 = 10^3$, während $2^9 = 512 < 729$. **Schritt:** Aus $2^n > n^3$ folgt $2^{n+1} > 2n^3 \\ge (n+1)^3$, und die letzte Ungleichung heißt $(1 + \\tfrac1n)^3 \\le 2$; sie gilt ab $n = 4$, weil $(\\tfrac54)^3 \\approx 1{,}95$. Der Schritt trägt also ab $4$, der Anfang erst ab $10$."
     },
     {
+      "id": "v1",
       "type": "spot",
-      "label": "Fehler finden",
-      "md": "»Beweis«, dass alle Pferde dieselbe Farbe haben. Welche Zeile ist falsch?",
+      "teil": "typen",
+      "label": "Induktionsbeweis prüfen",
+      "md": "»Beweis«, dass je zwei natürliche Zahlen gleich sind. Welche Zeile ist falsch?",
       "lines": [
         {
-          "md": "Anfang: Ein einzelnes Pferd hat eine Farbe.",
-          "why": "Stimmt."
+          "md": "Behauptung $A(n)$: Für alle $a, b \\in \\N$ mit $\\max(a, b) = n$ gilt $a = b$.",
+          "why": "Die Aussage ist sauber formuliert. Falsch ist sie trotzdem, und das muss der Beweis irgendwo verraten."
         },
         {
-          "md": "Schritt: Bei $n + 1$ Pferden haben die ersten $n$ dieselbe Farbe, ebenso die letzten $n$.",
-          "why": "Stimmt nach Voraussetzung."
+          "md": "Anfang $n = 1$: Aus $\\max(a, b) = 1$ folgt $a = b = 1$.",
+          "why": "Stimmt: Natürliche Zahlen sind $\\ge 1$, also sind beide gleich $1$."
         },
         {
-          "md": "Beide Gruppen überlappen, also haben alle dieselbe Farbe.",
-          "why": "Falsch bei $n = 1$: Zwei Pferde bilden zwei Gruppen aus je einem, ohne Überlappung."
+          "md": "IV: $A(n)$ gelte für ein $n \\in \\N$.",
+          "why": "Richtig formuliert, für ein festes $n$."
         },
         {
-          "md": "Also haben alle Pferde dieselbe Farbe.",
-          "why": "Folgt nur aus einem funktionierenden Schritt."
+          "md": "Schritt: Ist $\\max(a, b) = n + 1$, so ist $\\max(a - 1, b - 1) = n$, nach IV also $a - 1 = b - 1$ und damit $a = b$.",
+          "why": "Hier liegt der Fehler. Für $a = 1$, $b = 2$ ist $a - 1 = 0 \\notin \\N$; die IV gilt nur für natürliche Zahlen und ist nicht anwendbar."
+        },
+        {
+          "md": "Schluss: Nach Satz 3.7 gilt $A(n)$ für alle $n$; mit $n = \\max(a, b)$ sind je zwei natürliche Zahlen gleich.",
+          "why": "Der Schluss wäre richtig, wenn der Schritt für jedes $n$ trüge."
         }
       ],
-      "answer": 2,
-      "explain": "Der Induktionsschritt muss für **jedes** $n$ gelten, auch das kleinste.",
-      "id": "v1"
+      "answer": 3,
+      "explain": "Die IV darf nur auf Objekte angewandt werden, für die sie spricht. Der Schritt muss für **jedes** $n$ und jede Wahl von $a, b$ funktionieren; schon bei $n = 1$, $a = 1$, $b = 2$ bricht er."
     },
     {
-      "type": "choice",
-      "md": "Ab welchem Startwert gilt $2^n > n^2$ für alle folgenden $n$?",
-      "options": [
-        {
-          "md": "$n = 5$",
-          "correct": true
-        },
-        {
-          "md": "$n = 1$",
-          "why": "Bei $n = 3$: $8 < 9$."
-        },
-        {
-          "md": "$n = 3$",
-          "why": "$8 < 9$."
-        },
-        {
-          "md": "$n = 4$",
-          "why": "$16 = 16$, keine echte Ungleichung."
-        }
-      ],
-      "explain": "$32 > 25$ bei $n = 5$, und der Schritt $2^{n+1} > 2n^2 \\ge (n + 1)^2$ gilt für $n \\ge 3$.",
-      "label": "Klausur",
-      "id": "v2"
-    },
-    {
-      "type": "numeric",
-      "label": "Klausur",
-      "md": "Berechne $\\sum_{k=1}^{6} k^3$.",
-      "answer": 441,
-      "tolerance": 0,
-      "placeholder": "Zahl",
-      "explain": "$\\bigl(\\tfrac{6 \\cdot 7}{2}\\bigr)^2 = 21^2 = 441$: Summe der Kuben ist das Quadrat der Summe.",
-      "id": "v3"
-    },
-    {
+      "id": "v4",
       "type": "truefalse",
+      "teil": "typen",
       "md": "Starke Induktion beweist mehr als gewöhnliche Induktion.",
       "answer": false,
-      "explain": "Beide sind gleich stark: Starke Induktion für $A$ ist gewöhnliche für »$A(k)$ für alle $k \\le n$«.",
-      "label": "Verständnis",
-      "id": "v4"
+      "explain": "Beide sind gleich stark. Starke Induktion für $A$ ist gewöhnliche Induktion für die Hilfsaussage $B(n) :\\Leftrightarrow A(k)$ für alle $k$ mit $n_0 \\le k \\le n$: $B(n_0)$ ist $A(n_0)$, und aus $B(n)$ liefert die starke Voraussetzung $A(n+1)$, also $B(n+1)$. Ausgeführt ist das in der Lektion Archimedes und Wohlordnung (Blatt 2, Aufgabe 3.3)."
     },
     {
+      "id": "v5",
       "type": "numeric",
-      "label": "Extrem",
+      "teil": "typen",
+      "label": "Rekursiv abzählen",
       "md": "Wie viele Teilmengen von $\\{1, \\dots, 10\\}$ enthalten keine zwei aufeinanderfolgenden Zahlen?",
       "answer": 144,
       "tolerance": 0,
       "placeholder": "Anzahl",
-      "explain": "$a_n = a_{n-1} + a_{n-2}$ (enthält $n$ nicht, oder enthält $n$ und nicht $n - 1$) mit $a_0 = 1$, $a_1 = 2$: Fibonacci, $a_{10} = 144$.",
-      "id": "v5"
+      "explain": "$a_n = a_{n-1} + a_{n-2}$ (enthält $n$ nicht, oder enthält $n$ und nicht $n - 1$) mit $a_0 = 1$, $a_1 = 2$: Fibonacci, $a_{10} = 144$."
     },
     {
       "id": "neu1",
       "type": "gen",
+      "teil": "typen",
       "gen": "ana-summen",
       "level": 1,
       "label": "Neue Summe"
@@ -533,6 +900,7 @@
     {
       "id": "neu2",
       "type": "gen",
+      "teil": "typen",
       "gen": "ana-summen",
       "level": 2,
       "label": "Neue Summe"
@@ -540,6 +908,7 @@
     {
       "id": "neu3",
       "type": "gen",
+      "teil": "typen",
       "gen": "ana-summen",
       "level": 3,
       "label": "Geometrische Summe"
@@ -547,27 +916,168 @@
     {
       "id": "neu4",
       "type": "gen",
+      "teil": "typen",
       "gen": "ana-summen",
       "level": 4
     },
     {
+      "id": "x41",
       "type": "gen",
+      "teil": "typen",
       "gen": "ana-summen",
-      "level": 4,
-      "id": "x41"
+      "level": 4
+    },
+    {
+      "id": "ana1-b02-3a",
+      "type": "gang",
+      "teil": "blatt",
+      "knoten": "b2-3a",
+      "label": "Blatt 2 · Aufgabe 3.1",
+      "titel": "Distributivgesetz für Summen",
+      "md": "Für ganze Zahlen $n \\le m$ und reelle $r, a_n, \\dots, a_m$ gilt $r \\sum_{k=n}^{m} a_k = \\sum_{k=n}^{m} r\\,a_k$. Beweise das per Induktion.",
+      "haben": [
+        "$n, m \\in \\Z$ mit $n \\le m$",
+        "$r, a_n, \\dots, a_m \\in \\R$",
+        "Distributivgesetz in $\\R$: $r(x + y) = rx + ry$"
+      ],
+      "wollen": {
+        "md": "$r \\sum_{k=n}^{m} a_k = \\sum_{k=n}^{m} r\\,a_k$"
+      },
+      "zuege": [
+        {
+          "frage": "Worüber führst du die Induktion?",
+          "wahl": [
+            {
+              "md": "$n$ fest, Induktion nach $m$ ab $m = n$ (Satz 3.20)",
+              "richtig": true
+            },
+            {
+              "md": "Induktion nach $r$",
+              "warum": "$r$ ist eine beliebige reelle Zahl. Induktion läuft über ganze Zahlen ab einem Startwert; über $r = \\tfrac12$ sagt sie nichts."
+            },
+            {
+              "md": "Induktion nach $m$ ab $m = 1$ (Satz 3.7)",
+              "warum": "Es muss $m \\ge n$ sein, und $n$ ist eine beliebige ganze Zahl. Für $n = 5$ ist $m = 1$ gar nicht zugelassen, für $n = -3$ fehlen $m = -3, \\dots, 0$."
+            }
+          ],
+          "zeile": "Sei $n \\in \\Z$ fest. Für ganze $m \\ge n$ sei $A(m)$: Für alle $r, a_n, \\dots, a_m \\in \\R$ gilt $r \\sum_{k=n}^{m} a_k = \\sum_{k=n}^{m} r\\,a_k$. Wir zeigen $A(m)$ für alle $m \\ge n$ mit Satz 3.20.",
+          "grund": "Die Anzahl der Summanden wächst mit $m$; der Startwert ist $n$, und der darf jede ganze Zahl sein.",
+          "stuetzt": [
+            "s-induktion-n0"
+          ]
+        },
+        {
+          "frage": "Was steht im Anfang $m = n$ auf beiden Seiten?",
+          "wahl": [
+            {
+              "md": "Je ein Summand: links $r\\,a_n$, rechts $r\\,a_n$",
+              "richtig": true
+            },
+            {
+              "md": "Je eine leere Summe: links $r \\cdot 0$, rechts $0$",
+              "warum": "Bei $m = n$ hat die Summe genau einen Summanden, $a_n$. Leer ist sie erst, wenn die obere Grenze unter der unteren liegt (Bemerkung 3.19)."
+            },
+            {
+              "md": "Anfang erst bei $m = n + 1$: $r(a_n + a_{n+1}) = r a_n + r a_{n+1}$",
+              "warum": "Die Behauptung umfasst auch $m = n$. Wer erst bei $n + 1$ anfängt, lässt diesen Fall aus."
+            }
+          ],
+          "zeile": "IA, $m = n$: Nach Definition 3.18 (ii) ist $\\sum_{k=n}^{n} a_k = \\sum_{k=1}^{1} a_{k+n-1} = a_n$ und ebenso $\\sum_{k=n}^{n} r\\,a_k = r\\,a_n$. Beide Seiten sind $r\\,a_n$.",
+          "grund": "Eine Summe mit einem Summanden ist dieser Summand (Definition 3.6 mit $n = 1$).",
+          "stuetzt": [
+            "def-summe"
+          ]
+        },
+        {
+          "frage": "IV: $A(m)$ gelte für ein $m \\ge n$. Wie zerlegst du $\\sum_{k=n}^{m+1} a_k$?",
+          "wahl": [
+            {
+              "md": "$\\sum_{k=n}^{m} a_k + a_{m+1}$",
+              "richtig": true
+            },
+            {
+              "md": "$a_n + \\sum_{k=n+1}^{m+1} a_k$",
+              "warum": "Die IV spricht über Summen, die bei $n$ beginnen und bei $m$ enden. Eine Summe ab $n + 1$ deckt sie nicht, und die Zerlegung vorn folgt auch nicht direkt aus der Definition."
+            },
+            {
+              "md": "$\\sum_{k=n}^{m} a_k + a_m$",
+              "warum": "Der neue Summand ist $a_{m+1}$. Mit $a_m$ wird ein Summand doppelt gezählt und $a_{m+1}$ fehlt."
+            }
+          ],
+          "zeile": "IS: Gelte $A(m)$ für ein $m \\ge n$, und seien $r, a_n, \\dots, a_{m+1} \\in \\R$. Nach Definition 3.18 (ii) und 3.6 ist $\\sum_{k=n}^{m+1} a_k = \\sum_{k=1}^{m-n+2} a_{k+n-1} = \\sum_{k=1}^{m-n+1} a_{k+n-1} + a_{m+1} = \\sum_{k=n}^{m} a_k + a_{m+1}$.",
+          "grund": "Die rekursive Definition spaltet den letzten Summanden ab; danach steht wieder eine Summe von $n$ bis $m$ da.",
+          "stuetzt": [
+            "def-summe"
+          ]
+        },
+        {
+          "frage": "In welcher Reihenfolge benutzt du Distributivgesetz und IV?",
+          "wahl": [
+            {
+              "md": "Erst $r(x + y) = rx + ry$ mit zwei Summanden, dann die IV",
+              "richtig": true
+            },
+            {
+              "md": "Erst die IV auf $r \\sum_{k=n}^{m+1} a_k$, dann nichts mehr",
+              "warum": "Die IV spricht über Summen bis $m$, nicht bis $m + 1$. Sie auf die ganze Summe anzuwenden setzt voraus, was zu zeigen ist."
+            },
+            {
+              "md": "Das Distributivgesetz gleich für alle $m - n + 2$ Summanden",
+              "warum": "In $\\R$ gilt es als Axiom nur für zwei Summanden. Für viele Summanden ist es genau die Behauptung."
+            }
+          ],
+          "zeile": "Also $r \\sum_{k=n}^{m+1} a_k = r\\Bigl(\\sum_{k=n}^{m} a_k + a_{m+1}\\Bigr) = r \\sum_{k=n}^{m} a_k + r\\,a_{m+1} = \\sum_{k=n}^{m} r\\,a_k + r\\,a_{m+1}$.",
+          "grund": "Distributivgesetz mit $x = \\sum_{k=n}^{m} a_k$ und $y = a_{m+1}$, danach die IV für dieselben $r, a_n, \\dots, a_m$.",
+          "stuetzt": [
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Wie schließt du die Kette?",
+          "wahl": [
+            {
+              "md": "Dieselbe Zerlegung rückwärts für $b_k := r\\,a_k$",
+              "richtig": true
+            },
+            {
+              "md": "Gar nicht, rechts steht ja schon eine Summe",
+              "warum": "Rechts steht $\\sum_{k=n}^{m} r\\,a_k + r\\,a_{m+1}$. Dass das $\\sum_{k=n}^{m+1} r\\,a_k$ ist, folgt erst aus der Definition, angewandt auf die Zahlen $r\\,a_k$."
+            },
+            {
+              "md": "Rückwärts mit dem Distributivgesetz zu $r \\sum_{k=n}^{m+1} a_k$",
+              "warum": "Das führt zur linken Seite zurück, mit der die Kette begann. Gesucht ist die rechte Seite $\\sum_{k=n}^{m+1} r\\,a_k$."
+            }
+          ],
+          "zeile": "Mit $b_k := r\\,a_k$ gilt wie in Zeile 3: $\\sum_{k=n}^{m} b_k + b_{m+1} = \\sum_{k=n}^{m+1} b_k$. Damit gilt $A(m+1)$, und nach Satz 3.20 gilt $A(m)$ für alle ganzen $m \\ge n$. Da $n$ beliebig war, folgt die Behauptung.",
+          "grund": "Die Zerlegung aus Zeile 3 gilt für jede Wahl der Summanden, also auch für $b_k = r\\,a_k$.",
+          "stuetzt": [
+            "def-summe",
+            "s-induktion-n0"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$n$ ist fest, induziert wird nach $m$ ab $m = n$ mit Satz 3.20; $A(m)$ gilt für alle $r$ und alle $a_k$.",
+          "Der Anfang $m = n$ benutzt Definition 3.18 (ii): beide Seiten sind $r\\,a_n$.",
+          "Im Schritt ist der letzte Summand $a_{m+1}$ nach der Definition abgespalten.",
+          "Das Distributivgesetz für zwei Summanden kommt vor der IV.",
+          "Die rechte Seite ist mit $b_k = r\\,a_k$ wieder zu einer Summe bis $m + 1$ zusammengefasst."
+        ]
+      }
     },
     {
       "id": "summary",
       "type": "summary",
+      "teil": "blatt",
       "md": "Das Wichtigste:",
       "points": [
-        "$\\N$ ist die kleinste induktive Menge. Daraus folgt das Induktionsprinzip.",
-        "Ein Induktionsbeweis braucht beides: Anfang und Schritt.",
-        "Im Schritt: Fall $n + 1$ auf Fall $n$ zurückführen und die Induktionsvoraussetzung genau einmal sichtbar einsetzen.",
+        "$\\N$ ist die kleinste induktive Teilmenge von $\\R$; daraus folgt das Induktionsprinzip (Satz 3.7).",
+        "Ein Induktionsbeweis braucht den Anfang und einen Schritt, der für jedes $n \\ge n_0$ gilt.",
+        "Im Schritt den Fall $n + 1$ auf den Fall $n$ zurückführen und die Induktionsvoraussetzung sichtbar einsetzen.",
         "Der Anfang darf bei jedem $n_0 \\in \\Z$ liegen (Satz 3.20).",
-        "Der Induktionsschritt muss ab dem Anfang ausnahmslos funktionieren.",
-        "Rekursionen zählen: Fallunterscheidung nach dem letzten Element.",
-        "Induktion: Anfang $A(n_0)$, Schritt $A(n) \\Rightarrow A(n + 1)$."
+        "Summen und Produkte sind rekursiv definiert; im Schritt spaltet man den letzten Summanden ab.",
+        "Anzahlen zählt man rekursiv über eine Fallunterscheidung nach dem letzten Element."
       ]
     }
   ]

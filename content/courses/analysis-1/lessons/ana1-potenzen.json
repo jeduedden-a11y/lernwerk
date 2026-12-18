@@ -1,0 +1,956 @@
+{
+  "id": "ana1-potenzen",
+  "title": "Potenzen mit ganzen Exponenten",
+  "subtitle": "Rechenregeln für negative Exponenten sauber begründen",
+  "source": "Skript Jarohs, Kapitel 3 (Definition 3.6, Definition 3.18, Satz 3.23); Übungsblatt 2, Aufgaben 1 und 2",
+  "vault": [
+    {
+      "path": "02 Wiki/Mathematik/01 Formelsammlung/Potenzgesetze.md",
+      "title": "Potenzgesetze"
+    }
+  ],
+  "teile": {
+    "film": "Exponenten als Schritte",
+    "begriff": "Negativer Exponent heißt Kehrwert",
+    "satz": "Drei Potenzregeln",
+    "typen": "Induktion über den Exponenten",
+    "blatt": {
+      "titel": "Übungsblatt 2",
+      "md": "Testaufgaben 1 und 2; Aufgabe 2 (i) und (ii) sind Aufgabe 1 (i) und (ii)"
+    }
+  },
+  "steps": [
+    {
+      "id": "film",
+      "type": "anim",
+      "teil": "film",
+      "md": "Jeder Punkt ist eine Potenz $a^k$ für $k = -3, \\dots, 3$. Waagerecht steht der Exponent, senkrecht der Wert.",
+      "widget": "plot",
+      "params": {
+        "x": [
+          -3.5,
+          3.5
+        ],
+        "y": [
+          0,
+          8.5
+        ],
+        "vars": [
+          {
+            "name": "a",
+            "min": 0.5,
+            "max": 2,
+            "value": 2,
+            "hidden": true
+          }
+        ],
+        "hlines": [
+          {
+            "y": 1
+          }
+        ],
+        "points": [
+          {
+            "x": -3,
+            "y": "a^(-3)",
+            "label": "a⁻³",
+            "color": "accent"
+          },
+          {
+            "x": -2,
+            "y": "a^(-2)",
+            "label": "a⁻²",
+            "color": "accent"
+          },
+          {
+            "x": -1,
+            "y": "a^(-1)",
+            "label": "a⁻¹",
+            "color": "accent"
+          },
+          {
+            "x": 0,
+            "y": "a^(0)",
+            "label": "a⁰",
+            "color": "accent"
+          },
+          {
+            "x": 1,
+            "y": "a^(1)",
+            "label": "a¹",
+            "color": "accent"
+          },
+          {
+            "x": 2,
+            "y": "a^(2)",
+            "label": "a²",
+            "color": "accent"
+          },
+          {
+            "x": 3,
+            "y": "a^(3)",
+            "label": "a³",
+            "color": "accent"
+          }
+        ],
+        "readout": "$a = {a|2}$",
+        "aria": "Potenzen von a für die Exponenten minus drei bis drei"
+      },
+      "timeline": [
+        {
+          "caption": "Mit $a = 2$ liegen die Werte zwischen $\\tfrac18$ und $8$. Ein Schritt nach rechts heißt »mal $a$«, ein Schritt nach links »durch $a$«.",
+          "set": {
+            "a": 2
+          }
+        },
+        {
+          "caption": "Von $a^1 = a$ einmal nach links ergibt $a^0 = 1$. Weiter links teilt man $k$-mal durch $a$: $a^{-k} = (\\tfrac1a)^k$."
+        },
+        {
+          "caption": "Erst $m$ Schritte, dann $n$ Schritte sind zusammen $m + n$ Schritte: $a^m a^n = a^{m+n}$, auch wenn ein Exponent negativ ist.",
+          "hold": 6000
+        },
+        {
+          "caption": "Mit $a = 1{,}5$ wachsen die Werte langsamer. Bei $k = 0$ bleibt der Wert $1$, egal welches $a$.",
+          "to": {
+            "a": 1.5
+          },
+          "dur": 1400
+        },
+        {
+          "caption": "Mit $a = \\tfrac12$ spiegelt sich das Bild an der senkrechten Achse: $(\\tfrac12)^k = 2^{-k}$.",
+          "to": {
+            "a": 0.5
+          },
+          "dur": 1600
+        }
+      ]
+    },
+    {
+      "id": "intuition",
+      "type": "text",
+      "teil": "begriff",
+      "md": "Eine Potenz $a^n$ mit $n \\in \\N$ ist wiederholtes Multiplizieren: $n$-mal der Faktor $a$. Ein negativer Exponent dreht das um: $a^{-n}$ heißt $n$-mal durch $a$ teilen, also $(\\tfrac1a)^n$. Teilen darf man nur durch $a \\ne 0$, deshalb gibt es negative Exponenten nur für $a \\ne 0$."
+    },
+    {
+      "id": "definition",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Potenzen mit ganzen Exponenten (Definition 3.6 (iii), Definition 3.18 (i))\n> Für $x \\in \\R$ ist $x^0 := 1$, $x^1 := x$ und $x^n := x^{n-1} \\cdot x$ für $n \\in \\N$, $n > 1$. Damit gilt $x^{n+1} = x^n \\cdot x$ für jedes $n \\in \\N_0$.\n> Für $x \\ne 0$ und ganze $n < 0$ ist $x^n := \\bigl(\\tfrac1x\\bigr)^{-n}$; der Exponent $-n$ ist dann natürlich.\n\n> [!beispiel] Beispiel\n> $2^{-3} = \\bigl(\\tfrac12\\bigr)^3 = \\tfrac18$.\n\n> [!beispiel] Nichtbeispiel\n> $0^{-1}$ ist nicht definiert: Die Definition verlangte $\\bigl(\\tfrac10\\bigr)^1$, und $\\tfrac10$ gibt es nicht.\n\n> [!warning] $0^0$\n> Im Skript ist $x^0 = 1$ für **jedes** $x \\in \\R$, also auch $0^0 = 1$. Die Schulnotiz »Potenzgesetze« nennt $a^0 = 1$ nur für $a \\ne 0$; in der Vorlesung gilt die Festlegung des Skripts."
+    },
+    {
+      "id": "notiz",
+      "type": "note",
+      "title": "Potenzgesetze",
+      "path": "02 Wiki/Mathematik/01 Formelsammlung/Potenzgesetze.md",
+      "review": false,
+      "sections": [
+        {
+          "title": "Die Grundgesetze",
+          "blocks": [
+            {
+              "md": "| Regel | Formel |\n|-------|--------|\n| Produktregel | $a^m \\cdot a^n = a^{m+n}$ |\n| Quotientenregel | $\\dfrac{a^m}{a^n} = a^{m-n}$ |\n| Potenz einer Potenz | $(a^m)^n = a^{mn}$ |\n| Potenz eines Produkts | $(ab)^n = a^n b^n$ |\n| Nullter Exponent | $a^0 = 1,\\quad a\\neq 0$ |\n| Negativer Exponent | $a^{-n} = \\dfrac{1}{a^n}$ |"
+            }
+          ]
+        },
+        {
+          "title": "Bedeutung",
+          "blocks": [
+            {
+              "md": "Grundlage der **Exponentialfunktionen (Grundlagen)** und über die Umkehrung der **Logarithmusgesetze**."
+            }
+          ]
+        }
+      ],
+      "teil": "begriff",
+      "check": {
+        "type": "choice",
+        "md": "Was ist $\\left(a^{2/3}\\right)^{3/4} \\cdot a^{-1/2}$ für $a > 0$?",
+        "options": [
+          {
+            "md": "$1$",
+            "correct": true
+          },
+          {
+            "md": "$a^{11/12}$",
+            "why": "Hier sind alle drei Exponenten addiert. Bei einer Potenz einer Potenz werden die Exponenten multipliziert: $\\tfrac23 \\cdot \\tfrac34 = \\tfrac12$."
+          },
+          {
+            "md": "$a^{-1}$",
+            "why": "Vorzeichenfehler: $a^{1/2} \\cdot a^{-1/2} = a^{1/2 - 1/2}$, nicht $a^{-1/2 - 1/2}$."
+          },
+          {
+            "md": "$a^{1/4}$",
+            "why": "Hier ist $\\tfrac12 \\cdot \\tfrac12$ gerechnet. Beim Produkt gleicher Basis werden die Exponenten addiert, nicht multipliziert."
+          }
+        ],
+        "explain": "$\\left(a^{2/3}\\right)^{3/4} = a^{1/2}$, dann $a^{1/2} \\cdot a^{-1/2} = a^0 = 1$. Für $a > 0$ gelten die Gesetze mit rationalen Exponenten ohne Einschränkung."
+      }
+    },
+    {
+      "id": "definiert",
+      "type": "multi",
+      "teil": "begriff",
+      "md": "Welche Ausdrücke sind nach Definition 3.6 und 3.18 definiert?",
+      "options": [
+        {
+          "md": "$0^0$",
+          "correct": true,
+          "why": "Definition 3.6 setzt $x^0 = 1$ für jedes $x$, also $0^0 = 1$."
+        },
+        {
+          "md": "$(-3)^{-1}$",
+          "correct": true,
+          "why": "$-3 \\ne 0$, also $(-3)^{-1} = \\bigl(-\\tfrac13\\bigr)^1 = -\\tfrac13$."
+        },
+        {
+          "md": "$\\bigl(\\tfrac12\\bigr)^{-4}$",
+          "correct": true,
+          "why": "Die Basis ist $\\ne 0$: $\\bigl(\\tfrac12\\bigr)^{-4} = 2^4 = 16$."
+        },
+        {
+          "md": "$0^{-2}$",
+          "why": "Ein negativer Exponent verlangt die Basis $\\tfrac10$, und die existiert nicht."
+        }
+      ],
+      "explain": "Exponenten aus $\\N_0$ sind für jede Basis erklärt, auch für $0$. Negative Exponenten nur für eine Basis $\\ne 0$; das Vorzeichen der Basis spielt keine Rolle."
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 3.23 (Potenzregeln)\n> Für $a, b \\in \\R \\setminus \\set{0}$ und $n, m \\in \\Z$ gilt\n> 1. $a^n a^m = a^{n+m}$,\n> 2. $a^n b^n = (ab)^n$,\n> 3. $(a^n)^m = a^{nm}$.\n\nDie Bedingung $a, b \\ne 0$ ist nur wegen negativer Exponenten nötig: Für $a = 0$ und $m = -1$ ist schon $0^{-1}$ nicht erklärt. Das Skript beweist den Satz nicht, es empfiehlt ihn zur Übung; die Beweise sind Blatt 2, Aufgaben 1 und 2 (Teil 6)."
+    },
+    {
+      "id": "null-basis",
+      "type": "truefalse",
+      "teil": "satz",
+      "md": "Für $a = 0$ gilt $a^m a^n = a^{m+n}$ für alle $m, n \\in \\N_0$.",
+      "answer": true,
+      "whyNot": "Die Regel scheitert für $a = 0$ nur an negativen Exponenten. Mit Exponenten aus $\\N_0$ geht alles gut, auch dank $0^0 = 1$.",
+      "explain": "Wahr. Für $m = n = 0$ sind beide Seiten $0^0 \\cdot 0^0 = 1 = 0^0$. Ist $m + n \\ge 1$, so ist einer der Exponenten $\\ge 1$; dann ist links ein Faktor $0$, und rechts ist $0^{m+n} = 0$, weil $0^k = 0^{k-1} \\cdot 0 = 0$ für $k \\ge 1$."
+    },
+    {
+      "id": "potenz",
+      "type": "choice",
+      "teil": "typen",
+      "label": "Potenzregel per Induktion",
+      "md": "Zeige $a^m \\cdot a^n = a^{m+n}$ für $m, n \\in \\N$. Wie gehst du vor?",
+      "options": [
+        {
+          "md": "$m$ festhalten, Induktion nach $n$",
+          "correct": true
+        },
+        {
+          "md": "Induktion nach $m$ und $n$ gleichzeitig mit $m = n$",
+          "why": "Das erfasst nur die Diagonale $a^n a^n = a^{2n}$. Paare mit $m \\ne n$ bleiben offen."
+        },
+        {
+          "md": "Logarithmieren beider Seiten",
+          "why": "Der Logarithmus setzt $a > 0$ voraus, und seine Rechenregeln werden erst mit diesen Potenzregeln bewiesen."
+        },
+        {
+          "md": "Direkt aus $a^m = e^{m \\ln a}$",
+          "why": "Das setzt $a > 0$ und die Exponentialfunktion voraus, die erst viel später kommt. Die Regel gilt aber auch für $a \\le 0$."
+        },
+        {
+          "md": "Induktion nach $a$",
+          "why": "$a$ ist eine beliebige reelle Zahl. Induktion läuft über natürliche Zahlen."
+        }
+      ],
+      "explain": "Halte $m$ fest und führe Induktion nach $n$.\n\n**IA**, $n = 1$: $a^m \\cdot a^1 = a^m \\cdot a = a^{m+1}$ nach der rekursiven Definition $a^{k+1} := a^k \\cdot a$ (Def. 3.6).\n\n**IS**: $a^m \\cdot a^{n+1} = a^m \\cdot (a^n \\cdot a) = (a^m \\cdot a^n) \\cdot a \\overset{\\text{IV}}{=} a^{m+n} \\cdot a = a^{m+n+1}$.\n\nBenutzt werden nur Assoziativität und die Definition der Potenz. Für ganze Exponenten kommen die Fälle mit negativen Zahlen über $a^{-n} := (\\tfrac1a)^n$ dazu."
+    },
+    {
+      "id": "ana1-t-potenz",
+      "type": "gang",
+      "teil": "typen",
+      "label": "Potenzregel per Induktion",
+      "titel": "Exponenten addieren",
+      "md": "Zeige $a^m a^n = a^{m+n}$ für $a \\in \\R$ und $m, n \\in \\N_0$. Die Blattaufgaben bauen auf diesem Fall auf.",
+      "haben": [
+        "$a \\in \\R$, $m, n \\in \\N_0$",
+        "Definition 3.6: $a^0 = 1$ und $a^{k+1} = a^k \\cdot a$ für $k \\in \\N_0$"
+      ],
+      "wollen": {
+        "md": "$a^m a^n = a^{m+n}$ für alle $m, n \\in \\N_0$"
+      },
+      "zuege": [
+        {
+          "frage": "Zwei Exponenten sind frei. Wie führst du die Induktion?",
+          "wahl": [
+            {
+              "md": "$m$ fest, Induktion nach $n$ ab $n = 0$",
+              "richtig": true
+            },
+            {
+              "md": "Induktion, die im Schritt $m$ und $n$ zugleich erhöht",
+              "warum": "Vom Anfang $(0, 0)$ aus erreicht man so nur die Paare $(k, k)$. Etwa $a^2 a^0$ bliebe unbewiesen."
+            },
+            {
+              "md": "$m$ fest, Induktion nach $n$ ab $n = 1$",
+              "warum": "Die Behauptung umfasst auch $n = 0$. Ab $n = 1$ bliebe $a^m a^0 = a^m$ unbewiesen."
+            }
+          ],
+          "zeile": "Sei $m \\in \\N_0$ fest. Für $n \\in \\N_0$ sei $A(n)$: $a^m a^n = a^{m+n}$. Wir zeigen $A(n)$ für alle $n \\ge 0$ mit Satz 3.20.",
+          "grund": "Ein Exponent bleibt fest, über den anderen läuft die Induktion; da $m$ beliebig war, sind am Ende alle Paare erfasst.",
+          "stuetzt": [
+            "s-induktion-n0"
+          ]
+        },
+        {
+          "frage": "Was ist im Anfang $n = 0$ zu prüfen?",
+          "wahl": [
+            {
+              "md": "$a^m a^0 = a^m \\cdot 1 = a^{m+0}$ für jedes $a$",
+              "richtig": true
+            },
+            {
+              "md": "$a^0 a^0 = 1 = a^0$; das genügt als Anfang",
+              "warum": "$m$ ist fest, aber beliebig. Der Anfang muss für dieses $m$ gelten, nicht nur für $m = 0$."
+            },
+            {
+              "md": "$a^m a^0 = a^m$, aber nur für $a \\ne 0$",
+              "warum": "Im Skript ist $x^0 = 1$ für jedes $x$, auch $0^0 = 1$. Eine Einschränkung auf $a \\ne 0$ ist hier unnötig."
+            }
+          ],
+          "zeile": "IA, $n = 0$: $a^m a^0 = a^m \\cdot 1 = a^m = a^{m+0}$.",
+          "grund": "Definition 3.6: $a^0 = 1$, und $1$ ist neutral bezüglich der Multiplikation.",
+          "stuetzt": [
+            "def-potenz",
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "IV: $a^m a^n = a^{m+n}$ für ein $n \\in \\N_0$. Wie bringst du sie im Schritt ins Spiel?",
+          "wahl": [
+            {
+              "md": "$a^{n+1} = a^n \\cdot a$ einsetzen und umklammern",
+              "richtig": true
+            },
+            {
+              "md": "Erst $a^m a^{n+1} = a^{m+1} a^n$, dann die IV",
+              "warum": "Einen Faktor von einer Potenz zur anderen zu schieben ist schon eine Form der Behauptung. Die IV gilt für das feste $m$, nicht für $m + 1$."
+            },
+            {
+              "md": "Direkt $a^m a^{n+1} = a^{m+n+1}$ nach IV",
+              "warum": "Die IV spricht über den Exponenten $n$, nicht $n + 1$. Das hier ist $A(n+1)$ selbst, also das, was zu zeigen ist."
+            }
+          ],
+          "zeile": "IS: Nach Definition 3.6 ist $a^m a^{n+1} = a^m\\,(a^n \\cdot a) = (a^m a^n) \\cdot a$.",
+          "grund": "Rekursion der Potenz, dann Assoziativität: So steht $a^m a^n$ da, worüber die IV etwas sagt.",
+          "stuetzt": [
+            "def-potenz",
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Wie endet die Kette?",
+          "wahl": [
+            {
+              "md": "$(a^m a^n)\\,a = a^{m+n}\\,a = a^{m+n+1}$",
+              "richtig": true
+            },
+            {
+              "md": "$(a^m a^n)\\,a = a^{mn}\\,a = a^{mn+1}$",
+              "warum": "Beim Produkt addieren sich die Exponenten, sie multiplizieren sich nicht. Für $a = 2$, $m = 2$, $n = 1$: links $16$, rechts $8$."
+            },
+            {
+              "md": "$a^{m+n}\\,a = a^{m+n+1}$ verlangt noch eine Induktion",
+              "warum": "Das ist die Rekursion aus Definition 3.6 mit $k = m + n$: $a^{k+1} = a^k \\cdot a$. Mehr braucht es nicht."
+            }
+          ],
+          "zeile": "$= a^{m+n} \\cdot a = a^{(m+n)+1} = a^{m+(n+1)}$. Also gilt $A(n+1)$, und nach Satz 3.20 gilt $A(n)$ für alle $n \\in \\N_0$. Da $m$ beliebig war, folgt die Behauptung.",
+          "grund": "IV, dann Definition 3.6 mit dem Exponenten $m + n$.",
+          "stuetzt": [
+            "def-potenz",
+            "s-induktion-n0"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$m$ ist fest, die Induktion läuft über $n$ ab $n = 0$.",
+          "Der Anfang benutzt $a^0 = 1$.",
+          "Im Schritt steht $a^{n+1} = a^n \\cdot a$ und die Assoziativität, bevor die IV eingesetzt wird.",
+          "Die Kette endet bei $a^{m+(n+1)}$ mit Verweis auf die Definition."
+        ]
+      }
+    },
+    {
+      "id": "werte",
+      "type": "cloze",
+      "teil": "typen",
+      "label": "Potenzen auswerten",
+      "md": "Werte aus.\n\n$2^{-3} \\cdot 2^5 =$ {{0}} $\\qquad \\bigl(\\tfrac12\\bigr)^{-3} =$ {{1}} $\\qquad \\bigl(3^{-2}\\bigr)^{-1} =$ {{2}}",
+      "blanks": [
+        {
+          "accept": [
+            4
+          ],
+          "numeric": true
+        },
+        {
+          "accept": [
+            8
+          ],
+          "numeric": true
+        },
+        {
+          "accept": [
+            9
+          ],
+          "numeric": true
+        }
+      ],
+      "hint": "Ein negativer Exponent heißt Kehrwert der Basis: $x^{-n} = \\bigl(\\tfrac1x\\bigr)^n$.",
+      "explain": "$2^{-3} \\cdot 2^5 = 2^{-3+5} = 2^2 = 4$ (Regel 1). $\\bigl(\\tfrac12\\bigr)^{-3} = 2^3 = 8$, weil der Kehrwert von $\\tfrac12$ gleich $2$ ist. $\\bigl(3^{-2}\\bigr)^{-1} = 3^{(-2)(-1)} = 3^2 = 9$ (Regel 3)."
+    },
+    {
+      "id": "ana1-b02-1a",
+      "type": "gang",
+      "teil": "blatt",
+      "knoten": "b2-1",
+      "label": "Blatt 2 · Aufgabe 1 (i)",
+      "titel": "Exponenten addieren auf ℤ",
+      "md": "Für $a \\ne 0$ und $m, n \\in \\Z$ gilt $a^m a^n = a^{m+n}$. Die Aufgabe nennt $a \\in \\R$; negative Exponenten verlangen aber $a \\ne 0$. Mit $m, n \\ge 0$ gilt die Regel auch für $a = 0$ (Typ »Potenzregel per Induktion«).",
+      "haben": [
+        "$a \\ne 0$, $m, n \\in \\Z$",
+        "Für Exponenten aus $\\N_0$ und jede Basis gilt die Regel schon (Typ »Potenzregel per Induktion«)",
+        "Definition 3.18 (i): $x^k = \\bigl(\\tfrac1x\\bigr)^{-k}$ für $x \\ne 0$, $k < 0$"
+      ],
+      "wollen": {
+        "md": "$a^m a^n = a^{m+n}$ für alle $m, n \\in \\Z$"
+      },
+      "zuege": [
+        {
+          "frage": "Wie gliederst du den Beweis?",
+          "wahl": [
+            {
+              "md": "Nach den Vorzeichen: beide $\\ge 0$, beide $< 0$, gemischt",
+              "richtig": true
+            },
+            {
+              "md": "Induktion nach $n$ über ganz $\\Z$",
+              "warum": "Satz 3.20 läuft nur aufwärts ab einem Startwert. Negative $n$ unterhalb des Startwerts erreicht er nie."
+            },
+            {
+              "md": "Beide $\\ge 0$ und beide $< 0$; Gemischtes folgt daraus",
+              "warum": "Der gemischte Fall, etwa $a^3 a^{-5}$, folgt aus keinem der beiden. Er ist der eigentliche Kern der Aufgabe."
+            }
+          ],
+          "zeile": "Wir unterscheiden nach den Vorzeichen von $m$ und $n$. Für $m, n \\ge 0$ ist die Regel der Typ »Potenzregel per Induktion«.",
+          "grund": "Definition 3.18 behandelt negative Exponenten anders als nichtnegative; jede Vorzeichenkombination braucht ihren Weg.",
+          "stuetzt": [
+            "def-potenz",
+            "s-induktion-n0"
+          ]
+        },
+        {
+          "frage": "Wie behandelst du $m, n < 0$?",
+          "wahl": [
+            {
+              "md": "Über die Basis $\\tfrac1a$ mit den Exponenten $-m, -n \\in \\N$",
+              "richtig": true
+            },
+            {
+              "md": "Über $a^m a^n = \\bigl(\\tfrac1a\\bigr)^{m} \\bigl(\\tfrac1a\\bigr)^{n}$",
+              "warum": "Definition 3.18 dreht auch das Vorzeichen des Exponenten: $a^m = \\bigl(\\tfrac1a\\bigr)^{-m}$. Mit $m < 0$ stünde wieder ein negativer Exponent da."
+            },
+            {
+              "md": "Über eine Induktion abwärts von $n$ auf $n - 1$",
+              "warum": "Satz 3.20 läuft nur aufwärts. Über die Basis $\\tfrac1a$ braucht man gar keine neue Induktion."
+            }
+          ],
+          "zeile": "Fall $m, n < 0$: Dann $-m, -n \\in \\N$ und $m + n < 0$, also $a^m a^n = \\bigl(\\tfrac1a\\bigr)^{-m} \\bigl(\\tfrac1a\\bigr)^{-n} = \\bigl(\\tfrac1a\\bigr)^{-m-n} = a^{m+n}$.",
+          "grund": "Definition 3.18 (i) zweimal, dazwischen der Fall $\\N_0$ mit der Basis $\\tfrac1a$.",
+          "stuetzt": [
+            "def-potenz"
+          ]
+        },
+        {
+          "frage": "Welche Hilfsaussage brauchst du für die gemischten Fälle?",
+          "wahl": [
+            {
+              "md": "$a^k \\bigl(\\tfrac1a\\bigr)^k = 1$ für $k \\in \\N_0$",
+              "richtig": true
+            },
+            {
+              "md": "$a^{-k} = -a^k$ für $k \\in \\N_0$",
+              "warum": "Ein negativer Exponent heißt Kehrwert, nicht Gegenzahl: $2^{-1} = \\tfrac12$, aber $-2^1 = -2$."
+            },
+            {
+              "md": "$a^k + \\bigl(\\tfrac1a\\bigr)^k = 1$ für $k \\in \\N_0$",
+              "warum": "Schon für $k = 1$, $a = 2$ falsch: $2 + \\tfrac12 \\ne 1$. Gebraucht wird das Produkt."
+            }
+          ],
+          "zeile": "Hilfsaussage: $a^k \\bigl(\\tfrac1a\\bigr)^k = 1$ für $k \\in \\N_0$. Für $k = 0$ ist $1 \\cdot 1 = 1$, und $a^{k+1} \\bigl(\\tfrac1a\\bigr)^{k+1} = a^k \\bigl(\\tfrac1a\\bigr)^k \\cdot a \\cdot \\tfrac1a = 1$.",
+          "grund": "Induktion nach $k$; im Schritt Kommutativität und Assoziativität, dann IV und $a \\cdot \\tfrac1a = 1$.",
+          "stuetzt": [
+            "s-induktion-n0",
+            "def-potenz",
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Fall $m \\ge 0 > n$: Wonach unterscheidest du weiter?",
+          "wahl": [
+            {
+              "md": "Nach dem Vorzeichen von $m + n$",
+              "richtig": true
+            },
+            {
+              "md": "Gar nicht: $a^m a^n = a^m \\bigl(\\tfrac1a\\bigr)^{-n}$, und das ist $a^{m+n}$",
+              "warum": "Welche Definition für $a^{m+n}$ gilt, hängt vom Vorzeichen von $m + n$ ab. Ohne diese Unterscheidung bleibt der letzte Schritt unbegründet."
+            },
+            {
+              "md": "Nach dem Vorzeichen der Basis $a$",
+              "warum": "Das Vorzeichen von $a$ spielt keine Rolle; es genügt $a \\ne 0$. Die Definition verzweigt nach dem Exponenten."
+            }
+          ],
+          "zeile": "Fall $m \\ge 0 > n$: Es ist $a^n = \\bigl(\\tfrac1a\\bigr)^{-n}$ mit $-n \\in \\N$. Wir unterscheiden $m + n \\ge 0$ und $m + n < 0$.",
+          "grund": "Je nach Vorzeichen von $m + n$ ist $a^{m+n}$ eine gewöhnliche Potenz von $a$ oder eine von $\\tfrac1a$.",
+          "stuetzt": [
+            "def-potenz"
+          ]
+        },
+        {
+          "frage": "Wie zerlegst du im Fall $m + n \\ge 0$?",
+          "wahl": [
+            {
+              "md": "$a^m = a^{m+n} a^{-n}$, beide Exponenten in $\\N_0$",
+              "richtig": true
+            },
+            {
+              "md": "$a^{m+n} = a^m a^n$ nach dem Fall $\\N_0$",
+              "warum": "$n$ ist negativ, der Fall $\\N_0$ greift nicht. Und $a^m a^n = a^{m+n}$ ist gerade zu zeigen."
+            },
+            {
+              "md": "$a^m = a^{m+n} a^{n}$, beide Exponenten in $\\N_0$",
+              "warum": "Die Exponenten ergeben $m + 2n$, nicht $m$. Und $n$ ist negativ, liegt also nicht in $\\N_0$."
+            }
+          ],
+          "zeile": "Ist $m + n \\ge 0$, so ist $a^m = a^{(m+n)+(-n)} = a^{m+n} a^{-n}$ (Fall $\\N_0$), also $a^m a^n = a^{m+n}\\, a^{-n} \\bigl(\\tfrac1a\\bigr)^{-n} = a^{m+n}$ nach der Hilfsaussage mit $k = -n$.",
+          "grund": "$m + n$ und $-n$ liegen in $\\N_0$; danach hebt die Hilfsaussage $a^{-n}$ gegen $\\bigl(\\tfrac1a\\bigr)^{-n}$ weg.",
+          "stuetzt": [
+            "def-potenz",
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Und im Fall $m + n < 0$?",
+          "wahl": [
+            {
+              "md": "$\\bigl(\\tfrac1a\\bigr)^{-n} = \\bigl(\\tfrac1a\\bigr)^{m} \\bigl(\\tfrac1a\\bigr)^{-(m+n)}$ zerlegen",
+              "richtig": true
+            },
+            {
+              "md": "Wie eben $a^m = a^{m+n} a^{-n}$ zerlegen",
+              "warum": "Jetzt ist $m + n < 0$; der Fall $\\N_0$ deckt diese Zerlegung nicht, sie wäre schon ein gemischter Fall der Behauptung."
+            },
+            {
+              "md": "$\\bigl(\\tfrac1a\\bigr)^{-n} = \\bigl(\\tfrac1a\\bigr)^{m} \\bigl(\\tfrac1a\\bigr)^{m+n}$ zerlegen",
+              "warum": "Die Exponenten ergeben $2m + n$, nicht $-n$. Richtig ist $-n = m + (-(m+n))$."
+            }
+          ],
+          "zeile": "Ist $m + n < 0$, so ist $-n = m + (-(m+n))$ mit $m, -(m+n) \\in \\N_0$, also $\\bigl(\\tfrac1a\\bigr)^{-n} = \\bigl(\\tfrac1a\\bigr)^{m} \\bigl(\\tfrac1a\\bigr)^{-(m+n)}$ und $a^m a^n = a^m \\bigl(\\tfrac1a\\bigr)^{m} \\bigl(\\tfrac1a\\bigr)^{-(m+n)} = \\bigl(\\tfrac1a\\bigr)^{-(m+n)} = a^{m+n}$.",
+          "grund": "Fall $\\N_0$ mit der Basis $\\tfrac1a$, dann die Hilfsaussage mit $k = m$ und Definition 3.18 (i) für $m + n < 0$.",
+          "stuetzt": [
+            "def-potenz",
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Was bleibt für $m < 0 \\le n$?",
+          "wahl": [
+            {
+              "md": "Der Fall eben mit vertauschten Rollen von $m$ und $n$",
+              "richtig": true
+            },
+            {
+              "md": "Ein eigener Beweis, weil die Rollen nicht symmetrisch sind",
+              "warum": "Die Behauptung ist symmetrisch: $a^m a^n = a^n a^m$ und $m + n = n + m$. Vertauschen genügt."
+            },
+            {
+              "md": "Nichts, dieser Fall kann nicht eintreten",
+              "warum": "Er tritt ein, etwa für $m = -1$, $n = 2$. Er ist nur schon erledigt, durch Vertauschen."
+            }
+          ],
+          "zeile": "Fall $m < 0 \\le n$: Wegen $a^m a^n = a^n a^m$ und $m + n = n + m$ ist das der vorige Fall mit vertauschten Rollen. Damit gilt $a^m a^n = a^{m+n}$ für alle $m, n \\in \\Z$.",
+          "grund": "Kommutativität von Multiplikation und Addition.",
+          "stuetzt": [
+            "ax-koerper"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Fälle nach Vorzeichen sind vollständig: beide $\\ge 0$, beide $< 0$, gemischt in beiden Reihenfolgen.",
+          "Der Fall $m, n < 0$ ist über die Basis $\\tfrac1a$ auf $\\N_0$ zurückgeführt.",
+          "Die Hilfsaussage $a^k \\bigl(\\tfrac1a\\bigr)^k = 1$ ist per Induktion bewiesen.",
+          "Der gemischte Fall unterscheidet nach dem Vorzeichen von $m + n$ und zerlegt jeweils nur in Exponenten aus $\\N_0$.",
+          "$a \\ne 0$ ist genannt, wo $\\tfrac1a$ auftritt."
+        ]
+      }
+    },
+    {
+      "id": "ana1-b02-1b",
+      "type": "gang",
+      "teil": "blatt",
+      "knoten": "b2-1",
+      "label": "Blatt 2 · Aufgabe 1 (ii)",
+      "titel": "Kehrwert im Exponenten",
+      "md": "Für $a \\ne 0$ und $m \\in \\Z$ gilt $a^m = \\bigl(\\tfrac1a\\bigr)^{-m}$.",
+      "haben": [
+        "$a \\ne 0$, $m \\in \\Z$",
+        "Definition 3.18 (i): $x^k = \\bigl(\\tfrac1x\\bigr)^{-k}$ für $x \\ne 0$, $k < 0$"
+      ],
+      "wollen": {
+        "md": "$a^m = \\bigl(\\tfrac1a\\bigr)^{-m}$ für alle $m \\in \\Z$"
+      },
+      "zuege": [
+        {
+          "frage": "Nach welcher Größe unterscheidest du Fälle?",
+          "wahl": [
+            {
+              "md": "Nach dem Vorzeichen von $m$: $m < 0$, $m = 0$, $m > 0$",
+              "richtig": true
+            },
+            {
+              "md": "Nur $m < 0$ zeigen; das ist die Definition",
+              "warum": "Die Behauptung gilt für alle $m \\in \\Z$. Für $m > 0$ sagt Definition 3.18 mit der Basis $a$ nichts."
+            },
+            {
+              "md": "Induktion nach $m$ ab $m = 0$",
+              "warum": "Damit wären nur $m \\ge 0$ erfasst; die negativen $m$ fehlen. Und für $m \\ge 0$ braucht es gar keine Induktion."
+            }
+          ],
+          "zeile": "Wir unterscheiden $m < 0$, $m = 0$ und $m > 0$.",
+          "grund": "Definition 3.18 greift nur bei negativem Exponenten; je nach Vorzeichen von $m$ ist der Exponent links oder rechts negativ.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Was gilt für $m < 0$?",
+          "wahl": [
+            {
+              "md": "Das ist Definition 3.18 (i) mit $x = a$, $k = m$",
+              "richtig": true
+            },
+            {
+              "md": "Das braucht eine Induktion nach $-m$",
+              "warum": "Für $m < 0$ steht die Gleichung wörtlich in Definition 3.18 (i). Es gibt nichts zu induzieren."
+            },
+            {
+              "md": "Rechts steht ein negativer Exponent, also undefiniert",
+              "warum": "Für $m < 0$ ist $-m > 0$; rechts steht eine gewöhnliche Potenz von $\\tfrac1a$."
+            }
+          ],
+          "zeile": "Fall $m < 0$: $a^m = \\bigl(\\tfrac1a\\bigr)^{-m}$ ist Definition 3.18 (i).",
+          "grund": "$a \\ne 0$ und $m < 0$: genau die Lage der Definition.",
+          "stuetzt": [
+            "def-potenz"
+          ]
+        },
+        {
+          "frage": "Was gilt für $m = 0$?",
+          "wahl": [
+            {
+              "md": "Beide Seiten sind $1$: $a^0 = 1 = \\bigl(\\tfrac1a\\bigr)^{0}$",
+              "richtig": true
+            },
+            {
+              "md": "Links $1$, rechts ist $\\bigl(\\tfrac1a\\bigr)^{-0}$ nicht erklärt",
+              "warum": "$-0 = 0$, und $\\bigl(\\tfrac1a\\bigr)^0 = 1$ nach Definition 3.6."
+            },
+            {
+              "md": "Links $a^0 = a$, rechts $\\bigl(\\tfrac1a\\bigr)^0 = \\tfrac1a$",
+              "warum": "Nach Definition 3.6 ist $x^0 = 1$ für jedes $x$, nicht $x$."
+            }
+          ],
+          "zeile": "Fall $m = 0$: $a^0 = 1 = \\bigl(\\tfrac1a\\bigr)^0 = \\bigl(\\tfrac1a\\bigr)^{-0}$.",
+          "grund": "Definition 3.6: $x^0 = 1$ für jedes $x$.",
+          "stuetzt": [
+            "def-potenz"
+          ]
+        },
+        {
+          "frage": "Wie zeigst du den Fall $m > 0$?",
+          "wahl": [
+            {
+              "md": "Definition 3.18 (i) mit der Basis $\\tfrac1a$ und dem Exponenten $-m$",
+              "richtig": true
+            },
+            {
+              "md": "Definition 3.18 (i) mit der Basis $a$ und dem Exponenten $m$",
+              "warum": "Für $m > 0$ ist der Exponent nicht negativ; die Definition greift dort nicht."
+            },
+            {
+              "md": "$\\bigl(\\tfrac1a\\bigr)^{-m} = \\tfrac{1}{a^{-m}}$ schreiben und kürzen",
+              "warum": "Diese Umformung ist nicht bewiesen, und $a^{-m}$ hat wieder einen negativen Exponenten. Das dreht sich im Kreis."
+            }
+          ],
+          "zeile": "Fall $m > 0$: Es ist $\\tfrac1a \\ne 0$ und $-m < 0$, also nach Definition 3.18 (i) $\\bigl(\\tfrac1a\\bigr)^{-m} = \\Bigl(\\tfrac{1}{1/a}\\Bigr)^{m} = a^m$, weil $\\tfrac{1}{1/a} = a$.",
+          "grund": "Die Definition gilt für jede Basis $x \\ne 0$, also auch für $x = \\tfrac1a$.",
+          "stuetzt": [
+            "def-potenz",
+            "ax-koerper"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Alle drei Fälle $m < 0$, $m = 0$, $m > 0$ sind behandelt.",
+          "Für $m < 0$ ist Definition 3.18 (i) zitiert.",
+          "Für $m = 0$ sind beide Seiten $1$.",
+          "Für $m > 0$ ist die Definition auf die Basis $\\tfrac1a \\ne 0$ angewandt, mit $\\tfrac{1}{1/a} = a$."
+        ]
+      }
+    },
+    {
+      "id": "ana1-b02-1c",
+      "type": "gang",
+      "teil": "blatt",
+      "knoten": "b2-1",
+      "label": "Blatt 2 · Aufgabe 1 (iii)",
+      "titel": "Produkt gleicher Potenzen",
+      "md": "Für $n \\in \\Z$ gilt $a^n b^n = (ab)^n$; für $n \\ge 0$ mit beliebigen $a, b \\in \\R$, für $n < 0$ mit $a, b \\ne 0$.",
+      "haben": [
+        "$a, b \\in \\R$, $n \\in \\Z$",
+        "Für $n < 0$ ist $a, b \\ne 0$"
+      ],
+      "wollen": {
+        "md": "$a^n b^n = (ab)^n$"
+      },
+      "zuege": [
+        {
+          "frage": "Für welche $n$ führst du Induktion, und wie erreichst du die übrigen?",
+          "wahl": [
+            {
+              "md": "Erst $n \\in \\N_0$ per Induktion, dann $n < 0$ über Kehrwerte",
+              "richtig": true
+            },
+            {
+              "md": "Für alle $n$ zugleich: die Faktoren umsortieren",
+              "warum": "Umsortieren geht für eine feste, endliche Zahl von Faktoren. Für beliebiges $n$ ist das »und so weiter« genau, was die Induktion ersetzt."
+            },
+            {
+              "md": "Induktion nach $n$ über ganz $\\Z$, Anfang bei $0$",
+              "warum": "Satz 3.20 erreicht nur $n \\ge 0$. Die negativen $n$ brauchen einen eigenen Weg."
+            }
+          ],
+          "zeile": "Fall $n \\ge 0$ per Induktion nach $n$ ab $0$ (Satz 3.20). IA: $a^0 b^0 = 1 \\cdot 1 = 1 = (ab)^0$.",
+          "grund": "Für $n \\ge 0$ ist jede Basis erlaubt; der Anfang folgt aus $x^0 = 1$.",
+          "stuetzt": [
+            "s-induktion-n0",
+            "def-potenz"
+          ]
+        },
+        {
+          "frage": "IV: $a^n b^n = (ab)^n$ für ein $n \\in \\N_0$. Wie läuft der Schritt?",
+          "wahl": [
+            {
+              "md": "Umsortieren zu $(a^n b^n)(ab)$, dann die IV",
+              "richtig": true
+            },
+            {
+              "md": "Umschreiben zu $(ab)^n \\cdot a$ und dann die IV",
+              "warum": "Ein Faktor $b$ fehlt: $a^{n+1} b^{n+1} = (a^n a)(b^n b)$. Für $n = 0$ ergäbe sich $a$ statt $ab$."
+            },
+            {
+              "md": "Gleich $(ab)^{n+1}$ setzen, nach der IV",
+              "warum": "Die IV spricht über $n$, nicht über $n + 1$. Das ist die zu zeigende Aussage."
+            }
+          ],
+          "zeile": "IS: $a^{n+1} b^{n+1} = (a^n a)(b^n b) = (a^n b^n)(ab) = (ab)^n (ab) = (ab)^{n+1}$. Nach Satz 3.20 gilt die Regel für alle $n \\in \\N_0$.",
+          "grund": "Definition 3.6, Kommutativität und Assoziativität, dann IV und wieder Definition 3.6.",
+          "stuetzt": [
+            "def-potenz",
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Wie führst du $n < 0$ auf den Fall $n \\ge 0$ zurück?",
+          "wahl": [
+            {
+              "md": "$a^n b^n = \\bigl(\\tfrac1a\\bigr)^{-n} \\bigl(\\tfrac1b\\bigr)^{-n} = \\bigl(\\tfrac1a \\cdot \\tfrac1b\\bigr)^{-n}$",
+              "richtig": true
+            },
+            {
+              "md": "$a^n b^n = (ab)^{-n}$, weil beide Exponenten negativ sind",
+              "warum": "Das Vorzeichen stimmt nicht: Für $n = -1$, $a = b = 2$ ist links $\\tfrac14$, rechts $4$."
+            },
+            {
+              "md": "Induktion abwärts: von $n$ auf $n - 1$",
+              "warum": "Satz 3.20 läuft nur aufwärts. Über die Kehrwerte braucht man keine neue Induktion."
+            }
+          ],
+          "zeile": "Fall $n < 0$: Mit $a, b \\ne 0$ und $-n \\in \\N$ ist $a^n b^n = \\bigl(\\tfrac1a\\bigr)^{-n} \\bigl(\\tfrac1b\\bigr)^{-n} = \\bigl(\\tfrac1a \\cdot \\tfrac1b\\bigr)^{-n}$ nach dem Fall $n \\ge 0$.",
+          "grund": "Definition 3.18 (i) für $a$ und $b$, dann der schon bewiesene Fall mit den Basen $\\tfrac1a$, $\\tfrac1b$ und dem Exponenten $-n$.",
+          "stuetzt": [
+            "def-potenz"
+          ]
+        },
+        {
+          "frage": "Wie schließt du den Fall $n < 0$ ab?",
+          "wahl": [
+            {
+              "md": "$\\tfrac1a \\cdot \\tfrac1b = \\tfrac{1}{ab}$ mit $ab \\ne 0$, dann Definition 3.18",
+              "richtig": true
+            },
+            {
+              "md": "$ab$ könnte $0$ sein, also bleibt der Fall offen",
+              "warum": "Aus $a \\ne 0$ und $b \\ne 0$ folgt $ab \\ne 0$: Ein Körper hat keine Nullteiler."
+            },
+            {
+              "md": "$\\bigl(\\tfrac{1}{ab}\\bigr)^{-n} = (ab)^{-n}$ nach Definition 3.18",
+              "warum": "Die Definition tauscht Basis und Vorzeichen zugleich: $\\bigl(\\tfrac{1}{ab}\\bigr)^{-n} = (ab)^n$. Für $ab = 2$, $n = -1$: $\\tfrac12$, nicht $2$."
+            }
+          ],
+          "zeile": "Da $ab \\ne 0$ und $\\tfrac1a \\cdot \\tfrac1b = \\tfrac{1}{ab}$, ist $\\bigl(\\tfrac1a \\cdot \\tfrac1b\\bigr)^{-n} = \\bigl(\\tfrac{1}{ab}\\bigr)^{-n} = (ab)^n$ nach Definition 3.18 (i).",
+          "grund": "Kehrwert eines Produkts ist das Produkt der Kehrwerte; für $n < 0$ ist dann $(ab)^n$ genau so definiert.",
+          "stuetzt": [
+            "def-potenz",
+            "ax-koerper"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Der Fall $n \\ge 0$ ist per Induktion mit Anfang $a^0 b^0 = 1 = (ab)^0$ bewiesen.",
+          "Im Schritt sind die Faktoren mit Kommutativität und Assoziativität zu $(a^n b^n)(ab)$ umgestellt.",
+          "Für $n < 0$ sind Definition 3.18 und der Fall $n \\ge 0$ mit $-n$ benutzt.",
+          "$ab \\ne 0$ und $\\tfrac1a \\cdot \\tfrac1b = \\tfrac{1}{ab}$ sind begründet."
+        ]
+      }
+    },
+    {
+      "id": "ana1-b02-2c",
+      "type": "gang",
+      "teil": "blatt",
+      "knoten": "b2-2",
+      "label": "Blatt 2 · Aufgabe 2 (iii)",
+      "titel": "Potenz einer Potenz",
+      "md": "Für $a \\ne 0$ und $m, n \\in \\Z$ gilt $(a^m)^n = a^{mn}$. Die Teile (i) und (ii) von Aufgabe 2 sind Aufgabe 1 (i) und (ii).",
+      "haben": [
+        "$a \\ne 0$, $m, n \\in \\Z$",
+        "Aufgabe 1 (i): $a^k a^l = a^{k+l}$ für alle $k, l \\in \\Z$"
+      ],
+      "wollen": {
+        "md": "$(a^m)^n = a^{mn}$"
+      },
+      "zuege": [
+        {
+          "frage": "Über welche Variable führst du die Induktion?",
+          "wahl": [
+            {
+              "md": "$m$ fest, Induktion nach $n \\ge 0$, dann $n < 0$",
+              "richtig": true
+            },
+            {
+              "md": "$m$ fest, eine Induktion nach $n$ über ganz $\\Z$",
+              "warum": "Satz 3.20 beginnt bei einem Startwert und läuft nur aufwärts. Die $n$ unterhalb des Startwerts erreicht er nie; $n < 0$ braucht einen eigenen Weg."
+            },
+            {
+              "md": "Induktion nach dem Produkt $mn$ ab $0$",
+              "warum": "$mn$ bestimmt die Paare nicht: $mn = 6$ hat $(2, 3)$, $(3, 2)$, $(-1, -6)$. Ein Schritt von $mn$ auf $mn + 1$ passt zu keinem Paar."
+            }
+          ],
+          "zeile": "Sei $m \\in \\Z$ fest. Für $n \\in \\N_0$ per Induktion nach $n$ (Satz 3.20). IA: $(a^m)^0 = 1 = a^0 = a^{m \\cdot 0}$.",
+          "grund": "Die Rekursion von Definition 3.6 läuft im äußeren Exponenten; ihn wählt man als Induktionsvariable.",
+          "stuetzt": [
+            "s-induktion-n0",
+            "def-potenz"
+          ]
+        },
+        {
+          "frage": "IV: $(a^m)^n = a^{mn}$ für ein $n \\in \\N_0$. Womit rechnest du im Schritt?",
+          "wahl": [
+            {
+              "md": "Aufgabe 1 (i) für ganze Exponenten: $a^{mn} a^m = a^{mn+m}$",
+              "richtig": true
+            },
+            {
+              "md": "Typ »Potenzregel per Induktion«: $a^{mn} a^m = a^{mn+m}$",
+              "warum": "Der Typ gilt nur für Exponenten aus $\\N_0$. Hier können $m$ und $mn$ negativ sein, etwa $m = -2$."
+            },
+            {
+              "md": "Aufgabe 1 (i): $a^{mn} a^m = a^{mn \\cdot m}$",
+              "warum": "Beim Produkt addieren sich die Exponenten: Für $a = 2$, $m = 2$, $n = 2$ ist $a^{mn} a^m = 2^4 \\cdot 2^2 = 64$, aber $a^{mn \\cdot m} = 2^8 = 256$."
+            }
+          ],
+          "zeile": "IS: $(a^m)^{n+1} = (a^m)^n\\, a^m = a^{mn}\\, a^m = a^{mn+m} = a^{m(n+1)}$ nach Definition 3.6, IV und Aufgabe 1 (i). Also gilt die Regel für alle $n \\in \\N_0$.",
+          "grund": "Aufgabe 1 (i) gilt für alle ganzen Exponenten; genau das braucht man, weil $m$ negativ sein darf.",
+          "stuetzt": [
+            "def-potenz",
+            "b2-1"
+          ]
+        },
+        {
+          "frage": "Fall $n < 0$: Was musst du wissen, bevor du $(a^m)^n$ mit Definition 3.18 umschreibst?",
+          "wahl": [
+            {
+              "md": "$a^m \\ne 0$, und zwar aus $a^m a^{-m} = a^0 = 1$",
+              "richtig": true
+            },
+            {
+              "md": "Nichts; Potenzen sind ohnehin nie $0$",
+              "warum": "Das ist falsch für $a = 0$: $0^2 = 0$. Dass $a^m \\ne 0$ ist, folgt erst aus $a \\ne 0$ und muss begründet werden."
+            },
+            {
+              "md": "Nur $m \\ne 0$, damit der Exponent nicht verschwindet",
+              "warum": "$m = 0$ ist harmlos: $a^0 = 1 \\ne 0$. Die Definition verlangt eine Basis $\\ne 0$, und die Basis ist $a^m$."
+            }
+          ],
+          "zeile": "Fall $n < 0$: Nach Aufgabe 1 (i) ist $a^m a^{-m} = a^0 = 1$. Also ist $a^m \\ne 0$ und $\\tfrac{1}{a^m} = a^{-m}$.",
+          "grund": "Ein Produkt, das $1$ ergibt, hat keinen Faktor $0$, und der zweite Faktor ist der Kehrwert des ersten.",
+          "stuetzt": [
+            "b2-1",
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Wie schreibst du $(a^m)^n$ mit Definition 3.18 so um, dass der Fall $n \\ge 0$ greift?",
+          "wahl": [
+            {
+              "md": "$(a^m)^n = \\bigl(\\tfrac{1}{a^m}\\bigr)^{-n} = (a^{-m})^{-n}$, dann Fall $n \\ge 0$",
+              "richtig": true
+            },
+            {
+              "md": "$(a^m)^n = (a^{-m})^{n}$ nach Definition 3.18",
+              "warum": "Die Definition kehrt auch das Vorzeichen des äußeren Exponenten um: $(a^m)^n = \\bigl(\\tfrac{1}{a^m}\\bigr)^{-n}$."
+            },
+            {
+              "md": "$(a^m)^n = a^{m \\cdot (-n)}$ nach dem Fall $n \\ge 0$",
+              "warum": "Falsches Vorzeichen: Für $m = 1$, $n = -1$ ist links $a^{-1}$, rechts $a^{1}$."
+            }
+          ],
+          "zeile": "Mit Definition 3.18 (i) ist $(a^m)^n = \\bigl(\\tfrac{1}{a^m}\\bigr)^{-n} = (a^{-m})^{-n} = a^{(-m)(-n)} = a^{mn}$, nach dem Fall $n \\ge 0$ mit dem festen Exponenten $-m$ und $-n \\in \\N$.",
+          "grund": "Der Fall $n \\ge 0$ wurde für jedes feste $m \\in \\Z$ bewiesen, also auch für $-m$.",
+          "stuetzt": [
+            "def-potenz"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$m$ ist fest, induziert wird über $n \\ge 0$ mit Anfang $(a^m)^0 = 1 = a^0$.",
+          "Im Schritt ist Aufgabe 1 (i) für ganze Exponenten benutzt, nicht nur für $\\N_0$.",
+          "Für $n < 0$ ist $a^m \\ne 0$ aus $a^m a^{-m} = 1$ begründet.",
+          "$(a^m)^n = (a^{-m})^{-n}$ ist mit Definition 3.18 hergeleitet und der Fall $n \\ge 0$ mit $-m$ angewandt."
+        ]
+      }
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "teil": "blatt",
+      "md": "Das Wichtigste:",
+      "points": [
+        "$x^0 = 1$ und $x^{n+1} = x^n \\cdot x$; für $x \\ne 0$ und $n < 0$ ist $x^n = \\bigl(\\tfrac1x\\bigr)^{-n}$.",
+        "Regeln für Exponenten aus $\\N_0$: einen Exponenten festhalten, über den anderen Induktion führen.",
+        "Negative Exponenten führt man über die Basis $\\tfrac1a$ auf Exponenten aus $\\N_0$ zurück.",
+        "Bei gemischten Vorzeichen nach dem Vorzeichen von $m + n$ unterscheiden; Hilfsaussage $a^k \\bigl(\\tfrac1a\\bigr)^k = 1$.",
+        "Negative Exponenten verlangen $a \\ne 0$; mit Exponenten aus $\\N_0$ gelten die Regeln auch für $a = 0$."
+      ]
+    }
+  ]
+}

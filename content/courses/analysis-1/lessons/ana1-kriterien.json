@@ -2,7 +2,7 @@
   "id": "ana1-kriterien",
   "title": "Majorante, Wurzel- und Quotientenkriterium",
   "subtitle": "Konvergenz durch Vergleich mit Bekanntem",
-  "source": "Skript Jarohs, Abschnitt 10.9 bis 10.27",
+  "source": "Skript Jarohs, Kapitel 10 (Satz 10.9 bis Beispiel 10.11, Satz 10.18 bis Bemerkung 10.20); Übungsblatt 8, Aufgabe 3 (i)",
   "vault": [
     {
       "path": "02 Wiki/Mathematik/11 Analysis I/Konvergenzkriterien für Reihen.md",
@@ -13,22 +13,33 @@
       "title": "Reihen"
     }
   ],
+  "teile": {
+    "film": "Das Ende zählt, nicht der Anfang",
+    "begriff": "Majorante und Minorante",
+    "satz": "Vier Kriterien",
+    "beweis": "Alles läuft auf die geometrische Reihe hinaus",
+    "typen": "Das passende Kriterium",
+    "blatt": {
+      "titel": "Übungsblatt 8",
+      "md": "Aufgabe 3 (i): vom Quotienten zur Wurzel, mit dem Grenzwert von n durch die n-te Wurzel aus n!."
+    }
+  },
   "steps": [
     {
       "id": "film",
       "type": "anim",
-      "md": "Die Reihe $\\sum \\dfrac{n^2}{2^n}$. Blau die Summanden, orange die Teilsummen. Konvergiert sie? Die Summanden wachsen am Anfang sogar.",
+      "md": "Die Reihe $\\sum_{n \\ge 1} \\tfrac{n^3}{2^n}$: weinrot die Glieder, orange die Teilsummen, grün gestrichelt die Summe $26$. Die Glieder wachsen am Anfang sogar. Konvergiert die Reihe trotzdem?",
       "widget": "sequence",
       "params": {
-        "term": "n^2/2^n",
+        "term": "n^3/2^n",
         "mode": "both",
-        "limit": 6,
-        "limitLabel": "Summe 6",
+        "limit": 26,
+        "limitLabel": "Summe 26",
         "nMax": 30,
         "n": 1,
         "yRange": [
           0,
-          6.8
+          28
         ],
         "readout": "$a_{{N|0}} = {a|4}$, $s_{{N|0}} = {s|4}$"
       },
@@ -37,142 +48,50 @@
       ],
       "timeline": [
         {
-          "caption": "$a_1 = \\tfrac12$, $a_2 = 1$, $a_3 = \\tfrac98$: Die Summanden werden erst größer. Kein guter Anfang für eine konvergente Reihe?",
+          "caption": "$a_1 = \\tfrac12$, $a_2 = 2$, $a_3 = \\tfrac{27}{8}$, $a_4 = 4$: Die Glieder werden zuerst größer.",
           "to": {
-            "N": 3
+            "N": 4
           },
-          "dur": 1200
+          "dur": 1400
         },
         {
-          "caption": "Ab $n = 3$ fallen sie. Der Quotient zweier Nachbarn ist $\\dfrac{a_{n+1}}{a_n} = \\dfrac{(n+1)^2}{2n^2}$, und das strebt gegen $\\tfrac12$.",
+          "caption": "Ab $n = 4$ fallen sie, schon $a_5 = \\tfrac{125}{32}$ ist kleiner als $4$. Der Quotient zweier Nachbarn ist $\\tfrac{a_{n+1}}{a_n} = \\bigl(\\tfrac{n+1}{n}\\bigr)^3 \\cdot \\tfrac12$ und strebt gegen $\\tfrac12$.",
           "to": {
             "N": 8
           },
           "dur": 1800,
-          "hold": 6500
+          "hold": 7000
         },
         {
-          "caption": "Ab einer Stelle schrumpft also jeder Summand mindestens auf, sagen wir, $60\\,\\%$ des vorigen. Dann liegen die Summanden unter einer **geometrischen Reihe**, und die konvergiert.",
+          "caption": "Ab $n = 7$ ist jeder Quotient höchstens $\\tfrac34$. Von dort an liegen die Glieder unter einer geometrischen Folge $c \\cdot \\bigl(\\tfrac34\\bigr)^n$: eine **geometrische Majorante**, deren Reihe konvergiert.",
           "to": {
             "N": 15
           },
           "dur": 1800,
-          "hold": 6500
+          "hold": 7000
         },
         {
-          "caption": "Die Teilsummen nähern sich $6$. Das ist das **Quotientenkriterium**: Wo der Quotient unter $1$ bleibt, gewinnt das geometrische Schrumpfen gegen jedes Polynom im Zähler.",
+          "caption": "Die Teilsummen nähern sich $26$. Entschieden hat das Ende der Folge: Der Anfang verschiebt nur den Wert der Summe, nicht ihre Konvergenz.",
           "to": {
             "N": 30
           },
           "dur": 1800
         }
-      ]
+      ],
+      "teil": "film"
     },
     {
       "id": "intuition",
       "type": "text",
-      "md": "Meist fragt man nur, **ob** eine Reihe konvergiert, und vergleicht: Unter einer konvergenten **Majorante** bleibt sie endlich, über einer divergenten **Minorante** nicht. Quotienten- und Wurzelkriterium vergleichen mit der geometrischen Reihe.",
-      "more": "Für die meisten Reihen kennt man keine Formel für die Partialsummen. Man fragt deshalb nur: **Konvergiert sie überhaupt?** Und beantwortet das durch Vergleich.\n\n- **Majorante:** Ist $|a_k| \\le b_k$ und konvergiert $\\sum b_k$, dann konvergiert auch $\\sum a_k$. Eine Reihe, die unter einer konvergenten liegt, kann nicht ins Unendliche wachsen.\n- **Minorante:** Ist $a_k \\ge b_k \\ge 0$ und divergiert $\\sum b_k$, dann divergiert auch $\\sum a_k$.\n\nQuotienten- und Wurzelkriterium sind fertig verpackte Vergleiche mit der **geometrischen Reihe**. Sie fragen, ob die Summanden schließlich mindestens so schnell schrumpfen wie $q^k$ mit einem $q < 1$.\n\nFür **alternierende** Reihen gibt es ein eigenes Kriterium von Leibniz: Wechseln die Vorzeichen und fallen die Beträge monoton gegen $0$, dann konvergiert die Reihe, weil sich die Teilsummen wie ein schwingendes Pendel einpendeln."
+      "teil": "begriff",
+      "md": "Für die meisten Reihen gibt es keine Formel für die Partialsummen. Man fragt deshalb nur, **ob** sie konvergieren, und vergleicht mit Reihen, deren Verhalten man kennt. Liegt eine Reihe betragsmäßig unter einer konvergenten, kann sie nicht davonlaufen; liegt sie über einer divergenten mit Gliedern $\\ge 0$, kommt sie nicht zur Ruhe.",
+      "more": "Der wichtigste Maßstab ist die **geometrische Reihe** $\\sum q^k$: Sie konvergiert genau für $|q| < 1$. Wurzel- und Quotientenkriterium sind fertig verpackte Vergleiche mit ihr. Sie fragen, ob die Glieder am Ende mindestens so schnell schrumpfen wie $q^k$ mit einem festen $q < 1$; die ersten Glieder spielen dabei keine Rolle."
     },
     {
       "id": "definition",
       "type": "text",
-      "md": "**Majorante:** $|a_k| \\le b_k$ und $\\sum b_k$ konvergent, dann konvergiert $\\sum a_k$ absolut. **Quotient oder Wurzel** mit Grenzwert $q$: $q < 1$ konvergent, $q > 1$ divergent, $q = 1$ offen. **Leibniz:** $a_k$ fällt gegen $0$, dann konvergiert $\\sum (-1)^k a_k$.",
-      "more": "> [!satz] Majorantenkriterium\n> Gilt $|a_k| \\le b_k$ für fast alle $k$ und konvergiert $\\sum b_k$, dann konvergiert $\\sum a_k$ **absolut**, das heißt $\\sum |a_k|$ konvergiert.\n\n> [!satz] Quotienten- und Wurzelkriterium\n> Gilt $\\left|\\dfrac{a_{k+1}}{a_k}\\right| \\to q$ oder $\\sqrt[k]{|a_k|} \\to q$, dann:\n> - $q < 1$: $\\sum a_k$ konvergiert absolut,\n> - $q > 1$: $\\sum a_k$ divergiert,\n> - $q = 1$: keine Aussage.\n\n> [!satz] Leibniz-Kriterium\n> Ist $(a_k)$ monoton fallend mit $a_k \\to 0$, dann konvergiert $\\sum (-1)^k a_k$, und der Fehler der $n$-ten Teilsumme ist höchstens $a_{n+1}$.\n\nAbsolute Konvergenz ist stärker als Konvergenz: $\\sum \\tfrac{(-1)^{k+1}}{k}$ konvergiert, aber $\\sum \\tfrac1k$ nicht."
-    },
-    {
-      "id": "leibniz",
-      "type": "widget",
-      "label": "Einstellen",
-      "md": "Die Teilsummen von $1 - \\tfrac12 + \\tfrac13 - \\tfrac14 \\pm \\dots$ pendeln um $\\ln 2 \\approx 0{,}6931$. **Stelle $n$ so ein, dass die Teilsumme weniger als $0{,}01$ von $\\ln 2$ entfernt ist.**",
-      "widget": "sequence",
-      "params": {
-        "term": "(-1)^(n+1)/n",
-        "mode": "sums",
-        "limit": "ln(2)",
-        "limitLabel": "ln 2",
-        "eps": 0.01,
-        "nMax": 120,
-        "n": 5,
-        "yRange": [
-          0.4,
-          1.05
-        ],
-        "readout": "$s_{{N|0}} = {s|5}$, Abstand zu $\\ln 2$: ${abs(s - L)|5}$"
-      },
-      "goal": {
-        "when": "abs(s - L) < 0.01",
-        "hints": [
-          {
-            "when": "abs(s - L) >= 0.01",
-            "text": "Der Abstand ist noch {abs(s - L)|4}. Die Teilsummen müssen in den schmalen Streifen."
-          }
-        ],
-        "solve": {
-          "N": 60
-        }
-      },
-      "explain": "Ab $n = 50$ ist der Abstand kleiner als $0{,}01$. Die Leibniz-Abschätzung $|s_n - \\ln 2| \\le \\tfrac{1}{n+1}$ garantiert das erst ab $n = 100$. Sie ist sicher, aber vorsichtig."
-    },
-    {
-      "id": "ve1",
-      "type": "anim",
-      "md": "**Quotientenkriterium** an $\\sum \\tfrac{k}{2^k}$.",
-      "widget": "derivation",
-      "params": {
-        "start": 0,
-        "lines": [
-          {
-            "tex": "a_k = \\frac{k}{2^k}",
-            "why": "Konvergiert $\\sum a_k$?"
-          },
-          {
-            "tex": "\\frac{a_{k+1}}{a_k} = \\frac{k + 1}{2^{k+1}} \\cdot \\frac{2^k}{k} = \\frac{k + 1}{2k}",
-            "why": "Bilden und kürzen."
-          },
-          {
-            "tex": "\\frac{k + 1}{2k} \\to \\frac12 < 1",
-            "why": "Der Quotient bleibt am Ende unter $1$."
-          },
-          {
-            "tex": "\\textstyle\\sum \\frac{k}{2^k} \\text{ konvergiert absolut}",
-            "why": "Der Wert ist übrigens $2$."
-          }
-        ]
-      },
-      "int": [
-        "k"
-      ],
-      "timeline": [
-        {
-          "caption": "Glieder.",
-          "to": {
-            "k": 1
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Quotient.",
-          "to": {
-            "k": 2
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Grenzwert.",
-          "to": {
-            "k": 3
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Ergebnis.",
-          "to": {
-            "k": 4
-          },
-          "dur": 900
-        }
-      ]
+      "teil": "begriff",
+      "md": "> [!definition] Majorante und Minorante (zu Satz 10.10)\n> Seien $(z_k)$ eine Folge in $\\C$ und $(a_k)$ eine Folge in $\\R$ mit $|z_k| \\le a_k$ für alle $k \\ge n_0$. Dann heißt $\\sum a_k$ eine **Majorante** von $\\sum z_k$. Umgekehrt heißt $\\sum z_k$ eine **Minorante** von $\\sum a_k$.\n\n> [!beispiel] Beispiel\n> $\\sum \\tfrac{2}{k(k+1)}$ ist eine Majorante von $\\sum \\tfrac{1}{k^2}$: Aus $k + 1 \\le 2k$ folgt $\\tfrac{1}{k^2} \\le \\tfrac{2}{k(k+1)}$ für alle $k \\ge 1$. Die Majorante konvergiert (Teleskopsumme), also auch $\\sum \\tfrac{1}{k^2}$.\n\n> [!beispiel] Nichtbeispiel\n> Auch $\\sum \\tfrac1k$ liegt über $\\sum \\tfrac{1}{k^2}$, ist also eine Majorante. Sie beweist aber nichts, denn sie divergiert. Eine Majorante nützt nur, wenn sie konvergiert; eine Minorante nur, wenn sie divergiert."
     },
     {
       "id": "notiz",
@@ -243,7 +162,8 @@
           }
         ],
         "explain": "Es zählt das Verhalten für große $n$: Der Quotient geht gegen $0 < 1$. Die Reihe ist $e^2$."
-      }
+      },
+      "teil": "begriff"
     },
     {
       "id": "notiz2",
@@ -305,35 +225,435 @@
         "md": "Berechne $\\displaystyle\\sum_{k=1}^\\infty \\frac{1}{k(k+1)}$.",
         "answer": 1,
         "explain": "Teleskopsumme: $\\tfrac{1}{k(k+1)} = \\tfrac1k - \\tfrac{1}{k+1}$, also $s_n = 1 - \\tfrac{1}{n+1} \\to 1$."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 10.9 (Cauchykriterium)\n> Eine Reihe $\\sum z_k$ in $\\C$ konvergiert genau dann, wenn es zu jedem $\\varepsilon > 0$ ein $n_0$ gibt mit $\\bigl|\\sum_{k=n}^m z_k\\bigr| < \\varepsilon$ für alle $m \\ge n \\ge n_0$.\n>\n> Grund: $\\sum_{k=n}^m z_k = s_m - s_{n-1}$; die Bedingung sagt also, dass die Partialsummen eine Cauchy-Folge bilden, und in $\\C$ ist das gleichwertig zur Konvergenz (Satz 9.49).\n\n> [!satz] Satz 10.10 (Majoranten- und Minorantenkriterium)\n> Seien $(z_k)$ in $\\C$, $(a_k)$ in $\\R$ und $|z_k| \\le a_k$ für alle $k \\ge n_0$.\n> 1. Konvergiert $\\sum a_k$, so konvergiert $\\sum z_k$, und für $n \\ge n_0$ gilt $\\bigl|\\sum_{k=n}^\\infty z_k\\bigr| \\le \\sum_{k=n}^\\infty a_k$.\n> 2. Divergiert $\\sum z_k$, so divergiert $\\sum a_k$.\n>\n> Der Betrag ist nötig: $z_k = -1$ erfüllt $z_k \\le \\tfrac{1}{k^2}$, aber $\\sum (-1)$ divergiert. Die Schranke muss dagegen nur ab einem $n_0$ gelten.\n\n> [!satz] Beispiel 10.11 (die Reihen über $k^s$)\n> $\\sum_{k \\ge 1} k^s$ konvergiert für $s \\le -2$ (Majorante $\\tfrac{2}{k(k+1)}$) und divergiert für $s \\ge -1$ (Minorante $\\tfrac1k$). Später zeigt sich: Sie konvergiert genau für $s < -1$."
+    },
+    {
+      "id": "satz2",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 10.18 (Wurzel- und Quotientenkriterium)\n> Eine Reihe $\\sum z_k$ in $\\C$ konvergiert absolut, wenn\n> 1. $\\limsup_{k\\to\\infty} \\sqrt[k]{|z_k|} < 1$ gilt (Wurzelkriterium) oder\n> 2. $z_k \\ne 0$ für alle $k \\ge n_0$ und $\\limsup_{k\\to\\infty} \\bigl|\\tfrac{z_{k+1}}{z_k}\\bigr| < 1$ gilt (Quotientenkriterium).\n>\n> Ohne $z_k \\ne 0$ ist der Quotient nicht erklärt. Gefordert ist ein Limes superior unter $1$, nicht bloß jeder Quotient unter $1$: Für $z_k = \\tfrac1k$ ist jeder Quotient $\\tfrac{k}{k+1} < 1$, doch $\\sum \\tfrac1k$ divergiert.\n\n> [!satz] Bemerkung 10.20 (Ergänzungen)\n> 1. Ist $\\limsup_{k\\to\\infty} \\sqrt[k]{|z_k|} > 1$, so gilt $|z_k| > 1$ für unendlich viele $k$; die Glieder bilden keine Nullfolge, die Reihe divergiert.\n> 2. Für $a_k > 0$ gilt $\\liminf \\tfrac{a_{k+1}}{a_k} \\le \\liminf \\sqrt[k]{a_k} \\le \\limsup \\sqrt[k]{a_k} \\le \\limsup \\tfrac{a_{k+1}}{a_k}$ (Blatt 8.4, bewiesen in der Lektion zum Limes superior). Entscheidet der Quotient, so entscheidet auch die Wurzel; und $\\liminf \\bigl|\\tfrac{z_{k+1}}{z_k}\\bigr| > 1$ bedeutet Divergenz.\n> 3. Für $z_k = k^s$ streben Wurzel und Quotient gegen $1$: keine Aussage. Hier hilft nur der Vergleich aus Beispiel 10.11."
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-majorante",
+      "teil": "beweis",
+      "knoten": "s-majorante",
+      "titel": "Das Majorantenkriterium",
+      "md": "Liegt $\\sum z_k$ ab einem $n_0$ betragsmäßig unter einer konvergenten Reihe $\\sum a_k$, so konvergiert $\\sum z_k$, und ihr Rest ist höchstens der Rest der Majorante.",
+      "haben": [
+        "$(z_k)$ in $\\C$, $(a_k)$ in $\\R$",
+        "$|z_k| \\le a_k$ für alle $k \\ge n_0$",
+        "$\\sum a_k$ konvergiert"
+      ],
+      "wollen": {
+        "md": "$\\sum z_k$ konvergiert, und $\\bigl|\\sum_{k=n}^\\infty z_k\\bigr| \\le \\sum_{k=n}^\\infty a_k$ für alle $n \\ge n_0$"
+      },
+      "zuege": [
+        {
+          "frage": "Über $\\sum z_k$ weißt du nichts, nicht einmal einen möglichen Wert. Womit weist du die Konvergenz nach?",
+          "wahl": [
+            {
+              "md": "Mit dem Cauchykriterium: die Endstücke $\\sum_{k=n}^m z_k$ klein machen",
+              "richtig": true
+            },
+            {
+              "md": "Mit der Definition: einen Grenzwert $s$ nennen und $|s_n - s| < \\varepsilon$ zeigen",
+              "warum": "Dafür fehlt ein Kandidat für $s$. Der Vergleich mit $\\sum a_k$ schätzt nur Stücke der Reihe ab und liefert keinen Wert."
+            },
+            {
+              "md": "Mit dem Monotoniekriterium für die Partialsummen $s_n$",
+              "warum": "Die Partialsummen müssen nicht monoton sein, etwa bei $z_k = \\tfrac{(-1)^k}{k^2}$; in $\\C$ gibt es gar keine Anordnung."
+            }
+          ],
+          "zeile": "Nach Satz 10.9 genügt: Zu jedem $\\varepsilon > 0$ gibt es $n_1$ mit $\\bigl|\\sum_{k=n}^m z_k\\bigr| < \\varepsilon$ für alle $m \\ge n \\ge n_1$.",
+          "grund": "Das Cauchykriterium braucht keinen Grenzwert-Kandidaten und ist in $\\C$ gleichwertig zur Konvergenz.",
+          "stuetzt": [
+            "s-cauchy-reihe"
+          ]
+        },
+        {
+          "frage": "Wie vergleichst du ein Endstück von $\\sum z_k$ mit dem von $\\sum a_k$?",
+          "wahl": [
+            {
+              "md": "$\\bigl|\\sum_{k=n}^m z_k\\bigr| \\le \\sum_{k=n}^m |z_k| \\le \\sum_{k=n}^m a_k$ für $m \\ge n \\ge n_0$",
+              "richtig": true
+            },
+            {
+              "md": "$\\sum_{k=n}^m z_k \\le \\sum_{k=n}^m a_k$ für $m \\ge n \\ge n_0$",
+              "warum": "In $\\C$ ist $\\le$ nicht erklärt. Und für das Cauchykriterium muss der Betrag klein werden; eine Schranke nur nach oben erlaubt große negative Endstücke."
+            },
+            {
+              "md": "$\\bigl|\\sum_{k=n}^m z_k\\bigr| \\le \\sum_{k=n}^m a_k$ für alle $m \\ge n \\ge 1$",
+              "warum": "$|z_k| \\le a_k$ gilt erst ab $n_0$. Davor darf etwa $z_1 = 5$ und $a_1 = 0$ sein."
+            }
+          ],
+          "zeile": "Für $m \\ge n \\ge n_0$ gilt $\\bigl|\\sum_{k=n}^m z_k\\bigr| \\le \\sum_{k=n}^m |z_k| \\le \\sum_{k=n}^m a_k$. $\\quad(\\ast)$",
+          "grund": "Dreiecksungleichung für endlich viele Summanden, dann $|z_k| \\le a_k$ für jedes $k \\ge n_0$ und Addieren der Ungleichungen.",
+          "stuetzt": [
+            "s-dreieck-c",
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Sei $\\varepsilon > 0$. Woher nimmst du die Schwelle $n_1$?",
+          "wahl": [
+            {
+              "md": "Aus Satz 10.9 für $\\sum a_k$, und dabei $n_1 \\ge n_0$ wählen",
+              "richtig": true
+            },
+            {
+              "md": "$n_1 := n_0$, ab dort gilt ja die Abschätzung $(\\ast)$",
+              "warum": "$n_0$ hängt nicht von $\\varepsilon$ ab. Für $a_k = 2^{-k}$, $n_0 = 1$ und $\\varepsilon = \\tfrac1{10}$ ist schon $a_1 = \\tfrac12 > \\varepsilon$."
+            },
+            {
+              "md": "Aus Satz 10.9 für $\\sum a_k$; die Lage zu $n_0$ ist dabei egal",
+              "warum": "Ist $n_1 < n_0$, so gilt $(\\ast)$ für $n_1 \\le n < n_0$ nicht, und über diese Endstücke von $\\sum z_k$ weißt du nichts."
+            }
+          ],
+          "zeile": "Sei $\\varepsilon > 0$. Da $\\sum a_k$ konvergiert, gibt es nach Satz 10.9 ein $n_1 \\ge n_0$ mit $\\sum_{k=n}^m a_k < \\varepsilon$ für alle $m \\ge n \\ge n_1$.",
+          "grund": "Cauchykriterium für $\\sum a_k$; eine Schwelle darf man vergrößern. Ab $n_0$ ist $a_k \\ge |z_k| \\ge 0$, die Endstücke brauchen also keinen Betrag.",
+          "stuetzt": [
+            "s-cauchy-reihe"
+          ]
+        },
+        {
+          "frage": "Was folgt nun für $\\sum z_k$?",
+          "wahl": [
+            {
+              "md": "$\\bigl|\\sum_{k=n}^m z_k\\bigr| < \\varepsilon$ ab $n_1$: Konvergenz nach Satz 10.9",
+              "richtig": true
+            },
+            {
+              "md": "$|z_k| < \\varepsilon$ für alle $k \\ge n_1$: Konvergenz von $\\sum z_k$",
+              "warum": "Das ist nur der Fall $m = n$ und zeigt bloß $z_k \\to 0$. Das reicht nicht, wie die harmonische Reihe zeigt."
+            },
+            {
+              "md": "$\\sum z_k$ konvergiert, und zwar gegen $\\sum a_k$",
+              "warum": "Die Abschätzung liefert keine Gleichheit der Summen: Für $z_k = 0$ und $a_k = 2^{-k}$ ist $\\sum z_k = 0$, aber $\\sum a_k = 1$."
+            }
+          ],
+          "zeile": "Für $m \\ge n \\ge n_1$ folgt mit $(\\ast)$: $\\bigl|\\sum_{k=n}^m z_k\\bigr| \\le \\sum_{k=n}^m a_k < \\varepsilon$. Da $\\varepsilon > 0$ beliebig war, konvergiert $\\sum z_k$ nach Satz 10.9.",
+          "grund": "Wegen $n_1 \\ge n_0$ gilt $(\\ast)$ für alle diese $n$ und $m$.",
+          "stuetzt": [
+            "s-cauchy-reihe"
+          ]
+        },
+        {
+          "frage": "Wie kommst du von $(\\ast)$ zur Abschätzung des Rests $\\bigl|\\sum_{k=n}^\\infty z_k\\bigr|$?",
+          "wahl": [
+            {
+              "md": "In $(\\ast)$ für festes $n$ den Grenzwert $m \\to \\infty$ bilden",
+              "richtig": true
+            },
+            {
+              "md": "In $(\\ast)$ einfach $m = \\infty$ einsetzen",
+              "warum": "$\\infty$ ist kein Index. $\\sum_{k=n}^\\infty$ ist ein Grenzwert, und dass $\\le$ in ihm erhalten bleibt, muss man mit Satz 9.17 begründen."
+            },
+            {
+              "md": "Die Dreiecksungleichung gleich auf die ganze Reihe anwenden",
+              "warum": "Die Dreiecksungleichung ist für endliche Summen bewiesen. Der Schritt zu unendlich vielen Summanden ist genau der Grenzübergang, der hier zu machen ist."
+            }
+          ],
+          "zeile": "Für $n \\ge n_0$: $\\bigl|\\sum_{k=n}^\\infty z_k\\bigr| = \\lim_{m\\to\\infty} \\bigl|\\sum_{k=n}^m z_k\\bigr| \\le \\lim_{m\\to\\infty} \\sum_{k=n}^m a_k = \\sum_{k=n}^\\infty a_k$.",
+          "grund": "Der Betrag vertauscht mit dem Grenzwert, und $\\le$ bleibt im Grenzwert erhalten (Satz 9.17). Das Minorantenkriterium ist die Kontraposition dieser Aussage.",
+          "stuetzt": [
+            "s-ordnung"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Der Weg über das Cauchykriterium (Satz 10.9) ist genannt, für $\\sum z_k$ und für $\\sum a_k$.",
+          "Die Kette $\\bigl|\\sum_{k=n}^m z_k\\bigr| \\le \\sum_{k=n}^m |z_k| \\le \\sum_{k=n}^m a_k$ steht da, mit $m \\ge n \\ge n_0$.",
+          "$\\varepsilon > 0$ steht vor $n_1$, und $n_1 \\ge n_0$ ist ausdrücklich gewählt.",
+          "Die Restabschätzung folgt mit $m \\to \\infty$ und Satz 9.17, nicht durch Einsetzen von $\\infty$."
+        ]
       }
     },
     {
-      "type": "choice",
-      "md": "Was sagt das Quotientenkriterium über $\\sum \\tfrac1k$ und $\\sum \\tfrac1{k^2}$?",
-      "options": [
+      "type": "gang",
+      "id": "ana1-s-wurzelkriterium",
+      "teil": "beweis",
+      "knoten": "s-wurzelkriterium",
+      "titel": "Das Wurzelkriterium",
+      "md": "Liegt der Limes superior der $k$-ten Wurzeln $\\sqrt[k]{|z_k|}$ unter $1$, so konvergiert $\\sum z_k$ absolut. Der Beweis baut eine geometrische Majorante.",
+      "haben": [
+        "$(z_k)$ in $\\C$",
+        "$\\rho := \\limsup_{k\\to\\infty} \\sqrt[k]{|z_k|} < 1$"
+      ],
+      "wollen": {
+        "md": "$\\sum |z_k|$ konvergiert, also konvergiert $\\sum z_k$ absolut"
+      },
+      "zuege": [
         {
-          "md": "nichts, bei beiden geht der Quotient gegen $1$",
-          "correct": true
+          "frage": "Gegen welche feste Zahl $q$ vergleichst du die Wurzeln?",
+          "wahl": [
+            {
+              "md": "$q := \\tfrac{1 + \\rho}{2}$, also $\\rho < q < 1$",
+              "richtig": true
+            },
+            {
+              "md": "$q := \\rho$, die Wurzeln liegen ja schließlich unter $\\rho$",
+              "warum": "Der Limes superior begrenzt die Wurzeln nur durch $\\rho + \\varepsilon$. Bei $z_k = \\bigl(\\tfrac12 + \\tfrac1k\\bigr)^k$ ist $\\rho = \\tfrac12$, aber jede Wurzel ist größer als $\\tfrac12$."
+            },
+            {
+              "md": "$q := 1$, dann gilt die Schranke schließlich sicher",
+              "warum": "Dann ist die Vergleichsreihe $\\sum 1^k$ divergent, und eine divergente Majorante beweist nichts."
+            }
+          ],
+          "zeile": "Setze $q := \\tfrac{1 + \\rho}{2}$. Dann gilt $0 \\le \\rho < q < 1$.",
+          "grund": "Zwischen $\\rho$ und $1$ braucht es Platz: Über $\\rho$ darf die Wurzel noch ein wenig liegen, unter $1$ muss die Vergleichsreihe bleiben. Der Mittelpunkt leistet beides, auch für $\\rho = 0$.",
+          "stuetzt": [
+            "ax-koerper"
+          ]
         },
         {
-          "md": "Die erste divergiert, die zweite konvergiert.",
-          "why": "Das stimmt, folgt aber nicht aus diesem Kriterium."
+          "frage": "Was liefert der Limes superior mit dem Abstand $\\varepsilon := q - \\rho > 0$?",
+          "wahl": [
+            {
+              "md": "Ein $n_0$ mit $\\sqrt[k]{|z_k|} \\le q$ für alle $k \\ge n_0$",
+              "richtig": true
+            },
+            {
+              "md": "$\\sqrt[k]{|z_k|} \\le q$ für alle $k \\in \\N$",
+              "warum": "Über endlich viele Anfangsglieder sagt der Limes superior nichts; $z_1 = 5$ ist erlaubt. Die Schranke gilt erst ab einem $n_0$."
+            },
+            {
+              "md": "Ein $n_0$ mit $\\sqrt[k]{|z_k|} \\le \\rho$ für alle $k \\ge n_0$",
+              "warum": "Der Limes superior gibt nur $\\le \\rho + \\varepsilon$. Bei $z_k = \\bigl(\\tfrac12 + \\tfrac1k\\bigr)^k$ liegt jede Wurzel über $\\rho = \\tfrac12$."
+            }
+          ],
+          "zeile": "Nach Blatt 8.1 mit $\\varepsilon = q - \\rho$ gibt es $n_0 \\in \\N$ mit $\\sqrt[k]{|z_k|} \\le \\rho + \\varepsilon = q$ für alle $k \\ge n_0$.",
+          "grund": "Oberhalb von $\\limsup + \\varepsilon$ liegen nur endlich viele Glieder einer Folge (Blatt 8.1).",
+          "stuetzt": [
+            "def-limsup",
+            "b8-1"
+          ]
         },
         {
-          "md": "Beide konvergieren."
+          "frage": "Wie wird aus der Schranke für die Wurzel eine Schranke für $|z_k|$?",
+          "wahl": [
+            {
+              "md": "Potenzieren mit $k$: $|z_k| \\le q^k$ für $k \\ge n_0$",
+              "richtig": true
+            },
+            {
+              "md": "Wie beim Quotienten: $|z_k| \\le q^{k-1}\\,|z_1|$ für $k \\ge n_0$",
+              "warum": "Diese Kette braucht $|z_{k+1}| \\le q\\,|z_k|$, und das liefert die Wurzelschranke nicht. Mit $z_1 = 0$ verlangte sie $z_k = 0$ für alle $k \\ge n_0$, obwohl etwa $z_k = q^k$ für $k \\ge 2$ erlaubt ist."
+            },
+            {
+              "md": "Wurzel nach rechts: $|z_k| \\le q^{1/k}$ für $k \\ge n_0$",
+              "warum": "Aus $\\sqrt[k]{x} \\le q$ folgt $x \\le q^k$, nicht $x \\le q^{1/k}$. Außerdem strebt $q^{1/k}$ gegen $1$, und $\\sum q^{1/k}$ divergiert."
+            }
+          ],
+          "zeile": "Für $k \\ge n_0$ ist $|z_k| = \\bigl(\\sqrt[k]{|z_k|}\\bigr)^k \\le q^k$.",
+          "grund": "Potenzieren mit $k$ erhält $\\le$ zwischen nichtnegativen Zahlen (Satz 3.24).",
+          "stuetzt": [
+            "s-wurzel",
+            "s-potenzmonotonie"
+          ]
         },
         {
-          "md": "Beide divergieren."
+          "frage": "Welche Vergleichsreihe nimmst du, und konvergiert sie?",
+          "wahl": [
+            {
+              "md": "$\\sum_{k \\ge n_0} q^k$: geometrisch mit $0 < q < 1$, konvergent",
+              "richtig": true
+            },
+            {
+              "md": "$\\sum_{k \\ge n_0} \\rho^k$: geometrisch mit $0 \\le \\rho < 1$, konvergent",
+              "warum": "Die Glieder liegen nur unter $q^k$, nicht unter $\\rho^k$; im Beispiel aus Zug 1 ist $|z_k| > \\bigl(\\tfrac12\\bigr)^k$ für jedes $k$."
+            },
+            {
+              "md": "$\\sum_{k \\ge n_0} q$: konstante Glieder unter $1$, konvergent",
+              "warum": "Eine Reihe mit konstanten Gliedern $q > 0$ divergiert, ihre Glieder bilden keine Nullfolge (Satz 10.4)."
+            }
+          ],
+          "zeile": "Die geometrische Reihe $\\sum_{k \\ge n_0} q^k$ konvergiert wegen $0 < q < 1$ (Beispiel 10.6).",
+          "grund": "$q \\ge \\tfrac12 > 0$ und $q < 1$, also $|q| < 1$.",
+          "stuetzt": [
+            "s-geometrische-reihe"
+          ]
+        },
+        {
+          "frage": "Was schließt du daraus?",
+          "wahl": [
+            {
+              "md": "Majorantenkriterium: $\\sum |z_k|$ konvergiert, also $\\sum z_k$ absolut",
+              "richtig": true
+            },
+            {
+              "md": "Nur $\\sum_{k \\ge n_0} |z_k|$ konvergiert; die ganze Reihe bleibt offen",
+              "warum": "Endlich viele Anfangsglieder ändern nichts an der Konvergenz (Bemerkung 10.2), und das Majorantenkriterium verlangt die Schranke ohnehin nur ab $n_0$."
+            },
+            {
+              "md": "Majorantenkriterium: $\\sum z_k$ konvergiert, aber vielleicht nur bedingt",
+              "warum": "Die Schranke betrifft die Beträge: Angewandt auf $|z_k|$ liefert das Kriterium die Konvergenz von $\\sum |z_k|$ (Bemerkung 10.13)."
+            }
+          ],
+          "zeile": "Wegen $|z_k| \\le q^k$ für $k \\ge n_0$ liefert das Majorantenkriterium (Satz 10.10) die Konvergenz von $\\sum |z_k|$; also konvergiert $\\sum z_k$ absolut.",
+          "grund": "Majorantenkriterium mit $a_k = q^k$, angewandt auf die Folge $(|z_k|)$.",
+          "stuetzt": [
+            "s-majorante"
+          ]
         }
       ],
-      "explain": "Bei $q = 1$ muss man anders argumentieren, etwa mit Blöcken oder dem Integralvergleich.",
-      "label": "Grenzfall",
-      "id": "vq1"
+      "reinschrift": {
+        "kriterien": [
+          "$q$ liegt echt zwischen $\\rho$ und $1$, etwa $q = \\tfrac{1 + \\rho}{2}$, nicht $q = \\rho$.",
+          "$n_0$ kommt aus dem Limes superior (Blatt 8.1) mit $\\varepsilon = q - \\rho$.",
+          "Die Schranke $|z_k| \\le q^k$ für $k \\ge n_0$ ist durch Potenzieren begründet.",
+          "Geometrische Reihe und Majorantenkriterium sind genannt; das Ergebnis lautet absolute Konvergenz."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-quotientenkriterium",
+      "teil": "beweis",
+      "knoten": "s-quotientenkriterium",
+      "titel": "Das Quotientenkriterium",
+      "md": "Sind die Glieder ab $n_0$ von $0$ verschieden und liegt der Limes superior der Quotienten $\\bigl|\\tfrac{z_{k+1}}{z_k}\\bigr|$ unter $1$, so konvergiert $\\sum z_k$ absolut.",
+      "haben": [
+        "$z_k \\ne 0$ für alle $k \\ge n_0$",
+        "$\\rho := \\limsup_{k\\to\\infty} \\bigl|\\tfrac{z_{k+1}}{z_k}\\bigr| < 1$"
+      ],
+      "wollen": {
+        "md": "$\\sum |z_k|$ konvergiert, also konvergiert $\\sum z_k$ absolut"
+      },
+      "zuege": [
+        {
+          "frage": "Welche Schranke für die Quotienten holst du dir aus dem Limes superior?",
+          "wahl": [
+            {
+              "md": "$q := \\tfrac{1+\\rho}{2}$ und $n_1 \\ge n_0$ mit $\\bigl|\\tfrac{z_{k+1}}{z_k}\\bigr| \\le q$ für $k \\ge n_1$",
+              "richtig": true
+            },
+            {
+              "md": "Ein $n_1 \\ge n_0$ mit $\\bigl|\\tfrac{z_{k+1}}{z_k}\\bigr| < 1$ für alle $k \\ge n_1$",
+              "warum": "Quotienten unter $1$ ohne festen Abstand reichen nicht: Für $z_k = \\tfrac1k$ ist jeder Quotient $\\tfrac{k}{k+1} < 1$, und $\\sum \\tfrac1k$ divergiert."
+            },
+            {
+              "md": "$q := \\rho$ und $n_1 \\ge n_0$ mit $\\bigl|\\tfrac{z_{k+1}}{z_k}\\bigr| \\le \\rho$ für $k \\ge n_1$",
+              "warum": "Der Limes superior gibt nur $\\le \\rho + \\varepsilon$. Ist jeder Quotient $\\tfrac12 + \\tfrac1k$, so ist $\\rho = \\tfrac12$, aber kein Quotient ist $\\le \\tfrac12$."
+            }
+          ],
+          "zeile": "Setze $q := \\tfrac{1 + \\rho}{2}$, also $0 < q < 1$ und $q > \\rho$. Nach Blatt 8.1 mit $\\varepsilon = q - \\rho$ gibt es $n_1 \\ge n_0$ mit $|z_{k+1}| \\le q\\,|z_k|$ für alle $k \\ge n_1$.",
+          "grund": "Oberhalb von $\\limsup + \\varepsilon$ liegen nur endlich viele Quotienten. Mit $n_1 \\ge n_0$ sind alle Quotienten erklärt.",
+          "stuetzt": [
+            "def-limsup",
+            "b8-1"
+          ]
+        },
+        {
+          "frage": "Wie hangelst du dich von $z_{n_1}$ zu einem beliebigen $z_k$?",
+          "wahl": [
+            {
+              "md": "Induktion über $k \\ge n_1$: $|z_k| \\le q^{k - n_1}\\,|z_{n_1}|$",
+              "richtig": true
+            },
+            {
+              "md": "Induktion über $k \\ge n_1$: $|z_k| \\le q^{k}$",
+              "warum": "Schon der Anfang $k = n_1$ verlangt $|z_{n_1}| \\le q^{n_1} < 1$, und das muss nicht gelten: Für $z_k = 100 \\cdot 2^{-k}$ ist $\\rho = \\tfrac12$, $q = \\tfrac34$, und mit $n_1 = 1$ hieße der Anfang $50 \\le \\tfrac34$."
+            },
+            {
+              "md": "Aus $|z_k| \\le q\\,|z_{k-1}|$ folgt $|z_k| \\le q\\,|z_{n_1}|$",
+              "warum": "Die Faktoren multiplizieren sich: Über $k - n_1$ Schritte entsteht $q^{k - n_1}$. Mit einem einzigen $q$ geht die geometrische Abnahme verloren."
+            }
+          ],
+          "zeile": "Für alle $k \\ge n_1$ gilt $|z_k| \\le q\\,|z_{k-1}| \\le \\dots \\le q^{k - n_1}\\,|z_{n_1}|$.",
+          "grund": "Induktion: Für $k = n_1$ steht Gleichheit da, und aus der Aussage für $k$ folgt mit $|z_{k+1}| \\le q\\,|z_k|$ die für $k + 1$.",
+          "stuetzt": [
+            "ax-induktion"
+          ]
+        },
+        {
+          "frage": "Wie schreibst du diese Schranke als Vielfaches der geometrischen Folge $(q^k)$?",
+          "wahl": [
+            {
+              "md": "Mit $c := q^{-n_1}\\,|z_{n_1}|$ gilt $|z_k| \\le c\\,q^k$",
+              "richtig": true
+            },
+            {
+              "md": "Mit $c := |z_{n_1}|$ gilt $|z_k| \\le c\\,q^k$",
+              "warum": "Es fehlt der Faktor $q^{-n_1} > 1$, denn $q^{k - n_1} = q^{-n_1} q^k$. Für $k = n_1$ verlangte die Schranke $|z_{n_1}| \\le |z_{n_1}|\\,q^{n_1}$, falsch für $z_{n_1} \\ne 0$."
+            },
+            {
+              "md": "Mit $c_k := q^{-k}\\,|z_k|$ gilt $|z_k| \\le c_k\\,q^k$",
+              "warum": "Das ist eine Gleichheit ohne Inhalt: $c_k$ hängt von $k$ ab, und $\\sum c_k q^k$ ist wieder $\\sum |z_k|$."
+            }
+          ],
+          "zeile": "Mit der von $k$ unabhängigen Konstanten $c := q^{-n_1}\\,|z_{n_1}|$ gilt $|z_k| \\le c\\,q^k$ für alle $k \\ge n_1$.",
+          "grund": "$q^{k - n_1} = q^{-n_1} q^k$, und $q^{-n_1}$ ist erklärt, weil $q > 0$.",
+          "stuetzt": [
+            "def-potenz"
+          ]
+        },
+        {
+          "frage": "Womit sicherst du die Konvergenz von $\\sum_{k \\ge n_1} c\\,q^k$?",
+          "wahl": [
+            {
+              "md": "Geometrische Reihe mit $0 < q < 1$, mal der Konstanten $c$",
+              "richtig": true
+            },
+            {
+              "md": "Quotientenkriterium: Der Quotient ist $q < 1$",
+              "warum": "Zirkelschluss: Das Quotientenkriterium ist gerade zu beweisen."
+            },
+            {
+              "md": "Die Glieder $c\\,q^k$ bilden eine Nullfolge",
+              "warum": "Eine Nullfolge als Glieder ist nur notwendig: Die harmonische Reihe hat Glieder $\\tfrac1k \\to 0$ und divergiert."
+            }
+          ],
+          "zeile": "$\\sum_{k \\ge n_1} c\\,q^k = c \\sum_{k \\ge n_1} q^k$ konvergiert nach Beispiel 10.6 und Satz 10.7, da $0 < q < 1$.",
+          "grund": "Geometrische Reihe; ein konstanter Faktor ändert an der Konvergenz nichts.",
+          "stuetzt": [
+            "s-geometrische-reihe"
+          ]
+        },
+        {
+          "frage": "Was folgt für die Ausgangsreihe?",
+          "wahl": [
+            {
+              "md": "Majorantenkriterium: $\\sum |z_k|$ konvergiert, also $\\sum z_k$ absolut",
+              "richtig": true
+            },
+            {
+              "md": "Nur $\\sum_{k \\ge n_1} |z_k|$ konvergiert; die Glieder vor $n_1$ bleiben offen",
+              "warum": "Endlich viele Glieder ändern nichts an der Konvergenz (Bemerkung 10.2); das Majorantenkriterium braucht die Schranke nur ab einem Index."
+            },
+            {
+              "md": "$\\sum z_k$ konvergiert, über $\\sum |z_k|$ sagt der Vergleich nichts",
+              "warum": "Die Schranke gilt für $|z_k|$. Angewandt auf die Beträge liefert das Majorantenkriterium direkt die Konvergenz von $\\sum |z_k|$ (Bemerkung 10.13)."
+            }
+          ],
+          "zeile": "Wegen $|z_k| \\le c\\,q^k$ für $k \\ge n_1$ konvergiert $\\sum |z_k|$ nach dem Majorantenkriterium (Satz 10.10); $\\sum z_k$ konvergiert also absolut.",
+          "grund": "Majorantenkriterium mit $a_k = c\\,q^k$, angewandt auf $(|z_k|)$.",
+          "stuetzt": [
+            "s-majorante"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$q$ liegt echt zwischen dem Limes superior und $1$; $n_1 \\ge n_0$, damit alle Quotienten erklärt sind.",
+          "Die Kette $|z_k| \\le q^{k - n_1}|z_{n_1}|$ ist per Induktion begründet.",
+          "Die Konstante $c = q^{-n_1}|z_{n_1}|$ hängt nicht von $k$ ab.",
+          "Geometrische Reihe und Majorantenkriterium sind genannt; das Ergebnis lautet absolute Konvergenz."
+        ]
+      }
     },
     {
       "id": "quotient-beweis",
       "type": "choice",
-      "label": "Beweis",
+      "label": "Geometrische Majorante",
       "md": "Warum folgt aus $\\left|\\tfrac{a_{k+1}}{a_k}\\right| \\to q < 1$ die Konvergenz von $\\sum a_k$?",
       "options": [
         {
@@ -353,7 +673,229 @@
           "md": "Weil die Teilsummen monoton sind."
         }
       ],
-      "explain": "Wähle $r$ mit $q < r < 1$. Ab einem $k_0$ gilt $\\left|\\tfrac{a_{k+1}}{a_k}\\right| \\le r$, also\n\n$$|a_{k_0 + m}| \\le r \\, |a_{k_0 + m - 1}| \\le \\dots \\le r^m \\, |a_{k_0}|.$$\n\nDie Summanden liegen ab $k_0$ unter der geometrischen Reihe $|a_{k_0}| \\sum r^m$, die wegen $r < 1$ konvergiert. Nach dem Majorantenkriterium konvergiert $\\sum a_k$ absolut. Die endlich vielen Summanden vor $k_0$ ändern daran nichts."
+      "explain": "Wähle $r$ mit $q < r < 1$. Ab einem $k_0$ gilt $\\left|\\tfrac{a_{k+1}}{a_k}\\right| \\le r$, also\n\n$$|a_{k_0 + m}| \\le r \\, |a_{k_0 + m - 1}| \\le \\dots \\le r^m \\, |a_{k_0}|.$$\n\nDie Summanden liegen ab $k_0$ unter der geometrischen Reihe $|a_{k_0}| \\sum r^m$, die wegen $r < 1$ konvergiert. Nach dem Majorantenkriterium konvergiert $\\sum a_k$ absolut. Die endlich vielen Summanden vor $k_0$ ändern daran nichts.",
+      "teil": "beweis"
+    },
+    {
+      "type": "gang",
+      "id": "ana1-t-vergleich",
+      "teil": "typen",
+      "label": "Majorante oder Minorante finden",
+      "titel": "Eine Majorante bauen",
+      "md": "Zeige, dass $\\sum_{k \\ge 1} \\dfrac{k+1}{k^3+1}$ absolut konvergiert.",
+      "haben": [
+        "$z_k = \\dfrac{k+1}{k^3+1}$ für $k \\ge 1$"
+      ],
+      "wollen": {
+        "md": "$\\sum_{k \\ge 1} \\dfrac{k+1}{k^3+1}$ konvergiert absolut"
+      },
+      "zuege": [
+        {
+          "frage": "Wurzel, Quotient oder Vergleich: Womit gehst du an diese Glieder?",
+          "wahl": [
+            {
+              "md": "Vergleich mit $\\sum k^s$, das $s$ aus Zähler- und Nennergrad",
+              "richtig": true
+            },
+            {
+              "md": "Quotientenkriterium, denn jeder Quotient ist kleiner als $1$",
+              "warum": "Jeder Quotient ist zwar kleiner als $1$, aber sie streben gegen $1$; der Limes superior ist $1$, das Kriterium entscheidet nichts."
+            },
+            {
+              "md": "Wurzelkriterium, denn der Nenner wächst wie $k^3$",
+              "warum": "Auch die $k$-te Wurzel strebt gegen $1$, wie bei jedem Quotienten zweier Polynome in $k$; keine Aussage (Bemerkung 10.20)."
+            }
+          ],
+          "zeile": "Die Glieder sind ein Quotient zweier Polynome in $k$; Wurzel und Quotient streben gegen $1$. Ich vergleiche mit $\\sum k^s$.",
+          "grund": "Zählergrad $1$, Nennergrad $3$: Die Glieder verhalten sich wie $k^{-2}$, und $\\sum k^{-2}$ konvergiert.",
+          "stuetzt": [
+            "s-reihe-ks"
+          ]
+        },
+        {
+          "frage": "In welche Richtung schätzt du Zähler und Nenner ab, um eine Majorante zu bekommen?",
+          "wahl": [
+            {
+              "md": "Zähler nach oben, Nenner nach unten",
+              "richtig": true
+            },
+            {
+              "md": "Zähler nach oben, Nenner nach oben",
+              "warum": "Ein größerer Nenner macht den Bruch kleiner: $k^3 + 1 \\le 2k^3$ gibt $\\tfrac{k+1}{k^3+1} \\ge \\tfrac{k+1}{2k^3}$, eine Schranke nach unten."
+            },
+            {
+              "md": "Zähler nach unten, Nenner nach unten",
+              "warum": "Ein kleinerer Zähler verkleinert den Bruch: Mit $k + 1 \\ge k$ entsteht keine obere Schranke für das Glied."
+            }
+          ],
+          "zeile": "Für $k \\ge 1$ gilt $k + 1 \\le 2k$ und $k^3 + 1 \\ge k^3 > 0$.",
+          "grund": "$1 \\le k$ und $1 > 0$. Für eine obere Schranke des Bruchs wird der Zähler vergrößert und der Nenner verkleinert.",
+          "stuetzt": [
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Welche konvergente Majorante ergibt sich?",
+          "wahl": [
+            {
+              "md": "$0 \\le \\dfrac{k+1}{k^3+1} \\le \\dfrac{2}{k^2}$",
+              "richtig": true
+            },
+            {
+              "md": "$0 \\le \\dfrac{k+1}{k^3+1} \\le \\dfrac{2}{k}$",
+              "warum": "Die Ungleichung stimmt, aber $\\sum \\tfrac2k$ divergiert; eine divergente Majorante beweist nichts."
+            },
+            {
+              "md": "$0 \\le \\dfrac{k+1}{k^3+1} \\le \\dfrac{1}{k^2}$",
+              "warum": "Für $k = 2$ steht links $\\tfrac39 = \\tfrac13$, rechts $\\tfrac14$: Die Ungleichung ist falsch, der Faktor $2$ aus dem Zähler fehlt."
+            }
+          ],
+          "zeile": "Für $k \\ge 1$ ist $0 \\le \\dfrac{k+1}{k^3+1} \\le \\dfrac{2k}{k^3} = \\dfrac{2}{k^2}$.",
+          "grund": "Zähler durch $2k$ ersetzt, Nenner durch $k^3$; gekürzt mit $k > 0$.",
+          "stuetzt": [
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Womit sicherst du die Konvergenz von $\\sum_{k \\ge 1} \\tfrac{2}{k^2}$?",
+          "wahl": [
+            {
+              "md": "Beispiel 10.11 mit $s = -2$ und Satz 10.7",
+              "richtig": true
+            },
+            {
+              "md": "Quotientenkriterium mit $\\tfrac{k^2}{(k+1)^2} < 1$",
+              "warum": "Der Quotient strebt gegen $1$; das Kriterium entscheidet bei $\\sum k^s$ nie (Bemerkung 10.20.3)."
+            },
+            {
+              "md": "Die Glieder $\\tfrac{2}{k^2}$ bilden eine Nullfolge",
+              "warum": "Nullfolge ist nur notwendig: Auch $\\tfrac1k \\to 0$, und $\\sum \\tfrac1k$ divergiert."
+            }
+          ],
+          "zeile": "$\\sum_{k \\ge 1} \\tfrac{2}{k^2}$ konvergiert nach Beispiel 10.11 ($s = -2$) und Satz 10.7.",
+          "grund": "Beispiel 10.11 vergleicht $k^{-2}$ mit der Teleskopreihe $\\sum \\tfrac{2}{k(k+1)}$.",
+          "stuetzt": [
+            "s-reihe-ks"
+          ]
+        },
+        {
+          "frage": "Was folgt für die Reihe?",
+          "wahl": [
+            {
+              "md": "Majorantenkriterium: Sie konvergiert absolut",
+              "richtig": true
+            },
+            {
+              "md": "Sie konvergiert, aber das Kriterium sagt nichts über Beträge",
+              "warum": "Die Glieder sind positiv, Glied und Betrag stimmen überein. Außerdem liefert das Majorantenkriterium stets absolute Konvergenz (Bemerkung 10.13)."
+            },
+            {
+              "md": "Sie konvergiert, und ihre Summe ist $\\sum_{k \\ge 1} \\tfrac{2}{k^2}$",
+              "warum": "Die Majorante liefert nur die Schranke $\\sum z_k \\le \\sum \\tfrac{2}{k^2}$, keinen Wert. Schon das erste Glied ist kleiner: $z_1 = 1 < 2 = \\tfrac{2}{1^2}$."
+            }
+          ],
+          "zeile": "Da $|z_k| = z_k \\le \\tfrac{2}{k^2}$ für alle $k \\ge 1$ und $\\sum \\tfrac{2}{k^2}$ konvergiert, konvergiert $\\sum z_k$ nach dem Majorantenkriterium absolut.",
+          "grund": "Satz 10.10 mit $a_k = \\tfrac{2}{k^2}$.",
+          "stuetzt": [
+            "s-majorante"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Wahl des Vergleichs ist begründet: Wurzel und Quotient streben gegen $1$.",
+          "Die Abschätzung $\\tfrac{k+1}{k^3+1} \\le \\tfrac{2}{k^2}$ gilt für alle $k \\ge 1$, mit Zähler nach oben und Nenner nach unten.",
+          "Die Konvergenz von $\\sum \\tfrac{2}{k^2}$ ist mit Beispiel 10.11 begründet, nicht mit Quotient oder Nullfolge.",
+          "Das Ergebnis lautet absolute Konvergenz nach dem Majorantenkriterium."
+        ]
+      }
+    },
+    {
+      "id": "minorante",
+      "type": "choice",
+      "teil": "typen",
+      "md": "Welche Abschätzung zeigt, dass $\\sum_{k \\ge 1} \\dfrac{\\sqrt k}{k+1}$ divergiert?",
+      "options": [
+        {
+          "md": "$\\dfrac{\\sqrt k}{k+1} \\ge \\dfrac{\\sqrt k}{2k} = \\dfrac{1}{2\\sqrt k} \\ge \\dfrac{1}{2k}$, eine harmonische Minorante",
+          "correct": true
+        },
+        {
+          "md": "$\\dfrac{\\sqrt k}{k+1} \\le \\dfrac{1}{\\sqrt k}$, und $\\sum \\dfrac{1}{\\sqrt k}$ divergiert",
+          "why": "Die Ungleichung stimmt, aber eine divergente Majorante beweist nichts: Auch $\\tfrac{1}{k^2} \\le \\tfrac{1}{\\sqrt k}$."
+        },
+        {
+          "md": "Der Quotient zweier Nachbarglieder strebt gegen $1$, also divergiert die Reihe",
+          "why": "Grenzwert $1$ entscheidet nichts: Bei $\\sum \\tfrac{1}{k^2}$ strebt der Quotient ebenfalls gegen $1$, und sie konvergiert."
+        },
+        {
+          "md": "Die Glieder bilden keine Nullfolge",
+          "why": "Doch: $\\tfrac{\\sqrt k}{k+1} \\le \\tfrac{1}{\\sqrt k} \\to 0$. Der Nullfolgentest greift hier nicht."
+        }
+      ],
+      "explain": "Für $k \\ge 1$ ist $k + 1 \\le 2k$ und $\\sqrt k \\le k$. Also liegt jedes Glied über $\\tfrac{1}{2k}$, und $\\sum \\tfrac{1}{2k}$ divergiert (harmonische Reihe, Satz 10.7). Nach dem Minorantenkriterium (Satz 10.10.2) divergiert die Reihe. Für eine Minorante schätzt man nach **unten** ab: Zähler verkleinern, Nenner vergrößern."
+    },
+    {
+      "id": "ve1",
+      "type": "anim",
+      "md": "**Quotientenkriterium** an $\\sum \\tfrac{k}{2^k}$.",
+      "widget": "derivation",
+      "params": {
+        "start": 0,
+        "lines": [
+          {
+            "tex": "a_k = \\frac{k}{2^k}",
+            "why": "Konvergiert $\\sum a_k$?"
+          },
+          {
+            "tex": "\\frac{a_{k+1}}{a_k} = \\frac{k + 1}{2^{k+1}} \\cdot \\frac{2^k}{k} = \\frac{k + 1}{2k}",
+            "why": "Bilden und kürzen."
+          },
+          {
+            "tex": "\\frac{k + 1}{2k} \\to \\frac12 < 1",
+            "why": "Der Quotient bleibt am Ende unter $1$."
+          },
+          {
+            "tex": "\\textstyle\\sum \\frac{k}{2^k} \\text{ konvergiert absolut}",
+            "why": "Nach Satz 10.18. Der Wert ist übrigens $2$."
+          }
+        ]
+      },
+      "int": [
+        "k"
+      ],
+      "timeline": [
+        {
+          "caption": "Glieder.",
+          "to": {
+            "k": 1
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Quotient.",
+          "to": {
+            "k": 2
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Grenzwert.",
+          "to": {
+            "k": 3
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Ergebnis.",
+          "to": {
+            "k": 4
+          },
+          "dur": 900
+        }
+      ],
+      "teil": "typen",
+      "label": "Quotientenkriterium anwenden"
     },
     {
       "id": "grenzfall",
@@ -373,15 +915,46 @@
           "why": "Es kommt auf den Grenzwert an, und der ist $1$. Außerdem divergiert $\\sum \\tfrac1k$."
         }
       ],
-      "explain": "Bei $q = 1$ versagen Quotienten- und Wurzelkriterium immer. Für $\\sum \\tfrac{1}{k^2}$ hilft die Majorante $\\tfrac{1}{k(k-1)} = \\tfrac{1}{k-1} - \\tfrac1k$, eine Teleskopsumme."
+      "explain": "Strebt der Quotient gegen $1$, entscheiden Quotienten- und Wurzelkriterium nichts (Bemerkung 10.20.3). Für $\\sum \\tfrac{1}{k^2}$ hilft die Majorante $\\tfrac{2}{k(k+1)}$ (Beispiel 10.11), für $\\sum \\tfrac1k$ die Blöcke der harmonischen Reihe.",
+      "teil": "typen"
     },
     {
-      "id": "absolut",
-      "type": "truefalse",
-      "md": "Jede konvergente Reihe konvergiert absolut.",
-      "answer": false,
-      "whyNot": "$\\sum \\tfrac{(-1)^{k+1}}{k}$ konvergiert nach Leibniz, aber $\\sum \\tfrac1k$ divergiert.",
-      "explain": "Umgekehrt gilt: Absolut konvergente Reihen konvergieren, und man darf ihre Summanden beliebig umordnen, ohne den Wert zu ändern. Bei nur bedingt konvergenten Reihen kann eine Umordnung jeden beliebigen Wert ergeben."
+      "type": "choice",
+      "md": "Was sagt das Wurzelkriterium über $\\sum \\tfrac1k$ und $\\sum \\tfrac{1}{k^2}$?",
+      "options": [
+        {
+          "md": "nichts, bei beiden strebt die $k$-te Wurzel gegen $1$",
+          "correct": true
+        },
+        {
+          "md": "Die erste divergiert, die zweite konvergiert.",
+          "why": "Das stimmt, folgt aber nicht aus dem Wurzelkriterium: Beide Limites superiores sind $1$."
+        },
+        {
+          "md": "Beide konvergieren, weil jede Wurzel kleiner als $1$ ist.",
+          "why": "Für $k \\ge 2$ ist $\\sqrt[k]{1/k} < 1$, aber gefordert ist ein Limes superior unter $1$. Und $\\sum \\tfrac1k$ divergiert."
+        },
+        {
+          "md": "Beide divergieren, weil der Limes superior nicht unter $1$ liegt.",
+          "why": "Divergenz folgt erst aus einem Limes superior über $1$. Bei genau $1$ gibt es keine Aussage, und $\\sum \\tfrac{1}{k^2}$ konvergiert."
+        }
+      ],
+      "explain": "Nach Blatt 6.4 gilt $\\sqrt[k]{k} \\to 1$, also $\\sqrt[k]{1/k} = \\tfrac{1}{\\sqrt[k]{k}} \\to 1$ und $\\sqrt[k]{1/k^2} = \\bigl(\\tfrac{1}{\\sqrt[k]{k}}\\bigr)^2 \\to 1$. Das ist Bemerkung 10.20.3: Bei $\\sum k^s$ schweigt das Wurzelkriterium, entschieden wird durch Vergleich (Beispiel 10.11).",
+      "label": "Wurzelkriterium anwenden",
+      "id": "vq1",
+      "teil": "typen"
+    },
+    {
+      "id": "wurzel-quotient",
+      "type": "numeric",
+      "teil": "typen",
+      "label": "Wurzelgrenzwert über den Quotienten bestimmen",
+      "md": "Bestimme $\\displaystyle\\lim_{n\\to\\infty} \\sqrt[n]{\\binom{2n}{n}}$.",
+      "hint": "Die $n$-te Wurzel direkt auszurechnen ist mühsam. Was macht der Quotient zweier Nachbarglieder $\\tbinom{2n+2}{n+1} \\big/ \\tbinom{2n}{n}$?",
+      "answer": 4,
+      "tolerance": 0,
+      "placeholder": "Grenzwert",
+      "explain": "Mit $a_n = \\binom{2n}{n} > 0$ ist $\\dfrac{a_{n+1}}{a_n} = \\dfrac{(2n+2)!\\,(n!)^2}{((n+1)!)^2\\,(2n)!} = \\dfrac{(2n+2)(2n+1)}{(n+1)^2} = \\dfrac{2(2n+1)}{n+1} \\to 4$. Konvergiert der Quotient, so konvergiert die $n$-te Wurzel gegen denselben Grenzwert (Blatt 8.3 (i), eine Folge der Kette aus Bemerkung 10.20.2). Also $\\sqrt[n]{\\binom{2n}{n}} \\to 4$. Den Beweis führt der geführte Beweis zu Blatt 8, Aufgabe 3 (i)."
     },
     {
       "type": "choice",
@@ -404,80 +977,265 @@
           "why": "Eine divergente Majorante beweist nichts."
         }
       ],
-      "explain": "$\\tfrac{a_{n+1}}{a_n} = (\\tfrac{n}{n+1})^n \\to \\tfrac1e < 1$: konvergent.",
-      "label": "Verständnis",
-      "id": "v1"
+      "explain": "$\\tfrac{a_{n+1}}{a_n} = \\tfrac{(n+1)!}{(n+1)^{n+1}} \\cdot \\tfrac{n^n}{n!} = \\bigl(\\tfrac{n}{n+1}\\bigr)^n = \\tfrac{1}{(1 + 1/n)^n} \\to \\tfrac1e < 1$: absolut konvergent. Der Quotient ist der Kehrwert von $\\bigl(1 + \\tfrac1n\\bigr)^n$, dem Quotienten aus Blatt 8.3 (i) für $\\tfrac{n^n}{n!}$.",
+      "label": "Kriterium wählen",
+      "id": "v1",
+      "teil": "typen"
+    },
+    {
+      "id": "absolut",
+      "type": "truefalse",
+      "md": "Liefert das Majorantenkriterium die Konvergenz von $\\sum z_k$, so kann $\\sum z_k$ trotzdem nur bedingt konvergent sein.",
+      "answer": false,
+      "whyNot": "Das Majorantenkriterium vergleicht die Beträge $|z_k|$ mit $a_k$; damit konvergiert $\\sum |z_k|$, die Reihe ist absolut konvergent.",
+      "explain": "Bemerkung 10.13: Die Voraussetzung $|z_k| \\le a_k$ betrifft die Beträge, also liefert Satz 10.10 angewandt auf $(|z_k|)$ die Konvergenz von $\\sum |z_k|$. Bedingt konvergente Reihen wie $\\sum \\tfrac{(-1)^k}{k}$ lassen sich deshalb nie mit einer Majorante erledigen; für sie braucht es das Leibnizkriterium.",
+      "teil": "typen",
+      "label": "Aussage prüfen"
     },
     {
       "type": "truefalse",
       "md": "Liefert das Quotientenkriterium eine Entscheidung, so auch das Wurzelkriterium.",
       "answer": true,
-      "explain": "Das Wurzelkriterium ist stärker: $\\limsup\\sqrt[n]{a_n} \\le \\limsup\\tfrac{a_{n+1}}{a_n}$.",
-      "label": "Klausur",
-      "id": "v2"
-    },
-    {
-      "type": "truefalse",
-      "md": "Konvergiert $\\sum a_n$, so auch $\\sum a_n^2$.",
-      "answer": false,
-      "explain": "$a_n = \\tfrac{(-1)^n}{\\sqrt n}$: $\\sum a_n^2 = \\sum\\tfrac1n$.",
-      "label": "Klausur",
-      "id": "v3"
-    },
-    {
-      "type": "truefalse",
-      "md": "$\\sum_{n \\ge 1}\\tfrac{\\sin n}{n}$ konvergiert.",
-      "answer": true,
-      "explain": "Dirichlet: Beschränkte Partialsummen von $\\sin n$ mal monoton fallende Nullfolge.",
-      "label": "Extrem",
-      "id": "v4"
+      "explain": "Bemerkung 10.20.2 (bewiesen als Blatt 8.4): Für $a_n > 0$ gilt $\\liminf \\tfrac{a_{n+1}}{a_n} \\le \\liminf \\sqrt[n]{a_n} \\le \\limsup \\sqrt[n]{a_n} \\le \\limsup \\tfrac{a_{n+1}}{a_n}$. Ist der rechte Rand unter $1$, so auch der Limes superior der Wurzel; ist der linke Rand über $1$, so auch der Limes superior der Wurzel, und die Reihe divergiert. Umgekehrt gilt es nicht: Das Wurzelkriterium entscheidet manchmal, wo der Quotient schweigt.",
+      "id": "v2",
+      "teil": "typen"
     },
     {
       "id": "neu1",
       "type": "gen",
       "gen": "ana-kriterien",
       "level": 1,
-      "label": "Quotient"
+      "label": "Quotient",
+      "teil": "typen"
     },
     {
       "id": "neu2",
       "type": "gen",
       "gen": "ana-kriterien",
       "level": 2,
-      "label": "Entscheiden"
+      "label": "Entscheiden",
+      "teil": "typen"
     },
     {
       "id": "neu3",
       "type": "gen",
       "gen": "ana-kriterien",
       "level": 3,
-      "label": "Wurzel"
+      "label": "Wurzel",
+      "teil": "typen"
     },
     {
       "id": "neu4",
       "type": "gen",
       "gen": "ana-kriterien",
-      "level": 4
+      "level": 4,
+      "teil": "typen",
+      "label": "Kriterium wählen (mit Vorschau auf Leibniz)"
     },
     {
       "type": "gen",
       "gen": "ana-kriterien",
       "level": 4,
-      "id": "x41"
+      "id": "x41",
+      "teil": "typen"
+    },
+    {
+      "type": "gang",
+      "id": "ana1-b08-3a",
+      "teil": "blatt",
+      "knoten": "b8-3a",
+      "label": "Blatt 8 · Aufgabe 3 (i)",
+      "titel": "Vom Quotienten zur Wurzel",
+      "md": "Für eine Folge positiver Zahlen $a_n$ existiere $L := \\lim_{n\\to\\infty} \\frac{a_{n+1}}{a_n}$ in $[0, \\infty]$. Zeige, dass dann auch $\\sqrt[n]{a_n}$ gegen $L$ strebt, und folgere $\\lim_{n\\to\\infty} \\frac{n}{\\sqrt[n]{n!}} = e$.",
+      "haben": [
+        "$a_n > 0$ für alle $n \\in \\N$",
+        "$L := \\lim_{n\\to\\infty} \\frac{a_{n+1}}{a_n}$ existiert in $[0, \\infty]$",
+        "Aufgabe 4: $\\liminf_{n\\to\\infty} \\frac{a_{n+1}}{a_n} \\le \\liminf_{n\\to\\infty} \\sqrt[n]{a_n} \\le \\limsup_{n\\to\\infty} \\sqrt[n]{a_n} \\le \\limsup_{n\\to\\infty} \\frac{a_{n+1}}{a_n}$"
+      ],
+      "wollen": {
+        "md": "$\\lim_{n\\to\\infty} \\sqrt[n]{a_n} = L$, und daraus $\\lim_{n\\to\\infty} \\frac{n}{\\sqrt[n]{n!}} = e$"
+      },
+      "szene": {
+        "widget": "sequence",
+        "params": {
+          "term": "n/fact(n)^(1/n)",
+          "mode": "terms",
+          "nMax": 40,
+          "n": 40,
+          "limit": "e",
+          "limitLabel": "e",
+          "yRange": [
+            0,
+            3
+          ],
+          "readout": "$n = {N|0}$, Glied ${a|3}$"
+        },
+        "caption": "Die Glieder $\\frac{n}{\\sqrt[n]{n!}}$ bis $n = 40$; die gestrichelte Linie liegt auf der Höhe $e \\approx 2{,}718$."
+      },
+      "zuege": [
+        {
+          "frage": "Was sagt die Existenz von $L$ über Limes inferior und Limes superior der Quotienten $q_n := \\frac{a_{n+1}}{a_n}$?",
+          "wahl": [
+            {
+              "md": "$\\liminf_{n\\to\\infty} q_n = \\limsup_{n\\to\\infty} q_n = L$, auch für $L = \\infty$",
+              "richtig": true
+            },
+            {
+              "md": "$\\liminf_{n\\to\\infty} q_n = \\limsup_{n\\to\\infty} q_n = L$, aber nur für $L < \\infty$",
+              "warum": "Auch für $L = \\infty$ stimmt es: Dann ist $(q_n)$ nach oben unbeschränkt, also $\\limsup_{n\\to\\infty} q_n = \\infty$ nach Definition 9.41, und $\\liminf_{n\\to\\infty} q_n = \\infty$ nach Bemerkung 9.45."
+            },
+            {
+              "md": "$\\limsup_{n\\to\\infty} q_n = \\sup_n q_n$ und $\\liminf_{n\\to\\infty} q_n = \\inf_n q_n$, beide gleich $L$",
+              "warum": "Limes superior und Supremum sind verschieden: Für $a_n = n$ ist $q_n = 1 + \\frac1n$, also $\\sup_n q_n = 2$, aber $L = 1$. Es zählen nur die Endstücke der Folge, nicht ihre ersten Glieder."
+            }
+          ],
+          "zeile": "Für $q_n := \\frac{a_{n+1}}{a_n} > 0$ gilt $\\liminf_{n\\to\\infty} q_n = \\limsup_{n\\to\\infty} q_n = L$.",
+          "grund": "Ist $L < \\infty$, so ist $(q_n)$ konvergent, also beschränkt (Satz 9.6), und Korollar 9.44 gibt die Gleichheit; ist $L = \\infty$, so ist $(q_n)$ nach oben unbeschränkt, also $\\limsup_{n\\to\\infty} q_n = \\infty$ (Definition 9.41), und $\\liminf_{n\\to\\infty} q_n = \\infty$ nach Bemerkung 9.45.",
+          "stuetzt": [
+            "s-beschraenkt",
+            "s-limsup-konvergenz",
+            "def-limsup",
+            "s-limsup-unendlich"
+          ]
+        },
+        {
+          "frage": "Was liefert die Kette aus Aufgabe 4 für $\\sqrt[n]{a_n}$?",
+          "wahl": [
+            {
+              "md": "Beide, $\\liminf_{n\\to\\infty} \\sqrt[n]{a_n}$ und $\\limsup_{n\\to\\infty} \\sqrt[n]{a_n}$, sind gleich $L$",
+              "richtig": true
+            },
+            {
+              "md": "Nur $\\liminf_{n\\to\\infty} \\sqrt[n]{a_n} \\ge L$; nach oben bleibt es offen",
+              "warum": "Die Kette schließt auch rechts ab: $\\limsup_{n\\to\\infty} \\sqrt[n]{a_n} \\le \\limsup_{n\\to\\infty} q_n = L$. Zusammen mit der linken Seite sind beide gleich $L$."
+            },
+            {
+              "md": "$\\sqrt[n]{a_n} \\le \\frac{a_{n+1}}{a_n}$ für jedes $n$, die Kette gilt gliedweise",
+              "warum": "Die Kette vergleicht nur Limes inferior und superior, nicht die einzelnen Glieder: Für $a_n = \\frac{1}{n!}$ ist $\\sqrt[1]{a_1} = 1$, aber $\\frac{a_2}{a_1} = \\frac12$."
+            }
+          ],
+          "zeile": "Mit Aufgabe 4 gilt $L = \\liminf_{n\\to\\infty} q_n \\le \\liminf_{n\\to\\infty} \\sqrt[n]{a_n} \\le \\limsup_{n\\to\\infty} \\sqrt[n]{a_n} \\le \\limsup_{n\\to\\infty} q_n = L$, also $\\liminf_{n\\to\\infty} \\sqrt[n]{a_n} = \\limsup_{n\\to\\infty} \\sqrt[n]{a_n} = L$.",
+          "grund": "Beide Enden der Kette sind nach der vorigen Zeile gleich $L$; was zwischen $L$ und $L$ liegt, ist $L$, auch für $L = \\infty$.",
+          "stuetzt": [
+            "b8-4"
+          ]
+        },
+        {
+          "frage": "Wie schließt du von $\\liminf_{n\\to\\infty} \\sqrt[n]{a_n} = \\limsup_{n\\to\\infty} \\sqrt[n]{a_n} = L$ auf $\\sqrt[n]{a_n} \\to L$?",
+          "wahl": [
+            {
+              "md": "Für $L < \\infty$ mit Korollar 9.44, für $L = \\infty$ mit Bemerkung 9.45",
+              "richtig": true
+            },
+            {
+              "md": "Für $L < \\infty$ mit Korollar 9.44; $L = \\infty$ kommt bei $a_n > 0$ nicht vor",
+              "warum": "Der Fall kommt vor: Für $a_n = n!$ ist $\\frac{a_{n+1}}{a_n} = n + 1 \\to \\infty$. Nach der Kette ist dann auch $\\liminf_{n\\to\\infty} \\sqrt[n]{a_n} = \\infty$; die Folge ist unbeschränkt, und dieser Fall braucht Bemerkung 9.45."
+            },
+            {
+              "md": "Mit Korollar 9.44, und zwar gleich für jedes $L \\in [0, \\infty]$",
+              "warum": "Korollar 9.44 verlangt eine beschränkte Folge. Für $L = \\infty$ ist $(\\sqrt[n]{a_n})$ unbeschränkt, etwa $\\sqrt[n]{a_n} = n$ für $a_n = n^n$."
+            }
+          ],
+          "zeile": "Ist $L < \\infty$, so ist $(\\sqrt[n]{a_n})$ nach unten durch $0$ und wegen $\\limsup_{n\\to\\infty} \\sqrt[n]{a_n} = L < \\infty$ auch nach oben beschränkt, und Korollar 9.44 gibt $\\sqrt[n]{a_n} \\to L$. Ist $L = \\infty$, so folgt $\\sqrt[n]{a_n} \\to \\infty$ aus $\\liminf_{n\\to\\infty} \\sqrt[n]{a_n} = \\infty$ mit Bemerkung 9.45.",
+          "grund": "Eine nach oben unbeschränkte Folge hätte nach Definition 9.41 den Limes superior $\\infty$; bei $L < \\infty$ ist die Folge also beschränkt, wie Korollar 9.44 es verlangt.",
+          "stuetzt": [
+            "def-limsup",
+            "s-limsup-konvergenz",
+            "s-limsup-unendlich"
+          ]
+        },
+        {
+          "frage": "Welche Folge $(a_n)$ setzt du ein, damit $\\sqrt[n]{a_n}$ gleich $\\frac{n}{\\sqrt[n]{n!}}$ ist?",
+          "wahl": [
+            {
+              "md": "$a_n = \\frac{n^n}{n!}$, mit $\\sqrt[n]{a_n} = \\frac{n}{\\sqrt[n]{n!}}$",
+              "richtig": true
+            },
+            {
+              "md": "$a_n = \\frac{n}{n!}$, mit $\\sqrt[n]{a_n} = \\frac{n}{\\sqrt[n]{n!}}$",
+              "warum": "Die Wurzel trifft auch den Zähler: $\\sqrt[n]{\\frac{n}{n!}} = \\frac{\\sqrt[n]{n}}{\\sqrt[n]{n!}}$, und $\\sqrt[n]{n} < n$ für $n \\ge 2$. Erst der Zähler $n^n$ liefert $\\sqrt[n]{n^n} = n$."
+            },
+            {
+              "md": "$a_n = \\frac{n!}{n^n}$, mit $\\sqrt[n]{a_n} = \\frac{n}{\\sqrt[n]{n!}}$",
+              "warum": "Das ist der Kehrwert: $\\sqrt[n]{\\frac{n!}{n^n}} = \\frac{\\sqrt[n]{n!}}{n}$, die behauptete Gleichheit gilt nicht. Ans Ziel käme man so nur über einen Umweg, den Kehrwert des Grenzwerts."
+            }
+          ],
+          "zeile": "Setze $a_n := \\frac{n^n}{n!} > 0$; dann ist $\\sqrt[n]{a_n} = \\frac{n}{\\sqrt[n]{n!}}$.",
+          "grund": "$\\frac{n}{\\sqrt[n]{n!}}$ ist positiv und hat die $n$-te Potenz $\\frac{n^n}{n!}$; nach der Eindeutigkeit der nichtnegativen $n$-ten Wurzel (Satz 4.4) ist es $\\sqrt[n]{\\frac{n^n}{n!}}$.",
+          "stuetzt": [
+            "s-wurzel"
+          ]
+        },
+        {
+          "frage": "Wie lautet für $a_n = \\frac{n^n}{n!}$ der Quotient $\\frac{a_{n+1}}{a_n}$?",
+          "wahl": [
+            {
+              "md": "$\\frac{(n+1)^{n+1}}{(n+1)!} \\cdot \\frac{n!}{n^n} = \\left(1 + \\frac1n\\right)^n$",
+              "richtig": true
+            },
+            {
+              "md": "$\\frac{(n+1)^{n+1}}{n!} \\cdot \\frac{n!}{n^n} = (n+1)\\left(1 + \\frac1n\\right)^n$",
+              "warum": "Im Nenner von $a_{n+1}$ steht $(n+1)!$, nicht $n!$. Mit $(n+1)! = (n+1) \\cdot n!$ kürzt sich der Faktor $n+1$ heraus."
+            },
+            {
+              "md": "$\\frac{(n+1)^n}{(n+1)!} \\cdot \\frac{n!}{n^n} = \\frac{1}{n+1}\\left(1 + \\frac1n\\right)^n$",
+              "warum": "Der Exponent wandert mit dem Index: In $a_{n+1}$ steht $(n+1)^{n+1}$, nicht $(n+1)^n$. So fehlt ein Faktor $n+1$."
+            }
+          ],
+          "zeile": "Es ist $\\frac{a_{n+1}}{a_n} = \\frac{(n+1)^{n+1}}{(n+1)!} \\cdot \\frac{n!}{n^n} = \\frac{(n+1)^n}{n^n} = \\left(1 + \\frac1n\\right)^n$.",
+          "grund": "Mit $(n+1)! = (n+1) \\cdot n!$ und $(n+1)^{n+1} = (n+1) \\cdot (n+1)^n$ kürzt sich der Faktor $n+1$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Wogegen strebt $\\left(1 + \\frac1n\\right)^n$, und was folgt daraus?",
+          "wahl": [
+            {
+              "md": "Gegen $e$; nach dem ersten Teil strebt $\\sqrt[n]{a_n}$ gegen $e$",
+              "richtig": true
+            },
+            {
+              "md": "Gegen $1$, da $1 + \\frac1n \\to 1$; also strebt $\\sqrt[n]{a_n}$ gegen $1$",
+              "warum": "Basis und Exponent laufen zugleich, man darf nicht erst die Basis durch ihren Grenzwert ersetzen: $\\left(1 + \\frac1n\\right)^n$ wächst und ist schon für $n = 1$ gleich $2$. Der Grenzwert ist $e$ (Satz 9.24)."
+            },
+            {
+              "md": "Gegen $e$; nach dem ersten Teil strebt $a_n$ gegen $e$",
+              "warum": "Der erste Teil spricht über $\\sqrt[n]{a_n}$, nicht über $a_n$. Hier ist $n! \\le n^{n-1}$, also $a_n = \\frac{n^n}{n!} \\ge n$, und $a_n \\to \\infty$."
+            }
+          ],
+          "zeile": "Nach Definition und Satz 9.24 gilt $\\left(1 + \\frac1n\\right)^n \\to e$, also $L = e$, und der erste Teil liefert $\\frac{n}{\\sqrt[n]{n!}} = \\sqrt[n]{a_n} \\to e$.",
+          "grund": "$e$ ist als Grenzwert der wachsenden, beschränkten Folge $\\left(1 + \\frac1n\\right)^n$ definiert; damit existiert $L = e \\in [0, \\infty]$, und der erste Teil ist anwendbar.",
+          "stuetzt": [
+            "def-zahl-e"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$\\liminf_{n\\to\\infty} q_n = \\limsup_{n\\to\\infty} q_n = L$ ist für $L < \\infty$ und für $L = \\infty$ begründet.",
+          "Die Kette aus Aufgabe 4 steht da, und an beiden Enden ist $L$ eingesetzt.",
+          "Der Schluss auf $\\sqrt[n]{a_n} \\to L$ trennt die Fälle: Beschränktheit und Korollar 9.44 für $L < \\infty$, Bemerkung 9.45 für $L = \\infty$.",
+          "Mit $a_n = \\frac{n^n}{n!}$ ist der Quotient über $(n+1)! = (n+1) \\cdot n!$ zu $\\left(1 + \\frac1n\\right)^n$ gekürzt, und dessen Grenzwert $e$ ist mit Satz 9.24 belegt.",
+          "$\\sqrt[n]{a_n} = \\frac{n}{\\sqrt[n]{n!}}$ ist begründet, und das Ergebnis betrifft $\\sqrt[n]{a_n}$, nicht $a_n$."
+        ]
+      }
     },
     {
       "id": "summary",
       "type": "summary",
       "md": "Das Wichtigste:",
       "points": [
-        "Majorante: Liegt eine Reihe betragsmäßig unter einer konvergenten, konvergiert sie absolut.",
-        "Quotient oder Wurzel mit Grenzwert $q < 1$: konvergent, $q > 1$: divergent, $q = 1$: keine Aussage.",
-        "Leibniz: alternierend mit monoton fallenden Beträgen gegen $0$ konvergiert, Fehler höchstens das nächste Glied.",
-        "Absolut konvergent ist stärker als konvergent.",
-        "Fakultäten: Quotient; $n$-te Potenzen: Wurzel; Vorzeichenwechsel: Leibniz oder Dirichlet.",
-        "Vergleiche gelten nur für nichtnegative Glieder.",
-        "Quotientenkriterium: Grenzwert unter $1$ konvergent, über $1$ divergent, gleich $1$ offen."
-      ]
+        "Cauchykriterium für Reihen: $\\sum z_k$ konvergiert genau dann, wenn die Endstücke $\\sum_{k=n}^m z_k$ für große $n$ beliebig klein werden.",
+        "Eine konvergente Majorante der Beträge, $|z_k| \\le a_k$, liefert absolute Konvergenz; eine divergente Minorante liefert Divergenz.",
+        "Wurzelkriterium: $\\limsup \\sqrt[k]{|z_k|} < 1$ absolut konvergent, $> 1$ divergent. Quotient: $\\limsup < 1$ konvergent, $\\liminf > 1$ divergent. Grenzwert $1$ lässt alles offen.",
+        "Entscheidet der Quotient, so entscheidet auch die Wurzel, wegen der Kette aus Blatt 8.4.",
+        "Werkzeugwahl: Fakultäten zum Quotienten, $k$-te Potenzen zur Wurzel, Quotienten von Polynomen zum Vergleich mit $\\sum k^s$."
+      ],
+      "teil": "blatt"
     }
-  ]
+  ],
+  "moved": {
+    "leibniz": "ana1-absolut",
+    "v3": "ana1-absolut",
+    "v4": "ana1-winkelfunktionen"
+  }
 }

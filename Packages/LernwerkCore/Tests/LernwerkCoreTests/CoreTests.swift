@@ -141,14 +141,49 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(course.practiceTopics(in: course.chapters[0]).count, 1)
     }
 
+    func testGuidedProofsAreKeptAndMerged() {
+        let msg = RuntimeMessage.parse(["type": "gang", "lessonId": "ana1-konvergenz", "stepId": "ana1-s-eindeutig", "knoten": "s-eindeutig",
+                                        "durchgang": 3, "status": "sicher", "best": "sicher", "next": 3, "at": 1_765_000_000_000.0] as [String: Any])
+        guard case .gang(let outcome) = msg else { return XCTFail("gang not parsed: \(msg)") }
+        XCTAssertEqual(outcome.stepId, "ana1-s-eindeutig")
+        XCTAssertEqual(outcome.durchgang, 3)
+        var state = LearnerState()
+        state.noteGang(outcome)
+        // a later, weaker run keeps the best status
+        state.noteGang(GangOutcome(stepId: "ana1-s-eindeutig", lessonId: "ana1-konvergenz", knoten: "s-eindeutig", status: "wackelt",
+                                   best: "wackelt", durchgang: 1, next: 1, at: outcome.at.addingTimeInterval(60)))
+        XCTAssertEqual(state.gangs["ana1-s-eindeutig"]?.status, "wackelt")
+        XCTAssertEqual(state.gangs["ana1-s-eindeutig"]?.best, "sicher")
+        // and another device's file brings it along
+        var other = LearnerState()
+        other.merge([(snapshot: ProgressSnapshot(state: state, name: "iPad"), sha: "x")])
+        XCTAssertEqual(other.gangs["ana1-s-eindeutig"]?.best, "sicher")
+        XCTAssertEqual(RuntimeMessage.parse(["type": "gang", "stepId": "x", "status": "falsch"] as [String: Any]), .unknown)
+        XCTAssertEqual(RuntimeMessage.parse(["type": "proof", "courseId": "analysis-1", "lessonId": "ana1-cauchy", "stepId": "ana1-b07-4"] as [String: Any]),
+                       .proof(courseId: "analysis-1", lessonId: "ana1-cauchy", stepId: "ana1-b07-4"))
+    }
+
+    func testMovedQuestionsTakeTheirCards() {
+        var state = LearnerState()
+        var card = ReviewCard(courseId: "analysis-1", lessonId: "ana1-cauchy", stepId: "v2", due: Date())
+        card.reps = 3
+        state.cards[ReviewCard.key("ana1-cauchy", "v2")] = card
+        XCTAssertTrue(state.moveSteps(["ana1-cauchy#v2": "ana1-cauchyfolgen#v2"]))
+        XCTAssertNil(state.cards["ana1-cauchy#v2"])
+        XCTAssertEqual(state.cards["ana1-cauchyfolgen#v2"]?.reps, 3)
+        XCTAssertEqual(state.cards["ana1-cauchyfolgen#v2"]?.lessonId, "ana1-cauchyfolgen")
+        XCTAssertFalse(state.moveSteps(["ana1-cauchy#v2": "ana1-cauchyfolgen#v2"]))
+        XCTAssertEqual(StepMoves.map["ana1-cauchy#bw-beweis"], "ana1-bolzano#bw-beweis")
+    }
+
     func testNewTaskTypesAreReviewed() throws {
         let json = """
         {"id":"x","title":"T","steps":[{"id":"a","type":"spot","lines":["1","2"],"answer":1},{"id":"b","type":"proof","steps":["1","2"]},
         {"id":"c","type":"estimate","min":0,"max":1,"answer":0.5},{"id":"d","type":"timeline","items":[]},{"id":"e","type":"quadrant","items":[]},
-        {"id":"f","type":"anim","widget":"worldmap"}]}
+        {"id":"f","type":"anim","widget":"worldmap"},{"id":"g","type":"gang","zuege":[]}]}
         """
         let meta = try JSONDecoder().decode(LessonMeta.self, from: Data(json.utf8))
-        XCTAssertEqual(meta.reviewableStepIDs, ["a", "b", "c", "d", "e"])
+        XCTAssertEqual(meta.reviewableStepIDs, ["a", "b", "c", "d", "e", "g"])
     }
 
     func testExamIsStoredPerTopic() {

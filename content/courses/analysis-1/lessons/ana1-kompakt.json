@@ -1,8 +1,8 @@
 {
   "id": "ana1-kompakt",
-  "title": "Kompaktheit und der Satz vom Maximum",
-  "subtitle": "Warum stetige Funktionen auf [a, b] Maximum und Minimum annehmen",
-  "source": "Lehrbuchstandard Analysis I, ergänzend zum Skript Jarohs",
+  "title": "Stetige Funktionen auf kompakten Intervallen",
+  "subtitle": "Maximum, Minimum und ein δ für ganz [a, b]",
+  "source": "Skript Jarohs, Kapitel 12 (Definition und Bemerkung 12.26, Satz 12.27, Korollar 12.29; Definition 12.9)",
   "vault": [
     {
       "path": "02 Wiki/Mathematik/11 Analysis I/Stetigkeit.md",
@@ -21,87 +21,200 @@
       "title": "Satz von Bolzano-Weierstraß"
     }
   ],
+  "teile": {
+    "film": "Das Supremum wird erreicht",
+    "begriff": "Das kompakte Intervall und ein δ für alle Stellen",
+    "satz": "Extrema, Gleichmäßigkeit, Bild",
+    "beweis": "Bolzano-Weierstraß zweimal",
+    "typen": "Extrema sichern, Bilder bestimmen"
+  },
+  "moved": {
+    "tf1": "ana1-stetigkeit"
+  },
   "steps": [
     {
       "id": "film",
       "type": "anim",
-      "md": "Der Satz vom Maximum braucht drei Zutaten: Supremum, Bolzano-Weierstraß und Stetigkeit.",
-      "widget": "derivation",
+      "teil": "film",
+      "md": "Eine stetige Funktion auf $[0, 2]$ und zwei Funktionen auf Intervallen, denen ein Randpunkt fehlt. Wo wird das Supremum der Werte erreicht?",
+      "widget": "plot",
       "params": {
-        "start": 0,
-        "lines": [
+        "x": [
+          -0.3,
+          2.3
+        ],
+        "y": [
+          -2.5,
+          4
+        ],
+        "vars": [
           {
-            "tex": "s = \\sup_{x \\in [a, b]} f(x) \\in \\mathbb{R} \\cup \\{\\infty\\}",
-            "why": "Das Supremum der Funktionswerte."
+            "name": "n",
+            "min": 1,
+            "max": 60,
+            "step": 1,
+            "value": 1,
+            "hidden": true
           },
           {
-            "tex": "x_n \\in [a, b],\\quad f(x_n) \\to s",
-            "why": "Es gibt Stellen, deren Werte gegen $s$ gehen."
+            "name": "j",
+            "min": 0,
+            "max": 2,
+            "value": 0,
+            "hidden": true
+          }
+        ],
+        "functions": [
+          {
+            "expr": "3x - x^3",
+            "domain": [
+              "j < 0.5 ? 0 : 9",
+              "j < 0.5 ? 2 : 9"
+            ],
+            "label": "f",
+            "labelAt": "j < 0.5 ? 1.6 : -10"
           },
           {
-            "tex": "x_{n_k} \\to x^* \\in [a, b]",
-            "why": "Bolzano-Weierstraß: eine konvergente Teilfolge; ihr Grenzwert liegt in $[a, b]$, weil das Intervall abgeschlossen ist."
+            "name": "g",
+            "expr": "x",
+            "domain": [
+              "j > 0.5 && j < 1.5 ? 0 : 9",
+              "j > 0.5 && j < 1.5 ? 0.995 : 9"
+            ],
+            "label": "g",
+            "labelAt": "j > 0.5 && j < 1.5 ? 0.6 : 50"
           },
           {
-            "tex": "f(x_{n_k}) \\to f(x^*)",
-            "why": "Stetigkeit (Folgenkriterium)."
+            "name": "h",
+            "expr": "1/x",
+            "domain": [
+              "j > 1.5 ? 0.02 : 9",
+              "j > 1.5 ? 1 : 9"
+            ],
+            "label": "h",
+            "labelAt": "j > 1.5 ? 0.75 : 0.001"
+          }
+        ],
+        "hlines": [
+          {
+            "y": "j < 0.5 ? 2 : (j < 1.5 ? 1 : 9)"
+          }
+        ],
+        "points": [
+          {
+            "x": "j < 0.5 ? 1 - 1/n : 0/0",
+            "on": "f",
+            "color": "orange"
           },
           {
-            "tex": "f(x^*) = s",
-            "why": "Grenzwerte sind eindeutig. Insbesondere ist $s < \\infty$: $f$ ist beschränkt und nimmt sein Maximum an."
+            "x": "j < 0.5 ? 1 + 1/n : 0/0",
+            "on": "f",
+            "color": "orange"
+          },
+          {
+            "x": "j < 0.5 && n > 30 ? 1 : 0/0",
+            "y": 2,
+            "color": "green",
+            "label": "Maximum"
+          },
+          {
+            "x": "j > 0.5 && j < 1.5 ? 1 - 1/n : 0/0",
+            "y": "1 - 1/n",
+            "color": "orange"
+          },
+          {
+            "x": "j > 1.5 ? 1/n : 0/0",
+            "y": "n",
+            "color": "orange"
           }
         ]
       },
       "int": [
-        "k"
+        "n"
       ],
       "timeline": [
         {
-          "caption": "Ein Kandidat für das Maximum.",
-          "to": {
-            "k": 1
-          },
-          "dur": 900
+          "caption": "$f(x) = 3x - x^3$ auf $[0, 2]$ ist stetig. Ihre Werte bleiben unter der gestrichelten Linie $y = 2$, und $2$ ist das Supremum der Werte."
         },
         {
-          "caption": "Eine Folge, die ihm nahekommt.",
+          "caption": "Die Stellen $1 \\pm \\frac1n$ haben Werte, die gegen das Supremum streben. Jede Folge in $[0, 2]$ hat eine Teilfolge, die in $[0, 2]$ landet; hier laufen beide gegen $1$.",
           "to": {
-            "k": 2
+            "n": 12
           },
-          "dur": 900
+          "dur": 2200
         },
         {
-          "caption": "Eine Teilfolge konvergiert, und zwar im Intervall.",
+          "caption": "An der Grenzstelle $1$ liefert die Stetigkeit $f(1) = 2$. Das Supremum wird angenommen, es ist ein **Maximum**.",
           "to": {
-            "k": 3
+            "n": 40
           },
-          "dur": 900
+          "dur": 1400,
+          "hold": 6000
         },
         {
-          "caption": "Stetigkeit überträgt die Konvergenz.",
-          "to": {
-            "k": 4
+          "caption": "Fehlt der Randpunkt, geht es schief: $g(x) = x$ auf $[0, 1)$. Die Werte $1 - \\frac1n$ streben gegen das Supremum $1$, aber die Stelle $1$ gehört nicht dazu. Ein Maximum gibt es nicht.",
+          "set": {
+            "j": 1,
+            "n": 2
           },
-          "dur": 900
+          "to": {
+            "n": 40
+          },
+          "dur": 2400,
+          "hold": 7000
         },
         {
-          "caption": "Das Supremum wird angenommen.",
-          "to": {
-            "k": 5
+          "caption": "Noch schlimmer: $h(x) = \\frac1x$ auf $(0, 1]$. Die Stellen $\\frac1n$ laufen zum fehlenden Rand $0$, die Werte $n$ über jede Grenze. Ebenso hat $x$ auf $[0, \\infty)$ kein Maximum: Dort fehlt die Beschränktheit des Intervalls.",
+          "set": {
+            "j": 2,
+            "n": 1
           },
-          "dur": 900
+          "to": {
+            "n": 6
+          },
+          "dur": 2400
         }
       ]
     },
     {
+      "id": "intuition",
       "type": "text",
-      "md": "Eine Menge $K \\subseteq \\mathbb{R}$ heißt **(folgen-)kompakt**, wenn jede Folge in $K$ eine Teilfolge hat, die gegen einen Punkt **in $K$** konvergiert. In $\\mathbb{R}$ und $\\mathbb{R}^n$ gilt **Heine-Borel**: kompakt $\\iff$ abgeschlossen und beschränkt.",
-      "id": "t1"
+      "teil": "begriff",
+      "md": "Aus einem Intervall $[a, b]$ kann keine Folge entwischen: Jede hat eine Teilfolge, die in $[a, b]$ landet. Mit dieser einen Eigenschaft holt man zweimal mehr aus der Stetigkeit heraus.\n\n- Stellen, deren Werte dem Supremum nahekommen, häufen sich an einer Stelle von $[a, b]$, und dort wird das Supremum angenommen: **Maximum und Minimum**.\n- Punktepaare, die immer näher zusammenrücken, laufen gemeinsam auf eine Stelle zu, an der die Stetigkeit greift: **gleichmäßige Stetigkeit**."
     },
     {
+      "id": "definition",
       "type": "text",
-      "md": "> [!theorem] Stetige Bilder kompakter Mengen\n> Ist $K$ kompakt und $f$ stetig, so ist $f(K)$ kompakt. Folge: Eine stetige Funktion auf $[a, b]$ ist beschränkt und nimmt Maximum und Minimum an.\n\nBeide Voraussetzungen sind nötig: $x$ auf $(0, 1)$ hat kein Maximum, $\\tfrac1x$ auf $(0, 1]$ ist unbeschränkt.",
-      "id": "t2"
+      "teil": "begriff",
+      "md": "> [!definition] Kompaktes Intervall (Definition und Bemerkung 12.26)\n> Für $a \\le b$ heißt $[a, b]$ **kompaktes Intervall**. Seine entscheidende Eigenschaft: Jede Folge in $[a, b]$ hat eine Teilfolge, die gegen einen Punkt **in** $[a, b]$ konvergiert. Bolzano-Weierstraß liefert die konvergente Teilfolge, und aus $a \\le x_{n_k} \\le b$ folgt $a \\le \\lim_k x_{n_k} \\le b$ (Satz 9.17).\n\n> [!beispiel] Beispiel\n> In $[0, 1]$ springt $x_n = \\frac{1 + (-1)^n}{2}$ zwischen $0$ und $1$ und konvergiert nicht. Die Teilfolge der geraden Glieder ist konstant $1$, und $1 \\in [0, 1]$.\n\n> [!beispiel] Nichtbeispiel\n> In $(0, 1]$ strebt $\\frac1n$ gegen $0 \\notin (0, 1]$, und jede Teilfolge ebenso. In $[0, \\infty)$ hat $x_n = n$ gar keine konvergente Teilfolge.\n\n> [!tip] Über das Skript hinaus\n> Allgemein heißt eine Menge mit dieser Folgeneigenschaft (folgen-)kompakt; in $\\mathbb R^n$ sind das genau die abgeschlossenen und beschränkten Mengen (Satz von Heine-Borel). Das Skript braucht nur das Intervall $[a, b]$."
+    },
+    {
+      "id": "definition2",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Gleichmäßig stetig (Definition 12.9)\n> $f\\colon (M, d_M) \\to (W, d_W)$ heißt **gleichmäßig stetig**, wenn es zu jedem $\\varepsilon > 0$ ein $\\delta > 0$ gibt mit $d_W(f(x), f(y)) < \\varepsilon$ für **alle** $x, y \\in M$ mit $d_M(x, y) < \\delta$. Bei Stetigkeit darf $\\delta$ von der Stelle abhängen, hier nur von $\\varepsilon$.\n\n> [!beispiel] Beispiel\n> $f(x) = 3x$ auf $\\mathbb R$: $|f(x) - f(y)| = 3|x - y| < \\varepsilon$ für $|x - y| < \\delta := \\frac\\varepsilon3$, an jeder Stelle mit demselben $\\delta$.\n\n> [!beispiel] Nichtbeispiel\n> $\\frac1x$ auf $(0, 1]$ ist stetig, aber nicht gleichmäßig: $x = \\frac1n$ und $y = \\frac{1}{n+1}$ haben den Abstand $\\frac{1}{n(n+1)}$, der beliebig klein wird, und doch ist $|f(x) - f(y)| = 1$. Zu $\\varepsilon = 1$ passt kein $\\delta$."
+    },
+    {
+      "id": "quantoren",
+      "type": "choice",
+      "teil": "begriff",
+      "md": "Welche Formel sagt, dass $f\\colon D \\to \\mathbb R$ gleichmäßig stetig ist?",
+      "options": [
+        {
+          "md": "$\\forall \\varepsilon > 0\\ \\exists \\delta > 0\\ \\forall x, y \\in D:\\ |x - y| < \\delta \\Rightarrow |f(x) - f(y)| < \\varepsilon$",
+          "correct": true,
+          "why": "$\\delta$ wird gewählt, bevor die Stellen kommen; es hängt also nur von $\\varepsilon$ ab."
+        },
+        {
+          "md": "$\\forall \\varepsilon > 0\\ \\forall x \\in D\\ \\exists \\delta > 0\\ \\forall y \\in D:\\ |x - y| < \\delta \\Rightarrow |f(x) - f(y)| < \\varepsilon$",
+          "why": "Das ist Stetigkeit in jedem Punkt: $\\delta$ darf von $x$ abhängen. $\\frac1x$ auf $(0, 1]$ erfüllt diese Formel, die richtige nicht."
+        },
+        {
+          "md": "$\\exists \\delta > 0\\ \\forall \\varepsilon > 0\\ \\forall x, y \\in D:\\ |x - y| < \\delta \\Rightarrow |f(x) - f(y)| < \\varepsilon$",
+          "why": "Ein $\\delta$ für alle $\\varepsilon$ zwingt $f(x) = f(y)$ für alle $|x - y| < \\delta$; auf einem Intervall wäre $f$ dann konstant."
+        }
+      ],
+      "explain": "Die Reihenfolge der Quantoren macht den Unterschied: Bei gleichmäßiger Stetigkeit steht $\\exists \\delta$ vor $\\forall x, y$. Bei Stetigkeit steht $\\forall x$ davor, und $\\delta$ darf sich nach der Stelle richten."
     },
     {
       "id": "notiz",
@@ -177,7 +290,8 @@
           }
         ],
         "explain": "$|f(x)| \\le |x| \\to 0$, also stetig. Der Differenzenquotient $\\tfrac{f(h)}{h} = \\sin\\tfrac1h$ hat keinen Grenzwert. Differenzierbar ohne stetig gibt es nicht."
-      }
+      },
+      "teil": "begriff"
     },
     {
       "id": "notiz2",
@@ -248,7 +362,8 @@
           }
         ],
         "explain": "Nullstellensatz: Eine stetige Funktion mit Vorzeichenwechsel zwischen den Rändern hat dazwischen eine Nullstelle."
-      }
+      },
+      "teil": "begriff"
     },
     {
       "id": "notiz3",
@@ -319,7 +434,8 @@
           }
         ],
         "explain": "Die geraden Glieder $1 + \\tfrac1n$ gehen gegen $1$, die ungeraden $-1 + \\tfrac1n$ gegen $-1$. Nach Bolzano-Weierstraß hat jede beschränkte Folge mindestens einen."
-      }
+      },
+      "teil": "begriff"
     },
     {
       "id": "notiz4",
@@ -379,11 +495,12 @@
           }
         ],
         "explain": "Unabhängig gewählte Teilfolgen haben verschiedene Indexmengen: Bei $x_k = ((-1)^k, (-1)^k)$ könnte man für die erste Koordinate die geraden, für die zweite die ungeraden Indizes nehmen, und es entsteht keine gemeinsame Teilfolge. Beim schrittweisen Auswählen bleibt die Konvergenz früherer Koordinaten erhalten, weil Teilfolgen konvergenter Folgen denselben Grenzwert haben."
-      }
+      },
+      "teil": "begriff"
     },
     {
       "type": "multi",
-      "md": "Welche Teilmengen von $\\mathbb{R}$ sind kompakt?",
+      "md": "Welche Mengen $K \\subseteq \\mathbb R$ haben die Eigenschaft: Jede Folge in $K$ hat eine Teilfolge mit Grenzwert in $K$?",
       "options": [
         {
           "md": "$[0, 1]$",
@@ -406,17 +523,501 @@
           "why": "Nicht abgeschlossen: Folgen gegen $\\tfrac{\\sqrt2}{2}$."
         }
       ],
-      "explain": "Abgeschlossen und beschränkt. Die Menge $\\{0\\} \\cup \\{\\tfrac1n\\}$ enthält ihren einzigen Häufungspunkt.",
-      "label": "Verständnis",
-      "id": "m1"
+      "explain": "Beschränkte Folgen haben nach Bolzano-Weierstraß konvergente Teilfolgen, und eine abgeschlossene Menge enthält deren Grenzwerte. $[0, 1]$ und $\\{0\\} \\cup \\{\\tfrac1n : n \\ge 1\\}$ sind beschränkt und abgeschlossen; die zweite enthält ihren einzigen Häufungspunkt $0$. Bei $(0, 1)$ und $\\mathbb{Q} \\cap [0, 1]$ fällt ein Grenzwert heraus, bei $[0, \\infty)$ fehlt die Beschränktheit.",
+      "id": "m1",
+      "teil": "begriff"
     },
     {
-      "type": "truefalse",
-      "md": "Das stetige Bild einer abgeschlossenen Menge ist abgeschlossen.",
-      "answer": false,
-      "explain": "$\\arctan(\\mathbb{R}) = (-\\tfrac\\pi2, \\tfrac\\pi2)$. Kompaktheit überträgt sich, Abgeschlossenheit allein nicht.",
-      "label": "Klausur",
-      "id": "tf1"
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 12.27\n> Sei $a < b$ und $f\\colon [a, b] \\to \\mathbb R$ stetig. Dann gilt:\n> 1. $f$ nimmt auf $[a, b]$ ein Maximum und ein Minimum an; insbesondere ist $f$ beschränkt.\n> 2. $f$ ist gleichmäßig stetig.\n>\n> Jede Voraussetzung ist nötig:\n> - **abgeschlossen:** $x$ auf $[0, 1)$ hat kein Maximum; $\\frac1x$ auf $(0, 1]$ ist unbeschränkt und nicht gleichmäßig stetig.\n> - **beschränkt:** $x$ auf $[0, \\infty)$ hat kein Maximum; $x^2$ auf $[0, \\infty)$ ist nicht gleichmäßig stetig.\n> - **stetig:** $f(x) = x$ für $x \\in [0, 1)$ und $f(1) = 0$ ist auf $[0, 1]$ erklärt, nimmt ihr Supremum $1$ aber nicht an.\n\n> [!satz] Korollar 12.29\n> Für stetiges $f\\colon [a, b] \\to \\mathbb R$ ist $f([a, b]) = [m, M]$ mit $m = \\min f$ und $M = \\max f$. Satz 12.27 liefert Stellen mit den Werten $m$ und $M$, der Zwischenwertsatz zwischen diesen Stellen jeden Wert dazwischen."
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-maximum",
+      "teil": "beweis",
+      "knoten": "s-maximum",
+      "titel": "Das Supremum wird angenommen",
+      "md": "Zeige: Eine stetige Funktion $f\\colon [a, b] \\to \\mathbb R$ nimmt ein Maximum und ein Minimum an.",
+      "haben": [
+        "$a < b$",
+        "$f\\colon [a, b] \\to \\mathbb R$ stetig"
+      ],
+      "wollen": {
+        "md": "Es gibt $t, t' \\in [a, b]$ mit $f(t) = \\max_{[a, b]} f$ und $f(t') = \\min_{[a, b]} f$",
+        "entpackt": "$\\exists t \\in [a, b]\\ \\forall s \\in [a, b]:\\ f(s) \\le f(t)$, und ebenso ein $t'$ mit $f(s) \\ge f(t')$ für alle $s$."
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "x": [
+            -1.7,
+            1.7
+          ],
+          "y": [
+            -0.8,
+            1.5
+          ],
+          "vars": [
+            {
+              "name": "n",
+              "min": 1,
+              "max": 60,
+              "step": 1,
+              "value": 1,
+              "hidden": true
+            },
+            {
+              "name": "s",
+              "min": 0,
+              "max": 1,
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "z",
+              "min": 0,
+              "max": 1,
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "expr": "1 - (x^2 - 1)^2",
+              "domain": [
+                -1.5,
+                1.5
+              ],
+              "label": "f",
+              "labelAt": 0.3
+            }
+          ],
+          "hlines": [
+            {
+              "y": 1
+            }
+          ],
+          "points": [
+            {
+              "x": "(-1)^n*(1 - 1/n)",
+              "on": "f",
+              "color": "orange",
+              "label": "tₙ"
+            },
+            {
+              "x": "s > 0.5 ? 1 - 1/(2*n) : 0/0",
+              "on": "f",
+              "color": "green"
+            },
+            {
+              "x": "z > 0.5 ? 1 : 0/0",
+              "y": 1,
+              "color": "green",
+              "label": "f(t) = M"
+            }
+          ]
+        },
+        "caption": "$f(x) = 1 - (x^2 - 1)^2$ auf $[-1{,}5;\\ 1{,}5]$. Die gestrichelte Linie liegt beim Supremum der Werte."
+      },
+      "zuege": [
+        {
+          "frage": "Welcher Kandidat für den größten Wert?",
+          "wahl": [
+            {
+              "md": "$M := \\sup f([a, b])$, notfalls $M = \\infty$",
+              "richtig": true
+            },
+            {
+              "md": "$M := \\sup f([a, b]) \\in \\mathbb R$, da $f$ stetig ist",
+              "warum": "Dass $f$ beschränkt ist, gehört zur Behauptung. Stetigkeit allein beschränkt nicht: $\\frac1x$ ist auf $(0, 1]$ stetig und unbeschränkt."
+            },
+            {
+              "md": "$M := \\max\\{f(a), f(b)\\}$",
+              "warum": "Das Maximum kann im Inneren liegen: $3x - x^3$ auf $[0, 2]$ hat $f(0) = 0$ und $f(2) = -2$, aber $f(1) = 2$."
+            }
+          ],
+          "zeile": "Sei $M := \\sup\\{f(s) : s \\in [a, b]\\} \\in \\mathbb R \\cup \\{\\infty\\}$.",
+          "grund": "Die Wertemenge ist nicht leer; ist sie nach oben beschränkt, existiert ihr Supremum in $\\mathbb R$ (Vollständigkeit), sonst setzt man $M = \\infty$.",
+          "szene": {
+            "caption": "Hier ist $M = 1$."
+          },
+          "stuetzt": [
+            "ax-vollstaendigkeit"
+          ]
+        },
+        {
+          "frage": "Wie kommst du an Stellen heran, deren Werte $M$ nahekommen?",
+          "wahl": [
+            {
+              "md": "Eine Folge $t_n \\in [a, b]$ mit $f(t_n) \\to M$ wählen",
+              "richtig": true
+            },
+            {
+              "md": "Eine Stelle $t$ mit $f(t) = M$ wählen",
+              "warum": "Das ist die Behauptung. Ein Supremum muss nicht angenommen werden: $x$ auf $[0, 1)$ hat das Supremum $1$ ohne Stelle mit Wert $1$."
+            },
+            {
+              "md": "Eine Folge $t_n \\in [a, b]$ mit $f(t_n) \\le M$ wählen",
+              "warum": "Das erfüllt jede Folge, etwa die konstante $t_n = a$; über das Supremum sagt sie nichts."
+            }
+          ],
+          "zeile": "Für jedes $n$ gibt es $t_n \\in [a, b]$ mit $f(t_n) > M - \\frac1n$, falls $M < \\infty$, bzw. $f(t_n) > n$, falls $M = \\infty$. In beiden Fällen gilt $f(t_n) \\to M$.",
+          "grund": "$M - \\frac1n$ ist keine obere Schranke der Werte, und im Fall $M = \\infty$ ist es keine Zahl $n$.",
+          "szene": {
+            "set": {
+              "n": 7
+            },
+            "caption": "Die Stellen $t_n = (-1)^n\\bigl(1 - \\frac1n\\bigr)$ haben Werte gegen $M$ und springen zwischen links und rechts."
+          },
+          "stuetzt": [
+            "ax-vollstaendigkeit"
+          ]
+        },
+        {
+          "frage": "Die Folge $(t_n)$ muss nicht konvergieren. Woher bekommst du eine Grenzstelle?",
+          "wahl": [
+            {
+              "md": "Bolzano-Weierstraß: eine konvergente Teilfolge $t_{n_k} \\to t$",
+              "richtig": true
+            },
+            {
+              "md": "$(t_n)$ liegt in $[a, b]$ und ist darum selbst konvergent",
+              "warum": "Beschränkt heißt nicht konvergent. Für $f(x) = x^2$ auf $[-1, 1]$ erfüllt $t_n = (-1)^n$ die Wahl aus dem vorigen Zug und konvergiert nicht."
+            },
+            {
+              "md": "$(t_n)$ ist monoton und beschränkt, also konvergent",
+              "warum": "Nichts macht $(t_n)$ monoton; im Bild springen die Stellen zwischen links und rechts."
+            }
+          ],
+          "zeile": "$(t_n)$ liegt in $[a, b]$, ist also beschränkt; nach Bolzano-Weierstraß hat sie eine konvergente Teilfolge $t_{n_k} \\to t \\in \\mathbb R$.",
+          "grund": "Satz 9.48 für die beschränkte reelle Folge $(t_n)$.",
+          "szene": {
+            "set": {
+              "s": 1,
+              "n": 7
+            },
+            "caption": "Die Teilfolge mit geraden Indizes läuft gegen $t = 1$."
+          },
+          "stuetzt": [
+            "s-intervall-folgenkompakt"
+          ]
+        },
+        {
+          "frage": "Warum liegt $t$ in $[a, b]$?",
+          "wahl": [
+            {
+              "md": "$a \\le t_{n_k} \\le b$ für alle $k$, und $\\le$ bleibt im Grenzwert erhalten",
+              "richtig": true
+            },
+            {
+              "md": "$[a, b]$ ist beschränkt, also bleibt der Grenzwert darin",
+              "warum": "Beschränktheit reicht nicht: $(0, 1]$ ist beschränkt, und $\\frac1n \\to 0$ fällt heraus. Gebraucht wird, dass die Randpunkte dazugehören."
+            },
+            {
+              "md": "Grenzwerte einer Folge in $[a, b]$ liegen immer im Inneren $(a, b)$",
+              "warum": "Sie können auf dem Rand liegen: $\\frac1n$ in $[0, 1]$ konvergiert gegen den Randpunkt $0$. Gerade deshalb müssen die Randpunkte zum Intervall gehören."
+            }
+          ],
+          "zeile": "Aus $a \\le t_{n_k} \\le b$ für alle $k$ folgt $a \\le t \\le b$.",
+          "grund": "Satz 9.17: Grenzwerte erhalten $\\le$.",
+          "stuetzt": [
+            "s-ordnung",
+            "s-intervall-folgenkompakt"
+          ]
+        },
+        {
+          "frage": "Wie setzt du die Stetigkeit ein?",
+          "wahl": [
+            {
+              "md": "In $t$, entlang der Teilfolge: $f(t) = \\lim_k f(t_{n_k}) = M$",
+              "richtig": true
+            },
+            {
+              "md": "In $t$, entlang der ganzen Folge: $f(t) = \\lim_n f(t_n)$",
+              "warum": "Stetigkeit in $t$ spricht nur über Folgen, die gegen $t$ konvergieren. Die ganze Folge $(t_n)$ tut das im Allgemeinen nicht."
+            },
+            {
+              "md": "$f(t) \\le M$, also ist $t$ eine Maximalstelle",
+              "warum": "$f(s) \\le M$ gilt für jede Stelle $s$. Eine Maximalstelle braucht die Gleichheit $f(t) = M$."
+            }
+          ],
+          "zeile": "$f$ ist in $t \\in [a, b]$ stetig, und $(f(t_{n_k}))_k$ ist eine Teilfolge von $(f(t_n))$. Also $f(t) = \\lim_{k \\to \\infty} f(t_{n_k}) = M$.",
+          "grund": "Folgenstetigkeit in $t$; Teilfolgen erben den Grenzwert (Satz 9.32), auch den uneigentlichen.",
+          "szene": {
+            "set": {
+              "z": 1,
+              "n": 40
+            },
+            "caption": "In der Grenzstelle $t = 1$ ist $f(t) = M$."
+          },
+          "stuetzt": [
+            "def-stetig",
+            "s-teilfolge-grenzwert"
+          ]
+        },
+        {
+          "frage": "Was folgt über $M$, und wie bekommst du das Minimum?",
+          "wahl": [
+            {
+              "md": "$M = f(t)$ ist reell und das Maximum; für das Minimum $-f$ nehmen",
+              "richtig": true
+            },
+            {
+              "md": "$M = \\infty$ ist noch möglich und muss getrennt ausgeschlossen werden",
+              "warum": "Ist schon erledigt: $f(t_{n_k})$ konvergiert gegen die reelle Zahl $f(t)$, eine konvergente Folge ist beschränkt und kann nicht gegen $\\infty$ streben."
+            },
+            {
+              "md": "Das Minimum ist $\\min\\{f(a), f(b)\\}$",
+              "warum": "Das Minimum kann im Inneren liegen: $x^2$ auf $[-1, 1]$ hat das Minimum $0$ bei $x = 0$."
+            }
+          ],
+          "zeile": "Also ist $M = f(t) \\in \\mathbb R$ und $f(t) = \\max_{[a, b]} f$. Angewandt auf die stetige Funktion $-f$ liefert dasselbe ein $t'$ mit $f(t') = \\min_{[a, b]} f$.",
+          "grund": "Grenzwerte sind eindeutig; das Maximum von $-f$ ist das Negative des Minimums von $f$.",
+          "stuetzt": [
+            "s-eindeutig"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$M$ als Supremum in $\\mathbb R \\cup \\{\\infty\\}$ angesetzt, nicht schon als reelle Zahl.",
+          "Folge $t_n$ mit $f(t_n) \\to M$ aus der Supremumseigenschaft gewählt.",
+          "Teilfolge nach Bolzano-Weierstraß; ihr Grenzwert liegt in $[a, b]$, weil $\\le$ im Grenzwert erhalten bleibt.",
+          "Stetigkeit auf die Teilfolge angewandt: $f(t) = M$, daraus $M < \\infty$; Minimum über $-f$."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-heine",
+      "teil": "beweis",
+      "knoten": "s-heine",
+      "titel": "Stetig heißt gleichmäßig stetig",
+      "md": "Zeige: Eine stetige Funktion $f\\colon [a, b] \\to \\mathbb R$ ist gleichmäßig stetig.",
+      "haben": [
+        "$a < b$",
+        "$f\\colon [a, b] \\to \\mathbb R$ stetig"
+      ],
+      "wollen": {
+        "md": "$f$ ist gleichmäßig stetig",
+        "entpackt": "$\\forall \\varepsilon > 0\\ \\exists \\delta > 0\\ \\forall x, y \\in [a, b]:\\ |x - y| < \\delta \\Rightarrow |f(x) - f(y)| < \\varepsilon$"
+      },
+      "zuege": [
+        {
+          "frage": "Welcher Beweisaufbau?",
+          "wahl": [
+            {
+              "md": "Indirekt: annehmen, $f$ sei nicht gleichmäßig stetig",
+              "richtig": true
+            },
+            {
+              "md": "Direkt: in jedem $x$ ein $\\delta_x$ wählen und $\\delta := \\min_x \\delta_x$ setzen",
+              "warum": "Unter unendlich vielen $\\delta_x$ gibt es kein Minimum, und dass ihr Infimum positiv ist, ist genau die Behauptung. Ohne weiteres Argument kann es $0$ sein, wie bei $\\frac1x$ auf $(0, 1]$."
+            },
+            {
+              "md": "Direkt mit $\\delta := \\frac\\varepsilon L$ für eine Lipschitz-Konstante $L$",
+              "warum": "Stetige Funktionen auf $[a, b]$ müssen nicht Lipschitz-stetig sein: $\\sqrt x$ auf $[0, 1]$ hat unbeschränkte Differenzenquotienten bei $0$."
+            }
+          ],
+          "zeile": "Angenommen, $f$ ist nicht gleichmäßig stetig.",
+          "grund": "Aus der Verneinung bekommt man konkrete Punktepaare, mit denen sich Folgen bauen lassen.",
+          "stuetzt": [
+            "def-glm-stetig"
+          ]
+        },
+        {
+          "frage": "Was liefert die Verneinung?",
+          "wahl": [
+            {
+              "md": "Ein $\\varepsilon > 0$ und zu jedem $n$ Punkte mit $|x_n - y_n| < \\frac1n$, $|f(x_n) - f(y_n)| \\ge \\varepsilon$",
+              "richtig": true
+            },
+            {
+              "md": "Zu jedem $\\varepsilon > 0$ und jedem $n$ Punkte mit $|x_n - y_n| < \\frac1n$, $|f(x_n) - f(y_n)| \\ge \\varepsilon$",
+              "warum": "Die Verneinung von »für alle $\\varepsilon$« ist »es gibt ein $\\varepsilon$«. Garantiert ist nur ein einziges $\\varepsilon$."
+            },
+            {
+              "md": "Ein $\\varepsilon > 0$ und ein festes Paar mit $|x - y| < \\frac1n$ für alle $n$ und $|f(x) - f(y)| \\ge \\varepsilon$",
+              "warum": "$|x - y| < \\frac1n$ für alle $n$ erzwingt $x = y$, und dann ist $f(x) - f(y) = 0$. Zu jedem $\\delta = \\frac1n$ gehört ein eigenes Paar."
+            }
+          ],
+          "zeile": "Es gibt also ein $\\varepsilon > 0$ und Folgen $(x_n)$, $(y_n)$ in $[a, b]$, für die bei jedem $n$ zugleich $|x_n - y_n| < \\frac1n$ und $|f(x_n) - f(y_n)| \\ge \\varepsilon$ gilt. Diese beiden Ungleichungen heißen im Folgenden (V).",
+          "grund": "Verneinung der Definition, angewandt mit $\\delta = \\frac1n$ für jedes $n$.",
+          "stuetzt": [
+            "def-glm-stetig"
+          ]
+        },
+        {
+          "frage": "Wie bekommst du eine gemeinsame Grenzstelle?",
+          "wahl": [
+            {
+              "md": "Teilfolge $x_{n_k} \\to x$ wählen und dieselben Indizes für $(y_n)$ nehmen",
+              "richtig": true
+            },
+            {
+              "md": "Für $(x_n)$ und $(y_n)$ getrennt konvergente Teilfolgen wählen",
+              "warum": "Dann gehören die Glieder $x_{n_k}$ und $y_{m_k}$ zu verschiedenen Indizes, und (V) sagt über solche Paare nichts."
+            },
+            {
+              "md": "Annehmen, dass $(x_n)$ selbst konvergiert",
+              "warum": "Garantiert ist nur eine konvergente Teilfolge; die Paare dürfen etwa abwechselnd nahe $a$ und nahe $b$ liegen."
+            }
+          ],
+          "zeile": "Nach Bolzano-Weierstraß hat $(x_n)$ eine Teilfolge $x_{n_k} \\to x$, und es ist $x \\in [a, b]$.",
+          "grund": "Jede Folge in $[a, b]$ hat eine Teilfolge mit Grenzwert in $[a, b]$ (Definition und Bemerkung 12.26).",
+          "stuetzt": [
+            "s-intervall-folgenkompakt"
+          ]
+        },
+        {
+          "frage": "Was passiert mit $(y_{n_k})$?",
+          "wahl": [
+            {
+              "md": "$y_{n_k} = x_{n_k} - (x_{n_k} - y_{n_k}) \\to x - 0 = x$",
+              "richtig": true
+            },
+            {
+              "md": "$(y_{n_k})$ konvergiert, weil $(y_n)$ in $[a, b]$ beschränkt ist",
+              "warum": "Beschränkt heißt nicht konvergent. Der Grund für die Konvergenz ist der schrumpfende Abstand zu $x_{n_k}$."
+            },
+            {
+              "md": "$y_{n_k} \\to y$ mit einem Grenzwert $y \\ne x$",
+              "warum": "Wegen $|x_{n_k} - y_{n_k}| < \\frac{1}{n_k} \\to 0$ haben beide Teilfolgen denselben Grenzwert."
+            }
+          ],
+          "zeile": "Wegen $|x_{n_k} - y_{n_k}| < \\frac{1}{n_k} \\le \\frac1k$ gilt $x_{n_k} - y_{n_k} \\to 0$, also $y_{n_k} = x_{n_k} - (x_{n_k} - y_{n_k}) \\to x - 0 = x$.",
+          "grund": "$n_k \\ge k$ für die Indizes einer Teilfolge; Summenregel für Grenzwerte.",
+          "stuetzt": [
+            "s-teilindex",
+            "s-summe"
+          ]
+        },
+        {
+          "frage": "Wo setzt du die Stetigkeit ein?",
+          "wahl": [
+            {
+              "md": "In der gemeinsamen Grenzstelle $x \\in [a, b]$",
+              "richtig": true
+            },
+            {
+              "md": "In jedem $x_n$ einzeln, mit einem eigenen $\\delta_n$",
+              "warum": "Das gibt nur Auskunft nahe jeder einzelnen Stelle, mit $\\delta_n$, die schrumpfen dürfen. Ein Widerspruch entsteht so nicht."
+            },
+            {
+              "md": "In einem Grenzpunkt außerhalb von $[a, b]$, nach Fortsetzung von $f$",
+              "warum": "$f$ ist nur auf $[a, b]$ gegeben und dort stetig. Liegt der Grenzpunkt draußen, bricht der Beweis, wie bei $\\frac1x$ auf $(0, 1]$ mit dem Grenzpunkt $0$."
+            }
+          ],
+          "zeile": "$f$ ist in $x$ stetig, also $f(x_{n_k}) \\to f(x)$ und $f(y_{n_k}) \\to f(x)$, und damit $f(x_{n_k}) - f(y_{n_k}) \\to 0$.",
+          "grund": "Folgenstetigkeit in $x$ für beide Teilfolgen, dann die Summenregel.",
+          "stuetzt": [
+            "def-stetig",
+            "s-summe"
+          ]
+        },
+        {
+          "frage": "Wo liegt der Widerspruch?",
+          "wahl": [
+            {
+              "md": "Zur Ungleichung $|f(x_{n_k}) - f(y_{n_k})| \\ge \\varepsilon$",
+              "richtig": true
+            },
+            {
+              "md": "Zur Stetigkeit von $f$ im Grenzpunkt $x$",
+              "warum": "Die Stetigkeit wurde benutzt, nicht widerlegt; sie ist Voraussetzung."
+            },
+            {
+              "md": "Zur Abstandsschranke $|x_{n_k} - y_{n_k}| < \\frac{1}{n_k}$",
+              "warum": "Diese Abstände gehen gegen $0$, das passt zum gemeinsamen Grenzwert. Widersprüchlich sind die Abstände der **Werte**."
+            }
+          ],
+          "zeile": "Das widerspricht $|f(x_{n_k}) - f(y_{n_k})| \\ge \\varepsilon > 0$ für alle $k$ aus (V). Also ist $f$ gleichmäßig stetig.",
+          "grund": "Eine Folge, deren Beträge stets mindestens $\\varepsilon$ sind, kann nicht gegen $0$ gehen.",
+          "stuetzt": []
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Verneinung korrekt: ein festes $\\varepsilon$, zu jedem $n$ ein eigenes Paar $x_n, y_n$ mit $|x_n - y_n| < \\frac1n$.",
+          "Eine Teilfolge von $(x_n)$, und für $(y_n)$ dieselben Indizes $n_k$.",
+          "Gemeinsamer Grenzwert $x \\in [a, b]$ begründet ($x_{n_k} - y_{n_k} \\to 0$).",
+          "Stetigkeit in $x$ liefert $f(x_{n_k}) - f(y_{n_k}) \\to 0$, Widerspruch zu $\\ge \\varepsilon$."
+        ]
+      }
+    },
+    {
+      "id": "beweisfilm",
+      "type": "anim",
+      "md": "Das Gerüst des Beweises von Satz 12.27.1 in fünf Zeilen: Supremum, Folge, Teilfolge, Stetigkeit.",
+      "widget": "derivation",
+      "params": {
+        "start": 0,
+        "lines": [
+          {
+            "tex": "s = \\sup_{x \\in [a, b]} f(x) \\in \\mathbb{R} \\cup \\{\\infty\\}",
+            "why": "Das Supremum der Funktionswerte."
+          },
+          {
+            "tex": "x_n \\in [a, b],\\quad f(x_n) \\to s",
+            "why": "Es gibt Stellen, deren Werte gegen $s$ gehen."
+          },
+          {
+            "tex": "x_{n_k} \\to x^* \\in [a, b]",
+            "why": "Bolzano-Weierstraß: eine konvergente Teilfolge; ihr Grenzwert liegt in $[a, b]$, weil das Intervall abgeschlossen ist."
+          },
+          {
+            "tex": "f(x_{n_k}) \\to f(x^*)",
+            "why": "Stetigkeit (Folgenkriterium)."
+          },
+          {
+            "tex": "f(x^*) = s",
+            "why": "Grenzwerte sind eindeutig. Insbesondere ist $s < \\infty$: $f$ ist beschränkt und nimmt sein Maximum an."
+          }
+        ]
+      },
+      "int": [
+        "k"
+      ],
+      "timeline": [
+        {
+          "caption": "Ein Kandidat für das Maximum.",
+          "to": {
+            "k": 1
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Eine Folge, die ihm nahekommt.",
+          "to": {
+            "k": 2
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Eine Teilfolge konvergiert, und zwar im Intervall.",
+          "to": {
+            "k": 3
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Stetigkeit überträgt die Konvergenz.",
+          "to": {
+            "k": 4
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Das Supremum wird angenommen.",
+          "to": {
+            "k": 5
+          },
+          "dur": 900
+        }
+      ],
+      "teil": "beweis"
     },
     {
       "type": "spot",
@@ -442,58 +1043,353 @@
       ],
       "answer": 2,
       "explain": "Die Abgeschlossenheit sorgt dafür, dass der Grenzwert im Definitionsbereich bleibt; genau dort darf man $f$ auswerten.",
-      "id": "sp1"
+      "id": "sp1",
+      "teil": "beweis"
+    },
+    {
+      "id": "maximum",
+      "type": "multi",
+      "md": "Welche Funktionen nehmen auf der angegebenen Menge ein Maximum an?",
+      "options": [
+        {
+          "md": "$x^2$ auf $[-1, 2]$",
+          "correct": true,
+          "why": "Stetig auf dem kompakten Intervall $[-1, 2]$; Maximum $4$ bei $x = 2$."
+        },
+        {
+          "md": "$\\tfrac1x$ auf $(0, 1]$",
+          "why": "Unbeschränkt, wenn $x \\to 0$. Das Intervall ist nicht abgeschlossen."
+        },
+        {
+          "md": "$x$ auf $[0, 1)$",
+          "why": "Das Supremum $1$ wird nicht angenommen, weil der Rand fehlt."
+        },
+        {
+          "md": "$\\frac{1}{1 + x^2}$ auf $\\R$",
+          "correct": true,
+          "why": "Maximum $1$ bei $x = 0$, weil $1 + x^2 \\ge 1$ ist. Kein Satz garantiert es, denn $\\R$ ist kein kompaktes Intervall."
+        }
+      ],
+      "explain": "Satz 12.27 gibt eine **hinreichende** Bedingung: stetig auf einem kompakten Intervall $[a, b]$. Fehlt sie, kann es trotzdem ein Maximum geben, wie bei $\\frac{1}{1 + x^2}$, garantiert ist es aber nicht mehr.",
+      "teil": "typen",
+      "label": "Voraussetzungen von Satz 12.27 prüfen"
+    },
+    {
+      "type": "truefalse",
+      "md": "Jede stetige, beschränkte Funktion $f\\colon [0, \\infty) \\to \\mathbb R$ nimmt ein Minimum an.",
+      "answer": false,
+      "explain": "$f(x) = \\frac{1}{1 + x}$ ist stetig und beschränkt, $0 < f \\le 1$, ihr Infimum $0$ wird aber nie angenommen. Beschränktheit der Funktion ersetzt nicht die Kompaktheit des Definitionsbereichs.",
+      "id": "v3",
+      "teil": "typen"
+    },
+    {
+      "type": "gang",
+      "id": "ana1-t-max-rand",
+      "teil": "typen",
+      "label": "Extremum über das Randverhalten erzwingen",
+      "titel": "Maximum trotz unbeschränktem Bereich",
+      "md": "Sei $f\\colon \\mathbb R \\to \\mathbb R$ stetig mit $\\lim_{x \\to \\infty} f(x) = \\lim_{x \\to -\\infty} f(x) = 0$, und es gebe $x_0$ mit $f(x_0) = c > 0$. Zeige: $f$ nimmt ein Maximum an.",
+      "haben": [
+        "$f\\colon \\mathbb R \\to \\mathbb R$ stetig",
+        "$f(x) \\to 0$ für $x \\to \\infty$ und für $x \\to -\\infty$",
+        "$f(x_0) = c > 0$"
+      ],
+      "wollen": {
+        "md": "Es gibt $y \\in \\mathbb R$ mit $f(x) \\le f(y)$ für alle $x \\in \\mathbb R$"
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "x": [
+            -6,
+            6
+          ],
+          "y": [
+            -0.5,
+            1.5
+          ],
+          "vars": [
+            {
+              "name": "r",
+              "min": 0,
+              "max": 1,
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "m",
+              "min": 0,
+              "max": 1,
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "expr": "(1 + x)/(1 + x^2)",
+              "samples": 400,
+              "label": "f",
+              "labelAt": 2.5
+            }
+          ],
+          "hlines": [
+            {
+              "y": 1
+            }
+          ],
+          "vbands": [
+            {
+              "x": 0,
+              "d": "r",
+              "color": "orange"
+            }
+          ],
+          "points": [
+            {
+              "x": 0,
+              "y": 1,
+              "label": "x₀"
+            },
+            {
+              "x": "m > 0.5 ? sqrt(2) - 1 : 0/0",
+              "on": "f",
+              "color": "green",
+              "label": "Maximum"
+            }
+          ]
+        },
+        "caption": "Ein Beispiel: $f(x) = \\frac{1 + x}{1 + x^2}$ mit $f(0) = 1 =: c$ und $f(x) \\to 0$ für $x \\to \\pm\\infty$. Gestrichelt die Höhe $c$."
+      },
+      "zuege": [
+        {
+          "frage": "Welche Strategie trägt?",
+          "wahl": [
+            {
+              "md": "Auf ein $[-R, R]$ zurückführen, außerhalb dessen $f < c$ ist",
+              "richtig": true
+            },
+            {
+              "md": "Satz 12.27 direkt auf ganz $\\mathbb R$ anwenden",
+              "warum": "$\\mathbb R$ ist kein kompaktes Intervall; $f(x) = x$ ist stetig auf $\\mathbb R$ und hat kein Maximum."
+            },
+            {
+              "md": "$f$ ist beschränkt, also ist das Supremum ein Maximum",
+              "warum": "Ein Supremum muss nicht angenommen werden: $-\\frac{1}{1 + x^2}$ strebt an beiden Rändern gegen $0$, hat das Supremum $0$ und nimmt es nie an. Erst ein positiver Wert $c$ rettet die Aussage."
+            }
+          ],
+          "zeile": "Plan: ein $R > 0$ mit $f(x) < c$ für alle $|x| > R$ finden und dann Satz 12.27 auf $[-R, R]$ anwenden.",
+          "grund": "Auf einem kompakten Intervall greift Satz 12.27; außerhalb soll $f$ zu klein sein, um mitzuspielen.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Wie bekommst du ein solches $R$?",
+          "wahl": [
+            {
+              "md": "Indirekt: sonst gäbe es $z_n$ mit $|z_n| > n$ und $f(z_n) \\ge c$",
+              "richtig": true
+            },
+            {
+              "md": "$R := |x_0|$ setzen, weil dort der Wert $c$ liegt",
+              "warum": "Außerhalb von $[-|x_0|, |x_0|]$ kann $f$ noch Werte über $c$ haben, etwa einen höheren Buckel weiter draußen."
+            },
+            {
+              "md": "$R$ so wählen, dass $f(R) < c$ und $f(-R) < c$ gilt",
+              "warum": "Zwei Funktionswerte sagen nichts über alle $|x| > R$; $f$ darf hinter $R$ wieder über $c$ steigen."
+            }
+          ],
+          "zeile": "Angenommen, zu jedem $n \\in \\mathbb N$ gibt es $z_n$ mit $|z_n| > n$ und $f(z_n) \\ge c$.",
+          "grund": "Verneinung von »es gibt $R$ mit $f(x) < c$ für alle $|x| > R$«, angewandt mit $R = n$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Wie führst du das zum Widerspruch?",
+          "wahl": [
+            {
+              "md": "Teilfolge mit festem Vorzeichen, sie strebt gegen $\\pm\\infty$",
+              "richtig": true
+            },
+            {
+              "md": "$|z_n| \\to \\infty$, also $z_n \\to \\infty$ und $f(z_n) \\to 0$",
+              "warum": "$|z_n| \\to \\infty$ heißt nicht $z_n \\to \\infty$: $z_n = (-1)^n(n + 1)$ springt zwischen den Seiten. Erst eine Teilfolge mit festem Vorzeichen strebt gegen einen Rand."
+            },
+            {
+              "md": "Bolzano-Weierstraß liefert eine konvergente Teilfolge",
+              "warum": "$(z_n)$ ist unbeschränkt, Bolzano-Weierstraß greift nicht."
+            }
+          ],
+          "zeile": "Unendlich viele $z_n$ sind positiv oder unendlich viele negativ; ohne Einschränkung gibt es eine Teilfolge mit $z_{n_k} > n_k \\ge k$, also $z_{n_k} \\to \\infty$. Dann $f(z_{n_k}) \\to 0$, im Widerspruch zu $f(z_{n_k}) \\ge c > 0$. Also gibt es $R > 0$ mit $f(x) < c$ für alle $|x| > R$.",
+          "grund": "Definition 12.20: $f(x) \\to 0$ für $x \\to \\infty$ heißt $f(w_k) \\to 0$ für jede Folge $w_k \\to \\infty$.",
+          "szene": {
+            "set": {
+              "r": 1
+            },
+            "caption": "Hier reicht $R = 1$: Außerhalb von $[-1, 1]$ ist $f < c$."
+          },
+          "stuetzt": [
+            "def-teilfolge",
+            "def-einseitiger-grenzwert"
+          ]
+        },
+        {
+          "frage": "Was liefert Satz 12.27 auf $[-R, R]$?",
+          "wahl": [
+            {
+              "md": "Ein $y \\in [-R, R]$ mit $f(y) = \\max_{[-R, R]} f \\ge c$",
+              "richtig": true
+            },
+            {
+              "md": "Ein $y \\in [-R, R]$ mit $f(y) = \\max_{\\mathbb R} f$",
+              "warum": "Satz 12.27 spricht nur über $[-R, R]$. Der Vergleich mit den Werten außerhalb ist ein eigener Schritt."
+            },
+            {
+              "md": "Ein $y \\in [-R, R]$ mit $f(y) = c = f(x_0)$",
+              "warum": "Den Wert $c$ hat schon $x_0$. Das Maximum auf $[-R, R]$ kann größer sein, im Bild etwa $1{,}21$."
+            }
+          ],
+          "zeile": "Nach Satz 12.27 gibt es $y \\in [-R, R]$ mit $f(y) = \\max_{[-R, R]} f$. Wegen $f(x_0) = c$ ist $|x_0| \\le R$, also $f(y) \\ge f(x_0) = c$.",
+          "grund": "Außerhalb von $[-R, R]$ ist $f < c$; deshalb liegt $x_0$ von selbst in $[-R, R]$.",
+          "szene": {
+            "set": {
+              "m": 1
+            },
+            "caption": "Das Maximum auf $[-1, 1]$ liegt bei $\\sqrt2 - 1$ und ist größer als $c$."
+          },
+          "stuetzt": [
+            "s-maximum"
+          ]
+        },
+        {
+          "frage": "Warum ist $f(y)$ das Maximum auf ganz $\\mathbb R$?",
+          "wahl": [
+            {
+              "md": "Für $|x| > R$ ist $f(x) < c \\le f(y)$, sonst $f(x) \\le f(y)$",
+              "richtig": true
+            },
+            {
+              "md": "$f(y) \\ge 0$, und an den Rändern strebt $f$ gegen $0$",
+              "warum": "$f \\to 0$ heißt nicht $f \\le 0$ draußen; dort sind positive Werte erlaubt. Erst die Schranke $c \\le f(y)$ hält sie unter $f(y)$."
+            },
+            {
+              "md": "$[-R, R]$ enthält alle Stellen mit $f(x) > 0$",
+              "warum": "Falsch: Außerhalb ist nur $f < c$, positive Werte unter $c$ kommen vor."
+            }
+          ],
+          "zeile": "Für $|x| \\le R$ ist $f(x) \\le f(y)$, für $|x| > R$ ist $f(x) < c \\le f(y)$. Also ist $f(y) = \\max_{\\mathbb R} f$.",
+          "grund": "Fallunterscheidung nach der Lage von $x$; beide Fälle zusammen decken $\\mathbb R$ ab.",
+          "stuetzt": []
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$R$ mit $f < c$ außerhalb von $[-R, R]$ indirekt hergeleitet, mit einer Teilfolge festen Vorzeichens.",
+          "Satz 12.27 nur auf dem kompakten Intervall $[-R, R]$ angewandt.",
+          "Vergleich $f(y) \\ge f(x_0) = c$ ausgeführt, mit $x_0 \\in [-R, R]$.",
+          "Für $|x| > R$ die Kette $f(x) < c \\le f(y)$ angegeben."
+        ]
+      }
     },
     {
       "type": "truefalse",
       "md": "Eine stetige Funktion $f: \\mathbb{R} \\to \\mathbb{R}$ mit $\\lim_{x \\to \\pm\\infty}f(x) = 0$ nimmt ihr Maximum oder ihr Minimum an.",
       "answer": true,
-      "explain": "Ist $f$ irgendwo positiv, etwa $f(x_0) = c > 0$, dann ist außerhalb eines großen $[-R, R]$ der Wert kleiner als $c$, und auf $[-R, R]$ wird das Maximum angenommen. Ist $f \\le 0$ überall, argumentiert man mit dem Minimum (oder $f = 0$).",
-      "label": "Extrem",
-      "id": "tf2"
+      "explain": "Ist $f(x_0) = c > 0$ für ein $x_0$, so gibt es $R$ mit $f < c$ außerhalb von $[-R, R]$ (sonst eine Teilfolge gegen $\\pm\\infty$ mit Werten $\\ge c$). Auf $[-R, R]$ liefert Satz 12.27 ein Maximum $f(y) \\ge c$, und das ist das Maximum auf ganz $\\mathbb{R}$. Ist $f \\le 0$ überall, macht man dasselbe mit $-f$ und erhält ein Minimum; bei $f = 0$ ist jede Stelle beides. Der geführte Beweis »Maximum trotz unbeschränktem Bereich« zeigt den ersten Fall Zug für Zug.",
+      "id": "tf2",
+      "teil": "typen"
     },
     {
-      "type": "gen",
-      "gen": "ana-zws",
-      "level": 1,
-      "label": "Leicht",
-      "id": "g1"
+      "id": "bild",
+      "type": "cloze",
+      "teil": "typen",
+      "label": "Bild eines kompakten Intervalls bestimmen",
+      "md": "$f(x) = x^2 - 2x$ auf $[0, 3]$. Nach Korollar 12.29 ist $f([0, 3]) = [m, M]$.\n\n$m =$ {{0}} $\\qquad M =$ {{1}}",
+      "blanks": [
+        {
+          "accept": [
+            -1
+          ],
+          "numeric": true
+        },
+        {
+          "accept": [
+            3
+          ],
+          "numeric": true
+        }
+      ],
+      "hint": "Quadratisch ergänzen: $x^2 - 2x = (x - 1)^2 - 1$. Und die Randwerte nicht vergessen.",
+      "explain": "$f(x) = (x - 1)^2 - 1$ hat das Minimum $-1$ bei $x = 1$. Das Maximum liegt am Rand: $f(0) = 0$, $f(3) = 3$. Nach dem Zwischenwertsatz wird jeder Wert dazwischen angenommen, also $f([0, 3]) = [-1, 3]$."
     },
     {
-      "type": "gen",
-      "gen": "ana-zws",
-      "level": 2,
-      "label": "Mittel",
-      "id": "g2"
-    },
-    {
-      "type": "gen",
-      "gen": "ana-zws",
-      "level": 3,
-      "label": "Schwer",
-      "id": "g3"
-    },
-    {
-      "type": "gen",
-      "gen": "ana-zws",
-      "level": 4,
-      "id": "g4"
+      "id": "bild2",
+      "type": "cloze",
+      "teil": "typen",
+      "md": "$f(x) = \\frac{x}{1 + x^2}$ auf $[0, 3]$. Bestimme $f([0, 3]) = [m, M]$ ohne Ableitung.\n\n$m =$ {{0}} $\\qquad M =$ {{1}}",
+      "blanks": [
+        {
+          "accept": [
+            0
+          ],
+          "numeric": true
+        },
+        {
+          "accept": [
+            "1/2"
+          ],
+          "numeric": true,
+          "tolerance": 0.0001
+        }
+      ],
+      "hint": "Vergleiche $2x$ mit $1 + x^2$.",
+      "explain": "Auf $[0, 3]$ ist $f \\ge 0$ mit $f(0) = 0$, also $m = 0$. Aus $(x - 1)^2 \\ge 0$ folgt $2x \\le 1 + x^2$, also $f(x) \\le \\frac12$, mit Gleichheit genau bei $x = 1$. Also $M = \\frac12$, und nach Korollar 12.29 ist $f([0, 3]) = [0, \\frac12]$."
     },
     {
       "type": "gen",
       "gen": "ana-glstetig",
       "level": 4,
-      "id": "g5"
+      "id": "g5",
+      "teil": "typen"
     },
     {
+      "type": "gen",
+      "gen": "ana-zws",
+      "level": 1,
+      "id": "g1",
+      "teil": "typen",
+      "label": "Wiederholung Zwischenwertsatz"
+    },
+    {
+      "type": "gen",
+      "gen": "ana-zws",
+      "level": 2,
+      "id": "g2",
+      "teil": "typen"
+    },
+    {
+      "type": "gen",
+      "gen": "ana-zws",
+      "level": 3,
+      "id": "g3",
+      "teil": "typen"
+    },
+    {
+      "type": "gen",
+      "gen": "ana-zws",
+      "level": 4,
+      "id": "g4",
+      "teil": "typen"
+    },
+    {
+      "id": "summary",
       "type": "summary",
+      "teil": "typen",
       "md": "Das Wichtigste:",
       "points": [
-        "Kompakt in $\\mathbb{R}^n$: abgeschlossen und beschränkt (Heine-Borel).",
-        "Stetige Bilder kompakter Mengen sind kompakt; daher Maximum und Minimum auf $[a, b]$.",
-        "Ohne Abgeschlossenheit oder Beschränktheit scheitert der Satz."
-      ],
-      "id": "summary"
+        "Jede Folge in $[a, b]$ hat eine Teilfolge mit Grenzwert in $[a, b]$: Bolzano-Weierstraß und die Randpunkte, die dazugehören.",
+        "Satz 12.27.1: Eine stetige Funktion auf $[a, b]$ ist beschränkt und nimmt Maximum und Minimum an.",
+        "Satz 12.27.2: Stetig auf $[a, b]$ heißt gleichmäßig stetig; der indirekte Beweis führt zwei immer nähere Punktfolgen auf eine gemeinsame Grenzstelle.",
+        "Korollar 12.29: $f([a, b]) = [\\min f, \\max f]$, aus Satz 12.27 und dem Zwischenwertsatz.",
+        "Ohne Randpunkt oder ohne Beschränktheit des Intervalls kann jeder Teil scheitern: $x$ auf $[0, 1)$ hat kein Maximum, $\\frac1x$ auf $(0, 1]$ ist unbeschränkt und nicht gleichmäßig stetig, $x^2$ auf $[0, \\infty)$ ist nicht gleichmäßig stetig."
+      ]
     }
   ]
 }

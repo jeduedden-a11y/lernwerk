@@ -1,0 +1,839 @@
+{
+  "id": "ana1-dichtheit",
+  "title": "Irrationale Zahlen und die Dichtheit von ℚ",
+  "subtitle": "Zwischen je zwei Zahlen liegen Brüche und irrationale Zahlen",
+  "source": "Skript Jarohs, Kapitel 4 (Satz 4.9 und Bemerkung 4.10, mit der Gaußklammer)",
+  "vault": [
+    {
+      "path": "02 Wiki/Mathematik/11 Analysis I/Wurzeln und Dichtheit.md",
+      "title": "Wurzeln und Dichtheit"
+    },
+    {
+      "path": "02 Wiki/Mathematik/11 Analysis I/Archimedisches Prinzip.md",
+      "title": "Archimedisches Prinzip"
+    }
+  ],
+  "teile": {
+    "film": "Ein Gitter aus Brüchen",
+    "begriff": "Dicht heißt nicht lückenlos",
+    "satz": "Brüche liegen überall",
+    "beweis": "Größter Gitterpunkt, ein Schritt zurück",
+    "typen": "Brüche und irrationale Zahlen finden"
+  },
+  "steps": [
+    {
+      "id": "film",
+      "type": "anim",
+      "teil": "film",
+      "md": "Zwischen $x = 0{,}6$ und $y = 0{,}75$ (das Band) soll ein Bruch liegen. Die Punkte auf der Achse sind die Brüche $\\tfrac kn$; $r$ ist der größte von ihnen, der $y$ nicht übersteigt, $q$ liegt eine Masche links davon.",
+      "widget": "plot",
+      "params": {
+        "x": [
+          0.4,
+          0.9
+        ],
+        "y": [
+          -0.1,
+          0.3
+        ],
+        "vbands": [
+          {
+            "x": 0.675,
+            "d": 0.075,
+            "color": "orange"
+          }
+        ],
+        "vars": [
+          {
+            "name": "n",
+            "min": 1,
+            "max": 20,
+            "value": 4,
+            "hidden": true
+          }
+        ],
+        "points": [
+          {
+            "x": "1/n",
+            "y": "(1/n >= 0.4 && 1/n <= 0.9) ? 0 : -1"
+          },
+          {
+            "x": "2/n",
+            "y": "(2/n >= 0.4 && 2/n <= 0.9) ? 0 : -1"
+          },
+          {
+            "x": "3/n",
+            "y": "(3/n >= 0.4 && 3/n <= 0.9) ? 0 : -1"
+          },
+          {
+            "x": "4/n",
+            "y": "(4/n >= 0.4 && 4/n <= 0.9) ? 0 : -1"
+          },
+          {
+            "x": "5/n",
+            "y": "(5/n >= 0.4 && 5/n <= 0.9) ? 0 : -1"
+          },
+          {
+            "x": "6/n",
+            "y": "(6/n >= 0.4 && 6/n <= 0.9) ? 0 : -1"
+          },
+          {
+            "x": "7/n",
+            "y": "(7/n >= 0.4 && 7/n <= 0.9) ? 0 : -1"
+          },
+          {
+            "x": "8/n",
+            "y": "(8/n >= 0.4 && 8/n <= 0.9) ? 0 : -1"
+          },
+          {
+            "x": "9/n",
+            "y": "(9/n >= 0.4 && 9/n <= 0.9) ? 0 : -1"
+          },
+          {
+            "x": "10/n",
+            "y": "(10/n >= 0.4 && 10/n <= 0.9) ? 0 : -1"
+          },
+          {
+            "x": "11/n",
+            "y": "(11/n >= 0.4 && 11/n <= 0.9) ? 0 : -1"
+          },
+          {
+            "x": "12/n",
+            "y": "(12/n >= 0.4 && 12/n <= 0.9) ? 0 : -1"
+          },
+          {
+            "x": "13/n",
+            "y": "(13/n >= 0.4 && 13/n <= 0.9) ? 0 : -1"
+          },
+          {
+            "x": "floor(0.75*n)/n",
+            "y": 0.18,
+            "color": "accent",
+            "label": "r"
+          },
+          {
+            "x": "floor(0.75*n)/n - 1/n",
+            "y": 0.09,
+            "color": "green",
+            "label": "q"
+          }
+        ],
+        "readout": "$n = {n|0}$, $r = {floor(0.75*n)/n|3}$, $q = {floor(0.75*n)/n - 1/n|3}$"
+      },
+      "int": [
+        "n"
+      ],
+      "timeline": [
+        {
+          "caption": "Maschenweite $\\tfrac14$: Der größte Gitterpunkt unter $y$ ist $r = \\tfrac34$, also $y$ selbst. Eine Masche zurück liegt $q = \\tfrac12$, links außerhalb des Bandes."
+        },
+        {
+          "caption": "Maschenweite $\\tfrac16$: $r = \\tfrac46 \\approx 0{,}667$ liegt im Band, aber $q = \\tfrac12$ noch nicht.",
+          "to": {
+            "n": 6
+          },
+          "dur": 1200
+        },
+        {
+          "caption": "Maschenweite $\\tfrac1{10}$: $r = 0{,}7$, und $q = 0{,}6$ fällt genau auf den Rand $x$. Noch nicht sicher.",
+          "to": {
+            "n": 10
+          },
+          "dur": 1400
+        },
+        {
+          "caption": "Jetzt ist $\\tfrac2n = \\tfrac17$ kleiner als $y - x = 0{,}15$, und $q = \\tfrac9{14} \\approx 0{,}643$ liegt sicher im Band. Das ist Satz 4.9: Gitter, größter Gitterpunkt unter $y$, eine Masche zurück.",
+          "to": {
+            "n": 14
+          },
+          "dur": 1400
+        }
+      ]
+    },
+    {
+      "id": "intuition",
+      "type": "text",
+      "teil": "begriff",
+      "md": "Dicht heißt: In jedem noch so kurzen Intervall liegt ein Element der Menge. $\\Q$ ist dicht in $\\R$, und trotzdem fehlen ihm Zahlen wie $\\sqrt2$. Dicht heißt also nicht lückenlos; die Lücken schließt erst die Vollständigkeit (vergleiche die Lektion zum Supremum)."
+    },
+    {
+      "id": "definition",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Gaußklammer (Erinnerung)\n> Für $x \\in \\R$ ist $\\lfloor x \\rfloor$ die größte ganze Zahl $k \\le x$. Es gilt $\\lfloor x \\rfloor \\le x < \\lfloor x \\rfloor + 1$. Eingeführt ist sie in der Lektion zum archimedischen Prinzip; dass es sie gibt, sichert das Wohlordnungsprinzip.\n\n> [!definition] Dicht in $\\R$\n> Eine Menge $A \\subset \\R$ heißt **dicht** in $\\R$, wenn jedes offene Intervall $(x, y)$ mit $x < y$ ein Element von $A$ enthält.\n\n> [!beispiel] Beispiel und Nichtbeispiel\n> $\\Q$ ist dicht in $\\R$ (Satz 4.9).\n> $\\Z$ ist nicht dicht: Im Intervall $(0{,}2;\\ 0{,}8)$ liegt keine ganze Zahl."
+    },
+    {
+      "id": "welche-dicht",
+      "type": "multi",
+      "teil": "begriff",
+      "md": "Welche Mengen sind dicht in $\\R$?",
+      "options": [
+        {
+          "md": "$\\Q$",
+          "correct": true,
+          "why": "Satz 4.9: Zwischen $x < y$ liegt stets ein Bruch."
+        },
+        {
+          "md": "$\\R \\setminus \\Q$",
+          "correct": true,
+          "why": "Zwischen $x < y$ liegt auch eine irrationale Zahl, etwa $q + \\sqrt2$ mit einem Bruch $q$ zwischen $x - \\sqrt2$ und $y - \\sqrt2$."
+        },
+        {
+          "md": "die Brüche $\\tfrac{k}{2^n}$ mit $k \\in \\Z$, $n \\in \\N$",
+          "correct": true,
+          "why": "Dasselbe Gitterargument wie in Satz 4.9 mit der Maschenweite $\\tfrac1{2^n}$; wegen $2^n \\ge n$ wird sie beliebig klein."
+        },
+        {
+          "md": "$\\Z$",
+          "why": "Im Intervall $(0{,}2;\\ 0{,}8)$ liegt keine ganze Zahl."
+        },
+        {
+          "md": "$\\set{\\tfrac1n : n \\in \\N}$",
+          "why": "Alle Elemente liegen in $(0, 1]$; im Intervall $(2, 3)$ liegt keines."
+        }
+      ],
+      "explain": "Dicht heißt, jedes noch so kurze offene Intervall trifft die Menge. Gitter, deren Maschenweite beliebig klein wird, schaffen das; Mengen mit festen Abständen oder mit einem Häufungspunkt an einer einzigen Stelle nicht."
+    },
+    {
+      "id": "notiz1",
+      "type": "note",
+      "title": "Wurzeln und Dichtheit",
+      "path": "02 Wiki/Mathematik/11 Analysis I/Wurzeln und Dichtheit.md",
+      "review": false,
+      "sections": [
+        {
+          "blocks": [
+            {
+              "md": "> [!info] Analysis I (Jarohs), Abschnitt 4.1 bis 4.10\n> Teil der Sammlung **Analysis I (Jarohs) MOC**."
+            }
+          ]
+        },
+        {
+          "title": "Existenz von Wurzeln",
+          "blocks": [
+            {
+              "md": "Zu jedem $a \\ge 0$ und $k \\in \\mathbb{N}$ gibt es genau ein $x \\ge 0$ mit $x^k = a$, geschrieben $\\sqrt[k]{a}$. Man erhält es als $x = \\sup\\{t \\ge 0 : t^k \\le a\\}$; die Annahmen $x^k < a$ und $x^k > a$ führen beide zu einem Widerspruch mit der Supremumseigenschaft."
+            }
+          ]
+        },
+        {
+          "title": "√2 ist irrational",
+          "blocks": [
+            {
+              "md": "Angenommen $\\sqrt2 = \\frac{p}{q}$ mit teilerfremden $p, q \\in \\mathbb{N}$. Aus $p^2 = 2q^2$ folgt, dass $p$ gerade ist, $p = 2r$. Dann ist $q^2 = 2r^2$, also auch $q$ gerade, im Widerspruch zur Teilerfremdheit. Allgemein ist $\\sqrt[k]{n}$ für natürliches $n$ entweder ganz oder irrational."
+            }
+          ]
+        },
+        {
+          "title": "Dichtheit",
+          "blocks": [
+            {
+              "md": "Zwischen zwei reellen Zahlen $x < y$ liegt\n- eine **rationale** Zahl: Wähle $n$ mit $\\frac1n < y - x$ (Archimedes); dann liegt ein Bruch $\\frac{m}{n}$ in $(x, y)$,\n- eine **irrationale** Zahl: Wende dasselbe auf $\\left(\\frac{x}{\\sqrt2}, \\frac{y}{\\sqrt2}\\right)$ an und multipliziere den gefundenen Bruch $q \\ne 0$ mit $\\sqrt2$.\n\n$\\mathbb{Q}$ ist also **dicht** in $\\mathbb{R}$, obwohl $\\mathbb{Q}$ abzählbar und $\\mathbb{R}$ überabzählbar ist (**Abzählbarkeit**). Die irrationalen Zahlen sind in diesem Sinn die allermeisten."
+            }
+          ]
+        },
+        {
+          "title": "Häufige Fehler",
+          "blocks": [
+            {
+              "md": "- $\\sqrt{a^2} = a$ für alle $a$ annehmen; richtig ist $|a|$.\n- „Dicht“ und „lückenlos“ verwechseln: $\\mathbb{Q}$ ist dicht und hat trotzdem Lücken. Lückenlos ist erst $\\mathbb{R}$ (**Vollständigkeitsaxiom**)."
+            }
+          ]
+        }
+      ],
+      "check": {
+        "type": "truefalse",
+        "md": "Zwischen je zwei verschiedenen reellen Zahlen liegt eine rationale Zahl.",
+        "answer": true,
+        "explain": "Für $x < y$ wählt man nach Archimedes $n$ mit $\\tfrac1n < y - x$; dann liegt ein Vielfaches $\\tfrac mn$ zwischen $x$ und $y$. $\\mathbb Q$ liegt dicht in $\\mathbb R$."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "notiz2",
+      "type": "note",
+      "teil": "begriff",
+      "title": "Archimedisches Prinzip",
+      "path": "02 Wiki/Mathematik/11 Analysis I/Archimedisches Prinzip.md",
+      "review": false,
+      "sections": [
+        {
+          "blocks": [
+            {
+              "md": "> [!info] Analysis I (Jarohs), Abschnitt 3.10 bis 3.21\n> Teil der Sammlung **Analysis I (Jarohs) MOC**."
+            }
+          ]
+        },
+        {
+          "title": "Aussage",
+          "blocks": [
+            {
+              "md": "Zu jeder reellen Zahl $x$ gibt es eine natürliche Zahl $n > x$. Gleichwertig: Zu jedem $\\varepsilon > 0$ gibt es ein $n \\in \\mathbb{N}$ mit $\\frac1n < \\varepsilon$. Es gibt also keine unendlich großen reellen Zahlen und keine positiven, die kleiner sind als alle $\\frac1n$."
+            }
+          ]
+        },
+        {
+          "title": "Beweis aus der Vollständigkeit",
+          "blocks": [
+            {
+              "md": "Angenommen, $\\mathbb{N}$ wäre nach oben beschränkt. Dann gibt es $s = \\sup \\mathbb{N}$. Weil $s - 1$ keine obere Schranke ist, gibt es ein $n \\in \\mathbb{N}$ mit $n > s - 1$, also $n + 1 > s$, obwohl $n + 1 \\in \\mathbb{N}$. Widerspruch."
+            }
+          ]
+        },
+        {
+          "title": "Folgerungen",
+          "blocks": [
+            {
+              "md": "- $\\frac1n \\to 0$, und damit jede Abschätzung der Form „wähle $n_0 > \\frac{c}{\\varepsilon}$“ in Grenzwertbeweisen.\n- **Wohlordnung:** Jede nichtleere Teilmenge von $\\mathbb{N}$ hat ein kleinstes Element.\n- Zu jedem $x$ gibt es genau ein $m \\in \\mathbb{Z}$ mit $m \\le x < m + 1$, die Gaußklammer $\\lfloor x \\rfloor$.\n- Zwischen zwei reellen Zahlen liegt eine rationale (**Wurzeln und Dichtheit**)."
+            }
+          ]
+        },
+        {
+          "title": "Beispiel",
+          "blocks": [
+            {
+              "md": "Das kleinste $n$ mit $\\frac1n < 0{,}003$: Es muss $n > \\frac{1}{0{,}003} \\approx 333{,}3$ sein, also $n = 334$."
+            }
+          ]
+        },
+        {
+          "title": "Einordnung",
+          "blocks": [
+            {
+              "md": "Es gibt angeordnete Körper, die nicht archimedisch sind, etwa solche mit „unendlich kleinen“ Elementen. Dort gilt $\\frac1n \\to 0$ nicht, und die gewohnte Analysis bricht zusammen. Deshalb ist der Satz wichtiger, als er aussieht."
+            }
+          ]
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "md": "Welche Aussage ist gleichwertig zum archimedischen Prinzip?",
+        "options": [
+          {
+            "md": "Zu jedem $\\varepsilon > 0$ gibt es $n \\in \\mathbb N$ mit $\\tfrac1n < \\varepsilon$.",
+            "correct": true
+          },
+          {
+            "md": "Jede beschränkte Folge konvergiert."
+          },
+          {
+            "md": "Zu jedem $x \\in \\mathbb R$ gibt es $n \\in \\mathbb N$ mit $n < x$."
+          },
+          {
+            "md": "$\\mathbb N$ ist nach oben beschränkt."
+          },
+          {
+            "md": "Jede nichtleere beschränkte Menge hat ein Maximum."
+          }
+        ],
+        "explain": "$\\mathbb N$ ist in $\\mathbb R$ unbeschränkt: Zu jedem $x$ gibt es $n > x$. Mit $x = \\tfrac1\\varepsilon$ folgt $\\tfrac1n < \\varepsilon$."
+      }
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 4.9 ($\\Q$ liegt dicht in $\\R$)\n> Zu reellen Zahlen $x < y$ gibt es ein $q \\in \\Q$ mit $x < q < y$.\n\nWarum die Voraussetzungen nötig sind:\n- $x < y$: Für $x \\ge y$ ist das Intervall $(x, y)$ leer.\n- Archimedisches Prinzip: Es liefert ein Gitter $\\tfrac1n$, das feiner ist als das Intervall. In einem angeordneten Körper ohne diese Eigenschaft gibt es ein positives Element unter allen $\\tfrac1n$, und zwischen $0$ und ihm liegt kein positiver Bruch, denn $\\tfrac km \\ge \\tfrac1m$.\n\n> [!tip] Bemerkung 4.10\n> 1. $\\sup\\bigl((x, y) \\cap \\Q\\bigr) = y$. Für $(0, \\sqrt2)$ ist das $\\sqrt2 \\notin \\Q$: Diese Menge hat in $\\Q$ kein Supremum, $\\Q$ ist nicht vollständig.\n> 2. Jede reelle Zahl lässt sich beliebig genau durch Brüche annähern: Zu $y$ und $\\varepsilon > 0$ gibt es $q \\in \\Q$ mit $|q - y| < \\varepsilon$.\n> 3. Zwischen zwei rationalen Zahlen liegt eine irrationale."
+    },
+    {
+      "id": "ana1-s-dicht",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-dicht",
+      "titel": "Ein Bruch dazwischen",
+      "md": "Zu reellen Zahlen $x < y$ gibt es ein $q \\in \\Q$ mit $x < q < y$ (Satz 4.9).",
+      "haben": [
+        "$x, y \\in \\R$ mit $x < y$"
+      ],
+      "wollen": {
+        "md": "Es gibt $q \\in \\Q$ mit $x < q < y$."
+      },
+      "zuege": [
+        {
+          "frage": "Wie fein muss das Gitter der Brüche $\\tfrac kn$ sein?",
+          "wahl": [
+            {
+              "md": "$n \\in \\N$ mit $\\tfrac1n < \\tfrac{y - x}{2}$",
+              "richtig": true
+            },
+            {
+              "md": "$n \\in \\N$ mit $\\tfrac1n < y$",
+              "warum": "Die Bedingung sieht den Abstand $y - x$ nicht: Für $x = 0{,}55$, $y = 0{,}6$ erfüllt $n = 2$ sie, aber kein Vielfaches von $\\tfrac12$ liegt in $(x, y)$."
+            },
+            {
+              "md": "$n \\in \\N$ mit $n > y - x$",
+              "warum": "Das macht $n$ groß, nicht die Masche $\\tfrac1n$ klein gegen das Intervall: Für $y - x = 0{,}01$ erfüllt $n = 1$ die Bedingung, und das Gitter $\\Z$ trifft $(x, y)$ meist nicht."
+            }
+          ],
+          "zeile": "Nach dem archimedischen Prinzip gibt es $n \\in \\N$ mit $\\tfrac1n < \\tfrac12(y - x)$.",
+          "grund": "$\\tfrac12(y - x) > 0$, und zu jeder positiven Zahl gibt es ein kleineres $\\tfrac1n$.",
+          "stuetzt": [
+            "s-archimedes"
+          ]
+        },
+        {
+          "frage": "Welchen Gitterpunkt nimmst du als Erstes?",
+          "wahl": [
+            {
+              "md": "$r := \\tfrac{\\lfloor ny \\rfloor}{n}$, den größten Gitterpunkt $\\le y$",
+              "richtig": true
+            },
+            {
+              "md": "$r := \\tfrac{\\lfloor y \\rfloor}{n}$, mit abgerundetem $y$",
+              "warum": "Hier wird vor dem Strecken abgerundet: Für $y = 0{,}75$ und $n = 4$ ist $\\lfloor y \\rfloor = 0$ und $r = 0$, weit weg von $y$. Erst $ny$ abrunden, dann durch $n$ teilen."
+            },
+            {
+              "md": "$r := \\tfrac{\\lfloor n(y - x) \\rfloor}{n}$, nahe der Länge",
+              "warum": "Das ist ein Gitterpunkt nahe der Länge $y - x$, nicht nahe $y$: Für $x = 10$, $y = 11$, $n = 3$ ist $r = 1$, weit links von $x$."
+            }
+          ],
+          "zeile": "Setze $r := \\tfrac{\\lfloor ny \\rfloor}{n} \\in \\Q$.",
+          "grund": "$\\lfloor ny \\rfloor \\in \\Z$ und $n \\in \\N$; $r$ ist der größte Bruch mit Nenner $n$, der $y$ nicht übersteigt.",
+          "stuetzt": [
+            "def-gaussklammer",
+            "def-rational"
+          ]
+        },
+        {
+          "frage": "Wie genau liegt $r$ bei $y$?",
+          "wahl": [
+            {
+              "md": "$y - \\tfrac1n < r \\le y$",
+              "richtig": true
+            },
+            {
+              "md": "$y - \\tfrac1n \\le r < y$",
+              "warum": "Die Gaußklammer gibt $\\lfloor ny \\rfloor \\le ny$, also $r \\le y$ mit möglicher Gleichheit: $y = 0{,}75$, $n = 4$ ergibt $r = y$. Streng ist die andere Seite, $ny < \\lfloor ny \\rfloor + 1$."
+            },
+            {
+              "md": "$y - \\tfrac2n < r < y$",
+              "warum": "Auch hier ist $r = y$ möglich ($y = 0{,}75$, $n = 4$). Die rechte Ungleichung darf nicht streng sein."
+            }
+          ],
+          "zeile": "Aus $\\lfloor ny \\rfloor \\le ny < \\lfloor ny \\rfloor + 1$ folgt nach Division durch $n$: $r \\le y < r + \\tfrac1n$, also $y - \\tfrac1n < r \\le y$.",
+          "grund": "Eigenschaft der Gaußklammer, geteilt durch $n > 0$.",
+          "stuetzt": [
+            "def-gaussklammer"
+          ]
+        },
+        {
+          "frage": "$r$ kann gleich $y$ sein. Welchen Bruch nimmst du stattdessen?",
+          "wahl": [
+            {
+              "md": "$q := r - \\tfrac1n$",
+              "richtig": true
+            },
+            {
+              "md": "$q := r + \\tfrac1n$",
+              "warum": "Wegen $r > y - \\tfrac1n$ ist $r + \\tfrac1n > y$; dieser Punkt liegt rechts außerhalb."
+            },
+            {
+              "md": "$q := \\tfrac r2$",
+              "warum": "Halbieren schiebt $r$ zur $0$ hin, nicht ins Intervall: Für $x = 10$, $y = 11$ ist $\\tfrac r2 \\le 5{,}5 < x$."
+            }
+          ],
+          "zeile": "Setze $q := r - \\tfrac1n = \\tfrac{\\lfloor ny \\rfloor - 1}{n} \\in \\Q$.",
+          "grund": "Eine Masche nach links vermeidet den Fall $r = y$; $q$ ist wieder ein Bruch.",
+          "stuetzt": [
+            "def-rational"
+          ]
+        },
+        {
+          "frage": "Wie zeigst du $x < q$?",
+          "wahl": [
+            {
+              "md": "$q > y - \\tfrac2n > x$, mit $\\tfrac2n < y - x$",
+              "richtig": true
+            },
+            {
+              "md": "$q > y - \\tfrac1n > x$, mit $\\tfrac1n < y - x$",
+              "warum": "Es ist $q = r - \\tfrac1n \\le y - \\tfrac1n$; die Schranke $y - \\tfrac1n$ liegt über $q$, nicht darunter."
+            },
+            {
+              "md": "$q > x$, weil schon $r > x$ gilt",
+              "warum": "$r > x$ reicht nicht: $q$ liegt eine Masche links von $r$. Erst $\\tfrac2n < y - x$ sorgt dafür, dass auch diese Masche noch rechts von $x$ endet."
+            }
+          ],
+          "zeile": "Es gilt $x < y - \\tfrac2n < r - \\tfrac1n = q \\le y - \\tfrac1n < y$. Also ist $q \\in \\Q$ mit $x < q < y$.",
+          "grund": "Links die Wahl von $n$, in der Mitte $r > y - \\tfrac1n$, rechts $r \\le y$.",
+          "stuetzt": []
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$n$ ist mit $\\tfrac1n < \\tfrac12(y - x)$ gewählt, begründet mit dem archimedischen Prinzip.",
+          "$r = \\tfrac{\\lfloor ny \\rfloor}{n}$ erfüllt $y - \\tfrac1n < r \\le y$ nach der Gaußklammer.",
+          "Der Schritt zurück $q = r - \\tfrac1n$ ist mit dem möglichen Fall $r = y$ begründet.",
+          "Die Kette $x < y - \\tfrac2n < q < y$ steht vollständig da, und $q \\in \\Q$ ist gesagt."
+        ]
+      }
+    },
+    {
+      "id": "dicht-beweis",
+      "type": "order",
+      "label": "Beweis ordnen",
+      "md": "Ein zweiter Weg zu Satz 4.9: Statt vom größten Gitterpunkt unter $b$ eine Masche zurückzugehen, nimmt man den ersten Gitterpunkt rechts von $a$, also die kleinste ganze Zahl $m > na$. Seien $a < b$ reell. Ordne den Beweis, dass ein Bruch zwischen $a$ und $b$ liegt.",
+      "items": [
+        "Nach Archimedes gibt es $n \\in \\N$ mit $\\tfrac1n < b - a$.",
+        "Sei $m$ die kleinste ganze Zahl mit $m > na$, also $m = \\lfloor na \\rfloor + 1$.",
+        "Dann ist $\\tfrac mn > a$ und $m - 1 \\le na$.",
+        "Also $\\tfrac mn \\le a + \\tfrac1n < a + (b - a) = b$.",
+        "Damit liegt $\\tfrac mn \\in \\Q$ zwischen $a$ und $b$."
+      ],
+      "explain": "Erst wird das Gitter fein genug gewählt, dann der erste Gitterpunkt rechts von $a$ genommen. Er kann $b$ nicht überspringen, weil die Maschen enger sind als das Intervall.",
+      "teil": "beweis"
+    },
+    {
+      "id": "bruch",
+      "type": "cloze",
+      "teil": "typen",
+      "label": "Bruch zwischen zwei Zahlen bestimmen",
+      "md": "Finde mit dem Verfahren aus Satz 4.9 einen Bruch zwischen $x = 0{,}31$ und $y = 0{,}35$.\n\nDas kleinste $n \\in \\N$ mit $\\tfrac1n < \\tfrac{y - x}{2}$ ist $n =$ {{0}}. Dann ist $\\lfloor ny \\rfloor =$ {{1}}, und $q = \\tfrac{\\lfloor ny \\rfloor - 1}{n}$ hat den Zähler {{2}}.",
+      "blanks": [
+        {
+          "accept": [
+            51
+          ],
+          "numeric": true
+        },
+        {
+          "accept": [
+            17
+          ],
+          "numeric": true
+        },
+        {
+          "accept": [
+            16
+          ],
+          "numeric": true
+        }
+      ],
+      "hint": "$\\tfrac{y - x}{2} = 0{,}02$, also muss $n > 50$ sein.",
+      "explain": "$\\tfrac1n < 0{,}02$ heißt $n > 50$, also $n = 51$. Dann ist $51 \\cdot 0{,}35 = 17{,}85$ und $\\lfloor 17{,}85 \\rfloor = 17$, also $r = \\tfrac{17}{51}$ und $q = \\tfrac{16}{51} \\approx 0{,}3137$. Probe: $0{,}31 < 0{,}3137 < 0{,}35$."
+    },
+    {
+      "id": "ana1-t-irrational",
+      "type": "gang",
+      "teil": "typen",
+      "label": "Irrationalität nachweisen",
+      "titel": "√2 + √3 ist irrational",
+      "md": "Zeige: $\\sqrt2 + \\sqrt3$ ist irrational. Unterwegs brauchst du $\\sqrt6 \\notin \\Q$; das beweist du mit der Methode von Lemma 4.3.",
+      "haben": [
+        "$\\sqrt2 \\cdot \\sqrt3 = \\sqrt6$ (Satz 4.6)",
+        "$\\Q$ ist ein Körper",
+        "Lemma 4.3: $\\sqrt2 \\notin \\Q$, bewiesen über den kleinsten Nenner"
+      ],
+      "wollen": {
+        "md": "$\\sqrt2 + \\sqrt3 \\notin \\Q$"
+      },
+      "zuege": [
+        {
+          "frage": "Was nimmst du für den Widerspruch an?",
+          "wahl": [
+            {
+              "md": "Die Summe $s := \\sqrt2 + \\sqrt3$ sei rational",
+              "richtig": true
+            },
+            {
+              "md": "$\\sqrt2$ und $\\sqrt3$ seien beide rational",
+              "warum": "Das ist nicht die Verneinung der Behauptung. Verneint wird »$\\sqrt2 + \\sqrt3$ ist irrational«, also: Die Summe ist rational. Über die Summanden sagt das nichts."
+            },
+            {
+              "md": "Summen irrationaler Zahlen seien stets irrational",
+              "warum": "Das ist falsch, etwa $\\sqrt2 + (-\\sqrt2) = 0$. Man muss diese besondere Summe untersuchen."
+            }
+          ],
+          "zeile": "Angenommen, $s := \\sqrt2 + \\sqrt3 \\in \\Q$.",
+          "grund": "Beweis durch Widerspruch: Irrational heißt nicht rational.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Wie kommst du von $s$ zu einer Zahl, über die du etwas weißt?",
+          "wahl": [
+            {
+              "md": "Quadrieren: $s^2 = 5 + 2\\sqrt6$",
+              "richtig": true
+            },
+            {
+              "md": "Quadrieren: $s^2 = 2 + 3 = 5$",
+              "warum": "Das gemischte Glied fehlt: $(\\sqrt2 + \\sqrt3)^2 = 2 + 2\\sqrt2\\sqrt3 + 3$. Mit $s^2 = 5$ wäre $s = \\sqrt5 \\approx 2{,}24$, aber $\\sqrt2 + \\sqrt3 \\approx 3{,}15$."
+            },
+            {
+              "md": "Mit $\\sqrt2$ multiplizieren: $\\sqrt2\\, s = 2 + \\sqrt6$",
+              "warum": "Ob $\\sqrt2\\, s$ rational ist, weiß man nicht, denn $\\sqrt2 \\notin \\Q$. Daraus folgt nichts über $\\sqrt6$."
+            }
+          ],
+          "zeile": "Dann ist $s^2 = 2 + 2\\sqrt2\\sqrt3 + 3 = 5 + 2\\sqrt6$.",
+          "grund": "Binomische Formel und $\\sqrt2 \\cdot \\sqrt3 = \\sqrt6$ (Satz 4.6, Teil 1).",
+          "stuetzt": [
+            "s-potenzen"
+          ]
+        },
+        {
+          "frage": "Was folgt aus $s \\in \\Q$ für $\\sqrt6$?",
+          "wahl": [
+            {
+              "md": "$\\sqrt6 = \\tfrac{s^2 - 5}{2}$ ist rational",
+              "richtig": true
+            },
+            {
+              "md": "$\\sqrt6 = \\tfrac{s^2 - 5}{2}$ ist irrational, weil $s^2$ es ist",
+              "warum": "Angenommen war $s \\in \\Q$, also ist auch $s^2$ rational. Der Schluss läuft umgekehrt."
+            },
+            {
+              "md": "Nichts, wegen des Nenners $2$ in $\\tfrac{s^2 - 5}{2}$",
+              "warum": "$\\Q$ ist ein Körper: Mit $s$ sind $s^2$, $s^2 - 5$ und $\\tfrac{s^2 - 5}{2}$ rational. Teilen durch $2 \\ne 0$ führt nicht aus $\\Q$ heraus."
+            }
+          ],
+          "zeile": "Also ist $\\sqrt6 = \\tfrac{s^2 - 5}{2} \\in \\Q$.",
+          "grund": "Produkte, Differenzen und Quotienten (durch $2 \\ne 0$) rationaler Zahlen sind rational.",
+          "stuetzt": [
+            "def-rational"
+          ]
+        },
+        {
+          "frage": "Wie zeigst du, dass kein $r \\in \\Q$ mit $r^2 = 6$ existiert?",
+          "wahl": [
+            {
+              "md": "Wie Lemma 4.3: $2 < r < 3$, dann $p := (r - 2)m$",
+              "richtig": true
+            },
+            {
+              "md": "Wie Lemma 4.3: $2 < r < 3$, dann $p := (r - 1)m$",
+              "warum": "Wegen $r > 2$ ist $r - 1 > 1$, also $p > m$. Der neue Nenner ist größer als der kleinste, ein Widerspruch entsteht nicht."
+            },
+            {
+              "md": "$2 < r < 3$, also ist $r$ nicht ganz, also irrational",
+              "warum": "Nicht ganz heißt nicht irrational: $\\tfrac52$ liegt auch zwischen $2$ und $3$. Ausgeschlossen werden muss jeder Bruch."
+            }
+          ],
+          "zeile": "Angenommen, $r \\in \\Q$ mit $r^2 = 6$, ohne Einschränkung $r > 0$. Aus $4 < 6 < 9$ folgt $2 < r < 3$ (Satz 3.24). Sei $m \\in \\N$ der kleinste Nenner, also $rm \\in \\Z$. Dann ist $p := (r - 2)m = rm - 2m \\in \\Z$ mit $0 < p < m$, und $pr = r^2 m - 2rm = 6m - 2rm \\in \\Z$. Also ist $p$ ein kleinerer Nenner von $r$, ein Widerspruch. Damit ist $\\sqrt6 \\notin \\Q$, und die Annahme $\\sqrt2 + \\sqrt3 \\in \\Q$ ist falsch.",
+          "grund": "Wegen $0 < r - 2 < 1$ ist $0 < p < m$; die Rechnung $pr \\in \\Z$ benutzt nur $r^2 = 6$ und $rm \\in \\Z$.",
+          "stuetzt": [
+            "s-irrational",
+            "s-potenzmonotonie"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Annahme ist die Verneinung: $\\sqrt2 + \\sqrt3 \\in \\Q$.",
+          "Beim Quadrieren steht das gemischte Glied $2\\sqrt6$ da.",
+          "$\\sqrt6 = \\tfrac{s^2 - 5}{2}$ ist mit den Körpereigenschaften von $\\Q$ als rational begründet.",
+          "$\\sqrt6 \\notin \\Q$ ist wie Lemma 4.3 bewiesen: $2 < r < 3$, und $p = (r - 2)m$ ist ein kleinerer Nenner."
+        ]
+      }
+    },
+    {
+      "id": "irrational",
+      "type": "choice",
+      "label": "Widerspruch erkennen",
+      "md": "Im Paritätsbeweis für $\\sqrt2 \\notin \\Q$: Worin liegt der Widerspruch?",
+      "options": [
+        {
+          "md": "$p$ und $q$ sind beide gerade, obwohl $\\tfrac pq$ gekürzt war.",
+          "correct": true
+        },
+        {
+          "md": "$p^2 = 2q^2$ hat keine Lösung in $\\R$."
+        },
+        {
+          "md": "$q = 0$."
+        },
+        {
+          "md": "$p$ ist ungerade und gerade zugleich."
+        },
+        {
+          "md": "$\\sqrt2 > 2$."
+        }
+      ],
+      "explain": "Aus $\\sqrt2 = \\tfrac pq$ folgt $p^2 = 2q^2$. Also ist $p^2$ gerade, und damit auch $p$ (das Quadrat einer ungeraden Zahl ist ungerade). Schreibe $p = 2r$.\n\nDann ist $4r^2 = 2q^2$, also $q^2 = 2r^2$. Genauso folgt: $q$ ist gerade.\n\nDann sind $p$ und $q$ beide durch $2$ teilbar, im Widerspruch zur Annahme, dass der Bruch gekürzt war. Also ist $\\sqrt2 \\notin \\Q$.",
+      "teil": "typen"
+    },
+    {
+      "id": "irrational-welche",
+      "type": "multi",
+      "md": "Welche dieser Zahlen sind irrational?",
+      "options": [
+        {
+          "md": "$\\sqrt8$",
+          "correct": true,
+          "why": "$\\sqrt8 = 2\\sqrt2$, und ein rationales Vielfaches einer irrationalen Zahl ist irrational."
+        },
+        {
+          "md": "$\\sqrt{\\tfrac94}$",
+          "why": "$= \\tfrac32$."
+        },
+        {
+          "md": "$\\sqrt2 \\cdot \\sqrt8$",
+          "why": "$= \\sqrt{16} = 4$. Produkte irrationaler Zahlen können rational sein."
+        },
+        {
+          "md": "$\\sqrt2 + \\sqrt3$",
+          "correct": true,
+          "why": "Wäre $\\sqrt2 + \\sqrt3 = r \\in \\Q$, dann $r^2 = 5 + 2\\sqrt6$, also $\\sqrt6 \\in \\Q$. Aber $\\sqrt6 \\notin \\Q$, mit demselben Beweis wie Lemma 4.3 (geführter Beweis oben)."
+        }
+      ],
+      "explain": "Irrationale Zahlen sind unter Summe und Produkt nicht abgeschlossen. Man muss jeden Fall einzeln prüfen.",
+      "teil": "typen"
+    },
+    {
+      "type": "truefalse",
+      "md": "$\\sqrt3 - \\sqrt2$ ist irrational.",
+      "answer": true,
+      "explain": "Wäre $q = \\sqrt3 - \\sqrt2$ rational, so auch $q^2 = 5 - 2\\sqrt6$ und damit $\\sqrt6 = \\tfrac{5 - q^2}{2}$. Aber $\\sqrt6 \\notin \\Q$, mit demselben Beweis wie für $\\sqrt2$.",
+      "id": "v1",
+      "teil": "typen"
+    },
+    {
+      "type": "truefalse",
+      "md": "Die Summe zweier irrationaler Zahlen ist irrational.",
+      "answer": false,
+      "explain": "$\\sqrt2 + (-\\sqrt2) = 0$.",
+      "id": "v2",
+      "teil": "typen"
+    },
+    {
+      "type": "truefalse",
+      "md": "Ist $x > 0$ irrational, so ist $\\sqrt x$ irrational.",
+      "answer": true,
+      "explain": "Kontraposition: Ist $\\sqrt x$ rational, so auch $x = (\\sqrt x)^2$.",
+      "id": "v4",
+      "teil": "typen"
+    },
+    {
+      "id": "ana1-t-irrational-dazwischen",
+      "type": "gang",
+      "teil": "typen",
+      "label": "Irrationale Zahl zwischen zwei Zahlen finden",
+      "titel": "Irrationale Zahl dazwischen",
+      "md": "Zu reellen Zahlen $x < y$ gibt es eine irrationale Zahl $z$ mit $x < z < y$. Bemerkung 4.10 nennt das für rationale Ränder; hier dürfen die Ränder beliebig sein.",
+      "haben": [
+        "$x, y \\in \\R$ mit $x < y$",
+        "$\\Q$ liegt dicht in $\\R$ (Satz 4.9)",
+        "$\\sqrt2 \\notin \\Q$ (Lemma 4.3)"
+      ],
+      "wollen": {
+        "md": "Es gibt $z \\in \\R \\setminus \\Q$ mit $x < z < y$."
+      },
+      "zuege": [
+        {
+          "frage": "Welche Form soll $z$ haben?",
+          "wahl": [
+            {
+              "md": "$z := q + \\sqrt2$ mit einem passenden $q \\in \\Q$",
+              "richtig": true
+            },
+            {
+              "md": "$z := \\tfrac{x + y}{2}$, der Mittelpunkt",
+              "warum": "Für $x = 0$, $y = 1$ ist der Mittelpunkt $\\tfrac12$ rational."
+            },
+            {
+              "md": "$z := x + \\sqrt2$, vom linken Rand aus",
+              "warum": "Für $x = 0$, $y = 1$ ist $z = \\sqrt2 > y$. Außerdem ist $x + \\sqrt2$ für $x = -\\sqrt2$ rational."
+            }
+          ],
+          "zeile": "Ansatz: $z := q + \\sqrt2$ mit einem $q \\in \\Q$, das noch zu wählen ist.",
+          "grund": "Ein Bruch plus $\\sqrt2$ ist irrational; die Dichtheit von $\\Q$ hilft, $q$ passend zu wählen.",
+          "stuetzt": []
+        },
+        {
+          "frage": "In welchem Intervall muss $q$ liegen?",
+          "wahl": [
+            {
+              "md": "$x - \\sqrt2 < q < y - \\sqrt2$",
+              "richtig": true
+            },
+            {
+              "md": "$x < q < y$",
+              "warum": "Dann liegt $z = q + \\sqrt2$ um $\\sqrt2$ zu weit rechts: Für $x = 0$, $y = 1$ ist $z > \\sqrt2 > y$."
+            },
+            {
+              "md": "$\\tfrac{x}{\\sqrt2} < q < \\tfrac{y}{\\sqrt2}$",
+              "warum": "Diese Bedingung passt zum Produkt $q\\sqrt2$, nicht zur Summe $q + \\sqrt2$. Für $x = 0$, $y = 1$ und $q = \\tfrac12$ ist $q + \\sqrt2 \\approx 1{,}91 > y$."
+            }
+          ],
+          "zeile": "Nach Satz 4.9, angewandt auf $x - \\sqrt2 < y - \\sqrt2$, gibt es $q \\in \\Q$ mit $x - \\sqrt2 < q < y - \\sqrt2$.",
+          "grund": "Satz 4.9 gilt für beliebige reelle Ränder; $\\sqrt2$ existiert nach Satz 4.4.",
+          "stuetzt": [
+            "s-dicht",
+            "s-wurzel"
+          ]
+        },
+        {
+          "frage": "Liegt $z = q + \\sqrt2$ dann zwischen $x$ und $y$?",
+          "wahl": [
+            {
+              "md": "Ja, Addieren von $\\sqrt2$ erhält beide Ungleichungen",
+              "richtig": true
+            },
+            {
+              "md": "Nur wenn $q > 0$ ist",
+              "warum": "Addieren einer festen Zahl erhält Ungleichungen ohne Bedingung an ein Vorzeichen; auf das Vorzeichen kommt es nur beim Multiplizieren an."
+            },
+            {
+              "md": "Nur wenn auch $x$ und $y$ rational sind",
+              "warum": "Die Ränder dürfen beliebig sein: Satz 4.9 gilt für alle reellen $x < y$, und das Addieren von $\\sqrt2$ braucht keine Rationalität."
+            }
+          ],
+          "zeile": "Addiert man $\\sqrt2$, folgt $x < q + \\sqrt2 = z < y$.",
+          "grund": "Addition erhält $<$ (Anordnungsaxiome).",
+          "stuetzt": []
+        },
+        {
+          "frage": "Warum ist $z$ irrational?",
+          "wahl": [
+            {
+              "md": "Sonst wäre $\\sqrt2 = z - q$ rational",
+              "richtig": true
+            },
+            {
+              "md": "Weil $z = q + \\sqrt2 \\ne 0$ ist",
+              "warum": "Ungleich $0$ heißt nicht irrational: $\\tfrac12 \\ne 0$ ist rational. Gebraucht wird ein Widerspruch zu $\\sqrt2 \\notin \\Q$."
+            },
+            {
+              "md": "Weil $z$ zwischen den Zahlen $x$ und $y$ liegt",
+              "warum": "Zwischen je zwei Zahlen liegen auch Brüche (Satz 4.9). Die Lage von $z$ sagt nichts über seine Irrationalität."
+            }
+          ],
+          "zeile": "Wäre $z \\in \\Q$, so wäre $\\sqrt2 = z - q \\in \\Q$ als Differenz zweier Brüche, im Widerspruch zu Lemma 4.3. Also ist $z \\in \\R \\setminus \\Q$ mit $x < z < y$.",
+          "grund": "$\\Q$ ist unter Subtraktion abgeschlossen.",
+          "stuetzt": [
+            "s-irrational",
+            "def-rational"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Der Ansatz $z = q + \\sqrt2$ mit rationalem $q$ ist genannt.",
+          "Satz 4.9 ist auf das Intervall $(x - \\sqrt2,\\ y - \\sqrt2)$ angewandt.",
+          "$x < z < y$ folgt durch Addition von $\\sqrt2$.",
+          "Die Irrationalität von $z$ ist per Widerspruch über $\\sqrt2 = z - q$ gezeigt."
+        ]
+      }
+    },
+    {
+      "id": "neu3",
+      "type": "gen",
+      "gen": "ana-wurzel",
+      "level": 3,
+      "label": "Rational?",
+      "teil": "typen"
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "teil": "typen",
+      "md": "Das Wichtigste:",
+      "points": [
+        "Dicht heißt: Jedes offene Intervall $(x, y)$ mit $x < y$ enthält ein Element der Menge.",
+        "Satz 4.9: Gitter mit $\\tfrac2n < y - x$, größter Gitterpunkt $\\tfrac{\\lfloor ny \\rfloor}{n}$ unter $y$, dann eine Masche zurück.",
+        "Irrationalität zeigt man, indem man die Annahme »rational« auf eine bekannte irrationale Zahl wie $\\sqrt6$ zurückführt.",
+        "Eine irrationale Zahl zwischen $x$ und $y$: einen Bruch zwischen $x - \\sqrt2$ und $y - \\sqrt2$ suchen und $\\sqrt2$ addieren.",
+        "$\\Q$ ist dicht, aber nicht vollständig: $(0, \\sqrt2) \\cap \\Q$ hat in $\\Q$ kein Supremum."
+      ]
+    }
+  ]
+}

@@ -2,13 +2,23 @@
   "id": "ana1-ableitung",
   "title": "Die Ableitung als lineare Näherung",
   "subtitle": "Von der Sekante zur Tangente",
-  "source": "Skript Jarohs, Abschnitt 13.1 bis 13.11",
+  "source": "Skript Jarohs, Kapitel 13 (Definition 13.1 bis Beispiel 13.7)",
   "vault": [
     {
       "path": "02 Wiki/Mathematik/11 Analysis I/Ableitung.md",
       "title": "Ableitung"
     }
   ],
+  "teile": {
+    "film": "Sekanten werden zur Tangente",
+    "begriff": "Differenzierbar in einem Häufungspunkt",
+    "satz": "Stetigkeit, Näherung, Rechenregeln",
+    "beweis": "Hilfsfunktion statt Division durch null",
+    "typen": "Ableiten und Differenzierbarkeit prüfen"
+  },
+  "moved": {
+    "v3": "ana1-umkehr"
+  },
   "steps": [
     {
       "id": "film",
@@ -89,26 +99,703 @@
           "hold": 6500
         },
         {
-          "caption": "Zweiter Blick: In der Nähe von $x_0$ ist der Graph von der Tangente kaum zu unterscheiden. $f(x_0 + h) \\approx f(x_0) + f'(x_0)\\,h$, und der Fehler ist hier genau $h^2$, also viel kleiner als $h$. Die Ableitung ist die **beste lineare Näherung**."
+          "caption": "Zweiter Blick: Nahe $x_0$ ist der Graph von der Tangente kaum zu unterscheiden. Hier ist $f(1 + h) = 1 + 2h + h^2$, der Fehler der Tangente ist also genau $h^2$. Er ist klein gegen $h$, denn $\\tfrac{h^2}{h} = h \\to 0$: $h^2 = o(h)$. Die Ableitung ist der Koeffizient der **besten linearen Näherung**."
         }
-      ]
+      ],
+      "teil": "film"
     },
     {
       "id": "intuition",
       "type": "text",
       "md": "Die Ableitung misst, wie stark sich $f$ bei einer kleinen Änderung von $x$ ändert. Zwei Bilder: der Grenzwert der **Sekantensteigungen** $\\tfrac{f(x_0 + h) - f(x_0)}{h}$ und die **lineare Näherung**: Hineingezoomt sieht der Graph aus wie eine Gerade mit Steigung $f'(x_0)$.",
-      "more": "Die Ableitung beantwortet die Frage: **Wie stark ändert sich $f$, wenn sich $x$ ein kleines bisschen ändert?** Eine Durchschnittsgeschwindigkeit ist Weg durch Zeit. Die Geschwindigkeit in einem Augenblick erhält man, indem man das Zeitintervall gegen $0$ schrumpfen lässt.\n\nEs gibt zwei Bilder, die beide wichtig sind:\n\n1. **Grenzwert der Sekantensteigungen:** $f'(x_0) = \\lim_{h \\to 0} \\dfrac{f(x_0 + h) - f(x_0)}{h}$.\n2. **Lineare Näherung:** Zoomt man in den Graphen hinein, sieht er aus wie eine Gerade. Deren Steigung ist $f'(x_0)$.\n\nDas zweite Bild erklärt die Rechenregeln: Bei Verkettungen werden lineare Näherungen hintereinander ausgeführt, also multiplizieren sich die Steigungen (Kettenregel). Und es zeigt, wann eine Ableitung fehlt: $|x|$ hat bei $0$ einen Knick, und kein Zoom macht daraus eine Gerade."
+      "more": "Die Ableitung beantwortet die Frage: **Wie stark ändert sich $f$, wenn sich $x$ ein kleines bisschen ändert?** Eine Durchschnittsgeschwindigkeit ist Weg durch Zeit. Die Geschwindigkeit in einem Augenblick erhält man, indem man das Zeitintervall gegen $0$ schrumpfen lässt.\n\nEs gibt zwei Bilder, die beide wichtig sind:\n\n1. **Grenzwert der Sekantensteigungen:** $f'(x_0) = \\lim_{h \\to 0} \\dfrac{f(x_0 + h) - f(x_0)}{h}$.\n2. **Lineare Näherung:** Zoomt man in den Graphen hinein, sieht er aus wie eine Gerade. Deren Steigung ist $f'(x_0)$.\n\nDas zweite Bild erklärt die Rechenregeln: Bei Verkettungen werden lineare Näherungen hintereinander ausgeführt, also multiplizieren sich die Steigungen (Kettenregel). Und es zeigt, wann eine Ableitung fehlt: $|x|$ hat bei $0$ einen Knick, und kein Zoom macht daraus eine Gerade.",
+      "teil": "begriff"
     },
     {
       "id": "definition",
       "type": "text",
-      "md": "$f'(x_0) = \\lim_{x \\to x_0} \\tfrac{f(x) - f(x_0)}{x - x_0}$, gleichwertig $f(x) = f(x_0) + f'(x_0)(x - x_0) + r(x)$ mit $\\tfrac{r(x)}{x - x_0} \\to 0$. Regeln: Summe, Produkt $f'g + fg'$, Quotient, Kette $g'(f(x))\\,f'(x)$. Differenzierbar heißt stetig.",
-      "more": "> [!definition] Differenzierbarkeit\n> $f$ heißt **differenzierbar in $x_0$**, wenn der Grenzwert\n> $$f'(x_0) = \\lim_{x \\to x_0} \\frac{f(x) - f(x_0)}{x - x_0}$$\n> existiert. Gleichwertig: $f(x) = f(x_0) + f'(x_0)(x - x_0) + r(x)$ mit $\\dfrac{r(x)}{x - x_0} \\to 0$.\n\n> [!satz] Rechenregeln\n> - $(f + g)' = f' + g'$, $(cf)' = cf'$\n> - Produktregel: $(fg)' = f'g + fg'$\n> - Quotientenregel: $\\left(\\tfrac fg\\right)' = \\dfrac{f'g - fg'}{g^2}$\n> - Kettenregel: $(g \\circ f)'(x) = g'(f(x)) \\cdot f'(x)$\n\n> [!satz] Differenzierbar heißt stetig\n> Ist $f$ in $x_0$ differenzierbar, dann ist $f$ dort stetig. Die Umkehrung ist falsch."
+      "teil": "begriff",
+      "md": "> [!definition] Differenzierbarkeit (Definition 13.1)\n> Sei $D \\subset \\C$, $f\\colon D \\to \\C$ und $a \\in D$. Der **Differenzenquotient** ist $S_a f(x) = \\frac{f(x) - f(a)}{x - a}$ für $x \\in D \\setminus \\set{a}$.\n> $f$ heißt in $a$ **differenzierbar**, wenn $a$ ein **Häufungspunkt** von $D$ ist und der Grenzwert\n> $$f'(a) = \\lim_{x \\to a} S_a f(x) = \\lim_{h \\to 0} \\frac{f(a + h) - f(a)}{h}$$\n> existiert. $f'(a)$ heißt **Ableitung** von $f$ in $a$, auch $\\frac{df}{dx}(a)$.\n>\n> Ist $f$ in jedem $a \\in D$ differenzierbar, heißt $f$ differenzierbar in $D$; ist zusätzlich $a \\mapsto f'(a)$ stetig, heißt $f$ **stetig differenzierbar**, kurz $f \\in C^1(D, \\C)$.\n\n> [!beispiel] Beispiel\n> $(z^k)' = k z^{k-1}$ für $k \\in \\N$: Nach dem binomischen Lehrsatz ist $\\frac{(z + h)^k - z^k}{h} = \\sum_{n=0}^{k-1} \\binom{k}{n} z^n h^{k-1-n}$. Für $h \\to 0$ bleibt nur der Summand $n = k - 1$, also $\\binom{k}{k-1} z^{k-1} = k z^{k-1}$.\n>\n> $\\exp' = \\exp$: Mit der Funktionalgleichung ist $\\frac{e^{z+h} - e^z}{h} = e^z \\cdot \\frac{e^h - 1}{h}$, und $\\frac{e^h - 1}{h} \\to 1$.\n\n> [!beispiel] Nichtbeispiel\n> $|x|$ in $0$: Der Differenzenquotient $\\frac{|h|}{h}$ ist $1$ für $h > 0$ und $-1$ für $h < 0$. Die einseitigen Grenzwerte sind verschieden, also existiert $f'(0)$ nicht."
+    },
+    {
+      "id": "notiz",
+      "type": "note",
+      "title": "Ableitung",
+      "path": "02 Wiki/Mathematik/11 Analysis I/Ableitung.md",
+      "review": false,
+      "sections": [
+        {
+          "blocks": [
+            {
+              "md": "> [!info] Analysis I (Jarohs), Abschnitt 13.1 bis 13.11\n> Teil der Sammlung **Analysis I (Jarohs) MOC**. Schulfassung: **Analysis Grundlagen MOC**."
+            }
+          ]
+        },
+        {
+          "title": "Definition",
+          "blocks": [
+            {
+              "md": "$f$ heißt in $x_0$ **differenzierbar**, wenn der Grenzwert\n$$f'(x_0) = \\lim_{h \\to 0} \\frac{f(x_0 + h) - f(x_0)}{h}$$\nexistiert: die Steigungen der Sekanten nähern sich einer Grenzsteigung, der Steigung der Tangente.\n\n**Gleichwertig, als lineare Näherung:** $f(x_0 + h) = f(x_0) + f'(x_0)\\,h + r(h)$ mit $\\frac{r(h)}{h} \\to 0$. Nahe $x_0$ verhält sich $f$ wie die Gerade mit Steigung $f'(x_0)$; der Fehler ist klein gegenüber $h$. Diese Sicht trägt bis in die mehrdimensionale Analysis."
+            }
+          ]
+        },
+        {
+          "title": "Differenzierbar und stetig",
+          "blocks": [
+            {
+              "md": "Jede differenzierbare Funktion ist stetig. Die Umkehrung gilt nicht: $|x|$ ist in $0$ stetig, hat dort aber einen Knick (rechts Steigung $1$, links $-1$)."
+            }
+          ]
+        },
+        {
+          "title": "Regeln",
+          "blocks": [
+            {
+              "md": "- Summe und Vielfaches: $(f + g)' = f' + g'$, $(cf)' = c f'$.\n- Produkt: $(fg)' = f'g + fg'$.\n- Quotient: $\\left(\\frac{f}{g}\\right)' = \\frac{f'g - fg'}{g^2}$.\n- Kette: $(g \\circ f)'(x) = g'(f(x)) \\cdot f'(x)$.\n- Umkehrfunktion: $(f^{-1})'(y) = \\frac{1}{f'(f^{-1}(y))}$, falls $f' \\ne 0$; so folgt $\\ln'(x) = \\frac1x$ aus $\\exp' = \\exp$.\n\nGrundableitungen: $(x^n)' = n x^{n-1}$, $\\exp' = \\exp$, $\\sin' = \\cos$, $\\cos' = -\\sin$."
+            }
+          ]
+        },
+        {
+          "title": "Häufige Fehler",
+          "blocks": [
+            {
+              "md": "- Bei der Kettenregel die innere Ableitung vergessen: $(\\sin(x^2))' = 2x\\cos(x^2)$.\n- Die Produktregel als Produkt der Ableitungen rechnen.\n- Differenzierbarkeit an Nahtstellen stückweise definierter Funktionen nicht prüfen.\n\nWeiter: **Mittelwertsatz**, **Taylorpolynome**."
+            }
+          ]
+        }
+      ],
+      "check": {
+        "type": "truefalse",
+        "md": "$f(x) = |x|$ ist in $x_0 = 0$ stetig, aber nicht differenzierbar.",
+        "answer": true,
+        "explain": "Der Differenzenquotient $\\tfrac{|h|}{h}$ ist $1$ für $h > 0$ und $-1$ für $h < 0$, hat also keinen Grenzwert. Stetig ist $|x|$ überall."
+      },
+      "teil": "begriff"
+    },
+    {
+      "type": "truefalse",
+      "md": "Ist $a \\in D$ **kein** Häufungspunkt von $D$, so ist jede Funktion $f\\colon D \\to \\C$ in $a$ differenzierbar.",
+      "answer": false,
+      "explain": "Definition 13.1 verlangt ausdrücklich, dass $a$ Häufungspunkt von $D$ ist. Ohne Folgen in $D \\setminus \\set{a}$, die gegen $a$ laufen, hat der Differenzenquotient in $a$ keinen Grenzwert, über den man reden könnte. Stetig ist $f$ in einem solchen Punkt dagegen immer (Beispiel 12.19.7).",
+      "id": "vq1",
+      "teil": "begriff"
+    },
+    {
+      "id": "betrag",
+      "type": "choice",
+      "md": "Ist $f(x) = \\sqrt{|x|}$ in $0$ differenzierbar?",
+      "options": [
+        {
+          "md": "Nein: Der Differenzenquotient $\\frac{\\sqrt{|h|}}{h} = \\frac{\\operatorname{sgn}(h)}{\\sqrt{|h|}}$ ist für $h \\to 0$ unbeschränkt.",
+          "correct": true
+        },
+        {
+          "md": "Ja, mit $f'(0) = 0$: In $0$ liegt ein Minimum, und dort ist die Tangente waagerecht.",
+          "why": "Ein Minimum erzwingt keine Ableitung: $|x|$ hat in $0$ auch ein Minimum und ist dort nicht differenzierbar. Erst wenn die Ableitung existiert, ist sie an einem inneren Minimum gleich $0$."
+        },
+        {
+          "md": "Nein: $\\sqrt{|x|}$ ist in $0$ unstetig, und ohne Stetigkeit gibt es keine Ableitung.",
+          "why": "$\\sqrt{|x|}$ ist in $0$ stetig: Aus $|x| < \\varepsilon^2$ folgt $\\sqrt{|x|} < \\varepsilon$. Der Grund liegt im Differenzenquotienten."
+        }
+      ],
+      "explain": "Für $h > 0$ ist $\\frac{f(h) - f(0)}{h} = \\frac{1}{\\sqrt h} \\to \\infty$, für $h < 0$ geht der Quotient gegen $-\\infty$. Einen Grenzwert in $\\C$ gibt es nicht. Am Graphen: In $0$ steht die Tangente senkrecht, die Sekanten werden beliebig steil.",
+      "teil": "begriff"
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 13.3 (Differenzierbar heißt stetig)\n> Ist $a \\in D$ Häufungspunkt von $D$ und $f\\colon D \\to \\C$ in $a$ differenzierbar, so ist $f$ in $a$ stetig.\n>\n> Der Häufungspunkt gehört zur Differenzierbarkeit selbst: In einem isolierten Punkt ist jede Funktion stetig, aber keine differenzierbar. Die Umkehrung ist falsch: $|x|$ ist in $0$ stetig, aber nicht differenzierbar.\n\n> [!satz] Satz 13.4 (Differenzierbarkeit als lineare Näherung)\n> Sei $a \\in D$ Häufungspunkt und $c \\in \\C$. Genau dann ist $f$ in $a$ differenzierbar mit $f'(a) = c$, wenn\n> $$f(a + h) = f(a) + c\\,h + o(h) \\quad (h \\to 0).$$\n> Die Zahl $c$ ist dadurch eindeutig bestimmt.\n>\n> Warum: Teilt man den Fehler $f(a + h) - f(a) - ch$ durch $h$, bleibt der Differenzenquotient minus $c$ übrig, also $\\varphi(a + h) - c$ mit dem $\\varphi$ aus Satz 13.3. Der Fehler ist daher genau dann $o(h)$, wenn der Differenzenquotient gegen $c$ strebt, und das heißt $c = f'(a)$. Erfüllen $c_1$ und $c_2$ beide die Gleichung, so ist $(c_1 - c_2)h = o(h)$; nach Division durch $h$ strebt die Konstante $c_1 - c_2$ gegen $0$, ist also $0$."
+    },
+    {
+      "id": "satz2",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 13.5 (Kettenregel)\n> Sei $a \\in D_1$ Häufungspunkt, $f\\colon D_1 \\to \\C$ mit $f(D_1) \\subset D_2$ und $g\\colon D_2 \\to \\C$. Ist $f$ in $a$ und $g$ in $f(a)$ differenzierbar, so ist $g \\circ f$ in $a$ differenzierbar mit\n> $$(g \\circ f)'(a) = g'(f(a))\\,f'(a).$$\n> Die Voraussetzungen sind hinreichend, nicht notwendig: $|x^2| = x^2$ ist überall differenzierbar, obwohl $|\\cdot|$ in $0 = f(0)$ nicht differenzierbar ist.\n\n> [!satz] Satz 13.6 (Ableitungsregeln)\n> Sind $f, g$ in $a$ differenzierbar und $\\lambda \\in \\C$, so sind es auch $f + g$, $\\lambda f$ und $fg$, mit\n> $$(f + g)'(a) = f'(a) + g'(a), \\quad (\\lambda f)'(a) = \\lambda f'(a), \\quad (fg)'(a) = f'(a)g(a) + f(a)g'(a).$$\n> Ist $g(a) \\ne 0$, so ist $\\frac fg$ in $a$ differenzierbar mit $\\bigl(\\frac fg\\bigr)'(a) = \\frac{f'(a)g(a) - f(a)g'(a)}{g(a)^2}$. Ohne $g(a) \\ne 0$ ist der Quotient in $a$ gar nicht erklärt.\n>\n> Aus den ersten beiden Regeln folgt: $C^1(D, \\C)$ ist ein Vektorraum.\n\n> [!beispiel] Beispiel 13.7\n> Polynome und rationale Funktionen sind differenzierbar. Aus $\\cos z = \\frac{e^{iz} + e^{-iz}}{2}$ und $\\sin z = \\frac{e^{iz} - e^{-iz}}{2i}$ folgen mit der Kettenregel $\\sin' = \\cos$ und $\\cos' = -\\sin$, ebenso $\\sinh' = \\cosh$ und $\\cosh' = \\sinh$."
+    },
+    {
+      "id": "ana1-s-diff-stetig",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-diff-stetig",
+      "titel": "Differenzierbar heißt stetig",
+      "md": "Sei $D \\subset \\C$, $a \\in D$ ein Häufungspunkt von $D$ und $f\\colon D \\to \\C$ in $a$ differenzierbar. Dann ist $f$ in $a$ stetig.",
+      "haben": [
+        "$a \\in D$ ist Häufungspunkt von $D$",
+        "$f$ ist in $a$ differenzierbar: $\\frac{f(x) - f(a)}{x - a} \\to f'(a)$ für $x \\to a$"
+      ],
+      "wollen": {
+        "md": "$f$ ist in $a$ stetig",
+        "entpackt": "Für jede Folge $(x_n) \\subset D$ mit $x_n \\to a$ gilt $f(x_n) \\to f(a)$"
+      },
+      "zuege": [
+        {
+          "frage": "Der Differenzenquotient $S_a f$ ist in $a$ nicht erklärt. Welchen Wert gibst du einer Hilfsfunktion $\\varphi$, die außerhalb von $a$ mit $S_a f$ übereinstimmt, im Punkt $a$?",
+          "wahl": [
+            {
+              "md": "$\\varphi(a) := f'(a)$",
+              "richtig": true
+            },
+            {
+              "md": "$\\varphi(a) := 0$",
+              "warum": "Dann ist $\\varphi$ in $a$ nur stetig, wenn zufällig $f'(a) = 0$ ist. Für $f(x) = x$ ist $\\varphi = 1$ außerhalb von $a$, und der Wert $0$ in $a$ wäre ein Sprung."
+            },
+            {
+              "md": "$\\varphi(a) := f(a)$",
+              "warum": "$f(a)$ ist ein Funktionswert, keine Steigung. Für $f(x) = x$ und $a = 2$ ist $\\varphi = 1$ außerhalb von $2$, aber $f(2) = 2$: wieder ein Sprung."
+            }
+          ],
+          "zeile": "Setze $\\varphi(x) := \\frac{f(x) - f(a)}{x - a}$ für $x \\in D \\setminus \\set{a}$ und $\\varphi(a) := f'(a)$.",
+          "grund": "So wird der Differenzenquotient in $a$ durch seinen Grenzwert fortgesetzt.",
+          "stuetzt": [
+            "def-ableitung"
+          ]
+        },
+        {
+          "frage": "Woraus folgt, dass $\\varphi$ in $a$ stetig ist?",
+          "wahl": [
+            {
+              "md": "Aus $\\varphi(x) = S_a f(x) \\to f'(a) = \\varphi(a)$ für $x \\to a$",
+              "richtig": true
+            },
+            {
+              "md": "Aus der Stetigkeit von $f$ in $a$",
+              "warum": "Die Stetigkeit von $f$ ist gerade die Behauptung. Sie hier zu benutzen wäre ein Zirkelschluss."
+            },
+            {
+              "md": "Aus der Quotientenregel für stetige Funktionen",
+              "warum": "Der Quotient $\\frac{f(x) - f(a)}{x - a}$ ist in $a$ nicht erklärt, sein Nenner wird dort $0$, und über die Stetigkeit von $f$ weißt du noch nichts."
+            }
+          ],
+          "zeile": "Für $x \\to a$ gilt $\\varphi(x) = S_a f(x) \\to f'(a) = \\varphi(a)$. Da $a$ Häufungspunkt von $D$ ist, ist $\\varphi$ in $a$ stetig.",
+          "grund": "Definition 13.1 liefert den Grenzwert, Beispiel 12.19.6 übersetzt »Grenzwert gleich Funktionswert« in Stetigkeit.",
+          "stuetzt": [
+            "def-ableitung",
+            "def-funktionsgrenzwert",
+            "s-stetig-grenzwert"
+          ]
+        },
+        {
+          "frage": "Welche Gleichung verbindet $f$ und $\\varphi$ auf ganz $D$, auch im Punkt $a$?",
+          "wahl": [
+            {
+              "md": "$f(x) = f(a) + \\varphi(x)(x - a)$",
+              "richtig": true
+            },
+            {
+              "md": "$f(x) = f(a) + f'(a)(x - a)$",
+              "warum": "Das gilt nur für affine Funktionen. Für $f(x) = x^2$ und $a = 0$ steht links $x^2$, rechts $0$. Die Ableitung allein beschreibt $f$ nur näherungsweise."
+            },
+            {
+              "md": "$f(x) = \\varphi(x)(x - a)$",
+              "warum": "Für $x = a$ steht rechts $0$, links $f(a)$: Der Summand $f(a)$ fehlt. Für $f(x) = 1$ ist $\\varphi = 0$, und die Gleichung stimmt nirgends."
+            }
+          ],
+          "zeile": "Für alle $x \\in D$ gilt $f(x) = f(a) + \\varphi(x)(x - a)$.",
+          "grund": "Für $x \\ne a$ ist das die Definition von $\\varphi$, mit $x - a$ multipliziert; für $x = a$ steht auf beiden Seiten $f(a)$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Wie folgt aus dieser Gleichung die Stetigkeit von $f$ in $a$?",
+          "wahl": [
+            {
+              "md": "Rechenregeln: Summen und Produkte in $a$ stetiger Funktionen",
+              "richtig": true
+            },
+            {
+              "md": "$x = a$ einsetzen: $f(a) = f(a) + \\varphi(a) \\cdot 0$ ist erfüllt",
+              "warum": "Das ist wahr, sagt aber nur etwas über den Punkt $a$ selbst. Stetigkeit handelt von den Werten $f(x_n)$ für Folgen $x_n \\to a$."
+            },
+            {
+              "md": "Es genügt, $f(x_n) \\to f(a)$ für eine Folge $x_n \\to a$ zu zeigen",
+              "warum": "Stetigkeit verlangt das für **jede** Folge. Die Vorzeichenfunktion erfüllt es längs $x_n = \\tfrac1n$ mit $\\operatorname{sgn}(0) := 1$ und ist in $0$ trotzdem unstetig."
+            }
+          ],
+          "zeile": "Die konstante Funktion $f(a)$, die Funktion $\\varphi$ und $x \\mapsto x - a$ sind in $a$ stetig, also auch $x \\mapsto f(a) + \\varphi(x)(x - a) = f(x)$. Damit ist $f$ in $a$ stetig, mit $f(x) \\to f(a) + f'(a) \\cdot 0 = f(a)$.",
+          "grund": "Satz 12.3: Summen und Produkte in $a$ stetiger Funktionen sind in $a$ stetig.",
+          "stuetzt": [
+            "s-stetig-rechenregeln",
+            "def-stetig"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$\\varphi$ ist auf ganz $D$ erklärt, mit $\\varphi(a) = f'(a)$.",
+          "Die Stetigkeit von $\\varphi$ in $a$ ist mit dem Grenzwert des Differenzenquotienten begründet, nicht mit der Stetigkeit von $f$.",
+          "Die Gleichung $f(x) = f(a) + \\varphi(x)(x - a)$ ist für alle $x \\in D$ geprüft, auch für $x = a$.",
+          "Die Rechenregeln für stetige Funktionen (Satz 12.3) liefern die Stetigkeit von $f$ in $a$."
+        ]
+      }
+    },
+    {
+      "id": "ana1-s-kettenregel",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-kettenregel",
+      "titel": "Die Kettenregel",
+      "md": "Sei $a \\in D_1$ Häufungspunkt von $D_1$, $f\\colon D_1 \\to \\C$ mit $f(D_1) \\subset D_2$ in $a$ differenzierbar und $g\\colon D_2 \\to \\C$ in $f(a)$ differenzierbar. Dann ist $g \\circ f$ in $a$ differenzierbar mit $(g \\circ f)'(a) = g'(f(a))\\,f'(a)$.",
+      "haben": [
+        "$a \\in D_1$ Häufungspunkt, $f$ in $a$ differenzierbar",
+        "$f(D_1) \\subset D_2$, $g$ in $f(a)$ differenzierbar"
+      ],
+      "wollen": {
+        "md": "$(g \\circ f)'(a) = g'(f(a))\\,f'(a)$",
+        "entpackt": "$\\lim_{x \\to a} \\frac{g(f(x)) - g(f(a))}{x - a} = g'(f(a))\\,f'(a)$"
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "x": [
+            -0.3,
+            0.3
+          ],
+          "y": [
+            -0.1,
+            0.1
+          ],
+          "functions": [
+            {
+              "expr": "x^2*sin(1/x)",
+              "samples": 1400,
+              "width": 2
+            }
+          ],
+          "points": [
+            {
+              "x": 0,
+              "y": 0,
+              "label": "a = 0"
+            }
+          ]
+        },
+        "caption": "$f(x) = x^2 \\sin\\tfrac1x$ mit $f(0) = 0$ nimmt den Wert $f(0)$ in jeder Nähe von $0$ wieder an, etwa bei $x = \\tfrac{1}{k\\pi}$."
+      },
+      "zuege": [
+        {
+          "frage": "Der Differenzenquotient von $g \\circ f$ soll in zwei bekannte Faktoren zerfallen. Wie setzt du an?",
+          "wahl": [
+            {
+              "md": "Eine Hilfsfunktion $\\gamma$ für den Quotienten von $g$, in $f(a)$ durch $g'(f(a))$ fortgesetzt",
+              "richtig": true
+            },
+            {
+              "md": "Mit $f(x) - f(a)$ erweitern: $\\frac{g(f(x)) - g(f(a))}{f(x) - f(a)} \\cdot \\frac{f(x) - f(a)}{x - a}$",
+              "warum": "Das bricht, wenn $f(x) = f(a)$ für $x$ beliebig nah an $a$ vorkommt. Für $f(x) = x^2 \\sin\\tfrac1x$ und $a = 0$ ist $f(\\tfrac{1}{k\\pi}) = 0 = f(0)$ für jedes $k$: Dort teilt man durch $0$."
+            },
+            {
+              "md": "Nur die $x$ mit $f(x) \\ne f(a)$ betrachten und dort mit $f(x) - f(a)$ erweitern",
+              "warum": "Der Grenzwert $x \\to a$ läuft über alle $x \\in D_1 \\setminus \\set{a}$. Liegen Stellen mit $f(x) = f(a)$ beliebig nah an $a$, bleiben genau sie unbehandelt, und der Beweis ist unvollständig."
+            }
+          ],
+          "zeile": "Setze $\\gamma(y) := \\frac{g(y) - g(f(a))}{y - f(a)}$ für $y \\in D_2 \\setminus \\set{f(a)}$ und $\\gamma(f(a)) := g'(f(a))$.",
+          "grund": "Wie $\\varphi$ im Beweis von Satz 13.3: Der Differenzenquotient von $g$ wird in $f(a)$ durch seinen Grenzwert fortgesetzt.",
+          "stuetzt": [
+            "def-ableitung"
+          ]
+        },
+        {
+          "frage": "Warum ist $\\gamma$ in $f(a)$ stetig?",
+          "wahl": [
+            {
+              "md": "$g$ ist in $f(a)$ differenzierbar, also $\\gamma(y) \\to g'(f(a))$",
+              "richtig": true
+            },
+            {
+              "md": "$g$ ist in $f(a)$ stetig, also $\\gamma(y) \\to \\gamma(f(a))$",
+              "warum": "Stetigkeit von $g$ sagt nichts über seinen Differenzenquotienten: $g(y) = |y|$ ist in $0$ stetig, aber $\\gamma(y) = \\operatorname{sgn}(y)$ hat in $0$ keinen Grenzwert."
+            },
+            {
+              "md": "$f$ ist in $a$ differenzierbar, also $\\gamma(y) \\to f'(a)$",
+              "warum": "$\\gamma$ ist aus $g$ gebaut; über $g$ sagt die Differenzierbarkeit von $f$ nichts. Für $g = |\\cdot|$, $f(x) = x$ und $a = 0$ ist $\\gamma$ in $0$ unstetig, obwohl $f$ differenzierbar ist."
+            }
+          ],
+          "zeile": "Für $y \\to f(a)$ gilt $\\gamma(y) \\to g'(f(a)) = \\gamma(f(a))$, also ist $\\gamma$ in $f(a)$ stetig.",
+          "grund": "Das ist die Differenzierbarkeit von $g$ in $f(a)$; sie enthält, dass $f(a)$ Häufungspunkt von $D_2$ ist, und Beispiel 12.19.6 macht daraus Stetigkeit.",
+          "stuetzt": [
+            "def-ableitung",
+            "s-stetig-grenzwert"
+          ]
+        },
+        {
+          "frage": "Welche Gleichung gilt für alle $x \\in D_1$, auch an Stellen mit $f(x) = f(a)$?",
+          "wahl": [
+            {
+              "md": "$g(f(x)) - g(f(a)) = \\gamma(f(x))\\,\\bigl(f(x) - f(a)\\bigr)$",
+              "richtig": true
+            },
+            {
+              "md": "$g(f(x)) - g(f(a)) = g'(f(a))\\,\\bigl(f(x) - f(a)\\bigr)$",
+              "warum": "Das gilt nur für affines $g$. Für $g(y) = y^2$, $f(x) = x$ und $a = 0$ steht links $x^2$, rechts $0$."
+            },
+            {
+              "md": "$g(f(x)) - g(f(a)) = \\gamma(f(x))\\,(x - a)$",
+              "warum": "$\\gamma(f(x))$ ist eine Steigung von $g$ und gehört zum Zuwachs $f(x) - f(a)$ der inneren Funktion. Für $g(y) = y$, $f(x) = 2x$, $a = 0$ steht links $2x$, rechts $x$."
+            }
+          ],
+          "zeile": "Für alle $x \\in D_1$ gilt $g(f(x)) - g(f(a)) = \\gamma(f(x))\\,\\bigl(f(x) - f(a)\\bigr)$.",
+          "grund": "Ist $f(x) \\ne f(a)$, so ist das die Definition von $\\gamma$ an der Stelle $y = f(x)$; ist $f(x) = f(a)$, so sind beide Seiten $0$.",
+          "szene": {
+            "caption": "An den Stellen $\\tfrac{1}{k\\pi}$ ist $f(x) = f(0)$. Dort sind beide Seiten der Gleichung $0$, geteilt wird nicht."
+          },
+          "stuetzt": []
+        },
+        {
+          "frage": "Wogegen strebt $\\gamma(f(x))$ für $x \\to a$, und warum?",
+          "wahl": [
+            {
+              "md": "Gegen $g'(f(a))$: $f(x) \\to f(a)$, und $\\gamma$ ist in $f(a)$ stetig",
+              "richtig": true
+            },
+            {
+              "md": "Gegen $\\gamma(a)$: $\\gamma$ ist stetig, und $x \\to a$",
+              "warum": "Das Argument von $\\gamma$ ist $f(x)$, und das läuft gegen $f(a)$, nicht gegen $a$. $\\gamma(a)$ muss nicht einmal erklärt sein, $a$ liegt nicht unbedingt in $D_2$."
+            },
+            {
+              "md": "Gegen $g'(f(a))$: Für $x$ nahe $a$ ist $f(x) \\ne f(a)$",
+              "warum": "Das muss nicht gelten: Für $f(x) = x^2 \\sin\\tfrac1x$ ist $f(x) = f(0)$ in jeder Nähe von $0$. Gebraucht werden nur $f(x) \\to f(a)$ und die Stetigkeit von $\\gamma$."
+            }
+          ],
+          "zeile": "Nach Satz 13.3 ist $f$ in $a$ stetig, also $f(x) \\to f(a)$; da $\\gamma$ in $f(a)$ stetig ist, folgt $\\gamma(f(x)) \\to \\gamma(f(a)) = g'(f(a))$ für $x \\to a$.",
+          "grund": "Verkettung in $a$ und $f(a)$ stetiger Funktionen ist in $a$ stetig (Satz 12.3).",
+          "stuetzt": [
+            "s-diff-stetig",
+            "s-stetig-rechenregeln",
+            "def-stetig"
+          ]
+        },
+        {
+          "frage": "Wie gewinnst du daraus die Ableitung von $g \\circ f$ in $a$?",
+          "wahl": [
+            {
+              "md": "Durch $x - a$ teilen, dann den Grenzwert des Produkts bilden",
+              "richtig": true
+            },
+            {
+              "md": "Durch $f(x) - f(a)$ teilen, dann den Grenzwert des Produkts bilden",
+              "warum": "$f(x) - f(a)$ darf $0$ sein, das war der Grund für $\\gamma$. Gesucht ist außerdem der Quotient mit dem Nenner $x - a$."
+            },
+            {
+              "md": "Durch $x - a$ teilen, dann $x = a$ einsetzen",
+              "warum": "In $x = a$ ist $\\frac{f(x) - f(a)}{x - a}$ nicht erklärt. Die Ableitung ist ein Grenzwert, kein Funktionswert."
+            }
+          ],
+          "zeile": "Für $x \\in D_1 \\setminus \\set{a}$ ist $\\frac{g(f(x)) - g(f(a))}{x - a} = \\gamma(f(x)) \\cdot \\frac{f(x) - f(a)}{x - a} \\to g'(f(a))\\,f'(a)$ für $x \\to a$. Also ist $g \\circ f$ in $a$ differenzierbar mit $(g \\circ f)'(a) = g'(f(a))\\,f'(a)$.",
+          "grund": "Beide Faktoren konvergieren, längs jeder Folge $x_n \\to a$ in $D_1 \\setminus \\set{a}$, und der Grenzwert eines Produkts ist das Produkt der Grenzwerte (Satz 9.8).",
+          "stuetzt": [
+            "s-grenzwertsaetze",
+            "def-ableitung",
+            "def-funktionsgrenzwert"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$\\gamma$ ist auf ganz $D_2$ erklärt, mit $\\gamma(f(a)) = g'(f(a))$; nirgends wird durch $f(x) - f(a)$ geteilt.",
+          "Die Stetigkeit von $\\gamma$ in $f(a)$ ist mit der Differenzierbarkeit von $g$ begründet.",
+          "Die Gleichung $g(f(x)) - g(f(a)) = \\gamma(f(x))(f(x) - f(a))$ ist auch für $f(x) = f(a)$ geprüft.",
+          "$\\gamma(f(x)) \\to g'(f(a))$ folgt aus der Stetigkeit von $f$ in $a$ (Satz 13.3).",
+          "Der Schluss nutzt die Produktregel für Grenzwerte nach Division durch $x - a \\ne 0$."
+        ]
+      }
+    },
+    {
+      "id": "ve1",
+      "type": "anim",
+      "md": "**Produktregel** aus dem Differenzenquotienten.",
+      "widget": "derivation",
+      "params": {
+        "start": 0,
+        "lines": [
+          {
+            "tex": "f(x)g(x) - f(x_0)g(x_0)",
+            "why": "Zähler des Differenzenquotienten von $fg$."
+          },
+          {
+            "tex": "= \\Delta f \\cdot g(x) + f(x_0) \\cdot \\Delta g",
+            "why": "$f(x_0)\\,g(x)$ abziehen und addieren, mit $\\Delta f = f(x) - f(x_0)$ und $\\Delta g = g(x) - g(x_0)$."
+          },
+          {
+            "tex": "\\frac{\\Delta f}{\\Delta x}\\, g(x) + f(x_0)\\, \\frac{\\Delta g}{\\Delta x}",
+            "why": "Durch $\\Delta x = x - x_0$ teilen."
+          },
+          {
+            "tex": "\\to f'(x_0)\\, g(x_0) + f(x_0)\\, g'(x_0)",
+            "why": "$g(x) \\to g(x_0)$, denn differenzierbare Funktionen sind stetig."
+          }
+        ]
+      },
+      "int": [
+        "k"
+      ],
+      "timeline": [
+        {
+          "caption": "Zähler.",
+          "to": {
+            "k": 1
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Null addieren.",
+          "to": {
+            "k": 2
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Teilen.",
+          "to": {
+            "k": 3
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Grenzwert.",
+          "to": {
+            "k": 4
+          },
+          "dur": 900
+        }
+      ],
+      "teil": "beweis"
+    },
+    {
+      "id": "produkt-beweis",
+      "type": "choice",
+      "label": "Produktregel: Null addieren",
+      "md": "Beweise die Produktregel. Welche Umformung des Differenzenquotienten von $fg$ trägt den Beweis?",
+      "options": [
+        {
+          "md": "$f(x)\\,\\dfrac{g(x) - g(x_0)}{x - x_0} + g(x_0)\\,\\dfrac{f(x) - f(x_0)}{x - x_0}$",
+          "correct": true
+        },
+        {
+          "md": "$\\dfrac{f(x) - f(x_0)}{x - x_0} \\cdot \\dfrac{g(x) - g(x_0)}{x - x_0}$",
+          "why": "Das Produkt zweier Differenzenquotienten ist kein Umformen des Differenzenquotienten von $fg$, und es strebt gegen $f'(x_0)\\,g'(x_0)$, nicht gegen die Produktregel."
+        },
+        {
+          "md": "$f(x_0)\\,\\dfrac{g(x) - g(x_0)}{x - x_0} \\cdot g(x_0)$",
+          "why": "Das ist kein Differenzenquotient von $fg$: $f$ steht nur mit dem festen Wert $f(x_0)$ da, die Änderung von $f$ kommt nicht vor, und $g(x_0)$ ist hinzuerfunden."
+        },
+        {
+          "md": "$\\dfrac{f(x)g(x)}{x - x_0} - \\dfrac{f(x_0)g(x_0)}{x - x_0}$ ohne weitere Umformung",
+          "why": "Richtig umgeschrieben, aber nutzlos: Jeder Bruch für sich strebt für $x \\to x_0$ im Allgemeinen gegen $\\pm\\infty$, es bleibt die Form $\\infty - \\infty$."
+        },
+        {
+          "md": "$f'(x_0) \\cdot g'(x_0)$",
+          "why": "Das rät das Ergebnis, statt es herzuleiten, und ist falsch: Für $f(x) = g(x) = x$ ergäbe sich $(x^2)' = 1$, richtig ist $2x$."
+        }
+      ],
+      "explain": "$$\\frac{f(x)g(x) - f(x_0)g(x_0)}{x - x_0} = f(x)\\,\\frac{g(x) - g(x_0)}{x - x_0} + g(x_0)\\,\\frac{f(x) - f(x_0)}{x - x_0}.$$\n\nFür $x \\to x_0$ geht $f(x) \\to f(x_0)$, weil $f$ als differenzierbare Funktion stetig ist, und die Brüche gehen gegen $g'(x_0)$ und $f'(x_0)$. Ergebnis: $(fg)'(x_0) = f(x_0)g'(x_0) + g(x_0)f'(x_0)$.\n\nAnschaulich: Ein Rechteck mit Seiten $f$ und $g$ wächst an beiden Seiten. Der Zuwachs ist zweimal »Seite mal Änderung der anderen Seite«, plus ein winziges Eckstück, das im Grenzwert verschwindet.",
+      "teil": "beweis"
+    },
+    {
+      "id": "ana1-t-diffbar",
+      "type": "gang",
+      "teil": "typen",
+      "label": "Differenzierbarkeit an einer Stelle prüfen",
+      "titel": "x² cos(1/x) in 0",
+      "md": "Sei $f(x) = x^2 \\cos\\tfrac1x$ für $x \\ne 0$ und $f(0) = 0$. Zeige: $f$ ist in $0$ differenzierbar mit $f'(0) = 0$, aber $f'$ ist in $0$ nicht stetig.",
+      "haben": [
+        "$f(x) = x^2 \\cos\\tfrac1x$ für $x \\ne 0$",
+        "$f(0) = 0$"
+      ],
+      "wollen": {
+        "md": "$f'(0) = 0$, aber $f'$ ist in $0$ unstetig",
+        "entpackt": "$\\lim_{h \\to 0} \\frac{f(h) - f(0)}{h} = 0$, und es gibt $x_n \\to 0$ mit $f'(x_n) \\not\\to 0$"
+      },
+      "zuege": [
+        {
+          "frage": "Wie bestimmst du $f'(0)$?",
+          "wahl": [
+            {
+              "md": "Über den Differenzenquotienten $\\frac{f(h) - f(0)}{h}$ in $0$",
+              "richtig": true
+            },
+            {
+              "md": "Mit Produkt- und Kettenregel ableiten und $x = 0$ einsetzen",
+              "warum": "In $0$ ist $\\cos\\tfrac1x$ nicht erklärt, die Regeln greifen dort nicht. Die Formel für $x \\ne 0$ hat in $0$ gar keinen Wert."
+            },
+            {
+              "md": "Als Grenzwert $\\lim_{x \\to 0} f'(x)$ der Ableitungen daneben",
+              "warum": "Dieser Grenzwert existiert hier nicht (siehe unten), obwohl $f'(0)$ existiert. Die Ableitung in $0$ ist über den Differenzenquotienten in $0$ definiert."
+            }
+          ],
+          "zeile": "Für $h \\ne 0$ ist $\\frac{f(h) - f(0)}{h} = \\frac{h^2 \\cos(1/h)}{h} = h \\cos\\tfrac1h$.",
+          "grund": "In $0$ zählt nur Definition 13.1.",
+          "stuetzt": [
+            "def-ableitung"
+          ]
+        },
+        {
+          "frage": "Welchen Grenzwert hat $h \\cos\\tfrac1h$ für $h \\to 0$?",
+          "wahl": [
+            {
+              "md": "$0$, denn $|h \\cos\\tfrac1h| \\le |h|$",
+              "richtig": true
+            },
+            {
+              "md": "Keinen, denn $\\cos\\tfrac1h$ hat keinen Grenzwert",
+              "warum": "Der Faktor $h$ dämpft die Schwankung: Ein beschränkter Faktor mal eine Nullfolge ist eine Nullfolge."
+            },
+            {
+              "md": "$1$, denn $\\cos\\tfrac1h \\to \\cos 0 = 1$",
+              "warum": "$\\tfrac1h$ strebt gegen $\\pm\\infty$, nicht gegen $0$; $\\cos\\tfrac1h$ schwankt zwischen $-1$ und $1$. Und selbst dann stünde noch der Faktor $h \\to 0$ davor."
+            }
+          ],
+          "zeile": "Wegen $\\bigl|h \\cos\\tfrac1h\\bigr| \\le |h| \\to 0$ gilt $\\frac{f(h) - f(0)}{h} \\to 0$. Also ist $f$ in $0$ differenzierbar mit $f'(0) = 0$.",
+          "grund": "$|\\cos| \\le 1$, dann Einschließung zwischen $-|h|$ und $|h|$.",
+          "stuetzt": [
+            "def-ableitung",
+            "s-einschliessung"
+          ]
+        },
+        {
+          "frage": "Was ist $f'(x)$ für $x \\ne 0$?",
+          "wahl": [
+            {
+              "md": "$2x \\cos\\tfrac1x + \\sin\\tfrac1x$",
+              "richtig": true
+            },
+            {
+              "md": "$2x \\cos\\tfrac1x - \\sin\\tfrac1x$",
+              "warum": "Das zweite Minuszeichen fehlt: $\\bigl(\\cos\\tfrac1x\\bigr)' = -\\sin\\tfrac1x \\cdot \\bigl(-\\tfrac{1}{x^2}\\bigr) = \\tfrac{1}{x^2}\\sin\\tfrac1x$, mal $x^2$ gibt $+\\sin\\tfrac1x$."
+            },
+            {
+              "md": "$2x \\cos\\tfrac1x - x^2 \\sin\\tfrac1x$",
+              "warum": "Hier fehlt die innere Ableitung $-\\tfrac{1}{x^2}$ von $\\tfrac1x$: Die Kettenregel ist vergessen."
+            }
+          ],
+          "zeile": "Für $x \\ne 0$ geben Produkt- und Kettenregel $f'(x) = 2x \\cos\\tfrac1x + x^2 \\cdot \\bigl(-\\sin\\tfrac1x\\bigr) \\cdot \\bigl(-\\tfrac{1}{x^2}\\bigr) = 2x \\cos\\tfrac1x + \\sin\\tfrac1x$.",
+          "grund": "Auf $\\R \\setminus \\set{0}$ sind $x^2$, $\\tfrac1x$ und $\\cos$ differenzierbar; dort gelten die Regeln.",
+          "stuetzt": [
+            "s-ableitungsregeln",
+            "s-kettenregel"
+          ]
+        },
+        {
+          "frage": "Mit welchen Stellen $x_n \\to 0$ zeigst du, dass $f'$ in $0$ unstetig ist?",
+          "wahl": [
+            {
+              "md": "$x_n = \\frac{1}{\\pi/2 + 2\\pi n}$",
+              "richtig": true
+            },
+            {
+              "md": "$x_n = \\frac{1}{2\\pi n}$",
+              "warum": "Dort ist $\\sin\\tfrac{1}{x_n} = 0$ und $\\cos\\tfrac{1}{x_n} = 1$, also $f'(x_n) = 2x_n \\to 0 = f'(0)$. Diese Folge passt zur Stetigkeit."
+            },
+            {
+              "md": "Keine: $f$ ist in $0$ differenzierbar, also ist $f'$ dort stetig",
+              "warum": "Differenzierbarkeit von $f$ in $0$ sagt nichts über die Stetigkeit von $f'$. Genau das zeigt dieses Beispiel."
+            }
+          ],
+          "zeile": "Für $x_n = \\frac{1}{\\pi/2 + 2\\pi n} \\to 0$ ist $\\cos\\tfrac{1}{x_n} = 0$ und $\\sin\\tfrac{1}{x_n} = 1$, also $f'(x_n) = 1$ für alle $n$.",
+          "grund": "Es ist $\\tfrac{1}{x_n} = \\tfrac\\pi2 + 2\\pi n$, dort hat der Kosinus eine Nullstelle und der Sinus den Wert $1$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Was folgt aus $x_n \\to 0$ und $f'(x_n) = 1$?",
+          "wahl": [
+            {
+              "md": "$f'$ ist in $0$ unstetig, $f$ bleibt in $0$ differenzierbar",
+              "richtig": true
+            },
+            {
+              "md": "$f$ ist in $0$ doch nicht differenzierbar, $f'$ springt",
+              "warum": "$f'(0) = 0$ steht seit dem zweiten Zug fest. Die Differenzierbarkeit in $0$ hängt nur am Differenzenquotienten in $0$."
+            },
+            {
+              "md": "$f'(0)$ ist in Wahrheit $1$, nicht $0$",
+              "warum": "$f'(0)$ ist über den Differenzenquotienten bestimmt und gleich $0$. Die Werte $f'(x_n)$ an anderen Stellen ändern daran nichts."
+            }
+          ],
+          "zeile": "Es gilt $x_n \\to 0$, aber $f'(x_n) = 1 \\not\\to 0 = f'(0)$. Also ist $f'$ in $0$ nicht stetig: $f$ ist in $0$ differenzierbar, aber nicht stetig differenzierbar.",
+          "grund": "Stetigkeit von $f'$ in $0$ verlangt $f'(x_n) \\to f'(0)$ für jede Folge $x_n \\to 0$.",
+          "stuetzt": [
+            "def-stetig"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$f'(0)$ kommt aus dem Differenzenquotienten in $0$, nicht aus der Formel für $x \\ne 0$.",
+          "Die Abschätzung $|h \\cos\\tfrac1h| \\le |h|$ ist genannt.",
+          "$f'(x) = 2x \\cos\\tfrac1x + \\sin\\tfrac1x$ für $x \\ne 0$, mit der inneren Ableitung von $\\tfrac1x$.",
+          "Eine konkrete Folge $x_n \\to 0$ mit $f'(x_n) \\not\\to 0$ ist angegeben und ausgerechnet."
+        ]
+      }
+    },
+    {
+      "id": "nahtstelle",
+      "type": "numeric",
+      "teil": "typen",
+      "md": "Sei $f(x) = x^2$ für $x \\le 1$ und $f(x) = ax + b$ für $x > 1$. Für welches $b$ ist $f$ in $1$ differenzierbar (bei passendem $a$)?",
+      "answer": -1,
+      "tolerance": 0,
+      "placeholder": "b",
+      "hint": "Erst Stetigkeit in $1$, dann die einseitigen Differenzenquotienten vergleichen.",
+      "explain": "Differenzierbar heißt stetig, also $1 = f(1) = \\lim_{x \\to 1^+} (ax + b) = a + b$. Damit ist der rechtsseitige Quotient $\\frac{a(1 + h) + b - 1}{h} = a$, der linksseitige $\\frac{(1 + h)^2 - 1}{h} = 2 + h \\to 2$. Gleich sind sie nur für $a = 2$, also $b = 1 - a = -1$."
+    },
+    {
+      "type": "truefalse",
+      "md": "$f(x) = x|x|$ ist in $0$ differenzierbar.",
+      "answer": true,
+      "explain": "$\\tfrac{f(h)}{h} = |h| \\to 0$.",
+      "id": "v1",
+      "teil": "typen"
+    },
+    {
+      "type": "truefalse",
+      "md": "$f(x) = x$ für $x \\in \\Q$ und $f(x) = 0$ für $x \\notin \\Q$ ist in $0$ differenzierbar.",
+      "answer": false,
+      "explain": "Der Differenzenquotient $\\frac{f(h)}{h}$ ist $1$ für rationale und $0$ für irrationale $h \\ne 0$. Längs $h_n = \\tfrac1n$ strebt er gegen $1$, längs $h_n = \\tfrac{\\sqrt2}{n}$ gegen $0$: zwei verschiedene Grenzwerte, also existiert der Grenzwert nicht (Definition 12.18). Stetig ist $f$ in $0$ trotzdem, denn $|f(x)| \\le |x|$.",
+      "id": "v2",
+      "teil": "typen"
+    },
+    {
+      "type": "truefalse",
+      "md": "$f(x) = x^2\\sin\\tfrac1x$, $f(0) = 0$, ist überall differenzierbar, aber $f'$ ist in $0$ unstetig.",
+      "answer": true,
+      "explain": "$f'(0) = 0$, aber $f'(x) = 2x\\sin\\tfrac1x - \\cos\\tfrac1x$ schwankt.",
+      "id": "v4",
+      "teil": "typen"
+    },
+    {
+      "type": "truefalse",
+      "md": "Ist $f'(a) > 0$, so ist $f$ in einer Umgebung von $a$ wachsend.",
+      "answer": false,
+      "explain": "$x + 2x^2\\sin\\tfrac1x$: $f'(0) = 1$, aber $f'$ wird in jeder Nähe negativ. Erst ein **stetiges** $f'$ mit $f'(a) > 0$ ist nahe $a$ positiv und erzwingt dort Wachstum (Korollar 13.16, nächste Lektion).",
+      "label": "Über das Skript hinaus",
+      "id": "v5",
+      "teil": "typen"
+    },
+    {
+      "id": "definition-rechnen",
+      "type": "choice",
+      "teil": "typen",
+      "label": "Ableitung aus der Definition berechnen",
+      "md": "Sei $f(x) = \\tfrac1x$ und $a \\ne 0$. Was ergibt der Differenzenquotient $\\frac{f(a + h) - f(a)}{h}$ (für $h \\ne 0$ und $a + h \\ne 0$), und welche Ableitung folgt?",
+      "options": [
+        {
+          "md": "$-\\frac{1}{a(a + h)}$, also $f'(a) = -\\frac{1}{a^2}$",
+          "correct": true
+        },
+        {
+          "md": "$-1$, also $f'(a) = -1$",
+          "why": "$\\frac{1}{a + h} - \\frac1a = \\frac{a - (a + h)}{a(a + h)}$. Wer den Hauptnenner $a(a + h)$ vergisst, behält nur $\\frac{-h}{h} = -1$."
+        },
+        {
+          "md": "$\\frac{1}{a(a + h)}$, also $f'(a) = \\frac{1}{a^2}$",
+          "why": "Der Zähler ist $a - (a + h) = -h$, nicht $h$: Das Vorzeichen fehlt. $\\tfrac1x$ fällt auf $(0, \\infty)$, die Ableitung muss dort negativ sein."
+        }
+      ],
+      "explain": "$\\frac{1}{h}\\Bigl(\\frac{1}{a + h} - \\frac1a\\Bigr) = \\frac{1}{h} \\cdot \\frac{a - (a + h)}{a(a + h)} = -\\frac{1}{a(a + h)}$. Für $h \\to 0$ geht $a + h \\to a$, also $f'(a) = -\\frac{1}{a^2}$ (Grenzwertsatz für Quotienten, $a \\ne 0$)."
     },
     {
       "id": "tangente",
       "type": "widget",
-      "label": "Einstellen",
+      "label": "Tangente und lineare Näherung",
       "md": "$f(x) = \\tfrac{x^3}{3} - x$ mit Tangente (orange). **Ziehe den Punkt an eine Stelle, an der die Tangente die Steigung $3$ hat.**",
       "widget": "plot",
       "params": {
@@ -171,267 +858,66 @@
           "x0": 2
         }
       },
-      "explain": "$f'(x) = x^2 - 1 = 3 \\iff x = \\pm 2$. Beide Stellen sind richtig. Bei $x = \\pm1$ ist die Tangente waagerecht, dort liegen die Extrema."
-    },
-    {
-      "id": "ve1",
-      "type": "anim",
-      "md": "**Produktregel** aus dem Differenzenquotienten.",
-      "widget": "derivation",
-      "params": {
-        "start": 0,
-        "lines": [
-          {
-            "tex": "f(x)g(x) - f(x_0)g(x_0)",
-            "why": "Zähler des Differenzenquotienten von $fg$."
-          },
-          {
-            "tex": "= \\Delta f \\cdot g(x) + f(x_0) \\cdot \\Delta g",
-            "why": "$f(x_0)\\,g(x)$ abziehen und addieren, mit $\\Delta f = f(x) - f(x_0)$ und $\\Delta g = g(x) - g(x_0)$."
-          },
-          {
-            "tex": "\\frac{\\Delta f}{\\Delta x}\\, g(x) + f(x_0)\\, \\frac{\\Delta g}{\\Delta x}",
-            "why": "Durch $\\Delta x = x - x_0$ teilen."
-          },
-          {
-            "tex": "\\to f'(x_0)\\, g(x_0) + f(x_0)\\, g'(x_0)",
-            "why": "$g(x) \\to g(x_0)$, denn differenzierbare Funktionen sind stetig."
-          }
-        ]
-      },
-      "int": [
-        "k"
-      ],
-      "timeline": [
-        {
-          "caption": "Zähler.",
-          "to": {
-            "k": 1
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Null addieren.",
-          "to": {
-            "k": 2
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Teilen.",
-          "to": {
-            "k": 3
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Grenzwert.",
-          "to": {
-            "k": 4
-          },
-          "dur": 900
-        }
-      ]
-    },
-    {
-      "id": "notiz",
-      "type": "note",
-      "title": "Ableitung",
-      "path": "02 Wiki/Mathematik/11 Analysis I/Ableitung.md",
-      "review": false,
-      "sections": [
-        {
-          "blocks": [
-            {
-              "md": "> [!info] Analysis I (Jarohs), Abschnitt 13.1 bis 13.11\n> Teil der Sammlung **Analysis I (Jarohs) MOC**. Schulfassung: **Analysis Grundlagen MOC**."
-            }
-          ]
-        },
-        {
-          "title": "Definition",
-          "blocks": [
-            {
-              "md": "$f$ heißt in $x_0$ **differenzierbar**, wenn der Grenzwert\n$$f'(x_0) = \\lim_{h \\to 0} \\frac{f(x_0 + h) - f(x_0)}{h}$$\nexistiert: die Steigungen der Sekanten nähern sich einer Grenzsteigung, der Steigung der Tangente.\n\n**Gleichwertig, als lineare Näherung:** $f(x_0 + h) = f(x_0) + f'(x_0)\\,h + r(h)$ mit $\\frac{r(h)}{h} \\to 0$. Nahe $x_0$ verhält sich $f$ wie die Gerade mit Steigung $f'(x_0)$; der Fehler ist klein gegenüber $h$. Diese Sicht trägt bis in die mehrdimensionale Analysis."
-            }
-          ]
-        },
-        {
-          "title": "Differenzierbar und stetig",
-          "blocks": [
-            {
-              "md": "Jede differenzierbare Funktion ist stetig. Die Umkehrung gilt nicht: $|x|$ ist in $0$ stetig, hat dort aber einen Knick (rechts Steigung $1$, links $-1$)."
-            }
-          ]
-        },
-        {
-          "title": "Regeln",
-          "blocks": [
-            {
-              "md": "- Summe und Vielfaches: $(f + g)' = f' + g'$, $(cf)' = c f'$.\n- Produkt: $(fg)' = f'g + fg'$.\n- Quotient: $\\left(\\frac{f}{g}\\right)' = \\frac{f'g - fg'}{g^2}$.\n- Kette: $(g \\circ f)'(x) = g'(f(x)) \\cdot f'(x)$.\n- Umkehrfunktion: $(f^{-1})'(y) = \\frac{1}{f'(f^{-1}(y))}$, falls $f' \\ne 0$; so folgt $\\ln'(x) = \\frac1x$ aus $\\exp' = \\exp$.\n\nGrundableitungen: $(x^n)' = n x^{n-1}$, $\\exp' = \\exp$, $\\sin' = \\cos$, $\\cos' = -\\sin$."
-            }
-          ]
-        },
-        {
-          "title": "Häufige Fehler",
-          "blocks": [
-            {
-              "md": "- Bei der Kettenregel die innere Ableitung vergessen: $(\\sin(x^2))' = 2x\\cos(x^2)$.\n- Die Produktregel als Produkt der Ableitungen rechnen.\n- Differenzierbarkeit an Nahtstellen stückweise definierter Funktionen nicht prüfen.\n\nWeiter: **Mittelwertsatz**, **Taylorpolynome**."
-            }
-          ]
-        }
-      ],
-      "check": {
-        "type": "truefalse",
-        "md": "$f(x) = |x|$ ist in $x_0 = 0$ stetig, aber nicht differenzierbar.",
-        "answer": true,
-        "explain": "Der Differenzenquotient $\\tfrac{|h|}{h}$ ist $1$ für $h > 0$ und $-1$ für $h < 0$, hat also keinen Grenzwert. Stetig ist $|x|$ überall."
-      }
-    },
-    {
-      "type": "truefalse",
-      "md": "Jede stetige Funktion ist differenzierbar.",
-      "answer": false,
-      "explain": "$|x|$ ist in $0$ stetig, aber die Sekantensteigungen sind links $-1$ und rechts $1$.",
-      "label": "Stetig",
-      "id": "vq1"
-    },
-    {
-      "id": "betrag",
-      "type": "choice",
-      "md": "Ist $f(x) = |x|$ in $x_0 = 0$ differenzierbar?",
-      "options": [
-        {
-          "md": "Nein: Von rechts sind alle Sekantensteigungen $1$, von links $-1$. Der Grenzwert existiert nicht.",
-          "correct": true
-        },
-        {
-          "md": "Ja, mit $f'(0) = 0$, denn $0$ liegt zwischen $-1$ und $1$.",
-          "why": "Ein Grenzwert ist kein Mittelwert. Die Differenzenquotienten nähern sich keiner Zahl."
-        },
-        {
-          "md": "Nein, weil $|x|$ bei $0$ unstetig ist.",
-          "why": "$|x|$ ist überall stetig. Stetigkeit reicht eben nicht für Differenzierbarkeit."
-        }
-      ],
-      "explain": "$\\dfrac{|h| - 0}{h}$ ist $1$ für $h > 0$ und $-1$ für $h < 0$. Am Knick gibt es keine eindeutige Tangente. $|x|$ ist das Standardbeispiel für »stetig, aber nicht differenzierbar«."
-    },
-    {
-      "id": "produkt-beweis",
-      "type": "choice",
-      "label": "Beweis",
-      "md": "Beweise die Produktregel. Welche Umformung des Differenzenquotienten von $fg$ trägt den Beweis?",
-      "options": [
-        {
-          "md": "$f(x)\\,\\dfrac{g(x) - g(x_0)}{x - x_0} + g(x_0)\\,\\dfrac{f(x) - f(x_0)}{x - x_0}$",
-          "correct": true
-        },
-        {
-          "md": "$\\dfrac{f(x) - f(x_0)}{x - x_0} \\cdot \\dfrac{g(x) - g(x_0)}{x - x_0}$"
-        },
-        {
-          "md": "$f(x_0)\\,\\dfrac{g(x) - g(x_0)}{x - x_0} \\cdot g(x_0)$"
-        },
-        {
-          "md": "$\\dfrac{f(x)g(x)}{x - x_0} - \\dfrac{f(x_0)g(x_0)}{x - x_0}$ ohne weitere Umformung"
-        },
-        {
-          "md": "$f'(x_0) \\cdot g'(x_0)$"
-        }
-      ],
-      "explain": "$$\\frac{f(x)g(x) - f(x_0)g(x_0)}{x - x_0} = f(x)\\,\\frac{g(x) - g(x_0)}{x - x_0} + g(x_0)\\,\\frac{f(x) - f(x_0)}{x - x_0}.$$\n\nFür $x \\to x_0$ geht $f(x) \\to f(x_0)$, weil $f$ als differenzierbare Funktion stetig ist, und die Brüche gehen gegen $g'(x_0)$ und $f'(x_0)$. Ergebnis: $(fg)'(x_0) = f(x_0)g'(x_0) + g(x_0)f'(x_0)$.\n\nAnschaulich: Ein Rechteck mit Seiten $f$ und $g$ wächst an beiden Seiten. Der Zuwachs ist zweimal »Seite mal Änderung der anderen Seite«, plus ein winziges Eckstück, das im Grenzwert verschwindet."
+      "explain": "$f'(x) = x^2 - 1 = 3 \\iff x = \\pm 2$. Beide Stellen sind richtig. Bei $x = \\pm1$ ist die Tangente waagerecht, dort liegen die Extrema.",
+      "teil": "typen"
     },
     {
       "id": "kette",
       "type": "numeric",
-      "label": "Rechnen",
+      "label": "Ableiten mit Produkt-, Quotienten- und Kettenregel",
       "md": "Berechne die Ableitung von $f(x) = \\sin(x^2)$ an der Stelle $x = \\sqrt\\pi$ (drei Nachkommastellen).",
       "answer": -3.5449,
       "tolerance": 0.002,
       "answerText": "−3,545",
       "hint": "Kettenregel: $f'(x) = \\cos(x^2) \\cdot 2x$.",
-      "explain": "$f'(\\sqrt\\pi) = \\cos(\\pi) \\cdot 2\\sqrt\\pi = -2\\sqrt\\pi \\approx -3{,}545$."
+      "explain": "$f'(\\sqrt\\pi) = \\cos(\\pi) \\cdot 2\\sqrt\\pi = -2\\sqrt\\pi \\approx -3{,}545$.",
+      "teil": "typen"
     },
     {
       "id": "fehler",
       "type": "gen",
       "gen": "ana-fehler",
       "level": 2,
-      "label": "Fehler finden"
-    },
-    {
-      "type": "truefalse",
-      "md": "$f(x) = x|x|$ ist in $0$ differenzierbar.",
-      "answer": true,
-      "explain": "$\\tfrac{f(h)}{h} = |h| \\to 0$.",
-      "label": "Verständnis",
-      "id": "v1"
-    },
-    {
-      "type": "truefalse",
-      "md": "$f(x) = x\\sin\\tfrac1x$, $f(0) = 0$, ist in $0$ differenzierbar.",
-      "answer": false,
-      "explain": "Der Differenzenquotient $\\sin\\tfrac1h$ hat keinen Grenzwert.",
-      "label": "Verständnis",
-      "id": "v2"
-    },
-    {
-      "type": "numeric",
-      "label": "Klausur",
-      "md": "Berechne die Ableitung von $x^x$ an der Stelle $1$.",
-      "answer": 1,
-      "tolerance": 0,
-      "placeholder": "Zahl",
-      "explain": "$x^x = e^{x\\ln x}$, Ableitung $x^x(\\ln x + 1)$.",
-      "id": "v3"
-    },
-    {
-      "type": "truefalse",
-      "md": "$f(x) = x^2\\sin\\tfrac1x$, $f(0) = 0$, ist überall differenzierbar, aber $f'$ ist in $0$ unstetig.",
-      "answer": true,
-      "explain": "$f'(0) = 0$, aber $f'(x) = 2x\\sin\\tfrac1x - \\cos\\tfrac1x$ schwankt.",
-      "label": "Extrem",
-      "id": "v4"
-    },
-    {
-      "type": "truefalse",
-      "md": "Ist $f'(a) > 0$, so ist $f$ in einer Umgebung von $a$ wachsend.",
-      "answer": false,
-      "explain": "$x + 2x^2\\sin\\tfrac1x$: $f'(0) = 1$, aber $f'$ wird in jeder Nähe negativ.",
-      "label": "Extrem",
-      "id": "v5"
+      "label": "Fehler finden",
+      "teil": "typen"
     },
     {
       "id": "neu1",
       "type": "gen",
       "gen": "ana-ableitung",
       "level": 1,
-      "label": "Potenzregel"
+      "label": "Potenzregel",
+      "teil": "typen"
     },
     {
       "id": "neu2",
       "type": "gen",
       "gen": "ana-ableitung",
       "level": 2,
-      "label": "Produkt und Quotient"
+      "label": "Produkt und Quotient",
+      "teil": "typen"
     },
     {
       "id": "neu3",
       "type": "gen",
       "gen": "ana-ableitung",
       "level": 3,
-      "label": "Kettenregel"
+      "label": "Kettenregel",
+      "teil": "typen"
     },
     {
       "id": "neu4",
       "type": "gen",
       "gen": "ana-ableitung",
-      "level": 4
+      "level": 4,
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-ableitung",
       "level": 4,
-      "id": "x41"
+      "id": "x41",
+      "teil": "typen"
     },
     {
       "id": "summary",
@@ -440,12 +926,11 @@
       "points": [
         "$f'(x_0)$ ist der Grenzwert der Sekantensteigungen, also die Tangentensteigung.",
         "Gleichwertig: $f(x_0 + h) \\approx f(x_0) + f'(x_0)h$ mit einem Fehler, der schneller als $h$ verschwindet.",
-        "Produkt-, Quotienten- und Kettenregel folgen aus dieser Näherung.",
+        "Produktregel durch Nulladdition, Kettenregel mit einer Hilfsfunktion, die den Fall $f(x) = f(a)$ mitnimmt.",
         "Differenzierbar heißt stetig, aber $|x|$ zeigt: nicht umgekehrt.",
-        "Differenzierbar heißt: Differenzenquotient hat einen Grenzwert.",
-        "Ableitungen können existieren, ohne stetig zu sein.",
-        "Produktregel: geschickt Null addieren; differenzierbar heißt stetig, nicht umgekehrt."
-      ]
+        "Ableitungen können existieren, ohne stetig zu sein."
+      ],
+      "teil": "typen"
     }
   ]
 }

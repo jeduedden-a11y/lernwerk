@@ -1,0 +1,833 @@
+{
+  "id": "ana1-ueberabzaehlbar",
+  "title": "Überabzählbare Mengen",
+  "subtitle": "Warum keine Liste alle reellen Zahlen enthält",
+  "source": "Skript Jarohs, Kapitel 5 (Satz 5.13 bis Bemerkung 5.15)",
+  "vault": [
+    {
+      "path": "02 Wiki/Mathematik/11 Analysis I/Abzählbarkeit.md",
+      "title": "Abzählbarkeit"
+    },
+    {
+      "path": "02 Wiki/Mathematik/11 Analysis I/Intervallschachtelung.md",
+      "title": "Intervallschachtelung"
+    }
+  ],
+  "teile": {
+    "film": "Ein Punkt, der in keiner Liste steht",
+    "begriff": "Gleichmächtig und mächtiger",
+    "satz": "[a, b] und ℝ ∖ ℚ sind überabzählbar",
+    "beweis": "Drittel ohne den Listenpunkt",
+    "typen": "Überabzählbarkeit zeigen, Mächtigkeit vergleichen"
+  },
+  "steps": [
+    {
+      "id": "film",
+      "type": "anim",
+      "teil": "film",
+      "md": "Angenommen, eine Liste $x_1, x_2, x_3, \\dots$ enthielte alle Zahlen aus $[0, 1]$. Wir bauen Intervalle, die einem Listenpunkt nach dem anderen ausweichen.",
+      "widget": "nested-intervals",
+      "params": {
+        "a": "1 - 3^(-n)",
+        "b": "1",
+        "range": [
+          0,
+          1
+        ],
+        "steps": 5
+      },
+      "int": [
+        "n"
+      ],
+      "timeline": [
+        {
+          "caption": "Die Liste beginne mit $x_1 = \\tfrac12$, $x_2 = \\tfrac56$, $x_3 = \\tfrac{17}{18}$, … Teile $[0, 1]$ in drei Drittel: $x_1$ liegt im mittleren, also enthält das rechte Drittel $I_1 = [\\tfrac23, 1]$ den Punkt $x_1$ nicht."
+        },
+        {
+          "caption": "Teile $I_1$ in drei Drittel: $x_2 = \\tfrac56$ liegt im mittleren. Das rechte Drittel $I_2 = [\\tfrac89, 1]$ enthält $x_2$ nicht.",
+          "to": {
+            "n": 2
+          },
+          "dur": 1200
+        },
+        {
+          "caption": "Immer so weiter: $I_{n+1}$ ist ein abgeschlossenes Drittel von $I_n$ ohne $x_{n+1}$. Die Intervalle liegen ineinander.",
+          "to": {
+            "n": 4
+          },
+          "dur": 1600
+        },
+        {
+          "caption": "Alle $I_n$ enthalten den Punkt $1$. Er ist von jedem $x_n$ verschieden, denn $x_n \\notin I_n$. Die Liste war also nicht vollständig, und das gelingt gegen jede Liste.",
+          "to": {
+            "n": 5
+          },
+          "dur": 1000
+        }
+      ]
+    },
+    {
+      "id": "intuition",
+      "type": "text",
+      "teil": "begriff",
+      "md": "Unendlich ist nicht gleich unendlich. $\\Q$ lässt sich durchnummerieren, $\\R$ nicht: Zu **jeder** Liste reeller Zahlen gibt es eine Zahl, die in ihr fehlt. Man findet sie, indem man Schritt für Schritt jedem Listenpunkt ausweicht."
+    },
+    {
+      "id": "definition",
+      "type": "text",
+      "teil": "begriff",
+      "md": "Zur Erinnerung (Definition 5.3): $M$ heißt **überabzählbar**, wenn $M$ weder endlich noch abzählbar ist.\n\n> [!definition] Gleichmächtig und mächtiger (Bemerkung 5.15)\n> $L$ und $M$ heißen **gleichmächtig**, wenn es eine Bijektion $L \\to M$ gibt. $L$ heißt **mächtiger** als $M$, wenn es eine Surjektion $L \\to M$ gibt, aber keine Surjektion $M \\to L$. Alle abzählbaren Mengen sind gleichmächtig, denn je zwei sind über $\\N$ in Bijektion.\n\n> [!beispiel] Beispiel und Nichtbeispiel\n> $(-1, 1)$ und $\\R$ sind gleichmächtig: $f(x) = \\tfrac{x}{1 - |x|}$ ist eine Bijektion mit der Umkehrung $y \\mapsto \\tfrac{y}{1 + |y|}$. Ein kurzes Intervall hat so viele Punkte wie die ganze Gerade.\n> $\\N$ und $[0, 1]$ sind nicht gleichmächtig: Nach Satz 5.13 trifft keine Abbildung $\\N \\to [0, 1]$ alle Punkte."
+    },
+    {
+      "id": "notiz2",
+      "type": "note",
+      "title": "Intervallschachtelung",
+      "path": "02 Wiki/Mathematik/11 Analysis I/Intervallschachtelung.md",
+      "review": false,
+      "sections": [
+        {
+          "blocks": [
+            {
+              "md": "> [!info] Analysis I (Jarohs), Beweis von Satz 5.13 und Übungsblatt 2\n> Teil der Sammlung **Analysis I (Jarohs) MOC**."
+            }
+          ]
+        },
+        {
+          "title": "Definition",
+          "blocks": [
+            {
+              "md": "Eine **Intervallschachtelung** ist eine Folge abgeschlossener Intervalle $I_n = [a_n, b_n]$ mit\n1. $I_{n+1} \\subseteq I_n$ für alle $n$,\n2. $b_n - a_n \\to 0$."
+            }
+          ]
+        },
+        {
+          "title": "Satz",
+          "blocks": [
+            {
+              "md": "In $\\mathbb{R}$ enthält der Durchschnitt $\\bigcap_n I_n$ genau eine Zahl.\n\nBeweis: $(a_n)$ wächst und ist durch $b_1$ beschränkt, also existiert $x = \\sup_n a_n$. Jedes $b_m$ ist obere Schranke aller $a_n$, also $a_m \\le x \\le b_m$ für alle $m$: $x$ liegt in jedem $I_m$. Läge auch $y$ im Durchschnitt, wäre $|x - y| \\le b_n - a_n$ für alle $n$, also $x = y$."
+            }
+          ]
+        },
+        {
+          "title": "Die Voraussetzungen sind nötig",
+          "blocks": [
+            {
+              "md": "- Offene Intervalle: $\\bigcap_n \\left(0, \\tfrac1n\\right) = \\emptyset$.\n- Rationale Zahlen: Die Intervalle $[1{,}4;\\ 1{,}5] \\supset [1{,}41;\\ 1{,}42] \\supset \\dots$ um $\\sqrt2$ haben in $\\mathbb{Q}$ keinen gemeinsamen Punkt."
+            }
+          ]
+        },
+        {
+          "title": "Anwendungen",
+          "blocks": [
+            {
+              "md": "- **Bisektion:** Intervall halbieren, die Hälfte mit Vorzeichenwechsel behalten. So beweist man den **Zwischenwertsatz** und berechnet Nullstellen.\n- Konstruktion von Wurzeln und Dezimaldarstellungen (**Wurzeln und Dichtheit**).\n- Beweis, dass $\\mathbb{R}$ überabzählbar ist (**Abzählbarkeit**)."
+            }
+          ]
+        }
+      ],
+      "check": {
+        "type": "truefalse",
+        "md": "Eine Intervallschachtelung abgeschlossener Intervalle, deren Längen gegen $0$ gehen, enthält in ihrem Durchschnitt genau einen Punkt.",
+        "answer": true,
+        "explain": "Die linken Ränder steigen, die rechten fallen, beide sind beschränkt: Sie konvergieren, und wegen $b_n - a_n \\to 0$ gegen denselben Punkt. Mehr als ein Punkt hätte positiven Abstand."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "gleich",
+      "type": "choice",
+      "teil": "begriff",
+      "md": "Welche Abbildung ist eine Bijektion $(-1, 1) \\to \\R$?",
+      "options": [
+        {
+          "md": "$x \\mapsto \\tfrac{x}{1 - |x|}$",
+          "correct": true,
+          "why": "Die Umkehrung ist $y \\mapsto \\tfrac{y}{1 + |y|}$; für $x \\to \\pm 1$ wird der Betrag beliebig groß."
+        },
+        {
+          "md": "$x \\mapsto 2x$",
+          "why": "Das Bild ist nur $(-2, 2)$."
+        },
+        {
+          "md": "$x \\mapsto \\tfrac{x}{1 + |x|}$",
+          "why": "Das Bild ist $(-\\tfrac12, \\tfrac12)$, denn für $|x| < 1$ ist $\\tfrac{|x|}{1 + |x|} < \\tfrac12$."
+        },
+        {
+          "md": "$x \\mapsto x^2$",
+          "why": "Nicht injektiv, $(-\\tfrac12)^2 = (\\tfrac12)^2$, und das Bild ist nur $[0, 1)$."
+        }
+      ],
+      "explain": "Für $0 \\le x < 1$ ist $\\tfrac{x}{1 - x}$ streng wachsend von $0$ bis über jede Schranke; für negative $x$ spiegelt sich das. Löst man $y = \\tfrac{x}{1 - |x|}$ nach $x$ auf, erhält man $x = \\tfrac{y}{1 + |y|}$, also eine Umkehrabbildung."
+    },
+    {
+      "id": "notiz1",
+      "type": "note",
+      "title": "Abzählbarkeit",
+      "path": "02 Wiki/Mathematik/11 Analysis I/Abzählbarkeit.md",
+      "review": false,
+      "sections": [
+        {
+          "blocks": [
+            {
+              "md": "> [!info] Analysis I (Jarohs), Abschnitt 5.1 bis 5.15\n> Teil der Sammlung **Analysis I (Jarohs) MOC**."
+            }
+          ]
+        },
+        {
+          "title": "Definition",
+          "blocks": [
+            {
+              "md": "Eine Menge $M$ heißt **abzählbar**, wenn sie leer ist oder es eine surjektive Abbildung $\\mathbb{N} \\to M$ gibt; anschaulich: wenn man ihre Elemente in einer Liste $m_1, m_2, m_3, \\dots$ aufschreiben kann. Gleichwertig: Es gibt eine injektive Abbildung $M \\to \\mathbb{N}$. Unendliche abzählbare Mengen stehen in Bijektion zu $\\mathbb{N}$. Was nicht abzählbar ist, heißt **überabzählbar**."
+            }
+          ]
+        },
+        {
+          "title": "Abzählbar",
+          "blocks": [
+            {
+              "md": "- $\\mathbb{Z}$: $0, 1, -1, 2, -2, \\dots$\n- $\\mathbb{N} \\times \\mathbb{N}$ und damit $\\mathbb{Q}$: Cantors Zickzack durch das Gitter der Brüche $\\frac{p}{q}$, doppelte überspringen.\n- Abzählbare Vereinigungen abzählbarer Mengen, die algebraischen Zahlen, alle endlichen Wörter über einem endlichen Alphabet."
+            }
+          ]
+        },
+        {
+          "title": "Überabzählbar: ℝ",
+          "blocks": [
+            {
+              "md": "**Diagonalargument.** Angenommen, $(0, 1)$ sei vollständig aufgelistet als $x_1, x_2, \\dots$ mit $x_n = 0{,}d_{n1} d_{n2} d_{n3} \\dots$ Bilde $y = 0{,}e_1 e_2 e_3 \\dots$ mit $e_n = 5$, falls $d_{nn} \\ne 5$, und $e_n = 4$ sonst. Dann unterscheidet sich $y$ von jedem $x_n$ an der $n$-ten Stelle und fehlt in der Liste. Die Ziffern $4$ und $5$ umgehen Zahlen mit zwei Darstellungen wie $0{,}1\\overline{9} = 0{,}2$.\n\nEin zweiter Beweis nutzt die **Intervallschachtelung**: Man wählt Intervalle, die nacheinander $x_1, x_2, \\dots$ ausschließen; ihr gemeinsamer Punkt kommt in der Liste nicht vor."
+            }
+          ]
+        },
+        {
+          "title": "Folgerungen",
+          "blocks": [
+            {
+              "md": "- Es gibt überabzählbar viele irrationale und sogar transzendente Zahlen.\n- $\\mathcal{P}(\\mathbb{N})$ ist überabzählbar; allgemein ist die Potenzmenge jeder Menge echt mächtiger als die Menge selbst (Satz von Cantor)."
+            }
+          ]
+        },
+        {
+          "title": "Häufige Fehler",
+          "blocks": [
+            {
+              "md": "Eine unendliche Ziffernfolge als natürliche Zahl lesen: Natürliche Zahlen haben nur endlich viele Ziffern."
+            }
+          ]
+        }
+      ],
+      "check": {
+        "type": "multi",
+        "md": "Welche Mengen sind abzählbar?",
+        "options": [
+          {
+            "md": "$\\mathbb N \\times \\mathbb N$",
+            "correct": true
+          },
+          {
+            "md": "$\\mathbb Q$",
+            "correct": true
+          },
+          {
+            "md": "$\\mathbb Z$",
+            "correct": true
+          },
+          {
+            "md": "$\\mathbb R$"
+          },
+          {
+            "md": "$[0, 1]$"
+          },
+          {
+            "md": "die Potenzmenge von $\\mathbb N$"
+          }
+        ],
+        "explain": "$\\mathbb N \\times \\mathbb N$ zählt man diagonal ab, $\\mathbb Q$ und $\\mathbb Z$ folgen daraus. $\\mathbb R$ und $[0, 1]$ sind nach dem Diagonalargument überabzählbar, ebenso $\\mathcal P(\\mathbb N)$ nach Cantor."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 5.13\n> Für $a < b$ ist das Intervall $[a, b]$ überabzählbar. Folglich ist auch $\\R$ überabzählbar (Korollar 5.9).\n\nWarum die Voraussetzungen nötig sind:\n- $a < b$: Für $a = b$ ist $[a, b] = \\set{a}$ endlich.\n- Vollständigkeit: Der Beweis braucht, dass geschachtelte abgeschlossene Intervalle einen gemeinsamen Punkt haben. In $\\Q$ fehlt dieser Punkt oft, und tatsächlich ist $\\Q \\cap [0, 1]$ abzählbar.\n\n> [!satz] Korollar 5.14\n> $\\R \\setminus \\Q$ ist überabzählbar.\n\nDer Weg des Skripts: Wäre $\\R \\setminus \\Q$ höchstens abzählbar, so wäre $\\R = \\Q \\cup (\\R \\setminus \\Q)$ nach Satz 5.11 höchstens abzählbar, gegen Satz 5.13. Einen Weg ohne Satz 5.11 und damit ohne Auswahlaxiom übst du in Teil 5.\n\n> [!tip] Bemerkung 5.15 (ohne Beweis)\n> Die Potenzmenge $\\mathcal P(L)$ einer nichtleeren Menge $L$ ist mächtiger als $L$; insbesondere ist $\\mathcal P(\\N)$ überabzählbar. Außerdem sind $\\mathcal P(\\N_0)$ und $\\R$ gleichmächtig, ebenso $\\R^2$ und $\\R$."
+    },
+    {
+      "id": "ana1-s-ueberabzaehlbar",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-ueberabzaehlbar",
+      "titel": "Drittel ohne den Listenpunkt",
+      "md": "Für $a < b$ ist das Intervall $[a, b]$ überabzählbar (Satz 5.13).",
+      "haben": [
+        "$a, b \\in \\R$ mit $a < b$",
+        "Prinzip der Intervallschachtelung (Blatt 2.4)",
+        "Satz 5.8"
+      ],
+      "wollen": {
+        "md": "$[a, b]$ ist weder endlich noch abzählbar."
+      },
+      "zuege": [
+        {
+          "frage": "Was genau widerlegst du?",
+          "wahl": [
+            {
+              "md": "Dass es eine Surjektion $\\varphi\\colon \\N \\to [a, b]$ gibt",
+              "richtig": true
+            },
+            {
+              "md": "Dass $[a, b]$ endlich ist",
+              "warum": "$[a, b]$ ist zwar nicht endlich, aber das zeigt nichts: Auch $\\N$ ist nicht endlich und trotzdem abzählbar."
+            },
+            {
+              "md": "Dass es eine injektive Abbildung $\\N \\to [a, b]$ gibt",
+              "warum": "Solche Abbildungen gibt es, etwa $n \\mapsto a + \\tfrac{b - a}{n}$. Ausgeschlossen werden muss, dass eine Liste alle Punkte trifft."
+            }
+          ],
+          "zeile": "Nach Satz 5.8 ist $[a, b]$ genau dann höchstens abzählbar, wenn es eine Surjektion $\\N_0 \\to [a, b]$ gibt, gleichwertig eine von $\\N$ aus (um eins verschoben). Angenommen, $\\varphi\\colon \\N \\to [a, b]$ ist surjektiv; setze $x_n := \\varphi(n)$.",
+          "grund": "Gibt es keine solche Surjektion, ist $[a, b]$ weder endlich noch abzählbar.",
+          "stuetzt": [
+            "s-surjektiv-abzaehlbar",
+            "def-abzaehlbar"
+          ]
+        },
+        {
+          "frage": "In welche Teile zerlegst du $[a, b]$?",
+          "wahl": [
+            {
+              "md": "In drei gleich lange abgeschlossene Drittel",
+              "richtig": true
+            },
+            {
+              "md": "In zwei gleich lange abgeschlossene Hälften",
+              "warum": "Liegt $x_1$ genau im Mittelpunkt, enthalten beide abgeschlossenen Hälften $x_1$; dann bleibt keine Hälfte ohne $x_1$."
+            },
+            {
+              "md": "In drei gleich lange offene Drittel",
+              "warum": "Die Teilungspunkte gehören dann zu keinem Drittel, und geschachtelte offene Intervalle können leeren Schnitt haben: $\\bigcap_n (0, \\tfrac1n) = \\emptyset$."
+            }
+          ],
+          "zeile": "Teile $[a, b]$ in die abgeschlossenen Drittel $[a, a_1]$, $[a_1, a_2]$, $[a_2, b]$ mit $a_1 = a + \\tfrac{b - a}{3}$ und $a_2 = a + \\tfrac{2(b - a)}{3}$.",
+          "grund": "Benachbarte Drittel treffen sich nur in einem Randpunkt, das erste und das dritte gar nicht.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Warum gibt es ein Drittel ohne $x_1$?",
+          "wahl": [
+            {
+              "md": "$x_1$ liegt in höchstens zwei der drei Drittel",
+              "richtig": true
+            },
+            {
+              "md": "$x_1$ liegt in genau einem der drei Drittel",
+              "warum": "Ein Teilungspunkt wie $a_1$ liegt in zwei Dritteln. Das Argument muss auch diesen Fall abdecken."
+            },
+            {
+              "md": "Die drei Drittel sind paarweise disjunkt",
+              "warum": "Abgeschlossene Drittel teilen ihre Randpunkte, sie sind nicht disjunkt. Es reicht aber, dass kein Punkt in allen dreien liegt."
+            }
+          ],
+          "zeile": "Ein Punkt liegt in höchstens zwei der Drittel. Wähle $I_1$ als ein Drittel mit $x_1 \\notin I_1$.",
+          "grund": "Kein Punkt liegt zugleich im ersten und im dritten Drittel.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Wie geht die Konstruktion weiter?",
+          "wahl": [
+            {
+              "md": "$I_{n+1}$ ist ein abgeschlossenes Drittel von $I_n$ mit $x_{n+1} \\notin I_{n+1}$",
+              "richtig": true
+            },
+            {
+              "md": "$I_{n+1}$ ist ein abgeschlossenes Drittel von $[a, b]$ mit $x_{n+1} \\notin I_{n+1}$",
+              "warum": "Dann sind die Intervalle nicht geschachtelt, $I_{n+1} \\not\\subset I_n$ ist möglich, und das Prinzip der Intervallschachtelung greift nicht."
+            },
+            {
+              "md": "$I_{n+1}$ ist ein abgeschlossenes Drittel von $I_n$ mit $x_n \\notin I_{n+1}$",
+              "warum": "Das weicht wieder dem schon gemiedenen Punkt aus. Der neue Listenpunkt $x_{n+1}$ kann in $I_{n+1}$ liegen und im Durchschnitt landen."
+            }
+          ],
+          "zeile": "Ist $I_n$ gewählt, teile es ebenso in drei abgeschlossene Drittel und wähle eines, $I_{n+1}$, mit $x_{n+1} \\notin I_{n+1}$. So entstehen abgeschlossene Intervalle $I_1 \\supset I_2 \\supset \\dots$ mit $x_n \\notin I_n$ für alle $n$.",
+          "grund": "Derselbe Schritt wie für $x_1$, angewandt auf $I_n$; die Intervalle sind rekursiv definiert.",
+          "stuetzt": [
+            "def-intervallschachtelung"
+          ]
+        },
+        {
+          "frage": "Was liefert die Schachtelung?",
+          "wahl": [
+            {
+              "md": "Einen Punkt $x$, der in allen $I_n$ liegt",
+              "richtig": true
+            },
+            {
+              "md": "Einen gemeinsamen Punkt, aber nur bei rationalen Rändern",
+              "warum": "Die Ränder spielen keine Rolle: In $\\R$ haben geschachtelte abgeschlossene Intervalle stets einen gemeinsamen Punkt. Für $b = \\sqrt2$ sind die Ränder der Drittel nicht einmal rational."
+            },
+            {
+              "md": "Einen leeren Durchschnitt aller $I_n$",
+              "warum": "Für geschachtelte abgeschlossene Intervalle in $\\R$ ist der Durchschnitt nicht leer; das ist die Vollständigkeit."
+            }
+          ],
+          "zeile": "Nach Blatt 2.4 gibt es ein $x \\in \\bigcap_{n \\in \\N} I_n \\subset [a, b]$.",
+          "grund": "Prinzip der Intervallschachtelung, eine Folge der Vollständigkeit von $\\R$.",
+          "stuetzt": [
+            "b2-4"
+          ]
+        },
+        {
+          "frage": "Warum ist $\\varphi$ dann nicht surjektiv?",
+          "wahl": [
+            {
+              "md": "$x \\in I_n$, aber $x_n \\notin I_n$, also $x \\ne x_n$ für jedes $n$",
+              "richtig": true
+            },
+            {
+              "md": "$x$ ist irrational, die Liste enthält aber nur Brüche",
+              "warum": "Über die Liste ist nichts vorausgesetzt, sie darf irrationale Zahlen enthalten. Der Widerspruch kommt aus $x_n \\notin I_n$, nicht aus der Art der Zahl."
+            },
+            {
+              "md": "$x$ liegt im mittleren Drittel jedes $I_n$",
+              "warum": "Welches Drittel gewählt wird, hängt von $x_{n+1}$ ab; $x$ muss nicht in der Mitte liegen. Es reicht $x \\in I_n$ und $x_n \\notin I_n$."
+            }
+          ],
+          "zeile": "Für jedes $n$ ist $x \\in I_n$ und $x_n \\notin I_n$, also $x \\ne x_n = \\varphi(n)$. Damit liegt $x \\in [a, b]$ nicht im Bild von $\\varphi$, ein Widerspruch. Also ist $[a, b]$ überabzählbar, und nach Korollar 5.9 auch $\\R \\supset [a, b]$.",
+          "grund": "Ein Punkt in $I_n$ kann nicht der aus $I_n$ ausgeschlossene Listenpunkt sein.",
+          "stuetzt": [
+            "s-surjektiv-abzaehlbar"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Angenommen ist eine Surjektion $\\N \\to [a, b]$, begründet mit Satz 5.8.",
+          "Die Drittel sind abgeschlossen, und es ist begründet, dass $x_n$ in höchstens zwei von ihnen liegt.",
+          "$I_{n+1} \\subset I_n$ mit $x_{n+1} \\notin I_{n+1}$ ist rekursiv gewählt.",
+          "Der gemeinsame Punkt kommt aus der Intervallschachtelung (Blatt 2.4).",
+          "Der Schluss $x \\ne x_n$ für alle $n$ und die Folgerung für $\\R$ stehen da."
+        ]
+      }
+    },
+    {
+      "id": "ve1",
+      "type": "anim",
+      "md": "**Ein zweiter Beweis:** Cantors Diagonalargument. Statt Intervalle zu schachteln, ändert man in einer angeblichen Liste aller Zahlen aus $(0, 1)$ die $k$-te Nachkommastelle der $k$-ten Zahl.",
+      "widget": "derivation",
+      "params": {
+        "start": 0,
+        "lines": [
+          {
+            "tex": "x_1 = 0{,}\\mathbf{d_{11}}\\, d_{12}\\, d_{13} \\dots",
+            "why": "Angenommen, alle Zahlen stehen in einer Liste."
+          },
+          {
+            "tex": "x_2 = 0{,}d_{21}\\, \\mathbf{d_{22}}\\, d_{23} \\dots",
+            "why": "Jede hat eine Dezimaldarstellung."
+          },
+          {
+            "tex": "y = 0{,}e_1 e_2 e_3 \\dots,\\ \\ e_k \\ne d_{kk}",
+            "why": "Etwa $e_k = 5$, außer wenn $d_{kk} = 5$, dann $e_k = 4$."
+          },
+          {
+            "tex": "y \\ne x_k \\text{ für jedes } k",
+            "why": "$y$ weicht von $x_k$ an der $k$-ten Stelle ab: Die Liste war unvollständig."
+          }
+        ]
+      },
+      "int": [
+        "k"
+      ],
+      "timeline": [
+        {
+          "caption": "Liste.",
+          "to": {
+            "k": 1
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Diagonale.",
+          "to": {
+            "k": 2
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Ändern.",
+          "to": {
+            "k": 3
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Fehlt.",
+          "to": {
+            "k": 4
+          },
+          "dur": 900
+        }
+      ],
+      "teil": "beweis"
+    },
+    {
+      "id": "scheinbeweis",
+      "type": "spot",
+      "label": "Fehler finden",
+      "md": "Ein Scheinbeweis, dass das Intervall $(0, 1)$ abzählbar ist. **Welcher Schritt ist falsch?**",
+      "lines": [
+        {
+          "md": "Jede Zahl $x \\in (0, 1)$ hat eine Dezimaldarstellung $x = 0{,}d_1 d_2 d_3 \\dots$",
+          "why": "Stimmt. Bei Zahlen mit zwei Darstellungen wie $0{,}1\\overline{9} = 0{,}2$ wählt man eine feste."
+        },
+        {
+          "md": "Ordne $x$ die natürliche Zahl zu, deren Ziffern $d_1 d_2 d_3 \\dots$ sind.",
+          "why": "Eine natürliche Zahl hat nur endlich viele Ziffern. Für $x = \\tfrac13 = 0{,}333\\dots$ entsteht gar keine natürliche Zahl."
+        },
+        {
+          "md": "Verschiedene Zahlen haben verschiedene Ziffernfolgen, also ist die Zuordnung injektiv.",
+          "why": "Für sich genommen richtig, wenn jede Zahl eine feste Darstellung hat."
+        },
+        {
+          "md": "Eine injektive Abbildung nach $\\N$ zeigt, dass $(0, 1)$ abzählbar ist.",
+          "why": "Das Prinzip stimmt. Es scheitert nur daran, dass die Abbildung aus Schritt 2 nicht nach $\\N$ geht."
+        }
+      ],
+      "answer": 1,
+      "explain": "Unendliche Ziffernfolgen sind keine natürlichen Zahlen. Cantors Diagonalargument zeigt, dass $(0, 1)$ wirklich überabzählbar ist: Jede Liste lässt mindestens eine Zahl aus.",
+      "teil": "beweis"
+    },
+    {
+      "id": "diagonale",
+      "type": "widget",
+      "label": "Diagonalargument führen",
+      "md": "Angenommen, die Zeilen $x_1, x_2, \\dots$ wären **alle** unendlichen 0-1-Folgen. **Baue mit »Weiter« eine Folge, die in keiner Zeile vorkommt**, mindestens bis Stelle $8$.",
+      "widget": "cantor",
+      "params": {
+        "mode": "diagonal",
+        "k": 0
+      },
+      "goal": {
+        "when": "k >= 8",
+        "message": "Geh weiter, bis alle acht Zeilen abgearbeitet sind.",
+        "solve": {
+          "k": 8
+        }
+      },
+      "explain": "Die neue Folge unterscheidet sich von $x_n$ an der Stelle $n$, also von jeder Zeile. Keine Liste enthält alle 0-1-Folgen. Liest man eine 0-1-Folge als Dezimalbruch $0{,}d_1 d_2 d_3 \\dots$ mit den Ziffern $0$ und $1$, erhält man eine injektive Abbildung (ohne die Ziffer $9$ gibt es keine doppelte Darstellung). Ihr Bild liegt in $[0, \\tfrac19] \\subset [0, 1]$, denn $0{,}111\\ldots = \\tfrac19$; also ist auch $[0, 1]$ überabzählbar (Korollar 5.9).",
+      "teil": "typen"
+    },
+    {
+      "id": "ana1-t-cantor",
+      "type": "gang",
+      "teil": "typen",
+      "label": "Diagonalargument führen",
+      "titel": "Die Potenzmenge ist mächtiger",
+      "md": "Für eine nichtleere Menge $L$ ist $\\mathcal P(L)$ mächtiger als $L$ (Bemerkung 5.15, im Skript als Übung). Insbesondere ist $\\mathcal P(\\N)$ überabzählbar.",
+      "haben": [
+        "$L \\ne \\emptyset$",
+        "$\\mathcal P(L)$ ist die Menge aller Teilmengen von $L$"
+      ],
+      "wollen": {
+        "md": "Es gibt eine Surjektion $\\mathcal P(L) \\to L$, aber keine Surjektion $L \\to \\mathcal P(L)$; insbesondere ist $\\mathcal P(\\N)$ überabzählbar."
+      },
+      "zuege": [
+        {
+          "frage": "Wie bekommst du eine Surjektion $\\mathcal P(L) \\to L$?",
+          "wahl": [
+            {
+              "md": "$\\set{x} \\mapsto x$, alle übrigen Teilmengen auf ein festes $x_0 \\in L$",
+              "richtig": true
+            },
+            {
+              "md": "Jede Teilmenge $A$ auf irgendein Element von $A$",
+              "warum": "Die leere Menge $\\emptyset \\in \\mathcal P(L)$ hat kein Element; für sie ist kein Wert festgelegt."
+            },
+            {
+              "md": "$\\set{x} \\mapsto x$, die übrigen Teilmengen ohne Bild",
+              "warum": "Eine Abbildung braucht für jede Teilmenge einen Wert, auch für $\\emptyset$ und für Mengen mit mehreren Elementen."
+            }
+          ],
+          "zeile": "Wähle $x_0 \\in L$ und setze $g(\\set{x}) := x$ für $x \\in L$ und $g(A) := x_0$ für alle anderen $A \\subset L$. Dann ist $g\\colon \\mathcal P(L) \\to L$ surjektiv.",
+          "grund": "Jedes $x \\in L$ ist das Bild von $\\set{x}$; ein $x_0$ gibt es wegen $L \\ne \\emptyset$.",
+          "stuetzt": [
+            "def-surjektiv"
+          ]
+        },
+        {
+          "frage": "Sei $f\\colon L \\to \\mathcal P(L)$ beliebig. Welche Teilmenge soll kein Urbild haben?",
+          "wahl": [
+            {
+              "md": "$A := \\set{x \\in L : x \\notin f(x)}$",
+              "richtig": true
+            },
+            {
+              "md": "$A := \\set{x \\in L : x \\in f(x)}$",
+              "warum": "Für $L = \\set{1, 2}$ und $f(1) = f(2) = \\set{1}$ ist $A = \\set{1} = f(1)$; diese Menge hat ein Urbild."
+            },
+            {
+              "md": "$A := L \\setminus f(x_0)$ für ein festes $x_0$",
+              "warum": "Diese Menge weicht nur von $f(x_0)$ ab. Für $L = \\set{1, 2}$, $f(1) = \\set{1}$, $f(2) = \\set{2}$ und $x_0 = 1$ ist $A = \\set{2} = f(2)$."
+            }
+          ],
+          "zeile": "Sei $f\\colon L \\to \\mathcal P(L)$ eine Abbildung und $A := \\set{x \\in L : x \\notin f(x)} \\subset L$.",
+          "grund": "$A$ unterscheidet sich von jedem $f(x)$ an der Stelle $x$; das ist die Diagonale.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Angenommen, $f(a) = A$. Was musst du über $a$ prüfen?",
+          "wahl": [
+            {
+              "md": "Beide Fälle, $a \\in A$ und $a \\notin A$",
+              "richtig": true
+            },
+            {
+              "md": "Nur den Fall $a \\in A$",
+              "warum": "Aus $a \\in A$ folgt $a \\notin f(a) = A$, ein Widerspruch. Dann bliebe aber $a \\notin A$ möglich; erst wenn auch dieser Fall scheitert, gibt es kein Urbild."
+            },
+            {
+              "md": "Nur, ob die Menge $A$ leer ist",
+              "warum": "$A$ darf leer sein, etwa wenn $x \\in f(x)$ für alle $x$ gilt. Auch dann führt die Fallunterscheidung zum Widerspruch, nicht die Leere."
+            }
+          ],
+          "zeile": "Angenommen, es gibt $a \\in L$ mit $f(a) = A$.",
+          "grund": "Für $a$ gilt entweder $a \\in A$ oder $a \\notin A$; beide Möglichkeiten sind zu prüfen.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Was ergibt die Fallunterscheidung?",
+          "wahl": [
+            {
+              "md": "$a \\in A \\iff a \\notin f(a) \\iff a \\notin A$, ein Widerspruch",
+              "richtig": true
+            },
+            {
+              "md": "$a \\in A \\iff a \\in f(a)$, also kein Widerspruch",
+              "warum": "Das verwechselt die Definition: $a \\in A$ heißt $a \\notin f(a)$. Mit $f(a) = A$ wird daraus $a \\notin A$."
+            },
+            {
+              "md": "$a \\notin A$, also $A \\ne f(a)$ nur für dieses eine $a$",
+              "warum": "$a$ war ein beliebiges Urbild von $A$. Der Widerspruch trifft jedes mögliche Urbild, also hat $A$ keines."
+            }
+          ],
+          "zeile": "Nach Definition von $A$ gilt $a \\in A \\iff a \\notin f(a) = A$. Beide Fälle sind unmöglich, also hat $A$ kein Urbild, und $f$ ist nicht surjektiv. Mit $g$ aus dem ersten Zug ist $\\mathcal P(L)$ mächtiger als $L$.",
+          "grund": "Eine Aussage kann nicht zu ihrer eigenen Verneinung äquivalent sein.",
+          "stuetzt": [
+            "def-surjektiv"
+          ]
+        },
+        {
+          "frage": "Warum ist $\\mathcal P(\\N)$ überabzählbar?",
+          "wahl": [
+            {
+              "md": "Keine Abbildung $\\N \\to \\mathcal P(\\N)$ ist surjektiv, und $\\mathcal P(\\N)$ ist nicht endlich",
+              "richtig": true
+            },
+            {
+              "md": "$\\mathcal P(\\N)$ enthält $\\N$ als Teilmenge, und $\\N$ ist unendlich",
+              "warum": "$\\N$ ist ein Element von $\\mathcal P(\\N)$, keine Teilmenge. Und eine unendliche Teilmenge zeigt nur »nicht endlich«, nicht »überabzählbar«."
+            },
+            {
+              "md": "$\\mathcal P(\\N)$ ist unendlich, und unendliche Mengen sind überabzählbar",
+              "warum": "Unendlich heißt nicht überabzählbar: $\\N$ selbst ist unendlich und abzählbar, ebenso die Menge der endlichen Teilmengen von $\\N$. Gebraucht wird das Argument mit $A$."
+            }
+          ],
+          "zeile": "Mit $L = \\N$: Keine Abbildung $\\N \\to \\mathcal P(\\N)$ ist surjektiv, also gibt es keine Abzählung. Weil $\\mathcal P(\\N)$ die unendlich vielen Mengen $\\set{n}$ enthält, ist es auch nicht endlich. Also ist $\\mathcal P(\\N)$ überabzählbar.",
+          "grund": "Überabzählbar heißt weder endlich noch abzählbar (Definition 5.3).",
+          "stuetzt": [
+            "def-abzaehlbar"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Surjektion $\\mathcal P(L) \\to L$ ist angegeben und benutzt $L \\ne \\emptyset$.",
+          "$A = \\set{x \\in L : x \\notin f(x)}$ ist für ein beliebiges $f$ definiert.",
+          "Beide Fälle $a \\in A$ und $a \\notin A$ führen zum Widerspruch.",
+          "Für $\\mathcal P(\\N)$ ist »nicht endlich« eigens begründet."
+        ]
+      }
+    },
+    {
+      "id": "ana1-t-r-ohne-q",
+      "type": "gang",
+      "teil": "typen",
+      "label": "Überabzählbarkeit zeigen",
+      "titel": "Zwei Listen verschränken",
+      "md": "Zeige ohne Satz 5.11, also ohne Auswahlaxiom: $\\R \\setminus \\Q$ ist überabzählbar. Das Skript empfiehlt diesen Weg zu Korollar 5.14 als Übung.",
+      "haben": [
+        "$\\R$ ist überabzählbar (Satz 5.13)",
+        "$\\Q$ ist abzählbar (Korollar 5.10)",
+        "$\\sqrt2$ existiert und ist irrational (Satz 4.4, Lemma 4.3)",
+        "Satz 5.8"
+      ],
+      "wollen": {
+        "md": "$\\R \\setminus \\Q$ ist überabzählbar."
+      },
+      "zuege": [
+        {
+          "frage": "Was nimmst du für den Widerspruch an?",
+          "wahl": [
+            {
+              "md": "$\\R \\setminus \\Q$ sei höchstens abzählbar",
+              "richtig": true
+            },
+            {
+              "md": "$\\R \\setminus \\Q$ sei abzählbar, der endliche Fall entfällt",
+              "warum": "Dann bliebe offen, ob $\\R \\setminus \\Q$ endlich ist. »Überabzählbar« schließt beides aus, also muss die Annahme beides umfassen."
+            },
+            {
+              "md": "$\\R \\setminus \\Q$ sei endlich, das genügt als Gegenteil",
+              "warum": "Nicht endlich zu sein reicht nicht, auch abzählbare Mengen sind nicht endlich. Auszuschließen ist »höchstens abzählbar«."
+            }
+          ],
+          "zeile": "Angenommen, $\\R \\setminus \\Q$ ist höchstens abzählbar.",
+          "grund": "Überabzählbar heißt weder endlich noch abzählbar; das Gegenteil ist »höchstens abzählbar«.",
+          "stuetzt": [
+            "def-abzaehlbar"
+          ]
+        },
+        {
+          "frage": "Welche Abbildungen liefert Satz 5.8?",
+          "wahl": [
+            {
+              "md": "Surjektionen $g\\colon \\N_0 \\to \\R \\setminus \\Q$ und $h\\colon \\N_0 \\to \\Q$, da beide Mengen nicht leer sind",
+              "richtig": true
+            },
+            {
+              "md": "Bijektionen $g\\colon \\N_0 \\to \\R \\setminus \\Q$ und $h\\colon \\N_0 \\to \\Q$, da beide höchstens abzählbar sind",
+              "warum": "Ist $\\R \\setminus \\Q$ endlich, gibt es keine Bijektion von $\\N_0$. Satz 5.8 gibt in jedem Fall eine Surjektion."
+            },
+            {
+              "md": "Surjektionen $g$ und $h$, ohne dass die Mengen nicht leer sein müssen",
+              "warum": "Satz 5.8 setzt $M \\ne \\emptyset$ voraus, denn es gibt keine Abbildung $\\N_0 \\to \\emptyset$. Für $\\R \\setminus \\Q$ sichert das erst $\\sqrt2$."
+            }
+          ],
+          "zeile": "$\\R \\setminus \\Q$ ist nicht leer, denn $\\sqrt2$ existiert (Satz 4.4) und ist irrational (Lemma 4.3). Nach Satz 5.8 gibt es eine Surjektion $g\\colon \\N_0 \\to \\R \\setminus \\Q$, und weil $\\Q$ abzählbar ist, ebenso eine Surjektion $h\\colon \\N_0 \\to \\Q$.",
+          "grund": "Satz 5.8, Richtung »⇒«, für zwei nichtleere, höchstens abzählbare Mengen.",
+          "stuetzt": [
+            "s-surjektiv-abzaehlbar",
+            "s-q-abzaehlbar",
+            "s-wurzel",
+            "s-irrational"
+          ]
+        },
+        {
+          "frage": "Wie setzt du $g$ und $h$ zu einer Abbildung $f\\colon \\N_0 \\to \\R$ zusammen?",
+          "wahl": [
+            {
+              "md": "$f(2k) := h(k)$ und $f(2k + 1) := g(k)$",
+              "richtig": true
+            },
+            {
+              "md": "$f(n) := h(n)$ für gerades $n$, $g(n)$ für ungerades $n$",
+              "warum": "Dann kommen nur $h(0), h(2), h(4), \\dots$ und $g(1), g(3), \\dots$ vor. Werte wie $h(1)$ oder $g(0)$ können fehlen."
+            },
+            {
+              "md": "$f(n) := h(n) + g(n)$ für alle $n \\in \\N_0$",
+              "warum": "Die Summen haben mit den beiden Listen wenig zu tun; ob etwa $0$ oder $\\sqrt2$ getroffen wird, ist offen. Gebraucht werden die Werte von $h$ und $g$ selbst."
+            }
+          ],
+          "zeile": "Setze $f(2k) := h(k)$ und $f(2k + 1) := g(k)$ für $k \\in \\N_0$.",
+          "grund": "Jedes $n \\in \\N_0$ ist genau eine der Zahlen $2k$ oder $2k + 1$; die geraden Plätze gehen an $h$, die ungeraden an $g$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Woraus folgt der Widerspruch?",
+          "wahl": [
+            {
+              "md": "$f$ ist surjektiv auf $\\R$, also wäre $\\R$ höchstens abzählbar",
+              "richtig": true
+            },
+            {
+              "md": "$f$ ist injektiv, also wäre $\\R$ abzählbar",
+              "warum": "Über Injektivität weiß man nichts, $g$ und $h$ sind nur surjektiv. Man braucht sie auch nicht: Satz 5.8 kommt mit einer Surjektion aus."
+            },
+            {
+              "md": "$f$ trifft alle Brüche, also wäre $\\Q$ überabzählbar",
+              "warum": "Dass $f$ alle Brüche trifft, ist kein Widerspruch, $\\Q$ ist abzählbar. Entscheidend ist, dass $f$ jede reelle Zahl trifft."
+            }
+          ],
+          "zeile": "Jede reelle Zahl ist rational oder irrational, wird also von $h$ oder von $g$ und damit von $f$ getroffen: $f\\colon \\N_0 \\to \\R$ ist surjektiv. Nach Satz 5.8 wäre $\\R$ höchstens abzählbar, im Widerspruch zu Satz 5.13. Also ist $\\R \\setminus \\Q$ überabzählbar.",
+          "grund": "$\\R = \\Q \\cup (\\R \\setminus \\Q)$; Satz 5.8 für die nichtleere Menge $\\R$.",
+          "stuetzt": [
+            "s-surjektiv-abzaehlbar",
+            "s-ueberabzaehlbar"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Annahme lautet »höchstens abzählbar«, nicht nur »abzählbar«.",
+          "$\\R \\setminus \\Q \\ne \\emptyset$ ist mit $\\sqrt2$ begründet, bevor Satz 5.8 benutzt wird.",
+          "$f(2k) = h(k)$ und $f(2k + 1) = g(k)$ verschränken beide Listen vollständig.",
+          "Der Widerspruch läuft über Satz 5.8 und Satz 5.13, ohne Satz 5.11."
+        ]
+      }
+    },
+    {
+      "id": "beweis",
+      "type": "choice",
+      "label": "Drittel wählen",
+      "md": "Im Beweis, dass $[0, 1]$ überabzählbar ist: Wie wählt man $I_n$?",
+      "options": [
+        {
+          "md": "als abgeschlossenes Drittel von $I_{n-1}$, das $x_n$ nicht enthält",
+          "correct": true
+        },
+        {
+          "md": "als Drittel von $I_{n-1}$, das $x_n$ enthält",
+          "why": "Dann kann $x_n$ im Durchschnitt landen; ausweichen muss man dem Listenpunkt, nicht ihn einschließen."
+        },
+        {
+          "md": "als offenes Intervall um $x_n$",
+          "why": "Das schließt $x_n$ ein statt aus, und offene Intervalle können einen leeren Durchschnitt haben."
+        },
+        {
+          "md": "als $[0, \\tfrac1n]$",
+          "why": "Diese Intervalle hängen nicht von der Liste ab; ihr Durchschnitt $\\set{0}$ kann selbst in der Liste stehen."
+        },
+        {
+          "md": "als Hälfte von $I_{n-1}$ mit dem größeren Element",
+          "why": "Bei Hälften kann $x_n$ genau im Mittelpunkt liegen und in beiden abgeschlossenen Hälften stecken."
+        }
+      ],
+      "explain": "Teile $[0, 1]$ in drei gleich lange abgeschlossene Teile. Mindestens eines enthält $x_1$ nicht, nenne es $I_1$. Teile $I_1$ wieder in drei Teile und wähle eines, $I_2$, das $x_2$ nicht enthält. Und so weiter.\n\nDie $I_n$ sind geschachtelt und abgeschlossen. Nach dem Prinzip der Intervallschachtelung gibt es ein $x$, das in allen $I_n$ liegt. Dieses $x$ ist von jedem $x_n$ verschieden, denn $x_n \\notin I_n$, aber $x \\in I_n$.\n\nAlso fehlt $x$ in der Aufzählung: Widerspruch. Hier wird die Vollständigkeit von $\\R$ entscheidend benutzt.",
+      "teil": "typen"
+    },
+    {
+      "type": "truefalse",
+      "md": "Die Menge aller Teilmengen von $\\mathbb{N}$ ist abzählbar.",
+      "answer": false,
+      "explain": "Nach Cantor ist $\\mathcal P(\\N)$ mächtiger als $\\N$, also überabzählbar; geführt im Beweis »Die Potenzmenge ist mächtiger«. Sie ist sogar gleichmächtig zu $\\R$ (Bemerkung 5.15).",
+      "label": "Mächtigkeit beurteilen",
+      "id": "v2",
+      "teil": "typen"
+    },
+    {
+      "type": "truefalse",
+      "md": "Die stetigen Funktionen $\\mathbb{R} \\to \\mathbb{R}$ sind gleichmächtig zu $\\mathbb{R}$.",
+      "answer": true,
+      "explain": "Mindestens so viele wie $\\R$: Die konstanten Funktionen sind schon gleichmächtig zu $\\R$. Höchstens so viele: Eine stetige Funktion ist durch ihre Werte auf der abzählbaren dichten Menge $\\Q$ bestimmt, und die Abbildungen $\\Q \\to \\R$ sind gleichmächtig zu $\\R^{\\N}$, also zu $\\R$.",
+      "id": "v4",
+      "teil": "typen"
+    },
+    {
+      "type": "gen",
+      "gen": "ana-abzaehlbar",
+      "level": 4,
+      "id": "x41",
+      "teil": "typen"
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "teil": "typen",
+      "md": "Das Wichtigste:",
+      "points": [
+        "Gegen jede Liste $x_1, x_2, \\dots$ aus $[a, b]$: abgeschlossene Drittel $I_n$ ohne $x_n$ schachteln; ihr gemeinsamer Punkt fehlt in der Liste.",
+        "$[a, b]$ mit $a < b$ und damit $\\R$ sind überabzählbar.",
+        "$\\R \\setminus \\Q$ ist überabzählbar: Listen für $\\Q$ und $\\R \\setminus \\Q$ ergäben verschränkt eine Liste für $\\R$.",
+        "Cantor: $\\set{x \\in L : x \\notin f(x)}$ hat kein Urbild, also ist $\\mathcal P(L)$ mächtiger als $L$.",
+        "$\\Q$ liegt dicht in $\\R$ und ist doch nur abzählbar: Fast alle reellen Zahlen sind irrational."
+      ]
+    }
+  ]
+}

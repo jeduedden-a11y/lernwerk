@@ -2,7 +2,7 @@
   "id": "ana1-hospital",
   "title": "Die Regeln von L'Hospital",
   "subtitle": "Ein starkes Werkzeug mit klaren Voraussetzungen",
-  "source": "Lehrbuchstandard Analysis I, ergänzend zum Skript Jarohs",
+  "source": "Skript Jarohs, Kapitel 13 (Satz 13.21 bis Beispiel 13.24)",
   "vault": [
     {
       "path": "02 Wiki/Mathematik/11 Analysis I/Mittelwertsatz.md",
@@ -13,87 +13,121 @@
       "title": "Ableitung"
     }
   ],
+  "teile": {
+    "film": "Verhältnis der Steigungen",
+    "begriff": "Unbestimmte Ausdrücke",
+    "satz": "L'Hospital und der 2. Mittelwertsatz",
+    "beweis": "Vom Quotienten der Ableitungen zum Quotienten der Funktionen",
+    "typen": "Grenzwerte mit L'Hospital"
+  },
   "steps": [
     {
       "id": "film",
       "type": "anim",
-      "md": "Bei $\\tfrac00$ entscheidet das Verhältnis der Geschwindigkeiten, mit denen Zähler und Nenner verschwinden. Das ist die Idee hinter L'Hospital.",
-      "widget": "derivation",
+      "teil": "film",
+      "md": "$f(x) = e^x - 1$ und $g(x) = \\sin(2x)$ mit ihren Tangenten in $0$. Beide verschwinden in $0$. Was macht der Quotient $\\tfrac{f(x)}{g(x)}$, wenn $x$ gegen $0$ läuft?",
+      "widget": "plot",
       "params": {
-        "start": 0,
-        "lines": [
+        "x": [
+          -0.8,
+          0.8
+        ],
+        "y": [
+          -1.2,
+          1.2
+        ],
+        "vars": [
           {
-            "tex": "\\lim_{x \\to 0}\\frac{1 - \\cos x}{x^2}",
-            "why": "Form $\\tfrac00$."
-          },
-          {
-            "tex": "= \\lim_{x \\to 0}\\frac{\\sin x}{2x}",
-            "why": "L'Hospital: Zähler und Nenner getrennt ableiten. Wieder $\\tfrac00$."
-          },
-          {
-            "tex": "= \\lim_{x \\to 0}\\frac{\\cos x}{2} = \\frac12",
-            "why": "Noch einmal: Jetzt ist der Grenzwert klar."
-          },
-          {
-            "tex": "1 - \\cos x = \\tfrac{x^2}{2} - \\tfrac{x^4}{24} + \\dots",
-            "why": "Gegenprobe mit der Reihe: $\\tfrac{1 - \\cos x}{x^2} = \\tfrac12 - \\tfrac{x^2}{24} + \\dots \\to \\tfrac12$."
-          },
-          {
-            "tex": "\\frac{f(x)}{g(x)} = \\frac{f(x) - f(0)}{g(x) - g(0)} = \\frac{f'(\\xi)}{g'(\\xi)}",
-            "why": "Warum es klappt: verallgemeinerter Mittelwertsatz von Cauchy."
+            "name": "x0",
+            "min": 0.01,
+            "max": 0.8,
+            "value": 0.7,
+            "hidden": true
           }
-        ]
+        ],
+        "functions": [
+          {
+            "expr": "exp(x) - 1",
+            "name": "f",
+            "label": "f",
+            "labelAt": 0.55
+          },
+          {
+            "expr": "sin(2*x)",
+            "name": "g",
+            "label": "g",
+            "labelAt": -0.75,
+            "color": "teal"
+          }
+        ],
+        "tangents": [
+          {
+            "f": "f",
+            "at": 0,
+            "color": "orange",
+            "length": 0.8,
+            "slopeName": "m1",
+            "dashed": true
+          },
+          {
+            "f": "g",
+            "at": 0,
+            "color": "green",
+            "length": 0.8,
+            "slopeName": "m2",
+            "dashed": true
+          }
+        ],
+        "points": [
+          {
+            "x": "x0",
+            "on": "f",
+            "label": "f(x₀)"
+          },
+          {
+            "x": "x0",
+            "on": "g",
+            "color": "teal",
+            "label": "g(x₀)"
+          }
+        ],
+        "readout": "$x_0 = {x0|2}$: Quotient der Werte {(exp(x0) - 1)/sin(2*x0)|3}, Quotient der Ableitungen {exp(x0)/(2*cos(2*x0))|3}"
       },
-      "int": [
-        "k"
-      ],
       "timeline": [
         {
-          "caption": "Ein unbestimmter Ausdruck.",
-          "to": {
-            "k": 1
-          },
-          "dur": 900
+          "caption": "Beide Graphen gehen durch den Ursprung, $f(0) = g(0) = 0$. In $0$ ist der Quotient vom Typ $\\tfrac00$, Einsetzen hilft nicht."
         },
         {
-          "caption": "Ableiten.",
+          "caption": "Nahe $0$ sehen beide Graphen fast aus wie ihre Tangenten mit den Steigungen $1$ und $2$. Also ist $\\tfrac{f(x)}{g(x)} \\approx \\tfrac{1 \\cdot x}{2 \\cdot x} = \\tfrac12$.",
           "to": {
-            "k": 2
+            "x0": 0.3
           },
-          "dur": 900
+          "dur": 2000
         },
         {
-          "caption": "Noch einmal.",
+          "caption": "Je näher $x_0$ an $0$ rückt, desto genauer folgt der Quotient der Werte dem Quotienten der Ableitungen. Beide streben gegen $\\tfrac12$.",
           "to": {
-            "k": 3
+            "x0": 0.02
           },
-          "dur": 900
+          "dur": 2600,
+          "hold": 6500
         },
         {
-          "caption": "Probe mit der Reihe.",
-          "to": {
-            "k": 4
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Der Grund: ein Mittelwertsatz.",
-          "to": {
-            "k": 5
-          },
-          "dur": 900
+          "caption": "Ausblick: Der 2. Mittelwertsatz macht aus dem Bild einen Beweis. Zwischen $0$ und $x$ liegt ein $\\xi$ mit $\\tfrac{f(x)}{g(x)} = \\tfrac{f'(\\xi)}{g'(\\xi)}$."
         }
       ]
     },
     {
+      "id": "intuition",
       "type": "text",
-      "md": "> [!theorem] Regel von L'Hospital\n> Gehen $f$ und $g$ für $x \\to a$ beide gegen $0$ (oder beide gegen $\\pm\\infty$), ist $g' \\ne 0$ nahe $a$, und **existiert** $\\lim\\tfrac{f'(x)}{g'(x)} = L$, so gilt $\\lim\\tfrac{f(x)}{g(x)} = L$. Ebenso für $a = \\pm\\infty$.",
-      "id": "t1"
+      "teil": "begriff",
+      "md": "Gehen Zähler und Nenner beide gegen $0$, entscheidet, wer schneller verschwindet. Nahe $c$ ist $f(x) \\approx f'(c)(x - c)$ und $g(x) \\approx g'(c)(x - c)$; der Faktor $x - c$ kürzt sich, und es bleibt $\\tfrac{f'(c)}{g'(c)}$. Die Regel von L'Hospital macht daraus einen Satz, der auch dann trägt, wenn $f'(c)$ und $g'(c)$ selbst $0$ sind oder gar nicht existieren: Dann zählt der Grenzwert von $\\tfrac{f'}{g'}$."
     },
     {
+      "id": "definition",
       "type": "text",
-      "md": "> [!warning] Fallen\n> Erst prüfen, ob wirklich $\\tfrac00$ oder $\\tfrac\\infty\\infty$ vorliegt. Existiert $\\lim\\tfrac{f'}{g'}$ nicht, sagt die Regel **nichts**. Formen wie $0 \\cdot \\infty$, $\\infty - \\infty$, $1^\\infty$ erst in einen Bruch umwandeln. Oft ist die Reihenentwicklung schneller.",
-      "id": "t2"
+      "teil": "begriff",
+      "md": "> [!definition] Unbestimmter Ausdruck\n> Der Grenzwert $\\lim_{x \\to c} \\frac{f(x)}{g(x)}$ hat die **unbestimmte Form** $\\tfrac00$, wenn $f(x) \\to 0$ und $g(x) \\to 0$, und die Form $\\tfrac\\infty\\infty$, wenn $|f(x)| \\to \\infty$ und $|g(x)| \\to \\infty$ (auch für $c = \\pm\\infty$). Die Grenzwertsätze sagen dann nichts: Der Grenzwert kann jede Zahl sein, $\\pm\\infty$, oder fehlen.\n\n> [!beispiel] Beispiel\n> $\\frac{\\sin x}{x}$ für $x \\to 0$: Zähler und Nenner gehen gegen $0$, der Grenzwert ist $1$.\n\n> [!beispiel] Nichtbeispiel\n> $\\frac{x + 1}{x + 2}$ für $x \\to 0$: Einsetzen gibt $\\tfrac12$. Das ist kein unbestimmter Ausdruck, die Regel ist weder nötig noch anwendbar (sie gäbe fälschlich $\\tfrac11 = 1$).\n\n> [!tip] Andere unbestimmte Formen\n> - $0 \\cdot \\infty$: $f \\cdot g = \\frac{f}{1/g}$ schreiben, das gibt $\\tfrac00$ oder $\\tfrac\\infty\\infty$.\n> - $\\infty - \\infty$: auf einen Bruch bringen, etwa $\\frac1x - \\frac{1}{\\sin x} = \\frac{\\sin x - x}{x \\sin x}$.\n> - $1^\\infty$, $0^0$, $\\infty^0$: $f^g = e^{g \\ln f}$ schreiben und den Exponenten untersuchen; $\\exp$ ist stetig."
     },
     {
       "id": "notiz",
@@ -155,7 +189,8 @@
         "md": "Für $f(x) = x^2$ auf $[1, 3]$: An welcher Stelle $\\xi$ gilt $f'(\\xi) = \\tfrac{f(3) - f(1)}{3 - 1}$?",
         "answer": 2,
         "explain": "Mittlere Steigung $\\tfrac{9 - 1}{2} = 4 = 2\\xi$, also $\\xi = 2$."
-      }
+      },
+      "teil": "begriff"
     },
     {
       "id": "notiz2",
@@ -209,39 +244,548 @@
         "md": "$f(x) = |x|$ ist in $x_0 = 0$ stetig, aber nicht differenzierbar.",
         "answer": true,
         "explain": "Der Differenzenquotient $\\tfrac{|h|}{h}$ ist $1$ für $h > 0$ und $-1$ für $h < 0$, hat also keinen Grenzwert. Stetig ist $|x|$ überall."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 13.21 (Regeln von Bernoulli und L'Hospital)\n> Sei $-\\infty \\le a < b \\le \\infty$, $I = (a, b)$, $c \\in I$ und $f, g\\colon I \\to \\R$ stetig und auf $I \\setminus \\set{c}$ differenzierbar.\n> 1. Ist $f(c) = g(c) = 0$ und $g(x) \\ne 0$, $g'(x) \\ne 0$ für alle $x \\in I \\setminus \\set{c}$, so gilt\n>    $$\\lim_{x \\to c} \\frac{f(x)}{g(x)} = \\lim_{x \\to c} \\frac{f'(x)}{g'(x)},$$\n>    sobald der rechte Grenzwert in $\\R \\cup \\set{\\pm\\infty}$ existiert.\n> 2. Am rechten Rand: Gehen $f(x)$ und $g(x)$ für $x \\to b$ gegen $0$ und ist $g \\ne 0$, $g' \\ne 0$ auf $(c, b)$, so gilt dasselbe mit $b$ statt $c$. 3. Am linken Rand $a$ entsprechend mit $(a, c)$. Die Ränder dürfen $\\pm\\infty$ sein."
+    },
+    {
+      "id": "satz3",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Bemerkung 13.23 (Typ $\\tfrac\\infty\\infty$)\n> Die Regel gilt auch, wenn $|g(x)| \\to \\infty$ für $x \\to c$ (oder am Rand) und $g' \\ne 0$; an $f$ wird dann nichts weiter verlangt.\n\n> [!tip] Warum jede Voraussetzung nötig ist\n> - Der Grenzwert von $\\tfrac{f'}{g'}$ muss **existieren**: $\\frac{\\sin x + 2x}{\\cos x + 2x} \\to 1$ für $x \\to \\infty$, aber $\\frac{\\cos x + 2}{2 - \\sin x}$ hat keinen Grenzwert (Beispiel 13.24.5). Die Regel ist hinreichend, nicht notwendig.\n> - Es muss ein **unbestimmter Ausdruck** vorliegen: Bei $\\frac{x + 1}{x + 2}$ in $0$ gäbe die Regel $1$, richtig ist $\\tfrac12$.\n> - $g' \\ne 0$ nahe $c$ ist nötig, sonst ist $\\tfrac{f'}{g'}$ dort nicht einmal erklärt; im Beweis sichert es außerdem $g(x) \\ne g(y)$."
+    },
+    {
+      "id": "satz2",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Lemma 13.22 (2. Mittelwertsatz)\n> Sei $a < b$ und seien $f, g\\colon [a, b] \\to \\R$ stetig und auf $(a, b)$ differenzierbar. Dann gibt es $\\xi \\in (a, b)$ mit\n> $$(f(b) - f(a))\\,g'(\\xi) = (g(b) - g(a))\\,f'(\\xi).$$\n> Für $g(x) = x$ ist das der Mittelwertsatz. Ist zusätzlich $g' \\ne 0$ auf $(a, b)$, so ist $g(b) \\ne g(a)$ (Rolle), und man darf teilen: $\\frac{f(b) - f(a)}{g(b) - g(a)} = \\frac{f'(\\xi)}{g'(\\xi)}$."
+    },
+    {
+      "id": "ana1-s-mws2",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-mws2",
+      "titel": "Der 2. Mittelwertsatz",
+      "md": "Sei $a < b$ und seien $f, g\\colon [a, b] \\to \\R$ stetig und auf $(a, b)$ differenzierbar. Dann gibt es $\\xi \\in (a, b)$ mit $(f(b) - f(a))\\,g'(\\xi) = (g(b) - g(a))\\,f'(\\xi)$.",
+      "haben": [
+        "$a < b$, $f$ und $g$ stetig auf $[a, b]$",
+        "$f$ und $g$ differenzierbar auf $(a, b)$"
+      ],
+      "wollen": {
+        "md": "Es gibt $\\xi \\in (a, b)$ mit $(f(b) - f(a))\\,g'(\\xi) = (g(b) - g(a))\\,f'(\\xi)$"
+      },
+      "zuege": [
+        {
+          "frage": "Wie kommst du an eine Zwischenstelle $\\xi$, die für $f$ und $g$ zugleich passt?",
+          "wahl": [
+            {
+              "md": "Satz von Rolle für eine Hilfsfunktion, die $f$ und $g$ verbindet",
+              "richtig": true
+            },
+            {
+              "md": "Mittelwertsatz einzeln für $f$ und $g$, dann beide Stellen $\\xi$ nennen",
+              "warum": "Die beiden Zwischenstellen sind im Allgemeinen verschieden; man darf nicht dasselbe $\\xi$ schreiben. Für $f(x) = x^2$, $g(x) = x^3$ auf $[0, 1]$ sind es $\\tfrac12$ und $\\tfrac{1}{\\sqrt3}$."
+            },
+            {
+              "md": "Erst $g' \\ne 0$ zeigen, dann den Quotienten $\\frac{f'}{g'}$ untersuchen",
+              "warum": "Das Lemma setzt $g' \\ne 0$ nicht voraus und teilt nirgends; $g'$ darf Nullstellen haben, etwa für konstantes $g$."
+            }
+          ],
+          "zeile": "Wir wenden den Satz von Rolle auf eine Hilfsfunktion aus $f$ und $g$ an; das gibt eine einzige Zwischenstelle $\\xi$ für beide.",
+          "grund": "Zwei getrennte Mittelwertsätze gäben zwei Stellen: Für $f(x) = x^2$, $g(x) = x^3$ auf $[0, 1]$ sind es $\\tfrac12$ und $\\tfrac{1}{\\sqrt3}$.",
+          "stuetzt": [
+            "s-mws"
+          ]
+        },
+        {
+          "frage": "Welche Hilfsfunktion nimmst du?",
+          "wahl": [
+            {
+              "md": "$\\tau(x) = (f(x) - f(a))(g(b) - g(a)) - (f(b) - f(a))(g(x) - g(a))$",
+              "richtig": true
+            },
+            {
+              "md": "$\\tau(x) = \\frac{f(x)}{g(x)}$, damit der Quotient direkt dasteht",
+              "warum": "$g$ darf auf $[a, b]$ Nullstellen haben; in der Anwendung auf L'Hospital ist sogar $g(c) = 0$. Dann ist $\\tau$ nicht einmal erklärt."
+            },
+            {
+              "md": "$\\tau(x) = f(x)\\,g'(x) - g(x)\\,f'(x)$, die Kombination der Ableitungen",
+              "warum": "Dann müsste $\\tau$ selbst differenzierbar sein, also $f$ und $g$ zweimal, und nichts sichert $\\tau(a) = \\tau(b)$."
+            }
+          ],
+          "zeile": "Setze $\\tau(x) := (f(x) - f(a))(g(b) - g(a)) - (f(b) - f(a))(g(x) - g(a))$ für $x \\in [a, b]$.",
+          "grund": "$\\tau$ ist so gebaut, dass beide Randwerte $0$ sind und $\\tau'$ genau die gesuchte Kombination ist.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Erfüllt $\\tau$ die Voraussetzungen des Satzes von Rolle?",
+          "wahl": [
+            {
+              "md": "Ja: stetig auf $[a, b]$, differenzierbar auf $(a, b)$, $\\tau(a) = 0 = \\tau(b)$",
+              "richtig": true
+            },
+            {
+              "md": "Ja: stetig und differenzierbar auf ganz $[a, b]$, $\\tau(a) = \\tau(b)$",
+              "warum": "In $a$ und $b$ sind $f$ und $g$ nicht als differenzierbar vorausgesetzt. Das braucht Rolle auch nicht, behaupten darf man es aber nicht."
+            },
+            {
+              "md": "Stetigkeit und Differenzierbarkeit genügen, $\\tau(a) = \\tau(b)$ braucht es nicht",
+              "warum": "Ohne gleiche Randwerte gibt Rolle nichts. Der Mittelwertsatz lieferte nur $\\tau'(\\xi) = \\frac{\\tau(b) - \\tau(a)}{b - a}$."
+            }
+          ],
+          "zeile": "$\\tau$ ist aus Summen und Produkten gebaut, also stetig auf $[a, b]$ und differenzierbar auf $(a, b)$. Es ist $\\tau(a) = 0 \\cdot (g(b) - g(a)) - (f(b) - f(a)) \\cdot 0 = 0$ und $\\tau(b) = (f(b) - f(a))(g(b) - g(a)) - (f(b) - f(a))(g(b) - g(a)) = 0$.",
+          "grund": "In $a$ verschwinden die Faktoren $f(a) - f(a)$ und $g(a) - g(a)$, in $b$ heben sich die beiden Produkte auf.",
+          "stuetzt": [
+            "s-stetig-rechenregeln",
+            "s-ableitungsregeln"
+          ]
+        },
+        {
+          "frage": "Was gibt der Satz von Rolle für $\\tau$?",
+          "wahl": [
+            {
+              "md": "$\\xi \\in (a, b)$ mit $0 = \\tau'(\\xi) = f'(\\xi)(g(b) - g(a)) - (f(b) - f(a))g'(\\xi)$",
+              "richtig": true
+            },
+            {
+              "md": "$\\xi \\in (a, b)$ mit $\\tau(\\xi) = 0$, also $f(\\xi)$ auf einer Sekante",
+              "warum": "Rolle liefert eine Nullstelle von $\\tau'$, nicht von $\\tau$; $\\tau(a) = 0$ ist ohnehin schon bekannt."
+            },
+            {
+              "md": "$\\xi \\in (a, b)$ mit $\\frac{f(b) - f(a)}{g(b) - g(a)} = \\frac{f'(\\xi)}{g'(\\xi)}$",
+              "warum": "Diese Quotientenform braucht $g(b) \\ne g(a)$ und $g'(\\xi) \\ne 0$, die hier nicht vorausgesetzt sind. Für konstantes $g$ ist sie sinnlos, das Lemma aber wahr."
+            }
+          ],
+          "zeile": "Nach Rolle gibt es $\\xi \\in (a, b)$ mit $0 = \\tau'(\\xi) = f'(\\xi)(g(b) - g(a)) - (f(b) - f(a))g'(\\xi)$, also $(f(b) - f(a))\\,g'(\\xi) = (g(b) - g(a))\\,f'(\\xi)$.",
+          "grund": "Satz 13.15 im Spezialfall; in $\\tau'$ sind die Klammern $g(b) - g(a)$ und $f(b) - f(a)$ Konstanten.",
+          "stuetzt": [
+            "s-mws",
+            "s-ableitungsregeln"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Eine einzige Zwischenstelle $\\xi$ für $f$ und $g$, gewonnen aus dem Satz von Rolle.",
+          "$\\tau$ ist angegeben, ohne durch $g$ oder $g(b) - g(a)$ zu teilen.",
+          "$\\tau(a) = \\tau(b) = 0$ ist nachgerechnet, Stetigkeit und Differenzierbarkeit von $\\tau$ sind genannt.",
+          "$\\tau'(\\xi) = 0$ ist ausgeschrieben und in die Form ohne Quotient gebracht."
+        ]
+      }
+    },
+    {
+      "id": "ana1-s-hospital",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-hospital",
+      "titel": "Die Regel von L'Hospital",
+      "md": "Sei $I = (a, b)$, $c \\in I$, $f, g\\colon I \\to \\R$ stetig und auf $I \\setminus \\set{c}$ differenzierbar mit $f(c) = g(c) = 0$, $g \\ne 0$ und $g' \\ne 0$ auf $I \\setminus \\set{c}$. Existiert $L = \\lim_{x \\to c} \\frac{f'(x)}{g'(x)} \\in \\R$, so ist $\\lim_{x \\to c} \\frac{f(x)}{g(x)} = L$. Für die Ränder $a$, $b$ und für $L = \\pm\\infty$ läuft der Beweis genauso.",
+      "haben": [
+        "$f, g$ stetig auf $I$, differenzierbar auf $I \\setminus \\set{c}$, $f(c) = g(c) = 0$",
+        "$g \\ne 0$ und $g' \\ne 0$ auf $I \\setminus \\set{c}$",
+        "$\\frac{f'(x)}{g'(x)} \\to L \\in \\R$ für $x \\to c$"
+      ],
+      "wollen": {
+        "md": "$\\lim_{x \\to c} \\frac{f(x)}{g(x)} = L$",
+        "entpackt": "Für jede Folge $(x_n) \\subset I \\setminus \\set{c}$ mit $x_n \\to c$ gilt $\\frac{f(x_n)}{g(x_n)} \\to L$"
+      },
+      "zuege": [
+        {
+          "frage": "Wie gehst du den Grenzwert $\\lim_{x \\to c} \\frac{f(x)}{g(x)}$ an?",
+          "wahl": [
+            {
+              "md": "Mit einer beliebigen Folge $x_n \\to c$ in $I \\setminus \\set{c}$",
+              "richtig": true
+            },
+            {
+              "md": "Zeigen, dass $\\frac{f(x)}{g(x)} = \\frac{f'(x)}{g'(x)}$ für alle $x$ nahe $c$ gilt",
+              "warum": "Das ist im Allgemeinen falsch: Für $f(x) = x^2$, $g(x) = x$ und $c = 0$ ist $\\frac fg = x$, aber $\\frac{f'}{g'} = 2x$. Nur die Grenzwerte stimmen überein."
+            },
+            {
+              "md": "Mit der Folge $x_n = c + \\tfrac1n$ und den Werten $\\frac{f(x_n)}{g(x_n)}$",
+              "warum": "Das Folgenkriterium verlangt **jede** Folge in $I \\setminus \\set{c}$, auch solche von links oder mit Vorzeichenwechsel."
+            }
+          ],
+          "zeile": "Sei $(x_n) \\subset I \\setminus \\set{c}$ beliebig mit $x_n \\to c$, und sei $I_n$ das offene Intervall zwischen $x_n$ und $c$.",
+          "grund": "Folgenkriterium für Funktionsgrenzwerte (Definition 12.18).",
+          "stuetzt": [
+            "def-funktionsgrenzwert"
+          ]
+        },
+        {
+          "frage": "Wie fängst du die Werte von $\\frac{f'}{g'}$ auf $I_n$ ein?",
+          "wahl": [
+            {
+              "md": "Mit $m_n = \\inf_{I_n} \\frac{f'}{g'}$ und $M_n = \\sup_{I_n} \\frac{f'}{g'}$; beide streben gegen $L$",
+              "richtig": true
+            },
+            {
+              "md": "$\\frac{f'}{g'}$ ist stetig und nimmt auf $\\overline{I_n}$ Minimum und Maximum an",
+              "warum": "$f'$ und $g'$ müssen nicht stetig sein, und in $c \\in \\overline{I_n}$ ist $\\frac{f'}{g'}$ gar nicht erklärt."
+            },
+            {
+              "md": "Mit dem einen Wert $\\frac{f'(x_n)}{g'(x_n)}$, der gegen $L$ strebt",
+              "warum": "Die Zwischenstelle des Mittelwertsatzes liegt irgendwo in $I_n$, nicht in $x_n$. Man braucht Schranken für ganz $I_n$."
+            }
+          ],
+          "zeile": "Setze $m_n := \\inf_{t \\in I_n} \\frac{f'(t)}{g'(t)}$ und $M_n := \\sup_{t \\in I_n} \\frac{f'(t)}{g'(t)}$. Zu $\\varepsilon > 0$ gibt es $\\delta > 0$ mit $\\bigl|\\frac{f'(t)}{g'(t)} - L\\bigr| < \\varepsilon$ für $0 < |t - c| < \\delta$; sobald $|x_n - c| < \\delta$, liegt $I_n$ in diesem Bereich, also $L - \\varepsilon \\le m_n \\le M_n \\le L + \\varepsilon$. Damit gilt $m_n \\to L$ und $M_n \\to L$.",
+          "grund": "Der Grenzwert $L$ von $\\frac{f'}{g'}$ in $\\varepsilon$-$\\delta$-Form; $I_n$ liegt ganz nahe $c$, sobald $x_n$ es tut.",
+          "stuetzt": [
+            "def-funktionsgrenzwert"
+          ]
+        },
+        {
+          "frage": "Wie verbindest du $\\frac{f}{g}$ mit den Werten von $\\frac{f'}{g'}$ auf $I_n$?",
+          "wahl": [
+            {
+              "md": "2. Mittelwertsatz auf dem Intervall zwischen einem $y \\in I_n$ und $x_n$",
+              "richtig": true
+            },
+            {
+              "md": "Mittelwertsatz einzeln für $f$ und $g$ zwischen $x_n$ und $c$, dann teilen",
+              "warum": "Das gibt zwei verschiedene Zwischenstellen $\\xi_1, \\xi_2$. Der Quotient $\\frac{f'(\\xi_1)}{g'(\\xi_2)}$ ist kein Wert von $\\frac{f'}{g'}$ und liegt nicht sicher zwischen $m_n$ und $M_n$."
+            },
+            {
+              "md": "Direkt $\\frac{f(x_n)}{g(x_n)} = \\frac{f'(x_n)}{g'(x_n)}$ verwenden",
+              "warum": "Diese Gleichung gilt im Allgemeinen nicht: Für $f(x) = x^2$ und $g(x) = x$ ist links $x_n$, rechts $2x_n$."
+            }
+          ],
+          "zeile": "Für $y \\in I_n$ sind $f$ und $g$ auf dem abgeschlossenen Intervall zwischen $y$ und $x_n$ stetig und in seinem Innern differenzierbar, denn es enthält $c$ nicht. Lemma 13.22 gibt ein $\\xi$ dazwischen, also $\\xi \\in I_n$, mit $(f(x_n) - f(y))\\,g'(\\xi) = (g(x_n) - g(y))\\,f'(\\xi)$.",
+          "grund": "So läuft der Beweis auch an den Rändern, wo der Grenzpunkt kein Punkt von $I$ ist; im inneren Fall ginge auch $y = c$ direkt.",
+          "stuetzt": [
+            "s-mws2"
+          ]
+        },
+        {
+          "frage": "Darfst du durch $g(x_n) - g(y)$ und durch $g'(\\xi)$ teilen?",
+          "wahl": [
+            {
+              "md": "Ja: $g' \\ne 0$ außerhalb von $c$, und mit Rolle folgt $g(x_n) \\ne g(y)$",
+              "richtig": true
+            },
+            {
+              "md": "Ja: $g \\ne 0$ außerhalb von $c$, also ist auch $g(x_n) - g(y) \\ne 0$",
+              "warum": "Zwei Werte $\\ne 0$ können gleich sein; $g(x_n) \\ne 0$ und $g(y) \\ne 0$ schließen $g(x_n) = g(y)$ nicht aus. Das leistet erst $g' \\ne 0$ mit Rolle."
+            },
+            {
+              "md": "Nur wenn zusätzlich vorausgesetzt ist, dass $g$ streng monoton ist",
+              "warum": "Diese Voraussetzung braucht es nicht eigens: Aus $g' \\ne 0$ auf dem Intervall zwischen $y$ und $x_n$ folgt mit Rolle schon $g(x_n) \\ne g(y)$."
+            }
+          ],
+          "zeile": "Wäre $g(x_n) = g(y)$, so gäbe Rolle eine Nullstelle von $g'$ zwischen $y$ und $x_n$, im Widerspruch zu $g' \\ne 0$ auf $I \\setminus \\set{c}$. Also gilt $m_n \\le \\frac{f'(\\xi)}{g'(\\xi)} = \\frac{f(x_n) - f(y)}{g(x_n) - g(y)} \\le M_n$ für alle $y \\in I_n$.",
+          "grund": "Satz 13.15 (Rolle) für $g$; wegen $\\xi \\in I_n$ liegt $\\frac{f'(\\xi)}{g'(\\xi)}$ zwischen Infimum und Supremum.",
+          "stuetzt": [
+            "s-mws"
+          ]
+        },
+        {
+          "frage": "Wie wirst du die Hilfsstelle $y$ wieder los?",
+          "wahl": [
+            {
+              "md": "$y \\to c$ laufen lassen, mit $f(y), g(y) \\to 0$",
+              "richtig": true
+            },
+            {
+              "md": "$y = x_n$ setzen, dann steht $\\frac{f(x_n)}{g(x_n)}$ schon da",
+              "warum": "Für $y = x_n$ steht dort $\\frac00$; außerdem liegt $x_n$ nicht in $I_n$."
+            },
+            {
+              "md": "$y \\to x_n$ laufen lassen, mit $f(y) \\to f(x_n)$",
+              "warum": "Dann strebt der Quotient gegen $\\frac{f'(x_n)}{g'(x_n)}$, einen Quotienten der Ableitungen an der festen Stelle $x_n$, nicht gegen $\\frac{f(x_n)}{g(x_n)}$."
+            }
+          ],
+          "zeile": "Für $y \\to c$ in $I_n$ gilt $f(y) \\to f(c) = 0$ und $g(y) \\to g(c) = 0$, also $\\frac{f(x_n) - f(y)}{g(x_n) - g(y)} \\to \\frac{f(x_n)}{g(x_n)}$, denn $g(x_n) \\ne 0$. Grenzwerte erhalten $\\le$: $m_n \\le \\frac{f(x_n)}{g(x_n)} \\le M_n$.",
+          "grund": "Stetigkeit von $f$ und $g$ in $c$ mit $f(c) = g(c) = 0$, Grenzwertsatz für Quotienten, Satz 9.17.",
+          "stuetzt": [
+            "def-stetig",
+            "s-grenzwertsaetze",
+            "s-ordnung"
+          ]
+        },
+        {
+          "frage": "Wie schließt du den Beweis ab?",
+          "wahl": [
+            {
+              "md": "Einschließung: $m_n, M_n \\to L$, also $\\frac{f(x_n)}{g(x_n)} \\to L$ für jede Folge",
+              "richtig": true
+            },
+            {
+              "md": "$m_n \\le \\frac{f(x_n)}{g(x_n)} \\le M_n$ zeigt nur Beschränktheit, der Grenzwert bleibt offen",
+              "warum": "Weil $m_n$ und $M_n$ beide gegen $L$ streben, erzwingt das Einschließungskriterium den Grenzwert $L$."
+            },
+            {
+              "md": "$\\frac{f(x_n)}{g(x_n)} \\to \\frac{f'(c)}{g'(c)}$, das ist $L$",
+              "warum": "$f'(c)$ und $g'(c)$ müssen nicht existieren: $f$ und $g$ sind nur außerhalb von $c$ als differenzierbar vorausgesetzt. Der Grenzwert ist $L$."
+            }
+          ],
+          "zeile": "Wegen $m_n \\to L$ und $M_n \\to L$ gibt das Einschließungskriterium $\\frac{f(x_n)}{g(x_n)} \\to L$. Da $(x_n)$ beliebig war, folgt $\\lim_{x \\to c} \\frac{f(x)}{g(x)} = L$.",
+          "grund": "Satz 9.17 (Einschließung), dann das Folgenkriterium (Definition 12.18).",
+          "stuetzt": [
+            "s-einschliessung",
+            "def-funktionsgrenzwert"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Eine beliebige Folge $x_n \\to c$; $m_n$ und $M_n$ als Infimum und Supremum von $\\frac{f'}{g'}$ auf $I_n$, beide gegen $L$.",
+          "Der 2. Mittelwertsatz ist auf dem Intervall zwischen $y$ und $x_n$ angewandt, das $c$ nicht enthält.",
+          "$g(x_n) \\ne g(y)$ ist mit Rolle und $g' \\ne 0$ begründet.",
+          "$y \\to c$ mit $f(c) = g(c) = 0$; die Ungleichungen bleiben im Grenzwert erhalten.",
+          "Einschließungskriterium und Folgenkriterium schließen den Beweis."
+        ]
+      }
+    },
+    {
+      "id": "ana1-t-hospital-umformen",
+      "type": "gang",
+      "teil": "typen",
+      "label": "Andere unbestimmte Formen umformen",
+      "titel": "(1 + a/x)^x gegen e^a",
+      "md": "Zeige: Für $a \\in \\R$ gilt $\\lim_{x \\to \\infty} \\bigl(1 + \\tfrac ax\\bigr)^x = e^a$.",
+      "haben": [
+        "$a \\in \\R$",
+        "$\\ln' = \\tfrac1t$, $\\exp$ ist stetig, $t^x = e^{x \\ln t}$ für $t > 0$"
+      ],
+      "wollen": {
+        "md": "$\\bigl(1 + \\tfrac ax\\bigr)^x \\to e^a$ für $x \\to \\infty$"
+      },
+      "zuege": [
+        {
+          "frage": "Wie gehst du mit der Form $1^\\infty$ um?",
+          "wahl": [
+            {
+              "md": "Für $x > |a|$ als $\\exp\\bigl(x \\ln(1 + \\tfrac ax)\\bigr)$ schreiben",
+              "richtig": true
+            },
+            {
+              "md": "$1 + \\tfrac ax \\to 1$, also strebt die Potenz gegen $1^\\infty = 1$",
+              "warum": "Basis und Exponent bewegen sich zugleich; $1^\\infty$ ist unbestimmt. Für $a = 1$ ist der Grenzwert $e \\ne 1$."
+            },
+            {
+              "md": "L'Hospital direkt auf $\\bigl(1 + \\tfrac ax\\bigr)^x$ anwenden",
+              "warum": "Die Potenz ist kein Quotient. Satz 13.21 handelt von $\\frac fg$; erst muss man umformen."
+            }
+          ],
+          "zeile": "Für $x > |a|$ ist $1 + \\tfrac ax > 0$, also $\\bigl(1 + \\tfrac ax\\bigr)^x = \\exp\\bigl(x \\ln(1 + \\tfrac ax)\\bigr)$.",
+          "grund": "Definition 12.38: $t^x = e^{x \\ln t}$ für $t > 0$.",
+          "stuetzt": [
+            "def-potenz-reell"
+          ]
+        },
+        {
+          "frage": "Als welcher Quotient schreibst du den Exponenten $x \\ln(1 + \\tfrac ax)$?",
+          "wahl": [
+            {
+              "md": "$\\frac{\\ln(1 + a/x)}{1/x}$, vom Typ $\\tfrac00$",
+              "richtig": true
+            },
+            {
+              "md": "$\\frac{\\ln(1 + a/x)}{x}$, vom Typ $\\tfrac{0}{\\infty}$",
+              "warum": "Das ist $\\tfrac1x \\ln(1 + \\tfrac ax)$, nicht $x \\ln(1 + \\tfrac ax)$. Mit $x$ multiplizieren heißt durch $\\tfrac1x$ teilen."
+            },
+            {
+              "md": "$\\frac{x}{\\ln(1 + a/x)}$, vom Typ $\\tfrac{\\infty}{0}$",
+              "warum": "Das ist der Kehrwert von $\\frac{\\ln(1 + a/x)}{x}$, nicht das Produkt $x \\ln(1 + \\tfrac ax)$."
+            }
+          ],
+          "zeile": "Es ist $x \\ln(1 + \\tfrac ax) = \\frac{f(x)}{g(x)}$ mit $f(x) = \\ln(1 + \\tfrac ax)$ und $g(x) = \\tfrac1x$ auf $(|a|, \\infty)$. Für $x \\to \\infty$ gilt $f(x) \\to \\ln 1 = 0$ und $g(x) \\to 0$.",
+          "grund": "$\\ln$ ist stetig in $1$ mit $\\ln 1 = 0$.",
+          "stuetzt": [
+            "s-logarithmus"
+          ]
+        },
+        {
+          "frage": "Sind die Voraussetzungen von Satz 13.21 am Rand $x \\to \\infty$ erfüllt?",
+          "wahl": [
+            {
+              "md": "Ja: $g = \\tfrac1x \\ne 0$ und $g' = -\\tfrac{1}{x^2} \\ne 0$, Rand $b = \\infty$ erlaubt",
+              "richtig": true
+            },
+            {
+              "md": "Nein: Die Regel gilt nur für Grenzwerte $x \\to c$ mit $c \\in \\R$",
+              "warum": "Teil 2 von Satz 13.21 lässt den rechten Rand $b = \\infty$ ausdrücklich zu."
+            },
+            {
+              "md": "Ja: $f, g \\to 0$ genügt, auf $g'$ kommt es nicht an",
+              "warum": "$g' \\ne 0$ ist Voraussetzung: Sonst ist $\\frac{f'}{g'}$ nicht erklärt, und im Beweis fehlt $g(x) \\ne g(y)$."
+            }
+          ],
+          "zeile": "$f$ und $g$ sind auf $(|a|, \\infty)$ differenzierbar mit $g(x) = \\tfrac1x \\ne 0$ und $g'(x) = -\\tfrac{1}{x^2} \\ne 0$. Satz 13.21.2 mit $b = \\infty$ ist anwendbar, sobald $\\lim \\frac{f'}{g'}$ existiert.",
+          "grund": "Teil 2 von Satz 13.21, mit $I = (|a|, \\infty)$ und einem beliebigen $c \\in I$.",
+          "stuetzt": [
+            "s-hospital"
+          ]
+        },
+        {
+          "frage": "Was ist $\\frac{f'(x)}{g'(x)}$, und wogegen strebt es?",
+          "wahl": [
+            {
+              "md": "$\\frac{a}{1 + a/x}$, mit Grenzwert $a$",
+              "richtig": true
+            },
+            {
+              "md": "$\\frac{1}{1 + a/x}$, mit Grenzwert $1$",
+              "warum": "Der Faktor $a$ der inneren Ableitung fehlt: $\\bigl(1 + \\tfrac ax\\bigr)' = -\\tfrac{a}{x^2}$, nicht $-\\tfrac{1}{x^2}$."
+            },
+            {
+              "md": "$-\\frac{a}{1 + a/x}$, mit Grenzwert $-a$",
+              "warum": "Vorzeichenfehler: $f'(x) = \\frac{-a/x^2}{1 + a/x}$ und $g'(x) = -\\tfrac{1}{x^2}$; die beiden Minuszeichen heben sich auf."
+            }
+          ],
+          "zeile": "$f'(x) = \\frac{-a/x^2}{1 + a/x}$ und $g'(x) = -\\frac{1}{x^2}$, also $\\frac{f'(x)}{g'(x)} = \\frac{a}{1 + a/x} \\to a$ für $x \\to \\infty$.",
+          "grund": "Kettenregel mit $\\ln' = \\tfrac1t$ (Beispiel 13.10).",
+          "stuetzt": [
+            "s-kettenregel",
+            "s-umkehr-ableitung"
+          ]
+        },
+        {
+          "frage": "Was folgt für $\\bigl(1 + \\tfrac ax\\bigr)^x$?",
+          "wahl": [
+            {
+              "md": "$x \\ln(1 + \\tfrac ax) \\to a$, und die Stetigkeit von $\\exp$ gibt $e^a$",
+              "richtig": true
+            },
+            {
+              "md": "$x \\ln(1 + \\tfrac ax) \\to a$, also $\\bigl(1 + \\tfrac ax\\bigr)^x \\to a$",
+              "warum": "Der Grenzwert $a$ gehört zum Exponenten. Die Potenz ist $\\exp$ davon, also strebt sie gegen $e^a$."
+            },
+            {
+              "md": "$x \\ln(1 + \\tfrac ax) \\to a$, die Rechnung gilt aber nur für $a > 0$",
+              "warum": "Die Rechnung gilt für jedes $a \\in \\R$; verlangt war nur $x > |a|$, damit $1 + \\tfrac ax > 0$ ist."
+            }
+          ],
+          "zeile": "Nach Satz 13.21 gilt $x \\ln(1 + \\tfrac ax) \\to a$. Da $\\exp$ in $a$ stetig ist, folgt $\\bigl(1 + \\tfrac ax\\bigr)^x = \\exp\\bigl(x \\ln(1 + \\tfrac ax)\\bigr) \\to e^a$.",
+          "grund": "Stetigkeit von $\\exp$, mit dem Folgenkriterium.",
+          "stuetzt": [
+            "s-hospital",
+            "def-stetig",
+            "def-exp"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$x > |a|$ ist gewählt und die Potenz als $\\exp\\bigl(x \\ln(1 + \\tfrac ax)\\bigr)$ geschrieben.",
+          "Der Exponent ist als Quotient $\\frac{\\ln(1 + a/x)}{1/x}$ vom Typ $\\tfrac00$ geschrieben.",
+          "Die Voraussetzungen $g \\ne 0$, $g' \\ne 0$ und der Rand $b = \\infty$ sind genannt.",
+          "$\\frac{f'}{g'} = \\frac{a}{1 + a/x} \\to a$ ist mit der Kettenregel berechnet.",
+          "Der Schluss benutzt die Stetigkeit von $\\exp$."
+        ]
       }
     },
     {
       "type": "numeric",
-      "label": "Rechnen",
+      "md": "Bestimme $\\lim_{x \\to 0^+}x\\ln x$.",
+      "answer": 0,
+      "tolerance": 0,
+      "placeholder": "Zahl",
+      "explain": "$x \\ln x = \\frac{\\ln x}{1/x}$ hat für $x \\to 0^+$ die Form $\\tfrac{-\\infty}{\\infty}$. Nach Bemerkung 13.23 genügen $|g| = \\tfrac1x \\to \\infty$ und $g' \\ne 0$. L'Hospital: $\\frac{1/x}{-1/x^2} = -x \\to 0$. Das ist Beispiel 13.24.2 mit $\\alpha = 1$.",
+      "id": "n2",
+      "teil": "typen"
+    },
+    {
+      "type": "numeric",
+      "md": "Bestimme $\\lim_{x \\to 0}\\bigl(\\tfrac{\\sin x}{x}\\bigr)^{1/x^2}$ (vier Nachkommastellen).",
+      "answer": 0.8465,
+      "tolerance": 0.0002,
+      "placeholder": "Zahl",
+      "explain": "Logarithmieren: $\\tfrac{1}{x^2}\\ln\\tfrac{\\sin x}{x} \\approx \\tfrac{1}{x^2}\\cdot\\bigl(-\\tfrac{x^2}{6}\\bigr) = -\\tfrac16$, also $e^{-1/6}$.",
+      "id": "n3",
+      "teil": "typen"
+    },
+    {
+      "id": "hospital-film",
+      "type": "anim",
+      "md": "Bei $\\tfrac00$ entscheidet das Verhältnis der Geschwindigkeiten, mit denen Zähler und Nenner verschwinden. Das ist die Idee hinter L'Hospital.",
+      "widget": "derivation",
+      "params": {
+        "start": 0,
+        "lines": [
+          {
+            "tex": "\\lim_{x \\to 0}\\frac{1 - \\cos x}{x^2}",
+            "why": "Form $\\tfrac00$."
+          },
+          {
+            "tex": "= \\lim_{x \\to 0}\\frac{\\sin x}{2x}",
+            "why": "L'Hospital: Zähler und Nenner getrennt ableiten. Wieder $\\tfrac00$."
+          },
+          {
+            "tex": "= \\lim_{x \\to 0}\\frac{\\cos x}{2} = \\frac12",
+            "why": "Noch einmal: Jetzt ist der Grenzwert klar."
+          },
+          {
+            "tex": "1 - \\cos x = \\tfrac{x^2}{2} - \\tfrac{x^4}{24} + \\dots",
+            "why": "Gegenprobe mit der Reihe: $\\tfrac{1 - \\cos x}{x^2} = \\tfrac12 - \\tfrac{x^2}{24} + \\dots \\to \\tfrac12$."
+          },
+          {
+            "tex": "\\frac{f(x)}{g(x)} = \\frac{f(x) - f(0)}{g(x) - g(0)} = \\frac{f'(\\xi)}{g'(\\xi)}",
+            "why": "Warum es klappt: 2. Mittelwertsatz (Lemma 13.22)."
+          }
+        ]
+      },
+      "int": [
+        "k"
+      ],
+      "timeline": [
+        {
+          "caption": "Ein unbestimmter Ausdruck.",
+          "to": {
+            "k": 1
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Ableiten.",
+          "to": {
+            "k": 2
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Noch einmal.",
+          "to": {
+            "k": 3
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Probe mit der Reihe.",
+          "to": {
+            "k": 4
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Der Grund: ein Mittelwertsatz.",
+          "to": {
+            "k": 5
+          },
+          "dur": 900
+        }
+      ],
+      "teil": "typen",
+      "label": "Grenzwert 0/0 oder ∞/∞ mit L'Hospital"
+    },
+    {
+      "type": "numeric",
       "md": "Bestimme $\\lim_{x \\to 0}\\tfrac{x - \\sin x}{x^3}$ (vier Nachkommastellen).",
       "answer": 0.1667,
       "tolerance": 0.0002,
       "placeholder": "Zahl",
       "explain": "Dreimal L'Hospital, oder $\\sin x = x - \\tfrac{x^3}{6} + \\dots$: $\\tfrac16$.",
-      "id": "n1"
-    },
-    {
-      "type": "numeric",
-      "label": "Rechnen",
-      "md": "Bestimme $\\lim_{x \\to 0^+}x\\ln x$.",
-      "answer": 0,
-      "tolerance": 0,
-      "placeholder": "Zahl",
-      "explain": "$\\tfrac{\\ln x}{1/x}$ ist $\\tfrac{-\\infty}{\\infty}$; L'Hospital: $\\tfrac{1/x}{-1/x^2} = -x \\to 0$.",
-      "id": "n2"
-    },
-    {
-      "type": "truefalse",
-      "md": "$\\lim_{x \\to \\infty}\\tfrac{x + \\sin x}{x}$ existiert nicht, weil $\\lim\\tfrac{1 + \\cos x}{1}$ nicht existiert.",
-      "answer": false,
-      "explain": "L'Hospital ist nur hinreichend. Direkt: $1 + \\tfrac{\\sin x}{x} \\to 1$.",
-      "label": "Verständnis",
-      "id": "tf1"
+      "id": "n1",
+      "teil": "typen"
     },
     {
       "type": "spot",
-      "label": "Fehler finden",
+      "label": "Voraussetzungen prüfen",
       "md": "Bestimmt wird $\\lim_{x \\to 0}\\tfrac{x + 1}{x + 2}$. Welche Zeile ist falsch?",
       "lines": [
         {
@@ -259,58 +803,60 @@
       ],
       "answer": 1,
       "explain": "Vor jeder Anwendung prüfen: Ist es wirklich $\\tfrac00$ oder $\\tfrac\\infty\\infty$?",
-      "id": "sp1"
+      "id": "sp1",
+      "teil": "typen"
+    },
+    {
+      "type": "truefalse",
+      "md": "$\\lim_{x \\to \\infty}\\tfrac{x + \\sin x}{x}$ existiert nicht, weil $\\lim\\tfrac{1 + \\cos x}{1}$ nicht existiert.",
+      "answer": false,
+      "explain": "Die Regel ist nur hinreichend: Existiert $\\lim \\tfrac{f'}{g'}$ nicht, sagt sie nichts. Direkt: $\\frac{x + \\sin x}{x} = 1 + \\frac{\\sin x}{x} \\to 1$. Dasselbe Muster zeigt Beispiel 13.24.5 mit $\\frac{\\sin x + 2x}{\\cos x + 2x}$.",
+      "id": "tf1",
+      "teil": "typen"
     },
     {
       "type": "truefalse",
       "md": "$\\ln x$ wächst für $x \\to \\infty$ langsamer als jede Potenz $x^\\alpha$ mit $\\alpha > 0$.",
       "answer": true,
-      "explain": "$\\tfrac{\\ln x}{x^\\alpha} \\to \\tfrac{1/x}{\\alpha x^{\\alpha-1}} \\to 0$.",
-      "label": "Klausur",
-      "id": "tf2"
-    },
-    {
-      "type": "numeric",
-      "label": "Extrem",
-      "md": "Bestimme $\\lim_{x \\to 0}\\bigl(\\tfrac{\\sin x}{x}\\bigr)^{1/x^2}$ (vier Nachkommastellen).",
-      "answer": 0.8465,
-      "tolerance": 0.0002,
-      "placeholder": "Zahl",
-      "explain": "Logarithmieren: $\\tfrac{1}{x^2}\\ln\\tfrac{\\sin x}{x} \\approx \\tfrac{1}{x^2}\\cdot\\bigl(-\\tfrac{x^2}{6}\\bigr) = -\\tfrac16$, also $e^{-1/6}$.",
-      "id": "n3"
+      "explain": "$\\frac{\\ln x}{x^\\alpha}$ ist vom Typ $\\tfrac\\infty\\infty$; L'Hospital gibt $\\frac{1/x}{\\alpha x^{\\alpha - 1}} = \\frac{1}{\\alpha x^\\alpha} \\to 0$, also $\\ln x = o(x^\\alpha)$ für $x \\to \\infty$ (Beispiel 13.24.2). Ebenso wächst jede Potenz langsamer als $e^x$: $x^\\alpha = o(e^x)$ (Beispiel 13.24.4).",
+      "label": "Wachstum vergleichen",
+      "id": "tf2",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-hospital",
       "level": 1,
-      "label": "Leicht",
-      "id": "g1"
+      "id": "g1",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-hospital",
       "level": 2,
-      "label": "Mittel",
-      "id": "g2"
+      "id": "g2",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-hospital",
       "level": 3,
-      "label": "Schwer",
-      "id": "g3"
+      "id": "g3",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-hospital",
       "level": 4,
-      "id": "g4"
+      "id": "g4",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-hospital",
       "level": 4,
-      "id": "g5"
+      "id": "g5",
+      "teil": "typen"
     },
     {
       "type": "summary",
@@ -319,9 +865,11 @@
         "Nur bei $\\tfrac00$ oder $\\tfrac\\infty\\infty$, und nur wenn $\\lim f'/g'$ existiert.",
         "Andere unbestimmte Formen erst in einen Bruch verwandeln, bei $1^\\infty$ logarithmieren.",
         "Die Regel ist hinreichend, nicht notwendig.",
-        "Reihenentwicklungen sind oft schneller und zeigen mehr."
+        "Reihenentwicklungen sind oft schneller und zeigen mehr.",
+        "Der Beweis läuft über den 2. Mittelwertsatz: Zwischen $x$ und $c$ ist $\\tfrac{f(x)}{g(x)}$ in die Schranken von $\\tfrac{f'}{g'}$ eingeschlossen."
       ],
-      "id": "summary"
+      "id": "summary",
+      "teil": "typen"
     }
   ]
 }

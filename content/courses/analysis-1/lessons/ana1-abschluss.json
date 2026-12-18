@@ -1,0 +1,1110 @@
+{
+  "id": "ana1-abschluss",
+  "title": "Inneres, Abschluss und Rand",
+  "subtitle": "Was innen liegt, was dazugehört, wo die Grenze verläuft",
+  "source": "Skript Jarohs, Kapitel 8 (Satz 8.16 bis Bemerkung 8.25); Übungsblatt 6, Aufgabe 1 (iii)",
+  "vault": [
+    {
+      "path": "02 Wiki/Mathematik/11 Analysis I/Metrische Räume.md",
+      "title": "Metrische Räume"
+    }
+  ],
+  "teile": {
+    "film": "Innen, am Rand, außen",
+    "begriff": "Inneres, Abschluss, Rand",
+    "satz": "Größte offene, kleinste abgeschlossene Menge",
+    "beweis": "Inneres offen, Abschluss abgeschlossen",
+    "typen": "Bestimmen und begründen",
+    "blatt": {
+      "titel": "Übungsblatt 6",
+      "md": "Aufgabe 1 (iii): der Abschluss einer endlichen Vereinigung"
+    }
+  },
+  "steps": [
+    {
+      "id": "film",
+      "type": "anim",
+      "teil": "film",
+      "md": "Die Menge $M = [0, 1) \\cup \\{2\\}$ auf der Zahlengeraden: dick das Intervall, dazu der einzelne Punkt $2$. Der grüne Streifen um den Testpunkt $x$ ist die Kugel $B_r(x) = (x - r, x + r)$. Was er trifft, entscheidet, wie $x$ zu $M$ liegt.",
+      "widget": "plot",
+      "params": {
+        "x": [
+          -0.5,
+          2.6
+        ],
+        "y": [
+          -0.5,
+          0.5
+        ],
+        "grid": false,
+        "height": 170,
+        "vars": [
+          {
+            "name": "x0",
+            "min": -0.5,
+            "max": 2.6,
+            "value": 0.5,
+            "hidden": true
+          },
+          {
+            "name": "r",
+            "min": 0,
+            "max": 1,
+            "value": 0.25,
+            "hidden": true
+          }
+        ],
+        "lines": [
+          {
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              1,
+              0
+            ],
+            "color": "accent",
+            "width": 7
+          }
+        ],
+        "vbands": [
+          {
+            "x": "x0",
+            "d": "r",
+            "color": "green"
+          }
+        ],
+        "points": [
+          {
+            "x": 2,
+            "y": 0,
+            "color": "accent"
+          },
+          {
+            "x": "x0",
+            "y": 0,
+            "color": "green",
+            "label": "x"
+          }
+        ],
+        "readout": "$x = {x0|2}$, Radius $r = {r|2}$"
+      },
+      "timeline": [
+        {
+          "caption": "Um $x = 0{,}5$ liegt der Streifen vom Radius $0{,}25$ ganz in $M$. $x$ ist ein **innerer Punkt**."
+        },
+        {
+          "caption": "Bei $x = 1$ trifft jeder Streifen, wie schmal er auch ist, links Punkte von $M$ und rechts Punkte außerhalb. $1$ ist ein **Randpunkt**: Er liegt im Abschluss, gehört aber nicht zu $M$.",
+          "to": {
+            "x0": 1,
+            "r": 0.15
+          },
+          "dur": 1600,
+          "hold": 7000
+        },
+        {
+          "caption": "Auch $x = 0$ ist ein Randpunkt, diesmal einer, der zu $M$ gehört: Links von $0$ liegt kein Punkt von $M$.",
+          "to": {
+            "x0": 0
+          },
+          "dur": 1600
+        },
+        {
+          "caption": "Der einzelne Punkt $2$: Jeder Streifen enthält ihn selbst, aber auch Punkte außerhalb. Er liegt im Abschluss und auf dem Rand, nicht im Inneren.",
+          "to": {
+            "x0": 2
+          },
+          "dur": 1800
+        },
+        {
+          "caption": "Um $x = 1{,}5$ gibt es einen Streifen ganz ohne Punkte von $M$. $1{,}5$ liegt nicht im Abschluss.",
+          "to": {
+            "x0": 1.5,
+            "r": 0.2
+          },
+          "dur": 1400
+        },
+        {
+          "caption": "Zusammen: Inneres $(0, 1)$, Abschluss $[0, 1] \\cup \\{2\\}$, Rand $\\{0, 1, 2\\}$.",
+          "hold": 7000
+        }
+      ]
+    },
+    {
+      "id": "intuition",
+      "type": "text",
+      "teil": "begriff",
+      "md": "Ein Punkt kann auf drei Arten zu einer Menge $M$ stehen. Er liegt **drinnen mit Spielraum**, wenn eine ganze Kugel um ihn in $M$ passt. Er liegt **beliebig nah dran**, wenn jede Kugel um ihn $M$ trifft, auch wenn er selbst nicht zu $M$ gehört. Und er liegt **auf der Grenze**, wenn jede Kugel um ihn sowohl $M$ als auch das Komplement trifft. Daraus werden Inneres, Abschluss und Rand."
+    },
+    {
+      "id": "definition",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Inneres, Abschluss, Rand (Definition 8.19)\n> Sei $(X, d)$ ein metrischer Raum und $M \\subset X$.\n> - Das **Innere** $M^\\circ$ besteht aus den $x \\in M$, für die es ein $\\varepsilon > 0$ mit $B_\\varepsilon(x) \\subset M$ gibt.\n> - Der **Abschluss** $\\overline M$ besteht aus den $x \\in X$ mit $B_\\varepsilon(x) \\cap M \\ne \\emptyset$ für jedes $\\varepsilon > 0$.\n> - Der **Rand** $\\partial M$ besteht aus den $x \\in X$, für die jede Kugel $B_\\varepsilon(x)$ sowohl $M$ als auch $X \\setminus M$ trifft.\n\n> [!beispiel] Beispiel\n> Für $M = [0, 1) \\cup \\{2\\} \\subset \\R$ aus dem Film ist $M^\\circ = (0, 1)$, $\\overline M = [0, 1] \\cup \\{2\\}$ und $\\partial M = \\{0, 1, 2\\}$.\n\n> [!beispiel] Nichtbeispiel\n> $1{,}5$ liegt nicht im Abschluss dieses $M$: Die Kugel $B_{1/2}(1{,}5) = (1, 2)$ enthält keinen Punkt von $M$."
+    },
+    {
+      "id": "rationale",
+      "type": "multi",
+      "teil": "begriff",
+      "label": "Verständnis",
+      "md": "Was gilt für $M = \\Q$ als Teilmenge von $\\R$? Wähle alle richtigen Aussagen.",
+      "options": [
+        {
+          "md": "Das Innere ist leer.",
+          "correct": true
+        },
+        {
+          "md": "Der Abschluss ist $\\R$.",
+          "correct": true
+        },
+        {
+          "md": "Der Rand ist $\\R$.",
+          "correct": true
+        },
+        {
+          "md": "Der Rand ist leer.",
+          "why": "Jede Kugel um jede reelle Zahl trifft $\\Q$ und $\\R \\setminus \\Q$; also ist jeder Punkt ein Randpunkt."
+        },
+        {
+          "md": "Das Innere ist $\\Q$.",
+          "why": "Um $q \\in \\Q$ enthält jede Kugel $(q - \\varepsilon, q + \\varepsilon)$ irrationale Zahlen, etwa $q + \\tfrac{\\sqrt2}{n}$ für großes $n$. Keine Kugel liegt in $\\Q$."
+        }
+      ],
+      "explain": "Jedes Intervall $(x - \\varepsilon, x + \\varepsilon)$ enthält eine rationale Zahl $q$ (Satz 4.9, $\\Q$ liegt dicht) und auch irrationale, etwa $q + \\tfrac{\\sqrt2}{n}$ für großes $n$. Also ist kein Punkt innerer Punkt, und jeder Punkt von $\\R$ liegt im Abschluss und auf dem Rand."
+    },
+    {
+      "id": "notiz",
+      "type": "note",
+      "teil": "begriff",
+      "title": "Metrische Räume",
+      "path": "02 Wiki/Mathematik/11 Analysis I/Metrische Räume.md",
+      "review": false,
+      "sections": [
+        {
+          "blocks": [
+            {
+              "md": "> [!info] Analysis I (Jarohs), Kapitel 8\n> Teil der Sammlung **Analysis I (Jarohs) MOC**."
+            }
+          ]
+        },
+        {
+          "title": "Definition",
+          "blocks": [
+            {
+              "md": "Eine **Metrik** auf einer Menge $X$ ist eine Abbildung $d: X \\times X \\to [0, \\infty)$ mit\n1. $d(x, y) = 0 \\Leftrightarrow x = y$,\n2. $d(x, y) = d(y, x)$,\n3. $d(x, z) \\le d(x, y) + d(y, z)$ (Dreiecksungleichung).\n\n$(X, d)$ heißt **metrischer Raum**. Beispiele: $d(x, y) = |x - y|$ auf $\\mathbb{R}$; $d(x, y) = \\|x - y\\|$ für jede Norm (**Normen und Skalarprodukt**); die diskrete Metrik ($d = 1$ für $x \\ne y$); der Hamming-Abstand zwischen Wörtern gleicher Länge."
+            }
+          ]
+        },
+        {
+          "title": "Kugeln, offene und abgeschlossene Mengen",
+          "blocks": [
+            {
+              "md": "- **Offene Kugel:** $B_\\varepsilon(x) = \\{y \\in X : d(x, y) < \\varepsilon\\}$.\n- $U$ heißt **offen**, wenn um jeden Punkt von $U$ eine ganze Kugel in $U$ liegt.\n- $A$ heißt **abgeschlossen**, wenn $X \\setminus A$ offen ist. Gleichwertig: Jeder Grenzwert einer konvergenten Folge aus $A$ liegt in $A$.\n\n| Menge in $\\mathbb{R}$ | offen | abgeschlossen |\n|---|---|---|\n| $(0, 1)$ | ja | nein |\n| $[0, 1]$ | nein | ja |\n| $[0, 1)$ | nein | nein |\n| $\\mathbb{R}$, $\\emptyset$ | ja | ja |\n\n„Offen“ und „abgeschlossen“ sind also keine Gegensätze."
+            }
+          ]
+        },
+        {
+          "title": "Konvergenz und Kompaktheit",
+          "blocks": [
+            {
+              "md": "$x_n \\to x$ heißt $d(x_n, x) \\to 0$; so überträgt sich alles aus **Konvergenz von Folgen**. In $\\mathbb{R}^n$ sind für eine Menge $K$ gleichwertig: $K$ ist beschränkt und abgeschlossen; jede Folge in $K$ hat eine Teilfolge, die in $K$ konvergiert (Heine-Borel, Bolzano-Weierstraß). Solche Mengen heißen **kompakt**; auf ihnen nehmen stetige Funktionen Maximum und Minimum an."
+            }
+          ]
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "md": "Welche Teilmenge von $\\R$ ist abgeschlossen, aber nicht offen?",
+        "options": [
+          {
+            "md": "$\\Z$",
+            "correct": true
+          },
+          {
+            "md": "$\\Q$",
+            "why": "$\\Q$ ist weder offen noch abgeschlossen: Jede Kugel um einen Punkt trifft $\\Q$ und das Komplement."
+          },
+          {
+            "md": "$\\R$",
+            "why": "$\\R$ ist offen und abgeschlossen zugleich."
+          },
+          {
+            "md": "$(0, \\infty)$",
+            "why": "$(0, \\infty)$ ist offen, aber nicht abgeschlossen: $0$ liegt im Abschluss, nicht in der Menge."
+          }
+        ],
+        "explain": "Das Komplement von $\\Z$ ist die Vereinigung der offenen Intervalle $(k, k + 1)$, $k \\in \\Z$, also offen; $\\Z$ ist abgeschlossen. Offen ist $\\Z$ nicht: Um $0$ passt keine Kugel in $\\Z$."
+      }
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 8.16 (abgeschlossene Mengen)\n> In $(X, d)$ sind $\\emptyset$ und $X$ abgeschlossen, jeder Durchschnitt beliebig vieler abgeschlossener Mengen ist abgeschlossen, und die Vereinigung **endlich** vieler abgeschlossener Mengen ebenso. Beweis: zu Komplementen übergehen (De Morgan) und Satz 8.10 anwenden.\n>\n> Ohne »endlich« falsch (Bemerkung 8.17): Jedes $[\\tfrac1n, 1]$ ist abgeschlossen, ihre Vereinigung über alle $n \\in \\N$ ist $(0, 1]$, und das ist nicht abgeschlossen.\n\n> [!satz] Lemma 8.18\n> Ist $A$ abgeschlossen und $U$ offen, so ist $A \\setminus U$ abgeschlossen und $U \\setminus A$ offen.\n>\n> Ohne »$U$ offen« falsch: $A = [0, 1]$ und $U = [0, \\tfrac12]$ ergeben $A \\setminus U = (\\tfrac12, 1]$, und das ist nicht abgeschlossen.\n> Ohne »$A$ abgeschlossen« falsch: $A = (0, 1)$ und $U = \\emptyset$ ergeben $A \\setminus U = (0, 1)$, ebenfalls nicht abgeschlossen."
+    },
+    {
+      "id": "satz2",
+      "type": "text",
+      "teil": "satz",
+      "md": "Werkzeug (Lemma 8.21): Für $A, B \\subset X$ ist $(A \\setminus B)^\\circ = A^\\circ \\setminus \\overline B$.\n\n> [!satz] Satz 8.22\n> Für jede Teilmenge $M \\subset X$ gilt:\n> - (i) $M^\\circ \\subset M \\subset \\overline M$.\n> - (ii) $M^\\circ$ ist offen und enthält jede offene Teilmenge von $M$. $M$ ist genau dann offen, wenn $M = M^\\circ$.\n> - (iii) $\\overline M$ ist abgeschlossen und liegt in jeder abgeschlossenen Obermenge von $M$. $M$ ist genau dann abgeschlossen, wenn $M = \\overline M$.\n> - (iv) $\\partial M = \\overline M \\setminus M^\\circ$; insbesondere ist $\\partial M$ abgeschlossen.",
+      "more": "**Beispiel 8.20.** Die offene Kugel $B_r(x)$ ist offen, also ihr eigenes Inneres. Ihr Abschluss liegt in der abgeschlossenen Kugel $\\{y : d(x, y) \\le r\\}$; in normierten Räumen sind beide gleich, in einem beliebigen metrischen Raum nicht unbedingt. In $\\R$ haben $[a, b]$, $(a, b]$, $[a, b)$ und $(a, b)$ für $a < b$ alle das Innere $(a, b)$, den Abschluss $[a, b]$ und den Rand $\\{a, b\\}$.\n\n**Bemerkung 8.23.** Es gilt $\\overline{A \\setminus B} \\subset \\overline A \\setminus B^\\circ$, aber nicht immer Gleichheit: Für $A = [0, 2]$ und $B = [0, 1]$ ist links $[1, 2]$, rechts $\\{0\\} \\cup [1, 2]$."
+    },
+    {
+      "id": "satz3",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Lemma 8.24 (Abschluss über den Abstand)\n> Sei $M \\subset X$ nichtleer. Ein Punkt $x \\in X$ liegt genau dann im Abschluss $\\overline M$, wenn $\\operatorname{dist}(x, M) = 0$.\n>\n> Voraussetzung $M \\ne \\emptyset$: Sonst ist $\\operatorname{dist}(x, M)$ nicht erklärt. Für die leere Menge gilt ohnehin $\\overline\\emptyset = \\emptyset$."
+    },
+    {
+      "id": "ana1-s-inneres-offen",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-inneres-abschluss",
+      "titel": "Das Innere ist offen",
+      "md": "Zeige Satz 8.22 (ii): Das Innere $M^\\circ$ ist offen, jede offene Teilmenge von $M$ liegt in $M^\\circ$, und $M$ ist genau dann offen, wenn $M = M^\\circ$.",
+      "haben": [
+        "$(X, d)$ metrischer Raum, $M \\subset X$",
+        "$M^\\circ = \\{x \\in M : B_\\varepsilon(x) \\subset M$ für ein $\\varepsilon > 0\\}$"
+      ],
+      "wollen": {
+        "md": "$M^\\circ$ ist offen; jede offene Menge $U \\subset M$ liegt in $M^\\circ$; $M$ offen $\\iff M = M^\\circ$",
+        "entpackt": "Offenheit: $\\forall x \\in M^\\circ\\ \\exists \\varepsilon > 0:\\ B_\\varepsilon(x) \\subset M^\\circ$"
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "x": [
+            -0.3,
+            1.4
+          ],
+          "y": [
+            -0.5,
+            0.5
+          ],
+          "grid": false,
+          "height": 160,
+          "vars": [
+            {
+              "name": "dl",
+              "min": 0,
+              "max": 0.5,
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "lines": [
+            {
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                1,
+                0
+              ],
+              "color": "accent",
+              "width": 7
+            }
+          ],
+          "vbands": [
+            {
+              "x": 0.5,
+              "d": 0.3,
+              "color": "green"
+            },
+            {
+              "x": 0.7,
+              "d": "dl",
+              "color": "orange"
+            }
+          ],
+          "points": [
+            {
+              "x": 0.5,
+              "y": 0,
+              "color": "green",
+              "label": "x"
+            },
+            {
+              "x": 0.7,
+              "y": 0,
+              "color": "orange",
+              "label": "y"
+            }
+          ]
+        },
+        "caption": "$M = [0, 1)$, ein innerer Punkt $x = 0{,}5$ mit seiner Kugel $B_{0{,}3}(x) \\subset M$ (grün) und ein Punkt $y = 0{,}7$ darin."
+      },
+      "zuege": [
+        {
+          "frage": "Sei $x \\in M^\\circ$. Welche Kugel um $x$ nimmst du als Kandidaten?",
+          "wahl": [
+            {
+              "md": "Die Kugel $B_\\varepsilon(x) \\subset M$ aus der Definition von $M^\\circ$",
+              "richtig": true
+            },
+            {
+              "md": "Die Kugel $B_1(x)$ mit dem festen Radius $1$",
+              "warum": "Sie muss nicht in $M$ liegen: Für $M = (0, 1)$ und $x = \\tfrac12$ ragt $B_1(x) = (-\\tfrac12, \\tfrac32)$ heraus."
+            },
+            {
+              "md": "Die Kugel $B_\\varepsilon(x) \\subset M^\\circ$ aus der Definition von $M^\\circ$",
+              "warum": "Die Definition liefert nur $B_\\varepsilon(x) \\subset M$. Dass die Kugel sogar in $M^\\circ$ liegt, ist gerade zu zeigen; es vorauszusetzen wäre ein Zirkelschluss."
+            }
+          ],
+          "zeile": "Sei $x \\in M^\\circ$; dann gibt es $\\varepsilon > 0$ mit $B_\\varepsilon(x) \\subset M$.",
+          "grund": "Definition des Inneren.",
+          "stuetzt": [
+            "def-inneres"
+          ]
+        },
+        {
+          "frage": "Was genau ist jetzt zu zeigen, damit $M^\\circ$ offen ist?",
+          "wahl": [
+            {
+              "md": "$B_\\varepsilon(x) \\subset M^\\circ$: Jeder Punkt der Kugel ist selbst innerer Punkt",
+              "richtig": true
+            },
+            {
+              "md": "$x \\in M^\\circ$; das ist schon bekannt, also ist nichts mehr zu tun",
+              "warum": "Dass $x$ innerer Punkt ist, war die Annahme. Offenheit von $M^\\circ$ verlangt eine Kugel um $x$, die ganz in $M^\\circ$ liegt."
+            },
+            {
+              "md": "$B_\\varepsilon(x) \\subset M$; das liefert die Definition bereits",
+              "warum": "Das zeigt nur, dass die Kugel in $M$ liegt. Sie muss in $M^\\circ$ liegen, und $M^\\circ$ kann kleiner sein als $M$: $[0, 1)^\\circ = (0, 1)$."
+            }
+          ],
+          "zeile": "Wir zeigen $B_\\varepsilon(x) \\subset M^\\circ$: Jedes $y \\in B_\\varepsilon(x)$ hat selbst eine Kugel in $M$.",
+          "grund": "Definition der Offenheit, angewandt auf die Menge $M^\\circ$.",
+          "stuetzt": [
+            "def-offen"
+          ]
+        },
+        {
+          "frage": "Sei $y \\in B_\\varepsilon(x)$. Welchen Radius wählst du um $y$?",
+          "wahl": [
+            {
+              "md": "$\\delta = \\varepsilon - d(x, y)$",
+              "richtig": true
+            },
+            {
+              "md": "$\\delta = \\varepsilon$",
+              "warum": "Zu groß, wenn $y$ nahe am Rand liegt: In $\\R$ mit $x = 0$, $\\varepsilon = 1$ und $y = 0{,}9$ ragt $B_1(y) = (-0{,}1;\\ 1{,}9)$ aus $B_1(0)$ heraus."
+            },
+            {
+              "md": "$\\delta = d(x, y)$",
+              "warum": "Für $y = x$ ist das $0$, und nahe am Rand ist es zu groß: Mit $x = 0$, $\\varepsilon = 1$, $y = 0{,}9$ reicht $B_{0{,}9}(y)$ bis $1{,}8$."
+            }
+          ],
+          "zeile": "Setze $\\delta := \\varepsilon - d(x, y) > 0$.",
+          "grund": "Wegen $y \\in B_\\varepsilon(x)$ ist $d(x, y) < \\varepsilon$; $\\delta$ ist der Restabstand zum Rand der Kugel.",
+          "szene": {
+            "to": {
+              "dl": 0.1
+            },
+            "dur": 1200,
+            "caption": "$\\delta = 0{,}3 - 0{,}2 = 0{,}1$: Die orange Kugel um $y$ reicht genau bis zum Rand der grünen."
+          },
+          "stuetzt": [
+            "def-kugel"
+          ]
+        },
+        {
+          "frage": "Warum liegt $B_\\delta(y)$ in $M$?",
+          "wahl": [
+            {
+              "md": "Dreiecksungleichung: $B_\\delta(y) \\subset B_\\varepsilon(x) \\subset M$",
+              "richtig": true
+            },
+            {
+              "md": "Weil $y$ selbst ein Element von $M$ ist",
+              "warum": "Ein Punkt von $M$ hat nicht immer eine Kugel in $M$: $0 \\in [0, 1)$, aber jede Kugel um $0$ enthält negative Zahlen."
+            },
+            {
+              "md": "Weil $B_\\delta(y)$ in $B_\\varepsilon(y)$ enthalten ist",
+              "warum": "Das stimmt wegen $\\delta \\le \\varepsilon$, aber über $B_\\varepsilon(y)$ ist nichts bekannt. In $M$ liegt die Kugel um $x$, nicht die um $y$."
+            }
+          ],
+          "zeile": "Für $z \\in B_\\delta(y)$ ist $d(x, z) \\le d(x, y) + d(y, z) < d(x, y) + \\delta = \\varepsilon$, also $B_\\delta(y) \\subset B_\\varepsilon(x) \\subset M$ und $y \\in M^\\circ$. Somit ist $B_\\varepsilon(x) \\subset M^\\circ$, und $M^\\circ$ ist offen.",
+          "grund": "Dasselbe Argument wie für die Offenheit offener Kugeln (Beispiel 8.9).",
+          "szene": {
+            "caption": "Die Kugel um $y$ liegt in der um $x$, also in $M$: Auch $y$ ist innerer Punkt."
+          },
+          "stuetzt": [
+            "s-kugel-offen",
+            "def-inneres"
+          ]
+        },
+        {
+          "frage": "Sei $U \\subset M$ offen. Warum liegt $U$ in $M^\\circ$?",
+          "wahl": [
+            {
+              "md": "Um jedes $x \\in U$ liegt eine Kugel in $U$, also auch in $M$",
+              "richtig": true
+            },
+            {
+              "md": "Wegen $U \\subset M$ und $M^\\circ \\subset M$",
+              "warum": "Zwei Teilmengen derselben Menge müssen nicht ineinander liegen. Ohne die Offenheit von $U$ geht es nicht: $\\{0\\} \\subset [0, 1)$, aber $0 \\notin [0, 1)^\\circ$."
+            },
+            {
+              "md": "Es reicht $M^\\circ \\subset U$ für jede offene Obermenge $U \\supset M$",
+              "warum": "Das ist trivial ($M^\\circ \\subset M \\subset U$) und nicht die Behauptung. Die Aussage spricht über offene **Teilmengen** von $M$."
+            }
+          ],
+          "zeile": "Sei $U \\subset M$ offen und $x \\in U$. Dann gibt es $\\varepsilon > 0$ mit $B_\\varepsilon(x) \\subset U \\subset M$, also $x \\in M^\\circ$. Somit $U \\subset M^\\circ$.",
+          "grund": "Offenheit von $U$ und Definition des Inneren.",
+          "stuetzt": [
+            "def-offen",
+            "def-inneres"
+          ]
+        },
+        {
+          "frage": "Wie folgt »$M$ offen $\\iff M = M^\\circ$«?",
+          "wahl": [
+            {
+              "md": "»$\\Rightarrow$«: $U = M$ einsetzen, dazu $M^\\circ \\subset M$; »$\\Leftarrow$«: $M^\\circ$ ist offen",
+              "richtig": true
+            },
+            {
+              "md": "»$\\Rightarrow$« gilt, »$\\Leftarrow$« nicht: $M = M^\\circ$ sagt nichts über Offenheit",
+              "warum": "Doch: Nach dem ersten Teil ist $M^\\circ$ offen, und ist $M = M^\\circ$, so ist $M$ offen."
+            },
+            {
+              "md": "Beide Richtungen allein aus $M^\\circ \\subset M$, ohne die übrigen Teile",
+              "warum": "$M^\\circ \\subset M$ gilt für jede Menge, auch für die nicht offene Menge $[0, 1)$. Für »$\\Rightarrow$« braucht man $M \\subset M^\\circ$ aus dem vorigen Zug mit $U = M$."
+            }
+          ],
+          "zeile": "Ist $M$ offen, so gibt der vorige Zug mit $U = M$ die Inklusion $M \\subset M^\\circ$, mit $M^\\circ \\subset M$ also $M = M^\\circ$. Ist umgekehrt $M = M^\\circ$, so ist $M$ offen, denn $M^\\circ$ ist offen.",
+          "grund": "$M^\\circ \\subset M$ folgt direkt aus der Definition (Teil (i)).",
+          "stuetzt": [
+            "def-offen"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Für $y \\in B_\\varepsilon(x)$ der Radius $\\delta = \\varepsilon - d(x, y) > 0$ gewählt.",
+          "Entscheidende Abschätzung: $d(x, z) \\le d(x, y) + d(y, z) < \\varepsilon$ für $z \\in B_\\delta(y)$, also $B_\\delta(y) \\subset M$.",
+          "Gezeigt ist $B_\\varepsilon(x) \\subset M^\\circ$, nicht nur $B_\\varepsilon(x) \\subset M$.",
+          "Jede offene Teilmenge $U \\subset M$ liegt in $M^\\circ$.",
+          "Beide Richtungen von »$M$ offen $\\iff M = M^\\circ$« begründet."
+        ]
+      }
+    },
+    {
+      "id": "ana1-s-abschluss-abgeschlossen",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-inneres-abschluss",
+      "titel": "Der Abschluss ist abgeschlossen",
+      "md": "Zeige Satz 8.22 (iii): $\\overline M$ ist abgeschlossen, liegt in jeder abgeschlossenen Obermenge von $M$, und $M$ ist genau dann abgeschlossen, wenn $M = \\overline M$.",
+      "haben": [
+        "$M \\subset X$",
+        "Lemma 8.21: $(A \\setminus B)^\\circ = A^\\circ \\setminus \\overline B$ für alle $A, B \\subset X$",
+        "Teil (ii): Das Innere einer Menge ist offen und enthält jede ihrer offenen Teilmengen"
+      ],
+      "wollen": {
+        "md": "$\\overline M$ ist abgeschlossen; aus $M \\subset A$, $A$ abgeschlossen, folgt $\\overline M \\subset A$; $M$ abgeschlossen $\\iff M = \\overline M$"
+      },
+      "zuege": [
+        {
+          "frage": "Was heißt »$\\overline M$ ist abgeschlossen« nach Definition?",
+          "wahl": [
+            {
+              "md": "Das Komplement $X \\setminus \\overline M$ ist offen",
+              "richtig": true
+            },
+            {
+              "md": "$\\overline M$ ist nicht offen",
+              "warum": "Abgeschlossen ist nicht das Gegenteil von offen: $\\R$ ist beides, $[0, 1)$ keines von beiden."
+            },
+            {
+              "md": "$\\overline M$ enthält alle seine inneren Punkte",
+              "warum": "Das gilt für jede Menge, denn $N^\\circ \\subset N$, und sagt nichts. Abgeschlossen heißt: Das Komplement ist offen."
+            }
+          ],
+          "zeile": "Zu zeigen ist zuerst: $X \\setminus \\overline M$ ist offen.",
+          "grund": "Definition 8.14.",
+          "stuetzt": [
+            "def-abgeschlossen"
+          ]
+        },
+        {
+          "frage": "Wie schreibst du $X \\setminus \\overline M$ als ein Inneres?",
+          "wahl": [
+            {
+              "md": "Lemma 8.21 mit $A = X$, $B = M$: $(X \\setminus M)^\\circ = X^\\circ \\setminus \\overline M$",
+              "richtig": true
+            },
+            {
+              "md": "Lemma 8.21 mit $A = M$, $B = X$: $(M \\setminus X)^\\circ = M^\\circ \\setminus \\overline X$",
+              "warum": "Vertauschte Rollen: $M \\setminus X$ ist leer, und es entsteht nur $\\emptyset = \\emptyset$. Das Komplement von $\\overline M$ kommt so nicht vor."
+            },
+            {
+              "md": "Ohne Lemma: $X \\setminus \\overline M = \\overline{X \\setminus M}$",
+              "warum": "Das stimmt nicht: Für $M = [0, 1]$ in $\\R$ ist links $\\R \\setminus [0, 1]$, rechts $(-\\infty, 0] \\cup [1, \\infty)$."
+            }
+          ],
+          "zeile": "Nach Lemma 8.21 mit $A = X$ und $B = M$ ist $(X \\setminus M)^\\circ = X^\\circ \\setminus \\overline M$.",
+          "grund": "Lemma 8.21 gilt für beliebige $A, B \\subset X$.",
+          "stuetzt": [
+            "def-inneres",
+            "def-abschluss"
+          ]
+        },
+        {
+          "frage": "Was ist $X^\\circ$?",
+          "wahl": [
+            {
+              "md": "$X^\\circ = X$: Jede Kugel um jeden Punkt liegt in $X$",
+              "richtig": true
+            },
+            {
+              "md": "$X^\\circ = \\emptyset$: Um $X$ herum ist kein Platz mehr",
+              "warum": "Umgekehrt: Jede Kugel $B_\\varepsilon(x)$ ist eine Teilmenge von $X$, also ist jeder Punkt innerer Punkt von $X$."
+            },
+            {
+              "md": "Das hängt von der Metrik auf $X$ ab",
+              "warum": "Nein: $B_\\varepsilon(x) \\subset X$ gilt in jedem metrischen Raum, also ist immer $X^\\circ = X$."
+            }
+          ],
+          "zeile": "Da $X$ offen ist, gilt $X^\\circ = X$, also $X \\setminus \\overline M = (X \\setminus M)^\\circ$. Das ist nach Teil (ii) offen; damit ist $\\overline M$ abgeschlossen.",
+          "grund": "Satz 8.10: $X$ ist offen; Teil (ii): Das Innere jeder Menge ist offen.",
+          "stuetzt": [
+            "def-offen",
+            "def-inneres"
+          ]
+        },
+        {
+          "frage": "Sei $A \\supset M$ abgeschlossen. Wie vergleichst du $\\overline M$ mit $A$?",
+          "wahl": [
+            {
+              "md": "Komplemente: $X \\setminus A$ ist offen und liegt in $X \\setminus M$",
+              "richtig": true
+            },
+            {
+              "md": "Jeder Punkt von $\\overline M$ liegt in $M$, also in $A$",
+              "warum": "$\\overline M$ ist im Allgemeinen größer als $M$: $1 \\in \\overline{[0, 1)}$, aber $1 \\notin [0, 1)$."
+            },
+            {
+              "md": "Aus $M \\subset A$ folgt $X \\setminus M \\subset X \\setminus A$",
+              "warum": "Komplementbildung dreht die Inklusion um: Aus $M \\subset A$ folgt $X \\setminus A \\subset X \\setminus M$."
+            }
+          ],
+          "zeile": "Ist $A \\supset M$ abgeschlossen, so ist $X \\setminus A$ offen und $X \\setminus A \\subset X \\setminus M$.",
+          "grund": "Definition der Abgeschlossenheit; Komplementbildung kehrt Inklusionen um.",
+          "stuetzt": [
+            "def-abgeschlossen"
+          ]
+        },
+        {
+          "frage": "Was liefert Teil (ii) für die offene Menge $X \\setminus A$?",
+          "wahl": [
+            {
+              "md": "$X \\setminus A \\subset (X \\setminus M)^\\circ = X \\setminus \\overline M$, also $\\overline M \\subset A$",
+              "richtig": true
+            },
+            {
+              "md": "$X \\setminus A \\subset (X \\setminus M)^\\circ = X \\setminus \\overline M$, also $A \\subset \\overline M$",
+              "warum": "Beim Übergang zum Komplement dreht sich die Inklusion: Aus $X \\setminus A \\subset X \\setminus \\overline M$ folgt $\\overline M \\subset A$. Für $M = \\{0\\}$, $A = [0, 1]$ wäre sonst $[0, 1] \\subset \\{0\\}$."
+            },
+            {
+              "md": "$X \\setminus A = (X \\setminus M)^\\circ = X \\setminus \\overline M$, also $\\overline M = A$",
+              "warum": "Gleichheit gilt nicht: Für $M = \\{0\\}$ und $A = [0, 1]$ ist $\\overline M = \\{0\\} \\ne A$. Teil (ii) liefert nur die Inklusion."
+            }
+          ],
+          "zeile": "Nach Teil (ii) liegt die offene Menge $X \\setminus A \\subset X \\setminus M$ im Inneren: $X \\setminus A \\subset (X \\setminus M)^\\circ = X \\setminus \\overline M$. Komplementbildung gibt $\\overline M \\subset A$.",
+          "grund": "Teil (ii) für die Menge $X \\setminus M$, dann die Gleichung aus Zug 3.",
+          "stuetzt": [
+            "def-inneres",
+            "def-offen"
+          ]
+        },
+        {
+          "frage": "Wie folgt »$M$ abgeschlossen $\\iff M = \\overline M$«?",
+          "wahl": [
+            {
+              "md": "»$\\Rightarrow$«: $A = M$ einsetzen, dazu $M \\subset \\overline M$; »$\\Leftarrow$«: $\\overline M$ ist abgeschlossen",
+              "richtig": true
+            },
+            {
+              "md": "»$\\Rightarrow$«: Abgeschlossene Mengen enthalten keine Randpunkte, also $\\overline M = M$",
+              "warum": "Abgeschlossene Mengen enthalten gerade alle ihre Randpunkte, etwa $0, 1 \\in [0, 1]$. Der Schluss läuft über $A = M$ im vorigen Zug."
+            },
+            {
+              "md": "»$\\Leftarrow$«: Aus $M = \\overline M$ folgt $M = M^\\circ$, also ist $M$ offen und abgeschlossen",
+              "warum": "Das verwechselt Abschluss und Inneres: $[0, 1] = \\overline{[0, 1]}$, aber $[0, 1]^\\circ = (0, 1)$."
+            }
+          ],
+          "zeile": "Ist $M$ abgeschlossen, so gibt der vorige Zug mit $A = M$ die Inklusion $\\overline M \\subset M$, mit $M \\subset \\overline M$ also $M = \\overline M$. Ist umgekehrt $M = \\overline M$, so ist $M$ abgeschlossen, denn $\\overline M$ ist es.",
+          "grund": "$M \\subset \\overline M$ (Teil (i)): Jede Kugel um $x \\in M$ enthält $x$.",
+          "stuetzt": [
+            "def-abschluss"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Lemma 8.21 mit $A = X$, $B = M$ und $X^\\circ = X$ ergibt $X \\setminus \\overline M = (X \\setminus M)^\\circ$.",
+          "Offenheit von $(X \\setminus M)^\\circ$ aus Teil (ii), daraus: $\\overline M$ ist abgeschlossen.",
+          "Für abgeschlossenes $A \\supset M$: $X \\setminus A \\subset (X \\setminus M)^\\circ$ wegen der Maximalität in Teil (ii).",
+          "Komplementbildung mit umgedrehter Inklusion ergibt $\\overline M \\subset A$.",
+          "Beide Richtungen von »$M$ abgeschlossen $\\iff M = \\overline M$« begründet."
+        ]
+      }
+    },
+    {
+      "id": "ana1-s-abschluss-dist-hin",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-abschluss-dist",
+      "titel": "Abschluss hat Abstand null",
+      "md": "Zeige die Hinrichtung von Lemma 8.24: Liegt $x$ im Abschluss der nichtleeren Menge $M$, so ist $\\operatorname{dist}(x, M) = 0$.",
+      "haben": [
+        "$\\emptyset \\ne M \\subset X$",
+        "$x \\in \\overline M$, also $B_\\varepsilon(x) \\cap M \\ne \\emptyset$ für jedes $\\varepsilon > 0$"
+      ],
+      "wollen": {
+        "md": "$\\operatorname{dist}(x, M) = 0$"
+      },
+      "zuege": [
+        {
+          "frage": "Wie zeigst du, dass die Zahl $\\operatorname{dist}(x, M)$ gleich $0$ ist?",
+          "wahl": [
+            {
+              "md": "Aus $\\operatorname{dist}(x, M) \\ge 0$ und $\\operatorname{dist}(x, M) < \\varepsilon$ für jedes $\\varepsilon > 0$",
+              "richtig": true
+            },
+            {
+              "md": "Einen Punkt $m \\in M$ mit $d(x, m) = 0$ finden",
+              "warum": "Dann wäre $x = m \\in M$. Punkte des Abschlusses liegen aber nicht immer in $M$: $1 \\in \\overline{[0, 1)}$ und $\\operatorname{dist}(1, [0, 1)) = 0$, ohne dass es ein solches $m$ gibt."
+            },
+            {
+              "md": "Aus $\\operatorname{dist}(x, M) \\ge 0$ und $\\operatorname{dist}(x, M) < \\varepsilon$ für ein passendes $\\varepsilon > 0$",
+              "warum": "Ein einzelnes $\\varepsilon$ reicht nicht: $0{,}5 < 1$, aber $0{,}5 \\ne 0$. Erst eine nichtnegative Zahl unter **jedem** positiven $\\varepsilon$ ist $0$."
+            }
+          ],
+          "zeile": "Es gilt $\\operatorname{dist}(x, M) \\ge 0$, da alle $d(x, m) \\ge 0$ sind. Es genügt also $\\operatorname{dist}(x, M) < \\varepsilon$ für jedes $\\varepsilon > 0$.",
+          "grund": "Ist $a \\ge 0$ und $a < \\varepsilon$ für alle $\\varepsilon > 0$, so ist $a = 0$; sonst wähle $\\varepsilon = a$.",
+          "stuetzt": [
+            "def-dist"
+          ]
+        },
+        {
+          "frage": "Sei $\\varepsilon > 0$. Was liefert $x \\in \\overline M$?",
+          "wahl": [
+            {
+              "md": "Ein $m \\in M$ mit $d(x, m) < \\varepsilon$",
+              "richtig": true
+            },
+            {
+              "md": "Ein $m \\in M$ mit $d(x, m) < \\varepsilon$ für alle $\\varepsilon > 0$ zugleich",
+              "warum": "Das hieße $d(x, m) = 0$, also $x = m \\in M$. Der Punkt $m$ hängt von $\\varepsilon$ ab; für $x = 1$ und $M = [0, 1)$ ist er mit kleinerem $\\varepsilon$ ein anderer."
+            },
+            {
+              "md": "Die Inklusion $B_\\varepsilon(x) \\subset M$",
+              "warum": "Das wäre ein innerer Punkt. Der Abschluss verlangt nur, dass die Kugel $M$ trifft: $B_\\varepsilon(1) \\not\\subset [0, 1)$, obwohl $1 \\in \\overline{[0, 1)}$."
+            }
+          ],
+          "zeile": "Zu $\\varepsilon > 0$ gibt es $m \\in B_\\varepsilon(x) \\cap M$, also $m \\in M$ mit $d(x, m) < \\varepsilon$.",
+          "grund": "Definition des Abschlusses und der Kugel.",
+          "stuetzt": [
+            "def-abschluss",
+            "def-kugel"
+          ]
+        },
+        {
+          "frage": "Wie vergleichst du $\\operatorname{dist}(x, M)$ mit $d(x, m)$?",
+          "wahl": [
+            {
+              "md": "$\\operatorname{dist}(x, M) \\le d(x, m)$: Das Infimum liegt unter jedem Element",
+              "richtig": true
+            },
+            {
+              "md": "$\\operatorname{dist}(x, M) \\ge d(x, m)$: Das Infimum ist die größte Schranke",
+              "warum": "Das Infimum ist die größte **untere** Schranke, liegt also unter jedem $d(x, m)$, nicht darüber."
+            },
+            {
+              "md": "$\\operatorname{dist}(x, M) = d(x, m)$: $m$ ist der nächste Punkt",
+              "warum": "$m$ ist irgendein Punkt in der Kugel, nicht der nächste; einen nächsten muss es nicht geben."
+            }
+          ],
+          "zeile": "Also $0 \\le \\operatorname{dist}(x, M) \\le d(x, m) < \\varepsilon$.",
+          "grund": "Das Infimum ist untere Schranke von $\\{d(x, m) : m \\in M\\}$.",
+          "stuetzt": [
+            "def-supremum",
+            "def-dist"
+          ]
+        },
+        {
+          "frage": "Was folgt daraus, dass $\\varepsilon > 0$ beliebig war?",
+          "wahl": [
+            {
+              "md": "$\\operatorname{dist}(x, M) < \\varepsilon$ für jedes $\\varepsilon > 0$, also $\\operatorname{dist}(x, M) = 0$",
+              "richtig": true
+            },
+            {
+              "md": "Es gibt ein $m \\in M$ mit $d(x, m) = 0$, also $x \\in M$",
+              "warum": "Zu jedem $\\varepsilon$ gibt es ein eigenes $m$; ein gemeinsames mit Abstand $0$ folgt nicht. Und $x$ muss nicht in $M$ liegen: $\\operatorname{dist}(1, [0, 1)) = 0$, aber $1 \\notin [0, 1)$."
+            },
+            {
+              "md": "$\\operatorname{dist}(x, M) < \\varepsilon$ nur für das gewählte $\\varepsilon$, also bloß klein",
+              "warum": "Die Rechnung gilt für jedes $\\varepsilon > 0$. Eine nichtnegative Zahl unter jedem positiven $\\varepsilon$ ist $0$: Wäre $\\operatorname{dist}(x, M) = a > 0$, so verletzte $\\varepsilon = a$ die Ungleichung."
+            }
+          ],
+          "zeile": "Da $\\varepsilon > 0$ beliebig war, ist $0 \\le \\operatorname{dist}(x, M) < \\varepsilon$ für alle $\\varepsilon > 0$, also $\\operatorname{dist}(x, M) = 0$.",
+          "grund": "Das Kriterium aus dem ersten Zug; der Punkt $m$ darf zu jedem $\\varepsilon$ ein anderer sein.",
+          "stuetzt": []
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$\\operatorname{dist}(x, M) \\ge 0$ genannt; zu zeigen bleibt $\\operatorname{dist}(x, M) < \\varepsilon$ für jedes $\\varepsilon > 0$.",
+          "Erst $\\varepsilon$, dann $m \\in B_\\varepsilon(x) \\cap M$ aus $x \\in \\overline M$.",
+          "Entscheidende Abschätzung: $\\operatorname{dist}(x, M) \\le d(x, m) < \\varepsilon$, mit dem Infimum als unterer Schranke.",
+          "Schluss auf $\\operatorname{dist}(x, M) = 0$ aus der Beliebigkeit von $\\varepsilon$."
+        ]
+      }
+    },
+    {
+      "id": "ana1-s-abschluss-dist-rueck",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-abschluss-dist",
+      "titel": "Abstand null gibt Abschluss",
+      "md": "Zeige die Rückrichtung von Lemma 8.24: Ist $\\operatorname{dist}(x, M) = 0$ für eine nichtleere Menge $M$, so liegt $x$ im Abschluss von $M$.",
+      "haben": [
+        "$\\emptyset \\ne M \\subset X$",
+        "$\\operatorname{dist}(x, M) = 0$"
+      ],
+      "wollen": {
+        "md": "$x \\in \\overline M$",
+        "entpackt": "$\\forall \\varepsilon > 0:\\ B_\\varepsilon(x) \\cap M \\ne \\emptyset$"
+      },
+      "zuege": [
+        {
+          "frage": "Womit beginnt der Beweis?",
+          "wahl": [
+            {
+              "md": "Ein beliebiges $\\varepsilon > 0$ festhalten",
+              "richtig": true
+            },
+            {
+              "md": "Ein $m \\in M$ mit $d(x, m) = 0$ wählen",
+              "warum": "Das Infimum $0$ muss nicht angenommen werden: $\\operatorname{dist}(0, (0, 1)) = 0$, aber $d(0, m) = m > 0$ für jedes $m \\in (0, 1)$."
+            },
+            {
+              "md": "$\\varepsilon = 1$ wählen und $B_1(x) \\cap M \\ne \\emptyset$ zeigen",
+              "warum": "Ein einziges $\\varepsilon$ reicht nicht; der Abschluss verlangt, dass **jede** Kugel um $x$ die Menge trifft."
+            }
+          ],
+          "zeile": "Sei $\\varepsilon > 0$.",
+          "grund": "Das Ziel beginnt mit »für alle $\\varepsilon > 0$«.",
+          "stuetzt": [
+            "def-abschluss"
+          ]
+        },
+        {
+          "frage": "Was sagt $\\varepsilon > 0 = \\operatorname{dist}(x, M)$ über die Zahl $\\varepsilon$?",
+          "wahl": [
+            {
+              "md": "$\\varepsilon$ ist keine untere Schranke der Abstände $d(x, m)$",
+              "richtig": true
+            },
+            {
+              "md": "$\\varepsilon$ ist eine untere Schranke der Abstände $d(x, m)$",
+              "warum": "Dann wäre $\\varepsilon$ höchstens das Infimum $0$, im Widerspruch zu $\\varepsilon > 0$. Über der größten unteren Schranke liegt keine weitere."
+            },
+            {
+              "md": "$\\varepsilon$ ist eine obere Schranke der Abstände $d(x, m)$",
+              "warum": "Über große Abstände sagt das Infimum nichts: Für $M = [0, 5]$ und $x = 0$ ist $\\operatorname{dist}(x, M) = 0$, aber $d(0, 5) = 5$."
+            }
+          ],
+          "zeile": "Wegen $\\varepsilon > 0 = \\operatorname{dist}(x, M)$ ist $\\varepsilon$ keine untere Schranke von $\\{d(x, m) : m \\in M\\}$.",
+          "grund": "$\\operatorname{dist}(x, M)$ ist die größte untere Schranke; eine größere Zahl ist keine.",
+          "stuetzt": [
+            "def-supremum",
+            "def-dist"
+          ]
+        },
+        {
+          "frage": "Was heißt »keine untere Schranke« konkret?",
+          "wahl": [
+            {
+              "md": "Es gibt ein $m \\in M$ mit $d(x, m) < \\varepsilon$",
+              "richtig": true
+            },
+            {
+              "md": "Für alle $m \\in M$ ist $d(x, m) < \\varepsilon$",
+              "warum": "Verneint wird »für alle $m$ ist $\\varepsilon \\le d(x, m)$«; daraus wird »es gibt ein $m$ mit $d(x, m) < \\varepsilon$«, nicht »für alle«. Für $M = [0, 5]$, $x = 0$ ist $d(0, 5) = 5$."
+            },
+            {
+              "md": "Es gibt ein $m \\in M$ mit $d(x, m) \\le \\varepsilon$",
+              "warum": "Die Verneinung von $\\varepsilon \\le d(x, m)$ ist die strikte Ungleichung $d(x, m) < \\varepsilon$. Mit $\\le$ läge $m$ womöglich nicht in der offenen Kugel $B_\\varepsilon(x)$."
+            }
+          ],
+          "zeile": "Es gibt also $m \\in M$ mit $d(x, m) < \\varepsilon$, das heißt $m \\in B_\\varepsilon(x) \\cap M$.",
+          "grund": "Verneinung von »$\\varepsilon \\le d(x, m)$ für alle $m \\in M$«.",
+          "stuetzt": [
+            "def-kugel"
+          ]
+        },
+        {
+          "frage": "Welche Aussage über die Kugeln um $x$ ist damit gezeigt?",
+          "wahl": [
+            {
+              "md": "Jede Kugel $B_\\varepsilon(x)$ trifft $M$, also $x \\in \\overline M$",
+              "richtig": true
+            },
+            {
+              "md": "Jede Kugel $B_\\varepsilon(x)$ liegt in $M$, also $x \\in M^\\circ$",
+              "warum": "Gefunden ist nur ein Punkt von $M$ in der Kugel, nicht die ganze Kugel: Für $M = (0, 1)$ und $x = 0$ ist $\\operatorname{dist}(0, M) = 0$, aber jede Kugel um $0$ enthält negative Zahlen."
+            },
+            {
+              "md": "Alle Kugeln enthalten dasselbe $m$, also $x = m \\in M$",
+              "warum": "$m$ hängt von $\\varepsilon$ ab, ein gemeinsames gibt es im Allgemeinen nicht: Für $M = (0, 1)$ und $x = 0$ liegt kein Punkt von $M$ in allen Kugeln, und $0 \\notin M$."
+            }
+          ],
+          "zeile": "Da $\\varepsilon > 0$ beliebig war, ist $B_\\varepsilon(x) \\cap M \\ne \\emptyset$ für jedes $\\varepsilon > 0$, also $x \\in \\overline M$.",
+          "grund": "Definition des Abschlusses.",
+          "stuetzt": [
+            "def-abschluss"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Für ein beliebiges $\\varepsilon > 0$ geführt.",
+          "Entscheidender Schritt: $\\varepsilon > \\operatorname{dist}(x, M)$ ist keine untere Schranke, also gibt es $m \\in M$ mit $d(x, m) < \\varepsilon$.",
+          "Kein nächster Punkt mit $d(x, m) = 0$ vorausgesetzt.",
+          "Schluss: $B_\\varepsilon(x) \\cap M \\ne \\emptyset$ für alle $\\varepsilon > 0$, also $x \\in \\overline M$."
+        ]
+      }
+    },
+    {
+      "id": "einordnen",
+      "type": "sort",
+      "teil": "typen",
+      "label": "Inneres, Abschluss und Rand bestimmen",
+      "md": "Ordne die Punkte für $M = (-1, 1] \\cup \\{3\\} \\subset \\R$ ein.",
+      "categories": [
+        "innerer Punkt",
+        "Randpunkt",
+        "nicht im Abschluss"
+      ],
+      "items": [
+        {
+          "md": "$x = 0$",
+          "cat": 0
+        },
+        {
+          "md": "$x = 0{,}5$",
+          "cat": 0
+        },
+        {
+          "md": "$x = -1$",
+          "cat": 1
+        },
+        {
+          "md": "$x = 1$",
+          "cat": 1
+        },
+        {
+          "md": "$x = 3$",
+          "cat": 1
+        },
+        {
+          "md": "$x = 2$",
+          "cat": 2
+        }
+      ],
+      "explain": "$M^\\circ = (-1, 1)$, $\\overline M = [-1, 1] \\cup \\{3\\}$ und $\\partial M = \\{-1, 1, 3\\}$. Ob ein Randpunkt zu $M$ gehört, spielt keine Rolle: $-1 \\notin M$, $1 \\in M$. Um $2$ enthält die Kugel $(1{,}5;\\ 2{,}5)$ keinen Punkt von $M$."
+    },
+    {
+      "id": "abstand-null",
+      "type": "truefalse",
+      "teil": "typen",
+      "label": "Abschluss über den Abstand",
+      "md": "Für $M = \\{q \\in \\Q : q^2 < 2\\}$ gilt $\\sqrt2 \\in \\overline M$.",
+      "answer": true,
+      "explain": "Zu $\\varepsilon > 0$ gibt es nach Satz 4.9 ein $q \\in \\Q$ mit $\\max(0, \\sqrt2 - \\varepsilon) < q < \\sqrt2$. Dann ist $0 < q < \\sqrt2$, also $q^2 < 2$ und $q \\in M$, und $|\\sqrt2 - q| < \\varepsilon$. Also ist $\\operatorname{dist}(\\sqrt2, M) = 0$, und nach Lemma 8.24 liegt $\\sqrt2$ im Abschluss, obwohl $\\sqrt2 \\notin M$."
+    },
+    {
+      "id": "v4",
+      "type": "truefalse",
+      "teil": "typen",
+      "label": "Aussage prüfen",
+      "md": "In jedem metrischen Raum ist die abgeschlossene Kugel $\\{y : d(x, y) \\le r\\}$ der Abschluss der offenen Kugel $B_r(x)$.",
+      "answer": false,
+      "explain": "Falsch. Nach Beispiel 8.20 liegt der Abschluss von $B_r(x)$ stets in der abgeschlossenen Kugel, und in normierten Räumen sind beide gleich. Im Allgemeinen nicht: In der diskreten Metrik ist $B_1(x) = \\{x\\}$, und diese Menge ist abgeschlossen, also ihr eigener Abschluss. Die abgeschlossene Kugel $\\{y : d(x, y) \\le 1\\}$ ist dagegen ganz $X$."
+    },
+    {
+      "id": "rand-abg",
+      "type": "truefalse",
+      "teil": "typen",
+      "md": "Der Rand $\\partial M$ jeder Teilmenge $M$ eines metrischen Raums ist abgeschlossen.",
+      "answer": true,
+      "explain": "Nach Satz 8.22 (iv) ist $\\partial M = \\overline M \\setminus M^\\circ$. Der Abschluss ist abgeschlossen, das Innere offen, und nach Lemma 8.18 ist eine abgeschlossene Menge ohne eine offene wieder abgeschlossen. Beispiel: $\\partial \\Q = \\R$."
+    },
+    {
+      "id": "relativ",
+      "type": "truefalse",
+      "teil": "typen",
+      "label": "Relativ offen",
+      "md": "Die Menge $(1, 2]$ ist offen im metrischen Raum $[0, 2]$ mit der Metrik $d(x, y) = |x - y|$.",
+      "answer": true,
+      "explain": "Mit der eingeschränkten Metrik ist $[0, 2]$ selbst ein metrischer Raum (Bemerkung 8.3), und seine Kugeln sind $(x - r, x + r) \\cap [0, 2]$ (Bemerkung 8.25). Um $2$ ist das $(2 - r, 2]$, für $r \\le 1$ ganz in $(1, 2]$; um $x \\in (1, 2)$ passt $r = \\min(x - 1, 2 - x)$. Kurz: $(1, 2] = (1, 3) \\cap [0, 2]$. In $\\R$ ist $(1, 2]$ dagegen nicht offen, denn jede Kugel um $2$ enthält Zahlen größer als $2$."
+    },
+    {
+      "id": "ana1-b06-1c",
+      "type": "gang",
+      "teil": "blatt",
+      "knoten": "b6-1c",
+      "label": "Blatt 6 · Aufgabe 1",
+      "titel": "Abschluss endlicher Vereinigungen",
+      "md": "Folgere aus Teil (ii) und Lemma 8.24: Für beliebige $M_1, \\dots, M_n \\subset X$ ist der Abschluss der Vereinigung die Vereinigung der Abschlüsse. (Auf dem Blatt steht »aus (iii)«; gemeint ist Teil (ii).)",
+      "haben": [
+        "$M_1, \\dots, M_n \\subset X$ beliebig",
+        "Teil (ii): $\\operatorname{dist}\\big(x, \\bigcup_{i=1}^n M_i\\big) = \\min_i \\operatorname{dist}(x, M_i)$ für nichtleere $M_i$",
+        "Lemma 8.24: $x \\in \\overline M \\iff \\operatorname{dist}(x, M) = 0$ für $M \\ne \\emptyset$"
+      ],
+      "wollen": {
+        "md": "$\\overline{\\bigcup_{i=1}^n M_i} = \\bigcup_{i=1}^n \\overline{M_i}$"
+      },
+      "zuege": [
+        {
+          "frage": "Die $M_i$ dürfen leer sein. Wie gehst du damit um?",
+          "wahl": [
+            {
+              "md": "Leere $M_i$ weglassen, da $\\overline\\emptyset = \\emptyset$; sind alle leer, sind beide Seiten leer",
+              "richtig": true
+            },
+            {
+              "md": "Lemma 8.24 auch auf die leeren $M_i$ anwenden; es gilt für jede Teilmenge",
+              "warum": "Für $M = \\emptyset$ ist $\\operatorname{dist}(x, M)$ nicht erklärt; Lemma 8.24 setzt eine nichtleere Menge voraus."
+            },
+            {
+              "md": "Gar nicht; Teil (ii) gilt auch für leere Mengen $M_i$",
+              "warum": "Teil (ii) braucht nichtleere $M_i$, sonst ist der Abstand nicht erklärt. Leere Mengen muss man vorher abtrennen."
+            }
+          ],
+          "zeile": "Leere $M_i$ ändern keine der beiden Seiten, denn $\\overline\\emptyset = \\emptyset$; sind alle $M_i$ leer, sind beide Seiten leer. Ohne Einschränkung sind also alle $M_i$ nichtleer.",
+          "grund": "Keine Kugel trifft die leere Menge, also ist $\\overline\\emptyset = \\emptyset$.",
+          "stuetzt": [
+            "def-abschluss"
+          ]
+        },
+        {
+          "frage": "Wie übersetzt du $x \\in \\overline{\\bigcup_{i=1}^n M_i}$ in eine Aussage über Abstände?",
+          "wahl": [
+            {
+              "md": "Lemma 8.24: $\\operatorname{dist}\\big(x, \\bigcup_{i=1}^n M_i\\big) = 0$",
+              "richtig": true
+            },
+            {
+              "md": "Als $x \\in \\bigcup_{i=1}^n M_i$",
+              "warum": "Der Abschluss ist größer als die Menge: $1 \\in \\overline{[0, 1)}$, aber $1 \\notin [0, 1)$."
+            },
+            {
+              "md": "Als $\\operatorname{dist}(x, M_i) = 0$ für alle $i$",
+              "warum": "Das gilt im Allgemeinen nicht: Für $M_1 = \\{0\\}$, $M_2 = \\{5\\}$ und $x = 0$ liegt $x$ im Abschluss der Vereinigung, aber $\\operatorname{dist}(0, M_2) = 5$."
+            }
+          ],
+          "zeile": "$x \\in \\overline{\\bigcup_{i=1}^n M_i} \\iff \\operatorname{dist}\\big(x, \\bigcup_{i=1}^n M_i\\big) = 0$.",
+          "grund": "Lemma 8.24 für die nichtleere Menge $\\bigcup_{i=1}^n M_i$.",
+          "stuetzt": [
+            "s-abschluss-dist"
+          ]
+        },
+        {
+          "frage": "Was liefert Teil (ii) für diesen Abstand?",
+          "wahl": [
+            {
+              "md": "$\\operatorname{dist}\\big(x, \\bigcup_{i=1}^n M_i\\big) = 0 \\iff \\min_i \\operatorname{dist}(x, M_i) = 0$",
+              "richtig": true
+            },
+            {
+              "md": "$\\operatorname{dist}\\big(x, \\bigcup_{i=1}^n M_i\\big) = \\sum_i \\operatorname{dist}(x, M_i)$",
+              "warum": "Abstände zu Teilen addieren sich nicht; Teil (ii) liefert das Minimum. Für $x \\in M_1$ ist der Abstand zur Vereinigung $0$, die Summe kann positiv sein."
+            },
+            {
+              "md": "$\\operatorname{dist}\\big(x, \\bigcup_{i=1}^n M_i\\big) = \\max_i \\operatorname{dist}(x, M_i)$",
+              "warum": "Der nächste Teil bestimmt den Abstand, nicht der fernste: $\\operatorname{dist}(0, \\{0\\} \\cup \\{5\\}) = 0 \\ne 5$."
+            }
+          ],
+          "zeile": "Nach Teil (ii) ist das gleichwertig mit $\\min\\{\\operatorname{dist}(x, M_i) : 1 \\le i \\le n\\} = 0$.",
+          "grund": "Teil (ii) für die nichtleeren Mengen $M_1, \\dots, M_n$.",
+          "stuetzt": [
+            "b6-1b"
+          ]
+        },
+        {
+          "frage": "Wann ist ein Minimum endlich vieler nichtnegativer Zahlen gleich $0$?",
+          "wahl": [
+            {
+              "md": "Wenn mindestens eine der Zahlen $0$ ist",
+              "richtig": true
+            },
+            {
+              "md": "Wenn alle der Zahlen $0$ sind",
+              "warum": "$\\min\\{0, 5\\} = 0$, obwohl $5 \\ne 0$. Das Minimum ist die kleinste der Zahlen."
+            },
+            {
+              "md": "Wenn die Zahlen beliebig klein werden",
+              "warum": "Bei endlich vielen Zahlen gibt es kein »beliebig klein«: Das Minimum ist eine der Zahlen selbst. Erst bei unendlich vielen könnte ein Infimum $0$ sein, ohne dass eine Zahl $0$ ist."
+            }
+          ],
+          "zeile": "Das Minimum endlich vieler Zahlen ist eine von ihnen, also: $\\min_i \\operatorname{dist}(x, M_i) = 0 \\iff \\operatorname{dist}(x, M_i) = 0$ für ein $i$.",
+          "grund": "Alle Abstände sind $\\ge 0$, und das Minimum wird bei einem Index angenommen.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Wie wird aus »$\\operatorname{dist}(x, M_i) = 0$ für ein $i$« eine Aussage über Abschlüsse?",
+          "wahl": [
+            {
+              "md": "Lemma 8.24 für $M_i$: $x \\in \\overline{M_i}$ für ein $i$, also $x \\in \\bigcup_i \\overline{M_i}$",
+              "richtig": true
+            },
+            {
+              "md": "Lemma 8.24 für $M_i$: $x \\in M_i$ für ein $i$, also $x \\in \\bigcup_i M_i$",
+              "warum": "Abstand $0$ gibt nur den Abschluss: $\\operatorname{dist}(1, [0, 1)) = 0$, aber $1 \\notin [0, 1)$."
+            },
+            {
+              "md": "Die Kette gilt ebenso für unendlich viele $M_i$, also allgemein",
+              "warum": "Bei unendlich vielen Mengen wird das Minimum zum Infimum, und der vorige Schritt bricht: Für $M_i = \\{\\tfrac1i\\}$ liegt $0$ im Abschluss der Vereinigung, aber in keinem $\\overline{M_i} = \\{\\tfrac1i\\}$."
+            }
+          ],
+          "zeile": "Nach Lemma 8.24 ist $\\operatorname{dist}(x, M_i) = 0 \\iff x \\in \\overline{M_i}$. Insgesamt: $x \\in \\overline{\\bigcup_{i=1}^n M_i} \\iff x \\in \\overline{M_i}$ für ein $i \\iff x \\in \\bigcup_{i=1}^n \\overline{M_i}$, also sind beide Mengen gleich.",
+          "grund": "Jede Umformung der Kette ist eine Äquivalenz; deshalb gelten beide Inklusionen zugleich.",
+          "stuetzt": [
+            "s-abschluss-dist",
+            "def-abschluss"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Leere $M_i$ vorab behandelt ($\\overline\\emptyset = \\emptyset$); Lemma 8.24 und Teil (ii) nur für nichtleere Mengen benutzt.",
+          "Kette aus Äquivalenzen: Lemma 8.24, Teil (ii), Minimum, Lemma 8.24.",
+          "Entscheidender Schritt: Ein Minimum endlich vieler nichtnegativer Zahlen ist genau dann $0$, wenn eine von ihnen $0$ ist.",
+          "Beide Inklusionen abgedeckt, da alle Schritte Äquivalenzen sind."
+        ]
+      }
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "teil": "blatt",
+      "md": "Das Wichtigste:",
+      "points": [
+        "Um einen inneren Punkt passt eine Kugel in $M$; jede Kugel um einen Punkt des Abschlusses trifft $M$, jede um einen Randpunkt trifft $M$ und das Komplement.",
+        "$M^\\circ \\subset M \\subset \\overline M$, und der Rand ist $\\partial M = \\overline M \\setminus M^\\circ$.",
+        "$M^\\circ$ ist die größte offene Teilmenge, $\\overline M$ die kleinste abgeschlossene Obermenge; $M$ ist offen genau bei $M = M^\\circ$, abgeschlossen genau bei $M = \\overline M$.",
+        "Durchschnitte abgeschlossener Mengen sind abgeschlossen, Vereinigungen nur bei endlich vielen.",
+        "$x \\in \\overline M$ genau dann, wenn $\\operatorname{dist}(x, M) = 0$; daraus folgt, dass der Abschluss einer endlichen Vereinigung die Vereinigung der Abschlüsse ist.",
+        "Der Abschluss der offenen Kugel liegt in der abgeschlossenen Kugel; gleich sind sie in normierten Räumen, nicht in jedem metrischen Raum."
+      ]
+    }
+  ]
+}

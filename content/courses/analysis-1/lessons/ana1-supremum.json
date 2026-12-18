@@ -1,18 +1,29 @@
 {
   "id": "ana1-supremum",
-  "title": "Supremum, Infimum und Vollständigkeit",
-  "subtitle": "Was ℝ von ℚ unterscheidet",
-  "source": "Skript Jarohs, Def. 2.8 bis Satz 2.16, Bem. 4.10",
+  "title": "Schranken, Supremum und Infimum",
+  "subtitle": "Die kleinste obere Schranke",
+  "source": "Skript Jarohs, Kapitel 2 (Definition 2.8 bis Beispiel 2.12)",
   "vault": [
     {
       "path": "02 Wiki/Mathematik/11 Analysis I/Supremum und Infimum.md",
       "title": "Supremum und Infimum"
-    },
-    {
-      "path": "02 Wiki/Mathematik/11 Analysis I/Vollständigkeitsaxiom.md",
-      "title": "Vollständigkeitsaxiom"
     }
   ],
+  "teile": {
+    "film": "Eine Schranke rückt an die Menge heran",
+    "begriff": "Schranke, Maximum, Supremum",
+    "satz": "Eindeutig und mit ε prüfbar",
+    "beweis": "Die ε-Kennzeichnung in beiden Richtungen",
+    "typen": "Bestimmen und nachweisen"
+  },
+  "moved": {
+    "q-luecke": "ana1-vollstaendigkeit",
+    "beweis-inf": "ana1-vollstaendigkeit",
+    "v1": "ana1-vollstaendigkeit",
+    "v4": "ana1-vollstaendigkeit",
+    "v5": "ana1-vollstaendigkeit",
+    "x41": "ana1-vollstaendigkeit"
+  },
   "steps": [
     {
       "id": "film",
@@ -67,24 +78,26 @@
           },
           "dur": 1400
         }
-      ]
+      ],
+      "teil": "film"
     },
     {
-      "id": "motivation",
+      "id": "intuition",
       "type": "text",
-      "md": "Die rationalen Zahlen $\\Q$ erfüllen alle Körperaxiome und alle Anordnungsaxiome. Trotzdem fehlt ihnen etwas: Es gibt keine rationale Zahl $q$ mit $q^2 = 2$.\n\nAnders gesagt: Auf der rationalen Zahlengeraden ist bei $\\sqrt2$ ein **Loch**. Das Vollständigkeitsaxiom ist genau die Forderung, dass solche Löcher nicht vorkommen. Um es formulieren zu können, brauchst du einen neuen Begriff: die **kleinste obere Schranke**."
+      "teil": "begriff",
+      "md": "Ist $s$ eine obere Schranke von $M$, dann auch $s + 1$, $s + 100$ und jede größere Zahl. Obere Schranken gibt es also, wenn überhaupt, gleich unendlich viele. Aussagekräftig ist nur die **kleinste**: Sie sitzt bündig am oberen Rand der Menge, ob sie selbst dazugehört oder nicht.\n\nOb es diese kleinste Schranke immer gibt, ist eine Frage an den Zahlbereich: In $\\Q$ fehlt sie etwa bei $\\set{q \\in \\Q : q^2 < 2}$. Darum geht es in der nächsten Lektion."
     },
     {
       "id": "def-schranke",
       "type": "text",
-      "md": "$s$ ist **obere Schranke** von $M$, wenn $x \\le s$ für alle $x \\in M$ gilt. Mit $s$ ist auch jede größere Zahl eine obere Schranke. Interessant ist deshalb die **kleinste**.",
-      "more": "> [!definition] Schranken (Def. 2.8)\n> Sei $M \\subset \\K$ in einem angeordneten Körper $\\K$.\n> - $s$ heißt **obere Schranke** von $M$, falls $x \\le s$ für alle $x \\in M$.\n> - $s$ heißt **untere Schranke** von $M$, falls $s \\le x$ für alle $x \\in M$.\n> - $M$ heißt **nach oben beschränkt**, wenn es eine obere Schranke gibt.\n\nEine obere Schranke ist nie allein: Ist $s$ eine, dann auch $s+1$, $s+100$ und jede größere Zahl. Interessant ist deshalb die *kleinste*."
+      "teil": "begriff",
+      "md": "> [!definition] Schranken (Definition 2.8)\n> Sei $\\K$ ein angeordneter Körper und $M \\subset \\K$.\n> - $s \\in \\K$ heißt **obere Schranke** von $M$, wenn $x \\le s$ für alle $x \\in M$, und **untere Schranke**, wenn $s \\le x$ für alle $x \\in M$.\n> - $M$ heißt **nach oben beschränkt**, wenn es eine obere Schranke gibt, **nach unten beschränkt**, wenn es eine untere gibt, und **beschränkt**, wenn beides zutrifft.\n\n> [!beispiel] Beispiel\n> Intervalle mit zwei Endpunkten sind beschränkt (Beispiel 2.9): $[-1, 1)$ hat die obere Schranke $1$ und die untere Schranke $-1$; ebenso ist jede Zahl $\\ge 1$ obere und jede Zahl $\\le -1$ untere Schranke.\n\n> [!beispiel] Nichtbeispiel\n> $(0, \\infty)$ ist nach unten durch $0$ beschränkt, aber nicht nach oben: Zu jedem $s$ liegt $\\max\\set{s, 0} + 1$ in der Menge und über $s$."
     },
     {
       "id": "w-intervall",
       "type": "widget",
       "label": "Ausprobieren",
-      "md": "Hier ist $M = [-1, 1)$. Der blaue Bereich rechts von $s$ ist der Bereich aller Zahlen, die größer sind als $s$.\n\n**Schiebe $s$ auf die kleinste obere Schranke von $M$.**",
+      "md": "Hier ist $M = [-1, 1)$. Der hell getönte Bereich rechts von $s$ enthält alle Zahlen, die größer sind als $s$.\n\n**Schiebe $s$ auf die kleinste obere Schranke von $M$.**",
       "widget": "numberline",
       "params": {
         "set": {
@@ -105,78 +118,64 @@
       "goal": {
         "value": 1
       },
-      "explain": "$1$ ist eine obere Schranke, und jede Zahl $s < 1$ ist keine mehr: Zwischen $s$ und $1$ liegen noch Elemente von $M$. Also ist $1$ die kleinste obere Schranke, obwohl $1 \\notin M$."
+      "explain": "$1$ ist eine obere Schranke, und jede Zahl $s < 1$ ist keine mehr: Zwischen $s$ und $1$ liegen noch Elemente von $M$. Also ist $1$ die kleinste obere Schranke, obwohl $1 \\notin M$.",
+      "teil": "begriff"
     },
     {
-      "id": "ve1",
-      "type": "anim",
-      "md": "**Supremum ohne Maximum:** $M = \\set{1 - \\tfrac1n : n \\in \\N}$.",
-      "widget": "derivation",
-      "params": {
-        "start": 0,
-        "lines": [
-          {
-            "tex": "M = \\set{0, \\tfrac12, \\tfrac23, \\tfrac34, \\dots}",
-            "why": "Die Elemente wachsen gegen $1$."
-          },
-          {
-            "tex": "1 - \\tfrac1n < 1",
-            "why": "$1$ ist eine obere Schranke."
-          },
-          {
-            "tex": "\\varepsilon > 0:\\ \\text{wähle } n > \\tfrac1\\varepsilon",
-            "why": "Dann ist $\\tfrac1n < \\varepsilon$."
-          },
-          {
-            "tex": "1 - \\tfrac1n > 1 - \\varepsilon",
-            "why": "Keine Zahl unter $1$ ist obere Schranke."
-          },
-          {
-            "tex": "\\sup M = 1 \\notin M",
-            "why": "Das Supremum gehört nicht zu $M$, ein Maximum gibt es nicht."
-          }
-        ]
-      },
-      "int": [
-        "k"
-      ],
-      "timeline": [
+      "id": "def-sup",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Maximum, Minimum, Supremum, Infimum (Definition 2.10)\n> Sei $M \\subset \\K$.\n> - $m \\in M$ heißt **Maximum** von $M$, wenn $x \\le m$ für alle $x \\in M$, und **Minimum**, wenn $m \\le x$ für alle $x \\in M$.\n> - Eine obere Schranke $s$ von $M$ heißt **Supremum**, wenn $s \\le \\tilde s$ für jede obere Schranke $\\tilde s$ von $M$ gilt: $s$ ist die **kleinste** obere Schranke.\n> - Eine untere Schranke $s$ von $M$ heißt **Infimum**, wenn $s \\ge \\tilde s$ für jede untere Schranke $\\tilde s$ gilt: die **größte** untere Schranke.\n>\n> Der Unterschied: Ein Maximum muss in $M$ liegen, ein Supremum nicht.\n\n> [!beispiel] Beispiel\n> $M = [-1, 1)$: $\\sup M = 1$, aber $M$ hat kein Maximum, weil $1 \\notin M$. Dagegen ist $\\min M = \\inf M = -1$.\n\n> [!beispiel] Nichtbeispiel\n> $2$ ist obere Schranke von $[-1, 1)$, aber nicht das Supremum: $1$ ist eine kleinere obere Schranke."
+    },
+    {
+      "id": "max",
+      "type": "choice",
+      "md": "Besitzt $M = [-1, 1)$ ein **Maximum**, also ein größtes Element?",
+      "options": [
         {
-          "caption": "Menge.",
-          "to": {
-            "k": 1
-          },
-          "dur": 900
+          "md": "Ja, das Maximum ist $1$.",
+          "why": "$1$ gehört gar nicht zu $M$, das Intervall ist rechts offen."
         },
         {
-          "caption": "Schranke.",
-          "to": {
-            "k": 2
-          },
-          "dur": 900
+          "md": "Nein, $M$ hat kein Maximum.",
+          "correct": true
         },
         {
-          "caption": "Archimedes.",
-          "to": {
-            "k": 3
-          },
-          "dur": 900
+          "md": "Ja, das Maximum ist die größte Zahl kleiner als $1$.",
+          "why": "Eine solche Zahl gibt es nicht: Zu jedem $x < 1$ liegt $\\tfrac{x+1}{2}$ noch dazwischen."
         },
         {
-          "caption": "Kleinste.",
-          "to": {
-            "k": 4
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Ergebnis.",
-          "to": {
-            "k": 5
-          },
-          "dur": 900
+          "md": "Ja, das Maximum ist $-1$.",
+          "why": "$-1$ ist das Minimum, das kleinste Element."
         }
-      ]
+      ],
+      "explain": "Für jedes $x \\in M$ ist $\\tfrac{x+1}{2} \\in M$ und größer als $x$. Kein Element ist also das größte. Das Supremum $1$ existiert trotzdem: Es muss nur nicht in $M$ liegen.",
+      "teil": "begriff"
+    },
+    {
+      "id": "unbeschraenkt",
+      "type": "choice",
+      "md": "Was gilt für $M = (-\\infty, 0)$? (Bsp. 2.12)",
+      "options": [
+        {
+          "md": "$\\sup M = 0$, und $\\inf M$ existiert nicht als reelle Zahl.",
+          "correct": true
+        },
+        {
+          "md": "$\\sup M = \\max M = 0$.",
+          "why": "$0 \\notin M$, also ist $0$ kein Maximum."
+        },
+        {
+          "md": "$\\inf M = -\\infty$ ist eine reelle Zahl.",
+          "why": "$-\\infty$ ist nur eine Schreibweise für »nach unten unbeschränkt«, keine Zahl."
+        },
+        {
+          "md": "$\\sup M$ existiert nicht, weil $M$ unendlich viele Elemente hat.",
+          "why": "Unendlich viele Elemente sind kein Hindernis, nur fehlende Beschränktheit."
+        }
+      ],
+      "explain": "$M$ ist nach oben durch $0$ beschränkt, und keine negative Zahl ist obere Schranke. Nach unten ist $M$ unbeschränkt; formal schreibt man dann $\\inf M = -\\infty$ (Bemerkung 2.11, Teil 3), aber das ist keine Zahl.",
+      "teil": "begriff"
     },
     {
       "id": "notiz",
@@ -255,233 +254,271 @@
           }
         ],
         "explain": "Die Elemente $0, \\tfrac12, \\tfrac23, \\dots$ kommen $1$ beliebig nahe, erreichen es aber nie. Das kleinste Element ist $0$ bei $n = 1$."
-      }
+      },
+      "teil": "begriff"
     },
     {
-      "id": "notiz2",
-      "type": "note",
-      "title": "Vollständigkeitsaxiom",
-      "path": "02 Wiki/Mathematik/11 Analysis I/Vollständigkeitsaxiom.md",
-      "review": false,
-      "sections": [
-        {
-          "blocks": [
-            {
-              "md": "> [!info] Analysis I (Jarohs), Kapitel 2 und Bem. 4.10\n> Teil der Sammlung **Analysis I (Jarohs) MOC**."
-            }
-          ]
-        },
-        {
-          "title": "Aussage",
-          "blocks": [
-            {
-              "md": "**Jede nichtleere, nach oben beschränkte Teilmenge von $\\mathbb{R}$ hat ein Supremum in $\\mathbb{R}$.**\n\nZusammen mit den **Körper- und Anordnungsaxiomen** legt das Axiom $\\mathbb{R}$ bis auf Isomorphie fest: $\\mathbb{R}$ ist der vollständige angeordnete Körper."
-            }
-          ]
-        },
-        {
-          "title": "Warum ℚ nicht reicht",
-          "blocks": [
-            {
-              "md": "$M = \\{x \\in \\mathbb{Q} : x > 0,\\ x^2 < 2\\}$ ist nach oben beschränkt, etwa durch $2$, hat aber in $\\mathbb{Q}$ kein Supremum: Die einzige Kandidatin wäre $\\sqrt2$, und die ist irrational. $\\mathbb{Q}$ hat Lücken, $\\mathbb{R}$ nicht."
-            }
-          ]
-        },
-        {
-          "title": "Gleichwertige Formulierungen",
-          "blocks": [
-            {
-              "md": "In einem angeordneten Körper sind gleichwertig:\n- das Supremumsaxiom,\n- jede monotone, beschränkte Folge konvergiert (**Monotone Folgen**),\n- der Körper ist archimedisch und jede Cauchy-Folge konvergiert (**Teilfolgen und Cauchy-Folgen**),\n- der Körper ist archimedisch und jede **Intervallschachtelung** erfasst einen Punkt."
-            }
-          ]
-        },
-        {
-          "title": "Was daraus folgt",
-          "blocks": [
-            {
-              "md": "Die Existenz von Wurzeln (**Wurzeln und Dichtheit**), das **archimedische Prinzip**, der **Zwischenwertsatz**, Maximum und Minimum stetiger Funktionen auf $[a, b]$, die Existenz des **Riemann-Integrals** stetiger Funktionen. Fast jeder Existenzsatz der Analysis führt am Ende auf dieses Axiom zurück."
-            }
-          ]
-        }
-      ],
-      "check": {
-        "type": "choice",
-        "md": "Welche Menge zeigt, dass $\\mathbb Q$ das Vollständigkeitsaxiom nicht erfüllt?",
-        "options": [
-          {
-            "md": "$\\{q \\in \\mathbb Q : q^2 < 2\\}$",
-            "correct": true
-          },
-          {
-            "md": "$\\{q \\in \\mathbb Q : q < 2\\}$"
-          },
-          {
-            "md": "$\\mathbb N$"
-          },
-          {
-            "md": "$\\{\\tfrac1n : n \\in \\mathbb N\\}$"
-          },
-          {
-            "md": "die leere Menge"
-          }
-        ],
-        "explain": "Sie ist nichtleer und beschränkt, ihr Supremum wäre $\\sqrt2$, das nicht in $\\mathbb Q$ liegt. Die anderen haben ein rationales Supremum, sind unbeschränkt oder leer."
-      }
-    },
-    {
-      "type": "choice",
-      "md": "Was macht eine obere Schranke $s$ von $M$ zum Supremum?",
-      "options": [
-        {
-          "md": "Zu jedem $\\varepsilon > 0$ gibt es $x \\in M$ mit $x > s - \\varepsilon$.",
-          "correct": true
-        },
-        {
-          "md": "$s$ liegt in $M$.",
-          "why": "Das wäre ein Maximum. Ein Supremum muss nicht in $M$ liegen."
-        },
-        {
-          "md": "$s > x$ für alle $x \\in M$."
-        },
-        {
-          "md": "$s$ ist eine ganze Zahl."
-        }
-      ],
-      "explain": "Dann ist keine kleinere Zahl obere Schranke: $s$ ist die kleinste.",
-      "label": "Supremum",
-      "id": "vq1"
-    },
-    {
-      "id": "max",
-      "type": "choice",
-      "md": "Besitzt $M = [-1, 1)$ ein **Maximum**, also ein größtes Element?",
-      "options": [
-        {
-          "md": "Ja, das Maximum ist $1$.",
-          "why": "$1$ gehört gar nicht zu $M$, das Intervall ist rechts offen."
-        },
-        {
-          "md": "Nein, $M$ hat kein Maximum.",
-          "correct": true
-        },
-        {
-          "md": "Ja, das Maximum ist die größte Zahl kleiner als $1$.",
-          "why": "Eine solche Zahl gibt es nicht: Zu jedem $x < 1$ liegt $\\tfrac{x+1}{2}$ noch dazwischen."
-        },
-        {
-          "md": "Ja, das Maximum ist $-1$.",
-          "why": "$-1$ ist das Minimum, das kleinste Element."
-        }
-      ],
-      "explain": "Für jedes $x \\in M$ ist $\\tfrac{x+1}{2} \\in M$ und größer als $x$. Kein Element ist also das größte. Das Supremum $1$ existiert trotzdem: Es muss nur nicht in $M$ liegen."
-    },
-    {
-      "id": "def-sup",
+      "id": "satz",
       "type": "text",
-      "md": "$\\sup M$ ist die **kleinste obere Schranke**, $\\inf M$ die **größte untere Schranke**. Das Supremum ist eindeutig, muss aber nicht zu $M$ gehören. Hat $M$ ein Maximum, ist $\\max M = \\sup M$.",
-      "more": "> [!definition] Supremum und Infimum (Def. 2.10)\n> Eine obere Schranke $s$ von $M$ heißt **Supremum** von $M$, wenn $s \\le \\tilde s$ für jede obere Schranke $\\tilde s$ gilt. Kurz: $\\sup M$ ist die **kleinste obere Schranke**.\n> Entsprechend ist das **Infimum** $\\inf M$ die **größte untere Schranke**.\n\nWenn es existiert, ist das Supremum eindeutig (Bem. 2.11). Besitzt $M$ ein Maximum, dann ist $\\max M = \\sup M$. Umgekehrt muss ein Supremum nicht zu $M$ gehören."
+      "teil": "satz",
+      "md": "> [!satz] Bemerkung 2.11 (Eindeutigkeit und Schreibweisen)\n> 1. Maximum, Minimum, Supremum und Infimum sind eindeutig, **falls** sie existieren: Sind $s$ und $s'$ beide kleinste obere Schranken, so gilt $s \\le s'$ und $s' \\le s$, also $s = s'$ (Lemma 2.7, Teil 2 v). Erst deshalb darf man $\\sup M$ schreiben.\n> 2. Existiert $\\max M$, so ist $\\max M = \\sup M$; ebenso $\\min M = \\inf M$.\n> 3. Man schreibt $\\sup \\emptyset = -\\infty$ und $\\inf \\emptyset = \\infty$, für eine nach oben unbeschränkte Menge $\\sup M = \\infty$, für eine nach unten unbeschränkte $\\inf M = -\\infty$. Das sind **Schreibweisen**, keine Zahlen: In diesen Fällen existiert das Supremum bzw. Infimum nicht.\n\n> [!satz] $\\varepsilon$-Kennzeichnung des Supremums (im Skript ohne Nummer)\n> Sei $M \\ne \\emptyset$ und $s$ eine obere Schranke von $M$. Dann gilt\n> $$s = \\sup M \\iff \\text{zu jedem } \\varepsilon > 0 \\text{ gibt es } x \\in M \\text{ mit } x > s - \\varepsilon.$$\n> Gespiegelt: Eine untere Schranke $s$ ist genau dann $\\inf M$, wenn es zu jedem $\\varepsilon > 0$ ein $x \\in M$ mit $x < s + \\varepsilon$ gibt.\n>\n> Die Voraussetzung »obere Schranke« ist nötig: Für $M = [0, 1]$ und $s = 0$ gibt es zu jedem $\\varepsilon > 0$ ein $x \\in M$ mit $x > 0 - \\varepsilon$ (etwa $x = 0$), aber $\\sup M = 1$.\n\nDas Skript benutzt die Kennzeichnung im Beweis von Satz 9.21 (monotone Folgen); sie ist das Werkzeug, mit dem man Suprema nachweist."
+    },
+    {
+      "id": "ana1-s-sup-eps",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-sup-eps",
+      "titel": "Knapp unter dem Supremum",
+      "md": "Zeige die Richtung »⇒« der $\\varepsilon$-Kennzeichnung: Ist $s = \\sup M$, so liegt zu jedem $\\varepsilon > 0$ ein Element von $M$ über $s - \\varepsilon$.",
+      "haben": [
+        "$M \\subset \\R$, $M \\ne \\emptyset$",
+        "$s = \\sup M$: $s$ ist obere Schranke von $M$, und $s \\le t$ für jede obere Schranke $t$"
+      ],
+      "wollen": {
+        "md": "Zu jedem $\\varepsilon > 0$ gibt es $x \\in M$ mit $x > s - \\varepsilon$",
+        "entpackt": "$\\forall \\varepsilon > 0\\ \\exists x \\in M:\\ x > s - \\varepsilon$"
+      },
+      "zuege": [
+        {
+          "frage": "Womit beginnt der Beweis?",
+          "wahl": [
+            {
+              "md": "Ein beliebiges $\\varepsilon > 0$ festhalten",
+              "richtig": true
+            },
+            {
+              "md": "$\\varepsilon := 1$ setzen und diesen Fall prüfen",
+              "warum": "$\\varepsilon$ ist vorgegeben, nicht wählbar: Die Aussage gilt für jedes $\\varepsilon > 0$. Ein Element über $s - 1$ sagt nichts über $s - \\tfrac1{100}$."
+            },
+            {
+              "md": "Ein $x \\in M$ wählen und $\\varepsilon$ danach bestimmen",
+              "warum": "Die Quantoren lauten »für alle $\\varepsilon$ gibt es $x$«: $x$ darf von $\\varepsilon$ abhängen, nicht umgekehrt."
+            }
+          ],
+          "zeile": "Sei $\\varepsilon > 0$. Dann ist $s - \\varepsilon < s$.",
+          "grund": "Das Ziel beginnt mit »zu jedem $\\varepsilon > 0$«; $s - (s - \\varepsilon) = \\varepsilon > 0$ heißt $s - \\varepsilon < s$.",
+          "stuetzt": [
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Wie nutzt du, dass $s$ die kleinste obere Schranke ist?",
+          "wahl": [
+            {
+              "md": "Auf $t = s - \\varepsilon$ anwenden",
+              "richtig": true
+            },
+            {
+              "md": "Auf $t = s + \\varepsilon$ anwenden",
+              "warum": "$s + \\varepsilon$ ist obere Schranke, und $s \\le s + \\varepsilon$ stimmt ohnehin. Über Elemente nahe bei $s$ folgt daraus nichts."
+            },
+            {
+              "md": "Auf ein Element $x \\in M$ anwenden: $s \\le x$",
+              "warum": "Die Minimalität vergleicht $s$ mit oberen Schranken, nicht mit Elementen. Für Elemente gilt umgekehrt $x \\le s$."
+            }
+          ],
+          "zeile": "Wäre $s - \\varepsilon$ obere Schranke von $M$, so wäre $s \\le s - \\varepsilon$, im Widerspruch zu $s - \\varepsilon < s$. Also ist $s - \\varepsilon$ keine obere Schranke von $M$.",
+          "grund": "Definition 2.10: $s \\le t$ für jede obere Schranke $t$; $s \\le s - \\varepsilon$ und $s - \\varepsilon < s$ schließen sich nach der Trichotomie aus.",
+          "stuetzt": [
+            "def-supremum",
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Wie verneinst du »$s - \\varepsilon$ ist obere Schranke von $M$«?",
+          "wahl": [
+            {
+              "md": "Es gibt ein $x \\in M$ mit $x \\not\\le s - \\varepsilon$",
+              "richtig": true
+            },
+            {
+              "md": "Für alle $x \\in M$ gilt $x \\not\\le s - \\varepsilon$",
+              "warum": "Beim Verneinen wird aus »für alle« ein »es gibt«. Bei $M = [0, 1]$, $s = 1$, $\\varepsilon = \\tfrac12$ liegt $x = 0$ unter $s - \\varepsilon$, und trotzdem ist $s - \\varepsilon$ keine obere Schranke."
+            },
+            {
+              "md": "$x := s$ wählen; es ist $s \\not\\le s - \\varepsilon$",
+              "warum": "$s$ muss nicht in $M$ liegen: Für $M = [0, 1)$ ist $s = 1 \\notin M$."
+            }
+          ],
+          "zeile": "Es gibt also ein $x \\in M$ mit $x \\not\\le s - \\varepsilon$.",
+          "grund": "»$t$ ist obere Schranke« heißt $x \\le t$ für alle $x \\in M$; die Verneinung ist »es gibt $x \\in M$ mit $x \\not\\le t$«.",
+          "stuetzt": [
+            "def-schranke",
+            "def-quantoren"
+          ]
+        },
+        {
+          "frage": "Was heißt $x \\not\\le s - \\varepsilon$?",
+          "wahl": [
+            {
+              "md": "$x > s - \\varepsilon$, nach der Trichotomie",
+              "richtig": true
+            },
+            {
+              "md": "$x \\ge s - \\varepsilon$, die Verneinung von $\\le$",
+              "warum": "Zu schwach: $x = s - \\varepsilon$ erfüllt $x \\ge s - \\varepsilon$, aber nicht $x \\not\\le s - \\varepsilon$. Verneint man $\\le$, bleibt nur $>$."
+            },
+            {
+              "md": "$x \\ge s$, sonst wäre $x \\le s - \\varepsilon$",
+              "warum": "Zu viel: Bei $M = [0, 1)$ und $s = 1$ gibt es kein Element $\\ge 1$. Aus $x \\not\\le s - \\varepsilon$ folgt nur $x > s - \\varepsilon$."
+            }
+          ],
+          "zeile": "Also ist $x > s - \\varepsilon$. Da $\\varepsilon > 0$ beliebig war, liegt zu jedem $\\varepsilon > 0$ ein Element von $M$ über $s - \\varepsilon$.",
+          "grund": "Lemma 2.7, Teil 1: Von $x < t$, $x = t$, $x > t$ gilt genau eines; $x \\le t$ deckt die ersten beiden ab.",
+          "stuetzt": [
+            "ax-koerper"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$\\varepsilon > 0$ ist beliebig fest, nicht gewählt.",
+          "Die Minimalität des Supremums ist auf $s - \\varepsilon$ angewandt und führt mit $s - \\varepsilon < s$ zum Widerspruch.",
+          "Die Verneinung von »obere Schranke« liefert **ein** Element, kein »für alle«.",
+          "$x > s - \\varepsilon$ ist mit der Trichotomie aus $x \\not\\le s - \\varepsilon$ gewonnen."
+        ]
+      }
+    },
+    {
+      "id": "ana1-s-sup-eps-rueck",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-sup-eps",
+      "titel": "Kleinste obere Schranke erkennen",
+      "md": "Zeige die Richtung »⇐« der $\\varepsilon$-Kennzeichnung: Eine obere Schranke $s$, für die es zu jedem $\\varepsilon > 0$ ein $x \\in M$ mit $x > s - \\varepsilon$ gibt, ist das Supremum von $M$.",
+      "haben": [
+        "$s$ ist obere Schranke von $M \\subset \\R$",
+        "Zu jedem $\\varepsilon > 0$ gibt es $x \\in M$ mit $x > s - \\varepsilon$"
+      ],
+      "wollen": {
+        "md": "$s = \\sup M$"
+      },
+      "zuege": [
+        {
+          "frage": "Was bleibt nach Definition 2.10 zu zeigen?",
+          "wahl": [
+            {
+              "md": "$s \\le t$ für jede obere Schranke $t$ von $M$",
+              "richtig": true
+            },
+            {
+              "md": "Nichts mehr; $s$ ist ja schon obere Schranke",
+              "warum": "Obere Schranken gibt es viele: Für $M = [0, 1]$ ist auch $2$ eine, aber nicht das Supremum. Es fehlt, dass $s$ die kleinste ist."
+            },
+            {
+              "md": "$s \\in M$, dann ist $s$ das Maximum",
+              "warum": "Ein Maximum muss es nicht geben: Für $M = [0, 1)$ ist $\\sup M = 1 \\notin M$, und die $\\varepsilon$-Bedingung gilt trotzdem."
+            }
+          ],
+          "zeile": "Sei $t$ eine beliebige obere Schranke von $M$. Zu zeigen ist $s \\le t$.",
+          "grund": "$s$ ist schon obere Schranke; Supremum heißt zusätzlich: kleiner oder gleich jeder anderen oberen Schranke.",
+          "stuetzt": [
+            "def-supremum"
+          ]
+        },
+        {
+          "frage": "Wie gehst du gegen $s \\le t$ vor?",
+          "wahl": [
+            {
+              "md": "Indirekt: Angenommen, $t < s$",
+              "richtig": true
+            },
+            {
+              "md": "Indirekt: Angenommen, $t > s$",
+              "warum": "$t > s$ verträgt sich mit $s \\le t$, etwa $t = s + 1$; ein Widerspruch ist dort nicht zu holen. Das Gegenteil von $s \\le t$ ist $t < s$."
+            },
+            {
+              "md": "Direkt: ein $x \\in M$ mit $x > t$ wählen",
+              "warum": "Ein solches Element gibt es nicht, $t$ ist ja obere Schranke. Erst unter der Annahme $t < s$ liefert die $\\varepsilon$-Bedingung eins, und das ist der Widerspruch."
+            }
+          ],
+          "zeile": "Angenommen, $t < s$.",
+          "grund": "Nach der Trichotomie ist $t < s$ das Gegenteil von $s \\le t$.",
+          "stuetzt": [
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Welches $\\varepsilon$ setzt du ein?",
+          "wahl": [
+            {
+              "md": "$\\varepsilon := s - t$",
+              "richtig": true
+            },
+            {
+              "md": "$\\varepsilon := t - s$",
+              "warum": "Unter der Annahme $t < s$ ist $t - s < 0$; die Voraussetzung gilt nur für positive $\\varepsilon$."
+            },
+            {
+              "md": "$\\varepsilon := 1$",
+              "warum": "Dann gibt es $x > s - 1$, aber das liegt nur über $t$, wenn $s - 1 \\ge t$ ist. Für $s = 1$ und $t = \\tfrac12$ hilft $x > 0$ nicht weiter."
+            }
+          ],
+          "zeile": "Setze $\\varepsilon := s - t > 0$. Nach Voraussetzung gibt es $x \\in M$ mit $x > s - \\varepsilon = t$.",
+          "grund": "$t < s$ heißt $s - t > 0$; die $\\varepsilon$-Bedingung gilt für jedes positive $\\varepsilon$, also auch für dieses.",
+          "stuetzt": [
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Was folgt aus $x > t$?",
+          "wahl": [
+            {
+              "md": "Ein Widerspruch zur Schrankeneigenschaft von $t$",
+              "richtig": true
+            },
+            {
+              "md": "$x$ ist eine obere Schranke, größer als $t$",
+              "warum": "$x$ ist ein Element von $M$, keine Schranke. Dass es über $t$ liegt, verletzt gerade, dass $t$ obere Schranke ist."
+            },
+            {
+              "md": "$t$ war zu klein; ein größeres $t$ nehmen",
+              "warum": "$t$ ist eine beliebige obere Schranke, nicht gewählt. Der Schluss muss für jede obere Schranke gelten."
+            }
+          ],
+          "zeile": "Das widerspricht $x \\le t$, denn $t$ ist obere Schranke von $M$. Also gilt $s \\le t$ für jede obere Schranke $t$, und $s = \\sup M$.",
+          "grund": "Definition 2.8 ($x \\le t$ für alle $x \\in M$) und Definition 2.10.",
+          "stuetzt": [
+            "def-schranke",
+            "def-supremum"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Eine beliebige obere Schranke $t$ ist angesetzt; zu zeigen ist $s \\le t$.",
+          "Die Annahme $t < s$ ist das Gegenteil von $s \\le t$.",
+          "$\\varepsilon := s - t$ ist positiv, und die Voraussetzung liefert $x \\in M$ mit $x > t$.",
+          "Der Widerspruch zur Schrankeneigenschaft von $t$ ist ausgesprochen."
+        ]
+      }
     },
     {
       "id": "w-folge",
       "type": "widget",
-      "md": "Jetzt eine Menge aus Folgengliedern: $M = \\set{1 - \\tfrac1n : n \\in \\N}$. Rote Punkte liegen rechts von $s$ und verhindern, dass $s$ eine obere Schranke ist.\n\n**Finde $\\sup M$.**",
+      "md": "Jetzt eine Menge aus Folgengliedern: $M = \\set{1 + \\tfrac{1}{n^2} : n \\in \\N}$, also $2, \\tfrac54, \\tfrac{10}9, \\dots$ Rote Punkte liegen links von $s$ und verhindern, dass $s$ eine untere Schranke ist.\n\n**Finde $\\inf M$.**",
       "widget": "numberline",
       "params": {
         "set": {
           "kind": "sequence",
-          "f": "1 - 1/n",
-          "n": 80
+          "f": "1 + 1/n^2",
+          "n": 40
         },
         "range": [
-          -0.2,
-          1.4
+          0.6,
+          2.2
         ],
-        "target": "sup",
-        "start": 1.3,
+        "target": "inf",
+        "start": 0.7,
         "snap": 0.01,
-        "setLabel": "M = {1 − 1/n}"
+        "setLabel": "M = {1 + 1/n²}"
       },
       "goal": {
         "value": 1
       },
-      "explain": "$\\sup M = 1$. Die Elemente kommen der $1$ beliebig nahe, erreichen sie aber nie. Ein Maximum gibt es nicht, das Minimum ist $0$ (für $n = 1$)."
-    },
-    {
-      "id": "beweis-sup",
-      "type": "choice",
-      "label": "Beweisidee",
-      "md": "Welche zwei Dinge zeigt man für $\\sup\\{1 - \\tfrac1n\\} = 1$?",
-      "options": [
-        {
-          "md": "$1$ ist obere Schranke, und zu jedem $s < 1$ gibt es ein Element größer als $s$.",
-          "correct": true
-        },
-        {
-          "md": "$1$ ist Element der Menge, und $1$ ist obere Schranke."
-        },
-        {
-          "md": "$1$ ist untere Schranke, und die Menge ist beschränkt."
-        },
-        {
-          "md": "Die Folge ist monoton, und sie ist beschränkt."
-        },
-        {
-          "md": "$1 - \\tfrac1n < 1$ für alle $n$ reicht allein."
-        }
-      ],
-      "explain": "**1. $1$ ist obere Schranke.** Für alle $n \\in \\N$ ist $\\tfrac1n > 0$, also $1 - \\tfrac1n < 1$.\n\n**2. Keine kleinere Zahl ist obere Schranke.** Sei $s < 1$. Nach Korollar 3.14 (Archimedes) gibt es $n$ mit $\\tfrac1n < 1 - s$. Dann ist $1 - \\tfrac1n > s$, also liegt ein Element von $M$ rechts von $s$.\n\nAus 1 und 2 folgt $1 = \\sup M$. Diese zweiteilige Struktur ist das Standardschema für jeden Supremumsbeweis."
-    },
-    {
-      "id": "q-luecke",
-      "type": "truefalse",
-      "md": "Jede nichtleere, nach oben beschränkte Teilmenge von $\\Q$ besitzt ein Supremum **in $\\Q$**.",
-      "answer": false,
-      "whyNot": "Gegenbeispiel aus Bem. 4.10: $(0, \\sqrt2) \\cap \\Q$ ist beschränkt, aber ihr Supremum $\\sqrt2$ liegt nicht in $\\Q$.",
-      "explain": "Die Menge $\\set{q \\in \\Q : q > 0,\\ q^2 < 2}$ ist nach oben beschränkt, zum Beispiel durch $2$. In $\\R$ ist ihr Supremum $\\sqrt 2$, in $\\Q$ hat sie keins. Genau das meint »$\\Q$ hat Löcher«."
-    },
-    {
-      "id": "axiom",
-      "type": "text",
-      "md": "**Vollständigkeitsaxiom:** Jede nichtleere, nach oben beschränkte Teilmenge besitzt ein Supremum. Damit ist $\\R$ der einzige vollständig angeordnete Körper, und von diesem Axiom leben Monotoniesatz, Wurzeln und Zwischenwertsatz.",
-      "more": "> [!satz] Vollständigkeitsaxiom (Def. 2.13)\n> **(V)** Jede nichtleere, nach oben beschränkte Teilmenge von $\\K$ besitzt ein Supremum in $\\K$.\n\nNach Satz 2.14 gibt es bis auf strukturerhaltende Bijektion genau einen vollständig angeordneten Körper. Das ist $\\R$. Alles, was die Analysis über Grenzwerte beweist, lebt letztlich von (V): Monotone beschränkte Folgen konvergieren, Wurzeln existieren, der Zwischenwertsatz gilt."
-    },
-    {
-      "id": "unbeschraenkt",
-      "type": "choice",
-      "md": "Was gilt für $M = (-\\infty, 0)$? (Bsp. 2.12)",
-      "options": [
-        {
-          "md": "$\\sup M = 0$, und $\\inf M$ existiert nicht als reelle Zahl.",
-          "correct": true
-        },
-        {
-          "md": "$\\sup M = \\max M = 0$.",
-          "why": "$0 \\notin M$, also ist $0$ kein Maximum."
-        },
-        {
-          "md": "$\\inf M = -\\infty$ ist eine reelle Zahl.",
-          "why": "$-\\infty$ ist nur eine Schreibweise für »nach unten unbeschränkt«, keine Zahl."
-        },
-        {
-          "md": "$\\sup M$ existiert nicht, weil $M$ unendlich viele Elemente hat.",
-          "why": "Unendlich viele Elemente sind kein Hindernis, nur fehlende Beschränktheit."
-        }
-      ],
-      "explain": "$M$ ist nach oben durch $0$ beschränkt, und keine negative Zahl ist obere Schranke. Nach unten ist $M$ unbeschränkt, deshalb schreibt man formal $\\inf M = -\\infty$ (Bem. 2.11.3)."
-    },
-    {
-      "id": "beweis-inf",
-      "type": "order",
-      "label": "Beweis ordnen",
-      "md": "**Satz 2.15:** Ist $M \\subset \\R$ nichtleer und nach unten beschränkt, dann existiert $\\inf M$.\n\nBringe die Beweisschritte in die richtige Reihenfolge.",
-      "items": [
-        "Setze $-M := \\set{-x : x \\in M}$.",
-        "Für $s \\in \\R$ gilt: $s$ ist untere Schranke von $M$ genau dann, wenn $-s$ obere Schranke von $-M$ ist.",
-        "Also ist $-M$ nichtleer und nach oben beschränkt.",
-        "Nach dem Vollständigkeitsaxiom (V) existiert $\\sup(-M)$.",
-        "Folglich ist $-\\sup(-M)$ die größte untere Schranke, also $\\inf M = -\\sup(-M)$."
-      ],
-      "explain": "Der Trick: Spiegeln an der $0$ macht aus unteren Schranken obere Schranken. So reicht ein einziges Axiom für Supremum **und** Infimum."
+      "explain": "$\\inf M = 1$: Jedes Element ist größer als $1$, und zu jedem $s > 1$ liegt ein Element links von $s$, nämlich $1 + \\tfrac{1}{n^2}$ mit $\\tfrac{1}{n^2} < s - 1$. Angenommen wird das Infimum nicht, ein Minimum gibt es also nicht. Dafür ist $\\max M = \\sup M = 2$ bei $n = 1$.",
+      "teil": "typen",
+      "label": "Supremum und Infimum bestimmen"
     },
     {
       "id": "rechnen",
@@ -505,7 +542,209 @@
         }
       ],
       "hint": "Trenne gerade und ungerade $n$. Für gerade $n$ ist das Element $1 + \\tfrac1n$, für ungerade $-1 + \\tfrac1n$.",
-      "explain": "Gerade $n$ liefern $1 + \\tfrac1n \\le 1 + \\tfrac12$, ungerade $n$ liefern $-1 + \\tfrac1n > -1$. Also ist $\\sup M = \\max M = \\tfrac32$ (bei $n = 2$), und $\\inf M = -1$ wird nicht angenommen: Die ungeraden Glieder kommen $-1$ beliebig nahe."
+      "explain": "Gerade $n$ liefern $1 + \\tfrac1n \\le 1 + \\tfrac12$, ungerade $n$ liefern $-1 + \\tfrac1n > -1$. Also ist $\\sup M = \\max M = \\tfrac32$ (bei $n = 2$), und $\\inf M = -1$ wird nicht angenommen: Die ungeraden Glieder kommen $-1$ beliebig nahe.",
+      "teil": "typen"
+    },
+    {
+      "type": "numeric",
+      "label": "Klausur",
+      "md": "Bestimme $\\sup\\bigl\\{\\tfrac{n}{n + 1} + \\tfrac{(-1)^n}{n} : n \\ge 1\\bigr\\}$ (vier Nachkommastellen).",
+      "answer": 1.1667,
+      "tolerance": 0.0002,
+      "placeholder": "Zahl",
+      "explain": "Bei $n = 2$: $\\tfrac23 + \\tfrac12 = \\tfrac76$. Größere gerade $n$ liefern weniger, ungerade $n$ liegen unter $1$. Das Supremum ist ein Maximum, obwohl die Folge gegen $1$ geht.",
+      "id": "v3",
+      "teil": "typen"
+    },
+    {
+      "id": "beweis-sup",
+      "type": "choice",
+      "label": "Supremum nachweisen",
+      "md": "Welche zwei Dinge zeigt man für $\\sup\\{1 - \\tfrac1n\\} = 1$?",
+      "options": [
+        {
+          "md": "$1$ ist obere Schranke, und zu jedem $s < 1$ gibt es ein Element größer als $s$.",
+          "correct": true
+        },
+        {
+          "md": "$1$ ist Element der Menge, und $1$ ist obere Schranke."
+        },
+        {
+          "md": "$1$ ist untere Schranke, und die Menge ist beschränkt."
+        },
+        {
+          "md": "Die Folge ist monoton, und sie ist beschränkt."
+        },
+        {
+          "md": "$1 - \\tfrac1n < 1$ für alle $n$ reicht allein."
+        }
+      ],
+      "explain": "**1. $1$ ist obere Schranke.** Für alle $n \\in \\N$ ist $\\tfrac1n > 0$, also $1 - \\tfrac1n < 1$.\n\n**2. Keine kleinere Zahl ist obere Schranke.** Sei $s < 1$. Nach dem archimedischen Prinzip (Korollar 3.14, ein Vorgriff auf Kapitel 3) gibt es $n$ mit $\\tfrac1n < 1 - s$. Dann ist $1 - \\tfrac1n > s$, also liegt ein Element von $M$ rechts von $s$.\n\nAus 1 und 2 folgt $1 = \\sup M$. Diese zweiteilige Struktur ist das Standardschema für jeden Supremumsbeweis; ohne Archimedes kommt der geführte Beweis »Supremum ohne Maximum« aus.",
+      "teil": "typen"
+    },
+    {
+      "id": "ana1-t-sup-nachweis",
+      "type": "gang",
+      "teil": "typen",
+      "label": "Supremum nachweisen",
+      "titel": "Supremum ohne Maximum",
+      "md": "Sei $M = \\set{\\tfrac{x}{x + 1} : x \\in \\R,\\ x > 0}$. Zeige $\\sup M = 1$ und dass $M$ kein Maximum hat.",
+      "haben": [
+        "$M = \\set{\\tfrac{x}{x + 1} : x \\in \\R,\\ x > 0}$"
+      ],
+      "wollen": {
+        "md": "$\\sup M = 1$, und $M$ hat kein Maximum",
+        "entpackt": "$1$ ist obere Schranke von $M$, keine kleinere Zahl ist eine, und kein Element von $M$ ist das größte."
+      },
+      "zuege": [
+        {
+          "frage": "Wie zeigst du, dass $1$ obere Schranke von $M$ ist?",
+          "wahl": [
+            {
+              "md": "$\\tfrac{x}{x + 1} = 1 - \\tfrac{1}{x + 1}$ umschreiben",
+              "richtig": true
+            },
+            {
+              "md": "Für $x \\to \\infty$ geht $\\tfrac{x}{x + 1}$ gegen $1$",
+              "warum": "Ein Grenzwert sagt nichts darüber, ob einzelne Werte über $1$ liegen; $1 + \\tfrac1n$ läuft auch gegen $1$, aber von oben."
+            },
+            {
+              "md": "$\\tfrac{x}{x + 1} < x \\le 1$ abschätzen",
+              "warum": "$\\tfrac{x}{x + 1} < x$ stimmt für $x > 0$, aber $x \\le 1$ gilt nur für einen Teil der $x$: Für $x = 5$ bleibt nur $\\tfrac56 < 5$, und das sagt nichts über die Schranke $1$."
+            }
+          ],
+          "zeile": "Für $x > 0$ ist $x + 1 > 0$, also $\\tfrac{1}{x + 1} > 0$ und $\\tfrac{x}{x + 1} = 1 - \\tfrac{1}{x + 1} < 1$. Damit ist $1$ obere Schranke von $M$.",
+          "grund": "Kehrwerte positiver Elemente sind positiv (Lemma 2.7, Teil 2 iv); $1 - \\tfrac{1}{x + 1} = \\tfrac{x + 1 - 1}{x + 1}$.",
+          "stuetzt": [
+            "ax-koerper",
+            "def-schranke"
+          ]
+        },
+        {
+          "frage": "Welche Richtung der $\\varepsilon$-Kennzeichnung brauchst du jetzt?",
+          "wahl": [
+            {
+              "md": "»⇐«: obere Schranke plus $\\varepsilon$-Bedingung ergibt das Supremum",
+              "richtig": true
+            },
+            {
+              "md": "»⇒«: aus $\\sup M = 1$ folgt die $\\varepsilon$-Bedingung",
+              "warum": "Diese Richtung setzt $\\sup M = 1$ voraus, also genau das, was zu zeigen ist."
+            },
+            {
+              "md": "Keine; dass $1$ obere Schranke ist, genügt schon",
+              "warum": "Auch $2$ ist obere Schranke von $M$. Zu zeigen ist, dass keine kleinere Zahl eine ist."
+            }
+          ],
+          "zeile": "Nach der $\\varepsilon$-Kennzeichnung (Richtung ⇐) genügt: Zu jedem $\\varepsilon > 0$ gibt es $x > 0$ mit $\\tfrac{x}{x + 1} > 1 - \\varepsilon$. Sei also $\\varepsilon > 0$.",
+          "grund": "$M \\ne \\emptyset$, und $1$ ist schon obere Schranke; die Richtung ⇐ macht aus der $\\varepsilon$-Bedingung die Minimalität.",
+          "stuetzt": [
+            "s-sup-eps"
+          ]
+        },
+        {
+          "frage": "Welches $x$ wählst du zu $\\varepsilon$?",
+          "wahl": [
+            {
+              "md": "$x := \\tfrac1\\varepsilon$",
+              "richtig": true
+            },
+            {
+              "md": "$x := \\varepsilon$",
+              "warum": "Für $\\varepsilon = \\tfrac12$ ist $\\tfrac{\\varepsilon}{1 + \\varepsilon} = \\tfrac13 < \\tfrac12 = 1 - \\varepsilon$. Kleines $\\varepsilon$ verlangt großes $x$."
+            },
+            {
+              "md": "$x := \\tfrac1\\varepsilon - 1$",
+              "warum": "Für $\\varepsilon \\ge 1$ ist das nicht positiv. Für $\\varepsilon < 1$ ergibt es genau $\\tfrac{x}{x + 1} = 1 - \\varepsilon$, gefordert ist aber »$>$«."
+            }
+          ],
+          "zeile": "Setze $x := \\tfrac1\\varepsilon > 0$. Dann ist $\\tfrac{x}{x + 1} = \\tfrac{1/\\varepsilon}{1/\\varepsilon + 1} = \\tfrac{1}{1 + \\varepsilon}$.",
+          "grund": "Erweitern mit $\\varepsilon$; $\\tfrac1\\varepsilon > 0$ nach Lemma 2.7, Teil 2 iv.",
+          "stuetzt": [
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Wie zeigst du $\\tfrac{1}{1 + \\varepsilon} > 1 - \\varepsilon$?",
+          "wahl": [
+            {
+              "md": "Mit $1 + \\varepsilon > 0$ multiplizieren: $1 > 1 - \\varepsilon^2$",
+              "richtig": true
+            },
+            {
+              "md": "Kehrwerte nehmen: $1 + \\varepsilon < \\tfrac{1}{1 - \\varepsilon}$",
+              "warum": "Für $\\varepsilon \\ge 1$ ist $1 - \\varepsilon \\le 0$: Kehrwerte drehen die Ordnung nur zwischen positiven Zahlen, und für $\\varepsilon = 1$ gibt es $\\tfrac10$ nicht."
+            },
+            {
+              "md": "Gleichheit ausrechnen: $\\tfrac{1}{1 + \\varepsilon} = 1 - \\varepsilon$",
+              "warum": "Diese Gleichung stimmt nicht: Für $\\varepsilon = 1$ ist links $\\tfrac12$, rechts $0$. Gleich wären beide nur bei $\\varepsilon^2 = 0$."
+            }
+          ],
+          "zeile": "Wegen $1 + \\varepsilon > 0$ ist $\\tfrac{1}{1 + \\varepsilon} > 1 - \\varepsilon$ gleichwertig mit $1 > (1 - \\varepsilon)(1 + \\varepsilon) = 1 - \\varepsilon^2$, und das gilt wegen $\\varepsilon^2 > 0$.",
+          "grund": "Multiplizieren mit einem positiven Element erhält die Ungleichung, in beide Richtungen (Lemma 2.7, Teil 2 iii, auch mit dem Kehrwert); $\\varepsilon^2 > 0$ nach Satz 2.6.",
+          "stuetzt": [
+            "ax-koerper",
+            "s-quadrat-positiv"
+          ]
+        },
+        {
+          "frage": "Wie siehst du, dass $M$ kein Maximum hat?",
+          "wahl": [
+            {
+              "md": "Zeigen, dass $1 \\notin M$ ist",
+              "richtig": true
+            },
+            {
+              "md": "Zeigen, dass $M$ unendlich viele Elemente hat",
+              "warum": "Auch unendliche Mengen können ein Maximum haben, etwa $[0, 1]$."
+            },
+            {
+              "md": "Es folgt schon aus $\\sup M = 1$",
+              "warum": "Ein Supremum kann in der Menge liegen und ist dann das Maximum, wie bei $[0, 1]$. Entscheidend ist, ob $1 \\in M$."
+            }
+          ],
+          "zeile": "Aus $\\tfrac{x}{x + 1} = 1$ folgte $x = x + 1$, also $0 = 1$. Also ist $1 \\notin M$. Ein Maximum wäre nach Bemerkung 2.11 gleich $\\sup M = 1$ und läge in $M$; deshalb hat $M$ keins.",
+          "grund": "Ein Maximum ist ein Element von $M$ und zugleich das Supremum (Bemerkung 2.11, Teil 2).",
+          "stuetzt": [
+            "def-supremum"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$\\tfrac{x}{x + 1} < 1$ ist für jedes $x > 0$ begründet (etwa über $1 - \\tfrac{1}{x + 1}$).",
+          "Die Richtung ⇐ der $\\varepsilon$-Kennzeichnung ist genannt, und $\\varepsilon > 0$ ist beliebig fest.",
+          "$x$ hängt von $\\varepsilon$ ab (etwa $x = \\tfrac1\\varepsilon$), ist positiv und liefert echt mehr als $1 - \\varepsilon$.",
+          "Die entscheidende Abschätzung $\\tfrac{1}{1 + \\varepsilon} > 1 - \\varepsilon \\iff \\varepsilon^2 > 0$ steht da.",
+          "$1 \\notin M$ ist gezeigt und daraus »kein Maximum« gefolgert."
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "md": "Was macht eine obere Schranke $s$ von $M$ zum Supremum?",
+      "options": [
+        {
+          "md": "Zu jedem $\\varepsilon > 0$ gibt es $x \\in M$ mit $x > s - \\varepsilon$.",
+          "correct": true
+        },
+        {
+          "md": "$s$ liegt in $M$.",
+          "why": "Das wäre ein Maximum. Ein Supremum muss nicht in $M$ liegen."
+        },
+        {
+          "md": "$s > x$ für alle $x \\in M$.",
+          "why": "Das sagt nur, dass $s$ eine obere Schranke außerhalb von $M$ ist; für $M = [0, 1]$ erfüllt das auch $s = 5$."
+        },
+        {
+          "md": "$s$ ist eine ganze Zahl.",
+          "why": "Mit ganzen Zahlen hat das Supremum nichts zu tun: $\\sup\\, [0, \\tfrac12] = \\tfrac12$."
+        }
+      ],
+      "explain": "Dann ist keine kleinere Zahl obere Schranke: $s$ ist die kleinste.",
+      "label": "Aussage zum Supremum prüfen",
+      "id": "vq1",
+      "teil": "typen"
     },
     {
       "id": "eigenschaften",
@@ -534,95 +773,59 @@
           "why": "Das wäre das Maximum, und das gibt es nicht immer."
         }
       ],
-      "explain": "Die dritte Aussage ist die **$\\eps$-Charakterisierung**: $s$ ist genau dann das Supremum, wenn $s$ obere Schranke ist und für jedes $\\eps > 0$ ein Element oberhalb von $s - \\eps$ existiert. In Beweisen ist sie oft handlicher als die Definition."
+      "explain": "Die dritte Aussage ist die **$\\eps$-Charakterisierung**: $s$ ist genau dann das Supremum, wenn $s$ obere Schranke ist und für jedes $\\eps > 0$ ein Element oberhalb von $s - \\eps$ existiert. In Beweisen ist sie oft handlicher als die Definition.",
+      "teil": "typen"
     },
     {
       "type": "truefalse",
-      "md": "Für beschränkte nichtleere $A, B$ gilt $\\sup(A \\cdot B) = \\sup A \\cdot \\sup B$.",
-      "answer": false,
-      "explain": "$A = B = \\{-2, -1\\}$: $\\sup(AB) = 4$, aber $\\sup A \\cdot \\sup B = 1$. Für nichtnegative Mengen stimmt es.",
+      "md": "$s = \\inf M$ gilt genau dann, wenn $s$ untere Schranke von $M$ ist und es zu jedem $\\varepsilon > 0$ ein $x \\in M$ mit $x < s + \\varepsilon$ gibt.",
+      "answer": true,
+      "explain": "Das ist die $\\varepsilon$-Kennzeichnung, an $0$ gespiegelt: Für kein $\\varepsilon > 0$ ist $s + \\varepsilon$ noch untere Schranke, also ist $s$ die größte.",
       "label": "Verständnis",
-      "id": "v1"
-    },
-    {
-      "type": "truefalse",
-      "md": "$s = \\sup M$ gilt genau dann, wenn $s$ obere Schranke ist und es zu jedem $\\varepsilon > 0$ ein $x \\in M$ mit $x > s - \\varepsilon$ gibt.",
-      "answer": true,
-      "explain": "Diese $\\varepsilon$-Charakterisierung benutzt man in fast jedem Beweis mit Suprema.",
-      "label": "Verständnis",
-      "id": "v2"
-    },
-    {
-      "type": "numeric",
-      "label": "Klausur",
-      "md": "Bestimme $\\sup\\bigl\\{\\tfrac{n}{n + 1} + \\tfrac{(-1)^n}{n} : n \\ge 1\\bigr\\}$ (vier Nachkommastellen).",
-      "answer": 1.1667,
-      "tolerance": 0.0002,
-      "placeholder": "Zahl",
-      "explain": "Bei $n = 2$: $\\tfrac23 + \\tfrac12 = \\tfrac76$. Größere gerade $n$ liefern weniger, ungerade $n$ liegen unter $1$. Das Supremum ist ein Maximum, obwohl die Folge gegen $1$ geht.",
-      "id": "v3"
-    },
-    {
-      "type": "truefalse",
-      "md": "$\\{x \\in \\mathbb{Q} : x^2 < 2\\}$ hat in $\\mathbb{Q}$ kein Supremum.",
-      "answer": true,
-      "explain": "Zu jeder rationalen oberen Schranke $s$ gibt es eine kleinere (etwa $\\tfrac{s}{2} + \\tfrac1s$). In $\\mathbb{R}$ ist das Supremum $\\sqrt2$.",
-      "label": "Klausur",
-      "id": "v4"
-    },
-    {
-      "type": "truefalse",
-      "md": "Jede nichtleere, nach oben beschränkte Teilmenge von $\\mathbb{Z}$ hat ein Maximum.",
-      "answer": true,
-      "explain": "Im Intervall $(\\sup M - 1, \\sup M]$ liegt ein Element, und darüber kann wegen der Abstände $\\ge 1$ keines mehr liegen.",
-      "label": "Extrem",
-      "id": "v5"
+      "id": "v2",
+      "teil": "typen"
     },
     {
       "id": "neu1",
       "type": "gen",
       "gen": "ana-supinf",
       "level": 1,
-      "label": "Neues Intervall"
+      "label": "Neues Intervall",
+      "teil": "typen"
     },
     {
       "id": "neu2",
       "type": "gen",
       "gen": "ana-supinf",
       "level": 2,
-      "label": "Neue Menge"
+      "label": "Neue Menge",
+      "teil": "typen"
     },
     {
       "id": "neu3",
       "type": "gen",
       "gen": "ana-supinf",
       "level": 3,
-      "label": "Neue Menge"
+      "label": "Neue Menge",
+      "teil": "typen"
     },
     {
       "id": "neu4",
       "type": "gen",
       "gen": "ana-supinf",
-      "level": 4
-    },
-    {
-      "type": "gen",
-      "gen": "ana-supinf",
       "level": 4,
-      "id": "x41"
+      "teil": "typen"
     },
     {
       "id": "summary",
       "type": "summary",
+      "teil": "typen",
       "md": "Das Wichtigste aus dieser Lektion:",
       "points": [
-        "Obere Schranken gibt es viele, das **Supremum** ist die kleinste von ihnen. Es muss nicht zu $M$ gehören.",
-        "Supremum zeigen heißt immer zweierlei: $s$ ist obere Schranke, und jedes $s' < s$ ist es nicht.",
-        "**(V)**: Jede nichtleere, nach oben beschränkte Menge hat ein Supremum. Das unterscheidet $\\R$ von $\\Q$.",
-        "Das Infimum folgt aus (V) durch Spiegelung: $\\inf M = -\\sup(-M)$.",
-        "$\\sup$ über die $\\varepsilon$-Bedingung prüfen.",
-        "$\\sup(A + B) = \\sup A + \\sup B$, aber nicht für Produkte.",
-        "$s = \\sup M$: obere Schranke, und zu jedem $\\varepsilon > 0$ gibt es $x \\in M$ mit $x > s - \\varepsilon$."
+        "Das Supremum ist die kleinste obere Schranke; es ist eindeutig, muss aber nicht zu $M$ gehören.",
+        "Ein Supremum weist man in zwei Teilen nach: $s$ ist obere Schranke, und zu jedem $\\varepsilon > 0$ liegt ein Element von $M$ über $s - \\varepsilon$.",
+        "Hat eine Menge ein Maximum, so ist es zugleich ihr Supremum.",
+        "$\\sup M = \\infty$ und $\\sup \\emptyset = -\\infty$ sind Schreibweisen, keine Zahlen: Ein Supremum existiert dann nicht."
       ]
     }
   ]

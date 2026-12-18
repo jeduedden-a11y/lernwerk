@@ -1,0 +1,985 @@
+{
+  "id": "ana1-extrema",
+  "title": "Extremstellen und Kurvendiskussion",
+  "subtitle": "Vom kritischen Punkt zur sicheren Entscheidung",
+  "source": "Skript Jarohs, Definition 13.14, Bemerkung 13.17, Beispiel 13.18, Satz 15.8 und Beispiel 15.9",
+  "vault": [
+    {
+      "path": "02 Wiki/Mathematik/02 Analysis Grundlagen/Kurvendiskussion.md",
+      "title": "Kurvendiskussion"
+    }
+  ],
+  "teile": {
+    "film": "Wo die Tangente waagerecht wird",
+    "begriff": "Kritischer Punkt",
+    "satz": "Hinreichende Bedingungen und Young",
+    "beweis": "Das erste nichtverschwindende Taylorglied",
+    "typen": "Extrema bestimmen und nutzen"
+  },
+  "steps": [
+    {
+      "id": "film",
+      "type": "anim",
+      "teil": "film",
+      "md": "Die Funktion $f(x) = 3x^5 - 5x^3$ und ihre Tangente. Wo wird die Tangente waagerecht, und liegt dort jedes Mal ein Extremum?",
+      "widget": "plot",
+      "params": {
+        "x": [
+          -1.45,
+          1.45
+        ],
+        "y": [
+          -4,
+          4
+        ],
+        "vars": [
+          {
+            "name": "t",
+            "min": -1.45,
+            "max": 1.45,
+            "value": -1.4,
+            "hidden": true
+          }
+        ],
+        "functions": [
+          {
+            "expr": "3*x^5 - 5*x^3",
+            "samples": 400,
+            "label": "f",
+            "labelAt": 1.32
+          }
+        ],
+        "tangents": [
+          {
+            "f": "f",
+            "at": "t",
+            "length": 0.5
+          }
+        ],
+        "points": [
+          {
+            "x": "t",
+            "on": "f"
+          }
+        ],
+        "readout": "An der Stelle $t = {t|2}$ ist $f'(t) = 15t^4 - 15t^2 = {15*t^4 - 15*t^2|2}$."
+      },
+      "timeline": [
+        {
+          "caption": "Links bei $t = -1{,}4$ steigt die Tangente steil an: $f$ wächst."
+        },
+        {
+          "caption": "Bei $t = -1$ ist die Tangente waagerecht. Links davon wächst $f$, rechts davon fällt $f$: ein lokales Maximum mit $f(-1) = 2$.",
+          "to": {
+            "t": -1
+          },
+          "dur": 1600
+        },
+        {
+          "caption": "Bei $t = 0$ ist sie wieder waagerecht. Aber $f'$ ist links und rechts von $0$ negativ: $f$ fällt einfach weiter, hier liegt kein Extremum.",
+          "to": {
+            "t": 0
+          },
+          "dur": 2200
+        },
+        {
+          "caption": "Bei $t = 1$ waagerecht: links fällt $f$, rechts wächst $f$. Ein lokales Minimum mit $f(1) = -2$.",
+          "to": {
+            "t": 1
+          },
+          "dur": 2000
+        },
+        {
+          "caption": "Drei waagerechte Tangenten, aber nur zwei Extrema. $f'(x) = 0$ ist nur notwendig; was wirklich entscheidet, zeigt diese Lektion.",
+          "to": {
+            "t": 1.4
+          },
+          "dur": 1400
+        }
+      ]
+    },
+    {
+      "id": "intuition",
+      "type": "text",
+      "teil": "begriff",
+      "md": "Hat eine differenzierbare Funktion im Innern eines Intervalls ein lokales Extremum, so ist ihre Tangente dort waagerecht. Die Nullstellen von $f'$, die **kritischen Punkte**, sind deshalb **Kandidaten**, mehr nicht. Ob wirklich ein Extremum vorliegt, entscheidet das Vorzeichen von $f'$ links und rechts der Stelle oder die erste höhere Ableitung, die dort nicht verschwindet."
+    },
+    {
+      "id": "definition",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Kritischer Punkt (Definition 13.14)\n> Sei $I$ ein offenes Intervall und $f\\colon I \\to \\R$ differenzierbar. Ein $x \\in I$ heißt **kritischer Punkt** von $f$, wenn $f'(x) = 0$ gilt.\n\nZur Erinnerung (Definition 13.12, Lektion zum Mittelwertsatz): $f$ hat in $x$ ein **lokales Minimum**, wenn es $\\varepsilon > 0$ gibt mit $f(y) \\ge f(x)$ für alle $y \\in B_\\varepsilon(x)$, ein **striktes**, wenn sogar $f(y) > f(x)$ für alle $y \\in B_\\varepsilon(x) \\setminus \\set{x}$ gilt; Maxima entsprechend. Nach Satz 13.13 ist jede lokale Extremstelle im offenen Intervall ein kritischer Punkt.\n\n> [!beispiel] Beispiel\n> $f(x) = x^2$ hat $f'(0) = 0$, und $0$ ist ein striktes lokales, sogar globales Minimum.\n\n> [!beispiel] Nichtbeispiel\n> $f(x) = x^3$: $0$ ist kritisch, aber $f'(x) = 3x^2 \\ge 0$ auf beiden Seiten. $f$ wächst durch $0$ hindurch, also liegt dort kein Extremum (Bemerkung 13.17).\n\n**Vorzeichenwechsel** (aus Korollar 13.16): Ist auf einem kleinen Intervall $f' > 0$ links von $x$ und $f' < 0$ rechts davon, so wächst $f$ bis $x$ streng und fällt danach streng; $x$ ist ein striktes lokales Maximum. Wechselt $f'$ von minus nach plus, ist $x$ ein striktes lokales Minimum."
+    },
+    {
+      "id": "notiz",
+      "type": "note",
+      "teil": "begriff",
+      "title": "Kurvendiskussion",
+      "path": "02 Wiki/Mathematik/02 Analysis Grundlagen/Kurvendiskussion.md",
+      "review": false,
+      "sections": [
+        {
+          "title": "Definition",
+          "blocks": [
+            {
+              "md": "Die **Kurvendiskussion** untersucht systematisch das Verhalten eines Funktionsgraphen mithilfe der 1., 2. und ggf. 3. Ableitung: Monotonie, Extrema, Krümmung und Wendepunkte."
+            }
+          ]
+        },
+        {
+          "title": "Monotonie (1. Ableitung)",
+          "blocks": [
+            {
+              "md": "| Bedingung | Verhalten von $f$ |\n|-----------|--------------------|\n| $f'(x) > 0$ | streng monoton **steigend** |\n| $f'(x) < 0$ | streng monoton **fallend** |\n| $f'(x) = 0$ | mögliche Extremstelle (waagerechte Tangente) |"
+            }
+          ]
+        },
+        {
+          "title": "Extrema (notwendiges + hinreichendes Kriterium)",
+          "blocks": [
+            {
+              "md": "**Notwendig:** $f'(x_0) = 0$.\n**Hinreichend** (Vorzeichenwechsel-Kriterium oder 2. Ableitung):\n$$f'(x_0)=0 \\ \\text{und}\\ f''(x_0) > 0 \\;\\Rightarrow\\; \\text{lokales Minimum}$$\n$$f'(x_0)=0 \\ \\text{und}\\ f''(x_0) < 0 \\;\\Rightarrow\\; \\text{lokales Maximum}$$\nIst zusätzlich $f''(x_0) = 0$, muss über einen **Vorzeichenwechsel von $f'$** entschieden werden (2.-Ableitungs-Test versagt)."
+            }
+          ]
+        },
+        {
+          "title": "Krümmung und Wendepunkte (2. Ableitung)",
+          "blocks": [
+            {
+              "md": "| Bedingung | Krümmung |\n|-----------|----------|\n| $f''(x) > 0$ | **linksgekrümmt** (konvex) |\n| $f''(x) < 0$ | **rechtsgekrümmt** (konkav) |\n\n**Wendepunkt:** $f''(x_0) = 0$ **mit Vorzeichenwechsel** von $f''$ (Krümmungswechsel). Hinreichend zusätzlich: $f'''(x_0) \\neq 0$."
+            }
+          ]
+        },
+        {
+          "title": "Ablaufschema",
+          "blocks": [
+            {
+              "md": "1. Definitionsbereich, Symmetrie, Nullstellen (ggf. **Polynomdivision**).\n2. $f'$ und $f''$ bilden (**Grundableitungen**, **Kettenregel**, **Produkt- und Quotientenregel**).\n3. Nullstellen von $f'$ → Kandidaten für Extrema, mit $f''$ prüfen.\n4. Nullstellen von $f''$ → Kandidaten für Wendepunkte, Vorzeichenwechsel prüfen.\n5. Grenzverhalten für $x \\to \\pm\\infty$.\n6. Graph skizzieren."
+            }
+          ]
+        },
+        {
+          "title": "Beispiel",
+          "blocks": [
+            {
+              "md": "$f(x) = x^3 - 3x$: $f'(x) = 3x^2-3 = 0 \\Rightarrow x = \\pm 1$. $f''(x)=6x$: $f''(1)=6>0$ → Minimum bei $x=1$ ($f(1)=-2$); $f''(-1)=-6<0$ → Maximum bei $x=-1$ ($f(-1)=2$). $f''(x)=0 \\Rightarrow x=0$, Vorzeichenwechsel von $f''$ → Wendepunkt $(0,0)$."
+            }
+          ]
+        },
+        {
+          "title": "Häufige Fehler",
+          "blocks": [
+            {
+              "md": "- Notwendiges Kriterium ($f'=0$) mit hinreichendem verwechseln — nicht jede Nullstelle von $f'$ ist ein Extremum (z. B. Sattelpunkt bei $f(x)=x^3$).\n- Bei $f''(x_0)=0$ vorschnell \"kein Extremum\" oder \"Wendepunkt\" schließen, ohne Vorzeichenwechsel zu prüfen.\n\nAnwendung auf Optimierungsprobleme: **Extremwertprobleme**."
+            }
+          ]
+        },
+        {
+          "title": "Notwendig und hinreichend",
+          "blocks": [
+            {
+              "md": "> [!important] Der wichtigste Unterschied des ganzen Themas\n> $$f'(x_0) = 0 \\quad\\text{ist \\textbf{notwendig}, aber nicht \\textbf{hinreichend}}$$\n>\n> Eine waagerechte Tangente bedeutet **nicht**, dass ein Extremum vorliegt. Das Gegenbeispiel ist $f(x) = x^3$ bei $x = 0$: Dort ist $f'(0) = 0$ **und** $f''(0) = 0$, aber es liegt ein **Sattelpunkt** vor, kein Extremum.\n>\n> | Kriterium | Aussage |\n> |---|---|\n> | $f'(x_0) = 0$ | **notwendig** -- ohne das kein Extremum |\n> | $f'(x_0)=0$ und $f''(x_0)\\ne 0$ | **hinreichend** -- Extremum gesichert |\n> | $f'(x_0)=0$ und $f''(x_0)=0$ | **unentschieden** -- Vorzeichenwechsel prüfen |\n>\n> Diese Unterscheidung ist prüfungsentscheidend: Wer nur $f'(x_0)=0$ nachweist, hat lediglich **Kandidaten** gefunden, keine Extrema."
+            }
+          ]
+        },
+        {
+          "title": "Das Vorzeichenwechsel-Kriterium",
+          "blocks": [
+            {
+              "md": "> [!tip] Es funktioniert immer, auch wenn der Test mit der zweiten Ableitung versagt\n> Wechselt $f'$ an der Stelle das Vorzeichen von plus nach minus, liegt ein **Maximum** vor; von minus nach plus ein **Minimum**. Bleibt das Vorzeichen gleich, ist es ein **Sattelpunkt**.\n>\n> Der Test mit $f''$ ist bequemer, versagt aber, sobald $f''(x_0)=0$ ist. Das Vorzeichenwechsel-Kriterium hat diese Lücke nicht -- es ist das robustere Verfahren.\n>\n> Bei $f(x)=x^4$ etwa sind $f'(0)=f''(0)=f'''(0)=0$, und dennoch liegt ein Minimum vor. Nur der Vorzeichenwechsel zeigt es."
+            }
+          ]
+        },
+        {
+          "title": "Die Systematik der Ableitungen",
+          "blocks": [
+            {
+              "md": "| Ableitung | Aussage über | Nullstelle bedeutet |\n|---|---|---|\n| $f$ | Funktionswerte | Nullstelle des Graphen |\n| $f'$ | **Steigung** | waagerechte Tangente -- Extremum-**Kandidat** |\n| $f''$ | **Krümmung** | Wendepunkt-**Kandidat** |\n| $f'''$ | Änderung der Krümmung | zur Absicherung des Wendepunkts |\n\n> [!important] Jede Ableitung verschiebt die Frage um eine Ebene\n> Ein Extremum von $f$ ist eine Nullstelle von $f'$. Ein Wendepunkt von $f$ ist ein **Extremum von $f'$** -- und damit eine Nullstelle von $f''$.\n>\n> Wer das erkannt hat, braucht die Kriterien für Wendepunkte nicht getrennt zu lernen: Es sind dieselben wie für Extrema, nur eine Ableitungsstufe höher.\n>\n> Ein Wendepunkt ist anschaulich die Stelle **stärkster Steigung** -- bei einem Wachstumsvorgang der Zeitpunkt des schnellsten Zuwachses. Das ist in Sachaufgaben oft die eigentlich gesuchte Größe."
+            }
+          ]
+        },
+        {
+          "title": "Randextrema",
+          "blocks": [
+            {
+              "md": "> [!warning] Auf einem abgeschlossenen Intervall können Extrema am Rand liegen\n> Dort ist $f'$ nicht null, und die üblichen Kriterien greifen nicht.\n>\n> Bei der Suche nach dem **globalen** Maximum auf $[a,b]$ sind deshalb stets zu vergleichen:\n>\n> - alle lokalen Extrema im Inneren\n> - die Funktionswerte $f(a)$ und $f(b)$ an den Rändern\n>\n> Das wird bei **Extremwertaufgaben** regelmäßig übersehen, obwohl der sinnvolle Definitionsbereich dort fast immer beschränkt ist."
+            }
+          ]
+        },
+        {
+          "title": "Vollständige Kurvendiskussion",
+          "blocks": [
+            {
+              "md": "1. **Definitionsbereich** und Definitionslücken\n2. **Symmetrie** -- Achsensymmetrie bei $f(-x)=f(x)$, Punktsymmetrie bei $f(-x)=-f(x)$\n3. **Nullstellen** und Schnittpunkt mit der y-Achse\n4. **Verhalten im Unendlichen** und Asymptoten\n5. **Extrema** über $f'$ und $f''$\n6. **Wendepunkte** über $f''$ und $f'''$\n7. **Wertetabelle** und Skizze\n\n> [!tip] Die Reihenfolge ist nicht beliebig\n> Der Definitionsbereich steht am Anfang, weil alle folgenden Aussagen nur dort gelten. Und die Symmetrie halbiert bei Erfolg den Rechenaufwand -- sie sollte deshalb früh geprüft werden, nicht am Ende."
+            }
+          ]
+        },
+        {
+          "title": "Bezug im Vault",
+          "blocks": [
+            {
+              "md": "Die Kurvendiskussion wendet den **Ableitungsbegriff** systematisch an und trägt die **Extremwertprobleme** sowie die Untersuchung von **Funktionenscharen**."
+            }
+          ]
+        }
+      ],
+      "check": {
+        "type": "numeric",
+        "md": "An welcher Stelle hat $f(x) = x^3 - 3x^2$ ihr lokales Minimum?",
+        "answer": 2,
+        "explain": "$f'(x) = 3x^2 - 6x = 3x(x - 2)$, kritische Punkte sind $0$ und $2$. Mit $f''(x) = 6x - 6$ ist $f''(2) = 6 > 0$: striktes lokales Minimum (Satz 15.8 mit $n = 2$). Bei $0$ ist $f''(0) = -6 < 0$, dort liegt ein Maximum."
+      }
+    },
+    {
+      "id": "kritisch",
+      "type": "truefalse",
+      "teil": "begriff",
+      "md": "Hat eine auf einem offenen Intervall differenzierbare Funktion in $x$ ein lokales Extremum, so ist $x$ ein kritischer Punkt.",
+      "answer": true,
+      "explain": "Das ist Satz 13.13: An einer inneren Extremstelle sind die Differenzenquotienten von rechts $\\ge 0$ und von links $\\le 0$ (beim Minimum), also ist $f'(x) = 0$. Die Umkehrung ist falsch: $x^3$ ist in $0$ kritisch, hat dort aber kein Extremum."
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 15.8 (Extrema über höhere Ableitungen)\n> Sei $n \\ge 1$ und $f \\in C^n((a - \\varepsilon, a + \\varepsilon))$ mit $f'(a) = \\dots = f^{(n-1)}(a) = 0$ und $f^{(n)}(a) \\ne 0$; $f^{(n)}(a)$ ist also die erste Ableitung, die in $a$ nicht verschwindet.\n> - $n$ **gerade**: Bei $f^{(n)}(a) > 0$ ist $a$ ein striktes lokales Minimum, bei $f^{(n)}(a) < 0$ ein striktes lokales Maximum.\n> - $n$ **ungerade**: $a$ ist kein lokales Extremum.\n>\n> Warum die Voraussetzungen: Der Beweis unten stützt sich auf die Taylorformel mit Peano-Restglied (Satz 15.6), und die ist hier für $f \\in C^n$ bewiesen; die stetige $n$-te Ableitung macht den Beweis bequem, ist aber stärker als das, was die Aussage eigentlich braucht. Und es muss eine Ableitung geben, die in $a$ nicht verschwindet: $f(x) = e^{-1/x^2}$ mit $f(0) = 0$ hat in $0$ ein striktes Minimum, aber dort sind alle Ableitungen $0$, und der Satz sagt nichts.\n\nFür $n = 2$ ist das der vertraute Test mit der zweiten Ableitung. Ein Beispiel dazu: $f(x) = (x^2 - 1)^2$ hat die kritischen Punkte $-1$, $0$ und $1$. An den beiden äußeren ist die zweite Ableitung $8$, also positiv, dort liegen strikte Minima; in der Mitte ist sie $-4$, dort liegt ein striktes Maximum. Das passt zum Bild: $f \\ge 0$ mit Nullstellen bei $\\pm 1$ und dem Wert $1$ dazwischen."
+    },
+    {
+      "id": "satz2",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Youngsche Ungleichung (Beispiel 13.18)\n> Seien $p, q > 1$ mit $\\tfrac1p + \\tfrac1q = 1$. Dann gilt für alle $a, b \\ge 0$\n> $$ab \\le \\frac{a^p}{p} + \\frac{b^q}{q}.$$\n>\n> Für $p = q = 2$ ist das $2ab \\le a^2 + b^2$, also $(a - b)^2 \\ge 0$. Die Bedingung $\\tfrac1p + \\tfrac1q = 1$ ist nötig: Für $p = q = 4$ und $a = b = 1$ stünde $1 \\le \\tfrac12$ da.\n\nBewiesen wird die Ungleichung über ein Extremum: Die rechte Seite ist das Maximum einer Hilfsfunktion in $b$. Gebraucht wird sie später für die Höldersche Ungleichung (Satz 14.34)."
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-extremum-hoeher",
+      "teil": "beweis",
+      "knoten": "s-extremum-hoeher",
+      "titel": "Extrema über höhere Ableitungen",
+      "md": "Beweise Satz 15.8: Die erste in $a$ nicht verschwindende Ableitung entscheidet über ein lokales Extremum, und zwar über ihre Ordnung $n$ und ihr Vorzeichen.",
+      "haben": [
+        "$n \\ge 1$ und $f \\in C^n(I)$ mit $I = (a - \\varepsilon, a + \\varepsilon)$",
+        "$f'(a) = \\dots = f^{(n-1)}(a) = 0$ und $f^{(n)}(a) \\ne 0$"
+      ],
+      "wollen": {
+        "md": "$n$ gerade: striktes lokales Minimum bei $f^{(n)}(a) > 0$, striktes lokales Maximum bei $f^{(n)}(a) < 0$; $n$ ungerade: kein lokales Extremum",
+        "entpackt": "Strikt lokales Minimum heißt: Es gibt $\\delta > 0$ mit $f(x) > f(a)$ für alle $x$ mit $0 < |x - a| < \\delta$."
+      },
+      "zuege": [
+        {
+          "frage": "Wie sieht das $n$-te Taylorpolynom von $f$ in $a$ hier aus?",
+          "wahl": [
+            {
+              "md": "$[T^n_a f](x) = f(a) + \\tfrac{f^{(n)}(a)}{n!}(x - a)^n$",
+              "richtig": true
+            },
+            {
+              "md": "$[T^n_a f](x) = \\tfrac{f^{(n)}(a)}{n!}(x - a)^n$, alles andere ist $0$",
+              "warum": "Vorausgesetzt ist nur, dass die Ableitungen der Ordnung $1$ bis $n - 1$ verschwinden. Das Glied der Ordnung $0$ ist $f(a)$, und darüber ist nichts gesagt."
+            },
+            {
+              "md": "$[T^n_a f](x) = f(a)$, denn $f'(a) = 0$",
+              "warum": "Das Glied $\\tfrac{f^{(n)}(a)}{n!}(x - a)^n$ bleibt stehen, weil $f^{(n)}(a) \\ne 0$ ist; gerade dieses Glied entscheidet später."
+            }
+          ],
+          "zeile": "Nach Voraussetzung ist $[T^n_a f](x) = f(a) + c\\,(x - a)^n$ mit $c := \\tfrac{f^{(n)}(a)}{n!} \\ne 0$.",
+          "grund": "In der Definition des Taylorpolynoms fallen die Glieder der Ordnung $1$ bis $n - 1$ weg, weil die Ableitungen dort $0$ sind.",
+          "stuetzt": [
+            "def-taylorpolynom"
+          ]
+        },
+        {
+          "frage": "Welche Form des Restglieds passt zur Voraussetzung $f \\in C^n$?",
+          "wahl": [
+            {
+              "md": "Peano: $f(x) - [T^n_a f](x) = r(x)(x - a)^n$ mit $r(x) \\to 0$",
+              "richtig": true
+            },
+            {
+              "md": "Lagrange: $f(x) - [T^n_a f](x) = \\tfrac{f^{(n+1)}(\\xi)}{(n+1)!}(x - a)^{n+1}$",
+              "warum": "Die Lagrange-Form verlangt $f \\in C^{n+1}$. Vorausgesetzt ist nur $f \\in C^n$, und $f^{(n+1)}$ muss gar nicht existieren."
+            },
+            {
+              "md": "$f(x) - [T^n_a f](x) = o\\bigl((x - a)^{n-1}\\bigr)$ für $x \\to a$",
+              "warum": "Das ist zu schwach: Ein Rest der Größe $o((x - a)^{n-1})$ darf größer sein als $c\\,(x - a)^n$, und dann bestimmt nicht mehr $c$ das Vorzeichen von $f(x) - f(a)$."
+            }
+          ],
+          "zeile": "Nach Satz 15.6 gilt $f(x) - f(a) = (x - a)^n\\bigl(c + r(x)\\bigr)$ für $x \\in I$, mit einer Funktion $r$, für die $r(x) \\to 0$ für $x \\to a$ gilt.",
+          "grund": "Peano-Form des Restglieds für $f \\in C^n$: $f(x) - [T^n_a f](x) = o((x - a)^n)$; dann $f(a)$ auf die linke Seite bringen und $(x - a)^n$ ausklammern.",
+          "stuetzt": [
+            "s-taylor-peano",
+            "def-landau"
+          ]
+        },
+        {
+          "frage": "Wie klein muss $|r(x)|$ werden, damit $c + r(x)$ das Vorzeichen von $c$ hat?",
+          "wahl": [
+            {
+              "md": "$|r(x)| < |c|$ für $0 < |x - a| < \\delta$",
+              "richtig": true
+            },
+            {
+              "md": "$|r(x)| < 1$ für $0 < |x - a| < \\delta$",
+              "warum": "Ist $|c| < 1$, etwa $c = \\tfrac12$, so kann $c + r(x)$ bei $r(x) = -\\tfrac34$ negativ werden. Die Schranke muss an $|c|$ hängen."
+            },
+            {
+              "md": "$r(x) = 0$ für $0 < |x - a| < \\delta$",
+              "warum": "$r$ geht nur gegen $0$, es muss nicht verschwinden: Für $f(x) = x^2 + x^3$, $a = 0$, $n = 2$ ist $r(x) = x$."
+            }
+          ],
+          "zeile": "Wähle $\\delta \\in (0, \\varepsilon)$ mit $|r(x)| < |c|$ für $0 < |x - a| < \\delta$. Dort hat $c + r(x)$ dasselbe Vorzeichen wie $c$ und ist $\\ne 0$.",
+          "grund": "Grenzwert $r(x) \\to 0$ mit der Toleranz $|c| > 0$; aus $|r(x)| < |c|$ folgt, dass $c + r(x)$ zwischen $0$ und $2c$ liegt.",
+          "stuetzt": [
+            "def-funktionsgrenzwert"
+          ]
+        },
+        {
+          "frage": "Sei $n$ gerade und $f^{(n)}(a) > 0$. Was folgt für $0 < |x - a| < \\delta$?",
+          "wahl": [
+            {
+              "md": "$f(x) > f(a)$: ein striktes lokales Minimum",
+              "richtig": true
+            },
+            {
+              "md": "Nur $f(x) \\ge f(a)$: ein lokales, kein striktes Minimum",
+              "warum": "Für $x \\ne a$ sind beide Faktoren $(x - a)^n$ und $c + r(x)$ von $0$ verschieden, das Produkt ist also echt positiv."
+            },
+            {
+              "md": "$f(x) \\ge f(a)$ für alle $x \\in I$: ein globales Minimum auf $I$",
+              "warum": "Der Satz ist lokal. $f(x) = x^2 - x^4$ hat $f''(0) = 2 > 0$, aber auf $I = (-2, 2)$ ist $f(1{,}5) < 0 = f(0)$."
+            }
+          ],
+          "zeile": "Für gerades $n$ ist $(x - a)^n > 0$ für $x \\ne a$. Also hat $f(x) - f(a)$ auf $B_\\delta(a) \\setminus \\set{a}$ das Vorzeichen von $c$: Bei $f^{(n)}(a) > 0$ ist $f(x) > f(a)$, ein striktes lokales Minimum; bei $f^{(n)}(a) < 0$ ist $f(x) < f(a)$, ein striktes lokales Maximum.",
+          "grund": "Produkt zweier Faktoren mit bekanntem Vorzeichen; $c$ hat das Vorzeichen von $f^{(n)}(a)$, weil $n! > 0$.",
+          "stuetzt": [
+            "def-extremum"
+          ]
+        },
+        {
+          "frage": "Und bei ungeradem $n$?",
+          "wahl": [
+            {
+              "md": "$f(x) - f(a)$ wechselt in $a$ das Vorzeichen: kein Extremum",
+              "richtig": true
+            },
+            {
+              "md": "$f(x) - f(a)$ hat das Vorzeichen von $f^{(n)}(a)$: wie bei geradem $n$",
+              "warum": "$(x - a)^n$ ist für ungerades $n$ links von $a$ negativ. Bei $f(x) = x^3$ und $a = 0$ ist $f(x) < f(0)$ für $x < 0$ und $f(x) > f(0)$ für $x > 0$."
+            },
+            {
+              "md": "$a$ ist ein Wendepunkt, also kein Extremum",
+              "warum": "Ein Wendepunkt ist hier weder gezeigt noch nötig. Für $n = 1$ und $f(x) = x + x^4$ ist $f''(x) = 12x^2 \\ge 0$, kein Krümmungswechsel; trotzdem ist $0$ kein Extremum."
+            }
+          ],
+          "zeile": "Für ungerades $n$ ist $(x - a)^n$ rechts von $a$ positiv und links negativ. Also hat $f(x) - f(a)$ für $a < x < a + \\delta$ das Vorzeichen von $c$ und für $a - \\delta < x < a$ das entgegengesetzte; in jeder Umgebung von $a$ gibt es Werte über und unter $f(a)$, und $a$ ist kein lokales Extremum.",
+          "grund": "Zu jedem $\\eta > 0$ liegen $a \\pm \\tfrac12\\min(\\eta, \\delta)$ in $B_\\eta(a)$, mit Funktionswerten auf beiden Seiten von $f(a)$.",
+          "stuetzt": [
+            "def-extremum"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Das Taylorpolynom ist $f(a) + \\tfrac{f^{(n)}(a)}{n!}(x - a)^n$, mit dem Glied $f(a)$.",
+          "Das Restglied steht in Peano-Form $r(x)(x - a)^n$ mit $r(x) \\to 0$; mehr als $f \\in C^n$ wird nicht benutzt.",
+          "$\\delta$ ist so gewählt, dass $|r(x)| < |c|$ für $0 < |x - a| < \\delta$ gilt, mit $c = \\tfrac{f^{(n)}(a)}{n!}$.",
+          "Gerades $n$: $(x - a)^n > 0$ für $x \\ne a$, daraus strikte Ungleichung und die Art des Extremums aus dem Vorzeichen von $f^{(n)}(a)$.",
+          "Ungerades $n$: Vorzeichenwechsel von $(x - a)^n$, also Werte über und unter $f(a)$ in jeder Umgebung."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-young",
+      "teil": "beweis",
+      "knoten": "s-young",
+      "titel": "Die Youngsche Ungleichung",
+      "md": "Beweise die Youngsche Ungleichung aus Beispiel 13.18, indem du sie als Aussage über das Maximum einer Funktion liest.",
+      "haben": [
+        "$p, q > 1$ mit $\\tfrac1p + \\tfrac1q = 1$",
+        "$a, b \\ge 0$"
+      ],
+      "wollen": {
+        "md": "$ab \\le \\tfrac{a^p}{p} + \\tfrac{b^q}{q}$"
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "x": [
+            -0.1,
+            2.3
+          ],
+          "y": [
+            -1.5,
+            1.2
+          ],
+          "vars": [
+            {
+              "name": "s",
+              "min": 0,
+              "max": 1,
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "v",
+              "min": 0,
+              "max": 1,
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "h",
+              "min": 0,
+              "max": 1,
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "expr": "s > 0 ? x - x^3/3 : 0/0",
+              "domain": [
+                0,
+                2.3
+              ],
+              "samples": 300
+            },
+            {
+              "expr": "h > 0 ? 2/3 : 0/0",
+              "color": "gray",
+              "dashed": true,
+              "width": 1.6
+            }
+          ],
+          "points": [
+            {
+              "x": "v > 0 ? 1 : 0/0",
+              "on": "f",
+              "label": "x₀"
+            }
+          ]
+        },
+        "caption": "Ein Bild zum Beweis mit $a = 1$, $p = \\tfrac32$ und $q = 3$."
+      },
+      "zuege": [
+        {
+          "frage": "Wie machst du aus der Ungleichung eine Extremwertaufgabe?",
+          "wahl": [
+            {
+              "md": "$a > 0$ fest, $f(x) = ax - \\tfrac{x^q}{q}$ auf $[0, \\infty)$ nach oben abschätzen",
+              "richtig": true
+            },
+            {
+              "md": "$a > 0$ fest, $f(x) = ax - \\tfrac{x^q}{q}$ auf ganz $\\R$ nach oben abschätzen",
+              "warum": "Für negative $x$ ist $x^q$ bei nicht ganzzahligem $q$ gar nicht erklärt, etwa $q = \\tfrac32$. Gebraucht wird nur $b \\ge 0$."
+            },
+            {
+              "md": "Wie bei $p = q = 2$ ein Quadrat ergänzen: $(a - b)^2 \\ge 0$",
+              "warum": "Das klappt nur für $p = q = 2$. Für $p = 3$ und $q = \\tfrac32$ gibt es kein Quadrat, das $\\tfrac{a^3}{3} + \\tfrac{2b^{3/2}}{3} - ab$ darstellt."
+            }
+          ],
+          "zeile": "Für $a = 0$ ist die linke Seite $0$ und die rechte $\\ge 0$. Sei also $a > 0$ fest und $f\\colon [0, \\infty) \\to \\R$, $f(x) = ax - \\tfrac{x^q}{q}$. Zu zeigen ist $f(b) \\le \\tfrac{a^p}{p}$ für alle $b \\ge 0$.",
+          "grund": "$ab \\le \\tfrac{a^p}{p} + \\tfrac{b^q}{q}$ ist gleichwertig zu $ab - \\tfrac{b^q}{q} \\le \\tfrac{a^p}{p}$; $b$ wird die Variable, $a$ ein fester Parameter.",
+          "szene": {
+            "set": {
+              "s": 1
+            },
+            "caption": "Die Hilfsfunktion $f(x) = ax - \\tfrac{x^q}{q}$ für $a = 1$, $q = 3$."
+          },
+          "stuetzt": []
+        },
+        {
+          "frage": "Wo verschwindet $f'$?",
+          "wahl": [
+            {
+              "md": "Bei $x_0 = a^{1/(q-1)}$",
+              "richtig": true
+            },
+            {
+              "md": "Bei $x_0 = a^{1/q}$",
+              "warum": "Die Ableitung von $\\tfrac{x^q}{q}$ ist $x^{q-1}$. Aus $f'(x) = a - x^{q-1} = 0$ folgt $x^{q-1} = a$, nicht $x^q = a$; für $q = 2$, $a = 4$ ist $x_0 = 4$, nicht $2$."
+            },
+            {
+              "md": "Bei $x_0 = a^{q-1}$",
+              "warum": "$x^{q-1} = a$ heißt $x = a^{1/(q-1)}$. Für $q = 3$ und $a = 4$ ist $x_0 = 2$, nicht $16$."
+            }
+          ],
+          "zeile": "$f$ ist stetig auf $[0, \\infty)$ und auf $(0, \\infty)$ differenzierbar mit $f'(x) = a - x^{q-1}$; es ist $f'(x) = 0$ genau für $x_0 := a^{1/(q-1)} > 0$.",
+          "grund": "Potenzregel; $x \\mapsto x^{q-1}$ ist wegen $q - 1 > 0$ streng wachsend auf $[0, \\infty)$, also wird der Wert $a$ genau einmal angenommen.",
+          "stuetzt": [
+            "s-ableitungsregeln"
+          ]
+        },
+        {
+          "frage": "Warum ist $f(x_0)$ das Maximum auf ganz $[0, \\infty)$?",
+          "wahl": [
+            {
+              "md": "$f' > 0$ auf $(0, x_0)$, $f' < 0$ auf $(x_0, \\infty)$: $f$ wächst, dann fällt $f$",
+              "richtig": true
+            },
+            {
+              "md": "$f'(x_0) = 0$, also liegt bei $x_0$ ein Maximum",
+              "warum": "Ein kritischer Punkt ist nur ein Kandidat. $g(x) = x^3$ hat $g'(0) = 0$ und dort gar kein Extremum."
+            },
+            {
+              "md": "$f''(x_0) < 0$, also ist $f(x_0)$ das Maximum auf $[0, \\infty)$",
+              "warum": "$f''(x_0) < 0$ gibt nur ein lokales Maximum (Satz 15.8). $g(x) = x^3 - 3x$ hat $g''(-1) < 0$, aber $g(3) = 18 > g(-1) = 2$."
+            }
+          ],
+          "zeile": "Für $0 < x < x_0$ ist $x^{q-1} < a$, also $f'(x) > 0$; für $x > x_0$ ist $f'(x) < 0$. Nach Korollar 13.16 wächst $f$ auf $[0, x_0]$ und fällt auf $[x_0, \\infty)$. Also gilt $f(b) \\le f(x_0)$ für alle $b \\ge 0$.",
+          "grund": "Monotonie über das Vorzeichen der Ableitung, angewandt auf die Intervalle $[0, x_0]$ und $[x_0, \\infty)$, auf denen $f$ stetig und im Innern differenzierbar ist.",
+          "szene": {
+            "set": {
+              "v": 1
+            },
+            "caption": "Links von $x_0$ steigt $f$, rechts fällt $f$: $f(x_0)$ ist das Maximum auf $[0, \\infty)$."
+          },
+          "stuetzt": [
+            "s-monotonie-ableitung",
+            "def-extremum"
+          ]
+        },
+        {
+          "frage": "Wie vereinfachst du den Exponenten in $x_0 = a^{1/(q-1)}$?",
+          "wahl": [
+            {
+              "md": "$\\tfrac{1}{q-1} = p - 1$, denn $(p - 1)(q - 1) = 1$",
+              "richtig": true
+            },
+            {
+              "md": "$\\tfrac{1}{q-1} = p$, denn $\\tfrac1p + \\tfrac1q = 1$",
+              "warum": "Für $p = q = 2$ ist $\\tfrac{1}{q-1} = 1$, aber $p = 2$. Aus $\\tfrac1p + \\tfrac1q = 1$ folgt $pq = p + q$, also $(p - 1)(q - 1) = 1$."
+            },
+            {
+              "md": "$\\tfrac{1}{q-1} = \\tfrac{1}{p-1}$, denn $p$ und $q$ sind symmetrisch",
+              "warum": "Symmetrisch ist nur die Bedingung, nicht der Wert. Für $p = 3$, $q = \\tfrac32$ ist $\\tfrac{1}{q-1} = 2$, aber $\\tfrac{1}{p-1} = \\tfrac12$."
+            }
+          ],
+          "zeile": "Aus $\\tfrac1p + \\tfrac1q = 1$ folgt $pq = p + q$, also $(p - 1)(q - 1) = 1$ und $x_0 = a^{p-1}$. Damit ist $a x_0 = a^p$ und $x_0^q = a^{(p-1)q} = a^p$.",
+          "grund": "Multiplizieren mit $pq$; außerdem $(p - 1)q = pq - q = p$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Welchen Wert hat $f(x_0)$?",
+          "wahl": [
+            {
+              "md": "$f(x_0) = a^p - \\tfrac{a^p}{q} = \\tfrac{a^p}{p}$",
+              "richtig": true
+            },
+            {
+              "md": "$f(x_0) = a^p - \\tfrac{a^p}{p} = \\tfrac{a^p}{q}$",
+              "warum": "Abgezogen wird $\\tfrac{x_0^q}{q} = \\tfrac{a^p}{q}$, nicht $\\tfrac{a^p}{p}$. Bei $p \\ne q$ entstünde eine andere, falsche Schranke."
+            },
+            {
+              "md": "$f(x_0) = a x_0 = a^p$",
+              "warum": "Der Summand $-\\tfrac{x_0^q}{q}$ fehlt. Mit $a^p$ erhielte man nur das schwächere $ab \\le a^p + \\tfrac{b^q}{q}$."
+            }
+          ],
+          "zeile": "$f(x_0) = a x_0 - \\tfrac{x_0^q}{q} = a^p - \\tfrac{a^p}{q} = a^p\\bigl(1 - \\tfrac1q\\bigr) = \\tfrac{a^p}{p}$. Für jedes $b \\ge 0$ folgt $ab - \\tfrac{b^q}{q} = f(b) \\le \\tfrac{a^p}{p}$, also $ab \\le \\tfrac{a^p}{p} + \\tfrac{b^q}{q}$.",
+          "grund": "Einsetzen von $a x_0 = x_0^q = a^p$ und $1 - \\tfrac1q = \\tfrac1p$; zusammen mit dem Fall $a = 0$ ist die Ungleichung für alle $a, b \\ge 0$ gezeigt.",
+          "szene": {
+            "set": {
+              "h": 1
+            },
+            "caption": "Die gestrichelte Höhe ist $\\tfrac{a^p}{p} = \\tfrac23$: Kein Wert von $f$ liegt darüber."
+          },
+          "stuetzt": [
+            "def-extremum"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Der Fall $a = 0$ ist gesondert erledigt; für $a > 0$ ist $f(x) = ax - \\tfrac{x^q}{q}$ auf $[0, \\infty)$ angesetzt.",
+          "$f'(x) = a - x^{q-1}$ mit Vorzeichen links und rechts von $x_0 = a^{1/(q-1)}$.",
+          "Das Maximum ist über die Monotonie (Korollar 13.16) als Maximum auf ganz $[0, \\infty)$ begründet, nicht nur über $f'(x_0) = 0$.",
+          "Exponenten: $(p - 1)(q - 1) = 1$, also $a x_0 = x_0^q = a^p$.",
+          "$f(x_0) = \\tfrac{a^p}{p}$ und daraus $f(b) \\le \\tfrac{a^p}{p}$ für jedes $b \\ge 0$."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-t-kurvendiskussion",
+      "teil": "typen",
+      "label": "Extrema bestimmen",
+      "titel": "Extrema von x³e^(−x)",
+      "md": "Bestimme alle lokalen und globalen Extrema von $f\\colon \\R \\to \\R$, $f(x) = x^3 e^{-x}$.",
+      "haben": [
+        "$f(x) = x^3 e^{-x}$ auf $\\R$, beliebig oft differenzierbar"
+      ],
+      "wollen": {
+        "md": "Alle lokalen und globalen Extremstellen von $f$, jeweils mit Begründung"
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "x": [
+            -1.2,
+            8
+          ],
+          "y": [
+            -3,
+            1.8
+          ],
+          "vars": [
+            {
+              "name": "k",
+              "min": 0,
+              "max": 1,
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "m",
+              "min": 0,
+              "max": 1,
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "expr": "x^3*exp(-x)",
+              "samples": 400,
+              "label": "f",
+              "labelAt": 5.5
+            }
+          ],
+          "points": [
+            {
+              "x": "k > 0 ? 0 : 0/0",
+              "on": "f"
+            },
+            {
+              "x": "k > 0 && m < 1 ? 3 : 0/0",
+              "on": "f"
+            },
+            {
+              "x": "m > 0 ? 3 : 0/0",
+              "on": "f",
+              "label": "globales Maximum"
+            }
+          ]
+        },
+        "caption": "Der Graph von $f(x) = x^3 e^{-x}$."
+      },
+      "zuege": [
+        {
+          "frage": "Wo kann ein lokales Extremum überhaupt liegen?",
+          "wahl": [
+            {
+              "md": "In $0$ und $3$, den Nullstellen von $f'(x) = x^2(3 - x)e^{-x}$",
+              "richtig": true
+            },
+            {
+              "md": "In $0$ und $-3$, den Nullstellen von $f'(x) = x^2(3 + x)e^{-x}$",
+              "warum": "Die innere Ableitung von $e^{-x}$ ist $-1$: $(e^{-x})' = -e^{-x}$. Richtig ist $f'(x) = (3x^2 - x^3)e^{-x}$."
+            },
+            {
+              "md": "In $0$ und $3 \\pm \\sqrt3$, den Nullstellen von $f''$",
+              "warum": "Nullstellen von $f''$ sind Kandidaten für Wendepunkte. Extremstellen im Innern sind nach Satz 13.13 Nullstellen von $f'$."
+            }
+          ],
+          "zeile": "$f'(x) = 3x^2 e^{-x} - x^3 e^{-x} = x^2(3 - x)e^{-x}$. Da $e^{-x} > 0$, ist $f'(x) = 0$ genau für $x \\in \\set{0, 3}$; nur diese kritischen Punkte kommen als lokale Extremstellen in Frage.",
+          "grund": "Produkt- und Kettenregel; Satz 13.13, da $\\R$ offen und $f$ differenzierbar ist.",
+          "szene": {
+            "set": {
+              "k": 1
+            },
+            "caption": "Die beiden kritischen Punkte $0$ und $3$."
+          },
+          "stuetzt": [
+            "s-ableitungsregeln",
+            "s-fermat",
+            "def-kritischer-punkt"
+          ]
+        },
+        {
+          "frage": "Was liegt bei $x = 3$ vor?",
+          "wahl": [
+            {
+              "md": "Ein striktes lokales Maximum, da $f''(3) = -9e^{-3} < 0$",
+              "richtig": true
+            },
+            {
+              "md": "Ein striktes lokales Minimum, da $f''(3) = -9e^{-3} \\ne 0$",
+              "warum": "Nicht nur $f''(3) \\ne 0$ zählt, sondern das Vorzeichen: $f''(3) < 0$ heißt Maximum, denn dann ist $f(x) - f(3) \\approx \\tfrac{f''(3)}{2}(x - 3)^2 < 0$ nahe $3$."
+            },
+            {
+              "md": "Noch nichts, da $f''$ dafür auf ganz $\\R$ negativ sein müsste",
+              "warum": "Satz 15.8 braucht nur den Wert in $3$ und $f \\in C^2$. Hier ist sogar $f''(1) = e^{-1} > 0$, und trotzdem ist $3$ ein Maximum."
+            }
+          ],
+          "zeile": "$f''(x) = (x^3 - 6x^2 + 6x)e^{-x}$, also $f''(3) = (27 - 54 + 18)e^{-3} = -9e^{-3} < 0$. Mit $f'(3) = 0$ ist $3$ nach Satz 15.8 ($n = 2$) ein striktes lokales Maximum.",
+          "grund": "Zweite Ableitung als Ableitung von $(3x^2 - x^3)e^{-x}$; Satz 15.8 mit gerader Ordnung und negativem Vorzeichen.",
+          "stuetzt": [
+            "s-extremum-hoeher"
+          ]
+        },
+        {
+          "frage": "Bei $x = 0$ ist $f''(0) = 0$. Was folgt?",
+          "wahl": [
+            {
+              "md": "Die nächste Ableitung prüfen: $f'''(0) = 6$, $n = 3$ ungerade, kein Extremum",
+              "richtig": true
+            },
+            {
+              "md": "$f''(0) = 0$ bedeutet einen Wendepunkt und damit kein Extremum",
+              "warum": "Aus $f''(0) = 0$ folgt weder ein Wendepunkt noch das Fehlen eines Extremums: $x^4$ hat $f''(0) = 0$ und in $0$ ein Minimum."
+            },
+            {
+              "md": "$f''(0) = 0 \\ge 0$, also ist $0$ ein lokales Minimum",
+              "warum": "Satz 15.8 verlangt $f^{(n)}(a) \\ne 0$. $x^3$ hat $f''(0) = 0$ und in $0$ kein Minimum."
+            }
+          ],
+          "zeile": "$f'''(x) = (-x^3 + 9x^2 - 18x + 6)e^{-x}$, also $f'''(0) = 6 \\ne 0$. Satz 15.8 mit $n = 3$ (ungerade): $0$ ist kein lokales Extremum. Ebenso sieht man es an $f' \\ge 0$ auf beiden Seiten von $0$.",
+          "grund": "Erste nicht verschwindende Ableitung in $0$ hat die Ordnung $3$; bei ungerader Ordnung kein Extremum.",
+          "stuetzt": [
+            "s-extremum-hoeher"
+          ]
+        },
+        {
+          "frage": "Ist das lokale Maximum in $3$ auch das globale?",
+          "wahl": [
+            {
+              "md": "Ja: $f' \\ge 0$ auf $(-\\infty, 3]$ und $f' < 0$ auf $(3, \\infty)$",
+              "richtig": true
+            },
+            {
+              "md": "Ja: $3$ ist die einzige lokale Maximalstelle von $f$",
+              "warum": "Eine einzige lokale Maximalstelle muss nicht global sein: $g(x) = x^3 - 3x$ hat nur in $-1$ ein lokales Maximum, aber $g(3) = 18 > g(-1) = 2$."
+            },
+            {
+              "md": "Nein: $f(x) \\to \\infty$ für $x \\to \\infty$",
+              "warum": "Für $x \\to \\infty$ gilt $x^3 e^{-x} \\to 0$, die Exponentialfunktion wächst schneller als jede Potenz."
+            }
+          ],
+          "zeile": "$f'(x) = x^2(3 - x)e^{-x} \\ge 0$ für $x \\le 3$ und $< 0$ für $x > 3$. Nach Korollar 13.16 wächst $f$ auf $(-\\infty, 3]$ und fällt auf $[3, \\infty)$, also gilt $f(x) \\le f(3) = 27e^{-3}$ für alle $x \\in \\R$: ein globales Maximum.",
+          "grund": "Monotonie über das Vorzeichen von $f'$ auf den Intervallen $(-\\infty, 3]$ und $[3, \\infty)$.",
+          "szene": {
+            "set": {
+              "m": 1
+            },
+            "caption": "$f$ wächst bis $3$ und fällt danach: $f(3) = 27e^{-3}$ ist der größte Wert."
+          },
+          "stuetzt": [
+            "s-monotonie-ableitung",
+            "def-extremum"
+          ]
+        },
+        {
+          "frage": "Hat $f$ ein globales Minimum?",
+          "wahl": [
+            {
+              "md": "Nein, denn $f(x) \\to -\\infty$ für $x \\to -\\infty$",
+              "richtig": true
+            },
+            {
+              "md": "Ja, $f(0) = 0$, denn $f(x) \\ge 0$ für $x \\ge 0$",
+              "warum": "Für $x < 0$ ist $f(x) < 0$, etwa $f(-1) = -e$. Ein globales Minimum muss mit allen $x \\in \\R$ verglichen werden."
+            },
+            {
+              "md": "Ja, denn eine stetige Funktion nimmt ihr Minimum an",
+              "warum": "Das gilt auf kompakten Intervallen $[a, b]$ (Satz 12.27), nicht auf $\\R$."
+            }
+          ],
+          "zeile": "Für $x < 0$ ist $e^{-x} > 1$ und $x^3 < 0$, also $f(x) < x^3$. Damit gilt $f(x) \\to -\\infty$ für $x \\to -\\infty$, und $f$ hat kein globales Minimum; lokale Minima gibt es auch keine, da $0$ und $3$ die einzigen kritischen Punkte sind.",
+          "grund": "Abschätzung nach unten durch $x^3$; alle Kandidaten sind schon untersucht.",
+          "stuetzt": [
+            "def-extremum"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$f'(x) = x^2(3 - x)e^{-x}$ ist faktorisiert, die kritischen Punkte $0$ und $3$ sind genannt (Satz 13.13).",
+          "In $3$: $f''(3) = -9e^{-3} < 0$, also striktes lokales Maximum.",
+          "In $0$: $f''(0) = 0$, $f'''(0) = 6 \\ne 0$, also kein Extremum (oder Vorzeichen von $f'$ auf beiden Seiten).",
+          "Globales Maximum über die Monotonie auf $(-\\infty, 3]$ und $[3, \\infty)$, nicht nur über die lokale Rechnung.",
+          "Kein globales Minimum, begründet mit $f(x) \\to -\\infty$ für $x \\to -\\infty$."
+        ]
+      }
+    },
+    {
+      "id": "hoehere-ableitung",
+      "type": "choice",
+      "teil": "typen",
+      "md": "Sei $f \\in C^4$ nahe $0$ mit $f'(0) = f''(0) = f'''(0) = 0$ und $f^{(4)}(0) = -2$. Was ist $0$ für $f$?",
+      "options": [
+        {
+          "md": "ein striktes lokales Maximum",
+          "correct": true
+        },
+        {
+          "md": "ein striktes lokales Minimum",
+          "why": "Vorzeichen verwechselt: $f^{(4)}(0) < 0$ heißt, dass $f(x) - f(0)$ nahe $0$ negativ ist, also ein Maximum."
+        },
+        {
+          "md": "kein lokales Extremum",
+          "why": "Die Ordnung $n = 4$ ist gerade; nur bei ungeradem $n$ gibt es kein Extremum."
+        }
+      ],
+      "explain": "Satz 15.8 mit $n = 4$: Die erste nicht verschwindende Ableitung hat gerade Ordnung und ist negativ, also hat $f$ in $0$ ein striktes lokales Maximum. Ein Beispiel ist $f(x) = -\\tfrac{x^4}{12}$."
+    },
+    {
+      "id": "sattel",
+      "type": "truefalse",
+      "teil": "typen",
+      "md": "Ist $f'(a) = f''(a) = 0$, so hat $f$ in $a$ kein lokales Extremum.",
+      "answer": false,
+      "explain": "$f(x) = x^4$ hat $f'(0) = f''(0) = f'''(0) = 0$ und $f^{(4)}(0) = 24 > 0$: Nach Satz 15.8 ist $0$ ein striktes Minimum. Bei $f''(a) = 0$ entscheidet die nächste nicht verschwindende Ableitung oder der Vorzeichenwechsel von $f'$."
+    },
+    {
+      "id": "globales-min",
+      "type": "numeric",
+      "teil": "typen",
+      "md": "Bestimme den kleinsten Wert von $f(x) = x^4 - 8x^2 + 3$ auf $\\R$.",
+      "answer": -13,
+      "tolerance": 0,
+      "placeholder": "Zahl",
+      "hint": "Zuerst klären, warum es überhaupt ein Minimum gibt; dann genügt es, die kritischen Punkte zu vergleichen.",
+      "explain": "Für $|x| \\to \\infty$ gilt $f(x) \\to \\infty$; also gibt es $R > 0$ mit $f(x) > f(0)$ für $|x| > R$, und das Minimum von $f$ auf $[-R, R]$ (Satz 12.27) ist das Minimum auf $\\R$. Es liegt im Innern, also in einem kritischen Punkt: $f'(x) = 4x(x^2 - 4) = 0$ für $x \\in \\set{0, \\pm 2}$. Vergleich: $f(0) = 3$, $f(\\pm 2) = 16 - 32 + 3 = -13$. Der kleinste Wert ist $-13$."
+    },
+    {
+      "type": "gang",
+      "id": "ana1-t-extremum-ungleichung",
+      "teil": "typen",
+      "label": "Ungleichung über ein Extremum beweisen",
+      "titel": "π^e kleiner als e^π",
+      "md": "Zeige $\\ln x \\le \\tfrac{x}{e}$ für alle $x > 0$, mit Gleichheit nur in $x = e$, und folgere $\\pi^e < e^\\pi$.",
+      "haben": [
+        "$\\ln\\colon (0, \\infty) \\to \\R$ mit $\\ln' (x) = \\tfrac1x$",
+        "$\\exp$ ist streng wachsend, $x^y = \\exp(y \\ln x)$ für $x > 0$"
+      ],
+      "wollen": {
+        "md": "$\\ln x \\le \\tfrac{x}{e}$ für alle $x > 0$, Gleichheit nur bei $x = e$; daraus $\\pi^e < e^\\pi$"
+      },
+      "zuege": [
+        {
+          "frage": "Wie greifst du die Ungleichung für alle $x > 0$ an?",
+          "wahl": [
+            {
+              "md": "Über die Differenz $h(x) = \\tfrac{x}{e} - \\ln x$ und ihr Minimum",
+              "richtig": true
+            },
+            {
+              "md": "Über die Ableitungen: $\\tfrac1x \\le \\tfrac1e$, also wächst $\\ln$ langsamer",
+              "warum": "$\\tfrac1x \\le \\tfrac1e$ gilt nur für $x \\ge e$, und ein Vergleich der Steigungen allein sagt nichts über die Werte. Für $x < e$ steigt $\\ln$ sogar schneller."
+            },
+            {
+              "md": "Über $\\ln x \\le x - 1$ und dann $x - 1 \\le \\tfrac{x}{e}$",
+              "warum": "$x - 1 \\le \\tfrac{x}{e}$ gilt nur für $x \\le \\tfrac{e}{e - 1} \\approx 1{,}58$; für $x = 3$ ist $2 > \\tfrac3e$."
+            }
+          ],
+          "zeile": "Setze $h\\colon (0, \\infty) \\to \\R$, $h(x) = \\tfrac{x}{e} - \\ln x$. Zu zeigen ist $h(x) \\ge 0$ für alle $x > 0$, mit Gleichheit nur in $x = e$.",
+          "grund": "Eine Ungleichung zwischen zwei Funktionen ist eine Aussage über das Vorzeichen ihrer Differenz.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Wo ist $h'$ negativ, wo positiv?",
+          "wahl": [
+            {
+              "md": "$h' < 0$ auf $(0, e)$ und $h' > 0$ auf $(e, \\infty)$",
+              "richtig": true
+            },
+            {
+              "md": "$h' > 0$ auf $(0, e)$ und $h' < 0$ auf $(e, \\infty)$",
+              "warum": "$h'(x) = \\tfrac1e - \\tfrac1x$; bei $x = 1$ ist das $\\tfrac1e - 1 < 0$. Für kleine $x$ ist $\\tfrac1x$ groß und $h'$ negativ."
+            },
+            {
+              "md": "$h' < 0$ auf $(0, 1)$ und $h' > 0$ auf $(1, \\infty)$",
+              "warum": "Bei $1$ wechselt $\\ln$ das Vorzeichen, nicht $h'$. Es ist $h'(2) = \\tfrac1e - \\tfrac12 < 0$."
+            }
+          ],
+          "zeile": "$h$ ist differenzierbar mit $h'(x) = \\tfrac1e - \\tfrac1x = \\tfrac{x - e}{e x}$; das ist negativ für $0 < x < e$ und positiv für $x > e$.",
+          "grund": "Der Nenner $ex$ ist positiv, das Vorzeichen bestimmt $x - e$.",
+          "stuetzt": [
+            "s-umkehr-ableitung"
+          ]
+        },
+        {
+          "frage": "Was folgt daraus für die Werte von $h$?",
+          "wahl": [
+            {
+              "md": "$h$ fällt streng auf $(0, e]$ und wächst streng auf $[e, \\infty)$",
+              "richtig": true
+            },
+            {
+              "md": "$h'(e) = 0$, also ist $e$ eine Minimalstelle und $h(x) \\ge h(e)$",
+              "warum": "$h'(e) = 0$ ist nur notwendig. Für $g(x) = -x^3$ ist $g'(0) = 0$, und doch gibt es $x$ mit $g(x) < g(0)$."
+            },
+            {
+              "md": "$h''(e) = \\tfrac{1}{e^2} > 0$, also $h(x) \\ge h(e)$ für alle $x > 0$",
+              "warum": "Satz 15.8 liefert damit nur ein lokales Minimum. Über weit entfernte $x$ sagt $h''(e)$ nichts; dafür braucht man die Monotonie auf ganzen Intervallen."
+            }
+          ],
+          "zeile": "Nach Korollar 13.16 fällt $h$ streng auf $(0, e]$ und wächst streng auf $[e, \\infty)$. Also ist $h(x) > h(e) = 1 - \\ln e = 0$ für alle $x \\ne e$, das heißt $\\ln x < \\tfrac{x}{e}$ für $x \\ne e$ und Gleichheit in $x = e$.",
+          "grund": "Strenge Monotonie aus $h' < 0$ bzw. $h' > 0$ im Innern der Intervalle; $\\ln e = 1$.",
+          "stuetzt": [
+            "s-monotonie-ableitung",
+            "def-extremum"
+          ]
+        },
+        {
+          "frage": "Wie folgt $\\pi^e < e^\\pi$?",
+          "wahl": [
+            {
+              "md": "$x = \\pi \\ne e$ einsetzen, mit $e$ multiplizieren, $\\exp$ anwenden",
+              "richtig": true
+            },
+            {
+              "md": "$x = e$ einsetzen und dann mit $\\pi$ vergleichen",
+              "warum": "Bei $x = e$ steht nur $1 = 1$ da; über $\\pi$ sagt das nichts."
+            },
+            {
+              "md": "$x = \\pi$ einsetzen: $\\ln \\pi \\le \\tfrac{\\pi}{e}$, also $\\pi^e \\le e^\\pi$",
+              "warum": "So geht die Strenge verloren. Weil $\\pi \\ne e$, gilt sogar $\\ln \\pi < \\tfrac{\\pi}{e}$, und das braucht die Behauptung $<$."
+            }
+          ],
+          "zeile": "Da $\\pi \\ne e$, gilt $\\ln \\pi < \\tfrac{\\pi}{e}$, also $e \\ln \\pi < \\pi$. Weil $\\exp$ streng wächst, folgt $\\pi^e = \\exp(e \\ln \\pi) < \\exp(\\pi) = e^\\pi$.",
+          "grund": "Strenge Ungleichung aus dem vorigen Zug; allgemeine Potenz über $\\exp$ und $\\ln$.",
+          "stuetzt": [
+            "def-potenz-reell",
+            "s-logarithmus",
+            "def-exp"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Differenzfunktion $h(x) = \\tfrac{x}{e} - \\ln x$ auf $(0, \\infty)$ ist angesetzt.",
+          "$h'(x) = \\tfrac{x - e}{ex}$ mit Vorzeichen auf $(0, e)$ und $(e, \\infty)$.",
+          "Strenge Monotonie auf $(0, e]$ und $[e, \\infty)$ (Korollar 13.16) gibt $h(x) > h(e) = 0$ für $x \\ne e$; $h'(e) = 0$ allein reicht nicht.",
+          "Mit $x = \\pi \\ne e$ die strenge Ungleichung $e \\ln \\pi < \\pi$ und über das streng wachsende $\\exp$ der Schluss $\\pi^e < e^\\pi$."
+        ]
+      }
+    },
+    {
+      "id": "ungleichung-konstante",
+      "type": "numeric",
+      "teil": "typen",
+      "md": "Was ist das größte $c \\ge 0$, für das $e^x \\ge c\\,x$ für alle $x \\in \\R$ gilt? (vier Nachkommastellen)",
+      "answer": 2.7183,
+      "tolerance": 0.0006,
+      "answerText": "2,7183",
+      "placeholder": "Zahl",
+      "hint": "Für $x \\le 0$ ist nichts zu zeigen. Für $x > 0$ heißt die Bedingung $c \\le \\tfrac{e^x}{x}$: Suche das Minimum von $\\tfrac{e^x}{x}$ auf $(0, \\infty)$.",
+      "explain": "Für $x \\le 0$ ist $c\\,x \\le 0 < e^x$. Für $x > 0$ ist $e^x \\ge c\\,x$ gleichwertig zu $c \\le h(x) := \\tfrac{e^x}{x}$. Es ist $h'(x) = \\tfrac{e^x(x - 1)}{x^2}$: $h$ fällt auf $(0, 1]$ und wächst auf $[1, \\infty)$ (Korollar 13.16), also ist $h(1) = e$ das Minimum. Das größte zulässige $c$ ist $e \\approx 2{,}7183$."
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "teil": "typen",
+      "md": "Das Wichtigste:",
+      "points": [
+        "Kritische Punkte mit $f'(x) = 0$ sind nur Kandidaten: $x^3$ hat in $0$ eine waagerechte Tangente, aber kein Extremum.",
+        "Wechselt $f'$ an der Stelle das Vorzeichen, entscheidet die Richtung: von plus nach minus ein Maximum, von minus nach plus ein Minimum.",
+        "Satz 15.8: Ist $f^{(n)}(a)$ die erste nicht verschwindende Ableitung, gibt es bei geradem $n$ ein striktes Extremum (Art nach dem Vorzeichen), bei ungeradem keines.",
+        "Ein globales Extremum braucht mehr als eine Rechnung in einem Punkt: Monotonie auf ganzen Intervallen und das Verhalten am Rand.",
+        "Die Youngsche Ungleichung $ab \\le \\tfrac{a^p}{p} + \\tfrac{b^q}{q}$ ist das Maximum der Hilfsfunktion $b \\mapsto ab - \\tfrac{b^q}{q}$."
+      ]
+    }
+  ]
+}

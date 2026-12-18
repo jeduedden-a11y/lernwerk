@@ -1,0 +1,295 @@
+/* Lernwerk: the guided proof (step type "gang") and the part headings of a lesson ("teil").
+   Loaded after lw.css and built only from its tokens. One accent use per meaning: the thread of the proof and the
+   newest line carry the course colour; right and wrong stay green and red; nothing in here is tinted like a button. */
+
+:root {
+  /* secondary text: the system value in dark mode, a little firmer in light mode so 12 to 15 px text keeps 4.5:1 */
+  --gang-label-2: light-dark(rgba(60, 60, 67, 0.78), var(--label-2));
+}
+
+.lw-gang, .lw-gang-ghost {
+  --gang-disc: color-mix(in srgb, var(--label) 18%, var(--card-solid));
+  --gang-red: color-mix(in srgb, var(--red) 80%, var(--label));
+  --gang-orange: color-mix(in srgb, var(--orange) 72%, var(--label));
+  --gang-seg-on: light-dark(var(--card-solid), color-mix(in srgb, var(--label) 30%, var(--card-solid)));
+  --gang-seg-shadow: 0 1px 3px light-dark(rgba(0, 0, 0, 0.12), transparent);
+}
+.lw-gang { position: relative; }
+.lw-gang [hidden] { display: none !important; }
+
+/* visually hidden, read by VoiceOver */
+.lw-gang-sr {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; border: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---------- Part headings on the page, outside the cards ---------- */
+.lw-teil {
+  margin: 30px 6px 12px;
+  animation: lw-in 420ms cubic-bezier(0.2, 0.9, 0.25, 1.1) both;
+}
+.lw-teil-kicker {
+  font-size: calc(12px * var(--fs)); line-height: 1.34; font-weight: 600; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--accent-text);
+}
+.lw-teil-title {
+  margin: 3px 0 0; font-size: calc(20px * var(--fs)); line-height: 1.25; font-weight: 650; letter-spacing: -0.01em;
+}
+.lw-teil-sub { margin-top: 3px; font-size: calc(15px * var(--fs)); line-height: 1.4; color: var(--gang-label-2); }
+@media (prefers-reduced-motion: reduce) { .lw-teil { animation: none; } }
+
+/* ---------- Card head ---------- */
+.lw-gang .lw-step-label .lw-gang-count {
+  margin-left: auto; font-size: calc(13px * var(--fs)); font-weight: 500; letter-spacing: 0; text-transform: none;
+  font-variant-numeric: tabular-nums; color: var(--gang-label-2);
+}
+.lw-gang-title {
+  margin: 0 0 6px; font-size: calc(20px * var(--fs)); line-height: 1.25; font-weight: 650; letter-spacing: -0.01em;
+}
+.lw-gang-task { margin: 0; }
+
+/* ---------- Figure and chain ---------- */
+.lw-gang-stage { margin-top: 14px; }
+.lw-gang-scene .lw-widget { margin-top: 0; }
+.lw-gang-caption {
+  margin-top: 8px; min-height: 1.38em; font-size: calc(15px * var(--fs)); line-height: 1.38; color: var(--gang-label-2);
+}
+.lw-gang-caption:empty { display: none; }
+
+.lw-gang-lines { list-style: none; margin: 16px 0 0; padding: 0; }
+.lw-gang-item {
+  /* --pt: top padding of the body, --lh: height of its first line; the disc sits on that line's centre */
+  --pt: 6px;
+  --lh: calc(17px * var(--fs) * 1.42);
+  --dt: calc(var(--pt) + (var(--lh) - 24px) / 2);
+  position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 10px; align-items: start;
+}
+.lw-gang-item + .lw-gang-item { margin-top: 8px; }
+.lw-gang-haben, .lw-gang-ziel { --pt: 10px; --lh: calc(12px * var(--fs) * 1.34); }
+.lw-gang-ziel.compact { --pt: 6px; --lh: calc(17px * var(--fs) * 1.42); }
+.lw-gang-stack { --pt: 0px; --lh: 44px; }
+.lw-gang-blank { --pt: 10px; --lh: calc(15px * var(--fs) * 1.4); }
+
+/* the thread runs from this disc's centre into the next disc, which covers its end */
+.lw-gang-thread {
+  position: absolute; left: 11px; top: calc(var(--dt) + 12px); bottom: -24px; width: 2px; border-radius: 1px;
+  background: var(--accent-text); transform-origin: 50% 0; pointer-events: none;
+}
+.lw-gang-item:last-child > .lw-gang-thread { display: none; }
+/* the stretch to the goal that is not proven yet */
+.lw-gang-item.gap > .lw-gang-thread {
+  background: repeating-linear-gradient(to bottom, var(--gang-label-2) 0 3px, transparent 3px 7px);
+}
+
+.lw-gang-disc {
+  grid-column: 1; grid-row: 1; position: relative; z-index: 1;
+  width: 24px; height: 24px; margin-top: var(--dt); border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--gang-disc); color: var(--label);
+  font-size: 13px; line-height: 1; font-weight: 650; font-variant-numeric: tabular-nums;
+}
+.lw-gang-disc.start, .lw-gang-stack .lw-gang-disc, .lw-gang-blank .lw-gang-disc { color: var(--gang-label-2); }
+.lw-gang-disc.target { color: var(--accent-text); }
+.lw-gang-disc.check { color: var(--green-text); }
+
+.lw-gang-item > .body { grid-column: 2; grid-row: 1; min-width: 0; }
+.lw-gang-line > .body { padding: var(--pt) 12px 7px; border-radius: 12px; }
+.lw-gang-line.fresh > .body { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent-text); }
+.lw-gang-why { margin-top: 3px; font-size: calc(15px * var(--fs)); line-height: 1.38; color: var(--gang-label-2); }
+
+.lw-gang-haben > .body, .lw-gang-ziel > .body { padding: var(--pt) 12px 11px; border-radius: 14px; background: var(--fill); }
+.lw-gang-ziel.compact > .body { padding: var(--pt) 12px 7px; }
+.lw-gang-ziel.done > .body { background: color-mix(in srgb, var(--green) 12%, transparent); }
+.lw-gang-tag {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: calc(12px * var(--fs)); line-height: 1.34; font-weight: 600; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--gang-label-2);
+}
+.lw-gang-have { list-style: none; margin: 5px 0 0; padding: 0; }
+.lw-gang-have > li { position: relative; margin: 0; padding-left: 14px; }
+.lw-gang-have > li + li { margin-top: 4px; }
+.lw-gang-have > li::before {
+  content: ""; position: absolute; left: 2px; top: calc(0.71em - 2.5px); width: 5px; height: 5px; border-radius: 50%;
+  background: var(--gang-label-2);
+}
+.lw-gang-goal { margin-top: 5px; }
+.lw-gang-ziel.compact .lw-gang-goal { margin-top: 0; }
+.lw-gang-unpacked {
+  margin-top: 8px; padding-top: 8px; border-top: 0.5px solid var(--separator);
+  font-size: calc(15px * var(--fs)); line-height: 1.4; color: var(--gang-label-2);
+}
+.lw-gang-qed {
+  display: flex; align-items: center; gap: 6px; margin-top: 8px;
+  font-size: calc(15px * var(--fs)); font-weight: 600; color: var(--green-text);
+}
+.lw-gang-qed .sym { font-size: 1.1em; line-height: 1; }
+.lw-gang-muted { font-size: calc(15px * var(--fs)); line-height: 1.4; color: var(--gang-label-2); }
+.lw-gang-blank > .body { padding: calc(var(--pt) - 1.5px) 12px 9px; border: 1.5px dashed var(--separator); border-radius: 14px; }
+
+/* small text buttons in a tag row; the negative margin keeps the row low and the target at 36 px */
+.lw-gang-link {
+  appearance: none; -webkit-appearance: none; border: 0; background: none; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px; min-height: 36px; margin: -10px -8px; padding: 0 8px; border-radius: 8px;
+  font: inherit; font-size: calc(13px * var(--fs)); font-weight: 600; letter-spacing: 0; text-transform: none;
+  color: var(--accent-text);
+}
+.lw-gang-chev {
+  width: 7px; height: 7px; margin: 0 2px 3px; border-right: 1.8px solid currentColor; border-bottom: 1.8px solid currentColor;
+  transform: rotate(45deg); transition: transform 200ms ease;
+}
+[aria-expanded="true"] > .lw-gang-chev { transform: translateY(4px) rotate(-135deg); }
+
+.lw-gang-more {
+  appearance: none; -webkit-appearance: none; border: 0; cursor: pointer; width: 100%; min-height: 44px; margin: 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 14px; border-radius: 12px;
+  background: var(--fill); color: var(--gang-label-2); text-align: left;
+  font: inherit; font-size: calc(15px * var(--fs)); font-weight: 500;
+}
+
+/* ---------- The question and its moves ---------- */
+.lw-gang-work { margin-top: 20px; }
+.lw-gang-q {
+  margin: 0 0 12px; outline: none;
+  font-size: calc(20px * var(--fs)); line-height: 1.25; font-weight: 600; letter-spacing: -0.01em;
+}
+.lw-gang-hint { margin: -4px 0 12px; font-size: calc(15px * var(--fs)); line-height: 1.4; color: var(--gang-label-2); }
+.lw-gang-reveal {
+  appearance: none; -webkit-appearance: none; border: 0; cursor: pointer; min-height: 44px; padding: 0 20px; border-radius: 999px;
+  background: var(--fill-2); color: var(--label); font: inherit; font-weight: 600;
+  transition: transform 160ms ease;
+}
+.lw-gang-reveal:active:not([disabled]) { transform: scale(0.97); }
+.lw-gang-moves { display: grid; gap: 12px; }
+
+.lw-gang-move {
+  appearance: none; -webkit-appearance: none; box-sizing: border-box; width: 100%; margin: 0; cursor: pointer;
+  display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 13px 15px;
+  border: 1.5px solid var(--separator); border-radius: var(--radius-s); background: var(--card-solid);
+  color: var(--label); font: inherit; text-align: left; touch-action: manipulation;
+  transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+.lw-gang-move:active:not([aria-disabled="true"]):not([disabled]) { transform: scale(0.98); }
+.lw-gang-move:focus-visible, .lw-gang-crit:focus-visible, .lw-gang-more:focus-visible, .lw-gang-reveal:focus-visible,
+.lw-gang-seg-btn:focus-visible, .lw-gang-link:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.lw-gang-move > .body { flex: 1; min-width: 0; }
+/* the mark sits at the end of the row, as a list check does, and keeps its place while hidden */
+.lw-gang-mark {
+  order: 2; flex: none; width: 24px; height: 24px; border-radius: 50%; visibility: hidden;
+  display: inline-flex; align-items: center; justify-content: center; background: var(--gang-disc);
+}
+.lw-gang-move.right, .lw-gang-move.shown {
+  border-color: var(--green); background: color-mix(in srgb, var(--green) 14%, var(--card-solid));
+}
+.lw-gang-move.shown { border-style: dashed; }
+.lw-gang-move.right .lw-gang-mark, .lw-gang-move.shown .lw-gang-mark { visibility: visible; color: var(--green-text); }
+.lw-gang-move.wrong {
+  cursor: default; border-color: var(--red); background: color-mix(in srgb, var(--red) 11%, var(--card-solid));
+}
+.lw-gang-move.wrong .lw-gang-mark { visibility: visible; color: var(--gang-red); }
+.lw-gang-move .why { display: none; margin-top: 6px; font-size: calc(15px * var(--fs)); line-height: 1.38; color: var(--gang-label-2); }
+.lw-gang-move.wrong .why { display: block; }
+.lw-gang-move[disabled] { cursor: default; }
+
+/* the chosen move on its way into the chain: a copy above everything, outside the card */
+.lw-gang-ghost {
+  position: fixed; z-index: 60; margin: 0; pointer-events: none; transition: none;
+  box-shadow: var(--shadow); will-change: transform, opacity;
+}
+
+.lw-gang-note {
+  display: none; margin-top: 12px; padding: 10px 14px; border-radius: 14px;
+  background: color-mix(in srgb, var(--red) 12%, transparent); font-size: calc(15px * var(--fs)); line-height: 1.4;
+}
+.lw-gang-note.show { display: block; }
+
+/* ---------- Paper: order, criteria, status ---------- */
+.lw-gang-paper > * + * { margin-top: 10px; }
+.lw-gang-order { display: flex; flex-wrap: wrap; gap: 6px; }
+.lw-gang-chip {
+  min-width: 30px; height: 30px; padding: 0 8px; border-radius: 9px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--fill); font-size: calc(15px * var(--fs)); font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.lw-gang-chip.moved { color: var(--accent-text); box-shadow: inset 0 0 0 1.5px var(--accent-text); }
+.lw-gang-hinweis { font-size: calc(15px * var(--fs)); line-height: 1.4; color: var(--gang-label-2); }
+.lw-gang-paper > .lw-gang-lead { margin: 14px 0 0; }
+.lw-gang-paper > .lw-gang-lead:first-child { margin-top: 0; }
+
+.lw-gang-crits { display: grid; gap: 8px; }
+.lw-gang-crit {
+  appearance: none; -webkit-appearance: none; box-sizing: border-box; width: 100%; margin: 0; cursor: pointer;
+  display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 11px 14px;
+  border: 1.5px solid var(--separator); border-radius: 14px; background: var(--card-solid);
+  color: var(--label); font: inherit; text-align: left;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+.lw-gang-crit > .body { flex: 1; min-width: 0; }
+.lw-gang-crit .box {
+  flex: none; width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid var(--gang-label-2);
+  display: inline-flex; align-items: center; justify-content: center; color: transparent;
+}
+.lw-gang-crit.on { border-color: color-mix(in srgb, var(--green) 60%, transparent); background: color-mix(in srgb, var(--green) 10%, var(--card-solid)); }
+.lw-gang-crit.on .box { border-color: var(--green-text); background: color-mix(in srgb, var(--green) 18%, var(--card-solid)); color: var(--green-text); }
+.lw-gang-crit[disabled] { cursor: default; }
+.lw-gang-total { text-align: right; font-size: calc(15px * var(--fs)); color: var(--gang-label-2); font-variant-numeric: tabular-nums; }
+
+.lw-gang-status { display: flex; align-items: center; flex-wrap: wrap; column-gap: 8px; row-gap: 2px; }
+.lw-gang-status .glyph { display: inline-flex; }
+.lw-gang-status.offen .glyph { color: var(--gang-label-2); }
+.lw-gang-status.wackelt .glyph { color: var(--gang-orange); }
+.lw-gang-status.sicher .glyph { color: var(--green-text); }
+.lw-gang-status .word { font-weight: 650; }
+.lw-gang-status .detail { flex-basis: 100%; padding-left: 24px; font-size: calc(15px * var(--fs)); line-height: 1.4; color: var(--gang-label-2); }
+
+/* ---------- Help: Wahl, Frage, Papier ---------- */
+.lw-gang-foot { margin-top: 20px; padding-top: 12px; border-top: 0.5px solid var(--separator); }
+.lw-gang-foot-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lw-gang-seg { display: inline-flex; padding: 2px; border-radius: 10px; background: var(--fill); }
+.lw-gang-seg-btn {
+  appearance: none; -webkit-appearance: none; border: 0; margin: 0; cursor: pointer; min-height: 32px; padding: 0 14px; border-radius: 8px;
+  background: transparent; color: var(--label); font: inherit; font-size: calc(14px * var(--fs)); font-weight: 500;
+}
+.lw-gang-seg-btn[aria-checked="true"] { background: var(--gang-seg-on); box-shadow: var(--gang-seg-shadow); font-weight: 600; }
+.lw-gang-foot-text { margin-top: 6px; font-size: calc(13px * var(--fs)); line-height: 1.35; color: var(--gang-label-2); }
+
+/* ---------- Figures of the proofs: widgets metrik-folgen, rekursion, index-raster ----------
+   SVG text in figures is 12 to 13 units (about 11.4 to 12.4 px on an iPhone). Secondary text uses --gang-label-2, not
+   the 3.6:1 grey of .s-text. Colour never carries meaning alone: shapes, dashes and position say the same. */
+.lw-fig-text, .lw-fig-strong, .lw-fig-accent, .lw-fig-green, .lw-fig-red {
+  font-family: -apple-system, "SF Pro Text", system-ui, sans-serif; font-variant-numeric: tabular-nums;
+}
+.lw-fig-text { fill: var(--gang-label-2); font-size: 12px; }
+.lw-fig-strong { fill: var(--label); font-size: 13px; font-weight: 600; }
+.lw-fig-accent { fill: var(--accent-text); font-size: 13px; font-weight: 600; }
+.lw-fig-green { fill: var(--green-text); font-size: 12px; font-weight: 600; }
+.lw-fig-red { fill: var(--gang-red, var(--red)); font-size: 12px; font-weight: 600; }
+.lw-widget .w-readout.lw-fig-readout { color: var(--gang-label-2); }
+.lw-widget .w-readout.lw-fig-readout b { color: var(--label); }
+/* a figure in a proof is a picture: a swipe over it scrolls the lesson */
+.lw-gang-figure svg { touch-action: manipulation; }
+/* index-raster: while a move is answered in the figure, every column is a toggle button over the drawing */
+.lw-raster-wrap { position: relative; }
+.lw-raster-hits { position: absolute; inset: 0; }
+.lw-raster-hit {
+  position: absolute; top: 0; bottom: 0; margin: 0; padding: 0; border: 0; border-radius: 10px;
+  appearance: none; -webkit-appearance: none; background: transparent; cursor: pointer; touch-action: manipulation;
+}
+.lw-raster-hit:active { background: var(--fill); }
+.lw-raster-hit:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -2px; }
+.lw-raster-hit:disabled { cursor: default; background: transparent; }
+
+/* ---------- iPad and wide windows: figure and chain side by side ---------- */
+@media (min-width: 700px) {
+  .lw-gang-stage:not(.solo) {
+    display: grid; grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); column-gap: 22px; align-items: start;
+  }
+  .lw-gang-stage:not(.solo) .lw-gang-lines { margin-top: 0; }
+  .lw-gang-stage:not(.solo) .lw-gang-scene { position: sticky; top: calc(var(--inset-top) + 8px); }
+}
+
+/* ---------- Less motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .lw-gang-move, .lw-gang-crit, .lw-gang-reveal, .lw-gang-chev { transition: none; }
+  .lw-gang-move:active, .lw-gang-reveal:active { transform: none !important; }
+}
+.lw-reduce-motion .lw-gang-move:active, .lw-reduce-motion .lw-gang-reveal:active { transform: none !important; }

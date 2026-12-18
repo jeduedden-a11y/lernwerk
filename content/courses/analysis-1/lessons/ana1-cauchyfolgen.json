@@ -1,0 +1,1375 @@
+{
+  "id": "ana1-cauchyfolgen",
+  "title": "Cauchy-Folgen und Vollständigkeit",
+  "subtitle": "Konvergenz erkennen, ohne den Grenzwert zu kennen",
+  "source": "Skript Jarohs, Kapitel 9 (Satz 9.14, Definition 9.36 bis Proposition 9.40, Satz 9.49, Bemerkung 9.50); Übungsblatt 7, Aufgabe 3 (ii) und (iii)",
+  "vault": [
+    {
+      "path": "02 Wiki/Mathematik/11 Analysis I/Teilfolgen und Cauchy-Folgen.md",
+      "title": "Teilfolgen und Cauchy-Folgen"
+    },
+    {
+      "path": "02 Wiki/Mathematik/11 Analysis I/Konvergenz von Folgen.md",
+      "title": "Konvergenz von Folgen"
+    },
+    {
+      "path": "02 Wiki/Mathematik/11 Analysis I/Metrische Räume.md",
+      "title": "Metrische Räume"
+    },
+    {
+      "path": "02 Wiki/Mathematik/11 Analysis I/Vollständigkeitsaxiom.md",
+      "title": "Vollständigkeitsaxiom"
+    }
+  ],
+  "teile": {
+    "film": "Glieder, die zusammenrücken",
+    "begriff": "Cauchy-Folge und Vollständigkeit",
+    "satz": "Cauchy-Kriterium und abgeschlossene Mengen",
+    "beweis": "Konvergent, Cauchy, abgeschlossen",
+    "typen": "Cauchy nachweisen und widerlegen",
+    "blatt": {
+      "titel": "Übungsblatt 7",
+      "md": "Aus Blatt 7, Aufgabe 3 (ii) und (iii): wann eine Folge keine Cauchy-Folge ist."
+    }
+  },
+  "steps": [
+    {
+      "id": "film",
+      "type": "anim",
+      "teil": "film",
+      "md": "Die Partialsummen $s_n = 1 + \\tfrac14 + \\tfrac19 + \\dots + \\tfrac1{n^2}$ wachsen. Ihren Grenzwert kennen wir nicht, und doch lässt sich sehen, dass sie zusammenrücken.",
+      "widget": "sequence",
+      "params": {
+        "mode": "sums",
+        "term": "1/n^2",
+        "nMax": 40,
+        "n": 5,
+        "nSlider": false,
+        "vars": [
+          {
+            "name": "c",
+            "label": "Bandmitte",
+            "min": 1.3,
+            "max": 1.7,
+            "step": 0.0001,
+            "value": 1.4636,
+            "digits": 4
+          },
+          {
+            "name": "r",
+            "label": "Bandbreite ε",
+            "min": 0.01,
+            "max": 0.2,
+            "step": 0.01,
+            "value": 0.1,
+            "digits": 2
+          }
+        ],
+        "limit": "c",
+        "limitLabel": "Bandmitte",
+        "eps": "r",
+        "yRange": [
+          0.9,
+          1.75
+        ],
+        "readout": "$s_{{N|0}} = {s|4}$, Band $[{c-r|4};\\ {c+r|4}]$"
+      },
+      "int": [
+        "N"
+      ],
+      "timeline": [
+        {
+          "caption": "Bis $n_0 = 5$. Um $s_5 \\approx 1{,}4636$ liegt ein Band, $\\varepsilon = 0{,}1$ nach oben und nach unten."
+        },
+        {
+          "caption": "Spätere Partialsummen wandern aus dem Band heraus, $s_{40} \\approx 1{,}6202$. Ab $n_0 = 5$ rücken die Glieder noch nicht eng genug zusammen.",
+          "to": {
+            "N": 40
+          },
+          "dur": 2000
+        },
+        {
+          "caption": "Neuer Versuch mit $n_0 = 10$ und der Mitte $s_{10} \\approx 1{,}5498$: Jetzt bleibt jedes spätere $s_m$ im Band, denn $s_m - s_{10} < \\tfrac1{10}$ für alle $m > 10$.",
+          "set": {
+            "N": 10,
+            "c": 1.5498
+          },
+          "to": {
+            "N": 40
+          },
+          "dur": 2000
+        },
+        {
+          "caption": "Halbes $\\varepsilon = 0{,}05$: Die Stelle $n_0 = 20$ reicht, wieder bleibt jedes spätere $s_m$ im Band um $s_{20} \\approx 1{,}5962$.",
+          "set": {
+            "N": 20,
+            "c": 1.5962,
+            "r": 0.05
+          },
+          "to": {
+            "N": 40
+          },
+          "dur": 2000
+        },
+        {
+          "caption": "Zu jedem $\\varepsilon$ gibt es so eine Stelle $n_0$. Ab ihr liegen je zwei Glieder weniger als $2\\varepsilon$ auseinander, und kein Grenzwert musste dafür genannt werden. Das ist die Idee der Cauchy-Folge."
+        }
+      ]
+    },
+    {
+      "id": "intuition",
+      "type": "text",
+      "teil": "begriff",
+      "md": "Konvergenz verlangt einen Kandidaten: Um $d(z_n, z) < \\varepsilon$ zu prüfen, muss man $z$ kennen. Oft kennt man ihn nicht, etwa bei $1 + \\tfrac14 + \\tfrac19 + \\dots$. Eine **Cauchy-Folge** prüft stattdessen, ob die Glieder **untereinander** beliebig eng zusammenrücken. Ob es dann auch einen Grenzwert gibt, hängt vom Raum ab: in $\\R$ und $\\C$ immer, in $\\Q$ nicht immer."
+    },
+    {
+      "id": "definition",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Cauchy-Folge (Definition 9.36)\n> Eine Folge $(z_n)$ in einem metrischen Raum $(M,d)$ heißt Cauchy-Folge, wenn es zu jedem $\\varepsilon > 0$ ein $n_0 \\in \\N$ gibt mit\n> $$d(z_n, z_m) < \\varepsilon \\quad \\text{für alle } n, m \\ge n_0.$$\n> Gleichwertig: $\\sup_{m \\ge n} d(z_m, z_n) \\to 0$ für $n \\to \\infty$.\n\n> [!beispiel] Beispiel\n> $a_n = \\tfrac1n$ in $\\R$: Für $n, m \\ge n_0$ ist $|a_n - a_m| \\le \\max\\bigl(\\tfrac1n, \\tfrac1m\\bigr) \\le \\tfrac1{n_0}$, also reicht ein $n_0 > \\tfrac1\\varepsilon$.\n\n> [!beispiel] Nichtbeispiel\n> $a_n = \\sqrt n$: Die Nachbarabstände $\\sqrt{n+1} - \\sqrt n = \\tfrac1{\\sqrt{n+1} + \\sqrt n}$ gehen gegen $0$, aber $\\sqrt{4n} - \\sqrt n = \\sqrt n \\ge 1$ für jedes $n$. Zu $\\varepsilon = 1$ gibt es also kein passendes $n_0$."
+    },
+    {
+      "id": "kontrast",
+      "type": "widget",
+      "teil": "begriff",
+      "md": "$a_n = \\sqrt n$. Ziehe $n$ hoch: Der Schritt zum Nachbarn schrumpft, der Abstand zu $a_{4n}$ wächst mit.",
+      "widget": "sequence",
+      "params": {
+        "term": "sqrt(n)",
+        "nMax": 60,
+        "n": 10,
+        "readout": "$a_{{N|0}} = {a|3}$, $a_{{N|0}+1} - a_{{N|0}} = {sqrt(N+1)-sqrt(N)|4}$, $a_{4\\cdot{N|0}} - a_{{N|0}} = {sqrt(4*N)-sqrt(N)|3}$"
+      }
+    },
+    {
+      "id": "vollstaendig",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Vollständiger Raum (Definition 9.38)\n> Ein metrischer Raum $(M,d)$ heißt vollständig, wenn jede Cauchy-Folge in $M$ einen Grenzwert in $M$ hat. Ein vollständiger normierter Raum heißt Banachraum.\n\n> [!beispiel] Beispiel\n> $\\R$ und $\\C$ mit $d(x,y) = |x - y|$ sind vollständig (Satz 9.49 in Teil 3).\n\n> [!beispiel] Nichtbeispiel\n> $\\Q$ ist nicht vollständig (Bemerkung 9.39): Die Folge $a_1 = 3$, $a_{n+1} = \\tfrac12\\bigl(a_n + \\tfrac2{a_n}\\bigr)$ besteht aus rationalen Zahlen und ist eine Cauchy-Folge, ihr Grenzwert in $\\R$ ist aber $\\sqrt2 \\notin \\Q$."
+    },
+    {
+      "id": "notiz",
+      "type": "note",
+      "title": "Teilfolgen und Cauchy-Folgen",
+      "path": "02 Wiki/Mathematik/11 Analysis I/Teilfolgen und Cauchy-Folgen.md",
+      "review": false,
+      "sections": [
+        {
+          "blocks": [
+            {
+              "md": "> [!info] Analysis I (Jarohs), Abschnitt 9.26 bis 9.50\n> Teil der Sammlung **Analysis I (Jarohs) MOC**."
+            }
+          ]
+        },
+        {
+          "title": "Teilfolgen und Häufungspunkte",
+          "blocks": [
+            {
+              "md": "Für Indizes $n_1 < n_2 < n_3 < \\dots$ heißt $(a_{n_k})_k$ **Teilfolge** von $(a_n)$. Eine Zahl $h$ heißt **Häufungspunkt**, wenn eine Teilfolge gegen $h$ konvergiert. Konvergiert $(a_n)$ gegen $a$, so konvergiert jede Teilfolge gegen $a$. Beispiel: $(-1)^n$ hat die Häufungspunkte $1$ und $-1$, also keinen Grenzwert.\n\n**Limes superior und inferior** sind der größte und der kleinste Häufungspunkt einer beschränkten Folge. Sie existieren immer, und $(a_n)$ konvergiert genau dann, wenn beide übereinstimmen."
+            }
+          ]
+        },
+        {
+          "title": "Satz von Bolzano-Weierstraß",
+          "blocks": [
+            {
+              "md": "**Jede beschränkte Folge in $\\mathbb{R}$ (und in $\\mathbb{R}^n$) hat eine konvergente Teilfolge.** Beweis in Schritten, Voraussetzungen mit Gegenbeispielen und Varianten stehen in der eigenen Notiz **Satz von Bolzano-Weierstraß**."
+            }
+          ]
+        },
+        {
+          "title": "Cauchy-Folgen",
+          "blocks": [
+            {
+              "md": "$(a_n)$ heißt **Cauchy-Folge**, wenn\n$$\\forall \\varepsilon > 0\\ \\exists n_0\\ \\forall m, n \\ge n_0: \\ |a_n - a_m| < \\varepsilon.$$\nDie Glieder kommen sich also beliebig nahe, ohne dass ein Grenzwert genannt wird.\n\n**Cauchy-Kriterium:** In $\\mathbb{R}$ ist eine Folge genau dann konvergent, wenn sie eine Cauchy-Folge ist. In $\\mathbb{Q}$ gilt das nicht: Die Dezimalnäherungen $1;\\ 1{,}4;\\ 1{,}41;\\ \\dots$ von $\\sqrt2$ bilden eine Cauchy-Folge ohne rationalen Grenzwert."
+            }
+          ]
+        },
+        {
+          "title": "Wozu das gut ist",
+          "blocks": [
+            {
+              "md": "Das Cauchy-Kriterium beweist Konvergenz, wenn man den Grenzwert nicht kennt, etwa bei Reihen (**Konvergenzkriterien für Reihen**). **Bolzano-Weierstraß** liefert Existenzsätze wie den Satz vom Maximum stetiger Funktionen (**Zwischenwertsatz**)."
+            }
+          ]
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "md": "Welche Häufungspunkte hat $a_n = (-1)^n + \\tfrac1n$?",
+        "options": [
+          {
+            "md": "$-1$ und $1$",
+            "correct": true
+          },
+          {
+            "md": "nur $0$"
+          },
+          {
+            "md": "nur $1$"
+          },
+          {
+            "md": "$-1$, $0$ und $1$"
+          },
+          {
+            "md": "keine, die Folge ist unbeschränkt"
+          }
+        ],
+        "explain": "Die geraden Glieder $1 + \\tfrac1n$ gehen gegen $1$, die ungeraden $-1 + \\tfrac1n$ gegen $-1$. Nach Bolzano-Weierstraß hat jede beschränkte Folge mindestens einen."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "notiz1",
+      "type": "note",
+      "title": "Konvergenz von Folgen",
+      "path": "02 Wiki/Mathematik/11 Analysis I/Konvergenz von Folgen.md",
+      "review": false,
+      "sections": [
+        {
+          "blocks": [
+            {
+              "md": "> [!info] Analysis I (Jarohs), Def. 9.3 bis Bem. 9.13\n> Teil der Sammlung **Analysis I (Jarohs) MOC**. Schulfassung: **Folgen und Konvergenz**."
+            }
+          ]
+        },
+        {
+          "title": "Definition",
+          "blocks": [
+            {
+              "md": "Eine Folge $(a_n)$ **konvergiert** gegen $a$, wenn\n$$\\forall \\varepsilon > 0\\ \\exists n_0 \\in \\mathbb{N}\\ \\forall n \\ge n_0: \\ |a_n - a| < \\varepsilon.$$\nAnschaulich: Um $a$ liegt ein Band der Breite $2\\varepsilon$; egal wie schmal, ab einem Index $n_0$ bleiben alle Glieder darin. $n_0$ darf von $\\varepsilon$ abhängen. Man schreibt $a = \\lim_{n \\to \\infty} a_n$ oder $a_n \\to a$."
+            }
+          ]
+        },
+        {
+          "title": "Beispiel mit ε und n₀",
+          "blocks": [
+            {
+              "md": "$a_n = \\frac{n+1}{2n} \\to \\frac12$: Es ist $\\left|a_n - \\frac12\\right| = \\frac{1}{2n} < \\varepsilon \\Leftrightarrow n > \\frac{1}{2\\varepsilon}$. Nach dem **archimedischen Prinzip** gibt es ein solches $n_0$; für $\\varepsilon = 0{,}01$ genügt $n_0 = 51$."
+            }
+          ]
+        },
+        {
+          "title": "Grundtatsachen",
+          "blocks": [
+            {
+              "md": "- Der Grenzwert ist eindeutig (Widerspruchsbeweis mit $\\varepsilon = \\frac{|a - b|}{2}$).\n- Konvergente Folgen sind beschränkt. Die Umkehrung ist falsch: $(-1)^n$.\n- **Grenzwertsätze:** Aus $a_n \\to a$, $b_n \\to b$ folgt $a_n + b_n \\to a + b$, $a_n b_n \\to ab$ und, falls $b \\ne 0$, $\\frac{a_n}{b_n} \\to \\frac{a}{b}$.\n- **Sandwich:** $a_n \\le c_n \\le b_n$ und $a_n, b_n \\to a$ ergibt $c_n \\to a$.\n- Ungleichungen bleiben im Grenzwert erhalten, aber nur als $\\le$: $\\frac1n > 0$, doch $\\lim \\frac1n = 0$."
+            }
+          ]
+        },
+        {
+          "title": "Wichtige Grenzwerte",
+          "blocks": [
+            {
+              "md": "$\\frac1n \\to 0$, $q^n \\to 0$ für $|q| < 1$, $\\sqrt[n]{n} \\to 1$, $\\frac{n^k}{q^n} \\to 0$ für $|q| > 1$. Bei Brüchen von Polynomen teilt man durch die höchste Potenz des Nenners."
+            }
+          ]
+        },
+        {
+          "title": "Häufige Fehler",
+          "blocks": [
+            {
+              "md": "- $n_0$ unabhängig von $\\varepsilon$ wählen wollen.\n- Mit „$\\frac{\\infty}{\\infty} = 1$“ rechnen; das ist kein Wert, sondern eine unbestimmte Form."
+            }
+          ]
+        }
+      ],
+      "check": {
+        "type": "numeric",
+        "md": "Für $a_n = \\tfrac1n$ und $\\varepsilon = 0{,}01$: Welches ist das kleinste $n_0$, sodass $|a_n| < \\varepsilon$ für alle $n \\ge n_0$?",
+        "answer": 101,
+        "explain": "$\\tfrac1n < 0{,}01$ heißt $n > 100$. Bei $n = 100$ gilt nur Gleichheit."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "notiz2",
+      "type": "note",
+      "teil": "begriff",
+      "title": "Metrische Räume",
+      "path": "02 Wiki/Mathematik/11 Analysis I/Metrische Räume.md",
+      "review": false,
+      "sections": [
+        {
+          "blocks": [
+            {
+              "md": "> [!info] Analysis I (Jarohs), Kapitel 8\n> Teil der Sammlung **Analysis I (Jarohs) MOC**."
+            }
+          ]
+        },
+        {
+          "title": "Definition",
+          "blocks": [
+            {
+              "md": "Eine **Metrik** auf einer Menge $X$ ist eine Abbildung $d: X \\times X \\to [0, \\infty)$ mit\n1. $d(x, y) = 0 \\Leftrightarrow x = y$,\n2. $d(x, y) = d(y, x)$,\n3. $d(x, z) \\le d(x, y) + d(y, z)$ (Dreiecksungleichung).\n\n$(X, d)$ heißt **metrischer Raum**. Beispiele: $d(x, y) = |x - y|$ auf $\\mathbb{R}$; $d(x, y) = \\|x - y\\|$ für jede Norm (**Normen und Skalarprodukt**); die diskrete Metrik ($d = 1$ für $x \\ne y$); der Hamming-Abstand zwischen Wörtern gleicher Länge."
+            }
+          ]
+        },
+        {
+          "title": "Kugeln, offene und abgeschlossene Mengen",
+          "blocks": [
+            {
+              "md": "- **Offene Kugel:** $B_\\varepsilon(x) = \\{y \\in X : d(x, y) < \\varepsilon\\}$.\n- $U$ heißt **offen**, wenn um jeden Punkt von $U$ eine ganze Kugel in $U$ liegt.\n- $A$ heißt **abgeschlossen**, wenn $X \\setminus A$ offen ist. Gleichwertig: Jeder Grenzwert einer konvergenten Folge aus $A$ liegt in $A$.\n\n| Menge in $\\mathbb{R}$ | offen | abgeschlossen |\n|---|---|---|\n| $(0, 1)$ | ja | nein |\n| $[0, 1]$ | nein | ja |\n| $[0, 1)$ | nein | nein |\n| $\\mathbb{R}$, $\\emptyset$ | ja | ja |\n\n„Offen“ und „abgeschlossen“ sind also keine Gegensätze."
+            }
+          ]
+        },
+        {
+          "title": "Konvergenz und Kompaktheit",
+          "blocks": [
+            {
+              "md": "$x_n \\to x$ heißt $d(x_n, x) \\to 0$; so überträgt sich alles aus **Konvergenz von Folgen**. In $\\mathbb{R}^n$ sind für eine Menge $K$ gleichwertig: $K$ ist beschränkt und abgeschlossen; jede Folge in $K$ hat eine Teilfolge, die in $K$ konvergiert (Heine-Borel, Bolzano-Weierstraß). Solche Mengen heißen **kompakt**; auf ihnen nehmen stetige Funktionen Maximum und Minimum an."
+            }
+          ]
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "md": "Welche Teilmenge von $\\R$ ist abgeschlossen, aber nicht offen?",
+        "options": [
+          {
+            "md": "$\\Z$",
+            "correct": true
+          },
+          {
+            "md": "$\\Q$",
+            "why": "$\\Q$ ist weder offen noch abgeschlossen: Jede Kugel um einen Punkt trifft $\\Q$ und das Komplement."
+          },
+          {
+            "md": "$\\R$",
+            "why": "$\\R$ ist offen und abgeschlossen zugleich."
+          },
+          {
+            "md": "$(0, \\infty)$",
+            "why": "$(0, \\infty)$ ist offen, aber nicht abgeschlossen: $0$ liegt im Abschluss, nicht in der Menge."
+          }
+        ],
+        "explain": "Das Komplement von $\\Z$ ist die Vereinigung der offenen Intervalle $(k, k + 1)$, $k \\in \\Z$, also offen; $\\Z$ ist abgeschlossen. Offen ist $\\Z$ nicht: Um $0$ passt keine Kugel in $\\Z$."
+      }
+    },
+    {
+      "id": "notiz3",
+      "type": "note",
+      "title": "Vollständigkeitsaxiom",
+      "path": "02 Wiki/Mathematik/11 Analysis I/Vollständigkeitsaxiom.md",
+      "review": false,
+      "sections": [
+        {
+          "blocks": [
+            {
+              "md": "> [!info] Analysis I (Jarohs), Kapitel 2 und Bem. 4.10\n> Teil der Sammlung **Analysis I (Jarohs) MOC**."
+            }
+          ]
+        },
+        {
+          "title": "Aussage",
+          "blocks": [
+            {
+              "md": "**Jede nichtleere, nach oben beschränkte Teilmenge von $\\mathbb{R}$ hat ein Supremum in $\\mathbb{R}$.**\n\nZusammen mit den **Körper- und Anordnungsaxiomen** legt das Axiom $\\mathbb{R}$ bis auf Isomorphie fest: $\\mathbb{R}$ ist der vollständige angeordnete Körper."
+            }
+          ]
+        },
+        {
+          "title": "Warum ℚ nicht reicht",
+          "blocks": [
+            {
+              "md": "$M = \\{x \\in \\mathbb{Q} : x > 0,\\ x^2 < 2\\}$ ist nach oben beschränkt, etwa durch $2$, hat aber in $\\mathbb{Q}$ kein Supremum: Die einzige Kandidatin wäre $\\sqrt2$, und die ist irrational. $\\mathbb{Q}$ hat Lücken, $\\mathbb{R}$ nicht."
+            }
+          ]
+        },
+        {
+          "title": "Gleichwertige Formulierungen",
+          "blocks": [
+            {
+              "md": "In einem angeordneten Körper sind gleichwertig:\n- das Supremumsaxiom,\n- jede monotone, beschränkte Folge konvergiert (**Monotone Folgen**),\n- der Körper ist archimedisch und jede Cauchy-Folge konvergiert (**Teilfolgen und Cauchy-Folgen**),\n- der Körper ist archimedisch und jede **Intervallschachtelung** erfasst einen Punkt."
+            }
+          ]
+        },
+        {
+          "title": "Was daraus folgt",
+          "blocks": [
+            {
+              "md": "Die Existenz von Wurzeln (**Wurzeln und Dichtheit**), das **archimedische Prinzip**, der **Zwischenwertsatz**, Maximum und Minimum stetiger Funktionen auf $[a, b]$, die Existenz des **Riemann-Integrals** stetiger Funktionen. Fast jeder Existenzsatz der Analysis führt am Ende auf dieses Axiom zurück."
+            }
+          ]
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "md": "Welche Menge zeigt, dass $\\mathbb Q$ das Vollständigkeitsaxiom nicht erfüllt?",
+        "options": [
+          {
+            "md": "$\\{q \\in \\mathbb Q : q^2 < 2\\}$",
+            "correct": true
+          },
+          {
+            "md": "$\\{q \\in \\mathbb Q : q < 2\\}$"
+          },
+          {
+            "md": "$\\mathbb N$"
+          },
+          {
+            "md": "$\\{\\tfrac1n : n \\in \\mathbb N\\}$"
+          },
+          {
+            "md": "die leere Menge"
+          }
+        ],
+        "explain": "Sie ist nichtleer und beschränkt, ihr Supremum wäre $\\sqrt2$, das nicht in $\\mathbb Q$ liegt. Die anderen haben ein rationales Supremum, sind unbeschränkt oder leer."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Lemma 9.37 (in einem metrischen Raum $(M,d)$)\n> 1. Jede Cauchy-Folge ist beschränkt.\n> 2. Jede konvergente Folge ist eine Cauchy-Folge.\n> 3. Hat eine Cauchy-Folge einen Häufungspunkt $z$, so konvergiert sie gegen $z$.\n\n> [!satz] Satz 9.49 (Cauchy-Kriterium)\n> Eine Folge in $\\C$ konvergiert genau dann, wenn sie eine Cauchy-Folge ist; dasselbe gilt in $\\R$. Insbesondere sind $\\C$ und $\\R$ vollständig.\n>\n> - Der Nutzen: Konvergenz lässt sich zeigen, ohne den Grenzwert zu kennen (Bemerkung 9.50).\n> - $\\R$ oder $\\C$ ist nötig: In $\\Q$ ist die Folge aus Bemerkung 9.39 eine Cauchy-Folge ohne Grenzwert.\n> - Im Beweis steckt über Bolzano-Weierstraß das Vollständigkeitsaxiom. Unter den Körper- und Anordnungsaxiomen ist es sogar gleichwertig zu: archimedisch, und jede Cauchy-Folge konvergiert. Das wird hier nur genannt."
+    },
+    {
+      "id": "satz2",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 9.14 (abgeschlossene Mengen über Folgen)\n> Sei $(M,d)$ ein metrischer Raum und $A \\subset M$. $A$ ist genau dann abgeschlossen, wenn gilt: Ist $(x_n) \\subset A$ und $x_n \\to x \\in M$, so ist $x \\in A$.\n>\n> Nichtbeispiel: $(0, 1] \\subset \\R$ ist nicht abgeschlossen, denn $\\tfrac1n \\in (0, 1]$ und $\\tfrac1n \\to 0 \\notin (0, 1]$.\n\n> [!satz] Proposition 9.40\n> Ist $(M,d)$ vollständig, so ist $A \\subset M$ genau dann abgeschlossen, wenn $(A, d)$ vollständig ist.\n>\n> Ist $A$ abgeschlossen und $(x_n) \\subset A$ eine Cauchy-Folge, so konvergiert sie in $M$, und nach Satz 9.14 liegt der Grenzwert in $A$. Ist umgekehrt $A$ vollständig und $x_n \\to x \\in M$ mit $x_n \\in A$, so ist $(x_n)$ eine Cauchy-Folge (Lemma 9.37), hat also einen Grenzwert in $A$; der ist eindeutig, also $x \\in A$.\n>\n> Ohne Vollständigkeit von $M$ ist das falsch: In $M = \\Q$ ist $A = \\Q$ abgeschlossen (als ganzer Raum), aber nicht vollständig. Gebraucht wird die Vollständigkeit von $M$ nur für »abgeschlossen ⇒ vollständig«; »vollständig ⇒ abgeschlossen« gilt in jedem metrischen Raum."
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-konv-cauchy",
+      "teil": "beweis",
+      "knoten": "s-konv-cauchy",
+      "titel": "Konvergent heißt Cauchy",
+      "md": "Lemma 9.37, Teil 2: In einem metrischen Raum $(M,d)$ ist jede konvergente Folge eine Cauchy-Folge.",
+      "haben": [
+        "$(z_n)$ ist eine Folge in $(M,d)$",
+        "$z_n \\to z$"
+      ],
+      "wollen": {
+        "md": "$(z_n)$ ist eine Cauchy-Folge",
+        "entpackt": "$\\forall \\varepsilon > 0\\ \\exists n_0\\ \\forall n, m \\ge n_0:\\ d(z_n, z_m) < \\varepsilon$"
+      },
+      "zuege": [
+        {
+          "frage": "Welche Größe legst du zuerst fest?",
+          "wahl": [
+            {
+              "md": "Ein beliebiges $\\varepsilon > 0$",
+              "richtig": true
+            },
+            {
+              "md": "Ein $n_0$, ab dem $d(z_n, z)$ klein ist",
+              "warum": "Wie klein, hängt von $\\varepsilon$ ab. Ohne festes $\\varepsilon$ gibt es kein passendes $n_0$."
+            },
+            {
+              "md": "Zwei Indizes $n$ und $m$",
+              "warum": "Die Indizes sollen jenseits einer Schwelle liegen, und die hängt erst von $\\varepsilon$ ab: erst $\\varepsilon$, dann $n_0$, dann $n, m$."
+            }
+          ],
+          "zeile": "Sei $\\varepsilon > 0$.",
+          "grund": "Die Cauchy-Bedingung beginnt mit »zu jedem $\\varepsilon > 0$«.",
+          "stuetzt": [
+            "def-cauchy"
+          ]
+        },
+        {
+          "frage": "Wie verbindest du $z_n$ und $z_m$, über deren Abstand du direkt nichts weißt?",
+          "wahl": [
+            {
+              "md": "Dreiecksungleichung über $z$: $d(z_n, z_m) \\le d(z_n, z) + d(z, z_m)$",
+              "richtig": true
+            },
+            {
+              "md": "Umgekehrte Dreiecksungleichung: $d(z_n, z_m) \\le |d(z_n, z) - d(z_m, z)|$",
+              "warum": "Die umgekehrte Dreiecksungleichung schätzt nach unten ab. In $\\R$ mit $z = 0$, $z_n = 1$, $z_m = -1$ steht rechts $0$, links $2$."
+            },
+            {
+              "md": "Über das Nachbarglied: $d(z_n, z_m) \\le d(z_n, z_{n+1}) + d(z_{n+1}, z_m)$",
+              "warum": "Der zweite Summand ist wieder von der gesuchten Art, und über $d(z_n, z_{n+1})$ sagt die Voraussetzung nichts direkt. Der Zwischenpunkt muss $z$ sein."
+            }
+          ],
+          "zeile": "Für alle $n, m$ gilt $d(z_n, z_m) \\le d(z_n, z) + d(z, z_m) = d(z_n, z) + d(z_m, z)$.",
+          "grund": "Dreiecksungleichung mit dem Zwischenpunkt $z$, dann Symmetrie der Metrik.",
+          "stuetzt": [
+            "def-metrik"
+          ]
+        },
+        {
+          "frage": "Mit welcher Toleranz wendest du $z_n \\to z$ an, damit am Ende direkt $d(z_n, z_m) < \\varepsilon$ steht?",
+          "wahl": [
+            {
+              "md": "Mit $\\tfrac{\\varepsilon}{2}$",
+              "richtig": true
+            },
+            {
+              "md": "Mit $\\varepsilon$",
+              "warum": "Dann ist jeder der beiden Summanden kleiner als $\\varepsilon$, die Summe aber nur kleiner als $2\\varepsilon$; das direkte $< \\varepsilon$ steht so nicht da."
+            },
+            {
+              "md": "Mit $\\varepsilon^2$",
+              "warum": "Zwei Summanden unter $\\varepsilon^2$ ergeben $2\\varepsilon^2$, und das ist für $\\varepsilon > \\tfrac12$ größer als $\\varepsilon$; bei $\\varepsilon = 1$ bleibt nur $d(z_n, z_m) < 2$."
+            }
+          ],
+          "zeile": "Wähle $n_0$ mit $d(z_k, z) < \\tfrac{\\varepsilon}{2}$ für alle $k \\ge n_0$.",
+          "grund": "$z_n \\to z$, angewandt mit der Toleranz $\\tfrac{\\varepsilon}{2} > 0$; zwei Summanden unter $\\tfrac{\\varepsilon}{2}$ ergeben weniger als $\\varepsilon$.",
+          "stuetzt": [
+            "def-konvergenz"
+          ]
+        },
+        {
+          "frage": "Für welche Indizes steht am Ende $d(z_n, z_m) < \\varepsilon$?",
+          "wahl": [
+            {
+              "md": "Für alle $n, m \\ge n_0$, mit derselben Schwelle für beide",
+              "richtig": true
+            },
+            {
+              "md": "Für $n \\ge n_0$ und $m \\ge m_0$, mit einer eigenen Schwelle $m_0$",
+              "warum": "Die Definition verlangt eine Schwelle für beide Indizes. Eine zweite ist hier auch unnötig: Die Konvergenzaussage aus Zeile 3 gilt für jeden Index ab $n_0$."
+            },
+            {
+              "md": "Nur für benachbarte Glieder, also $m = n + 1$",
+              "warum": "Nachbarabstände reichen nicht: Bei $\\sqrt n$ gehen sie gegen $0$, und $(\\sqrt n)$ ist keine Cauchy-Folge. Verlangt sind beliebige $n, m \\ge n_0$."
+            }
+          ],
+          "zeile": "Für $n, m \\ge n_0$ gilt $d(z_n, z_m) \\le d(z_n, z) + d(z_m, z) < \\tfrac{\\varepsilon}{2} + \\tfrac{\\varepsilon}{2} = \\varepsilon$. Also ist $(z_n)$ eine Cauchy-Folge.",
+          "grund": "Beide Indizes liegen ab der Schwelle aus Zeile 3, also gelten beide Abschätzungen.",
+          "stuetzt": [
+            "def-cauchy"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$\\varepsilon > 0$ steht fest, bevor $n_0$ gewählt wird.",
+          "$n_0$ kommt aus $z_n \\to z$ mit der Toleranz $\\tfrac{\\varepsilon}{2}$.",
+          "Die Kette $d(z_n, z_m) \\le d(z_n, z) + d(z, z_m) < \\varepsilon$ steht für alle $n, m \\ge n_0$ da.",
+          "Dreiecksungleichung und Symmetrie der Metrik sind genannt."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-cauchy-krit",
+      "teil": "beweis",
+      "knoten": "s-cauchy-krit",
+      "titel": "Cauchy-Folgen in ℂ konvergieren",
+      "md": "Satz 9.49, Richtung »Cauchy ⇒ konvergent«, auf dem Weg des Skripts. Die andere Richtung ist der vorige Beweis.",
+      "haben": [
+        "$(z_n) \\subset \\C$ ist eine Cauchy-Folge"
+      ],
+      "wollen": {
+        "md": "$(z_n)$ konvergiert in $\\C$",
+        "entpackt": "Es gibt $z \\in \\C$ mit $\\forall \\varepsilon > 0\\ \\exists n_0\\ \\forall n \\ge n_0:\\ |z_n - z| < \\varepsilon$."
+      },
+      "zuege": [
+        {
+          "frage": "Ein Kandidat für den Grenzwert fehlt. Woher bekommst du einen?",
+          "wahl": [
+            {
+              "md": "Aus einer konvergenten Teilfolge; dafür zuerst Beschränktheit zeigen",
+              "richtig": true
+            },
+            {
+              "md": "Aus dem Monotoniekriterium: Cauchy-Folgen sind monoton",
+              "warum": "Cauchy-Folgen müssen nicht monoton sein, etwa $\\tfrac{(-1)^n}{n}$. In $\\C$ gibt es außerdem keine Anordnung, also kein »monoton«."
+            },
+            {
+              "md": "Aus den Beträgen: $z := \\lim_{n\\to\\infty} |z_n|$ setzen",
+              "warum": "Das ist höchstens der Betrag des Grenzwerts: Die konstante Folge $z_n = -1$ hat $|z_n| \\to 1$, ihr Grenzwert ist aber $-1$."
+            }
+          ],
+          "zeile": "Wir zeigen zuerst, dass $(z_n)$ beschränkt ist; dann liefert Bolzano-Weierstraß einen Kandidaten. (Die Richtung »konvergent ⇒ Cauchy« ist Lemma 9.37.2.)",
+          "grund": "Ein Häufungspunkt lässt sich finden, ohne ihn vorher zu kennen.",
+          "stuetzt": [
+            "s-konv-cauchy"
+          ]
+        },
+        {
+          "frage": "Mit welchem $\\varepsilon$ holst du die Beschränktheit aus der Cauchy-Bedingung?",
+          "wahl": [
+            {
+              "md": "Mit einem festen Wert, etwa $\\varepsilon = 1$",
+              "richtig": true
+            },
+            {
+              "md": "Mit beliebigem $\\varepsilon > 0$, das man gegen $0$ gehen lässt",
+              "warum": "Eine Schranke ist eine feste Zahl. Mit $\\varepsilon \\to 0$ wandert die Schwelle nach oben, und davor bleibt immer mehr unkontrolliert."
+            },
+            {
+              "md": "Mit keinem: Alle Glieder liegen in $B_1(z_1)$",
+              "warum": "Erst ab einer Schwelle rücken die Glieder zusammen. $z_1 = 100$ und $z_n = 0$ für $n \\ge 2$ ist eine Cauchy-Folge, aber $z_2 \\notin B_1(z_1)$."
+            }
+          ],
+          "zeile": "Zu $\\varepsilon = 1$ gibt es $m_0$ mit $|z_n - z_{m_0}| < 1$ für alle $n \\ge m_0$. Mit $R := \\max\\{|z_1 - z_{m_0}|, \\dots, |z_{m_0 - 1} - z_{m_0}|, 1\\}$ gilt $|z_n - z_{m_0}| \\le R$ für alle $n$, also ist $(z_n)$ beschränkt.",
+          "grund": "Ab $m_0$ ist der Abstand zu $z_{m_0}$ kleiner als $1$; davor gibt es nur endlich viele Abstände, und deren Maximum existiert (Lemma 9.37.1). Die Schwelle heißt $m_0$, weil sie nur zu $\\varepsilon = 1$ gehört.",
+          "stuetzt": [
+            "def-cauchy",
+            "def-beschraenkt"
+          ]
+        },
+        {
+          "frage": "Was liefert die Beschränktheit?",
+          "wahl": [
+            {
+              "md": "Eine Teilfolge mit $z_{n_k} \\to z$ für ein $z \\in \\C$",
+              "richtig": true
+            },
+            {
+              "md": "Die Konvergenz von $(z_n)$ selbst",
+              "warum": "Beschränkt heißt nicht konvergent: $(-1)^n$ ist beschränkt und divergent. Bolzano-Weierstraß gibt nur eine Teilfolge."
+            },
+            {
+              "md": "Eine monotone Teilfolge, die also konvergiert",
+              "warum": "In $\\C$ gibt es keine Anordnung und damit kein Monotoniekriterium. Dieses Argument trägt höchstens in $\\R$."
+            }
+          ],
+          "zeile": "Nach Bolzano-Weierstraß gibt es eine Teilfolge $(z_{n_k})_k$ und ein $z \\in \\C$ mit $z_{n_k} \\to z$.",
+          "grund": "Satz 9.48 für die beschränkte Folge $(z_n)$; $z$ ist ein Häufungspunkt und der Kandidat.",
+          "stuetzt": [
+            "s-bolzano"
+          ]
+        },
+        {
+          "frage": "Welche Schwelle holst du aus der Cauchy-Bedingung, damit am Ende direkt $|z_n - z| < \\varepsilon$ steht?",
+          "wahl": [
+            {
+              "md": "Zu festem $\\varepsilon > 0$ ein $n_0$ mit $|z_n - z_m| < \\tfrac{\\varepsilon}{2}$ für $n, m \\ge n_0$",
+              "richtig": true
+            },
+            {
+              "md": "Zu festem $\\varepsilon > 0$ ein $n_0$ mit $|z_n - z_m| < \\varepsilon$ für $n, m \\ge n_0$",
+              "warum": "Mit dem zweiten Stück $|z_{n_k} - z| < \\tfrac{\\varepsilon}{2}$ ergibt die Kette dann nur $|z_n - z| < \\varepsilon + \\tfrac{\\varepsilon}{2}$. Für ein glattes $< \\varepsilon$ müssen beide Stücke unter $\\tfrac{\\varepsilon}{2}$ bleiben."
+            },
+            {
+              "md": "Die Schwelle $m_0$ aus dem Beschränktheitsschritt noch einmal verwenden",
+              "warum": "$m_0$ gehört zu $\\varepsilon = 1$ und sichert nur Abstände unter $1$. Für kleine $\\varepsilon$ reicht es nicht."
+            }
+          ],
+          "zeile": "Sei $\\varepsilon > 0$. Wähle $n_0$ mit $|z_n - z_m| < \\tfrac{\\varepsilon}{2}$ für alle $n, m \\ge n_0$.",
+          "grund": "Cauchy-Bedingung mit der Toleranz $\\tfrac{\\varepsilon}{2}$.",
+          "stuetzt": [
+            "def-cauchy"
+          ]
+        },
+        {
+          "frage": "Welches Glied der Teilfolge nimmst du als Zwischenpunkt?",
+          "wahl": [
+            {
+              "md": "Ein $z_{n_k}$ mit $n_k \\ge n_0$ und $|z_{n_k} - z| < \\tfrac{\\varepsilon}{2}$",
+              "richtig": true
+            },
+            {
+              "md": "Irgendein $z_{n_k}$ mit $|z_{n_k} - z| < \\tfrac{\\varepsilon}{2}$",
+              "warum": "Liegt $n_k$ unter $n_0$, gilt die Abschätzung $|z_n - z_{n_k}| < \\tfrac{\\varepsilon}{2}$ nicht. Der Index muss beide Bedingungen erfüllen."
+            },
+            {
+              "md": "Ein $z_{n_k}$, das schon vor der Wahl von $\\varepsilon$ feststeht",
+              "warum": "Wie nah $z_{n_k}$ an $z$ liegen muss, hängt von $\\varepsilon$ ab. Ein vorher gewähltes Glied kann für kleine $\\varepsilon$ zu weit weg sein."
+            }
+          ],
+          "zeile": "Wähle $k$ mit $k \\ge n_0$ und $|z_{n_k} - z| < \\tfrac{\\varepsilon}{2}$; dann ist auch $n_k \\ge k \\ge n_0$.",
+          "grund": "Die Teilfolge konvergiert gegen $z$, also gilt $|z_{n_k} - z| < \\tfrac{\\varepsilon}{2}$ für alle großen $k$, und $n_k \\ge k$ gilt für jede Teilfolge.",
+          "stuetzt": [
+            "s-haeufungspunkt-eps",
+            "s-teilindex"
+          ]
+        },
+        {
+          "frage": "Wie schließt du auf $|z_n - z| < \\varepsilon$ für $n \\ge n_0$?",
+          "wahl": [
+            {
+              "md": "$|z_n - z| \\le |z_n - z_{n_k}| + |z_{n_k} - z|$, beide Summanden unter $\\tfrac{\\varepsilon}{2}$",
+              "richtig": true
+            },
+            {
+              "md": "$|z_n - z| \\le |z_n - z_{n_0}| + |z_{n_0} - z|$, beide Summanden unter $\\tfrac{\\varepsilon}{2}$",
+              "warum": "Über $|z_{n_0} - z|$ ist nichts bekannt: $z_{n_0}$ muss kein Glied der Teilfolge sein und nicht nah an $z$ liegen."
+            },
+            {
+              "md": "Nur für $n = n_k$: Dort ist $|z_{n_k} - z| < \\tfrac{\\varepsilon}{2}$, das genügt",
+              "warum": "Das zeigt die Konvergenz der Teilfolge, nicht die von $(z_n)$. Verlangt ist die Abschätzung für jedes $n \\ge n_0$, auch zwischen den $n_k$."
+            }
+          ],
+          "zeile": "Für $n \\ge n_0$ gilt $|z_n - z| \\le |z_n - z_{n_k}| + |z_{n_k} - z| < \\tfrac{\\varepsilon}{2} + \\tfrac{\\varepsilon}{2} = \\varepsilon$. Also $z_n \\to z$. Ist $(z_n)$ reell, so ist auch $z$ reell (Korollar 9.11); damit sind $\\C$ und $\\R$ vollständig.",
+          "grund": "Dreiecksungleichung mit Zwischenpunkt $z_{n_k}$: Der erste Summand ist klein nach Zeile 4, da $n, n_k \\ge n_0$, der zweite nach Zeile 5.",
+          "stuetzt": [
+            "def-konvergenz",
+            "s-komplexe-folge"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Beschränktheit ist mit $\\varepsilon = 1$ und dem Maximum über die endlich vielen frühen Abstände gezeigt.",
+          "Bolzano-Weierstraß ist zitiert und liefert den Kandidaten $z$.",
+          "$n_0$ stammt aus der Cauchy-Bedingung mit $\\tfrac{\\varepsilon}{2}$, und $k$ ist nach $\\varepsilon$ gewählt mit $n_k \\ge n_0$ und $|z_{n_k} - z| < \\tfrac{\\varepsilon}{2}$.",
+          "Die Kette $|z_n - z| \\le |z_n - z_{n_k}| + |z_{n_k} - z| < \\varepsilon$ steht für alle $n \\ge n_0$ da."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-abgeschlossen",
+      "teil": "beweis",
+      "knoten": "s-abgeschlossen-folgen",
+      "titel": "Grenzwerte bleiben in A",
+      "md": "Satz 9.14, Richtung »⇒«: Ist $A \\subset M$ abgeschlossen, so liegt der Grenzwert jeder konvergenten Folge aus $A$ wieder in $A$.",
+      "haben": [
+        "$A \\subset M$ ist abgeschlossen, also $M \\setminus A$ offen",
+        "$(x_n) \\subset A$ und $x_n \\to x \\in M$"
+      ],
+      "wollen": {
+        "md": "$x \\in A$"
+      },
+      "zuege": [
+        {
+          "frage": "Wie gehst du vor, um $x \\in A$ zu zeigen?",
+          "wahl": [
+            {
+              "md": "Widerspruch: Angenommen, $x \\notin A$, also $x \\in M \\setminus A$",
+              "richtig": true
+            },
+            {
+              "md": "Direkt: Alle $x_n$ liegen in $A$, also auch ihr Grenzwert",
+              "warum": "Genau das ist zu zeigen, und ohne Abgeschlossenheit ist es falsch: $\\tfrac1n \\in (0, 1]$, aber $\\tfrac1n \\to 0 \\notin (0, 1]$."
+            },
+            {
+              "md": "Zeigen, dass $x$ selbst ein Glied der Folge ist",
+              "warum": "Der Grenzwert muss kein Glied sein: $\\tfrac1n \\to 0$, und kein $\\tfrac1n$ ist $0$."
+            }
+          ],
+          "zeile": "Angenommen, $x \\notin A$. Dann ist $x \\in M \\setminus A$.",
+          "grund": "Über $M \\setminus A$ weiß man etwas: Es ist offen.",
+          "stuetzt": [
+            "def-abgeschlossen"
+          ]
+        },
+        {
+          "frage": "Was liefert die Offenheit von $M \\setminus A$ im Punkt $x$?",
+          "wahl": [
+            {
+              "md": "Ein $\\varepsilon > 0$ mit $B_\\varepsilon(x) \\subset M \\setminus A$",
+              "richtig": true
+            },
+            {
+              "md": "Ein $\\varepsilon > 0$ mit $B_\\varepsilon(x) \\subset A$",
+              "warum": "Offen ist $M \\setminus A$, nicht $A$. Außerdem liegt $x$ in jeder Kugel um $x$, also gerade nicht in $A$."
+            },
+            {
+              "md": "Die Kugel $B_1(x)$ liegt in $M \\setminus A$",
+              "warum": "Die Offenheit garantiert irgendeinen Radius, nicht $1$: Für $A = [0, 1]$ und $x = 1{,}5$ trifft $B_1(x) = (0{,}5;\\ 2{,}5)$ die Menge $A$."
+            }
+          ],
+          "zeile": "Da $M \\setminus A$ offen ist, gibt es $\\varepsilon > 0$ mit $B_\\varepsilon(x) \\subset M \\setminus A$.",
+          "grund": "Definition der offenen Menge, angewandt im Punkt $x \\in M \\setminus A$.",
+          "stuetzt": [
+            "def-offen",
+            "def-kugel"
+          ]
+        },
+        {
+          "frage": "Wie setzt du $x_n \\to x$ ein?",
+          "wahl": [
+            {
+              "md": "Mit genau diesem $\\varepsilon$: ab einem $n_0$ ist $x_n \\in B_\\varepsilon(x)$",
+              "richtig": true
+            },
+            {
+              "md": "Mit irgendeinem $\\delta > 0$: ab einem $n_0$ ist $x_n \\in B_\\delta(x)$",
+              "warum": "Für $\\delta > \\varepsilon$ liegt $B_\\delta(x)$ nicht mehr sicher in $M \\setminus A$, und $x_n \\in B_\\delta(x)$ ergibt keinen Widerspruch."
+            },
+            {
+              "md": "Mit diesem $\\varepsilon$: für alle $n$ ist $x_n \\in B_\\varepsilon(x)$",
+              "warum": "Konvergenz sichert das erst ab einer Schwelle $n_0$; frühe Glieder dürfen weit weg liegen."
+            }
+          ],
+          "zeile": "Wegen $x_n \\to x$ gibt es $n_0$ mit $x_n \\in B_\\varepsilon(x)$ für alle $n \\ge n_0$.",
+          "grund": "Definition der Konvergenz mit dem $\\varepsilon$ aus der Offenheit.",
+          "stuetzt": [
+            "def-konvergenz"
+          ]
+        },
+        {
+          "frage": "Wo steckt der Widerspruch?",
+          "wahl": [
+            {
+              "md": "$x_{n_0} \\in B_\\varepsilon(x) \\subset M \\setminus A$, aber $x_{n_0} \\in A$",
+              "richtig": true
+            },
+            {
+              "md": "$x \\in B_\\varepsilon(x)$, aber $x \\notin A$",
+              "warum": "Das ist kein Widerspruch: $x$ liegt in der Kugel und außerhalb von $A$, beides passt zusammen. Widersprüchlich wird es erst bei einem Folgenglied."
+            },
+            {
+              "md": "$x_{n_0} \\in A$ liegt nahe bei $x$, also $x \\in A$",
+              "warum": "Ein Punkt von $A$ nahe $x$ erzwingt nicht $x \\in A$: $\\tfrac1n \\in (0, 1]$ liegt beliebig nah an $0 \\notin (0, 1]$."
+            }
+          ],
+          "zeile": "Dann ist $x_{n_0} \\in B_\\varepsilon(x) \\subset M \\setminus A$, im Widerspruch zu $x_{n_0} \\in A$. Also ist $x \\in A$.",
+          "grund": "Nach Voraussetzung liegen alle Glieder der Folge in $A$.",
+          "stuetzt": []
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Annahme $x \\notin A$ ist ausdrücklich gemacht.",
+          "Die Offenheit von $M \\setminus A$, nicht von $A$, liefert $\\varepsilon$ mit $B_\\varepsilon(x) \\subset M \\setminus A$.",
+          "$n_0$ kommt aus $x_n \\to x$ mit genau diesem $\\varepsilon$.",
+          "Der Widerspruch steht an einem Folgenglied: $x_{n_0} \\in A \\cap (M \\setminus A)$."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-abgeschlossen-rueck",
+      "teil": "beweis",
+      "knoten": "s-abgeschlossen-folgen",
+      "titel": "Folgen erzwingen Abgeschlossenheit",
+      "md": "Satz 9.14, Richtung »⇐«: Liegt der Grenzwert jeder konvergenten Folge aus $A$ wieder in $A$, so ist $A$ abgeschlossen.",
+      "haben": [
+        "$A \\subset M$",
+        "Für jede Folge $(x_n) \\subset A$ mit $x_n \\to x \\in M$ gilt $x \\in A$"
+      ],
+      "wollen": {
+        "md": "$A$ ist abgeschlossen",
+        "entpackt": "$M \\setminus A$ ist offen: $\\forall x \\in M \\setminus A\\ \\exists r > 0:\\ B_r(x) \\subset M \\setminus A$"
+      },
+      "zuege": [
+        {
+          "frage": "Wie greifst du »$M \\setminus A$ ist offen« an?",
+          "wahl": [
+            {
+              "md": "Widerspruch: Angenommen, $M \\setminus A$ ist nicht offen",
+              "richtig": true
+            },
+            {
+              "md": "Direkt: Zu $x \\in M \\setminus A$ den Radius $r = 1$ nehmen",
+              "warum": "Ein fester Radius passt nicht immer: Für $A = [0, 1]$ und $x = 1{,}5$ trifft $B_1(x)$ die Menge $A$. Die Folgenbedingung liefert keinen Radius direkt."
+            },
+            {
+              "md": "Zeigen, dass $A$ selbst offen ist",
+              "warum": "Abgeschlossen heißt: das Komplement ist offen. $[0, 1]$ ist abgeschlossen, aber nicht offen."
+            }
+          ],
+          "zeile": "Angenommen, $M \\setminus A$ ist nicht offen.",
+          "grund": "Die Voraussetzung spricht über Folgen in $A$; im Widerspruch lässt sich eine solche Folge bauen.",
+          "stuetzt": [
+            "def-abgeschlossen"
+          ]
+        },
+        {
+          "frage": "Wie lautet »$M \\setminus A$ ist nicht offen« ausgeschrieben?",
+          "wahl": [
+            {
+              "md": "Für ein $x \\in M \\setminus A$ trifft jede Kugel $B_r(x)$ die Menge $A$",
+              "richtig": true
+            },
+            {
+              "md": "Für ein $x \\in M \\setminus A$ trifft keine Kugel $B_r(x)$ die Menge $A$",
+              "warum": "Das wäre Offenheit im Punkt $x$, sogar mit jedem Radius. Die Verneinung von »eine Kugel liegt in $M \\setminus A$« ist »jede Kugel trifft $A$«."
+            },
+            {
+              "md": "Für jedes $x \\in M \\setminus A$ trifft jede Kugel $B_r(x)$ die Menge $A$",
+              "warum": "Der Allquantor über $x$ wird bei der Verneinung zum Existenzquantor. Für $A = (0, 1]$ in $\\R$ ist $M \\setminus A$ nicht offen, aber $B_1(5)$ trifft $A$ nicht."
+            }
+          ],
+          "zeile": "Dann gibt es $x \\in M \\setminus A$ mit $B_r(x) \\cap A \\ne \\emptyset$ für jedes $r > 0$.",
+          "grund": "Verneinung von: Zu jedem $x \\in M \\setminus A$ gibt es $r > 0$ mit $B_r(x) \\subset M \\setminus A$.",
+          "stuetzt": [
+            "def-offen",
+            "def-kugel"
+          ]
+        },
+        {
+          "frage": "Welche Folge in $A$ baust du daraus?",
+          "wahl": [
+            {
+              "md": "Zu jedem $n$ ein $x_n \\in B_{1/n}(x) \\cap A$",
+              "richtig": true
+            },
+            {
+              "md": "Ein $y \\in B_1(x) \\cap A$ und die konstante Folge $x_n = y$",
+              "warum": "Die konstante Folge konvergiert gegen $y$, nicht gegen $x$. Die Bedingung liefert dann nur $y \\in A$, und das war schon bekannt."
+            },
+            {
+              "md": "Irgendeine Folge $(x_n) \\subset A$",
+              "warum": "Sie muss nicht gegen $x$ konvergieren, vielleicht gar nicht. Dann sagt die Folgenbedingung nichts über $x$."
+            }
+          ],
+          "zeile": "Wähle zu jedem $n \\in \\N$ ein $x_n \\in B_{1/n}(x) \\cap A$.",
+          "grund": "Zeile 2 mit dem Radius $r = \\tfrac1n > 0$.",
+          "stuetzt": [
+            "def-kugel"
+          ]
+        },
+        {
+          "frage": "Wie zeigst du $x_n \\to x$?",
+          "wahl": [
+            {
+              "md": "$d(x_n, x) < \\tfrac1n$, und $\\tfrac1n < \\varepsilon$ für alle $n \\ge n_0 > \\tfrac1\\varepsilon$",
+              "richtig": true
+            },
+            {
+              "md": "$d(x_n, x_m) < \\tfrac1n + \\tfrac1m$, also ist $(x_n)$ Cauchy und konvergiert",
+              "warum": "Cauchy ist die Folge zwar, aber in einem beliebigen metrischen Raum muss eine Cauchy-Folge nicht konvergieren, etwa in $\\Q$. Und selbst ein Grenzwert wäre so noch nicht als $x$ erkannt."
+            },
+            {
+              "md": "Alle $x_n$ liegen in $B_1(x)$; nach Bolzano-Weierstraß konvergiert eine Teilfolge",
+              "warum": "Bolzano-Weierstraß gilt in $\\R$ und $\\C$, nicht in jedem metrischen Raum. Außerdem nennt der Satz den Grenzwert nicht; gebraucht wird eine Folge aus $A$ mit Grenzwert genau $x$."
+            }
+          ],
+          "zeile": "Sei $\\varepsilon > 0$ und $n_0 \\in \\N$ mit $n_0 > \\tfrac1\\varepsilon$. Für $n \\ge n_0$ gilt $d(x_n, x) < \\tfrac1n \\le \\tfrac1{n_0} < \\varepsilon$, also $x_n \\to x$.",
+          "grund": "Ein solches $n_0$ gibt es nach dem Archimedischen Prinzip.",
+          "stuetzt": [
+            "def-konvergenz",
+            "s-archimedes"
+          ]
+        },
+        {
+          "frage": "Was liefert jetzt die Folgenbedingung?",
+          "wahl": [
+            {
+              "md": "$x \\in A$, im Widerspruch zu $x \\in M \\setminus A$",
+              "richtig": true
+            },
+            {
+              "md": "Nichts: Dass $x$ Grenzwert von Punkten aus $A$ ist, ergibt schon $x \\in A$",
+              "warum": "Ohne die Bedingung ist das falsch: $0$ ist Grenzwert von $\\tfrac1n \\in (0, 1]$ und liegt nicht in $(0, 1]$. Erst die Folgenbedingung erzwingt $x \\in A$."
+            },
+            {
+              "md": "Jede Kugel um $x$ trifft $A$, also ist $M \\setminus A$ nicht offen",
+              "warum": "Das ist nur die Annahme aus Zeile 2, rückwärts gelesen; ein Widerspruch entsteht so nicht. Er kommt erst aus der Folgenbedingung, die $x \\in A$ liefert."
+            }
+          ],
+          "zeile": "Nach der Folgenbedingung ist $x \\in A$, im Widerspruch zu $x \\in M \\setminus A$. Also ist $M \\setminus A$ offen und $A$ abgeschlossen.",
+          "grund": "$(x_n)$ liegt in $A$ und konvergiert gegen $x \\in M$.",
+          "stuetzt": [
+            "def-abgeschlossen"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Verneinung ist richtig: ein $x \\in M \\setminus A$, bei dem jede Kugel um $x$ die Menge $A$ trifft.",
+          "Die Folge ist mit $x_n \\in B_{1/n}(x) \\cap A$ für jedes $n$ gewählt.",
+          "$x_n \\to x$ ist mit $d(x_n, x) < \\tfrac1n$ und dem Archimedischen Prinzip begründet.",
+          "Die Folgenbedingung liefert $x \\in A$, und der Widerspruch zu $x \\notin A$ ist benannt."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-t-cauchy-nachweis",
+      "teil": "typen",
+      "label": "Cauchy-Eigenschaft nachweisen",
+      "titel": "Partialsummen von 1/k²",
+      "md": "Zeige, dass $a_n = \\sum_{k=1}^n \\tfrac1{k^2}$ eine Cauchy-Folge ist. Den Grenzwert brauchst du dafür nicht.",
+      "haben": [
+        "$a_n = \\sum_{k=1}^n \\tfrac1{k^2}$ für $n \\in \\N$"
+      ],
+      "wollen": {
+        "md": "$(a_n)$ ist eine Cauchy-Folge",
+        "entpackt": "$\\forall \\varepsilon > 0\\ \\exists n_0\\ \\forall n, m \\ge n_0:\\ |a_m - a_n| < \\varepsilon$"
+      },
+      "zuege": [
+        {
+          "frage": "Wie schreibst du $|a_m - a_n|$ so, dass sich damit rechnen lässt?",
+          "wahl": [
+            {
+              "md": "Für $m > n$ als Summe $\\sum_{k=n+1}^m \\tfrac1{k^2}$",
+              "richtig": true
+            },
+            {
+              "md": "Als Nachbarschritt: $|a_m - a_n| \\le \\tfrac1{(n+1)^2}$",
+              "warum": "Für $m > n + 1$ kommen weitere positive Summanden dazu: $a_{n+2} - a_n = \\tfrac1{(n+1)^2} + \\tfrac1{(n+2)^2}$ ist größer."
+            },
+            {
+              "md": "Gar nicht: $a_{n+1} - a_n = \\tfrac1{(n+1)^2} \\to 0$ reicht",
+              "warum": "Kleine Nachbarschritte reichen nicht: Bei $\\sqrt n$ gehen sie gegen $0$, und $(\\sqrt n)$ ist keine Cauchy-Folge."
+            }
+          ],
+          "zeile": "Für $m = n$ ist $|a_m - a_n| = 0$, und wegen der Symmetrie genügt $m > n$. Dann ist $|a_m - a_n| = \\sum_{k=n+1}^m \\tfrac1{k^2}$.",
+          "grund": "Die Summanden bis $n$ heben sich weg, der Rest ist positiv.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Wie schätzt du $\\tfrac1{k^2}$ ab, damit sich die Summe ausrechnen lässt?",
+          "wahl": [
+            {
+              "md": "$\\tfrac1{k^2} \\le \\tfrac1{(k-1)k} = \\tfrac1{k-1} - \\tfrac1k$ für $k \\ge 2$",
+              "richtig": true
+            },
+            {
+              "md": "$\\tfrac1{k^2} \\le \\tfrac1k$ für $k \\ge 1$",
+              "warum": "Richtig, aber zu grob: $\\sum_{k=n+1}^{2n} \\tfrac1k \\ge n \\cdot \\tfrac1{2n} = \\tfrac12$, die Schranke wird also nie beliebig klein."
+            },
+            {
+              "md": "$\\tfrac1{k^2} \\le \\tfrac1{k(k+1)} = \\tfrac1k - \\tfrac1{k+1}$ für $k \\ge 1$",
+              "warum": "Falsche Richtung: $k(k+1) > k^2$, also ist $\\tfrac1{k(k+1)} < \\tfrac1{k^2}$. Eine obere Schranke braucht den kleineren Nenner $(k-1)k$."
+            }
+          ],
+          "zeile": "Für $k \\ge 2$ ist $\\tfrac1{k^2} \\le \\tfrac1{(k-1)k} = \\tfrac1{k-1} - \\tfrac1k$.",
+          "grund": "$(k-1)k \\le k^2$; die Zerlegung prüft man durch Ausrechnen von $\\tfrac1{k-1} - \\tfrac1k = \\tfrac{k - (k-1)}{(k-1)k}$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Was ergibt die Summe der Schranken?",
+          "wahl": [
+            {
+              "md": "$\\tfrac1n - \\tfrac1m$, also weniger als $\\tfrac1n$",
+              "richtig": true
+            },
+            {
+              "md": "$\\tfrac1{n+1} - \\tfrac1m$, also weniger als $\\tfrac1{n+1}$",
+              "warum": "Beim Teleskopieren bleibt der erste Minuend $\\tfrac1{(n+1) - 1} = \\tfrac1n$ stehen. Für $m = n + 1$ ist die Summe $\\tfrac1n - \\tfrac1{n+1}$."
+            },
+            {
+              "md": "$\\tfrac1n - \\tfrac1m$, also hängt jede Schranke von $m$ ab",
+              "warum": "Die Abhängigkeit von $m$ stört nicht: $\\tfrac1n - \\tfrac1m < \\tfrac1n$ für jedes $m$, und $\\tfrac1n$ hängt nur von $n$ ab."
+            }
+          ],
+          "zeile": "Also ist $|a_m - a_n| \\le \\sum_{k=n+1}^m \\bigl(\\tfrac1{k-1} - \\tfrac1k\\bigr) = \\tfrac1n - \\tfrac1m < \\tfrac1n$ für $m > n \\ge 1$.",
+          "grund": "Teleskopsumme: Jeder Zwischenterm kommt einmal mit Plus und einmal mit Minus vor; die Abschätzung gilt, da $k \\ge n + 1 \\ge 2$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Wie wählst du $n_0$ zu gegebenem $\\varepsilon > 0$?",
+          "wahl": [
+            {
+              "md": "$n_0 > \\tfrac1\\varepsilon$",
+              "richtig": true
+            },
+            {
+              "md": "$n_0 > \\tfrac1\\varepsilon - \\tfrac1m$",
+              "warum": "$n_0$ darf nur von $\\varepsilon$ abhängen. $m$ kommt erst danach und ist beliebig groß."
+            },
+            {
+              "md": "$n_0 > \\varepsilon$",
+              "warum": "Dann ist nicht sicher $\\tfrac1{n_0} < \\varepsilon$: Für $\\varepsilon = \\tfrac1{10}$ erlaubt das $n_0 = 1$, aber $|a_2 - a_1| = \\tfrac14 > \\varepsilon$."
+            }
+          ],
+          "zeile": "Sei $\\varepsilon > 0$ und $n_0 \\in \\N$ mit $n_0 > \\tfrac1\\varepsilon$. Für $m > n \\ge n_0$ gilt $|a_m - a_n| < \\tfrac1n \\le \\tfrac1{n_0} < \\varepsilon$; für $m = n$ ist der Abstand $0$, für $m < n$ tauscht man die Rollen.",
+          "grund": "Ein solches $n_0$ gibt es nach dem Archimedischen Prinzip.",
+          "stuetzt": [
+            "s-archimedes",
+            "def-cauchy"
+          ]
+        },
+        {
+          "frage": "Was folgt daraus für $(a_n)$?",
+          "wahl": [
+            {
+              "md": "$(a_n)$ konvergiert in $\\R$, nach dem Cauchy-Kriterium",
+              "richtig": true
+            },
+            {
+              "md": "$(a_n)$ konvergiert gegen $0$, weil die Abstände gegen $0$ gehen",
+              "warum": "Gegen $0$ gehen die Abstände der Glieder untereinander, nicht die Glieder: $a_n \\ge a_1 = 1$."
+            },
+            {
+              "md": "Nichts, solange der Grenzwert nicht bekannt ist",
+              "warum": "Genau dafür ist das Cauchy-Kriterium da: In $\\R$ konvergiert jede Cauchy-Folge, ohne dass man den Grenzwert nennen muss."
+            }
+          ],
+          "zeile": "Nach dem Cauchy-Kriterium (Satz 9.49) konvergiert $(a_n)$ in $\\R$.",
+          "grund": "$\\R$ ist vollständig; den Grenzwert muss man dafür nicht kennen.",
+          "stuetzt": [
+            "s-cauchy-krit"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Der Fall $m > n$ ist auf die Summe $\\sum_{k=n+1}^m \\tfrac1{k^2}$ zurückgeführt, die übrigen Fälle sind erledigt.",
+          "Die Abschätzung $\\tfrac1{k^2} \\le \\tfrac1{k-1} - \\tfrac1k$ für $k \\ge 2$ ist begründet.",
+          "Die Teleskopsumme ergibt $\\tfrac1n - \\tfrac1m < \\tfrac1n$, eine Schranke ohne $m$.",
+          "$n_0 > \\tfrac1\\varepsilon$ hängt nur von $\\varepsilon$ ab und ist mit dem Archimedischen Prinzip begründet."
+        ]
+      }
+    },
+    {
+      "id": "folgentest",
+      "type": "choice",
+      "teil": "typen",
+      "label": "Abgeschlossenheit mit Folgen prüfen",
+      "md": "Welche Teilmenge von $\\R$ ist abgeschlossen?",
+      "options": [
+        {
+          "md": "$\\set{0} \\cup \\set{\\tfrac1n : n \\in \\N}$",
+          "correct": true
+        },
+        {
+          "md": "$\\set{\\tfrac1n : n \\in \\N}$",
+          "why": "$\\tfrac1n \\to 0$, und $0$ gehört nicht zur Menge."
+        },
+        {
+          "md": "$(0, 1]$",
+          "why": "Dieselbe Folge $\\tfrac1n$ liegt in $(0, 1]$ und konvergiert gegen $0 \\notin (0, 1]$."
+        },
+        {
+          "md": "$\\Q \\cap [0, 1]$",
+          "why": "Die Dezimalnäherungen $0{,}7;\\ 0{,}70;\\ 0{,}707;\\ \\dots$ von $\\tfrac{\\sqrt2}{2}$ sind rational, liegen in $[0, 1]$ und konvergieren gegen die irrationale Zahl $\\tfrac{\\sqrt2}{2}$."
+        }
+      ],
+      "explain": "Nach Satz 9.14 prüft man Grenzwerte konvergenter Folgen aus der Menge. Bei $\\set{0} \\cup \\set{\\tfrac1n}$ ist $0$ der einzige Punkt, dem sich die Elemente beliebig nähern, und er gehört dazu. Ebenso sieht man es am Komplement $(-\\infty, 0) \\cup (1, \\infty) \\cup \\bigcup_n \\bigl(\\tfrac1{n+1}, \\tfrac1n\\bigr)$, einer Vereinigung offener Intervalle."
+    },
+    {
+      "id": "tf3",
+      "type": "truefalse",
+      "teil": "typen",
+      "md": "$\\Z$ mit $d(x, y) = |x - y|$ ist ein vollständiger metrischer Raum.",
+      "answer": true,
+      "explain": "Zu einer Cauchy-Folge $(x_n)$ in $\\Z$ gibt es für $\\varepsilon = \\tfrac12$ ein $n_0$ mit $|x_n - x_m| < \\tfrac12$ für $n, m \\ge n_0$. Verschiedene ganze Zahlen haben Abstand mindestens $1$, also ist $(x_n)$ ab $n_0$ konstant und konvergiert in $\\Z$. Anders gesagt: $\\Z$ ist abgeschlossen in $\\R$, also vollständig nach Proposition 9.40."
+    },
+    {
+      "type": "truefalse",
+      "md": "$(\\Q, |\\cdot|)$ ist ein vollständiger metrischer Raum.",
+      "answer": false,
+      "explain": "Die Folge $a_1 = 3$, $a_{n+1} = \\tfrac12\\bigl(a_n + \\tfrac2{a_n}\\bigr)$ hat nur rationale Glieder und ist eine Cauchy-Folge, denn in $\\R$ konvergiert sie gegen $\\sqrt2$. Ein Grenzwert in $\\Q$ wäre auch ihr Grenzwert in $\\R$, also gleich $\\sqrt2$. Aber $\\sqrt2 \\notin \\Q$, also konvergiert sie in $\\Q$ nicht (Bemerkung 9.39).",
+      "label": "Aussage prüfen",
+      "id": "v2",
+      "teil": "typen"
+    },
+    {
+      "id": "tf1",
+      "type": "truefalse",
+      "teil": "typen",
+      "md": "Jede Teilfolge einer Cauchy-Folge ist eine Cauchy-Folge.",
+      "answer": true,
+      "explain": "Gilt $d(z_n, z_m) < \\varepsilon$ für alle $n, m \\ge n_0$, so wegen $n_k \\ge k$ auch $d(z_{n_k}, z_{n_l}) < \\varepsilon$ für alle $k, l \\ge n_0$."
+    },
+    {
+      "id": "tf2",
+      "type": "truefalse",
+      "teil": "typen",
+      "md": "Hat eine Cauchy-Folge in einem metrischen Raum eine konvergente Teilfolge, so konvergiert sie.",
+      "answer": true,
+      "explain": "Das ist Lemma 9.37.3: Der Grenzwert $z$ der Teilfolge ist ein Häufungspunkt, und $d(z_n, z) \\le d(z_n, z_{n_k}) + d(z_{n_k}, z)$ wird für große $n$ und passendes $k$ kleiner als jedes $\\varepsilon$. Das gilt in jedem metrischen Raum, auch in $\\Q$; dort fehlt oft nur die konvergente Teilfolge."
+    },
+    {
+      "type": "gang",
+      "id": "ana1-b07-3b",
+      "teil": "blatt",
+      "knoten": "b7-3b",
+      "label": "Blatt 7 · Aufgabe 3 (ii)",
+      "titel": "Ein scheinbarer Widerspruch",
+      "md": "Für $a_n = \\sqrt{n}$ gilt A) $a_n \\to \\infty$ und B) $|a_{n+1} - a_n| \\to 0$. Jemand schließt: wegen A) divergent, wegen B) eine Cauchy-Folge. Das widerspräche dem Satz, dass Cauchy-Folgen in $\\mathbb R$ konvergieren.",
+      "haben": [
+        "A) $\\sqrt{n} \\to \\infty$",
+        "B) $\\sqrt{n+1} - \\sqrt{n} \\to 0$"
+      ],
+      "wollen": {
+        "md": "Den Fehler im Schluss finden"
+      },
+      "szene": {
+        "widget": "sequence",
+        "params": {
+          "term": "sqrt(n)",
+          "nMax": 36,
+          "n": 36,
+          "yRange": [
+            0,
+            6.4
+          ],
+          "height": 180,
+          "nSlider": false
+        },
+        "caption": "$a_n = \\sqrt{n}$: Die Schritte von Glied zu Glied werden immer kleiner, die Folge wächst trotzdem über jede Schranke."
+      },
+      "zuege": [
+        {
+          "frage": "Welche Aussage löst den Widerspruch auf?",
+          "wahl": [
+            {
+              "md": "Die Folge ist keine Cauchy-Folge.",
+              "richtig": true
+            },
+            {
+              "md": "Die Folge ist bestimmt divergent.",
+              "warum": "Das stimmt, ist aber nur A) noch einmal. Es erklärt nicht, was am Schluss aus B) falsch ist."
+            },
+            {
+              "md": "Es gibt Cauchy-Folgen, die nicht konvergieren.",
+              "warum": "In $\\mathbb R$ falsch: $\\mathbb R$ ist vollständig, jede Cauchy-Folge konvergiert. In $\\mathbb Q$ gäbe es solche Folgen."
+            },
+            {
+              "md": "Die Folge ist konvergent.",
+              "warum": "Das widerspricht A): $\\sqrt{n}$ wächst über jede Schranke."
+            }
+          ],
+          "zeile": "$(\\sqrt{n})$ ist keine Cauchy-Folge. Der Fehler steckt im Schluss aus B).",
+          "grund": "In $\\mathbb R$ gilt: konvergent genau dann, wenn Cauchy-Folge. A) ist richtig, also muss die Cauchy-Behauptung falsch sein.",
+          "stuetzt": [
+            "s-cauchy-krit"
+          ]
+        },
+        {
+          "frage": "Was prüft B), und was verlangt die Cauchy-Bedingung?",
+          "wahl": [
+            {
+              "md": "B) prüft nur Nachbarn; Cauchy verlangt $|a_n - a_m| < \\varepsilon$ für alle $n, m \\ge n_0$",
+              "richtig": true
+            },
+            {
+              "md": "B) ist falsch gerechnet: $\\sqrt{n+1} - \\sqrt{n}$ bleibt über einer festen Zahl $c > 0$",
+              "warum": "B) stimmt: $\\sqrt{n+1} - \\sqrt{n} = \\frac{1}{\\sqrt{n+1} + \\sqrt{n}} \\to 0$."
+            },
+            {
+              "md": "B) ist schon die Cauchy-Bedingung: $|a_{n+1} - a_n| < \\varepsilon$ für alle $n \\ge n_0$",
+              "warum": "Genau das ist der Fehlschluss. Cauchy verlangt kleine Abstände für alle Paare, nicht nur für Nachbarn. Kleine Schritte können sich zu beliebig großen Abständen aufsummieren."
+            }
+          ],
+          "zeile": "B) betrifft nur $m = n + 1$. Die Cauchy-Bedingung verlangt kleine Abstände für alle Paare $n, m \\ge n_0$.",
+          "grund": "Das verlangt die Definition der Cauchy-Folge, mit einem $n_0$ für alle Paare zugleich.",
+          "stuetzt": [
+            "def-cauchy"
+          ]
+        },
+        {
+          "frage": "Welches Paar zeigt, dass $(\\sqrt{n})$ keine Cauchy-Folge ist?",
+          "wahl": [
+            {
+              "md": "$m = 4n$",
+              "richtig": true
+            },
+            {
+              "md": "$m = n + 1$",
+              "warum": "Das sind die Nachbarn aus B). Ihre Abstände gehen gegen $0$ und widerlegen nichts."
+            },
+            {
+              "md": "$m = n + 10$",
+              "warum": "Bei festem Indexabstand geht der Abstand gegen $0$: $\\sqrt{n+10} - \\sqrt{n} = \\frac{10}{\\sqrt{n+10} + \\sqrt{n}}$."
+            }
+          ],
+          "zeile": "Für $\\varepsilon = 1$ und jedes $n_0$ liegen $n = n_0$ und $m = 4n_0$ ab $n_0$, und $|a_m - a_n| = 2\\sqrt{n_0} - \\sqrt{n_0} = \\sqrt{n_0} \\ge 1$. Also ist $(\\sqrt{n})$ keine Cauchy-Folge.",
+          "grund": "Verneinung der Cauchy-Bedingung: Es gibt ein $\\varepsilon$, so dass hinter jedem $n_0$ ein Paar mit Abstand mindestens $\\varepsilon$ liegt.",
+          "stuetzt": [
+            "def-cauchy"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Antwort: Die Folge ist keine Cauchy-Folge, begründet über die Vollständigkeit von $\\mathbb R$.",
+          "Unterschied zwischen Nachbarabständen und allen Paaren benannt.",
+          "Ein festes $\\varepsilon$ (etwa $\\varepsilon = 1$) und zu jedem $n_0$ ein Paar $n, m \\ge n_0$ mit $|a_m - a_n| \\ge \\varepsilon$ angegeben."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-b07-3c",
+      "teil": "blatt",
+      "knoten": "b7-3c",
+      "label": "Blatt 7 · Aufgabe 3 (iii)",
+      "titel": "Jeder feste Sprung wird klein",
+      "md": "Zeige: Für $a_n = \\sqrt{n}$ und jedes feste $k \\in \\mathbb N$ gilt $|a_{n+k} - a_n| \\to 0$. Was sagt das über die Cauchy-Eigenschaft?",
+      "haben": [
+        "$a_n = \\sqrt{n}$",
+        "$k \\in \\mathbb N$ fest"
+      ],
+      "wollen": {
+        "md": "$|a_{n+k} - a_n| \\to 0$, und die Einordnung zur Cauchy-Bedingung"
+      },
+      "szene": {
+        "widget": "sequence",
+        "params": {
+          "term": "sqrt(n)",
+          "nMax": 36,
+          "n": 36,
+          "yRange": [
+            0,
+            6.4
+          ],
+          "height": 180,
+          "nSlider": false
+        },
+        "caption": "$a_n = \\sqrt{n}$: Die Schritte von Glied zu Glied werden immer kleiner, die Folge wächst trotzdem über jede Schranke."
+      },
+      "zuege": [
+        {
+          "frage": "Wie bringst du $\\sqrt{n+k} - \\sqrt{n}$ in eine abschätzbare Form?",
+          "wahl": [
+            {
+              "md": "Mit $\\sqrt{n+k} + \\sqrt{n}$ erweitern",
+              "richtig": true
+            },
+            {
+              "md": "Mit $\\sqrt{n+k} \\le \\sqrt{n} + \\sqrt{k}$ abschätzen",
+              "warum": "Das liefert nur die Schranke $\\sqrt{k}$, und die geht nicht gegen $0$."
+            },
+            {
+              "md": "Quadrieren: $(\\sqrt{n+k} - \\sqrt{n})^2 = k$",
+              "warum": "Falsch gerechnet: Das Quadrat ist $2n + k - 2\\sqrt{n(n+k)}$."
+            }
+          ],
+          "zeile": "Für alle $n$ gilt $|a_{n+k} - a_n| = \\sqrt{n+k} - \\sqrt{n} = \\dfrac{k}{\\sqrt{n+k} + \\sqrt{n}} \\le \\dfrac{k}{2\\sqrt{n}}$.",
+          "grund": "Die Differenz ist positiv, also gleich ihrem Betrag. Dritte binomische Formel: $(\\sqrt{n+k} - \\sqrt{n})(\\sqrt{n+k} + \\sqrt{n}) = k$; im Nenner ist $\\sqrt{n+k} \\ge \\sqrt{n}$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Sei $\\varepsilon > 0$ und $k$ fest. Ab wann ist $\\frac{k}{2\\sqrt{n}} < \\varepsilon$?",
+          "wahl": [
+            {
+              "md": "Für $n > \\frac{k^2}{4\\varepsilon^2}$",
+              "richtig": true
+            },
+            {
+              "md": "Für $n > \\frac{1}{\\varepsilon}$, unabhängig von $k$",
+              "warum": "Für großes $k$ reicht das nicht: Bei $k = 100$ und $\\varepsilon = 1$ wäre $n = 2$ erlaubt, aber $\\frac{100}{2\\sqrt2} > 1$."
+            },
+            {
+              "md": "Für $n > \\frac{k}{\\varepsilon}$",
+              "warum": "Das reicht nicht immer: Bei $k = 8$ und $\\varepsilon = 1$ wäre $n = 9$ erlaubt, aber $\\frac{8}{2\\sqrt9} = \\frac43 > 1$. Aufgelöst heißt die Ungleichung $\\sqrt{n} > \\frac{k}{2\\varepsilon}$, also $n > \\frac{k^2}{4\\varepsilon^2}$."
+            }
+          ],
+          "zeile": "Zu $\\varepsilon > 0$ wähle $n_0(k) > \\frac{k^2}{4\\varepsilon^2}$. Für $n \\ge n_0(k)$ ist $|a_{n+k} - a_n| < \\varepsilon$. Also $|a_{n+k} - a_n| \\to 0$.",
+          "grund": "Auflösen von $\\frac{k}{2\\sqrt{n}} < \\varepsilon$ nach $n$; ein solches $n_0$ gibt es nach dem archimedischen Prinzip.",
+          "stuetzt": [
+            "s-archimedes"
+          ]
+        },
+        {
+          "frage": "Warum ist $(\\sqrt{n})$ trotzdem keine Cauchy-Folge?",
+          "wahl": [
+            {
+              "md": "Kein $n_0$ macht die Abstände für alle $k$ zugleich klein",
+              "richtig": true
+            },
+            {
+              "md": "Die Schranke $\\frac{k}{2\\sqrt{n}}$ wächst mit $k$ über alle Grenzen",
+              "warum": "Eine große obere Schranke beweist nichts. Nötig ist ein Paar, dessen Abstand wirklich groß bleibt, etwa $a_{4n} - a_n = \\sqrt{n}$."
+            },
+            {
+              "md": "Der Grenzwert von $a_{n+k} - a_n$ hängt von $k$ ab",
+              "warum": "Er ist für jedes $k$ gleich $0$. Von $k$ hängt nur ab, ab wann die Abstände klein sind."
+            }
+          ],
+          "zeile": "Cauchy verlangt zu jedem $\\varepsilon > 0$ ein $n_0$ mit $|a_{n+k} - a_n| < \\varepsilon$ für alle $n \\ge n_0$ und alle $k$ zugleich. Für $\\varepsilon = 1$ gibt es keins: Zu jedem $n_0$ ist mit $n = n_0$ und $k = 3n_0$ der Abstand $\\sqrt{4n_0} - \\sqrt{n_0} = \\sqrt{n_0} \\ge 1$. Also ist $(\\sqrt{n})$ keine Cauchy-Folge.",
+          "grund": "Kleine Abstände bei jedem festen $k$ sind für Cauchy notwendig, aber nicht hinreichend. Es fehlt die Gleichmäßigkeit in $k$.",
+          "stuetzt": [
+            "def-cauchy"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Erweitern mit der dritten binomischen Formel bis $|a_{n+k} - a_n| \\le \\frac{k}{2\\sqrt{n}}$.",
+          "Explizites $n_0(k)$ zu gegebenem $\\varepsilon$, etwa $n_0(k) > \\frac{k^2}{4\\varepsilon^2}$, mit $|a_{n+k} - a_n| < \\varepsilon$ für $n \\ge n_0(k)$.",
+          "Gezeigt, dass kein $n_0$ für alle $k$ zugleich reicht, mit einem Paar wie $n = n_0$, $k = 3n_0$. Dass die eigene Wahl $n_0(k)$ von $k$ abhängt, reicht allein nicht."
+        ]
+      }
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "teil": "blatt",
+      "md": "Das Wichtigste:",
+      "points": [
+        "Eine Cauchy-Folge erkennt man an den Abständen der Glieder untereinander; ein Grenzwert kommt in der Definition nicht vor.",
+        "Konvergente Folgen sind in jedem metrischen Raum Cauchy-Folgen: Dreiecksungleichung über den Grenzwert, jedes Stück unter $\\tfrac{\\varepsilon}{2}$.",
+        "Satz 9.49: In $\\R$ und $\\C$ ist konvergent dasselbe wie Cauchy; der Beweis geht über Beschränktheit, Bolzano-Weierstraß und Lemma 9.37.3.",
+        "Vollständig heißt ein Raum, in dem jede Cauchy-Folge einen Grenzwert hat; $\\Q$ ist es nicht, die Heron-Folge strebt gegen $\\sqrt2$.",
+        "Kleine Nachbarschritte genügen nicht: $\\sqrt{n+1} - \\sqrt n \\to 0$, und doch ist $(\\sqrt n)$ keine Cauchy-Folge.",
+        "Abgeschlossen heißt: Grenzwerte von Folgen aus der Menge bleiben in ihr (Satz 9.14); in einem vollständigen Raum ist das dasselbe wie vollständig."
+      ]
+    }
+  ]
+}

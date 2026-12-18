@@ -2,7 +2,7 @@
   "id": "ana1-hauptsatz",
   "title": "Der Hauptsatz der Differential- und Integralrechnung",
   "subtitle": "Warum Integrieren das Ableiten umkehrt",
-  "source": "Gliederung nach dem Skript Analysis (Sven Jarohs, Goethe-Universität Frankfurt), Kapitel 13; Lehrbuchstandard Analysis I",
+  "source": "Skript Jarohs, Kapitel 14 (Definition 14.19 bis Beispiel 14.26)",
   "vault": [
     {
       "path": "02 Wiki/Mathematik/02 Analysis Grundlagen/Integralbegriff und Hauptsatz.md",
@@ -17,6 +17,13 @@
       "title": "Ableitung"
     }
   ],
+  "teile": {
+    "film": "Fläche, die wächst",
+    "begriff": "Stammfunktion",
+    "satz": "Hauptsatz, partielle Integration, Substitution",
+    "beweis": "Differenzenquotient und Mittelwert",
+    "typen": "Ableiten, Integrieren, Abschätzen"
+  },
   "steps": [
     {
       "id": "film",
@@ -102,147 +109,54 @@
           "dur": 1200,
           "hold": 9000
         }
-      ]
+      ],
+      "teil": "film"
     },
     {
       "id": "intuition",
       "type": "text",
       "label": "Intuition",
       "md": "Ist $f$ die Geschwindigkeit und $F(x)$ der bis $x$ gefahrene Weg, dann wächst $F$ genau so schnell, wie das Auto fährt: $F' = f$. Darum genügt eine Stammfunktion: $\\int_a^b f(x)\\,dx = F(b) - F(a)$. Aus einem Grenzwertproblem wird Rückwärtsableiten.",
-      "more": "Stell dir vor, $f(t)$ ist die Geschwindigkeit eines Autos und $F(x)$ die bis zur Zeit $x$ gefahrene Strecke. Die Strecke wächst genau so schnell, wie das Auto fährt: $F' = f$. Fläche unter der Geschwindigkeit ist Weg, und die Ableitung des Wegs ist die Geschwindigkeit.\n\nFür die Mathematik ist das eine Befreiung. Ein Integral über Ober- und Untersummen auszurechnen ist mühsam. Der Hauptsatz sagt: Finde irgendeine Funktion $F$ mit $F' = f$, eine **Stammfunktion**. Dann ist $\\int_a^b f(x)\\,dx = F(b) - F(a)$. Aus einem Grenzwertproblem wird Rückwärtsableiten.\n\nWarum gilt das? Der Zuwachs $F(b + h) - F(b)$ ist der schmale Streifen unter $f$ zwischen $b$ und $b + h$. Weil $f$ stetig ist, ist der Streifen fast ein Rechteck der Höhe $f(b)$. Teilt man durch $h$ und lässt $h$ gegen $0$ gehen, bleibt $f(b)$."
+      "more": "Stell dir vor, $f(t)$ ist die Geschwindigkeit eines Autos und $F(x)$ die bis zur Zeit $x$ gefahrene Strecke. Fläche unter der Geschwindigkeit ist Weg, und der Weg wächst genau so schnell, wie das Auto gerade fährt.\n\nWarum das stimmt: Der Zuwachs $F(x + h) - F(x)$ ist ein schmaler Streifen unter $f$. Weil $f$ stetig ist, ist der Streifen fast ein Rechteck der Höhe $f(x)$. Teilt man durch die Breite $h$, bleibt für $h \\to 0$ genau $f(x)$.",
+      "teil": "begriff"
     },
     {
       "id": "definition",
       "type": "text",
+      "teil": "begriff",
       "label": "Definition",
-      "md": "$F$ ist **Stammfunktion** von $f$, wenn $F' = f$; zwei unterscheiden sich nur um eine Konstante. **Teil 1:** Für stetiges $f$ ist $F(x) = \\int_a^x f(t)\\,dt$ differenzierbar mit $F' = f$. **Teil 2:** $\\int_a^b f(x)\\,dx = F(b) - F(a)$.",
-      "more": "> [!definition] Stammfunktion\n> $F$ heißt Stammfunktion von $f$ auf einem Intervall, wenn $F' = f$ gilt. Zwei Stammfunktionen unterscheiden sich nur um eine Konstante.\n\n> [!satz] Hauptsatz, erster Teil\n> Ist $f$ stetig auf $[a, b]$, dann ist $F(x) = \\displaystyle\\int_a^x f(t)\\,dt$ differenzierbar mit $F'(x) = f(x)$.\n\n> [!satz] Hauptsatz, zweiter Teil\n> Ist $F$ eine Stammfunktion der stetigen Funktion $f$, dann gilt $\\displaystyle\\int_a^b f(x)\\,dx = F(b) - F(a)$.\n\n> [!warning] Variable Grenzen\n> Steht oben eine Funktion von $x$, kommt die Kettenregel dazu: $\\dfrac{d}{dx}\\displaystyle\\int_0^{g(x)} f(t)\\,dt = f(g(x)) \\cdot g'(x)$."
+      "md": "> [!definition] Stammfunktion (Definition 14.19)\n> Sei $I$ ein Intervall mit mehr als einem Punkt und $f\\colon I \\to \\R$. Eine differenzierbare Funktion $F\\colon I \\to \\R$ heißt **Stammfunktion** von $f$, wenn $F' = f$ auf ganz $I$ gilt.\n\n> [!beispiel] Beispiel\n> Zu $f(x) = x^2$ sind $F(x) = \\tfrac{x^3}{3}$ und $F(x) = \\tfrac{x^3}{3} + 5$ Stammfunktionen auf $\\R$: Die Konstante fällt beim Ableiten weg.\n\n> [!beispiel] Nichtbeispiel\n> $\\operatorname{sgn}$ hat auf $[-1, 1]$ keine Stammfunktion. Aus $F' = \\operatorname{sgn}$ folgte mit Korollar 13.16 $F(x) = x + k$ auf $[0, 1]$ und $F(x) = -x + k$ auf $[-1, 0]$ (beide Male $k = F(0)$, $F$ ist stetig), also $F(x) = |x| + k$, und das ist in $0$ nicht differenzierbar. Ableitungen springen nicht: Sie haben die Zwischenwerteigenschaft."
     },
     {
-      "id": "flaeche-eins",
-      "type": "widget",
-      "label": "Einstellen",
-      "md": "**Stelle die obere Grenze $b$ so ein, dass die Fläche unter $x^2$ von $0$ bis $b$ genau $1$ beträgt.**",
-      "widget": "plot",
-      "params": {
-        "x": [
-          -0.1,
-          2.15
-        ],
-        "y": [
-          -0.2,
-          4.4
-        ],
-        "vars": [
-          {
-            "name": "b",
-            "label": "obere Grenze $b$",
-            "min": 0,
-            "max": 2,
-            "step": 0.01,
-            "value": 0.5,
-            "digits": 2
-          }
-        ],
-        "functions": [
-          {
-            "expr": "x^2",
-            "domain": [
-              0,
-              2.05
-            ],
-            "label": "f",
-            "labelAt": 1.85
-          }
-        ],
-        "areas": [
-          {
-            "f": "f",
-            "from": 0,
-            "to": "b",
-            "color": "accent",
-            "opacity": 0.3
-          }
-        ],
-        "readout": "Fläche $\\int_0^b x^2\\,dx = {b^3/3|3}$"
-      },
-      "goal": {
-        "when": "abs(b^3/3 - 1) < 0.02",
-        "hints": [
-          {
-            "when": "b^3/3 < 1",
-            "text": "Erst {b^3/3|3}. Schiebe die Grenze weiter nach rechts."
-          },
-          {
-            "when": "b^3/3 > 1",
-            "text": "Schon {b^3/3|3}, das ist zu viel."
-          }
-        ],
-        "solve": {
-          "b": 1.44
+      "id": "eindeutig",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!info] Bemerkung 14.20 (bis auf eine Konstante)\n> Zwei Stammfunktionen $F$ und $G$ derselben Funktion auf einem Intervall haben dieselbe Ableitung. Ihre Differenz hat überall die Ableitung $0$ und ist deshalb nach Korollar 13.16 konstant.\n>\n> Das Intervall ist nötig: Auf $\\R \\setminus \\{0\\}$ hat $H(x) = 0$ für $x < 0$ und $H(x) = 1$ für $x > 0$ die Ableitung $0$. Mit $F$ ist dort auch $F + H$ eine Stammfunktion, und die Differenz $H$ ist nicht konstant."
+    },
+    {
+      "id": "stammfkt",
+      "type": "choice",
+      "teil": "begriff",
+      "md": "Welche Funktion ist eine Stammfunktion von $f(x) = \\tfrac1x$ auf dem Intervall $(-\\infty, 0)$?",
+      "options": [
+        {
+          "md": "$F(x) = \\ln|x|$",
+          "correct": true
+        },
+        {
+          "md": "$F(x) = \\ln x$",
+          "why": "Für $x < 0$ ist $\\ln x$ nicht definiert."
+        },
+        {
+          "md": "$F(x) = -\\ln|x|$",
+          "why": "Die Ableitung ist $-\\tfrac1x$, das Vorzeichen stimmt nicht."
+        },
+        {
+          "md": "$F(x) = -\\tfrac{1}{x^2}$",
+          "why": "Das ist die Ableitung von $\\tfrac1x$, nicht eine Funktion, deren Ableitung $\\tfrac1x$ ist."
         }
-      },
-      "explain": "Mit der Stammfunktion $\\tfrac{x^3}{3}$: $\\tfrac{b^3}{3} = 1 \\iff b = \\sqrt[3]{3} \\approx 1{,}442$. Dafür braucht man keine einzige Riemann-Summe."
-    },
-    {
-      "id": "ve1",
-      "type": "anim",
-      "md": "**Hauptsatz, erster Teil:** Warum $F(x) = \\int_a^x f(t)\\,dt$ die Ableitung $f$ hat.",
-      "widget": "derivation",
-      "params": {
-        "start": 0,
-        "lines": [
-          {
-            "tex": "\\frac{F(x + h) - F(x)}{h} = \\frac1h \\int_x^{x + h} f",
-            "why": "Der Flächenstreifen über $[x, x + h]$, geteilt durch seine Breite."
-          },
-          {
-            "tex": "= f(\\xi_h),\\ \\ \\xi_h \\text{ zwischen } x \\text{ und } x + h",
-            "why": "Mittelwertsatz der Integralrechnung, $f$ stetig."
-          },
-          {
-            "tex": "h \\to 0 \\Rightarrow \\xi_h \\to x",
-            "why": "$\\xi_h$ sitzt zwischen $x$ und $x + h$."
-          },
-          {
-            "tex": "F'(x) = f(x)",
-            "why": "Stetigkeit von $f$."
-          }
-        ]
-      },
-      "int": [
-        "k"
       ],
-      "timeline": [
-        {
-          "caption": "Differenz.",
-          "to": {
-            "k": 1
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Mittelwert.",
-          "to": {
-            "k": 2
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Einklemmen.",
-          "to": {
-            "k": 3
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Ergebnis.",
-          "to": {
-            "k": 4
-          },
-          "dur": 900
-        }
-      ]
+      "explain": "Für $x < 0$ ist $\\ln|x| = \\ln(-x)$, und die Kettenregel gibt $\\tfrac{1}{-x} \\cdot (-1) = \\tfrac1x$. Jede andere Stammfunktion auf $(-\\infty, 0)$ ist $\\ln|x| + k$ (Bemerkung 14.20)."
     },
     {
       "id": "notiz",
@@ -356,7 +270,8 @@
         "md": "Sei $F(x) = \\displaystyle\\int_1^x \\sqrt{t^3 + 1}\\,\\mathrm dt$. Berechne $F'(2)$.",
         "answer": 3,
         "explain": "Hauptsatz: $F'(x) = \\sqrt{x^3 + 1}$, also $F'(2) = \\sqrt9 = 3$. Integrieren muss man dafür nicht."
-      }
+      },
+      "teil": "begriff"
     },
     {
       "id": "notiz2",
@@ -435,7 +350,8 @@
           }
         ],
         "explain": "Bei der Dirichlet-Funktion ist jede Untersumme $0$ und jede Obersumme $1$, weil jedes Teilintervall rationale und irrationale Zahlen enthält."
-      }
+      },
+      "teil": "begriff"
     },
     {
       "id": "notiz3",
@@ -489,41 +405,358 @@
         "md": "$f(x) = |x|$ ist in $x_0 = 0$ stetig, aber nicht differenzierbar.",
         "answer": true,
         "explain": "Der Differenzenquotient $\\tfrac{|h|}{h}$ ist $1$ für $h > 0$ und $-1$ für $h < 0$, hat also keinen Grenzwert. Stetig ist $|x|$ überall."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 14.21 (Hauptsatz der Differential- und Integralrechnung)\n> Sei $I$ ein Intervall, $f\\colon I \\to \\R$ stetig, $a \\in I$ und $F(x) := \\int_a^x f(t)\\,dt$ für $x \\in I$.\n> 1. $F$ ist eine Stammfunktion von $f$: $F'(x) = f(x)$ für alle $x \\in I$.\n> 2. Für $b, c \\in I$ und jede Stammfunktion $G$ von $f$ gilt $\\int_b^c f(t)\\,dt = G(t)\\Big|_b^c := G(c) - G(b)$.\n\n**Warum die Voraussetzungen?**\n- $f$ stetig: Für $f = \\operatorname{sgn}$ auf $[-1, 1]$ und $a = -1$ ist $F(x) = |x| - 1$; das ist in $0$ nicht differenzierbar, Teil 1 bricht.\n- $I$ ein Intervall: Dann ist das Integral zwischen je zwei Punkten von $I$ erklärt, und Teil 2 darf Bemerkung 14.20 benutzen. Auf einer Menge mit Lücke unterscheiden sich Stammfunktionen nicht nur um eine Konstante."
+    },
+    {
+      "id": "satz2",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Bemerkung und Beispiel 14.22 (Grundintegrale)\n> Für $a < b$ gilt:\n> - $\\int_a^b x^s\\,dx = \\frac{x^{s+1}}{s+1}\\Big|_a^b$, falls $s \\in \\N_0$; oder $s \\in \\Z$, $s \\le -2$ und $0 \\notin [a, b]$; oder $s \\in \\R \\setminus \\{-1\\}$ und $a > 0$.\n> - $\\int_a^b \\frac{dx}{x} = \\ln|x|\\,\\Big|_a^b$, falls $0 \\notin [a, b]$.\n> - $\\int_a^b \\frac{dx}{1 + x^2} = \\arctan x\\,\\Big|_a^b$ und, für $a, b \\in (-1, 1)$, $\\int_a^b \\frac{dx}{\\sqrt{1 - x^2}} = \\arcsin x\\,\\Big|_a^b$.\n\nDie Bedingung $0 \\notin [a, b]$ ist ernst gemeint: $\\tfrac1x$ ist nahe $0$ unbeschränkt, also existiert $\\int_{-1}^1 \\tfrac{dx}{x}$ nicht als Riemann-Integral, obwohl $\\ln|x|\\,\\big|_{-1}^1 = 0$ eine Zahl liefert. Für reelles $s$ ist $x^s$ nur für $x > 0$ erklärt, daher $a > 0$."
+    },
+    {
+      "id": "satz3",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 14.23 (Partielle Integration)\n> Für $f, g \\in C^1([a, b])$ gilt $\\int_a^b f'(x)\\,g(x)\\,dx = f(x)\\,g(x)\\Big|_a^b - \\int_a^b f(x)\\,g'(x)\\,dx$.\n>\n> Beweis: $(fg)' = f'g + fg'$ ist stetig und hat die Stammfunktion $fg$; Teil 2 des Hauptsatzes.\n\n> [!satz] Satz 14.25 (Substitutionsregel)\n> Ist $\\varphi\\colon [a, b] \\to I$ stetig differenzierbar und $f\\colon I \\to \\R$ stetig, so gilt $\\int_{\\varphi(a)}^{\\varphi(b)} f(x)\\,dx = \\int_a^b f(\\varphi(t))\\,\\varphi'(t)\\,dt$.\n>\n> Beweis: Mit einer Stammfunktion $F$ von $f$ (Teil 1) ist $F \\circ \\varphi$ nach der Kettenregel eine Stammfunktion von $(f \\circ \\varphi)\\,\\varphi'$; Teil 2 gibt beiden Seiten den Wert $F(\\varphi(b)) - F(\\varphi(a))$.\n\nMerkregel: $x = \\varphi(t)$, $dx = \\varphi'(t)\\,dt$, und die Grenzen mit umrechnen. Die Stetigkeit der Ableitungen sorgt dafür, dass alle Integrale existieren: $f(x) = x^2 \\sin(x^{-2})$ mit $f(0) = 0$ ist auf $[0, 1]$ differenzierbar, aber $f'$ ist unbeschränkt und damit nicht Riemann-integrierbar."
+    },
+    {
+      "id": "ana1-s-hauptsatz-1",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-hauptsatz",
+      "titel": "Die Integralfunktion ist Stammfunktion",
+      "md": "Teil 1 des Hauptsatzes: Für stetiges $f$ auf dem Intervall $I$ ist die Integralfunktion $F(x) = \\int_a^x f(t)\\,dt$ in jedem Punkt differenzierbar mit $F' = f$.",
+      "haben": [
+        "$I$ ein Intervall, $f\\colon I \\to \\R$ stetig",
+        "$a \\in I$ und $F(x) = \\int_a^x f(t)\\,dt$ für $x \\in I$"
+      ],
+      "wollen": {
+        "md": "$F$ ist eine Stammfunktion von $f$: $F'(x) = f(x)$ für alle $x \\in I$"
+      },
+      "zuege": [
+        {
+          "frage": "Wie weist du nach, dass $F$ in einem Punkt $x \\in I$ differenzierbar ist?",
+          "wahl": [
+            {
+              "md": "Alle Folgen $x_n \\to x$ in $I \\setminus \\{x\\}$ prüfen",
+              "richtig": true
+            },
+            {
+              "md": "Die eine Folge $x_n = x + \\tfrac1n$ prüfen",
+              "warum": "Eine Folge reicht nicht: Bei $|y|$ in $0$ gehen die Quotienten längs $\\tfrac1n$ gegen $1$, längs $-\\tfrac1n$ gegen $-1$. Außerdem verlässt $x + \\tfrac1n$ das Intervall, wenn $x$ rechter Randpunkt ist."
+            },
+            {
+              "md": "Die Stetigkeit von $F$ in $x$ prüfen",
+              "warum": "Stetig heißt nicht differenzierbar: $|y|$ ist in $0$ stetig und hat dort keine Ableitung."
+            }
+          ],
+          "zeile": "Sei $x \\in I$ und $(x_n)$ eine Folge in $I \\setminus \\{x\\}$ mit $x_n \\to x$. Zu zeigen ist $\\dfrac{F(x_n) - F(x)}{x_n - x} \\to f(x)$.",
+          "grund": "So ist der Grenzwert des Differenzenquotienten erklärt (Definition 13.1 mit Definition 12.18). Da $I$ ein Intervall mit mehr als einem Punkt ist, gibt es solche Folgen.",
+          "stuetzt": [
+            "def-ableitung",
+            "def-funktionsgrenzwert"
+          ]
+        },
+        {
+          "frage": "Wie schreibst du den Zähler $F(x_n) - F(x)$ um?",
+          "wahl": [
+            {
+              "md": "$\\int_x^{x_n} f(t)\\,dt$, orientiert, auch für $x_n < x$",
+              "richtig": true
+            },
+            {
+              "md": "$\\int_a^{x_n - x} f(t)\\,dt$",
+              "warum": "Grenzen subtrahiert man nicht. Für $f(t) = t$, $a = 0$, $x = 1$ und ein Glied $x_n = 2$ ist $F(2) - F(1) = \\tfrac32$, aber $\\int_0^1 t\\,dt = \\tfrac12$."
+            },
+            {
+              "md": "$f(x)\\,(x_n - x)$, die Fläche eines Rechtecks",
+              "warum": "Das ist nur eine Näherung. Für $f(t) = t$ und $x = 0$ ist $F(x_n) - F(0) = \\tfrac{x_n^2}{2}$, das Rechteck hat die Fläche $0$."
+            }
+          ],
+          "zeile": "Es gilt $F(x_n) - F(x) = \\int_a^{x_n} f(t)\\,dt - \\int_a^x f(t)\\,dt = \\int_x^{x_n} f(t)\\,dt$.",
+          "grund": "Intervalladditivität mit der Konvention $\\int_u^v = -\\int_v^u$, für jede Lage von $a$, $x$ und $x_n$. Die Integrale existieren, weil $f$ auf jedem kompakten Teilintervall stetig und damit integrierbar ist.",
+          "stuetzt": [
+            "s-additivitaet",
+            "s-stetig-integrierbar"
+          ]
+        },
+        {
+          "frage": "Wie wird aus dem Integral $\\int_x^{x_n} f(t)\\,dt$ ein einzelner Funktionswert?",
+          "wahl": [
+            {
+              "md": "Mittelwertsatz der Integralrechnung: $f(\\xi_n)\\,(x_n - x)$",
+              "richtig": true
+            },
+            {
+              "md": "Mittelwertsatz der Differentialrechnung für $F$: $F'(\\xi_n)\\,(x_n - x)$",
+              "warum": "Er setzt voraus, dass $F$ differenzierbar ist, und genau das soll erst gezeigt werden: ein Zirkelschluss."
+            },
+            {
+              "md": "Standardabschätzung: $\\left|\\int_x^{x_n} f\\right| \\le \\sup|f| \\cdot |x_n - x|$",
+              "warum": "Damit ist der Differenzenquotient nur beschränkt. Für den Grenzwert $f(x)$ braucht es eine Gleichung, keine Schranke."
+            }
+          ],
+          "zeile": "Es gibt $\\xi_n$ zwischen $x$ und $x_n$ mit $\\int_x^{x_n} f(t)\\,dt = f(\\xi_n)\\,(x_n - x)$. Wegen $x_n \\ne x$ folgt $\\dfrac{F(x_n) - F(x)}{x_n - x} = f(\\xi_n)$.",
+          "grund": "Satz 14.18 mit $g \\equiv 1$ auf dem Intervall zwischen $x$ und $x_n$, auf dem $f$ stetig ist. Für $x_n < x$ wendet man ihn auf $[x_n, x]$ an und wechselt auf beiden Seiten das Vorzeichen.",
+          "stuetzt": [
+            "s-mws-integral"
+          ]
+        },
+        {
+          "frage": "Was weißt du über die Zwischenstellen $\\xi_n$?",
+          "wahl": [
+            {
+              "md": "$|\\xi_n - x| \\le |x_n - x|$, also $\\xi_n \\to x$",
+              "richtig": true
+            },
+            {
+              "md": "$(\\xi_n)$ ist beschränkt, hat also eine konvergente Teilfolge",
+              "warum": "Eine Teilfolge reicht nicht: Die ganze Folge der Quotienten soll gegen $f(x)$ gehen. Die Lage von $\\xi_n$ liefert die Konvergenz der ganzen Folge direkt."
+            },
+            {
+              "md": "$\\xi_n = x$ für fast alle $n$",
+              "warum": "$\\xi_n$ liegt zwischen $x$ und $x_n$, im Allgemeinen nicht auf $x$: Für $f(t) = t$ und $x = 0$ ist $\\tfrac{x_n^2}{2} = \\xi_n x_n$ nur mit $\\xi_n = \\tfrac{x_n}{2} \\ne 0$."
+            }
+          ],
+          "zeile": "Da $\\xi_n$ zwischen $x$ und $x_n$ liegt, ist $|\\xi_n - x| \\le |x_n - x| \\to 0$, also $\\xi_n \\to x$.",
+          "grund": "Einschließung: $\\xi_n$ ist höchstens so weit von $x$ entfernt wie $x_n$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Warum gilt $f(\\xi_n) \\to f(x)$?",
+          "wahl": [
+            {
+              "md": "$f$ ist in $x$ stetig, und $\\xi_n \\to x$",
+              "richtig": true
+            },
+            {
+              "md": "Das gilt für jede integrierbare Funktion $f$",
+              "warum": "Falsch für unstetiges $f$: Für $f = \\operatorname{sgn}$, $x = 0$ und $\\xi_n = \\tfrac1n$ ist $f(\\xi_n) = 1 \\ne 0 = f(0)$."
+            },
+            {
+              "md": "$f$ ist zwischen $x$ und $x_n$ beschränkt",
+              "warum": "Beschränktheit liefert keinen Grenzwert: Die Werte $f(\\xi_n)$ dürften zwischen den Schranken hin und her springen."
+            }
+          ],
+          "zeile": "Da $f$ in $x$ stetig ist, folgt $\\dfrac{F(x_n) - F(x)}{x_n - x} = f(\\xi_n) \\to f(x)$.",
+          "grund": "Definition 12.1: Die Bilder einer gegen $x$ konvergenten Folge konvergieren gegen $f(x)$.",
+          "stuetzt": [
+            "def-stetig"
+          ]
+        },
+        {
+          "frage": "Für welche Stellen $x$ ist damit $F'(x) = f(x)$ gezeigt?",
+          "wahl": [
+            {
+              "md": "Für jedes $x \\in I$, auch Randpunkte und $x < a$",
+              "richtig": true
+            },
+            {
+              "md": "Nur für innere Punkte von $I$, Randpunkte extra",
+              "warum": "Die Folgen lagen von Anfang an in $I \\setminus \\{x\\}$. An einem Randpunkt kommen sie nur von einer Seite; der Beweis bleibt wörtlich gleich."
+            },
+            {
+              "md": "Nur für $x \\ge a$; links von $a$ ist $F' = -f$",
+              "warum": "Die Orientierung steckt schon in $\\int_x^{x_n}$. Für $f \\equiv 1$ und $a = 0$ ist $F(x) = x$ auch für $x < 0$, also $F' = 1 = f$."
+            }
+          ],
+          "zeile": "Da die Folge $(x_n)$ beliebig war, ist $F$ in $x$ differenzierbar mit $F'(x) = f(x)$. Da $x \\in I$ beliebig war, ist $F$ eine Stammfunktion von $f$.",
+          "grund": "Definition 13.1 über Folgen, dann Definition 14.19.",
+          "stuetzt": [
+            "def-ableitung",
+            "def-stammfunktion"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Differenzierbarkeit ist über eine beliebige Folge $x_n \\to x$ in $I \\setminus \\{x\\}$ gezeigt, nicht über eine spezielle.",
+          "$F(x_n) - F(x) = \\int_x^{x_n} f$ steht mit Intervalladditivität da, auch für $x_n < x$.",
+          "Der Mittelwertsatz der Integralrechnung liefert $\\xi_n$ zwischen $x$ und $x_n$, und der Differenzenquotient ist $f(\\xi_n)$.",
+          "$\\xi_n \\to x$ ist mit $|\\xi_n - x| \\le |x_n - x|$ begründet, danach die Stetigkeit von $f$ in $x$."
+        ]
       }
     },
     {
-      "type": "choice",
-      "md": "Wie lautet die Ableitung von $G(x) = \\int_0^{x^2} \\cos t\\,dt$?",
-      "options": [
+      "id": "ana1-s-hauptsatz-2",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-hauptsatz",
+      "titel": "Integral über eine Stammfunktion",
+      "md": "Teil 2 des Hauptsatzes: Mit irgendeiner Stammfunktion $G$ von $f$ ist $\\int_b^c f(t)\\,dt = G(c) - G(b)$. Teil 1 darfst du benutzen.",
+      "haben": [
+        "$I$ ein Intervall, $f\\colon I \\to \\R$ stetig, $a \\in I$",
+        "$F(x) = \\int_a^x f(t)\\,dt$ ist eine Stammfunktion von $f$ (Teil 1)",
+        "$G$ ist eine Stammfunktion von $f$, und $b, c \\in I$"
+      ],
+      "wollen": {
+        "md": "$\\int_b^c f(t)\\,dt = G(c) - G(b)$"
+      },
+      "zuege": [
         {
-          "md": "$2x \\cos(x^2)$",
-          "correct": true
+          "frage": "Wie drückst du $\\int_b^c f(t)\\,dt$ durch die Integralfunktion $F$ aus?",
+          "wahl": [
+            {
+              "md": "$\\int_b^c f = F(c) - F(b)$",
+              "richtig": true
+            },
+            {
+              "md": "$\\int_b^c f = F(c - b)$",
+              "warum": "Für $f(t) = t$, $a = 0$, $b = 1$ und $c = 2$ ist $\\int_1^2 t\\,dt = \\tfrac32$, aber $F(1) = \\tfrac12$."
+            },
+            {
+              "md": "$\\int_b^c f = F(c) - F(b)$, nur für $a \\le b \\le c$",
+              "warum": "Mit orientierten Integralen gilt die Intervalladditivität für jede Lage von $a$, $b$, $c$. Die Einschränkung ist unnötig, und die Behauptung soll für alle $b, c \\in I$ gelten."
+            }
+          ],
+          "zeile": "$\\int_b^c f(t)\\,dt = \\int_a^c f(t)\\,dt - \\int_a^b f(t)\\,dt = F(c) - F(b)$.",
+          "grund": "Intervalladditivität mit $\\int_u^v = -\\int_v^u$, für jede Lage von $a$, $b$ und $c$ in $I$.",
+          "stuetzt": [
+            "s-additivitaet"
+          ]
         },
         {
-          "md": "$\\cos(x^2)$",
-          "why": "Die Kettenregel fehlt."
+          "frage": "Wie bringst du die vorgegebene Stammfunktion $G$ ins Spiel?",
+          "wahl": [
+            {
+              "md": "Die Differenz $H := F - G$ ableiten",
+              "richtig": true
+            },
+            {
+              "md": "$G := F$ setzen; eine Stammfunktion genügt",
+              "warum": "$G$ ist vorgegeben, nicht wählbar. Die Aussage soll für jede Stammfunktion gelten, etwa auch für $G = F + 5$."
+            },
+            {
+              "md": "Die Mittelwertsätze für $G$ und für das Integral vergleichen",
+              "warum": "Man erhält $G(c) - G(b) = f(\\xi)(c - b)$ und $\\int_b^c f = f(\\eta)(c - b)$ mit zwei verschiedenen Stellen $\\xi$ und $\\eta$; Gleichheit folgt daraus nicht."
+            }
+          ],
+          "zeile": "Setze $H := F - G$. Dann ist $H$ auf $I$ differenzierbar mit $H' = F' - G' = f - f = 0$.",
+          "grund": "$F$ ist nach Teil 1 eine Stammfunktion, $G$ nach Voraussetzung; Differenzregel.",
+          "stuetzt": [
+            "def-stammfunktion",
+            "s-ableitungsregeln"
+          ]
         },
         {
-          "md": "$\\sin(x^2)$"
+          "frage": "Was folgt aus $H' = 0$ auf $I$?",
+          "wahl": [
+            {
+              "md": "$H$ ist konstant: $F = G + k$ mit $k \\in \\R$",
+              "richtig": true
+            },
+            {
+              "md": "$H = 0$, also $F = G$",
+              "warum": "Ableitung $0$ heißt konstant, nicht null: Für $G = F + 5$ ist $H = -5$."
+            },
+            {
+              "md": "$H$ ist monoton, aber nicht unbedingt konstant",
+              "warum": "$H' = 0$ heißt $H' \\ge 0$ und $H' \\le 0$. Nach Korollar 13.16 ist $H$ dann wachsend und fallend, also konstant."
+            }
+          ],
+          "zeile": "Da $I$ ein Intervall ist, ist $H$ konstant: Es gibt $k \\in \\R$ mit $F = G + k$ auf $I$.",
+          "grund": "Korollar 13.16 (Bemerkung 14.20). Hier wird gebraucht, dass $I$ ein Intervall ist: Auf $\\R \\setminus \\{0\\}$ hat die Funktion mit Wert $0$ links und $1$ rechts von $0$ die Ableitung $0$.",
+          "stuetzt": [
+            "s-monotonie-ableitung"
+          ]
         },
         {
-          "md": "$2x \\sin(x^2)$"
+          "frage": "Was wird aus $F(c) - F(b)$, wenn du $F = G + k$ einsetzt?",
+          "wahl": [
+            {
+              "md": "$G(c) - G(b)$; die Konstante hebt sich weg",
+              "richtig": true
+            },
+            {
+              "md": "$G(c) - G(b) + k$",
+              "warum": "$k$ steht in beiden Termen: $(G(c) + k) - (G(b) + k) = G(c) - G(b)$."
+            },
+            {
+              "md": "$G(c) - G(b)$, aber nur im Fall $G(a) = 0$",
+              "warum": "Die Konstante fällt in der Differenz für jedes $k$ heraus. $G(a)$ bestimmt nur, wie groß $k$ ist, nämlich $k = -G(a)$."
+            }
+          ],
+          "zeile": "$\\int_b^c f(t)\\,dt = F(c) - F(b) = \\bigl(G(c) + k\\bigr) - \\bigl(G(b) + k\\bigr) = G(c) - G(b)$.",
+          "grund": "Zeile 1 und $F = G + k$ aus Zeile 3.",
+          "stuetzt": []
         }
       ],
-      "explain": "$G = F(x^2)$ mit $F' = \\cos$, also $G'(x) = \\cos(x^2) \\cdot 2x$.",
-      "label": "Variable Grenze",
-      "id": "vq1"
+      "reinschrift": {
+        "kriterien": [
+          "$\\int_b^c f = F(c) - F(b)$ ist mit der Intervalladditivität begründet, ohne Annahme über die Lage von $a$, $b$, $c$.",
+          "Teil 1 ist benutzt: $F$ ist Stammfunktion, also $(F - G)' = 0$ auf $I$.",
+          "$F - G$ ist konstant, begründet mit Korollar 13.16 auf dem Intervall $I$.",
+          "Die Konstante hebt sich in der Differenz $F(c) - F(b)$ weg."
+        ]
+      }
     },
     {
-      "id": "rechnen",
-      "type": "numeric",
-      "label": "Rechnen",
-      "md": "Berechne $\\displaystyle\\int_1^3 (2x + 1)\\,dx$ mit einer Stammfunktion.",
-      "answer": 10,
-      "tolerance": 1e-06,
-      "placeholder": "Zahl",
-      "hint": "Eine Stammfunktion von $2x + 1$ ist $x^2 + x$.",
-      "explain": "$F(x) = x^2 + x$: $F(3) - F(1) = 12 - 2 = 10$."
+      "id": "ve1",
+      "type": "anim",
+      "md": "**Hauptsatz, erster Teil:** Warum $F(x) = \\int_a^x f(t)\\,dt$ die Ableitung $f$ hat.",
+      "widget": "derivation",
+      "params": {
+        "start": 0,
+        "lines": [
+          {
+            "tex": "\\frac{F(x + h) - F(x)}{h} = \\frac1h \\int_x^{x + h} f",
+            "why": "Der Flächenstreifen über $[x, x + h]$, geteilt durch seine Breite."
+          },
+          {
+            "tex": "= f(\\xi_h),\\ \\ \\xi_h \\text{ zwischen } x \\text{ und } x + h",
+            "why": "Mittelwertsatz der Integralrechnung, $f$ stetig."
+          },
+          {
+            "tex": "h \\to 0 \\Rightarrow \\xi_h \\to x",
+            "why": "$\\xi_h$ sitzt zwischen $x$ und $x + h$."
+          },
+          {
+            "tex": "F'(x) = f(x)",
+            "why": "Stetigkeit von $f$."
+          }
+        ]
+      },
+      "int": [
+        "k"
+      ],
+      "timeline": [
+        {
+          "caption": "Differenz.",
+          "to": {
+            "k": 1
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Mittelwert.",
+          "to": {
+            "k": 2
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Einklemmen.",
+          "to": {
+            "k": 3
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Ergebnis.",
+          "to": {
+            "k": 4
+          },
+          "dur": 900
+        }
+      ],
+      "teil": "beweis"
     },
     {
       "id": "kettenregel",
@@ -547,7 +780,78 @@
           "why": "Das wäre die Ableitung von $\\cos(x^2)$."
         }
       ],
-      "explain": "$G(x) = F(x^2)$ mit $F(u) = \\int_0^u \\cos t\\,dt = \\sin u$. Also $G'(x) = \\cos(x^2) \\cdot 2x$."
+      "explain": "$G(x) = F(x^2)$ mit $F(u) = \\int_0^u \\cos t\\,dt = \\sin u$. Also $G'(x) = \\cos(x^2) \\cdot 2x$.",
+      "teil": "typen",
+      "label": "Integralfunktion ableiten",
+      "hint": "Steht oben eine Funktion $g(x)$, so ist $G = F \\circ g$ mit $F(u) = \\int_0^u f(t)\\,dt$, und die Kettenregel gibt $\\dfrac{d}{dx}\\displaystyle\\int_0^{g(x)} f(t)\\,dt = f(g(x)) \\cdot g'(x)$."
+    },
+    {
+      "type": "choice",
+      "md": "Sei $G(x) = \\displaystyle\\int_0^{\\sin x} e^{t^2}\\,dt$. Was ist $G'(x)$?",
+      "options": [
+        {
+          "md": "$e^{\\sin^2 x}\\cos x$",
+          "correct": true
+        },
+        {
+          "md": "$e^{\\sin^2 x}$",
+          "why": "Die innere Ableitung $\\cos x$ der oberen Grenze fehlt."
+        },
+        {
+          "md": "$e^{x^2}\\cos x$",
+          "why": "In den Integranden gehört die obere Grenze $\\sin x$, nicht $x$."
+        },
+        {
+          "md": "$2\\sin x\\cos x\\,e^{\\sin^2 x}$",
+          "why": "Das ist die Ableitung von $e^{\\sin^2 x}$: Hier wurde der Integrand abgeleitet, statt die Grenze einzusetzen."
+        }
+      ],
+      "explain": "$G = F(\\sin x)$ mit $F(u) = \\int_0^u e^{t^2}\\,dt$ und $F'(u) = e^{u^2}$ (Hauptsatz, Teil 1). Kettenregel: $G'(x) = e^{\\sin^2 x} \\cdot \\cos x$. Eine Stammfunktion von $e^{t^2}$ in geschlossener Form braucht man dafür nicht.",
+      "id": "vq1",
+      "teil": "typen"
+    },
+    {
+      "type": "numeric",
+      "md": "$F(x) = \\int_0^{x^2}(t + 1)\\,dt$. Berechne $F'(2)$.",
+      "answer": 20,
+      "tolerance": 0,
+      "placeholder": "Zahl",
+      "explain": "$F'(x) = (x^2 + 1) \\cdot 2x$, bei $2$: $5 \\cdot 4 = 20$.",
+      "id": "v1",
+      "teil": "typen"
+    },
+    {
+      "type": "numeric",
+      "md": "Bestimme $\\lim_{x \\to 0}\\tfrac1x\\int_0^x e^{t^2}\\,dt$.",
+      "answer": 1,
+      "tolerance": 0,
+      "placeholder": "Zahl",
+      "explain": "Hauptsatz: Das ist der Differenzenquotient von $F$ bei $0$, also $F'(0) = 1$.",
+      "id": "v3",
+      "teil": "typen"
+    },
+    {
+      "id": "rechnen",
+      "type": "numeric",
+      "label": "Integral mit Stammfunktion",
+      "md": "Berechne $\\displaystyle\\int_1^3 (2x + 1)\\,dx$ mit einer Stammfunktion.",
+      "answer": 10,
+      "tolerance": 1e-06,
+      "placeholder": "Zahl",
+      "hint": "Eine Stammfunktion von $2x + 1$ ist $x^2 + x$.",
+      "explain": "$F(x) = x^2 + x$: $F(3) - F(1) = 12 - 2 = 10$.",
+      "teil": "typen"
+    },
+    {
+      "id": "integral",
+      "type": "numeric",
+      "md": "Berechne $\\int_0^2 x^2\\,dx$ mit einer Stammfunktion (drei Nachkommastellen).",
+      "answer": 2.6667,
+      "tolerance": 0.002,
+      "answerText": "2,667",
+      "hint": "$F(x) = \\tfrac{x^3}{3}$ hat die Ableitung $x^2$.",
+      "explain": "$F(2) - F(0) = \\tfrac83 \\approx 2{,}667$. Dieselbe Fläche zeigt das Widget gleich, wenn du die obere Grenze ganz nach rechts auf $b = 2$ schiebst.",
+      "teil": "typen"
     },
     {
       "id": "schritte",
@@ -559,90 +863,344 @@
         "Untere Grenze einsetzen: $F(0) = -1$",
         "Differenz bilden: $F(\\pi) - F(0) = 2$"
       ],
-      "explain": "Die Fläche unter einem Sinusbogen ist genau $2$."
+      "explain": "Die Fläche unter einem Sinusbogen ist genau $2$.",
+      "teil": "typen"
     },
     {
+      "id": "flaeche-eins",
+      "type": "widget",
+      "label": "Einstellen",
+      "md": "**Stelle die obere Grenze $b$ so ein, dass die Fläche unter $x^2$ von $0$ bis $b$ genau $1$ beträgt.**",
+      "widget": "plot",
+      "params": {
+        "x": [
+          -0.1,
+          2.15
+        ],
+        "y": [
+          -0.2,
+          4.4
+        ],
+        "vars": [
+          {
+            "name": "b",
+            "label": "obere Grenze $b$",
+            "min": 0,
+            "max": 2,
+            "step": 0.01,
+            "value": 0.5,
+            "digits": 2
+          }
+        ],
+        "functions": [
+          {
+            "expr": "x^2",
+            "domain": [
+              0,
+              2.05
+            ],
+            "label": "f",
+            "labelAt": 1.85
+          }
+        ],
+        "areas": [
+          {
+            "f": "f",
+            "from": 0,
+            "to": "b",
+            "color": "accent",
+            "opacity": 0.3
+          }
+        ],
+        "readout": "Fläche $\\int_0^b x^2\\,dx = {b^3/3|3}$"
+      },
+      "goal": {
+        "when": "abs(b^3/3 - 1) < 0.02",
+        "hints": [
+          {
+            "when": "b^3/3 < 1",
+            "text": "Erst {b^3/3|3}. Schiebe die Grenze weiter nach rechts."
+          },
+          {
+            "when": "b^3/3 > 1",
+            "text": "Schon {b^3/3|3}, das ist zu viel."
+          }
+        ],
+        "solve": {
+          "b": 1.44
+        }
+      },
+      "explain": "Mit der Stammfunktion $\\tfrac{x^3}{3}$: $\\tfrac{b^3}{3} = 1 \\iff b = \\sqrt[3]{3} \\approx 1{,}442$. Dafür braucht man keine einzige Riemann-Summe.",
+      "teil": "typen"
+    },
+    {
+      "id": "pi1",
       "type": "numeric",
-      "label": "Klausur",
-      "md": "$F(x) = \\int_0^{x^2}(t + 1)\\,dt$. Berechne $F'(2)$.",
-      "answer": 20,
-      "tolerance": 0,
+      "teil": "typen",
+      "label": "Partielle Integration",
+      "md": "Berechne $\\displaystyle\\int_0^1 x\\,e^x\\,dx$.",
+      "answer": 1,
+      "tolerance": 1e-06,
       "placeholder": "Zahl",
-      "explain": "$F'(x) = (x^2 + 1) \\cdot 2x$, bei $2$: $5 \\cdot 4 = 20$.",
-      "id": "v1"
+      "hint": "Wähle $g(x) = x$ (wird beim Ableiten einfacher) und $f'(x) = e^x$.",
+      "explain": "Satz 14.23 mit $f = e^x$, $g = x$: $\\int_0^1 x e^x\\,dx = x e^x\\Big|_0^1 - \\int_0^1 e^x\\,dx = e - (e - 1) = 1$."
+    },
+    {
+      "id": "pi2",
+      "type": "numeric",
+      "teil": "typen",
+      "md": "Berechne $\\displaystyle\\int_0^{\\pi} x \\sin x\\,dx$ (drei Nachkommastellen).",
+      "answer": 3.14159265,
+      "tolerance": 0.001,
+      "answerText": "π ≈ 3,142",
+      "placeholder": "Zahl",
+      "hint": "$g(x) = x$ und $f'(x) = \\sin x$, also $f(x) = -\\cos x$.",
+      "explain": "$\\int_0^\\pi x\\sin x\\,dx = -x\\cos x\\Big|_0^\\pi + \\int_0^\\pi \\cos x\\,dx = \\pi + \\sin x\\Big|_0^\\pi = \\pi$. Wählt man umgekehrt $g = \\sin x$, wird das neue Integral $\\int \\tfrac{x^2}{2}\\cos x\\,dx$ schwerer statt leichter."
+    },
+    {
+      "id": "sub1",
+      "type": "numeric",
+      "teil": "typen",
+      "label": "Substitution",
+      "md": "Berechne $\\displaystyle\\int_0^1 x\\,e^{x^2}\\,dx$ (drei Nachkommastellen).",
+      "answer": 0.8591409,
+      "tolerance": 0.001,
+      "answerText": "(e − 1)/2 ≈ 0,859",
+      "placeholder": "Zahl",
+      "hint": "$\\varphi(t) = t^2$ hat die Ableitung $2t$; der Faktor $x$ vor $e^{x^2}$ ist bis auf $\\tfrac12$ genau $\\varphi'$.",
+      "explain": "Satz 14.25 mit $\\varphi(t) = t^2$ und $f = \\exp$: $\\int_0^1 t\\,e^{t^2}\\,dt = \\tfrac12 \\int_0^1 e^{\\varphi(t)}\\varphi'(t)\\,dt = \\tfrac12 \\int_{0}^{1} e^x\\,dx = \\tfrac{e - 1}{2} \\approx 0{,}859$. Die Grenzen $\\varphi(0) = 0$ und $\\varphi(1) = 1$ ändern sich hier zufällig nicht."
+    },
+    {
+      "id": "sub2",
+      "type": "numeric",
+      "teil": "typen",
+      "md": "Berechne $\\displaystyle\\int_0^1 \\sqrt{1 - x^2}\\,dx$ (drei Nachkommastellen).",
+      "answer": 0.7853982,
+      "tolerance": 0.001,
+      "answerText": "π/4 ≈ 0,785",
+      "placeholder": "Zahl",
+      "hint": "Setze $x = \\sin t$ für $t \\in [0, \\tfrac{\\pi}{2}]$; dann ist $dx = \\cos t\\,dt$ und $\\sqrt{1 - \\sin^2 t} = \\cos t$.",
+      "explain": "Mit $x = \\sin t$ werden die Grenzen $0$ und $\\tfrac{\\pi}{2}$: $\\int_0^{\\pi/2} \\cos^2 t\\,dt = \\tfrac12 \\int_0^{\\pi/2} (1 + \\cos 2t)\\,dt = \\tfrac{\\pi}{4} + \\tfrac14 \\sin 2t\\Big|_0^{\\pi/2} = \\tfrac{\\pi}{4}$. Das ist ein Viertel der Fläche des Einheitskreises."
+    },
+    {
+      "id": "ana1-t-integralfunktion-lipschitz",
+      "type": "gang",
+      "teil": "typen",
+      "label": "Integralfunktion abschätzen",
+      "titel": "Integralfunktion ist Lipschitz-stetig",
+      "md": "Ist $f$ auf $[a, b]$ nur integrierbar, nicht stetig, so hilft der Hauptsatz nicht. Zeige: Die Integralfunktion ist trotzdem Lipschitz-stetig (Bemerkung und Beispiel 14.22, Teil 4).",
+      "haben": [
+        "$f\\colon [a, b] \\to \\R$ Riemann-integrierbar",
+        "$c \\in [a, b]$ und $F(x) = \\int_c^x f(t)\\,dt$ für $x \\in [a, b]$"
+      ],
+      "wollen": {
+        "md": "$F$ ist Lipschitz-stetig auf $[a, b]$",
+        "entpackt": "$\\exists L > 0\\ \\forall x, y \\in [a, b]:\\ |F(x) - F(y)| \\le L\\,|x - y|$"
+      },
+      "zuege": [
+        {
+          "frage": "Woher nimmst du eine Kandidatin für die Konstante?",
+          "wahl": [
+            {
+              "md": "$M := \\sup_{t \\in [a, b]} |f(t)|$, endlich",
+              "richtig": true
+            },
+            {
+              "md": "$M := \\max_{t \\in [a, b]} |f(t)|$",
+              "warum": "Ein Maximum gibt es nur bei stetigem $f$ sicher. Für $f(x) = x$ auf $[0, 1)$ und $f(1) = 0$ ist $\\sup |f| = 1$, aber kein Wert ist $1$."
+            },
+            {
+              "md": "$M := \\int_a^b |f(t)|\\,dt$",
+              "warum": "Das ist eine Fläche, keine Höhe. Für $f \\equiv 2$ auf $[0, \\tfrac12]$ und $c = 0$ ist $M = 1$, aber $|F(\\tfrac12) - F(0)| = 1 > 1 \\cdot \\tfrac12$."
+            }
+          ],
+          "zeile": "$f$ ist als Riemann-integrierbare Funktion beschränkt; setze $M := \\sup_{t \\in [a, b]} |f(t)| < \\infty$.",
+          "grund": "Ober- und Untersummen und damit das Riemann-Integral sind nur für beschränkte Funktionen erklärt.",
+          "stuetzt": [
+            "def-riemann-integral"
+          ]
+        },
+        {
+          "frage": "Welche Punkte musst du miteinander vergleichen?",
+          "wahl": [
+            {
+              "md": "Beliebige $x, y \\in [a, b]$, ohne Einschränkung $y < x$",
+              "richtig": true
+            },
+            {
+              "md": "Nur $x$ und $c$: Es reicht $|F(x)| \\le M\\,|x - c|$",
+              "warum": "Lipschitz verlangt die Ungleichung für jedes Paar. Aus der Schranke gegen $c$ folgt nur $|F(x) - F(y)| \\le M(|x - c| + |y - c|)$, und das ist nicht klein, wenn $x$ und $y$ nahe beieinander, aber weit von $c$ liegen."
+            },
+            {
+              "md": "Nur $x, y$ mit $|x - y| < \\delta$ für ein passendes $\\delta$",
+              "warum": "Das ist die Form der gleichmäßigen Stetigkeit. Lipschitz-Stetigkeit kommt ohne $\\delta$ aus: eine Ungleichung für alle Paare zugleich."
+            }
+          ],
+          "zeile": "Seien $x, y \\in [a, b]$. Für $x = y$ ist nichts zu zeigen; sonst seien die Namen so gewählt, dass $y < x$.",
+          "grund": "Die Ungleichung ist symmetrisch in $x$ und $y$.",
+          "stuetzt": [
+            "def-lipschitz"
+          ]
+        },
+        {
+          "frage": "Wie schreibst du $F(x) - F(y)$?",
+          "wahl": [
+            {
+              "md": "$\\int_y^x f(t)\\,dt$",
+              "richtig": true
+            },
+            {
+              "md": "$\\int_c^{x - y} f(t)\\,dt$",
+              "warum": "Grenzen subtrahiert man nicht. Für $f(t) = t$, $c = 0$, $y = 1$ und $x = 2$ ist $F(2) - F(1) = \\tfrac32$, aber $\\int_0^1 t\\,dt = \\tfrac12$."
+            },
+            {
+              "md": "$f(\\xi)\\,(x - y)$ mit $\\xi \\in [y, x]$",
+              "warum": "Der Mittelwertsatz der Integralrechnung braucht stetiges $f$. Für $f = \\operatorname{sgn}$, $y = -1$ und $x = \\tfrac12$ ist $\\int_y^x f = -\\tfrac12$, aber $f(\\xi) \\cdot \\tfrac32$ ist $-\\tfrac32$, $0$ oder $\\tfrac32$."
+            }
+          ],
+          "zeile": "Es gilt $F(x) - F(y) = \\int_c^x f(t)\\,dt - \\int_c^y f(t)\\,dt = \\int_y^x f(t)\\,dt$.",
+          "grund": "Intervalladditivität mit orientierten Integralen, gleich wie $c$ zu $x$ und $y$ liegt; $f$ ist auf dem Teilintervall $[y, x]$ integrierbar.",
+          "stuetzt": [
+            "s-additivitaet"
+          ]
+        },
+        {
+          "frage": "Wie schätzt du $\\left|\\int_y^x f(t)\\,dt\\right|$ ab?",
+          "wahl": [
+            {
+              "md": "$\\le \\sup_{[y, x]} |f| \\cdot (x - y) \\le M\\,(x - y)$",
+              "richtig": true
+            },
+            {
+              "md": "$\\le M$, die größte Höhe von $|f|$",
+              "warum": "Die Länge des Intervalls fehlt. Für $f \\equiv 2$ auf $[0, 4]$, $y = 0$, $x = 4$ ist $\\int_0^4 f = 8 > 2 = M$."
+            },
+            {
+              "md": "$= \\int_y^x |f(t)|\\,dt \\le M\\,(x - y)$",
+              "warum": "Die Gleichheit ist falsch, sobald $f$ das Vorzeichen wechselt: Für $f = \\operatorname{sgn}$ ist $\\int_{-1}^1 f = 0$, aber $\\int_{-1}^1 |f| = 2$."
+            }
+          ],
+          "zeile": "$|F(x) - F(y)| = \\left|\\int_y^x f(t)\\,dt\\right| \\le \\sup_{t \\in [y, x]} |f(t)| \\cdot (x - y) \\le M\\,(x - y)$.",
+          "grund": "Standardabschätzung (Korollar 14.15) auf dem Intervall $[y, x]$; das Supremum über $[y, x]$ ist höchstens das über $[a, b]$.",
+          "stuetzt": [
+            "s-standardabschaetzung"
+          ]
+        },
+        {
+          "frage": "Welche Lipschitz-Konstante liefert die Rechnung?",
+          "wahl": [
+            {
+              "md": "Jedes $L > 0$ mit $L \\ge M$, etwa $L = M + 1$",
+              "richtig": true
+            },
+            {
+              "md": "Genau $L = M$, auch im Fall $M = 0$",
+              "warum": "Die Definition verlangt $L > 0$. Für $f = 0$ ist $M = 0$; dann taugt jedes positive $L$, aber nicht $L = 0$."
+            },
+            {
+              "md": "$L = \\tfrac{M}{b - a}$, bezogen auf die Länge",
+              "warum": "Für $f \\equiv 2$ auf $[0, 4]$ und $c = 0$ ist $F(x) = 2x$ und $L = \\tfrac12$, aber $|F(1) - F(0)| = 2 > \\tfrac12 \\cdot 1$."
+            }
+          ],
+          "zeile": "Mit $L := M + 1 > 0$ gilt $|F(x) - F(y)| \\le L\\,|x - y|$ für alle $x, y \\in [a, b]$; $F$ ist Lipschitz-stetig.",
+          "grund": "Wegen $M \\le L$ wird die Ungleichung aus Zeile 4 nur schwächer; $L > 0$ verlangt Definition 12.9.",
+          "stuetzt": [
+            "def-lipschitz"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$M = \\sup |f| < \\infty$ ist mit der Beschränktheit integrierbarer Funktionen begründet.",
+          "$x, y$ sind beliebig, ohne Einschränkung $y < x$.",
+          "$F(x) - F(y) = \\int_y^x f$ steht mit der Intervalladditivität da.",
+          "Die entscheidende Abschätzung $\\left|\\int_y^x f\\right| \\le M\\,(x - y)$ ist mit der Standardabschätzung begründet.",
+          "Eine Konstante $L > 0$ ist angegeben."
+        ]
+      }
+    },
+    {
+      "type": "truefalse",
+      "md": "Sei $f\\colon [0, 2] \\to \\R$ Riemann-integrierbar mit $|f(t)| \\le 3$ für alle $t$, und $F(x) = \\int_0^x f(t)\\,dt$. Dann gilt $|F(1{,}5) - F(0{,}5)| \\le 3$.",
+      "answer": true,
+      "explain": "$|F(1{,}5) - F(0{,}5)| = \\left|\\int_{0{,}5}^{1{,}5} f(t)\\,dt\\right| \\le 3 \\cdot 1 = 3$, genau die Abschätzung aus dem geführten Beweis. Mehr als Lipschitz-Stetigkeit gibt es ohne Stetigkeit von $f$ nicht: Für $f = \\operatorname{sgn}$ auf $[-1, 1]$ und $c = -1$ ist $F(x) = |x| - 1$, in $0$ nicht differenzierbar.",
+      "id": "v4",
+      "teil": "typen"
     },
     {
       "type": "truefalse",
       "md": "Jede Riemann-integrierbare Funktion hat eine Stammfunktion.",
       "answer": false,
-      "explain": "$\\operatorname{sgn}$ auf $[-1, 1]$: integrierbar, aber keine Ableitung (Darboux).",
-      "label": "Verständnis",
-      "id": "v2"
-    },
-    {
-      "type": "numeric",
-      "label": "Klausur",
-      "md": "Bestimme $\\lim_{x \\to 0}\\tfrac1x\\int_0^x e^{t^2}\\,dt$.",
-      "answer": 1,
-      "tolerance": 0,
-      "placeholder": "Zahl",
-      "explain": "Hauptsatz: Das ist der Differenzenquotient von $F$ bei $0$, also $F'(0) = 1$.",
-      "id": "v3"
-    },
-    {
-      "type": "truefalse",
-      "md": "$F(x) = \\int_a^x f(t)\\,dt$ ist für integrierbares $f$ Lipschitz-stetig.",
-      "answer": true,
-      "explain": "$|F(x) - F(y)| \\le \\sup|f| \\cdot |x - y|$.",
-      "label": "Extrem",
-      "id": "v4"
+      "explain": "$\\operatorname{sgn}$ ist auf $[-1, 1]$ integrierbar (nur eine Sprungstelle), hat dort aber keine Stammfunktion: Jede Kandidatin wäre $|x| + k$ und damit in $0$ nicht differenzierbar (Nichtbeispiel in der Definition).",
+      "label": "Aussage prüfen",
+      "id": "v2",
+      "teil": "typen"
     },
     {
       "id": "neu1",
       "type": "gen",
       "gen": "ana-hauptsatz",
       "level": 1,
-      "label": "Integralfunktion"
+      "label": "Integralfunktion",
+      "teil": "typen"
     },
     {
       "id": "neu2",
       "type": "gen",
       "gen": "ana-hauptsatz",
       "level": 2,
-      "label": "Stammfunktion"
+      "label": "Stammfunktion",
+      "teil": "typen"
     },
     {
       "id": "neu3",
       "type": "gen",
       "gen": "ana-hauptsatz",
       "level": 3,
-      "label": "Variable Grenzen"
+      "label": "Variable Grenzen",
+      "teil": "typen"
     },
     {
       "id": "neu4",
       "type": "gen",
       "gen": "ana-hauptsatz",
-      "level": 4
+      "level": 4,
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-hauptsatz",
       "level": 4,
-      "id": "x41"
+      "id": "x41",
+      "teil": "typen"
+    },
+    {
+      "type": "gen",
+      "gen": "ana-integral",
+      "level": 1,
+      "id": "g1",
+      "teil": "typen"
+    },
+    {
+      "type": "gen",
+      "gen": "ana-integral",
+      "level": 3,
+      "id": "g3",
+      "teil": "typen"
     },
     {
       "id": "summary",
       "type": "summary",
       "md": "Das Wichtigste:",
       "points": [
-        "Die Integralfunktion $F(x) = \\int_a^x f(t)\\,dt$ einer stetigen Funktion hat die Ableitung $f$.",
-        "Mit jeder Stammfunktion $F$ gilt $\\int_a^b f = F(b) - F(a)$, Integrieren wird Rückwärtsableiten.",
-        "Stammfunktionen sind bis auf eine Konstante eindeutig.",
-        "Bei variablen Grenzen die Kettenregel nicht vergessen: $f(g(x)) \\cdot g'(x)$.",
-        "Obere Grenze $g(x)$: Kettenregel, $F'(x) = f(g(x))g'(x)$.",
-        "Integrierbar heißt nicht: Stammfunktion vorhanden.",
-        "$\\tfrac{d}{dx} \\int_a^x f(t)\\,dt = f(x)$; bei variabler Grenze $u(x)$ kommt $u'(x)$ dazu."
-      ]
+        "Für stetiges $f$ hat $F(x) = \\int_a^x f(t)\\,dt$ die Ableitung $f$; der Beweis läuft über den Mittelwertsatz der Integralrechnung.",
+        "Jede Stammfunktion $G$ liefert das Integral: $\\int_b^c f = G(c) - G(b)$.",
+        "Auf einem Intervall sind Stammfunktionen bis auf eine additive Konstante eindeutig.",
+        "Steht oben eine Funktion $g(x)$, so ist die Ableitung $f(g(x))\\,g'(x)$.",
+        "Partielle Integration ist die Produktregel rückwärts, Substitution die Kettenregel rückwärts.",
+        "Integrierbar heißt nicht, eine Stammfunktion zu haben; die Integralfunktion ist aber stets Lipschitz-stetig."
+      ],
+      "teil": "typen"
     }
   ]
 }

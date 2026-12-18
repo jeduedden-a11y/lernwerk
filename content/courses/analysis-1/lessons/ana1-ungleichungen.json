@@ -1,0 +1,1023 @@
+{
+  "id": "ana1-ungleichungen",
+  "title": "Ungleichungen per Induktion",
+  "subtitle": "Bernoulli und die Monotonie der Potenzen",
+  "source": "Skript Jarohs, Kapitel 3 (Satz 3.22, Satz 3.24); Übungsblatt 2, Aufgabe 3.2",
+  "vault": [],
+  "teile": {
+    "film": "Kurve über der Tangente",
+    "begriff": "Abschätzen heißt die Richtung halten",
+    "satz": "Bernoulli und Monotonie der Potenzen",
+    "beweis": "Induktion mit positivem Faktor",
+    "typen": "Startwert prüfen, Bernoulli einsetzen",
+    "blatt": {
+      "titel": "Übungsblatt 2",
+      "md": "Aufgabe 3.2: Die Summe der $\\tfrac{1}{\\sqrt k}$ liegt zwischen $\\sqrt n$ und $2\\sqrt n + 1$."
+    }
+  },
+  "steps": [
+    {
+      "id": "film",
+      "type": "anim",
+      "md": "Die weinrote Kurve ist $(1 + x)^n$, die orange Gerade $1 + nx$. Beobachte, was passiert, wenn $n$ wächst.",
+      "widget": "plot",
+      "params": {
+        "x": [
+          -1.2,
+          1.6
+        ],
+        "y": [
+          -1,
+          6
+        ],
+        "vars": [
+          {
+            "name": "n",
+            "min": 1,
+            "max": 8,
+            "step": 1,
+            "value": 1,
+            "hidden": true
+          }
+        ],
+        "functions": [
+          {
+            "expr": "(1 + x)^n",
+            "domain": [
+              -1,
+              1.6
+            ],
+            "label": "(1 + x)ⁿ",
+            "labelAt": 0.55
+          },
+          {
+            "expr": "1 + n*x",
+            "color": "orange",
+            "label": "1 + nx",
+            "labelAt": 1.2
+          }
+        ],
+        "areas": [
+          {
+            "f": "f",
+            "base": "f2",
+            "from": -1,
+            "to": 1.6,
+            "color": "accent",
+            "opacity": 0.16
+          }
+        ],
+        "points": [
+          {
+            "x": 0,
+            "y": 1,
+            "label": "(0 | 1)"
+          }
+        ],
+        "readout": "$n = {n|0}$"
+      },
+      "int": [
+        "n"
+      ],
+      "timeline": [
+        {
+          "caption": "Für $n = 1$ fallen Kurve und Gerade zusammen: $(1 + x)^1 = 1 + 1 \\cdot x$. Hier gibt es nur Gleichheit."
+        },
+        {
+          "caption": "$n = 2$: $(1 + x)^2 = 1 + 2x + x^2$, also die Gerade plus $x^2$. Für $x \\ne 0$ ist $x^2 > 0$, die Kurve liegt echt darüber. Nur bei $x = 0$ berühren sie sich.",
+          "to": {
+            "n": 2
+          },
+          "dur": 600,
+          "hold": 6000
+        },
+        {
+          "caption": "Auch für $n = 3$ bis $5$ ist $1 + nx$ die **Tangente** der Kurve im Punkt $(0 \\mid 1)$. Rechts und links davon liegt die Kurve über ihr, solange $x > -1$.",
+          "to": {
+            "n": 5
+          },
+          "dur": 1600,
+          "hold": 6000
+        },
+        {
+          "caption": "Das ist die **Bernoullische Ungleichung** (Satz 3.22): $(1 + x)^n > 1 + nx$ für $x > -1$, $x \\ne 0$ und $n \\ge 2$. Sie ist grob, zeigt aber zum Beispiel, dass $q^n$ für $q > 1$ über jede Schranke wächst.",
+          "to": {
+            "n": 8
+          },
+          "dur": 1200
+        }
+      ],
+      "teil": "film"
+    },
+    {
+      "id": "intuition",
+      "type": "text",
+      "teil": "begriff",
+      "md": "Ungleichungen per Induktion laufen fast immer gleich: Die Induktionsvoraussetzung ist selbst eine Ungleichung, und man **multipliziert** sie mit einem Faktor, um zur Aussage für $n + 1$ zu kommen. Die Richtung des Zeichens bleibt dabei nur erhalten, wenn der Faktor **positiv** ist. Bei Bernoulli ist dieser Faktor $1 + x$, und genau deshalb steht im Satz $x > -1$."
+    },
+    {
+      "id": "definition",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Ungleichungen und Multiplikation (Lemma 2.7)\n> Für $a, b, c \\in \\R$ mit $a < b$ gilt:\n> - Ist $c > 0$, so ist $ac < bc$: Die Richtung bleibt.\n> - Ist $c < 0$, so ist $ac > bc$: Die Richtung kehrt sich um.\n>\n> $a < b$ heißt **echte** (strikte) Ungleichung, $a \\le b$ **schwache**. Mit $c \\ge 0$ bleibt $a \\le b$ erhalten, aus $a < b$ wird bei $c = 0$ aber Gleichheit.\n\n> [!beispiel] Beispiel\n> Aus $2 < 3$ wird mit $c = 5$ die Ungleichung $10 < 15$.\n\n> [!beispiel] Nichtbeispiel\n> Mit $c = -1$ wird aus $2 < 3$ nicht $-2 < -3$, sondern $-2 > -3$. Wer im Induktionsschritt mit einem Faktor multipliziert, dessen Vorzeichen er nicht kennt, verliert die Richtung."
+    },
+    {
+      "id": "gleichheit",
+      "type": "multi",
+      "teil": "begriff",
+      "md": "Für welche Paare $(x, n)$ mit $x > -1$ und $n \\in \\N$ gilt **Gleichheit** $(1 + x)^n = 1 + nx$?",
+      "options": [
+        {
+          "md": "$x = 0$, $n = 5$",
+          "correct": true,
+          "why": "$(1 + 0)^5 = 1 = 1 + 5 \\cdot 0$."
+        },
+        {
+          "md": "$x = 0{,}7$, $n = 1$",
+          "correct": true,
+          "why": "Für $n = 1$ steht auf beiden Seiten $1{,}7$."
+        },
+        {
+          "md": "$x = -0{,}5$, $n = 2$",
+          "why": "$0{,}5^2 = 0{,}25 > 0 = 1 - 2 \\cdot 0{,}5$."
+        },
+        {
+          "md": "$x = 1$, $n = 3$",
+          "why": "$2^3 = 8 > 4 = 1 + 3 \\cdot 1$."
+        },
+        {
+          "md": "$x = -0{,}9$, $n = 3$",
+          "why": "$0{,}1^3 = 0{,}001 > -1{,}7 = 1 - 3 \\cdot 0{,}9$."
+        }
+      ],
+      "explain": "Gleichheit gibt es nur bei $x = 0$ oder $n = 1$. In allen anderen Fällen mit $x > -1$ ist die Ungleichung echt; deshalb verlangt Satz 3.22 $x \\ne 0$ und $n \\ge 2$."
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 3.22 (Bernoullische Ungleichung)\n> Für $x > -1$ mit $x \\ne 0$ und für $n \\in \\N$ mit $n \\ge 2$ gilt $(1 + x)^n > 1 + nx$.\n>\n> - $x > -1$ ist nötig: Für $x = -4$ und $n = 3$ ist $(1 + x)^3 = -27 < -11 = 1 + 3x$.\n> - $x \\ne 0$ und $n \\ge 2$ sind nötig, weil sonst Gleichheit gilt: $x = 0$ gibt $1 = 1$, $n = 1$ gibt $1 + x = 1 + x$.\n\n> [!satz] Satz 3.24 (Potenzen und Ordnung)\n> Seien $a, b \\in \\R$ und $m, n \\in \\N$.\n> 1. Sind $a, b > 0$, so gilt $a < b \\iff a^n < b^n$.\n> 2. Ist $a > 1$ und $m > n$, so ist $a^m > a^n > 1$.\n> 3. Ist $0 < a < 1$ und $m > n$, so ist $0 < a^m < a^n < 1$.\n>\n> - Ohne Positivität ist Teil 1 falsch: $-2 < 1$, aber $(-2)^2 = 4 > 1$.\n> - Teile 2 und 3 sind im Skript Übung. Idee: $a^m = a^n \\cdot a^{m-n}$ (Satz 3.23), und Teil 1 mit $b = 1$ gibt $a^{m-n} > 1$ für $a > 1$ und $a^{m-n} < 1$ für $a < 1$."
+    },
+    {
+      "id": "potenz-vergleich",
+      "type": "truefalse",
+      "teil": "satz",
+      "md": "Für alle $a > 0$ und alle $m, n \\in \\N$ mit $m > n$ gilt $a^m > a^n$.",
+      "answer": false,
+      "whyNot": "Für $a = \\tfrac12$, $m = 3$, $n = 2$ ist $a^3 = \\tfrac18 < \\tfrac14 = a^2$, und für $a = 1$ gilt Gleichheit. Richtig ist die Aussage für $a > 1$ (Satz 3.24, Teil 2); für $0 < a < 1$ fallen die Potenzen (Teil 3).",
+      "explain": "Ob höhere Potenzen größer werden, hängt davon ab, ob $a$ über oder unter $1$ liegt: $a^m = a^n \\cdot a^{m-n}$, und der Faktor $a^{m-n}$ ist größer als $1$ nur für $a > 1$."
+    },
+    {
+      "id": "ana1-s-bernoulli",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-bernoulli",
+      "titel": "Bernoullische Ungleichung",
+      "md": "Satz 3.22: Für $x > -1$, $x \\ne 0$ und $n \\ge 2$ gilt $(1 + x)^n > 1 + nx$. Beweise das per Induktion.",
+      "haben": [
+        "$x \\in \\R$ mit $x > -1$",
+        "$x \\ne 0$"
+      ],
+      "wollen": {
+        "md": "$(1 + x)^n > 1 + nx$ für alle $n \\in \\N$ mit $n \\ge 2$"
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "x": [
+            -1.2,
+            1.6
+          ],
+          "y": [
+            -1,
+            6
+          ],
+          "vars": [
+            {
+              "name": "n",
+              "min": 1,
+              "max": 8,
+              "step": 1,
+              "value": 2,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "expr": "(1 + x)^n",
+              "domain": [
+                -1,
+                1.6
+              ],
+              "label": "(1 + x)ⁿ",
+              "labelAt": 0.55
+            },
+            {
+              "expr": "1 + n*x",
+              "color": "orange",
+              "label": "1 + nx",
+              "labelAt": 1.2
+            }
+          ],
+          "areas": [
+            {
+              "f": "f",
+              "base": "f2",
+              "from": -1,
+              "to": 1.6,
+              "color": "accent",
+              "opacity": 0.16
+            }
+          ],
+          "points": [
+            {
+              "x": 0,
+              "y": 1,
+              "label": "(0 | 1)"
+            }
+          ],
+          "readout": "$n = {n|0}$"
+        },
+        "caption": "Weinrot die Kurve $(1 + x)^n$, orange die Gerade $1 + nx$, hier für $n = 2$."
+      },
+      "zuege": [
+        {
+          "frage": "Bei welchem $n$ beginnt die Induktion?",
+          "wahl": [
+            {
+              "md": "Bei $n_0 = 2$, mit der Induktion ab einem Startwert",
+              "richtig": true
+            },
+            {
+              "md": "Bei $n = 1$, wie bei jeder Induktion über $\\N$",
+              "warum": "Für $n = 1$ steht links und rechts $1 + x$: Gleichheit, kein $>$. Die echte Ungleichung ist für $n = 1$ falsch, also kann dort kein Anfang stehen."
+            },
+            {
+              "md": "Bei $n = 0$, dem kleinsten Exponenten",
+              "warum": "Für $n = 0$ hieße die Aussage $1 > 1$, und das ist falsch. Der Satz behauptet für $n < 2$ ohnehin nichts."
+            }
+          ],
+          "zeile": "Wir zeigen $A(n)\\colon (1 + x)^n > 1 + nx$ für alle $n \\ge 2$ durch Induktion ab $n_0 = 2$.",
+          "grund": "Für $n = 1$ gilt Gleichheit; Satz 3.20 erlaubt einen Anfang bei jedem Startwert $n_0$.",
+          "stuetzt": [
+            "s-induktion-n0"
+          ]
+        },
+        {
+          "frage": "Warum gilt der Anfang $(1 + x)^2 > 1 + 2x$?",
+          "wahl": [
+            {
+              "md": "$(1 + x)^2 = 1 + 2x + x^2$, und $x^2 > 0$ wegen $x \\ne 0$",
+              "richtig": true
+            },
+            {
+              "md": "$(1 + x)^2 = 1 + 2x + x^2$, und $x^2 > 0$ wegen $x > -1$",
+              "warum": "$x > -1$ erzwingt $x^2 > 0$ nicht: $x = 0$ erfüllt $x > -1$, und dann ist $x^2 = 0$ und es gilt Gleichheit. Entscheidend ist $x \\ne 0$."
+            },
+            {
+              "md": "$(1 + x)^2 = 1 + x^2$, und $x^2 \\ge 2x$ für $x \\ne 0$",
+              "warum": "Der Mischterm fehlt: $(1 + x)^2 = 1 + 2x + x^2$. Außerdem ist $x^2 \\ge 2x$ für $x = 1$ falsch, denn $1 < 2$."
+            }
+          ],
+          "zeile": "Anfang $n = 2$: $(1 + x)^2 = 1 + 2x + x^2 > 1 + 2x$, da $x \\ne 0$ und damit $x^2 > 0$.",
+          "grund": "Binomische Formel; das Quadrat einer Zahl ungleich $0$ ist positiv.",
+          "szene": {
+            "set": {
+              "n": 2
+            },
+            "caption": "$n = 2$: Die Kurve liegt um $x^2$ über der Geraden."
+          },
+          "stuetzt": [
+            "ax-koerper",
+            "def-potenz"
+          ]
+        },
+        {
+          "frage": "Wie wird aus $(1 + x)^n$ die Potenz $(1 + x)^{n+1}$, damit die Induktionsvoraussetzung greift?",
+          "wahl": [
+            {
+              "md": "Als $(1 + x)^n (1 + x)$ schreiben, die IV mal $1 + x$",
+              "richtig": true
+            },
+            {
+              "md": "Auf beiden Seiten der IV $x$ addieren, um $n + 1$ zu erreichen",
+              "warum": "Das ergibt $(1 + x)^n + x > 1 + (n + 1)x$. Links steht aber nicht $(1 + x)^{n+1}$; der Exponent wächst nur durch einen weiteren Faktor $1 + x$."
+            },
+            {
+              "md": "Die IV quadrieren und so zu $(1 + x)^{2n}$ übergehen",
+              "warum": "Quadrieren verdoppelt den Exponenten, statt ihn um $1$ zu erhöhen. Und es erhält $>$ nur für nichtnegative Seiten, $1 + nx$ ist für $x < -\\tfrac1n$ negativ."
+            }
+          ],
+          "zeile": "Schritt: Sei $n \\ge 2$ mit $(1 + x)^n > 1 + nx$. Es ist $(1 + x)^{n+1} = (1 + x)^n (1 + x)$.",
+          "grund": "Definition der Potenz; so steht der Ausdruck der IV als Faktor da.",
+          "szene": {
+            "set": {
+              "n": 3
+            },
+            "caption": "Von $n$ zu $n + 1$: ein Faktor $1 + x$ mehr."
+          },
+          "stuetzt": [
+            "def-potenz"
+          ]
+        },
+        {
+          "frage": "Bleibt das Zeichen $>$ erhalten, wenn du die IV mit $1 + x$ multiplizierst?",
+          "wahl": [
+            {
+              "md": "Ja: Aus $x > -1$ folgt $1 + x > 0$",
+              "richtig": true
+            },
+            {
+              "md": "Ja: Multiplizieren erhält eine Ungleichung immer",
+              "warum": "Nur mit positivem Faktor. Ohne $x > -1$ bricht der Satz: Für $x = -4$ und $n = 3$ ist $(1 + x)^3 = -27 < -11 = 1 + 3x$."
+            },
+            {
+              "md": "Nur für $x > 0$; der Fall $-1 < x < 0$ braucht ein eigenes Argument",
+              "warum": "Für $-1 < x < 0$ ist $1 + x$ ebenfalls positiv. Positiv sein muss der Faktor $1 + x$, nicht $x$; eine Fallunterscheidung ist unnötig."
+            }
+          ],
+          "zeile": "Da $1 + x > 0$, folgt aus der IV $(1 + x)^n (1 + x) > (1 + nx)(1 + x)$.",
+          "grund": "Lemma 2.7: Eine echte Ungleichung bleibt bei Multiplikation mit einer positiven Zahl erhalten. Hier wird $x > -1$ benutzt.",
+          "stuetzt": [
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Wie kommst du von $(1 + nx)(1 + x)$ zu $1 + (n + 1)x$?",
+          "wahl": [
+            {
+              "md": "Ausmultiplizieren zu $1 + (n + 1)x + nx^2$, dann $nx^2 > 0$",
+              "richtig": true
+            },
+            {
+              "md": "$(1 + nx)(1 + x) = 1 + (n + 1)x$, also ist man fertig",
+              "warum": "Der Summand $nx^2$ fehlt: $(1 + nx)(1 + x) = 1 + x + nx + nx^2$. Ihn muss man abschätzen, nicht übersehen."
+            },
+            {
+              "md": "Ausmultiplizieren, dann $nx^2 > 0$ nur im Fall $x > 0$",
+              "warum": "$x^2 > 0$ gilt für jedes $x \\ne 0$, auch für negative $x$. Das Vorzeichen von $x$ spielt hier keine Rolle."
+            }
+          ],
+          "zeile": "$(1 + nx)(1 + x) = 1 + (n + 1)x + nx^2 > 1 + (n + 1)x$, da $n > 0$ und $x^2 > 0$. Zusammen $(1 + x)^{n+1} > 1 + (n + 1)x$, das ist $A(n + 1)$; nach Satz 3.20 gilt $A(n)$ für alle $n \\ge 2$.",
+          "grund": "Distributivgesetz, $nx^2 > 0$ als Produkt positiver Zahlen, dann Transitivität von $>$.",
+          "szene": {
+            "set": {
+              "n": 6
+            },
+            "caption": "Für jedes $n \\ge 2$ liegt die Kurve über der Tangente; nur bei $x = 0$ berühren sie sich."
+          },
+          "stuetzt": [
+            "ax-koerper",
+            "s-induktion-n0"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Der Anfang steht bei $n_0 = 2$, mit $x^2 > 0$ aus $x \\ne 0$.",
+          "Die IV wird mit $1 + x$ multipliziert, und $1 + x > 0$ ist mit $x > -1$ begründet.",
+          "$(1 + nx)(1 + x) = 1 + (n + 1)x + nx^2$ ist ausmultipliziert, und $nx^2 > 0$ ist benutzt.",
+          "Die Kette endet mit $(1 + x)^{n+1} > 1 + (n + 1)x$, und der Schluss nennt die Induktion ab $n_0 = 2$."
+        ]
+      }
+    },
+    {
+      "id": "ana1-s-potenzmonotonie",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-potenzmonotonie",
+      "titel": "Potenzen erhalten die Ordnung",
+      "md": "Satz 3.24, Teil 1: Für $a, b > 0$ und $n \\in \\N$ gilt $a < b \\iff a^n < b^n$.",
+      "haben": [
+        "$a, b \\in \\R$ mit $a > 0$ und $b > 0$"
+      ],
+      "wollen": {
+        "md": "$a < b \\iff a^n < b^n$ für alle $n \\in \\N$"
+      },
+      "zuege": [
+        {
+          "frage": "Wie zeigst du »$\\Rightarrow$«, also $a^n < b^n$ für alle $n$ aus $a < b$?",
+          "wahl": [
+            {
+              "md": "Induktion nach $n$ bei festem $a < b$, Anfang $n = 1$",
+              "richtig": true
+            },
+            {
+              "md": "Induktion nach $n$ bei festem $a < b$, Anfang $n = 0$",
+              "warum": "Für $n = 0$ ist $a^0 = b^0 = 1$, und $a^0 < b^0$ ist falsch. Ein Induktionsanfang muss eine wahre Aussage sein; der Satz spricht über $n \\in \\N$."
+            },
+            {
+              "md": "$a \\cdot a < b \\cdot b$ direkt, das genügt für alle $n$",
+              "warum": "Das ist nur der Fall $n = 2$. Für beliebiges $n$ muss man den Schluss $n$-mal wiederholen, und genau das leistet die Induktion."
+            }
+          ],
+          "zeile": "»$\\Rightarrow$«: Sei $a < b$. Wir zeigen $a^n < b^n$ durch Induktion nach $n$; für $n = 1$ ist das die Voraussetzung $a < b$.",
+          "grund": "Induktionsprinzip; $a^1 = a$ und $b^1 = b$.",
+          "stuetzt": [
+            "ax-induktion",
+            "def-potenz"
+          ]
+        },
+        {
+          "frage": "Es gelte $a^n < b^n$. Wie beginnst du mit $a^{n+1}$?",
+          "wahl": [
+            {
+              "md": "$a^{n+1} = a^n \\cdot a < b^n \\cdot a$, die IV mal $a > 0$",
+              "richtig": true
+            },
+            {
+              "md": "$a^{n+1} = a^n + a < b^n + b$, beide Ungleichungen addieren",
+              "warum": "$a^{n+1}$ ist $a^n \\cdot a$, nicht $a^n + a$. Addieren erhält Ungleichungen zwar, liefert aber die falsche Größe."
+            },
+            {
+              "md": "$a^{n+1} = a^n \\cdot a < b^n \\cdot b$, gliedweise multiplizieren geht immer",
+              "warum": "Gliedweise multiplizieren geht nicht ohne Vorzeichen: $-3 < -2$ zweimal multipliziert gibt $9 > 4$. Für positive Zahlen stimmt es, muss aber über zwei Multiplikationen mit positiven Faktoren begründet werden."
+            }
+          ],
+          "zeile": "Gelte $a^n < b^n$. Dann ist $a^{n+1} = a^n \\cdot a < b^n \\cdot a$.",
+          "grund": "Lemma 2.7: die IV mal $a > 0$.",
+          "stuetzt": [
+            "ax-koerper",
+            "def-potenz"
+          ]
+        },
+        {
+          "frage": "Warum ist auch $b^n \\cdot a < b^n \\cdot b$?",
+          "wahl": [
+            {
+              "md": "$a < b$ mal $b^n$, wobei $b^n > 0$ wegen $b > 0$",
+              "richtig": true
+            },
+            {
+              "md": "$a < b$ mal $b^n$, wobei $b^n > 0$ wegen $n \\ge 1$",
+              "warum": "Ein positiver Exponent macht eine Potenz nicht positiv: $(-2)^3 = -8$. Positiv ist $b^n$, weil $b > 0$ ist und Produkte positiver Zahlen positiv sind."
+            },
+            {
+              "md": "$a < b$ mal $b^n$, wobei $b^n > 0$ wegen $b^n > a^n$",
+              "warum": "Aus $b^n > a^n$ folgt $b^n > 0$ nur, wenn man $a^n > 0$ schon weiß, und das ist dieselbe Frage. Direkt: $b > 0$, also ist $b^n$ ein Produkt positiver Zahlen."
+            }
+          ],
+          "zeile": "Wegen $b > 0$ ist $b^n > 0$, also $b^n \\cdot a < b^n \\cdot b = b^{n+1}$. Zusammen $a^{n+1} < b^{n+1}$; damit gilt »$\\Rightarrow$« für alle $n \\in \\N$.",
+          "grund": "Lemma 2.7 mit dem positiven Faktor $b^n$, dann Transitivität von $<$ und das Induktionsprinzip.",
+          "stuetzt": [
+            "ax-koerper",
+            "ax-induktion"
+          ]
+        },
+        {
+          "frage": "Wie zeigst du »$\\Leftarrow$«, also $a < b$ aus $a^n < b^n$?",
+          "wahl": [
+            {
+              "md": "Kontraposition: aus »nicht $a < b$« folgt »nicht $a^n < b^n$«",
+              "richtig": true
+            },
+            {
+              "md": "Auf beiden Seiten die $n$-te Wurzel ziehen",
+              "warum": "$n$-te Wurzeln gibt es erst mit Satz 4.4, und dessen Beweis benutzt gerade Satz 3.24. Der Schluss wäre ein Zirkel."
+            },
+            {
+              "md": "$a^n < b^n$ durch $a^{n-1}$ teilen und so $a < b$ ablesen",
+              "warum": "Dann steht $a < \\tfrac{b^n}{a^{n-1}}$ da, und rechts steht nicht $b$. Um daraus $a < b$ zu machen, müsste man $a^{n-1}$ und $b^{n-1}$ vergleichen, also die Rückrichtung schon kennen."
+            }
+          ],
+          "zeile": "»$\\Leftarrow$« per Kontraposition: Gelte nicht $a < b$. Dann ist $b < a$ oder $b = a$.",
+          "grund": "Trichotomie (Lemma 2.7): Von $a < b$, $a = b$, $a > b$ gilt genau eine.",
+          "stuetzt": [
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Was folgt in den Fällen $b < a$ und $b = a$?",
+          "wahl": [
+            {
+              "md": "$b^n < a^n$ nach »$\\Rightarrow$« mit vertauschten Rollen, sonst $a^n = b^n$",
+              "richtig": true
+            },
+            {
+              "md": "$b^n < a^n$ nach »$\\Rightarrow$«; der Fall $b = a$ kommt nicht vor",
+              "warum": "$a = b$ ist erlaubt, etwa $a = b = 2$. Dann ist $a^n = b^n$, und auch das widerspricht $a^n < b^n$; der Fall gehört in den Beweis."
+            },
+            {
+              "md": "$b^n > a^n$ nach »$\\Rightarrow$«, sonst $a^n = b^n$",
+              "warum": "Falsche Richtung: »$\\Rightarrow$« für das Paar $b < a$ positiver Zahlen liefert $b^n < a^n$, also gerade nicht $a^n < b^n$."
+            }
+          ],
+          "zeile": "Ist $b < a$, so liefert »$\\Rightarrow$« für das Paar $(b, a)$ die Ungleichung $b^n < a^n$; ist $b = a$, so ist $b^n = a^n$. In beiden Fällen gilt nicht $a^n < b^n$. Also folgt $a < b$ aus $a^n < b^n$.",
+          "grund": "»$\\Rightarrow$« gilt für jedes Paar positiver Zahlen, also auch für $(b, a)$; nach der Trichotomie schließen $b^n < a^n$ und $b^n = a^n$ beide $a^n < b^n$ aus.",
+          "stuetzt": [
+            "ax-koerper"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "»$\\Rightarrow$« per Induktion nach $n$ mit Anfang $n = 1$.",
+          "Im Schritt zwei Multiplikationen: die IV mal $a > 0$, dann $a < b$ mal $b^n > 0$, die Positivität begründet.",
+          "»$\\Leftarrow$« per Kontraposition mit den Fällen $b < a$ und $b = a$, ohne Wurzeln.",
+          "Benutzt ist, dass »$\\Rightarrow$« auch für das Paar $(b, a)$ gilt."
+        ]
+      }
+    },
+    {
+      "id": "bernoulli-schritt",
+      "type": "choice",
+      "md": "Im Induktionsschritt rechnet man $(1+x)^{n+1} = (1+x)^n (1+x) > (1+nx)(1+x)$. Wo genau wird $x > -1$ gebraucht?",
+      "options": [
+        {
+          "md": "Beim Multiplizieren der Induktionsvoraussetzung mit $1 + x$: Nur weil $1 + x > 0$ ist, bleibt das Ungleichheitszeichen erhalten.",
+          "correct": true
+        },
+        {
+          "md": "Damit $nx^2 > 0$ ist.",
+          "why": "Dafür reicht $x \\neq 0$, egal welches Vorzeichen."
+        },
+        {
+          "md": "Im Induktionsanfang bei $n = 2$.",
+          "why": "Dort braucht man nur $x^2 > 0$, also $x \\neq 0$."
+        },
+        {
+          "md": "Gar nicht, die Voraussetzung ist überflüssig.",
+          "why": "Für $x = -4$ und $n = 3$ ist $(1+x)^3 = -27$, aber $1 + 3x = -11$. Die Ungleichung bricht zusammen."
+        }
+      ],
+      "explain": "Danach geht es weiter mit $(1+nx)(1+x) = 1 + (n+1)x + nx^2 > 1 + (n+1)x$, weil $nx^2 > 0$.",
+      "teil": "beweis",
+      "label": "Voraussetzung im Schritt"
+    },
+    {
+      "id": "fehler-schritt",
+      "type": "spot",
+      "teil": "typen",
+      "label": "Ungleichung per Induktion",
+      "md": "Ein Scheinbeweis für $2^n \\ge n^2$ für alle $n \\ge 1$. Welche Zeile ist falsch?",
+      "lines": [
+        {
+          "md": "Anfang $n = 1$: $2^1 = 2 \\ge 1 = 1^2$.",
+          "why": "Stimmt."
+        },
+        {
+          "md": "Induktionsvoraussetzung: $2^n \\ge n^2$ für ein $n \\ge 1$.",
+          "why": "Die übliche Annahme im Schritt."
+        },
+        {
+          "md": "Dann ist $2^{n+1} = 2 \\cdot 2^n \\ge 2n^2$.",
+          "why": "Die IV mal $2 > 0$; das stimmt."
+        },
+        {
+          "md": "Für alle $n \\ge 1$ ist $2n^2 \\ge (n + 1)^2$.",
+          "why": "Falsch: $2n^2 \\ge (n + 1)^2$ gilt erst ab $n = 3$; für $n = 1$ ist $2 < 4$, für $n = 2$ ist $8 < 9$. Die Behauptung selbst scheitert bei $n = 3$: $2^3 = 8 < 9 = 3^2$."
+        },
+        {
+          "md": "Also $2^{n+1} \\ge (n + 1)^2$, und die Behauptung gilt für alle $n \\ge 1$.",
+          "why": "Der Schluss wäre richtig, wenn die Zeile davor für alle $n \\ge 1$ stimmte."
+        }
+      ],
+      "answer": 3,
+      "explain": "Der Schritt trägt erst ab $n = 3$. Der Anfang muss dann bei einem $n_0 \\ge 3$ liegen, an dem die Aussage stimmt; das ist $n_0 = 4$ mit $16 \\ge 16$. Tatsächlich gilt $2^n \\ge n^2$ für $n = 1, 2$ und für alle $n \\ge 4$, aber nicht für $n = 3$."
+    },
+    {
+      "id": "ana1-t-ungleichung",
+      "type": "gang",
+      "teil": "typen",
+      "label": "Ungleichung per Induktion",
+      "titel": "Fakultät schlägt Zweierpotenz",
+      "md": "Ab welchem $n$ gilt $n! > 2^n$? Bestimme den kleinsten Startwert und beweise die Ungleichung für alle $n$ ab dort.",
+      "haben": [
+        "$n! = 1 \\cdot 2 \\cdots n$ und $2^n$ für $n \\in \\N$"
+      ],
+      "wollen": {
+        "md": "$n! > 2^n$ für alle $n \\ge n_0$, mit dem kleinsten möglichen $n_0$"
+      },
+      "zuege": [
+        {
+          "frage": "Ab welchem $n$ gilt $n! > 2^n$ zum ersten Mal?",
+          "wahl": [
+            {
+              "md": "Ab $n = 4$: $4! = 24 > 16$, aber $3! = 6 < 8$",
+              "richtig": true
+            },
+            {
+              "md": "Ab $n = 1$: $1! = 1$ und $2^1 = 2$ sind beide klein",
+              "warum": "$1 < 2$: Für $n = 1$ ist die Aussage falsch, ebenso für $n = 2$ ($2 < 4$) und $n = 3$ ($6 < 8$)."
+            },
+            {
+              "md": "Ab $n = 3$: $3! = 6$ erreicht schon $2 \\cdot 3$",
+              "warum": "Verglichen wird mit $2^3 = 8$, nicht mit $2 \\cdot 3 = 6$; und $6 < 8$."
+            }
+          ],
+          "zeile": "Werte: $1 < 2$, $2 < 4$, $6 < 8$, $24 > 16$. Wir zeigen $A(n)\\colon n! > 2^n$ für alle $n \\ge 4$ durch Induktion ab $n_0 = 4$; der Anfang $A(4)$ ist $24 > 16$.",
+          "grund": "Für $n = 1, 2, 3$ ist die Aussage falsch, für $n = 4$ wahr; Satz 3.20 erlaubt den Startwert $4$.",
+          "stuetzt": [
+            "s-induktion-n0",
+            "def-summe",
+            "def-potenz"
+          ]
+        },
+        {
+          "frage": "Wie zerlegst du $(n + 1)!$, damit die IV $n! > 2^n$ greift?",
+          "wahl": [
+            {
+              "md": "$(n + 1)! = (n + 1) \\cdot n!$",
+              "richtig": true
+            },
+            {
+              "md": "$(n + 1)! = n! \\cdot n$",
+              "warum": "Der neue Faktor ist $n + 1$: $4! = 4 \\cdot 3! = 24$, aber $3! \\cdot 3 = 18$."
+            },
+            {
+              "md": "$(n + 1)! = n! + (n + 1)$",
+              "warum": "Die Fakultät ist ein Produkt, keine Summe: $4! = 24$, aber $3! + 4 = 10$."
+            }
+          ],
+          "zeile": "Schritt: Sei $n \\ge 4$ mit $n! > 2^n$. Dann ist $(n + 1)! = (n + 1) \\cdot n! > (n + 1) \\cdot 2^n$.",
+          "grund": "Definition der Fakultät (Definition 3.6); die IV mal $n + 1 > 0$ (Lemma 2.7).",
+          "stuetzt": [
+            "def-summe",
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Was fehlt noch bis $2^{n+1}$?",
+          "wahl": [
+            {
+              "md": "$n + 1 \\ge 2$, also $(n + 1) \\cdot 2^n \\ge 2 \\cdot 2^n$",
+              "richtig": true
+            },
+            {
+              "md": "$n + 1 > 2^n$, also $(n + 1) \\cdot 2^n > 2^n \\cdot 2^n$",
+              "warum": "$n + 1 > 2^n$ ist für $n \\ge 4$ falsch ($5 < 16$) und auch nicht nötig: Es fehlt nur ein Faktor $2$, nicht $2^n$."
+            },
+            {
+              "md": "$(n + 1) \\cdot 2^n = 2^{n+1}$, die Faktoren stimmen überein",
+              "warum": "Gleichheit gilt nur für $n = 1$. Für $n \\ge 4$ ist $(n + 1)2^n$ echt größer als $2^{n+1}$, und genau diese Abschätzung ist zu begründen."
+            }
+          ],
+          "zeile": "Wegen $n + 1 \\ge 2$ und $2^n > 0$ ist $(n + 1) \\cdot 2^n \\ge 2 \\cdot 2^n = 2^{n+1}$. Zusammen $(n + 1)! > 2^{n+1}$, das ist $A(n + 1)$.",
+          "grund": "Lemma 2.7 mit dem positiven Faktor $2^n$; die echte Ungleichung aus der Zeile davor hält die Kette echt.",
+          "stuetzt": [
+            "ax-koerper",
+            "def-potenz"
+          ]
+        },
+        {
+          "frage": "Ab welchem $n$ trägt dieser Schritt?",
+          "wahl": [
+            {
+              "md": "Schon ab $n = 1$; erst der Anfang verlangt $n_0 = 4$",
+              "richtig": true
+            },
+            {
+              "md": "Erst ab $n = 4$, genau wie der Anfang",
+              "warum": "Der Schritt braucht nur $n + 1 \\ge 2$, also $n \\ge 1$. Dass die Aussage erst ab $4$ stimmt, liegt allein am Anfang."
+            },
+            {
+              "md": "Für alle $n$, also gilt $n! > 2^n$ für jedes $n \\in \\N$",
+              "warum": "Ein tragender Schritt allein beweist nichts: Ohne wahren Anfang fällt kein Dominostein, und für $n = 1, 2, 3$ ist die Aussage falsch."
+            }
+          ],
+          "zeile": "Der Schritt benutzt nur $n + 1 \\ge 2$ und gilt damit für jedes $n \\ge 1$. Den Startwert legt allein der Anfang fest.",
+          "grund": "Anfang und Schritt werden getrennt geprüft; hier trägt der Schritt früher, als die Aussage stimmt.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Was folgt aus dem Anfang $A(4)$ und dem Schritt?",
+          "wahl": [
+            {
+              "md": "$n! > 2^n$ für alle $n \\ge 4$, nach Satz 3.20",
+              "richtig": true
+            },
+            {
+              "md": "$n! > 2^n$ für alle $n \\ge 1$; die Fälle unter $4$ liefert der Schritt rückwärts",
+              "warum": "Induktion läuft nur vorwärts: Aus $A(4)$ folgen $A(5), A(6), \\dots$ Über $A(1)$ bis $A(3)$ sagt sie nichts, und die sind falsch."
+            },
+            {
+              "md": "Noch nichts, denn ein Anfang muss bei $n = 1$ liegen",
+              "warum": "Satz 3.20 erlaubt jeden Startwert $n_0 \\in \\Z$. Anfang $A(4)$ und Schritt für $n \\ge 4$ genügen."
+            }
+          ],
+          "zeile": "Nach Satz 3.20 gilt $n! > 2^n$ für alle $n \\ge 4$, und $4$ ist der kleinste solche Startwert.",
+          "grund": "Induktion ab $n_0 = 4$; für $n = 3$ ist die Aussage falsch, also gibt es keinen kleineren Startwert.",
+          "stuetzt": [
+            "s-induktion-n0"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Werte für $n = 1$ bis $4$ sind verglichen, der Startwert ist $n_0 = 4$.",
+          "$(n + 1)! = (n + 1) \\cdot n!$ und die IV mit dem positiven Faktor $n + 1$ multipliziert.",
+          "$n + 1 \\ge 2$ liefert $(n + 1) 2^n \\ge 2^{n+1}$, und die Kette endet echt mit $>$.",
+          "Der Schluss nennt Satz 3.20 und gilt für $n \\ge 4$, nicht für alle $n$."
+        ]
+      }
+    },
+    {
+      "id": "bernoulli-schranke",
+      "type": "numeric",
+      "teil": "typen",
+      "label": "Bernoulli anwenden",
+      "md": "Bernoulli gibt $1{,}1^n > 1 + \\tfrac{n}{10}$ für $n \\ge 2$. Was ist das kleinste $n \\in \\N$, für das diese Ungleichung allein schon $1{,}1^n > 100$ liefert?",
+      "answer": 990,
+      "tolerance": 0,
+      "placeholder": "Zahl",
+      "hint": "Wann ist $1 + \\tfrac{n}{10} \\ge 100$?",
+      "explain": "Es genügt $1 + \\tfrac{n}{10} \\ge 100$, also $n \\ge 990$. Weil Bernoulli echt ist, reicht hier Gleichheit: $1{,}1^{990} > 1 + 99 = 100$. Für $n = 989$ liefert sie nur $1{,}1^{989} > 99{,}9$. Tatsächlich gilt $1{,}1^n > 100$ schon ab $n = 49$ ($1{,}1^{48} \\approx 97{,}0$, $1{,}1^{49} \\approx 106{,}7$): Bernoulli ist grob, reicht aber, um jede Schranke zu übersteigen."
+    },
+    {
+      "id": "ana1-t-bernoulli",
+      "type": "gang",
+      "teil": "typen",
+      "label": "Bernoulli anwenden",
+      "titel": "Potenzen wachsen unbeschränkt",
+      "md": "Sei $q > 1$. Zeige: Zu jeder Schranke $M \\in \\R$ gibt es ein $n \\in \\N$ mit $q^n > M$.",
+      "haben": [
+        "$q \\in \\R$ mit $q > 1$",
+        "$M \\in \\R$ beliebig"
+      ],
+      "wollen": {
+        "md": "Es gibt $n \\in \\N$ mit $q^n > M$"
+      },
+      "zuege": [
+        {
+          "frage": "Wie bringst du die Bernoulli-Ungleichung ins Spiel?",
+          "wahl": [
+            {
+              "md": "$q = 1 + h$ schreiben, mit $h := q - 1 > 0$",
+              "richtig": true
+            },
+            {
+              "md": "$n$ als $\\log_q M$ wählen und aufrunden",
+              "warum": "Logarithmen gibt es an dieser Stelle noch nicht. Außerdem ist $\\log_q M$ für $M \\le 0$ gar nicht erklärt."
+            },
+            {
+              "md": "Induktion nach $n$ mit $q^{n+1} = q \\cdot q^n > q^n$",
+              "warum": "Das zeigt nur, dass die Potenzen wachsen, und Wachsen reicht nicht: $1 - \\tfrac1n$ wächst und bleibt unter $1$. Eine Induktion bräuchte eine Aussage $A(n)$, in der $M$ vorkommt."
+            }
+          ],
+          "zeile": "Setze $h := q - 1$. Dann ist $h > 0$ und $q = 1 + h$.",
+          "grund": "Aus $q > 1$; so hat $q^n$ die Gestalt $(1 + h)^n$ der Bernoulli-Ungleichung.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Was liefert Bernoulli für $(1 + h)^n$?",
+          "wahl": [
+            {
+              "md": "$(1 + h)^n > 1 + nh$ für $n \\ge 2$, da $h > -1$ und $h \\ne 0$",
+              "richtig": true
+            },
+            {
+              "md": "$(1 + h)^n > 1 + nh$ für alle $n \\in \\N$, da $h > -1$",
+              "warum": "Für $n = 1$ steht $1 + h = 1 + h$: Gleichheit. Satz 3.22 verlangt $n \\ge 2$, darauf muss die Wahl von $n$ achten."
+            },
+            {
+              "md": "$(1 + h)^n > 1 + h^n$ für $n \\ge 2$, da $h > 0$",
+              "warum": "Das ist nicht die Bernoulli-Ungleichung, und es hilft nicht: Für $h < 1$ ist $1 + h^n < 2$, gegen große $M$ also nutzlos."
+            }
+          ],
+          "zeile": "Nach Satz 3.22 (mit $x = h > -1$, $h \\ne 0$) gilt $q^n = (1 + h)^n > 1 + nh > nh$ für jedes $n \\ge 2$.",
+          "grund": "Bernoullische Ungleichung, dann $1 > 0$ weglassen.",
+          "stuetzt": [
+            "s-bernoulli"
+          ]
+        },
+        {
+          "frage": "Wie wählst du $n$, damit $nh > M$ wird?",
+          "wahl": [
+            {
+              "md": "Nach Archimedes ein $n \\in \\N$ mit $n > \\max\\{\\tfrac{M}{h}, 1\\}$",
+              "richtig": true
+            },
+            {
+              "md": "Nach Archimedes ein $n \\in \\N$ mit $n > \\max\\{M, 1\\}$",
+              "warum": "Dann ist nur $nh > Mh$, und für $h < 1$ und $M > 0$ ist $Mh < M$: Mit $h = \\tfrac12$, $M = 10$ und $n = 11$ ist $nh = 5{,}5 < 10$."
+            },
+            {
+              "md": "$n := \\tfrac{M}{h} + 1$ setzen",
+              "warum": "$\\tfrac{M}{h} + 1$ ist meist keine natürliche Zahl, für $M = 1$ und $h = \\tfrac23$ etwa $2{,}5$. Gesucht ist ein $n \\in \\N$, und das liefert Archimedes."
+            }
+          ],
+          "zeile": "Nach Satz 3.13 ist $\\N$ nicht nach oben beschränkt; also gibt es $n \\in \\N$ mit $n > \\max\\{\\tfrac{M}{h}, 1\\}$. Dann ist $n \\ge 2$ und $nh > M$.",
+          "grund": "Archimedisches Prinzip; $n > 1$ ergibt $n \\ge 2$, und die Multiplikation mit $h > 0$ erhält $>$.",
+          "stuetzt": [
+            "s-archimedes",
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Wie setzt du die Abschätzungen zusammen?",
+          "wahl": [
+            {
+              "md": "$q^n > 1 + nh > nh > M$ für das gewählte $n$",
+              "richtig": true
+            },
+            {
+              "md": "$q^n > nh$ und $n > M$, also $q^n > M$",
+              "warum": "Aus $q^n > nh$ und $n > M$ folgt $q^n > M$ nur für $h \\ge 1$. Für $h < 1$ ist $nh < n$, und die Kette reißt."
+            },
+            {
+              "md": "$q^n > M$ gilt dann für alle $n \\in \\N$",
+              "warum": "Gezeigt ist es für das gewählte $n$ (und, weil $q^n$ wächst, für alle größeren). Für $n = 1$ und $M = q$ gilt $q^1 > q$ nicht."
+            }
+          ],
+          "zeile": "Für dieses $n$ gilt $q^n > 1 + nh > nh > M$. Da $M$ beliebig war, übersteigt $q^n$ jede Schranke.",
+          "grund": "Bernoulli für $n \\ge 2$ (Zug 2) und die Wahl von $n$ (Zug 3).",
+          "stuetzt": [
+            "s-bernoulli"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$h := q - 1 > 0$ ist gesetzt und Bernoulli mit $x = h$ angewandt.",
+          "$n \\ge 2$ ist gesichert, weil Bernoulli nur dafür gilt.",
+          "$n$ kommt aus Archimedes mit $n > \\tfrac{M}{h}$, nicht bloß $n > M$.",
+          "Die Kette $q^n > 1 + nh > nh > M$ steht vollständig da."
+        ]
+      }
+    },
+    {
+      "id": "neu3",
+      "type": "gen",
+      "gen": "ana-binom",
+      "level": 3,
+      "label": "Bernoulli",
+      "teil": "typen"
+    },
+    {
+      "id": "ana1-b02-3b",
+      "type": "gang",
+      "teil": "blatt",
+      "knoten": "b2-3b",
+      "label": "Blatt 2 · Aufgabe 3.2",
+      "titel": "Wurzelsumme einschachteln",
+      "md": "Für $n \\in \\N$ sei $S_n := \\sum_{k=1}^{n} \\tfrac{1}{\\sqrt k}$. Zeige per Induktion, dass $S_n$ zwischen $\\sqrt n$ und $2\\sqrt n + 1$ liegt.",
+      "haben": [
+        "Quadratwurzeln positiver Zahlen existieren und sind monoton",
+        "$\\sqrt x \\ge 0$, $(\\sqrt x)^2 = x$ und $\\sqrt x \\cdot \\sqrt y = \\sqrt{xy}$ für $x, y \\ge 0$",
+        "$S_n = \\sum_{k=1}^{n} \\tfrac{1}{\\sqrt k}$"
+      ],
+      "wollen": {
+        "md": "$\\sqrt n \\le S_n \\le 2\\sqrt n + 1$ für alle $n \\in \\N$"
+      },
+      "zuege": [
+        {
+          "frage": "Wie baust du die Induktion auf?",
+          "wahl": [
+            {
+              "md": "Eine Induktion über $A(n)\\colon \\sqrt n \\le S_n \\le 2\\sqrt n + 1$, Anfang $n = 1$",
+              "richtig": true
+            },
+            {
+              "md": "Erst $S_n$ geschlossen ausrechnen, dann beide Seiten vergleichen",
+              "warum": "Für $\\sum \\tfrac{1}{\\sqrt k}$ gibt es keine geschlossene Formel wie für $\\sum k$. Deshalb schätzt man im Schritt nur den neuen Summanden ab."
+            },
+            {
+              "md": "Als Voraussetzung $\\sqrt{n + 1} \\le S_{n+1} \\le 2\\sqrt{n + 1} + 1$ ansetzen",
+              "warum": "Das ist die Behauptung für $n + 1$, die erst zu zeigen ist. Vorausgesetzt wird nur $A(n)$."
+            }
+          ],
+          "zeile": "Wir zeigen $A(n)\\colon \\sqrt n \\le S_n \\le 2\\sqrt n + 1$ durch Induktion. Anfang: $S_1 = 1$, und $1 \\le 1 \\le 3$.",
+          "grund": "Beide Ungleichungen stecken in einer Aussage; $\\sqrt 1 = 1$.",
+          "stuetzt": [
+            "ax-induktion",
+            "def-summe"
+          ]
+        },
+        {
+          "frage": "Es gelte $A(n)$. Wie beginnst du die untere Schranke für $S_{n+1}$?",
+          "wahl": [
+            {
+              "md": "$S_{n+1} = S_n + \\tfrac{1}{\\sqrt{n+1}} \\ge \\sqrt n + \\tfrac{1}{\\sqrt{n+1}}$",
+              "richtig": true
+            },
+            {
+              "md": "$S_{n+1} = S_n + \\tfrac{1}{\\sqrt{n+1}} \\ge \\sqrt n + \\tfrac{1}{\\sqrt n}$",
+              "warum": "Falsche Richtung: $\\tfrac{1}{\\sqrt{n+1}} < \\tfrac{1}{\\sqrt n}$, der neue Summand ist kleiner als $\\tfrac{1}{\\sqrt n}$. Nach unten darf man ihn nicht durch etwas Größeres ersetzen."
+            },
+            {
+              "md": "$S_{n+1} \\ge S_n \\ge \\sqrt n$, und das genügt schon",
+              "warum": "$\\sqrt n < \\sqrt{n + 1}$: Aus $S_{n+1} \\ge \\sqrt n$ folgt $S_{n+1} \\ge \\sqrt{n + 1}$ nicht. Der neue Summand muss die Lücke schließen."
+            }
+          ],
+          "zeile": "Schritt: Gelte $A(n)$. Dann ist $S_{n+1} = S_n + \\tfrac{1}{\\sqrt{n+1}} \\ge \\sqrt n + \\tfrac{1}{\\sqrt{n+1}}$.",
+          "grund": "Definition der Summe und die untere Hälfte der IV.",
+          "stuetzt": [
+            "def-summe"
+          ]
+        },
+        {
+          "frage": "Wie zeigst du $\\sqrt n + \\tfrac{1}{\\sqrt{n+1}} \\ge \\sqrt{n + 1}$?",
+          "wahl": [
+            {
+              "md": "Mal $\\sqrt{n + 1} > 0$: $\\sqrt{n(n + 1)} + 1 \\ge n + 1$",
+              "richtig": true
+            },
+            {
+              "md": "Mit der Abschätzung $\\sqrt{n + 1} \\le \\sqrt n + 1$ arbeiten",
+              "warum": "Das stimmt, hilft aber nicht: Es vergleicht $\\sqrt{n + 1}$ mit $\\sqrt n + 1$, gebraucht wird der Vergleich mit $\\sqrt n + \\tfrac{1}{\\sqrt{n+1}}$, und $\\tfrac{1}{\\sqrt{n+1}} < 1$."
+            },
+            {
+              "md": "Mit der Abschätzung $\\tfrac{1}{\\sqrt{n+1}} \\ge \\tfrac{1}{n+1}$ arbeiten",
+              "warum": "Das stimmt, ist aber zu grob: Für $n = 3$ ist $\\sqrt 3 + \\tfrac14 \\approx 1{,}98 < 2 = \\sqrt 4$, die Lücke schließt sich nicht."
+            }
+          ],
+          "zeile": "Mit dem positiven Faktor $\\sqrt{n + 1}$ ist die Ungleichung gleichwertig zu $\\sqrt{n(n + 1)} + 1 \\ge n + 1$, also zu $\\sqrt{n(n + 1)} \\ge n$.",
+          "grund": "Lemma 2.7 in beide Richtungen, dazu $\\sqrt n \\sqrt{n + 1} = \\sqrt{n(n + 1)}$ und $(\\sqrt{n + 1})^2 = n + 1$.",
+          "stuetzt": [
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Warum gilt $\\sqrt{n(n + 1)} \\ge n$?",
+          "wahl": [
+            {
+              "md": "Beide Seiten sind positiv; quadriert steht $n^2 + n \\ge n^2$",
+              "richtig": true
+            },
+            {
+              "md": "Quadriert steht $n^2 + n \\ge n^2$; das Vorzeichen spielt beim Quadrieren keine Rolle",
+              "warum": "Quadrieren erhält $\\le$ nur für nichtnegative Zahlen: $-3 \\le 2$, aber $9 > 4$. Hier sind beide Seiten positiv, und das muss dastehen."
+            },
+            {
+              "md": "$\\sqrt{n(n + 1)} = \\sqrt n \\cdot \\sqrt{n + 1}$, und das ist $\\ge n(n + 1)$",
+              "warum": "Für $x \\ge 1$ ist $\\sqrt x \\le x$, die Wurzel ist also kleiner als $n(n + 1)$, nicht größer: Bei $n = 1$ hieße es $\\sqrt 2 \\ge 2$, falsch."
+            }
+          ],
+          "zeile": "Beide Seiten von $\\sqrt{n(n + 1)} \\ge n$ sind positiv. Nach Satz 3.24 ist sie gleichwertig zu $n(n + 1) \\ge n^2$, und das gilt wegen $n \\ge 0$. Also ist $S_{n+1} \\ge \\sqrt{n + 1}$.",
+          "grund": "Satz 3.24 mit Exponent $2$ für positive Zahlen; Gleichheit überträgt sich ebenso, also auch für $\\le$.",
+          "stuetzt": [
+            "s-potenzmonotonie"
+          ]
+        },
+        {
+          "frage": "Wie beginnst du die obere Schranke für $S_{n+1}$?",
+          "wahl": [
+            {
+              "md": "$S_{n+1} \\le 2\\sqrt n + 1 + \\tfrac{1}{\\sqrt{n+1}}$; es genügt $2\\sqrt n + \\tfrac{1}{\\sqrt{n+1}} \\le 2\\sqrt{n + 1}$",
+              "richtig": true
+            },
+            {
+              "md": "$S_{n+1} \\le 2\\sqrt n + 1 + \\tfrac{1}{\\sqrt n}$; es genügt $2\\sqrt n + \\tfrac{1}{\\sqrt n} \\le 2\\sqrt{n + 1}$",
+              "warum": "Die erste Ungleichung stimmt, die zweite nie: Mal $\\sqrt n$ hieße sie $2n + 1 \\le 2\\sqrt{n(n + 1)}$, quadriert $4n^2 + 4n + 1 \\le 4n^2 + 4n$. Mit $\\tfrac{1}{\\sqrt n}$ statt $\\tfrac{1}{\\sqrt{n+1}}$ ist die Abschätzung zu grob."
+            },
+            {
+              "md": "$S_{n+1} \\ge \\sqrt{n + 1}$ aus dem unteren Teil weiterverwenden",
+              "warum": "Eine untere Schranke hilft für eine obere nicht. Gebraucht wird die obere Hälfte der IV, $S_n \\le 2\\sqrt n + 1$."
+            }
+          ],
+          "zeile": "Nach der oberen Hälfte der IV ist $S_{n+1} = S_n + \\tfrac{1}{\\sqrt{n+1}} \\le 2\\sqrt n + 1 + \\tfrac{1}{\\sqrt{n+1}}$. Es genügt also $2\\sqrt n + \\tfrac{1}{\\sqrt{n+1}} \\le 2\\sqrt{n + 1}$.",
+          "grund": "Die $+1$ wird nur mitgeführt; zu zeigen bleibt eine Ungleichung ohne sie.",
+          "stuetzt": [
+            "def-summe"
+          ]
+        },
+        {
+          "frage": "Wie zeigst du $2\\sqrt n + \\tfrac{1}{\\sqrt{n+1}} \\le 2\\sqrt{n + 1}$?",
+          "wahl": [
+            {
+              "md": "Mal $\\sqrt{n + 1}$, dann $2\\sqrt{n(n + 1)} \\le 2n + 1$ quadrieren",
+              "richtig": true
+            },
+            {
+              "md": "Mal $\\sqrt{n + 1}$, dann $2\\sqrt{n(n + 1)} \\le 2n + 1$ mit $\\sqrt{n(n + 1)} \\le n$",
+              "warum": "$\\sqrt{n(n + 1)} \\le n$ ist falsch, gezeigt ist gerade $\\sqrt{n(n + 1)} \\ge n$. Richtig ist $\\sqrt{n(n + 1)} \\le n + \\tfrac12$, und das liefert das Quadrieren."
+            },
+            {
+              "md": "Mal $\\sqrt{n + 1}$, dann $2\\sqrt{n(n + 1)} \\le 2n + 1$ mit $\\sqrt{n(n + 1)} \\le n + 1$",
+              "warum": "$\\sqrt{n(n + 1)} \\le n + 1$ gibt nur $2\\sqrt{n(n + 1)} \\le 2n + 2$, eine Einheit zu viel. Nötig ist $\\sqrt{n(n + 1)} \\le n + \\tfrac12$."
+            }
+          ],
+          "zeile": "Mal $\\sqrt{n + 1} > 0$ ist die Ungleichung gleichwertig zu $2\\sqrt{n(n + 1)} + 1 \\le 2(n + 1)$, also zu $2\\sqrt{n(n + 1)} \\le 2n + 1$. Beide Seiten sind positiv; quadriert steht $4n^2 + 4n \\le 4n^2 + 4n + 1$, wahr. Also ist $S_{n+1} \\le 2\\sqrt{n + 1} + 1$, und $A(n + 1)$ gilt; nach dem Induktionsprinzip gilt $A(n)$ für alle $n \\in \\N$.",
+          "grund": "Lemma 2.7 und Satz 3.24 wie bei der unteren Schranke.",
+          "stuetzt": [
+            "ax-koerper",
+            "s-potenzmonotonie",
+            "ax-induktion"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Beide Ungleichungen stehen in einer Aussage $A(n)$, Anfang $1 \\le 1 \\le 3$.",
+          "Im Schritt ist nur der neue Summand $\\tfrac{1}{\\sqrt{n+1}}$ abgeschätzt, jeweils mit der passenden Hälfte der IV.",
+          "Multiplikation mit $\\sqrt{n + 1} > 0$ und Quadrieren sind mit der Positivität beider Seiten begründet.",
+          "Die entscheidenden Ungleichungen $n^2 + n \\ge n^2$ und $4n^2 + 4n \\le 4n^2 + 4n + 1$ stehen da."
+        ]
+      }
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "teil": "blatt",
+      "md": "Das Wichtigste:",
+      "points": [
+        "Bernoulli: $(1 + x)^n > 1 + nx$ für $x > -1$, $x \\ne 0$ und $n \\ge 2$ (Satz 3.22).",
+        "Wer eine Ungleichung multipliziert, braucht einen positiven Faktor; im Bernoulli-Schritt ist das $1 + x > 0$.",
+        "Für $a, b > 0$ gilt $a < b \\iff a^n < b^n$ (Satz 3.24); für $a > 1$ wachsen die Potenzen, für $0 < a < 1$ fallen sie.",
+        "Bei Ungleichungen per Induktion getrennt prüfen, ab wann der Schritt trägt und ab wann der Anfang stimmt.",
+        "Für $q > 1$ übersteigt $q^n$ jede Schranke: Bernoulli mit $h = q - 1$, dann Archimedes.",
+        "Quadrieren ist eine Äquivalenzumformung, wenn beide Seiten nicht negativ sind."
+      ]
+    }
+  ]
+}

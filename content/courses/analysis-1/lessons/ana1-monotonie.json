@@ -2,7 +2,7 @@
   "id": "ana1-monotonie",
   "title": "Monotone Folgen und die Zahl e",
   "subtitle": "Konvergenz beweisen, ohne den Grenzwert zu kennen",
-  "source": "Skript Jarohs, Abschnitt 9.15 bis 9.24",
+  "source": "Skript Jarohs, Kapitel 9 (Definition 9.20 bis Bemerkung 9.25, Bemerkung 9.51); Übungsblatt 7, Aufgabe 3 (i)",
   "vault": [
     {
       "path": "02 Wiki/Mathematik/11 Analysis I/Monotone Folgen.md",
@@ -13,6 +13,17 @@
       "title": "Konvergenz von Folgen"
     }
   ],
+  "teile": {
+    "film": "Eine Treppe unter einer Decke",
+    "begriff": "Monotonie",
+    "satz": "Monotoniekriterium und e",
+    "beweis": "Das Supremum als Grenzwert",
+    "typen": "Rekursive Folgen und e",
+    "blatt": {
+      "titel": "Übungsblatt 7",
+      "md": "Aufgabe 3 (i): Eine rekursive Folge fällt von oben gegen $\\sqrt2$, Zug für Zug bewiesen. Aus Blatt 7: eine rekursive Folge mit dem Monotoniekriterium."
+    }
+  },
   "steps": [
     {
       "id": "film",
@@ -54,25 +65,27 @@
           "hold": 6500
         },
         {
-          "caption": "Eine wachsende Folge, die eine Decke nicht durchstößt, muss sich irgendwo **stauen**. Wegen der Vollständigkeit von $\\R$ gibt es den Punkt, an dem sie sich staut: das Supremum der Glieder. Dieser Grenzwert heißt $e \\approx 2{,}71828$.",
+          "caption": "Eine wachsende Folge, die eine Decke nie durchstößt, muss sich irgendwo **stauen**. Aber warum gibt es diese Höhe überhaupt? Weil $\\R$ vollständig ist: Sie ist das Supremum der Glieder. Diese Zahl heißt $e \\approx 2{,}71828$.",
           "to": {
             "N": 60
           },
           "dur": 2400
         }
-      ]
+      ],
+      "teil": "film"
     },
     {
       "id": "intuition",
       "type": "text",
-      "md": "Kennt man den Grenzwert nicht, hilft der **Monotoniesatz**: Eine wachsende, nach oben beschränkte Folge konvergiert gegen das Supremum ihrer Glieder, wie eine Treppe unter einer Decke. Die Aussage lebt von der Vollständigkeit.",
-      "more": "Bisher hast du Konvergenz bewiesen, indem du den Grenzwert $a$ kanntest und $|a_n - a| < \\varepsilon$ gezeigt hast. Was, wenn man den Grenzwert gar nicht kennt, wie bei $e$?\n\nDer **Monotoniesatz** hilft: Eine Folge, die nur wächst und nach oben beschränkt ist, konvergiert. Ihr Grenzwert ist das Supremum ihrer Glieder. Bild: Jemand steigt eine Treppe hinauf, die unter einer Decke endet. Er kommt nie durch die Decke, steigt aber immer weiter, also nähert er sich einer bestimmten Höhe.\n\nDas ist eine reine Existenzaussage, und sie lebt von der Vollständigkeit. In $\\Q$ wäre sie falsch: Die Dezimalnäherungen $1;\\ 1{,}4;\\ 1{,}41;\\ 1{,}414;\\ \\dots$ wachsen, sind beschränkt, aber ihr Grenzwert $\\sqrt2$ liegt nicht in $\\Q$.\n\nBesonders nützlich ist der Satz für **rekursive** Folgen $a_{n+1} = f(a_n)$: Man zeigt per Induktion Monotonie und Beschränktheit, bekommt die Konvergenz geschenkt und findet den Grenzwert $a$ dann aus der Gleichung $a = f(a)$."
+      "teil": "begriff",
+      "md": "Eine **monotone** Folge bewegt sich nur in eine Richtung: Jedes Glied ist mindestens so groß wie das vorige (wachsend) oder höchstens so groß (fallend). Bild: eine Treppe, die nur nach oben führt. Hängt über ihr eine Decke, die sie nie durchstößt, muss sie sich unter der Decke an einer bestimmten Höhe stauen.",
+      "more": "Bisher setzte ein Konvergenzbeweis voraus, dass man den Grenzwert $a$ schon kennt und $|a_n - a| < \\varepsilon$ zeigt. Bei $\\bigl(1 + \\tfrac1n\\bigr)^n$ oder bei rekursiven Folgen kennt man ihn nicht.\n\nMonotonie und eine Schranke genügen dann: Die Treppe staut sich an der kleinsten Höhe, die keine Stufe übersteigt, dem **Supremum** der Glieder. Dass es diese Höhe gibt, ist keine Selbstverständlichkeit, sondern das Vollständigkeitsaxiom. In $\\Q$ fehlt sie manchmal: Die Dezimalnäherungen $1;\\ 1{,}4;\\ 1{,}41;\\ 1{,}414;\\ \\dots$ von $\\sqrt2$ wachsen und bleiben unter $2$, haben aber in $\\Q$ keinen Grenzwert."
     },
     {
       "id": "definition",
       "type": "text",
-      "md": "**Monoton wachsend:** $a_n \\le a_{n+1}$. **Monotoniesatz:** wachsend und nach oben beschränkt, dann $a_n \\to \\sup_n a_n$; fallend und nach unten beschränkt, dann $a_n \\to \\inf_n a_n$. So erhält man $e = \\lim (1 + \\tfrac1n)^n \\approx 2{,}718$.",
-      "more": "> [!definition] Monotonie\n> $(a_n)$ heißt **monoton wachsend**, wenn $a_n \\le a_{n+1}$ für alle $n$, und **streng** monoton wachsend bei $<$. Entsprechend monoton fallend.\n\n> [!satz] Monotoniesatz\n> Jede monoton wachsende, nach oben beschränkte Folge konvergiert gegen $\\sup\\set{a_n : n \\in \\N}$. Jede monoton fallende, nach unten beschränkte Folge konvergiert gegen ihr Infimum.\n\n> [!definition] Die Eulersche Zahl\n> $e = \\lim_{n\\to\\infty} \\left(1 + \\tfrac1n\\right)^n \\approx 2{,}718281828$.\n\n**Beweisidee Monotoniesatz.** Sei $s$ das Supremum und $\\varepsilon > 0$. Dann ist $s - \\varepsilon$ keine obere Schranke, es gibt also ein $a_{n_0} > s - \\varepsilon$. Weil die Folge wächst, gilt $s - \\varepsilon < a_n \\le s$ für alle $n \\ge n_0$."
+      "teil": "begriff",
+      "md": "> [!definition] Monotonie (Definition 9.20)\n> Eine reelle Folge $(a_n)$ heißt\n> - **monoton wachsend**, wenn $a_{n+1} \\ge a_n$ für alle $n \\in \\N$,\n> - **monoton fallend**, wenn $a_{n+1} \\le a_n$ für alle $n \\in \\N$,\n> - **monoton**, wenn sie monoton wachsend oder monoton fallend ist.\n>\n> Mit $>$ beziehungsweise $<$ statt $\\ge$, $\\le$ heißt sie **streng** monoton.\n\n> [!beispiel] Beispiel\n> $a_n = \\tfrac{n}{n+1}$ wächst streng, denn $a_{n+1} - a_n = \\tfrac{n+1}{n+2} - \\tfrac{n}{n+1} = \\tfrac{1}{(n+1)(n+2)} > 0$.\n\n> [!beispiel] Nichtbeispiel\n> $a_n = \\tfrac{(-1)^n}{n}$ beginnt mit $-1,\\ \\tfrac12,\\ -\\tfrac13,\\ \\tfrac14$: Sie steigt, fällt, steigt. Sie ist weder wachsend noch fallend, obwohl sie gegen $0$ konvergiert."
     },
     {
       "id": "rekursiv",
@@ -110,67 +123,35 @@
           "N": 7
         }
       },
-      "explain": "$a_6 \\approx 1{,}998929$ ist noch $0{,}00107$ entfernt, $a_7 \\approx 1{,}999732$ nur noch $0{,}00027$. Der Abstand zu $2$ schrumpft in jedem Schritt etwa auf ein Viertel."
+      "explain": "$a_6 \\approx 1{,}998929$ ist noch $0{,}00107$ entfernt, $a_7 \\approx 1{,}999732$ nur noch $0{,}00027$. Der Abstand zu $2$ schrumpft in jedem Schritt etwa auf ein Viertel.",
+      "teil": "begriff"
     },
     {
-      "id": "ve1",
-      "type": "anim",
-      "md": "**Beweis des Monotoniesatzes:** Das Supremum ist der Grenzwert.",
-      "widget": "derivation",
-      "params": {
-        "start": 0,
-        "lines": [
-          {
-            "tex": "s = \\sup\\set{a_n : n \\in \\N}",
-            "why": "Existiert, weil die Glieder nach oben beschränkt sind."
-          },
-          {
-            "tex": "\\exists\\, n_0:\\ a_{n_0} > s - \\varepsilon",
-            "why": "$s - \\varepsilon$ ist keine obere Schranke."
-          },
-          {
-            "tex": "n \\ge n_0:\\ s - \\varepsilon < a_{n_0} \\le a_n \\le s",
-            "why": "Die Folge wächst und bleibt unter $s$."
-          },
-          {
-            "tex": "|a_n - s| < \\varepsilon",
-            "why": "Für alle $n \\ge n_0$: $a_n \\to s$."
-          }
-        ]
-      },
-      "int": [
-        "k"
-      ],
-      "timeline": [
-        {
-          "caption": "Supremum.",
-          "to": {
-            "k": 1
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Unter s.",
-          "to": {
-            "k": 2
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Monotonie.",
-          "to": {
-            "k": 3
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Konvergenz.",
-          "to": {
-            "k": 4
-          },
-          "dur": 900
-        }
-      ]
+      "type": "truefalse",
+      "md": "Jede nach unten beschränkte, monoton wachsende Folge konvergiert.",
+      "answer": false,
+      "explain": "$a_n = n$ wächst und ist durch $1$ nach unten beschränkt, divergiert aber. Eine wachsende Folge ist ohnehin nach unten beschränkt, durch $a_1$. Das Monotoniekriterium braucht die Schranke **nach oben**.",
+      "label": "Monotonie",
+      "id": "vq1",
+      "teil": "begriff"
+    },
+    {
+      "id": "falle",
+      "type": "truefalse",
+      "md": "Jede monotone Folge konvergiert.",
+      "answer": false,
+      "whyNot": "$a_n = n$ ist monoton wachsend, aber unbeschränkt.",
+      "explain": "Monotonie allein reicht nicht, man braucht die Beschränktheit dazu. Umgekehrt reicht Beschränktheit allein auch nicht, wie $(-1)^n$ zeigt.",
+      "teil": "begriff"
+    },
+    {
+      "type": "truefalse",
+      "md": "Jede konvergente Folge ist monoton.",
+      "answer": false,
+      "explain": "$\\tfrac{(-1)^n}{n} \\to 0$ springt hin und her.",
+      "label": "Verständnis",
+      "id": "v2",
+      "teil": "begriff"
     },
     {
       "id": "notiz",
@@ -232,7 +213,8 @@
         "md": "Die Folge $a_1 = 1$, $a_{n+1} = \\sqrt{2 + a_n}$ ist wachsend und durch $2$ beschränkt. Gegen welchen Wert konvergiert sie?",
         "answer": 2,
         "explain": "Monoton und beschränkt, also konvergent. Der Grenzwert $a$ erfüllt $a = \\sqrt{2 + a}$, also $a^2 - a - 2 = 0$ mit $a = 2$ (die Lösung $-1$ scheidet aus)."
-      }
+      },
+      "teil": "begriff"
     },
     {
       "id": "notiz2",
@@ -294,122 +276,935 @@
         "md": "Für $a_n = \\tfrac1n$ und $\\varepsilon = 0{,}01$: Welches ist das kleinste $n_0$, sodass $|a_n| < \\varepsilon$ für alle $n \\ge n_0$?",
         "answer": 101,
         "explain": "$\\tfrac1n < 0{,}01$ heißt $n > 100$. Bei $n = 100$ gilt nur Gleichheit."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 9.21 (Monotoniekriterium)\n> Ist $(a_n) \\subset \\R$ monoton wachsend und nach oben beschränkt, so konvergiert sie, und $\\lim_{n\\to\\infty} a_n = \\sup_{n \\in \\N} a_n$.\n\n> [!satz] Korollar 9.22\n> Ist $(a_n) \\subset \\R$ monoton fallend und nach unten beschränkt, so konvergiert sie, und $\\lim_{n\\to\\infty} a_n = \\inf_{n \\in \\N} a_n$. (Man wendet Satz 9.21 auf $(-a_n)$ an.)\n\n**Jede Voraussetzung ist nötig.**\n- **Monotonie:** $(-1)^n$ ist beschränkt, aber nicht monoton, und divergiert.\n- **Schranke:** $a_n = n$ wächst, ist aber unbeschränkt und divergiert.\n- **In $\\R$:** In $\\Q$ ist das Heron-Verfahren $a_1 = 2$, $a_{n+1} = \\tfrac{a_n}{2} + \\tfrac{1}{a_n}$ fallend und durch $1$ nach unten beschränkt, alle Glieder sind rational. Sein Grenzwert $\\sqrt2$ liegt aber nicht in $\\Q$. Der Satz lebt vom Vollständigkeitsaxiom.\n\n> [!satz] Bemerkung 9.51 (ab einem Index genügt)\n> Endlich viele Glieder ändern nichts am Konvergenzverhalten. Ist eine Folge erst ab einem Index $m$ monoton und beschränkt, so konvergiert sie ebenfalls."
+    },
+    {
+      "id": "satz2",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Korollar 9.23 (Summen nichtnegativer Glieder)\n> Sind alle $a_k \\ge 0$, so wachsen die Partialsummen $s_n = \\sum_{k=0}^{n} a_k$. Sie konvergieren genau dann, wenn sie nach oben beschränkt sind. Der Grenzwert heißt dann $\\sum_{k=0}^{\\infty} a_k$, und man schreibt kurz $\\sum_{k=0}^{\\infty} a_k < \\infty$; sonst schreibt man $\\sum_{k=0}^{\\infty} a_k = \\infty$.\n>\n> Ohne $a_k \\ge 0$ fehlt die Monotonie: Für $a_k = (-1)^k$ sind die Partialsummen $1, 0, 1, 0, \\dots$ beschränkt und konvergieren nicht. Solche unendlichen Summen heißen **Reihen**; Kapitel 10 behandelt sie ausführlich (Bemerkung 9.25).\n\n> [!satz] Definition und Satz 9.24 (Die Eulersche Zahl)\n> Die Folge $a_n = \\bigl(1 + \\tfrac1n\\bigr)^n$ wächst und ist durch $3$ nach oben beschränkt, sie konvergiert also. Ihr Grenzwert heißt **Eulersche Zahl**:\n> $$e := \\lim_{n\\to\\infty}\\Bigl(1 + \\frac1n\\Bigr)^n \\approx 2{,}71828, \\qquad e \\in (2, 3].$$\n>\n> Es gilt auch $e = \\sum_{k=0}^{\\infty} \\tfrac{1}{k!}$; das steht hier nur als Aussage."
+    },
+    {
+      "id": "ana1-s-monotonie",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-monotonie",
+      "titel": "Das Supremum ist der Grenzwert",
+      "md": "Satz 9.21: Eine monoton wachsende, nach oben beschränkte Folge reeller Zahlen konvergiert gegen das Supremum ihrer Glieder.",
+      "haben": [
+        "$(a_n) \\subset \\R$ monoton wachsend: $a_n \\le a_{n+1}$ für alle $n$",
+        "$(a_n)$ nach oben beschränkt: $a_n \\le R$ für alle $n$"
+      ],
+      "wollen": {
+        "md": "$(a_n)$ konvergiert, und $\\lim_{n\\to\\infty} a_n = \\sup_{n} a_n$",
+        "entpackt": "Mit $s := \\sup_n a_n$: $\\forall \\varepsilon > 0\\ \\exists n_0\\ \\forall n \\ge n_0:\\ |a_n - s| < \\varepsilon$"
+      },
+      "szene": {
+        "widget": "epsilon-band",
+        "params": {
+          "f": "n/(n+1)",
+          "limit": 1,
+          "limitLabel": "s = sup aₙ = 1",
+          "eps": 0.5,
+          "n0": 1,
+          "nMax": 20,
+          "yRange": [
+            0.4,
+            1.15
+          ],
+          "epsMin": 0.05,
+          "epsMax": 0.6
+        },
+        "caption": "Die wachsende Folge $a_n = \\tfrac{n}{n+1}$ unter ihrem Supremum $s = 1$."
+      },
+      "zuege": [
+        {
+          "frage": "Was stellst du über $s = \\sup_n a_n$ zuerst sicher?",
+          "wahl": [
+            {
+              "md": "$s$ existiert in $\\R$: Die Menge der Glieder ist nichtleer und nach oben beschränkt",
+              "richtig": true
+            },
+            {
+              "md": "$s$ ist das größte Glied, also $s = a_m$ für ein $m$",
+              "warum": "Ein Supremum muss nicht angenommen werden: Für $a_n = \\tfrac{n}{n+1}$ ist $s = 1$, aber jedes Glied ist kleiner als $1$."
+            },
+            {
+              "md": "$s$ existiert, denn als Grenzwert der Folge ist es eine reelle Zahl",
+              "warum": "Das ist ein Zirkelschluss: Dass die Folge einen Grenzwert hat, soll gerade erst bewiesen werden."
+            }
+          ],
+          "zeile": "$A := \\set{a_n : n \\in \\N}$ ist nichtleer und durch $R$ nach oben beschränkt. Nach dem Vollständigkeitsaxiom existiert $s := \\sup A \\in \\R$.",
+          "grund": "Ohne Vollständigkeit gäbe es $s$ nicht: In $\\Q$ scheitert genau dieser Schritt.",
+          "stuetzt": [
+            "ax-vollstaendigkeit",
+            "def-supremum"
+          ]
+        },
+        {
+          "frage": "Womit beginnt der Nachweis von $a_n \\to s$?",
+          "wahl": [
+            {
+              "md": "Ein beliebiges $\\varepsilon > 0$ festhalten",
+              "richtig": true
+            },
+            {
+              "md": "Ein $n_0$ mit $a_{n_0} = s$ wählen",
+              "warum": "Ein solches $n_0$ gibt es im Allgemeinen nicht, das Supremum wird oft nicht angenommen. Außerdem hängt $n_0$ von $\\varepsilon$ ab."
+            },
+            {
+              "md": "Ein beliebiges $n \\ge n_0$ betrachten",
+              "warum": "Ein $n_0$ gibt es noch nicht; es hängt von $\\varepsilon$ ab, also muss $\\varepsilon$ zuerst feststehen."
+            }
+          ],
+          "zeile": "Sei $\\varepsilon > 0$.",
+          "grund": "Das Ziel beginnt mit »für alle $\\varepsilon$«.",
+          "szene": {
+            "to": {
+              "eps": 0.25
+            },
+            "dur": 800,
+            "caption": "Um $s$ liegt der Streifen der Breite $2\\varepsilon$."
+          },
+          "stuetzt": [
+            "def-konvergenz"
+          ]
+        },
+        {
+          "frage": "Was liefert die Supremumseigenschaft von $s$ zu diesem $\\varepsilon$?",
+          "wahl": [
+            {
+              "md": "Ein $n_0$ mit $a_{n_0} > s - \\varepsilon$",
+              "richtig": true
+            },
+            {
+              "md": "Ein $n_0$ mit $a_n > s - \\varepsilon$ für alle $n \\in \\N$",
+              "warum": "Die Supremumseigenschaft liefert nur ein einzelnes Glied über $s - \\varepsilon$. Frühe Glieder können tiefer liegen: $a_1 = \\tfrac12 < 1 - \\tfrac14$ bei $a_n = \\tfrac{n}{n+1}$."
+            },
+            {
+              "md": "$a_n \\le s - \\varepsilon$ für alle $n$",
+              "warum": "Dann wäre $s - \\varepsilon$ eine obere Schranke, kleiner als $s$. Das widerspricht $s$ als kleinster oberer Schranke."
+            }
+          ],
+          "zeile": "$s - \\varepsilon < s$ ist keine obere Schranke von $A$. Also gibt es $n_0 \\in \\N$ mit $a_{n_0} > s - \\varepsilon$.",
+          "grund": "$s$ ist die kleinste obere Schranke; jede kleinere Zahl wird von einem Glied übertroffen.",
+          "szene": {
+            "set": {
+              "n0": 4
+            },
+            "caption": "Bei $\\varepsilon = \\tfrac14$ liegt $a_4 = \\tfrac45$ über $s - \\varepsilon$."
+          },
+          "stuetzt": [
+            "s-sup-eps"
+          ]
+        },
+        {
+          "frage": "Wie überträgst du $a_{n_0} > s - \\varepsilon$ auf alle späteren Glieder?",
+          "wahl": [
+            {
+              "md": "Mit der Monotonie: $a_n \\ge a_{n_0}$ für alle $n \\ge n_0$",
+              "richtig": true
+            },
+            {
+              "md": "Die Supremumseigenschaft für jedes $n \\ge n_0$ neu anwenden",
+              "warum": "Sie liefert jedes Mal nur irgendein Glied über $s - \\varepsilon$, nicht das Glied mit dem Index $n$."
+            },
+            {
+              "md": "Direkt: Ab $n_0$ liegen alle Glieder über $s - \\varepsilon$",
+              "warum": "Ohne Monotonie falsch: $a_n = 1 - \\tfrac1n$ für gerade und $a_n = 0$ für ungerade $n$ hat $s = 1$, und nach jedem guten Glied kommt wieder eines bei $0$."
+            }
+          ],
+          "zeile": "Für alle $n \\ge n_0$ gilt $a_n \\ge a_{n_0} > s - \\varepsilon$.",
+          "grund": "Die Folge wächst: Aus $a_{n_0} \\le a_{n_0 + 1} \\le \\dots$ folgt $a_{n_0} \\le a_n$ für $n \\ge n_0$ (Induktion).",
+          "szene": {
+            "caption": "Ab $n_0$ bleiben alle Glieder über $s - \\varepsilon$, weil keines mehr abfällt."
+          },
+          "stuetzt": [
+            "def-monoton"
+          ]
+        },
+        {
+          "frage": "Was fehlt noch für $|a_n - s| < \\varepsilon$?",
+          "wahl": [
+            {
+              "md": "Die obere Abschätzung $a_n \\le s$ aus der Schrankeneigenschaft",
+              "richtig": true
+            },
+            {
+              "md": "Nichts: $a_n > s - \\varepsilon$ ist schon $|a_n - s| < \\varepsilon$",
+              "warum": "Der Betrag verlangt beide Seiten, $s - \\varepsilon < a_n < s + \\varepsilon$. Bisher ist nur die untere gezeigt."
+            },
+            {
+              "md": "Die obere Abschätzung $a_n < s + \\varepsilon$ aus der Monotonie",
+              "warum": "Monotonie schiebt nach oben und gibt keine obere Grenze: $a_n = n$ wächst und überschreitet jede Zahl."
+            }
+          ],
+          "zeile": "Für alle $n \\ge n_0$ gilt $s - \\varepsilon < a_{n_0} \\le a_n \\le s$, also $|a_n - s| < \\varepsilon$. Da $\\varepsilon > 0$ beliebig war, folgt $a_n \\to s$.",
+          "grund": "$s$ ist obere Schranke aller Glieder; zusammen mit Zug 4 liegt $a_n$ im Streifen um $s$.",
+          "szene": {
+            "caption": "Ab $n_0$ liegt jedes Glied im Streifen, zwischen $s - \\varepsilon$ und $s$."
+          },
+          "stuetzt": [
+            "def-supremum",
+            "def-konvergenz"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Existenz von $s = \\sup_n a_n$ ist mit dem Vollständigkeitsaxiom begründet (nichtleer, nach oben beschränkt).",
+          "$\\varepsilon > 0$ steht fest, bevor $n_0$ gewählt wird; $n_0$ kommt daher, dass $s - \\varepsilon$ keine obere Schranke ist.",
+          "Die Monotonie trägt $a_{n_0} > s - \\varepsilon$ auf alle $n \\ge n_0$.",
+          "Beide Seiten sind gezeigt: $s - \\varepsilon < a_n \\le s$, also $|a_n - s| < \\varepsilon$."
+        ]
       }
     },
     {
-      "type": "truefalse",
-      "md": "Jede beschränkte Folge konvergiert.",
-      "answer": false,
-      "explain": "$(-1)^n$ ist beschränkt und divergiert. Der Satz braucht zusätzlich **Monotonie**.",
-      "label": "Monotonie",
-      "id": "vq1"
+      "id": "ana1-s-zahl-e",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "def-zahl-e",
+      "titel": "Die Folge (1 + 1/n)^n",
+      "md": "Zeige: $a_n = \\bigl(1 + \\tfrac1n\\bigr)^n$ wächst und ist durch $3$ beschränkt. Ihr Grenzwert $e$ liegt in $(2, 3]$. Im Skript ist das eine Übung zu Definition und Satz 9.24.",
+      "haben": [
+        "$a_n = \\bigl(1 + \\tfrac1n\\bigr)^n$ für $n \\in \\N$"
+      ],
+      "wollen": {
+        "md": "$(a_n)$ konvergiert, und $e := \\lim a_n \\in (2, 3]$"
+      },
+      "szene": {
+        "widget": "sequence",
+        "params": {
+          "term": "(1 + 1/n)^n",
+          "limit": "e",
+          "limitLabel": "e ≈ 2,718",
+          "nMax": 30,
+          "n": 1,
+          "nSlider": false,
+          "yRange": [
+            1.8,
+            3.1
+          ],
+          "readout": "$a_{{N|0}} = {a|5}$"
+        },
+        "caption": "Die Folge $a_n = \\bigl(1 + \\tfrac1n\\bigr)^n$, oben endet das Bild knapp über $3$."
+      },
+      "zuege": [
+        {
+          "frage": "Mit welchem Werkzeug zeigst du Konvergenz, obwohl der Grenzwert unbekannt ist?",
+          "wahl": [
+            {
+              "md": "Monotoniekriterium: Wachstum und Schranke zeigen",
+              "richtig": true
+            },
+            {
+              "md": "Grenzwertsätze: $1 + \\tfrac1n \\to 1$, also $a_n \\to 1^n = 1$",
+              "warum": "Hier hängen Basis und Exponent beide von $n$ ab; die Rechenregeln erlauben nur einen festen Exponenten. Schon $a_2 = \\tfrac94$ liegt über $1$, und die Folge wächst."
+            },
+            {
+              "md": "$\\varepsilon$-Definition mit dem Kandidaten $2{,}718$ als Grenzwert",
+              "warum": "Dafür müsste der Grenzwert exakt bekannt sein. $2{,}718$ ist nur eine Näherung und nicht der Grenzwert."
+            }
+          ],
+          "zeile": "Es genügt zu zeigen, dass $(a_n)$ wächst und nach oben beschränkt ist; dann konvergiert $(a_n)$ nach Satz 9.21.",
+          "grund": "Satz 9.21 liefert Konvergenz, ohne den Grenzwert zu kennen.",
+          "stuetzt": [
+            "s-monotonie"
+          ]
+        },
+        {
+          "frage": "Wie vergleichst du $a_n$ mit $a_{n-1}$?",
+          "wahl": [
+            {
+              "md": "Über den Quotienten $\\tfrac{a_n}{a_{n-1}}$ und zeigen, dass er größer als $1$ ist",
+              "richtig": true
+            },
+            {
+              "md": "Über die Differenz $a_n - a_{n-1}$ und zeigen, dass sie positiv ist",
+              "warum": "Zwei Potenzen mit verschiedener Basis und verschiedenem Exponenten lassen sich als Differenz nicht zusammenfassen. Im Quotienten entsteht dagegen eine einzige Potenz."
+            },
+            {
+              "md": "Über die Basis: $1 + \\tfrac1n$ fällt in $n$, also fällt auch $a_n$",
+              "warum": "Zugleich wächst der Exponent. Tatsächlich ist $a_1 = 2 < \\tfrac94 = a_2$; die Folge fällt nicht."
+            }
+          ],
+          "zeile": "Für $n \\ge 2$ ist $\\dfrac{a_n}{a_{n-1}} = \\Bigl(\\dfrac{n+1}{n}\\Bigr)^{n}\\Bigl(\\dfrac{n-1}{n}\\Bigr)^{n-1} = \\Bigl(1 - \\dfrac{1}{n^2}\\Bigr)^{n} \\cdot \\dfrac{n}{n-1}$.",
+          "grund": "Den Faktor $\\tfrac{n-1}{n}$ einmal ergänzen und wieder herausziehen; dann ist $\\tfrac{n+1}{n}\\cdot\\tfrac{n-1}{n} = 1 - \\tfrac1{n^2}$.",
+          "szene": {
+            "to": {
+              "N": 6
+            },
+            "dur": 1200,
+            "caption": "Die ersten Glieder: $2;\\ 2{,}25;\\ 2{,}37;\\ 2{,}44;\\ \\dots$"
+          },
+          "stuetzt": []
+        },
+        {
+          "frage": "Wie schätzt du $\\bigl(1 - \\tfrac{1}{n^2}\\bigr)^n$ nach unten ab?",
+          "wahl": [
+            {
+              "md": "Bernoulli mit $x = -\\tfrac1{n^2}$: größer als $1 - \\tfrac1n$",
+              "richtig": true
+            },
+            {
+              "md": "Bernoulli mit $x = \\tfrac1{n^2}$: größer als $1 + \\tfrac1n$",
+              "warum": "Das Vorzeichen stimmt nicht: Die Basis ist $1 - \\tfrac1{n^2} < 1$, ihre Potenz liegt also unter $1$ und erst recht unter $1 + \\tfrac1n$."
+            },
+            {
+              "md": "Durch $1$, denn die Basis liegt sehr nahe bei $1$",
+              "warum": "Die Basis ist kleiner als $1$, also ist auch jede Potenz kleiner als $1$. Die Abschätzung zeigt in die falsche Richtung."
+            }
+          ],
+          "zeile": "Mit $x = -\\tfrac1{n^2} \\in (-1, 0)$ gibt Bernoulli $\\bigl(1 - \\tfrac1{n^2}\\bigr)^n > 1 - \\tfrac1n = \\tfrac{n-1}{n}$. Also ist $\\tfrac{a_n}{a_{n-1}} > \\tfrac{n-1}{n}\\cdot\\tfrac{n}{n-1} = 1$, und wegen $a_{n-1} > 0$ gilt $a_n > a_{n-1}$.",
+          "grund": "Satz 3.22 gilt für $x > -1$, $x \\ne 0$ und $n \\ge 2$; alle Glieder sind positiv.",
+          "szene": {
+            "to": {
+              "N": 12
+            },
+            "dur": 1200,
+            "caption": "Jedes Glied liegt über dem vorigen."
+          },
+          "stuetzt": [
+            "s-bernoulli"
+          ]
+        },
+        {
+          "frage": "Womit gewinnst du eine obere Schranke für $a_n$?",
+          "wahl": [
+            {
+              "md": "Binomischer Lehrsatz: $a_n = \\sum_{k=0}^{n} \\binom nk \\frac{1}{n^k}$",
+              "richtig": true
+            },
+            {
+              "md": "Bernoulli: $\\bigl(1 + \\tfrac1n\\bigr)^n \\le 1 + n \\cdot \\tfrac1n = 2$",
+              "warum": "Bernoulli schätzt nach unten ab, nicht nach oben. Es ist sogar $a_2 = \\tfrac94 > 2$."
+            },
+            {
+              "md": "Monotonie: aus $a_n \\le a_{n+1}$ eine Schranke ablesen",
+              "warum": "Wachstum liefert nur untere Schranken, etwa $a_n \\ge a_1 = 2$. Eine obere Schranke muss von woanders kommen."
+            }
+          ],
+          "zeile": "Nach dem binomischen Lehrsatz ist $a_n = \\sum_{k=0}^{n} \\binom nk \\dfrac{1}{n^k}$.",
+          "grund": "Satz 3.29 mit $a = 1$ und $b = \\tfrac1n$.",
+          "stuetzt": [
+            "s-binom"
+          ]
+        },
+        {
+          "frage": "Wie schätzt du den Summanden $\\binom nk \\frac{1}{n^k}$ ab?",
+          "wahl": [
+            {
+              "md": "$= \\frac{1}{k!}\\prod_{j=0}^{k-1}\\bigl(1 - \\tfrac jn\\bigr) \\le \\frac{1}{k!}$",
+              "richtig": true
+            },
+            {
+              "md": "$\\le \\frac1n$ für $k \\ge 1$, denn $n^k$ wächst schneller als $\\binom nk$",
+              "warum": "Schon für $k = 1$ falsch: $\\binom n1 \\tfrac1n = 1 > \\tfrac1n$. Der Binomialkoeffizient wächst mit $n$ mit, für festes $k$ wie $\\tfrac{n^k}{k!}$."
+            },
+            {
+              "md": "$= \\frac{1}{k!}$ genau, für jedes $k \\le n$",
+              "warum": "Gleichheit gilt nur für $k \\le 1$. Schon für $k = 2$ ist $\\binom n2 \\tfrac{1}{n^2} = \\tfrac{n-1}{2n} < \\tfrac12$."
+            }
+          ],
+          "zeile": "Für $1 \\le k \\le n$ ist $\\binom nk \\dfrac{1}{n^k} = \\dfrac{1}{k!}\\cdot\\dfrac{n(n-1)\\cdots(n-k+1)}{n^k} = \\dfrac{1}{k!}\\prod_{j=0}^{k-1}\\Bigl(1 - \\dfrac jn\\Bigr) \\le \\dfrac{1}{k!}$.",
+          "grund": "Jeder Faktor $1 - \\tfrac jn$ liegt in $(0, 1]$.",
+          "stuetzt": [
+            "def-binomial"
+          ]
+        },
+        {
+          "frage": "Wie beschränkst du $\\sum_{k} \\frac{1}{k!}$ durch eine Zahl, die nicht von $n$ abhängt?",
+          "wahl": [
+            {
+              "md": "$\\frac{1}{k!} \\le \\frac{1}{2^{k-1}}$ für $k \\ge 1$, dann geometrische Summe",
+              "richtig": true
+            },
+            {
+              "md": "$\\frac{1}{k!} \\le \\frac{1}{2^{k}}$ für $k \\ge 1$, dann geometrische Summe",
+              "warum": "Falsch für kleine $k$: $\\tfrac{1}{1!} = 1 > \\tfrac12$ und $\\tfrac{1}{2!} = \\tfrac12 > \\tfrac14$."
+            },
+            {
+              "md": "Jeder der $n+1$ Summanden ist höchstens $1$, also $a_n \\le n + 1$",
+              "warum": "Diese Schranke hängt von $n$ ab und wächst mit; das Monotoniekriterium braucht eine feste Schranke."
+            }
+          ],
+          "zeile": "Wegen $k! \\ge 2^{k-1}$ für $k \\ge 1$ ist $a_n \\le 1 + \\sum_{k=1}^{n} \\dfrac{1}{2^{k-1}} = 1 + 2\\Bigl(1 - \\dfrac{1}{2^n}\\Bigr) < 3$.",
+          "grund": "$k! = 1 \\cdot 2 \\cdot 3 \\cdots k$ hat $k - 1$ Faktoren $\\ge 2$ (Induktion); dazu die geometrische Summenformel.",
+          "szene": {
+            "to": {
+              "N": 30
+            },
+            "dur": 1400,
+            "caption": "Alle Glieder bleiben unter $3$."
+          },
+          "stuetzt": [
+            "ax-induktion"
+          ]
+        },
+        {
+          "frage": "Was folgt für den Grenzwert $e$?",
+          "wahl": [
+            {
+              "md": "$(a_n)$ konvergiert, und $\\tfrac94 \\le e \\le 3$",
+              "richtig": true
+            },
+            {
+              "md": "$(a_n)$ konvergiert, und $2 < e < 3$ direkt aus $2 \\le a_n < 3$",
+              "warum": "Strikte Ungleichungen überleben den Grenzübergang nicht, Satz 9.17 liefert nur $\\le$. Aus $a_n \\ge 2$ folgt bloß $e \\ge 2$."
+            },
+            {
+              "md": "$(a_n)$ konvergiert, und $e$ ist eines der Glieder $a_n$",
+              "warum": "Die Folge wächst streng, also ist $a_n < a_{n+1} \\le e$ für jedes $n$; kein Glied erreicht $e$."
+            }
+          ],
+          "zeile": "Nach Satz 9.21 konvergiert $(a_n)$; sei $e := \\lim_{n\\to\\infty} a_n$. Für $n \\ge 2$ ist $\\tfrac94 = a_2 \\le a_n < 3$, also $2 < \\tfrac94 \\le e \\le 3$.",
+          "grund": "Grenzwerte erhalten $\\le$ (Satz 9.17); die strikte Ungleichung $e > 2$ kommt aus $a_2 = \\tfrac94$.",
+          "stuetzt": [
+            "s-monotonie",
+            "s-ordnung"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Konvergenz ist über Satz 9.21 begründet: Wachstum und eine von $n$ unabhängige Schranke sind beide gezeigt.",
+          "Der Quotient $\\tfrac{a_n}{a_{n-1}} = \\bigl(1 - \\tfrac1{n^2}\\bigr)^n \\tfrac{n}{n-1}$ ist richtig umgeformt und mit Bernoulli für $x = -\\tfrac1{n^2}$ abgeschätzt.",
+          "Mit dem binomischen Lehrsatz und $\\binom nk n^{-k} = \\tfrac1{k!}\\prod_{j<k}\\bigl(1 - \\tfrac jn\\bigr) \\le \\tfrac1{k!}$ ist die Abschätzung $a_n < 3$ über $\\tfrac1{k!} \\le 2^{1-k}$ geführt.",
+          "$e \\in (2, 3]$ folgt mit $a_2 = \\tfrac94$ und Satz 9.17, ohne strikte Ungleichungen in den Grenzwert zu tragen."
+        ]
+      }
+    },
+    {
+      "id": "ve1",
+      "type": "anim",
+      "md": "**Beweis des Monotoniesatzes:** Das Supremum ist der Grenzwert.",
+      "widget": "derivation",
+      "params": {
+        "start": 0,
+        "lines": [
+          {
+            "tex": "s = \\sup\\set{a_n : n \\in \\N}",
+            "why": "Existiert, weil die Glieder nach oben beschränkt sind."
+          },
+          {
+            "tex": "\\exists\\, n_0:\\ a_{n_0} > s - \\varepsilon",
+            "why": "$s - \\varepsilon$ ist keine obere Schranke."
+          },
+          {
+            "tex": "n \\ge n_0:\\ s - \\varepsilon < a_{n_0} \\le a_n \\le s",
+            "why": "Die Folge wächst und bleibt unter $s$."
+          },
+          {
+            "tex": "|a_n - s| < \\varepsilon",
+            "why": "Für alle $n \\ge n_0$: $a_n \\to s$."
+          }
+        ]
+      },
+      "int": [
+        "k"
+      ],
+      "timeline": [
+        {
+          "caption": "Supremum.",
+          "to": {
+            "k": 1
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Unter s.",
+          "to": {
+            "k": 2
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Monotonie.",
+          "to": {
+            "k": 3
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Konvergenz.",
+          "to": {
+            "k": 4
+          },
+          "dur": 900
+        }
+      ],
+      "teil": "beweis"
     },
     {
       "id": "beweis",
       "type": "numeric",
-      "label": "Beweis",
+      "label": "Rekursive Folge untersuchen",
       "md": "Für $a_1 = 1$, $a_{n+1} = \\sqrt{2 + a_n}$ ist die Folge beschränkt und wachsend. Gegen welchen Grenzwert konvergiert sie?",
       "answer": 2,
-      "explain": "**Beschränkt** (Induktion): $a_1 = 1 < 2$. Ist $a_n < 2$, dann $a_{n+1} = \\sqrt{2 + a_n} < \\sqrt4 = 2$.\n\n**Wachsend:** Für $0 < a < 2$ ist $a^2 < a + 2$, denn $a^2 - a - 2 = (a - 2)(a + 1) < 0$. Also $a_n < \\sqrt{2 + a_n} = a_{n+1}$.\n\n**Grenzwert:** Nach dem Monotoniesatz existiert $a = \\lim a_n$. Grenzübergang in der Rekursion liefert $a = \\sqrt{2 + a}$, also $a^2 - a - 2 = 0$ und $a \\in \\set{2, -1}$. Weil alle Glieder positiv sind, ist $a = 2$."
+      "explain": "**Beschränkt** (Induktion): $a_1 = 1 < 2$. Ist $0 < a_n < 2$, dann $0 < a_{n+1} = \\sqrt{2 + a_n} < \\sqrt4 = 2$.\n\n**Wachsend:** Für $0 < a < 2$ ist $a^2 < a + 2$, denn $a^2 - a - 2 = (a - 2)(a + 1) < 0$. Also $a_n < \\sqrt{2 + a_n} = a_{n+1}$.\n\n**Grenzwert:** Nach dem Monotoniekriterium existiert $a = \\lim a_n$. Die quadrierte Rekursion $a_{n+1}^2 = 2 + a_n$ geht mit der Produktregel in $a^2 = 2 + a$ über, also $a \\in \\set{2, -1}$. Weil alle Glieder positiv sind, ist $a \\ge 0$, also $a = 2$.",
+      "teil": "typen"
+    },
+    {
+      "id": "ana1-t-rekursiv",
+      "type": "gang",
+      "teil": "typen",
+      "label": "Rekursive Folge untersuchen",
+      "titel": "Eine Wurzelrekursion",
+      "md": "Sei $a_1 = 1$ und $a_{n+1} = \\sqrt{3a_n}$ für $n \\in \\N$. Zeige, dass $(a_n)$ konvergiert, und bestimme den Grenzwert.",
+      "haben": [
+        "$a_1 = 1$",
+        "$a_{n+1} = \\sqrt{3a_n}$ für alle $n \\in \\N$"
+      ],
+      "wollen": {
+        "md": "$(a_n)$ konvergiert; $\\lim a_n$ bestimmen"
+      },
+      "szene": {
+        "widget": "rekursion",
+        "params": {
+          "f": "sqrt(3*x)",
+          "x0": 1,
+          "xmin": 0,
+          "xmax": 3.5,
+          "ymin": 0,
+          "ymax": 3.5,
+          "k": 0,
+          "schrankeText": "3",
+          "fixText": "a = 3"
+        },
+        "caption": "Die Rekursion $a_{n+1} = \\sqrt{3a_n}$ als Treppe zwischen dem Graphen von $x \\mapsto \\sqrt{3x}$ und der Diagonale."
+      },
+      "zuege": [
+        {
+          "frage": "Womit beginnst du, bevor du irgendeinen Grenzwert ausrechnest?",
+          "wahl": [
+            {
+              "md": "Per Induktion Schranken zeigen: $1 \\le a_n \\le 3$ für alle $n$",
+              "richtig": true
+            },
+            {
+              "md": "Die Fixpunktgleichung $a = \\sqrt{3a}$ lösen; $a = 3$ ist der Grenzwert",
+              "warum": "Die Gleichung setzt voraus, dass ein Grenzwert existiert. Bei $a_1 = 1$, $a_{n+1} = 2a_n$ hat sie die Lösung $0$, die Folge divergiert aber."
+            },
+            {
+              "md": "Die ersten Glieder $1;\\ 1{,}73;\\ 2{,}28$ ausrechnen: Sie wachsen",
+              "warum": "Endlich viele Glieder beweisen nichts über alle. $a_n = n(10 - n)$ wächst bis $n = 5$ und fällt danach."
+            }
+          ],
+          "zeile": "Behauptung: $1 \\le a_n \\le 3$ für alle $n$. Es ist $a_1 = 1$. Gilt $1 \\le a_n \\le 3$, so ist $\\sqrt3 \\le \\sqrt{3a_n} \\le \\sqrt9$, also $1 \\le a_{n+1} \\le 3$.",
+          "grund": "Induktion; die Wurzel erhält die Ordnung nichtnegativer Zahlen.",
+          "szene": {
+            "set": {
+              "schranke": 3
+            },
+            "to": {
+              "k": 3
+            },
+            "dur": 1200,
+            "caption": "Die Treppe bleibt unter der Höhe $3$."
+          },
+          "stuetzt": [
+            "ax-induktion",
+            "s-potenzmonotonie"
+          ]
+        },
+        {
+          "frage": "Wie zeigst du, dass die Folge wächst, und zwar für alle $n$?",
+          "wahl": [
+            {
+              "md": "$a_{n+1}^2 = 3a_n \\ge a_n^2$ wegen $0 \\le a_n \\le 3$",
+              "richtig": true
+            },
+            {
+              "md": "$\\sqrt{3a_n} \\ge 3a_n \\ge a_n$, die Wurzel vergrößert",
+              "warum": "Für $x \\ge 1$ verkleinert die Wurzel: $\\sqrt6 \\approx 2{,}45 < 6$. Die erste Ungleichung ist für $a_n \\ge 1$ falsch."
+            },
+            {
+              "md": "$a_2 \\ge a_1$, $a_3 \\ge a_2$ und $a_4 \\ge a_3$ nachrechnen",
+              "warum": "Drei Vergleiche sagen nichts über die unendlich vielen übrigen; gefragt ist eine Aussage für alle $n$."
+            }
+          ],
+          "zeile": "Für alle $n$ ist $a_{n+1}^2 = 3a_n \\ge a_n \\cdot a_n = a_n^2$, denn $0 \\le a_n \\le 3$. Da $a_n, a_{n+1} \\ge 0$, folgt $a_{n+1} \\ge a_n$.",
+          "grund": "Die Schranke $a_n \\le 3$ aus Zug 1; für nichtnegative Zahlen folgt aus $x^2 \\ge y^2$ schon $x \\ge y$.",
+          "szene": {
+            "to": {
+              "k": 6
+            },
+            "dur": 1200,
+            "caption": "Jede Stufe führt höher als die vorige."
+          },
+          "stuetzt": [
+            "s-potenzmonotonie",
+            "def-monoton"
+          ]
+        },
+        {
+          "frage": "Was folgt aus den Zügen 1 und 2?",
+          "wahl": [
+            {
+              "md": "$(a_n)$ konvergiert gegen ein $a \\in \\R$, nach dem Monotoniekriterium",
+              "richtig": true
+            },
+            {
+              "md": "$(a_n)$ konvergiert gegen $3$, die gefundene obere Schranke",
+              "warum": "Satz 9.21 liefert das Supremum, nicht irgendeine Schranke. Auch $100$ ist eine obere Schranke; dass das Supremum $3$ ist, steht noch aus."
+            },
+            {
+              "md": "Noch nichts: Erst muss man den Grenzwert kennen",
+              "warum": "Gerade das braucht Satz 9.21 nicht: Wachstum und eine obere Schranke genügen für die Existenz."
+            }
+          ],
+          "zeile": "$(a_n)$ wächst und ist durch $3$ nach oben beschränkt. Nach Satz 9.21 existiert $a := \\lim_{n\\to\\infty} a_n \\in \\R$.",
+          "grund": "Das Monotoniekriterium liefert die Existenz, ohne den Wert zu nennen.",
+          "stuetzt": [
+            "s-monotonie"
+          ]
+        },
+        {
+          "frage": "Wie gewinnst du eine Gleichung für $a$, ohne die Stetigkeit der Wurzel zu benutzen?",
+          "wahl": [
+            {
+              "md": "In $a_{n+1}^2 = 3a_n$ zum Grenzwert übergehen",
+              "richtig": true
+            },
+            {
+              "md": "In $a_{n+1} = \\sqrt{3a_n}$ direkt $a = \\sqrt{3a}$ einsetzen",
+              "warum": "Das benutzt $\\sqrt{3a_n} \\to \\sqrt{3a}$, also die Stetigkeit der Wurzel, und die kommt erst in Kapitel 12. Die quadrierte Form braucht nur die Produktregel."
+            },
+            {
+              "md": "$a = \\sup_n a_n$ aus einer Formel für $a_n$ ausrechnen",
+              "warum": "Eine geschlossene Formel für $a_n$ steht nicht zur Verfügung; das Supremum lässt sich so nicht direkt bestimmen."
+            }
+          ],
+          "zeile": "Mit $a_n \\to a$ gilt auch $a_{n+1} \\to a$, nach der Produktregel $a_{n+1}^2 \\to a^2$ und $3a_n \\to 3a$. Da $a_{n+1}^2 = 3a_n$ für alle $n$, folgt $a^2 = 3a$.",
+          "grund": "Die verschobene Folge $(a_{n+1})_n$ hat dieselbe Schwelle wie $(a_n)$; zwei gleiche Folgen haben wegen der Eindeutigkeit denselben Grenzwert.",
+          "stuetzt": [
+            "s-grenzwertsaetze",
+            "s-eindeutig"
+          ]
+        },
+        {
+          "frage": "$a^2 = 3a$ hat die Lösungen $0$ und $3$. Wie entscheidest du?",
+          "wahl": [
+            {
+              "md": "$a_n \\ge 1$ für alle $n$, also $a \\ge 1$",
+              "richtig": true
+            },
+            {
+              "md": "$a_n > 0$ für alle $n$, also $a > 0$",
+              "warum": "Strikte Ungleichungen gehen im Grenzwert verloren: $\\tfrac1n > 0$, aber $\\lim \\tfrac1n = 0$. Aus $a_n > 0$ folgt nur $a \\ge 0$, und das schließt $0$ nicht aus."
+            },
+            {
+              "md": "Beide Werte sind Grenzwerte der Folge",
+              "warum": "Ein Grenzwert ist eindeutig. Die Gleichung nennt nur Kandidaten, von denen höchstens einer der Grenzwert ist."
+            }
+          ],
+          "zeile": "Aus $a_n \\ge 1$ für alle $n$ folgt $a \\ge 1$. Also ist $a \\ne 0$, und $\\lim_{n\\to\\infty} a_n = 3$.",
+          "grund": "Satz 9.17 erhält $\\le$ im Grenzwert; die Schranke $1$ stammt aus Zug 1.",
+          "szene": {
+            "set": {
+              "fix": 1
+            },
+            "to": {
+              "k": 10
+            },
+            "dur": 1200,
+            "caption": "Die Treppe läuft in den Schnittpunkt von Graph und Diagonale bei $3$."
+          },
+          "stuetzt": [
+            "s-ordnung"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Erst Konvergenz, dann Fixpunktgleichung: Schranken und Monotonie stehen vor Satz 9.21.",
+          "Die Schranken $1 \\le a_n \\le 3$ sind per Induktion mit Anfang und Schritt gezeigt.",
+          "Die Monotonie gilt für alle $n$, nicht nur für die ersten Glieder.",
+          "$a^2 = 3a$ kommt aus der quadrierten Rekursion und der Produktregel, ohne Stetigkeit der Wurzel.",
+          "Die Lösung $0$ ist mit $a_n \\ge 1$ und Satz 9.17 ausgeschlossen, nicht mit $a_n > 0$."
+        ]
+      }
     },
     {
       "id": "fixpunkt",
       "type": "numeric",
-      "label": "Rechnen",
       "md": "Die Folge $a_1 = 1$, $a_{n+1} = \\sqrt{6 + a_n}$ ist wachsend und beschränkt. Gegen welche Zahl konvergiert sie?",
       "answer": 3,
       "tolerance": 0.001,
       "hint": "Löse $a = \\sqrt{6 + a}$ und wähle die passende Lösung.",
-      "explain": "$a^2 = 6 + a \\iff (a - 3)(a + 2) = 0$. Der Grenzwert positiver Zahlen kann nicht $-2$ sein, also $a = 3$."
-    },
-    {
-      "id": "falle",
-      "type": "truefalse",
-      "md": "Jede monotone Folge konvergiert.",
-      "answer": false,
-      "whyNot": "$a_n = n$ ist monoton wachsend, aber unbeschränkt.",
-      "explain": "Monotonie allein reicht nicht, man braucht die Beschränktheit dazu. Umgekehrt reicht Beschränktheit allein auch nicht, wie $(-1)^n$ zeigt."
+      "explain": "Konvergenz zuerst: Die Folge wächst und ist beschränkt, also existiert $a = \\lim a_n$. Aus $a_{n+1}^2 = 6 + a_n$ folgt mit der Produktregel $a^2 = 6 + a$, also $(a - 3)(a + 2) = 0$. Der Grenzwert positiver Zahlen ist nicht negativ, also $a = 3$.",
+      "teil": "typen"
     },
     {
       "type": "numeric",
       "label": "Klausur",
-      "md": "$a_1 = 0$, $a_{n+1} = \\sqrt{6 + a_n}$. Bestimme $\\lim a_n$.",
-      "answer": 3,
+      "md": "$a_1 = 0$, $a_{n+1} = \\sqrt{12 + a_n}$. Bestimme $\\lim a_n$.",
+      "answer": 4,
       "tolerance": 0,
       "placeholder": "Grenzwert",
-      "explain": "Monoton wachsend und durch $3$ beschränkt; der Grenzwert erfüllt $a = \\sqrt{6 + a}$, also $a = 3$.",
-      "id": "v1"
+      "explain": "**Schranke** (Induktion): $a_1 = 0 \\le 4$, und aus $0 \\le a_n \\le 4$ folgt $0 \\le a_{n+1} \\le \\sqrt{16} = 4$. **Wachsend:** $a_{n+1}^2 - a_n^2 = 12 + a_n - a_n^2 = (4 - a_n)(3 + a_n) \\ge 0$. Nach dem Monotoniekriterium existiert $a$, und $a_{n+1}^2 = 12 + a_n$ gibt $a^2 = 12 + a$, also $(a - 4)(a + 3) = 0$. Wegen $a \\ge 0$ ist $a = 4$.",
+      "id": "v1",
+      "teil": "typen"
     },
     {
       "type": "truefalse",
-      "md": "Jede konvergente Folge ist monoton.",
-      "answer": false,
-      "explain": "$\\tfrac{(-1)^n}{n} \\to 0$ springt hin und her.",
-      "label": "Verständnis",
-      "id": "v2"
-    },
-    {
-      "type": "truefalse",
-      "md": "Eine monotone Folge mit einer konvergenten Teilfolge konvergiert.",
+      "md": "Eine monotone Folge, die eine konvergente Teilfolge hat (unendlich viele ihrer Glieder, in ihrer Reihenfolge ausgewählt), konvergiert.",
       "answer": true,
-      "explain": "Monotonie überträgt die Beschränktheit der Teilfolge auf die ganze Folge.",
-      "label": "Verständnis",
-      "id": "v3"
+      "explain": "Sei $(a_n)$ etwa wachsend und $a_{n_k} \\to a$. Die Teilfolge wächst ebenfalls, also ist $a_{n_k} \\le a$ für alle $k$. Zu jedem $n$ gibt es ein $n_k \\ge n$, und dann $a_n \\le a_{n_k} \\le a$. Die Folge ist also durch $a$ nach oben beschränkt und konvergiert nach dem Monotoniekriterium. Teilfolgen kommen genauer in der nächsten Lektion (Definition 9.26).",
+      "label": "Aussage prüfen",
+      "id": "v3",
+      "teil": "typen"
     },
     {
       "type": "truefalse",
       "md": "Ist $a_{n+1} = f(a_n)$ mit stetigem $f$ und $a_n \\to a$, so ist $f(a) = a$.",
       "answer": true,
-      "explain": "$a = \\lim a_{n+1} = \\lim f(a_n) = f(a)$. Aber Vorsicht: Erst Konvergenz zeigen, dann die Fixpunktgleichung lösen.",
-      "label": "Extrem",
-      "id": "v4"
+      "explain": "$a = \\lim a_{n+1} = \\lim f(a_n) = f(a)$, wobei das zweite Gleichheitszeichen die Stetigkeit von $f$ braucht; sie kommt erst in Kapitel 12. Vorsicht: Erst Konvergenz zeigen, dann die Fixpunktgleichung lösen.",
+      "label": "Über das Skript hinaus",
+      "id": "v4",
+      "teil": "typen"
     },
     {
       "id": "neu1",
       "type": "gen",
       "gen": "ana-monoton",
       "level": 1,
-      "label": "Heron"
+      "label": "Heron",
+      "teil": "typen"
     },
     {
       "id": "neu2",
       "type": "gen",
       "gen": "ana-monoton",
       "level": 2,
-      "label": "Fixpunkt"
+      "label": "Fixpunkt",
+      "teil": "typen"
     },
     {
       "id": "neu3",
       "type": "gen",
       "gen": "ana-monoton",
       "level": 3,
-      "label": "Zinsen"
+      "label": "Die Zahl e",
+      "teil": "typen"
     },
     {
       "id": "neu4",
       "type": "gen",
       "gen": "ana-monoton",
-      "level": 4
+      "level": 4,
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-monoton",
       "level": 4,
-      "id": "x41"
+      "id": "x41",
+      "teil": "typen"
+    },
+    {
+      "type": "gang",
+      "id": "ana1-b07-3a",
+      "teil": "blatt",
+      "knoten": "b7-3a",
+      "label": "Blatt 7 · Aufgabe 3 (i)",
+      "titel": "Eine rekursive Folge",
+      "md": "Sei $a_1 = 3$ und $a_{n+1} = \\dfrac{2 + a_n^2}{2a_n}$. Zeige $\\sqrt2 \\le a_{n+1} \\le a_n$ für alle $n$ und $\\lim a_n = \\sqrt2$.",
+      "haben": [
+        "$a_1 = 3$",
+        "$a_{n+1} = \\dfrac{2 + a_n^2}{2a_n}$"
+      ],
+      "wollen": {
+        "md": "$\\sqrt2 \\le a_{n+1} \\le a_n$ für alle $n$ und $a_n \\to \\sqrt2$"
+      },
+      "szene": {
+        "widget": "rekursion",
+        "params": {
+          "f": "(2 + x^2)/(2*x)",
+          "x0": 3,
+          "xmin": 0,
+          "xmax": 3.3,
+          "ymin": 0,
+          "ymax": 3.3,
+          "k": 0,
+          "schrankeText": "√2",
+          "fixText": "a = √2"
+        },
+        "caption": "Die Rekursion $a_{n+1} = f(a_n)$ mit $f(x) = \\frac{2 + x^2}{2x}$ als Treppe zwischen Graph und Diagonale."
+      },
+      "zuege": [
+        {
+          "frage": "Was stellst du zuerst sicher, damit die Rekursion überhaupt Sinn ergibt?",
+          "wahl": [
+            {
+              "md": "$a_n > 0$ für alle $n$",
+              "richtig": true
+            },
+            {
+              "md": "$a_n \\le 3$ für alle $n$",
+              "warum": "Das stimmt später auch, aber es verhindert nicht, dass durch $0$ geteilt wird."
+            },
+            {
+              "md": "$a_n \\in \\mathbb Q$ für alle $n$",
+              "warum": "Das stimmt, schließt aber $a_n = 0$ nicht aus, denn auch $0$ ist rational. Bei den Schranken hilft es ebenfalls nicht."
+            }
+          ],
+          "zeile": "Induktiv: $a_1 = 3 > 0$, und aus $a_n > 0$ folgt $a_{n+1} = \\frac{2 + a_n^2}{2a_n} > 0$.",
+          "grund": "Die Folge ist wohldefiniert und positiv; jeder Nenner ist von null verschieden.",
+          "szene": {
+            "to": {
+              "k": 1
+            },
+            "dur": 900,
+            "caption": "Ein Schritt der Treppe: senkrecht zum Graphen, waagerecht zur Diagonale."
+          },
+          "stuetzt": [
+            "ax-induktion"
+          ]
+        },
+        {
+          "frage": "Wie zeigst du $a_{n+1} \\ge \\sqrt2$?",
+          "wahl": [
+            {
+              "md": "$a_{n+1} - \\sqrt2$ als Quadrat über einem positiven Nenner schreiben",
+              "richtig": true
+            },
+            {
+              "md": "Die Konvergenz $a_n \\to \\sqrt2$ benutzen: Die Glieder nähern sich von oben",
+              "warum": "Den Grenzwert kennst du noch nicht. Er ist der zweite Teil der Behauptung und braucht diese Schranke erst. »Von oben« ist außerdem gerade das, was zu zeigen ist."
+            },
+            {
+              "md": "Erst $a_{n+1} \\ge a_n$ zeigen, dann von $a_1 = 3 \\ge \\sqrt2$ aus schließen",
+              "warum": "Die Folge fällt: $a_2 = \\frac{11}{6} < 3 = a_1$."
+            }
+          ],
+          "zeile": "Für alle $n$ gilt $a_{n+1} - \\sqrt2 = \\dfrac{a_n^2 - 2\\sqrt2\\,a_n + 2}{2a_n} = \\dfrac{(a_n - \\sqrt2)^2}{2a_n} \\ge 0$.",
+          "grund": "Im Zähler steht ein Quadrat, der Nenner ist positiv (erster Zug).",
+          "szene": {
+            "set": {
+              "schranke": 1.41421356
+            },
+            "caption": "Der Graph von $f$ liegt für $x > 0$ nie unter der Höhe $\\sqrt2$."
+          },
+          "stuetzt": []
+        },
+        {
+          "frage": "Wie zeigst du $a_{n+1} \\le a_n$?",
+          "wahl": [
+            {
+              "md": "Die Differenz $a_n - a_{n+1}$ bilden und $a_n \\ge \\sqrt2$ benutzen",
+              "richtig": true
+            },
+            {
+              "md": "Aus der Schranke $a_{n+1} \\ge \\sqrt2$ folgt $a_{n+1} \\le a_n$ direkt",
+              "warum": "Eine Schranke allein legt keine Richtung fest: $b_n = 3 + (-1)^n$ bleibt über $\\sqrt2$ und fällt nicht. Erst die Rekursion macht aus $a_n \\ge \\sqrt2$ die Ungleichung $a_{n+1} \\le a_n$, und das muss man nachrechnen."
+            },
+            {
+              "md": "Weil die Folge gegen $\\sqrt2$ konvergiert, fällt sie",
+              "warum": "Konvergenz liefert keine Monotonie: $\\sqrt2 + \\frac{(-1)^n}{n}$ konvergiert gegen $\\sqrt2$ und springt auf und ab. Den Grenzwert hast du außerdem noch gar nicht."
+            }
+          ],
+          "zeile": "$a_n - a_{n+1} = \\dfrac{a_n^2 - 2}{2a_n} \\ge 0$, denn $a_n \\ge \\sqrt2$: für $n = 1$ wegen $a_1 = 3$, für $n \\ge 2$ nach der Abschätzung davor (mit $n - 1$ statt $n$).",
+          "grund": "Aus $a_n \\ge \\sqrt2 > 0$ folgt $a_n^2 \\ge 2$.",
+          "szene": {
+            "to": {
+              "k": 4
+            },
+            "dur": 1200,
+            "caption": "Jede Stufe führt nach links: $a_{n+1} \\le a_n$."
+          },
+          "stuetzt": []
+        },
+        {
+          "frage": "Was folgt aus »fallend und nach unten beschränkt«?",
+          "wahl": [
+            {
+              "md": "$(a_n)$ konvergiert gegen ein $a$, und $a \\ge \\sqrt2$",
+              "richtig": true
+            },
+            {
+              "md": "$(a_n)$ konvergiert gegen $\\sqrt2$",
+              "warum": "Das Monotoniekriterium liefert nur, dass ein Grenzwert existiert, nämlich das Infimum. Dass er $\\sqrt2$ ist, muss man noch zeigen."
+            },
+            {
+              "md": "Noch nichts; man bräuchte zusätzlich die Cauchy-Eigenschaft",
+              "warum": "In $\\mathbb R$ reichen Monotonie und Beschränktheit. Das ist das Vollständigkeitsaxiom in anderer Gestalt."
+            }
+          ],
+          "zeile": "Nach dem Monotoniekriterium konvergiert $(a_n)$ gegen ein $a \\in \\mathbb R$, und $a \\ge \\sqrt2 > 0$.",
+          "grund": "Monoton fallend und nach unten beschränkt; die Ungleichung $a_n \\ge \\sqrt2$ bleibt im Grenzwert erhalten.",
+          "szene": {
+            "to": {
+              "k": 9
+            },
+            "dur": 1600,
+            "caption": "Die Treppe läuft in eine Ecke und kommt dort zur Ruhe."
+          },
+          "stuetzt": [
+            "s-monotonie",
+            "s-ordnung"
+          ]
+        },
+        {
+          "frage": "Wie bestimmst du $a$?",
+          "wahl": [
+            {
+              "md": "In der Rekursion $n \\to \\infty$ gehen: $a = \\frac{2 + a^2}{2a}$",
+              "richtig": true
+            },
+            {
+              "md": "$a = \\sqrt2$, weil $\\sqrt2$ die untere Schranke ist",
+              "warum": "Auch $1$ ist eine untere Schranke. Eine Schranke muss nicht der Grenzwert sein."
+            },
+            {
+              "md": "Die ersten Glieder ausrechnen: $a_5 \\approx 1{,}41421$",
+              "warum": "Endlich viele Glieder liefern eine Vermutung, keinen Beweis. Der Grenzwert hängt von keinem einzelnen Glied ab."
+            }
+          ],
+          "zeile": "Mit $a_{n+1} \\to a$ und den Grenzwertsätzen (erlaubt, da $a \\ge \\sqrt2 > 0$) folgt $a = \\frac{2 + a^2}{2a}$, also $a^2 = 2$ und wegen $a > 0$ schließlich $a = \\sqrt2$.",
+          "grund": "Die verschobene Folge $(a_{n+1})$ konvergiert gegen $a$ und nach den Grenzwertsätzen gegen $\\frac{2 + a^2}{2a}$; der Grenzwert ist eindeutig. $a \\ne 0$ und $a > 0$ folgen aus $a \\ge \\sqrt2$; aus $a_n > 0$ allein folgte nur $a \\ge 0$.",
+          "szene": {
+            "set": {
+              "fix": 1
+            },
+            "caption": "Der Grenzwert ist ein Fixpunkt: $f(a) = a$, Schnitt von Graph und Diagonale."
+          },
+          "stuetzt": [
+            "s-grenzwertsaetze",
+            "s-eindeutig"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Positivität $a_n > 0$ per Induktion vor jeder Division.",
+          "Die Darstellung $a_{n+1} - \\sqrt2 = \\frac{(a_n - \\sqrt2)^2}{2a_n}$ ist ausgerechnet.",
+          "Die Monotonie ist über $a_n - a_{n+1} = \\frac{a_n^2 - 2}{2a_n} \\ge 0$ gezeigt, der Fall $n = 1$ eigens erledigt.",
+          "Das Monotoniekriterium ist mit Voraussetzungen zitiert.",
+          "Der Grenzwert ist über $a = \\frac{2 + a^2}{2a}$ bestimmt. $a \\ne 0$ und $a > 0$ sind mit $a \\ge \\sqrt2$ begründet, nicht mit $a_n > 0$."
+        ]
+      }
     },
     {
       "id": "summary",
       "type": "summary",
       "md": "Das Wichtigste:",
       "points": [
-        "Monoton und beschränkt heißt konvergent, der Grenzwert ist das Supremum bzw. Infimum.",
-        "Der Satz liefert Konvergenz, ohne den Grenzwert zu kennen. Er beruht auf der Vollständigkeit.",
-        "Bei rekursiven Folgen findet man den Grenzwert aus $a = f(a)$, aber erst nach dem Konvergenzbeweis.",
-        "$e = \\lim (1 + \\tfrac1n)^n \\approx 2{,}71828$.",
-        "Rekursive Folgen: erst Monotonie und Beschränktheit, dann Fixpunktgleichung.",
+        "Monoton und beschränkt heißt konvergent; der Grenzwert ist das Supremum (wachsend) oder das Infimum (fallend) der Glieder.",
+        "Das Monotoniekriterium liefert Konvergenz, ohne den Grenzwert zu kennen. Es beruht auf der Vollständigkeit und ist in $\\Q$ falsch.",
+        "Bei rekursiven Folgen kommt der Grenzwert aus der Fixpunktgleichung, aber erst nach dem Konvergenzbeweis.",
+        "$e = \\lim \\bigl(1 + \\tfrac1n\\bigr)^n$: Die Folge wächst (Bernoulli, über den Quotienten) und bleibt unter $3$ (binomischer Lehrsatz), also $2 < e \\le 3$.",
         "Konvergent heißt nicht monoton.",
-        "Monoton und beschränkt heißt konvergent, Grenzwert ist das Supremum oder Infimum."
-      ]
+        "Monotonie und Schranke müssen erst ab einem Index gelten (Bemerkung 9.51)."
+      ],
+      "teil": "blatt"
     }
   ]
 }

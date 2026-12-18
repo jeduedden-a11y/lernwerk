@@ -1,8 +1,8 @@
 {
   "id": "ana1-umkehr",
   "title": "Umkehrfunktionen",
-  "subtitle": "Stetigkeit und Ableitung der Umkehrung",
-  "source": "Lehrbuchstandard Analysis I, ergänzend zum Skript Jarohs",
+  "subtitle": "Die Ableitung der Umkehrung und die Arkusfunktionen",
+  "source": "Skript Jarohs, Kapitel 13 (Satz 13.8 bis Beispiel 13.10, Definition und Satz 13.19, Bemerkung 13.20)",
   "vault": [
     {
       "path": "02 Wiki/Mathematik/11 Analysis I/Ableitung.md",
@@ -13,87 +13,127 @@
       "title": "Stetigkeit"
     }
   ],
+  "teile": {
+    "film": "Gespiegelte Tangenten",
+    "begriff": "Umkehrfunktion",
+    "satz": "Ableitung der Umkehrung, Arkustangens",
+    "beweis": "Folgen statt Formeln",
+    "typen": "Umkehrfunktionen ableiten"
+  },
   "steps": [
     {
       "id": "film",
       "type": "anim",
-      "md": "Die Ableitung von $\\arcsin$ folgt aus der von $\\sin$, ohne Grenzwertrechnung.",
-      "widget": "derivation",
+      "teil": "film",
+      "md": "$\\exp$ und $\\ln$ mit der Winkelhalbierenden (gestrichelt). An $\\exp$ liegt die Tangente im Punkt $a$, an $\\ln$ die Tangente im gespiegelten Punkt $e^a$.",
+      "widget": "plot",
       "params": {
-        "start": 0,
-        "lines": [
+        "x": [
+          -2,
+          3
+        ],
+        "y": [
+          -2,
+          3
+        ],
+        "vars": [
           {
-            "tex": "\\sin(\\arcsin y) = y",
-            "why": "Definition der Umkehrfunktion auf $[-1, 1]$."
-          },
-          {
-            "tex": "\\cos(\\arcsin y) \\cdot \\arcsin'(y) = 1",
-            "why": "Beide Seiten ableiten (Kettenregel)."
-          },
-          {
-            "tex": "\\arcsin'(y) = \\frac{1}{\\cos(\\arcsin y)}",
-            "why": "Umstellen, solange der Kosinus nicht null ist."
-          },
-          {
-            "tex": "\\cos(\\arcsin y) = \\sqrt{1 - y^2}",
-            "why": "$\\cos^2 + \\sin^2 = 1$, und auf $[-\\tfrac\\pi2, \\tfrac\\pi2]$ ist der Kosinus nicht negativ."
-          },
-          {
-            "tex": "\\arcsin'(y) = \\frac{1}{\\sqrt{1 - y^2}}\\quad (|y| < 1)",
-            "why": "An den Rändern $\\pm1$ ist $\\arcsin$ nicht differenzierbar: senkrechte Tangente."
+            "name": "a",
+            "min": -1.5,
+            "max": 1,
+            "value": -1,
+            "hidden": true
           }
-        ]
+        ],
+        "functions": [
+          {
+            "expr": "exp(x)",
+            "name": "f",
+            "label": "exp",
+            "labelAt": 0.75
+          },
+          {
+            "expr": "ln(x)",
+            "name": "g",
+            "label": "ln",
+            "labelAt": 2.4,
+            "color": "teal"
+          },
+          {
+            "expr": "x",
+            "name": "d",
+            "dashed": true,
+            "color": "gray",
+            "width": 1.4
+          }
+        ],
+        "tangents": [
+          {
+            "f": "f",
+            "at": "a",
+            "color": "orange",
+            "length": 0.9,
+            "slopeName": "m1"
+          },
+          {
+            "f": "g",
+            "at": "exp(a)",
+            "color": "green",
+            "length": 0.9,
+            "slopeName": "m2"
+          }
+        ],
+        "points": [
+          {
+            "x": "a",
+            "on": "f",
+            "color": "orange"
+          },
+          {
+            "x": "exp(a)",
+            "on": "g",
+            "color": "green"
+          }
+        ],
+        "readout": "Steigung von exp in $a$: {exp(a)|3}, von ln in $e^a$: {exp(-a)|3}"
       },
-      "int": [
-        "k"
-      ],
       "timeline": [
         {
-          "caption": "Die Gleichung, die die Umkehrfunktion festlegt.",
-          "to": {
-            "k": 1
-          },
-          "dur": 900
+          "caption": "$\\ln$ ist die Umkehrfunktion von $\\exp$. Ihr Graph ist das Spiegelbild an der Geraden $y = x$: Aus dem Punkt $(a, e^a)$ wird $(e^a, a)$."
         },
         {
-          "caption": "Ableiten.",
-          "to": {
-            "k": 2
-          },
-          "dur": 900
+          "caption": "Mit dem Graphen wird auch die Tangente gespiegelt. Im Steigungsdreieck tauschen Breite und Höhe die Rollen, aus der Steigung $m$ wird $\\tfrac1m$."
         },
         {
-          "caption": "Umstellen.",
+          "caption": "Wir lassen $a$ wandern. Die Steigung von $\\exp$ in $a$ ist $e^a$, die von $\\ln$ in $e^a$ ist $e^{-a}$: immer Kehrwerte.",
           "to": {
-            "k": 3
+            "a": 1
           },
-          "dur": 900
+          "dur": 2600
         },
         {
-          "caption": "Mit dem Pythagoras vereinfachen.",
+          "caption": "Bei $a = 0$ haben beide Tangenten die Steigung $1$; sie liegen parallel zur Spiegelachse.",
           "to": {
-            "k": 4
+            "a": 0
           },
-          "dur": 900
+          "dur": 1400
         },
         {
-          "caption": "Und die Grenzen der Formel.",
-          "to": {
-            "k": 5
-          },
-          "dur": 900
+          "caption": "Wo eine Funktion waagerechte Tangente hat, etwa $x^3$ in $0$, wird die gespiegelte Tangente senkrecht: $\\sqrt[3]{y}$ ist in $0$ nicht differenzierbar."
         }
       ]
     },
     {
+      "id": "intuition",
       "type": "text",
-      "md": "> [!theorem] Umkehrfunktion\n> Ist $f$ auf einem Intervall stetig und streng monoton, so ist $f^{-1}$ stetig und streng monoton. Ist $f$ zusätzlich in $x_0$ differenzierbar mit $f'(x_0) \\ne 0$, so ist $f^{-1}$ in $y_0 = f(x_0)$ differenzierbar mit\n>\n> $$(f^{-1})'(y_0) = \\frac{1}{f'(x_0)}.$$",
-      "id": "t1"
+      "teil": "begriff",
+      "md": "Der Graph von $f^{-1}$ ist der an der Winkelhalbierenden gespiegelte Graph von $f$: Aus $(x, y)$ wird $(y, x)$. Mit dem Graphen spiegelt sich die Tangente, und aus einer Steigung $m$ wird $\\tfrac1m$. Deshalb ist $(f^{-1})'(f(a)) = \\tfrac{1}{f'(a)}$. Wo $f'(a) = 0$ ist, wird aus der waagerechten Tangente eine senkrechte, wie bei $\\sqrt[3]{y}$ in $0$."
     },
     {
+      "id": "definition",
       "type": "text",
-      "md": "Geometrisch: Der Graph von $f^{-1}$ ist der an der Winkelhalbierenden gespiegelte Graph; Steigungen werden zu Kehrwerten. Wo $f' = 0$, hat $f^{-1}$ eine senkrechte Tangente, wie $\\sqrt[3]y$ bei $0$.",
-      "id": "t2"
+      "teil": "begriff",
+      "md": "> [!definition] Umkehrfunktion\n> Ist $f\\colon D_1 \\to D_2$ bijektiv, so gibt es zu jedem $y \\in D_2$ genau ein $x \\in D_1$ mit $f(x) = y$. Die Abbildung $f^{-1}\\colon D_2 \\to D_1$, $y \\mapsto x$, heißt **Umkehrfunktion** von $f$. Es gilt $f^{-1}(f(x)) = x$ für $x \\in D_1$ und $f(f^{-1}(y)) = y$ für $y \\in D_2$.\n\n> [!beispiel] Beispiel\n> $\\exp\\colon \\R \\to (0, \\infty)$ ist bijektiv (Definition und Satz 12.35); die Umkehrfunktion ist $\\ln\\colon (0, \\infty) \\to \\R$.\n\n> [!beispiel] Nichtbeispiel\n> $\\sin\\colon \\R \\to [-1, 1]$ ist nicht injektiv, etwa $\\sin 0 = \\sin \\pi$, und hat keine Umkehrfunktion. Erst die Einschränkung auf $[-\\tfrac\\pi2, \\tfrac\\pi2]$ ist bijektiv auf $[-1, 1]$; ihre Umkehrung ist $\\arcsin$."
     },
     {
       "id": "notiz",
@@ -147,7 +187,8 @@
         "md": "$f(x) = |x|$ ist in $x_0 = 0$ stetig, aber nicht differenzierbar.",
         "answer": true,
         "explain": "Der Differenzenquotient $\\tfrac{|h|}{h}$ ist $1$ für $h > 0$ und $-1$ für $h < 0$, hat also keinen Grenzwert. Stetig ist $|x|$ überall."
-      }
+      },
+      "teil": "begriff"
     },
     {
       "id": "notiz2",
@@ -223,35 +264,494 @@
           }
         ],
         "explain": "$|f(x)| \\le |x| \\to 0$, also stetig. Der Differenzenquotient $\\tfrac{f(h)}{h} = \\sin\\tfrac1h$ hat keinen Grenzwert. Differenzierbar ohne stetig gibt es nicht."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 13.8 (Ableitung der Umkehrfunktion)\n> Seien $D_1, D_2 \\subset \\C$, $a \\in D_1$ Häufungspunkt von $D_1$ und $f\\colon D_1 \\to D_2$ bijektiv. Ist $f$ in $a$ differenzierbar mit $f'(a) \\ne 0$ und ist $f^{-1}$ in $y = f(a)$ stetig, so ist $f^{-1}$ in $y$ differenzierbar mit\n> $$(f^{-1})'(y) = \\frac{1}{f'(a)} = \\frac{1}{f'(f^{-1}(y))}.$$\n> - $f'(a) \\ne 0$ ist nötig: $x^3$ hat in $0$ die Ableitung $0$, und $\\sqrt[3]{y}$ ist in $0$ nicht differenzierbar, der Differenzenquotient $y^{-2/3}$ ist unbeschränkt.\n> - Die **Stetigkeit von $f^{-1}$** ist nötig: $f(x) = x$ auf $[0, 1)$ und $f(x) = x - 1$ auf $[2, 3]$ bildet $[0, 1) \\cup [2, 3]$ streng wachsend und bijektiv auf $[0, 2]$ ab und ist in $a = 2$ differenzierbar mit $f'(2) = 1$. Aber $f^{-1}$ springt in $1 = f(2)$ von Werten nahe $1$ auf den Wert $2$ und ist dort nicht differenzierbar. Der Definitionsbereich ist kein Intervall.\n\n> [!satz] Bemerkung 13.9 (Umkehrfunktion in $\\R$)\n> Ist $I \\subset \\R$ ein Intervall und $f\\colon I \\to \\R$ streng monoton und in $a$ differenzierbar mit $f'(a) \\ne 0$, so ist $f^{-1}\\colon f(I) \\to I$ nach Bemerkung 12.34 von selbst stetig, sogar ohne Stetigkeit von $f$ (Satz 12.33 bräuchte sie). Satz 13.8 greift also: $(f^{-1})'(f(a)) = \\tfrac{1}{f'(a)}$."
+    },
+    {
+      "id": "satz2",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Definition und Satz 13.19 (Tangens und Kotangens)\n> $\\tan = \\frac{\\sin}{\\cos}$ ist auf $(-\\tfrac\\pi2, \\tfrac\\pi2)$ differenzierbar, streng wachsend und bijektiv auf $\\R$, mit $\\tan'(x) = \\frac{1}{\\cos^2 x}$. Die Umkehrfunktion $\\arctan\\colon \\R \\to (-\\tfrac\\pi2, \\tfrac\\pi2)$ ist differenzierbar mit\n> $$\\arctan'(y) = \\frac{1}{1 + y^2}.$$\n> $\\cot = \\frac{\\cos}{\\sin}$ ist auf $(0, \\pi)$ streng fallend und bijektiv auf $\\R$, mit $\\cot'(x) = -\\frac{1}{\\sin^2 x}$. Wegen $\\cot(x) = -\\tan(x - \\tfrac\\pi2)$ ist $\\operatorname{arccot}(y) = \\tfrac\\pi2 - \\arctan(y)$, also $\\operatorname{arccot}'(y) = -\\frac{1}{1 + y^2}$.\n\n> [!beispiel] Beispiel 13.10\n> - $\\ln'(x) = \\frac{1}{\\exp'(\\ln x)} = \\frac{1}{e^{\\ln x}} = \\frac1x$ für $x > 0$.\n> - Für $a > 0$ ist $a^x = e^{x \\ln a}$, also $\\frac{d}{dx}\\,a^x = \\ln(a)\\,a^x$ (Kettenregel).\n> - Für festes $x \\in \\R$ ist $a \\mapsto a^x = e^{x \\ln a}$ auf $(0, \\infty)$ differenzierbar mit Ableitung $e^{x \\ln a} \\cdot \\frac{x}{a} = x\\,a^{x-1}$. Also gilt $(t^\\alpha)' = \\alpha\\,t^{\\alpha - 1}$ für $t > 0$ und jedes $\\alpha \\in \\R$.\n\n> [!tip] Bemerkung 13.20\n> Die Umkehrungen von $\\sinh$ und $\\cosh$ (Areafunktionen) behandelt man genauso; $\\operatorname{arsinh}$ ist unten als Aufgabentyp ausgeführt."
+    },
+    {
+      "id": "ana1-s-umkehr-ableitung",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-umkehr-ableitung",
+      "titel": "Ableitung der Umkehrfunktion",
+      "md": "Seien $D_1, D_2 \\subset \\C$, $f\\colon D_1 \\to D_2$ bijektiv und $a \\in D_1$ Häufungspunkt. Ist $f$ in $a$ differenzierbar mit $f'(a) \\ne 0$ und $f^{-1}$ in $y = f(a)$ stetig, so ist $f^{-1}$ in $y$ differenzierbar mit $(f^{-1})'(y) = \\frac{1}{f'(a)}$.",
+      "haben": [
+        "$f\\colon D_1 \\to D_2$ bijektiv, $a \\in D_1$ Häufungspunkt von $D_1$",
+        "$f$ in $a$ differenzierbar mit $f'(a) \\ne 0$",
+        "$f^{-1}$ stetig in $y = f(a)$"
+      ],
+      "wollen": {
+        "md": "$(f^{-1})'(y) = \\frac{1}{f'(a)}$",
+        "entpackt": "$y$ ist Häufungspunkt von $D_2$, und für jede Folge $(y_n) \\subset D_2 \\setminus \\set{y}$ mit $y_n \\to y$ gilt $\\frac{f^{-1}(y_n) - f^{-1}(y)}{y_n - y} \\to \\frac{1}{f'(a)}$"
+      },
+      "zuege": [
+        {
+          "frage": "Differenzierbarkeit in $y$ setzt voraus, dass $y$ Häufungspunkt von $D_2$ ist. Woher weißt du das?",
+          "wahl": [
+            {
+              "md": "Eine Folge $x_n \\to a$ in $D_1 \\setminus \\set{a}$ abbilden: $f(x_n) \\to y$ und $f(x_n) \\ne y$",
+              "richtig": true
+            },
+            {
+              "md": "Aus der Stetigkeit von $f^{-1}$ im Punkt $y$",
+              "warum": "In einem isolierten Punkt ist jede Funktion stetig (Beispiel 12.19.7). Stetigkeit von $f^{-1}$ in $y$ sagt also nichts darüber, ob $y$ Häufungspunkt ist."
+            },
+            {
+              "md": "Jeder Punkt von $D_2$ ist Häufungspunkt, da $f$ bijektiv ist",
+              "warum": "Bijektiv sagt nichts über die Lage der Punkte. Für $f(x) = x$ auf $[0, 1] \\cup \\set{5}$ ist $5$ ein isolierter Punkt von $D_2$."
+            }
+          ],
+          "zeile": "Da $a$ Häufungspunkt ist, gibt es $(x_n) \\subset D_1 \\setminus \\set{a}$ mit $x_n \\to a$. Nach Satz 13.3 ist $f$ in $a$ stetig, also $f(x_n) \\to y$, und wegen der Injektivität ist $f(x_n) \\ne y$. Also ist $y$ Häufungspunkt von $D_2$.",
+          "grund": "Differenzierbar heißt stetig; injektiv heißt: verschiedene Stellen haben verschiedene Werte.",
+          "stuetzt": [
+            "s-diff-stetig",
+            "def-bijektiv",
+            "def-haeufungspunkt-menge"
+          ]
+        },
+        {
+          "frage": "Wie weist du den Grenzwert des Differenzenquotienten von $f^{-1}$ in $y$ nach?",
+          "wahl": [
+            {
+              "md": "Mit beliebiger Folge $(y_n) \\subset D_2 \\setminus \\set{y}$, $y_n \\to y$, und $x_n := f^{-1}(y_n)$",
+              "richtig": true
+            },
+            {
+              "md": "Die Gleichung $f(f^{-1}(z)) = z$ nach der Kettenregel ableiten",
+              "warum": "Die Kettenregel setzt voraus, dass $f^{-1}$ in $y$ differenzierbar ist, und genau das ist zu zeigen. Die Rechnung liefert nur die Formel, falls die Ableitung existiert."
+            },
+            {
+              "md": "Mit der speziellen Folge $y_n = y + \\tfrac1n$ und $x_n := f^{-1}(y_n)$",
+              "warum": "Ein Funktionsgrenzwert verlangt den Grenzwert längs **jeder** Folge in $D_2 \\setminus \\set{y}$. Außerdem muss $y + \\tfrac1n$ gar nicht in $D_2$ liegen."
+            }
+          ],
+          "zeile": "Sei $(y_n) \\subset D_2 \\setminus \\set{y}$ beliebig mit $y_n \\to y$, und sei $x_n := f^{-1}(y_n) \\in D_1$.",
+          "grund": "Folgenkriterium für den Grenzwert $z \\to y$ (Definition 12.18).",
+          "stuetzt": [
+            "def-funktionsgrenzwert"
+          ]
+        },
+        {
+          "frage": "Was weißt du über die Folge $(x_n)$?",
+          "wahl": [
+            {
+              "md": "$x_n \\ne a$ für alle $n$, und $x_n \\to a$",
+              "richtig": true
+            },
+            {
+              "md": "$x_n \\ne a$, und $x_n \\to a$ folgt aus der Stetigkeit von $f$",
+              "warum": "Stetigkeit von $f$ führt von $x_n \\to a$ zu $f(x_n) \\to f(a)$, nicht umgekehrt. Den Rückweg liefert erst die Stetigkeit von $f^{-1}$; ohne sie scheitert er (Gegenbeispiel im Satz)."
+            },
+            {
+              "md": "$x_n \\to a$, wobei $x_n = a$ für einzelne $n$ vorkommen darf",
+              "warum": "$x_n = a$ hieße $y_n = f(x_n) = f(a) = y$; aber $y_n \\ne y$ nach Wahl der Folge."
+            }
+          ],
+          "zeile": "Da $f^{-1}$ injektiv ist und $y_n \\ne y$, ist $x_n \\ne a$. Da $f^{-1}$ in $y$ stetig ist, gilt $x_n = f^{-1}(y_n) \\to f^{-1}(y) = a$.",
+          "grund": "Hier geht die Stetigkeit von $f^{-1}$ ein; ohne sie könnte $x_n$ von $a$ wegspringen.",
+          "stuetzt": [
+            "def-stetig",
+            "def-bijektiv"
+          ]
+        },
+        {
+          "frage": "Wie schreibst du den Differenzenquotienten von $f^{-1}$ mit $x_n$ und $a$?",
+          "wahl": [
+            {
+              "md": "$\\frac{f^{-1}(y_n) - f^{-1}(y)}{y_n - y} = \\frac{x_n - a}{f(x_n) - f(a)}$",
+              "richtig": true
+            },
+            {
+              "md": "$\\frac{f^{-1}(y_n) - f^{-1}(y)}{y_n - y} = \\frac{f(x_n) - f(a)}{x_n - a}$",
+              "warum": "Zähler und Nenner sind vertauscht: Oben steht $f^{-1}(y_n) - f^{-1}(y) = x_n - a$, unten $y_n - y = f(x_n) - f(a)$."
+            },
+            {
+              "md": "$\\frac{f^{-1}(y_n) - f^{-1}(y)}{y_n - y} = \\frac{1}{f'(x_n)}$",
+              "warum": "$f$ ist nur in $a$ als differenzierbar vorausgesetzt, $f'(x_n)$ muss es nicht geben. Selbst der Mittelwertsatz in $\\R$ gäbe nur $f'(\\xi_n)$ an einer Zwischenstelle, nicht $f'(x_n)$."
+            }
+          ],
+          "zeile": "Es gilt $\\frac{f^{-1}(y_n) - f^{-1}(y)}{y_n - y} = \\frac{x_n - a}{f(x_n) - f(a)}$, und beide Differenzen sind $\\ne 0$.",
+          "grund": "$f^{-1}(y_n) = x_n$, $f^{-1}(y) = a$, $y_n = f(x_n)$ und $y = f(a)$; dazu $x_n \\ne a$ und $y_n \\ne y$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Warum strebt $\\frac{x_n - a}{f(x_n) - f(a)}$ gegen $\\frac{1}{f'(a)}$?",
+          "wahl": [
+            {
+              "md": "Es ist der Kehrwert von $\\frac{f(x_n) - f(a)}{x_n - a} \\to f'(a) \\ne 0$",
+              "richtig": true
+            },
+            {
+              "md": "Es ist der Kehrwert von $\\frac{f(x_n) - f(a)}{x_n - a} \\to f'(a)$; $f'(a) \\ne 0$ spielt keine Rolle",
+              "warum": "Für $f'(a) = 0$ strebt der Kehrwert nicht gegen eine Zahl, siehe $x^3$ in $0$. Der Grenzwertsatz für Kehrwerte braucht einen Grenzwert $\\ne 0$."
+            },
+            {
+              "md": "Der Nenner $f(x_n) - f(a)$ strebt gegen $f'(a)$, der Zähler gegen $1$",
+              "warum": "Der Nenner strebt gegen $0$, der Zähler auch. Gegen $f'(a)$ strebt erst der Differenzenquotient $\\frac{f(x_n) - f(a)}{x_n - a}$."
+            }
+          ],
+          "zeile": "Nach Definition 13.1 gilt $\\frac{f(x_n) - f(a)}{x_n - a} \\to f'(a) \\ne 0$, also $\\frac{x_n - a}{f(x_n) - f(a)} \\to \\frac{1}{f'(a)}$. Da $(y_n)$ beliebig war, ist $f^{-1}$ in $y$ differenzierbar mit $(f^{-1})'(y) = \\frac{1}{f'(a)}$.",
+          "grund": "$(x_n) \\subset D_1 \\setminus \\set{a}$ strebt gegen $a$; dann der Grenzwertsatz für Kehrwerte (Satz 9.8), anwendbar wegen $f'(a) \\ne 0$.",
+          "stuetzt": [
+            "def-ableitung",
+            "s-grenzwertsaetze",
+            "def-funktionsgrenzwert"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$y = f(a)$ ist als Häufungspunkt von $D_2$ begründet (Satz 13.3 und Injektivität).",
+          "Der Grenzwert wird längs einer beliebigen Folge $y_n \\to y$ in $D_2 \\setminus \\set{y}$ geprüft, nicht über die Kettenregel.",
+          "$x_n \\ne a$ kommt aus der Injektivität, $x_n \\to a$ aus der Stetigkeit von $f^{-1}$.",
+          "Der Quotient ist der Kehrwert des Differenzenquotienten von $f$, und $f'(a) \\ne 0$ ist benutzt."
+        ]
       }
     },
     {
-      "type": "numeric",
-      "label": "Rechnen",
-      "md": "$f(x) = x^3 + x$. Berechne $(f^{-1})'(2)$ (zwei Nachkommastellen).",
-      "answer": 0.25,
-      "tolerance": 0.006,
-      "placeholder": "Zahl",
-      "explain": "$f(1) = 2$, $f'(1) = 4$, also $\\tfrac14$. Die Umkehrfunktion selbst muss man dafür nicht kennen.",
-      "id": "n1"
+      "id": "ana1-s-arctan",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-arctan",
+      "titel": "Der Arkustangens",
+      "md": "$\\tan = \\frac{\\sin}{\\cos}$ bildet $(-\\tfrac\\pi2, \\tfrac\\pi2)$ bijektiv auf $\\R$ ab, und $\\arctan = \\tan^{-1}$ ist differenzierbar mit $\\arctan'(y) = \\frac{1}{1 + y^2}$.",
+      "haben": [
+        "$\\sin' = \\cos$, $\\cos' = -\\sin$ und $\\cos^2 + \\sin^2 = 1$",
+        "$\\cos > 0$ auf $(-\\tfrac\\pi2, \\tfrac\\pi2)$, $\\cos(\\pm\\tfrac\\pi2) = 0$ und $\\sin(\\pm\\tfrac\\pi2) = \\pm 1$"
+      ],
+      "wollen": {
+        "md": "$\\tan\\colon (-\\tfrac\\pi2, \\tfrac\\pi2) \\to \\R$ ist bijektiv, und $\\arctan'(y) = \\frac{1}{1 + y^2}$ für alle $y \\in \\R$"
+      },
+      "zuege": [
+        {
+          "frage": "Was ist $\\tan'$ auf $(-\\tfrac\\pi2, \\tfrac\\pi2)$?",
+          "wahl": [
+            {
+              "md": "$\\frac{\\cos^2 + \\sin^2}{\\cos^2} = \\frac{1}{\\cos^2}$",
+              "richtig": true
+            },
+            {
+              "md": "$\\frac{\\cos^2 - \\sin^2}{\\cos^2} = 1 - \\tan^2$",
+              "warum": "Vorzeichenfehler: Die Quotientenregel gibt $\\frac{\\sin' \\cos - \\sin \\cos'}{\\cos^2} = \\frac{\\cos^2 - \\sin \\cdot (-\\sin)}{\\cos^2}$, also ein Plus."
+            },
+            {
+              "md": "$\\frac{\\sin'}{\\cos'} = \\frac{\\cos}{-\\sin} = -\\cot$",
+              "warum": "Zähler und Nenner getrennt abzuleiten ist nicht die Quotientenregel. Schon bei $\\frac{x}{1}$ gäbe das $\\frac{1}{0}$."
+            }
+          ],
+          "zeile": "Da $\\cos \\ne 0$ auf $(-\\tfrac\\pi2, \\tfrac\\pi2)$, ist $\\tan$ dort differenzierbar mit $\\tan' = \\frac{\\cos \\cdot \\cos - \\sin \\cdot (-\\sin)}{\\cos^2} = \\frac{1}{\\cos^2} > 0$.",
+          "grund": "Quotientenregel (Satz 13.6) und $\\cos^2 + \\sin^2 = 1$.",
+          "stuetzt": [
+            "s-ableitungsregeln"
+          ]
+        },
+        {
+          "frage": "Warum ist $\\tan$ auf $(-\\tfrac\\pi2, \\tfrac\\pi2)$ injektiv?",
+          "wahl": [
+            {
+              "md": "$\\tan' > 0$ auf dem Intervall, also wächst $\\tan$ streng",
+              "richtig": true
+            },
+            {
+              "md": "$\\tan$ ist stetig auf dem Intervall, also injektiv",
+              "warum": "Stetigkeit erzwingt keine Injektivität: $\\cos$ ist stetig auf $(-\\tfrac\\pi2, \\tfrac\\pi2)$ und nimmt jeden Wert in $(0, 1)$ zweimal an."
+            },
+            {
+              "md": "$\\tan$ ist ungerade, also injektiv",
+              "warum": "Ungerade heißt $\\tan(-x) = -\\tan(x)$; das schließt gleiche Werte an verschiedenen Stellen nicht aus. $\\sin$ ist auch ungerade und auf $\\R$ nicht injektiv."
+            }
+          ],
+          "zeile": "Auf dem Intervall $(-\\tfrac\\pi2, \\tfrac\\pi2)$ ist $\\tan' > 0$, nach Korollar 13.16 ist $\\tan$ dort streng wachsend und damit injektiv.",
+          "grund": "Korollar 13.16.2; streng monotone Funktionen sind injektiv.",
+          "stuetzt": [
+            "s-monotonie-ableitung",
+            "def-monoton-funktion"
+          ]
+        },
+        {
+          "frage": "Warum nimmt $\\tan$ jeden reellen Wert an?",
+          "wahl": [
+            {
+              "md": "$\\tan \\to \\pm\\infty$ an den Rändern, dazu Stetigkeit und Zwischenwertsatz",
+              "richtig": true
+            },
+            {
+              "md": "$\\tan$ ist stetig und streng wachsend, das genügt schon",
+              "warum": "Das genügt nicht: $\\arctan$ selbst ist stetig und streng wachsend auf $\\R$, trifft aber nur $(-\\tfrac\\pi2, \\tfrac\\pi2)$. Es braucht das Verhalten an den Rändern."
+            },
+            {
+              "md": "$\\tan(\\pm\\tfrac\\pi2) = \\pm\\infty$, und dazwischen liegt jeder Wert",
+              "warum": "$\\pm\\tfrac\\pi2$ gehören nicht zum Definitionsbereich, und $\\infty$ ist kein Funktionswert. Gemeint sein kann nur der Grenzwert, und dann braucht es den Zwischenwertsatz auf Teilintervallen."
+            }
+          ],
+          "zeile": "Für $x \\to \\tfrac\\pi2$ gilt $\\sin x \\to 1$ und $\\cos x \\to 0$ mit $\\cos x > 0$, also $\\tan x \\to \\infty$; ebenso $\\tan x \\to -\\infty$ für $x \\to -\\tfrac\\pi2$. Mit der Stetigkeit und dem Zwischenwertsatz ist $\\tan$ surjektiv auf $\\R$.",
+          "grund": "Zu $s \\in \\R$ gibt es $u < v$ im Intervall mit $\\tan u < s < \\tan v$, und der Zwischenwertsatz auf $[u, v]$ liefert ein Urbild (Bemerkung 12.30).",
+          "stuetzt": [
+            "s-zws",
+            "s-surjektiv-rand"
+          ]
+        },
+        {
+          "frage": "Welche Voraussetzung von Satz 13.8 fehlt noch, und woher kommt sie?",
+          "wahl": [
+            {
+              "md": "Die Stetigkeit von $\\arctan$, aus Satz 12.33",
+              "richtig": true
+            },
+            {
+              "md": "Keine: Bijektiv und $\\tan' \\ne 0$ genügen schon",
+              "warum": "Satz 13.8 verlangt außerdem die Stetigkeit der Umkehrfunktion im Punkt; ohne sie scheitert er (Gegenbeispiel im Satz-Teil)."
+            },
+            {
+              "md": "Die Differenzierbarkeit von $\\arctan$, für die Kettenregel",
+              "warum": "Die Differenzierbarkeit von $\\arctan$ ist die Folgerung von Satz 13.8, keine Voraussetzung."
+            }
+          ],
+          "zeile": "Als stetige, streng monotone Funktion auf einem Intervall hat $\\tan$ eine stetige Umkehrfunktion $\\arctan\\colon \\R \\to (-\\tfrac\\pi2, \\tfrac\\pi2)$ (Satz 12.33). Mit $\\tan' \\ne 0$ gibt Satz 13.8 für jedes $y \\in \\R$: $\\arctan'(y) = \\frac{1}{\\tan'(\\arctan y)} = \\cos^2(\\arctan y)$.",
+          "grund": "Satz 13.8 mit $f = \\tan$ und $a = \\arctan y$; der Kehrwert von $\\frac{1}{\\cos^2}$ ist $\\cos^2$.",
+          "stuetzt": [
+            "s-umkehr-stetig",
+            "s-umkehr-ableitung"
+          ]
+        },
+        {
+          "frage": "Wie drückst du $\\cos^2(\\arctan y)$ durch $y$ aus?",
+          "wahl": [
+            {
+              "md": "$\\cos^2 = \\frac{\\cos^2}{\\cos^2 + \\sin^2} = \\frac{1}{1 + \\tan^2}$, also $\\frac{1}{1 + y^2}$",
+              "richtig": true
+            },
+            {
+              "md": "$\\cos^2 = 1 - \\sin^2$, also $1 - y^2$",
+              "warum": "$\\sin(\\arctan y)$ ist nicht $y$, sondern $\\tan(\\arctan y) = y$. Für $y = 1$ gäbe das $0$, richtig ist $\\tfrac12$."
+            },
+            {
+              "md": "$\\cos = \\frac{1}{\\sqrt{1 + \\tan^2}}$, also $\\frac{1}{\\sqrt{1 + y^2}}$",
+              "warum": "Das ist $\\cos(\\arctan y)$, gesucht ist das Quadrat. Für $y = 1$ gäbe das $\\tfrac{1}{\\sqrt2}$ statt $\\tfrac12$."
+            }
+          ],
+          "zeile": "Mit $\\cos^2 + \\sin^2 = 1$ ist $\\cos^2 = \\frac{\\cos^2}{\\cos^2 + \\sin^2} = \\frac{1}{1 + \\tan^2}$, also $\\arctan'(y) = \\frac{1}{1 + \\tan^2(\\arctan y)} = \\frac{1}{1 + y^2}$.",
+          "grund": "Zähler und Nenner durch $\\cos^2 \\ne 0$ geteilt; $\\tan(\\arctan y) = y$.",
+          "stuetzt": []
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$\\tan' = \\frac{1}{\\cos^2} > 0$ ist mit der Quotientenregel berechnet.",
+          "Die Injektivität kommt aus der strengen Monotonie (Korollar 13.16).",
+          "Die Surjektivität kommt aus den Grenzwerten $\\pm\\infty$ an beiden Rändern und dem Zwischenwertsatz.",
+          "Die Stetigkeit von $\\arctan$ ist mit Satz 12.33 begründet, bevor Satz 13.8 angewandt wird.",
+          "$\\cos^2 = \\frac{1}{1 + \\tan^2}$ und $\\tan(\\arctan y) = y$ führen auf $\\frac{1}{1 + y^2}$."
+        ]
+      }
+    },
+    {
+      "id": "ana1-t-arkus",
+      "type": "gang",
+      "teil": "typen",
+      "label": "Ableitung einer Arkus- oder Areafunktion herleiten",
+      "titel": "Ableitung von arsinh",
+      "md": "Zeige: $\\sinh\\colon \\R \\to \\R$ ist bijektiv, und $\\operatorname{arsinh} = \\sinh^{-1}$ ist differenzierbar mit $\\operatorname{arsinh}'(y) = \\frac{1}{\\sqrt{1 + y^2}}$.",
+      "haben": [
+        "$\\sinh x = \\tfrac12(e^x - e^{-x})$, $\\cosh x = \\tfrac12(e^x + e^{-x})$",
+        "$\\sinh' = \\cosh$, $\\cosh' = \\sinh$ und $\\cosh^2 - \\sinh^2 = 1$"
+      ],
+      "wollen": {
+        "md": "$\\sinh$ ist bijektiv, und $\\operatorname{arsinh}'(y) = \\frac{1}{\\sqrt{1 + y^2}}$ für alle $y \\in \\R$"
+      },
+      "zuege": [
+        {
+          "frage": "Warum ist $\\sinh$ injektiv?",
+          "wahl": [
+            {
+              "md": "$\\sinh' = \\cosh \\ge 1 > 0$, also wächst $\\sinh$ streng",
+              "richtig": true
+            },
+            {
+              "md": "$\\sinh$ ist ungerade, also injektiv",
+              "warum": "Ungerade heißt nur $\\sinh(-x) = -\\sinh(x)$. $\\sin$ ist auch ungerade und auf $\\R$ nicht injektiv."
+            },
+            {
+              "md": "$\\sinh$ ist stetig mit einziger Nullstelle $0$",
+              "warum": "Eine einzige Nullstelle schließt gleiche Werte an anderen Stellen nicht aus: $x^2$ ist stetig mit einziger Nullstelle $0$ und nimmt den Wert $1$ in $\\pm 1$ an."
+            }
+          ],
+          "zeile": "$\\sinh' = \\cosh = \\tfrac12(e^x + e^{-x}) \\ge 1 > 0$ auf $\\R$; nach Korollar 13.16 ist $\\sinh$ streng wachsend, also injektiv.",
+          "grund": "$e^x + e^{-x} - 2 = (e^{x/2} - e^{-x/2})^2 \\ge 0$.",
+          "stuetzt": [
+            "s-monotonie-ableitung"
+          ]
+        },
+        {
+          "frage": "Warum trifft $\\sinh$ jede reelle Zahl?",
+          "wahl": [
+            {
+              "md": "$\\sinh x \\to \\pm\\infty$ für $x \\to \\pm\\infty$, dazu der Zwischenwertsatz",
+              "richtig": true
+            },
+            {
+              "md": "$\\sinh x \\to \\infty$ für $x \\to \\infty$, dazu der Zwischenwertsatz",
+              "warum": "Das liefert nur die Werte ab $\\sinh 0 = 0$ aufwärts. Für die negativen Werte braucht es auch $x \\to -\\infty$."
+            },
+            {
+              "md": "$\\sinh$ ist stetig und streng wachsend auf $\\R$, das genügt",
+              "warum": "Das genügt nicht: $\\arctan$ ist stetig und streng wachsend auf $\\R$ und trifft nur $(-\\tfrac\\pi2, \\tfrac\\pi2)$."
+            }
+          ],
+          "zeile": "Für $x \\ge 0$ ist $\\sinh x \\ge \\tfrac12(e^x - 1) \\to \\infty$, und da $\\sinh$ ungerade ist, gilt $\\sinh x \\to -\\infty$ für $x \\to -\\infty$. Mit Stetigkeit und Zwischenwertsatz trifft $\\sinh$ jede reelle Zahl.",
+          "grund": "Bemerkung 12.30: stetig, und an den beiden Rändern gegen $-\\infty$ und $\\infty$.",
+          "stuetzt": [
+            "s-zws",
+            "s-surjektiv-rand"
+          ]
+        },
+        {
+          "frage": "Was liefert Satz 13.8 für $\\operatorname{arsinh}$?",
+          "wahl": [
+            {
+              "md": "$\\operatorname{arsinh}'(y) = \\frac{1}{\\cosh(\\operatorname{arsinh} y)}$",
+              "richtig": true
+            },
+            {
+              "md": "$\\operatorname{arsinh}'(y) = \\frac{1}{\\cosh y}$",
+              "warum": "Die Ableitung von $\\sinh$ wird an der Stelle $a = \\operatorname{arsinh} y$ genommen, nicht in $y$. Für $y = \\sinh 1$ gäbe das $\\frac{1}{\\cosh(\\sinh 1)}$ statt $\\frac{1}{\\cosh 1}$."
+            },
+            {
+              "md": "$\\operatorname{arsinh}'(y) = \\cosh(\\operatorname{arsinh} y)$",
+              "warum": "Satz 13.8 gibt den Kehrwert $\\frac{1}{f'(a)}$, nicht $f'(a)$."
+            }
+          ],
+          "zeile": "$\\sinh$ ist stetig und streng monoton, also ist $\\operatorname{arsinh}$ stetig (Satz 12.33). Wegen $\\cosh \\ne 0$ gibt Satz 13.8 für jedes $y \\in \\R$: $\\operatorname{arsinh}'(y) = \\frac{1}{\\cosh(\\operatorname{arsinh} y)}$.",
+          "grund": "Satz 13.8 mit $f = \\sinh$ und $a = \\operatorname{arsinh} y$.",
+          "stuetzt": [
+            "s-umkehr-stetig",
+            "s-umkehr-ableitung"
+          ]
+        },
+        {
+          "frage": "Wie drückst du $\\cosh(\\operatorname{arsinh} y)$ durch $y$ aus?",
+          "wahl": [
+            {
+              "md": "$+\\sqrt{1 + y^2}$, aus $\\cosh^2 = 1 + \\sinh^2$ und $\\cosh > 0$",
+              "richtig": true
+            },
+            {
+              "md": "$\\pm\\sqrt{1 + y^2}$, aus $\\cosh^2 = 1 + \\sinh^2$",
+              "warum": "$\\cosh > 0$ legt das Vorzeichen fest. Eine »Ableitung« mit $\\pm$ wäre keine Funktion von $y$."
+            },
+            {
+              "md": "$\\sqrt{1 - y^2}$, aus $\\cosh^2 + \\sinh^2 = 1$",
+              "warum": "Verwechslung mit $\\cos^2 + \\sin^2 = 1$. Für die hyperbolischen Funktionen gilt $\\cosh^2 - \\sinh^2 = 1$; für $|y| > 1$ wäre $\\sqrt{1 - y^2}$ nicht einmal reell."
+            }
+          ],
+          "zeile": "Mit $\\cosh^2 - \\sinh^2 = 1$ und $\\cosh > 0$ ist $\\cosh(\\operatorname{arsinh} y) = \\sqrt{1 + \\sinh^2(\\operatorname{arsinh} y)} = \\sqrt{1 + y^2}$, also $\\operatorname{arsinh}'(y) = \\frac{1}{\\sqrt{1 + y^2}}$.",
+          "grund": "Satz 11.12 und $\\sinh(\\operatorname{arsinh} y) = y$.",
+          "stuetzt": [
+            "s-cosh-sinh"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$\\sinh' = \\cosh \\ge 1 > 0$ ist begründet, also wächst $\\sinh$ streng.",
+          "Die Surjektivität kommt aus beiden Rändern $\\pm\\infty$ und dem Zwischenwertsatz.",
+          "Die Stetigkeit von $\\operatorname{arsinh}$ (Satz 12.33) ist genannt, bevor Satz 13.8 an der Stelle $\\operatorname{arsinh} y$ angewandt wird.",
+          "$\\cosh = +\\sqrt{1 + \\sinh^2}$, das Vorzeichen aus $\\cosh > 0$."
+        ]
+      }
+    },
+    {
+      "id": "arcsin-film",
+      "type": "anim",
+      "md": "Rechenvorbild für den Typ: die Ableitung von $\\arcsin$ aus der von $\\sin$.",
+      "widget": "derivation",
+      "params": {
+        "start": 0,
+        "lines": [
+          {
+            "tex": "\\sin(\\arcsin y) = y",
+            "why": "Definition der Umkehrfunktion auf $[-1, 1]$."
+          },
+          {
+            "tex": "\\cos(\\arcsin y) \\cdot \\arcsin'(y) = 1",
+            "why": "Beide Seiten ableiten ist erlaubt, denn Satz 13.8 sichert schon, dass $\\arcsin$ für $|y| < 1$ differenzierbar ist: $\\sin' = \\cos \\ne 0$ auf $(-\\tfrac\\pi2, \\tfrac\\pi2)$. Dann gibt die Kettenregel links $\\cos(\\arcsin y) \\cdot \\arcsin'(y)$."
+          },
+          {
+            "tex": "\\arcsin'(y) = \\frac{1}{\\cos(\\arcsin y)}",
+            "why": "Umstellen, solange der Kosinus nicht null ist."
+          },
+          {
+            "tex": "\\cos(\\arcsin y) = \\sqrt{1 - y^2}",
+            "why": "$\\cos^2 + \\sin^2 = 1$, und auf $[-\\tfrac\\pi2, \\tfrac\\pi2]$ ist der Kosinus nicht negativ."
+          },
+          {
+            "tex": "\\arcsin'(y) = \\frac{1}{\\sqrt{1 - y^2}}\\quad (|y| < 1)",
+            "why": "An den Rändern $\\pm1$ ist $\\arcsin$ nicht differenzierbar: senkrechte Tangente."
+          }
+        ]
+      },
+      "int": [
+        "k"
+      ],
+      "timeline": [
+        {
+          "caption": "Die Gleichung, die die Umkehrfunktion festlegt.",
+          "to": {
+            "k": 1
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Ableiten.",
+          "to": {
+            "k": 2
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Umstellen.",
+          "to": {
+            "k": 3
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Mit dem Pythagoras vereinfachen.",
+          "to": {
+            "k": 4
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Und die Grenzen der Formel.",
+          "to": {
+            "k": 5
+          },
+          "dur": 900
+        }
+      ],
+      "teil": "typen"
     },
     {
       "type": "numeric",
-      "label": "Rechnen",
       "md": "Berechne $\\arctan'(1)$ (zwei Nachkommastellen).",
       "answer": 0.5,
       "tolerance": 0.006,
       "placeholder": "Zahl",
       "explain": "$\\arctan'(y) = \\tfrac{1}{1 + y^2}$, bei $1$: $\\tfrac12$.",
-      "id": "n2"
-    },
-    {
-      "type": "truefalse",
-      "md": "Ist $f$ differenzierbar und bijektiv, so ist $f^{-1}$ überall differenzierbar.",
-      "answer": false,
-      "explain": "$x^3$: $\\sqrt[3]y$ ist bei $0$ nicht differenzierbar, weil $f'(0) = 0$.",
-      "label": "Verständnis",
-      "id": "tf1"
+      "id": "n2",
+      "teil": "typen"
     },
     {
       "type": "choice",
@@ -275,68 +775,103 @@
         }
       ],
       "explain": "Umkehrregel mit $f = \\exp$: $(f^{-1})'(y) = \\tfrac{1}{f'(f^{-1}(y))}$.",
-      "label": "Verständnis",
-      "id": "c1"
+      "id": "c1",
+      "teil": "typen"
+    },
+    {
+      "type": "numeric",
+      "label": "Ableitung der Umkehrfunktion an einer Stelle",
+      "md": "$f(x) = x^3 + x$. Berechne $(f^{-1})'(2)$ (zwei Nachkommastellen).",
+      "answer": 0.25,
+      "tolerance": 0.006,
+      "placeholder": "Zahl",
+      "explain": "$f(1) = 2$, $f'(1) = 4$, also $\\tfrac14$. Die Umkehrfunktion selbst muss man dafür nicht kennen.",
+      "id": "n1",
+      "teil": "typen"
+    },
+    {
+      "type": "numeric",
+      "label": "Potenzen mit variablem Exponenten ableiten",
+      "md": "Berechne die Ableitung von $x^x$ an der Stelle $1$.",
+      "answer": 1,
+      "tolerance": 0,
+      "placeholder": "Zahl",
+      "explain": "Nach Beispiel 13.10 (mit Definition 12.38) ist $x^x = e^{x \\ln x}$ für $x > 0$. Ketten- und Produktregel mit $\\ln' = \\tfrac1x$ geben $(x^x)' = e^{x \\ln x}\\bigl(\\ln x + 1\\bigr) = x^x(\\ln x + 1)$, an der Stelle $1$ also $1 \\cdot (0 + 1) = 1$.",
+      "id": "v3",
+      "teil": "typen"
+    },
+    {
+      "type": "truefalse",
+      "md": "Ist $f$ differenzierbar und bijektiv, so ist $f^{-1}$ überall differenzierbar.",
+      "answer": false,
+      "explain": "$x^3$: $\\sqrt[3]y$ ist bei $0$ nicht differenzierbar, weil $f'(0) = 0$.",
+      "label": "Aussage prüfen",
+      "id": "tf1",
+      "teil": "typen"
     },
     {
       "type": "truefalse",
       "md": "Die Umkehrfunktion einer streng konvexen, wachsenden Funktion ist konkav.",
       "answer": true,
-      "explain": "Spiegeln an der Winkelhalbierenden vertauscht über und unter Sekanten: $e^x$ und $\\ln$.",
-      "label": "Klausur",
-      "id": "tf2"
+      "explain": "Spiegeln an der Winkelhalbierenden vertauscht »über der Sekante« und »unter der Sekante«: $e^x$ ist konvex, $\\ln$ konkav. Konvexität selbst kommt in der Lektion über konvexe Funktionen; hier zählt nur das Bild.",
+      "id": "tf2",
+      "teil": "typen"
     },
     {
       "type": "truefalse",
       "md": "Es gibt eine stetige Funktion $f: \\mathbb{R} \\to \\mathbb{R}$ mit $f(f(x)) = -x$ für alle $x$.",
       "answer": false,
       "explain": "Aus $f(f(x)) = -x$ folgt Injektivität, also strenge Monotonie, und $f \\circ f$ wäre wachsend. Aber $-x$ fällt.",
-      "label": "Extrem",
-      "id": "tf3"
+      "label": "Über das Skript hinaus",
+      "id": "tf3",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-umkehr",
       "level": 1,
-      "label": "Leicht",
-      "id": "g1"
+      "id": "g1",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-umkehr",
       "level": 2,
-      "label": "Mittel",
-      "id": "g2"
+      "id": "g2",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-umkehr",
       "level": 3,
-      "label": "Schwer",
-      "id": "g3"
+      "id": "g3",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-umkehr",
       "level": 4,
-      "id": "g4"
+      "id": "g4",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-umkehr",
       "level": 4,
-      "id": "g5"
+      "id": "g5",
+      "teil": "typen"
     },
     {
       "type": "summary",
       "md": "Das Wichtigste:",
       "points": [
-        "Stetig und streng monoton auf einem Intervall: Umkehrung stetig.",
+        "Satz 13.8 braucht $f'(a) \\ne 0$ und die Stetigkeit von $f^{-1}$; auf einem Intervall liefert strenge Monotonie diese Stetigkeit von selbst.",
         "$(f^{-1})'(f(x_0)) = 1/f'(x_0)$, falls $f'(x_0) \\ne 0$.",
         "$f'(x_0) = 0$: senkrechte Tangente der Umkehrung.",
-        "So folgen $\\ln' = \\tfrac1y$, $\\arcsin' = \\tfrac{1}{\\sqrt{1 - y^2}}$, $\\arctan' = \\tfrac{1}{1 + y^2}$."
+        "So folgen $\\ln' = \\tfrac1y$, $\\arcsin' = \\tfrac{1}{\\sqrt{1 - y^2}}$, $\\arctan' = \\tfrac{1}{1 + y^2}$ und $\\operatorname{arsinh}' = \\tfrac{1}{\\sqrt{1 + y^2}}$."
       ],
-      "id": "summary"
+      "id": "summary",
+      "teil": "typen"
     }
   ]
 }

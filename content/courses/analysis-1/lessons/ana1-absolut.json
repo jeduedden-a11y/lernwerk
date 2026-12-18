@@ -1,8 +1,8 @@
 {
   "id": "ana1-absolut",
-  "title": "Absolute Konvergenz, Leibniz und Umordnung",
-  "subtitle": "Warum die Reihenfolge der Summanden manchmal zählt",
-  "source": "Lehrbuchstandard Analysis I, ergänzend zum Skript Jarohs",
+  "title": "Absolute Konvergenz und das Leibniz-Kriterium",
+  "subtitle": "Konvergent mit und ohne Beträge",
+  "source": "Skript Jarohs, Kapitel 10 (Definition 10.12 bis Beispiel 10.17); Übungsblatt 8, Aufgabe 3 (ii) und (iii)",
   "vault": [
     {
       "path": "02 Wiki/Mathematik/04 Folgen und Reihen/Absolute und bedingte Konvergenz.md",
@@ -17,98 +17,98 @@
       "title": "Konvergenzkriterien für Reihen"
     }
   ],
+  "teile": {
+    "film": "Konvergent, aber nicht absolut",
+    "begriff": "Absolut und bedingt",
+    "satz": "Leibniz und Satz 10.15",
+    "beweis": "Abelsche Summation",
+    "typen": "Prüfen und abschätzen",
+    "blatt": {
+      "titel": "Übungsblatt 8",
+      "md": "Aufgabe 3 (ii) und (iii): eine Reihe in fester Reihenfolge prüfen, dann drei Reihen damit entscheiden."
+    }
+  },
   "steps": [
     {
       "id": "film",
       "type": "anim",
-      "md": "Dieselben Summanden, andere Reihenfolge, anderer Wert. Bei bedingt konvergenten Reihen passiert genau das.",
-      "widget": "derivation",
+      "teil": "film",
+      "md": "Orange die Teilsummen von $1 - \\tfrac12 + \\tfrac13 - \\tfrac14 \\pm \\dots$, grün gestrichelt der Wert $\\ln 2$. Was passiert, wenn man dieselben Glieder ohne Vorzeichen addiert?",
+      "widget": "sequence",
       "params": {
-        "start": 0,
-        "lines": [
+        "term": "(b + (1 - b)*(-1)^(n+1))/n",
+        "mode": "sums",
+        "vars": [
           {
-            "tex": "\\ln 2 = 1 - \\tfrac12 + \\tfrac13 - \\tfrac14 + \\tfrac15 - \\dots",
-            "why": "Die alternierende harmonische Reihe."
-          },
-          {
-            "tex": "1 - \\tfrac12 - \\tfrac14 + \\tfrac13 - \\tfrac16 - \\tfrac18 + \\tfrac15 - \\dots",
-            "why": "Umgeordnet: ein positives Glied, dann zwei negative."
-          },
-          {
-            "tex": "(1 - \\tfrac12) - \\tfrac14 + (\\tfrac13 - \\tfrac16) - \\tfrac18 + \\dots",
-            "why": "Je das positive mit dem ersten negativen zusammenfassen."
-          },
-          {
-            "tex": "= \\tfrac12 - \\tfrac14 + \\tfrac16 - \\tfrac18 + \\dots",
-            "why": "$1 - \\tfrac12 = \\tfrac12$, $\\tfrac13 - \\tfrac16 = \\tfrac16$, und so weiter."
-          },
-          {
-            "tex": "= \\tfrac12\\bigl(1 - \\tfrac12 + \\tfrac13 - \\dots\\bigr) = \\tfrac12\\ln 2",
-            "why": "Die Hälfte der ursprünglichen Reihe."
-          },
-          {
-            "tex": "\\textstyle\\sum|a_n| = \\sum\\tfrac1n = \\infty",
-            "why": "Der Grund: Die Reihe konvergiert nicht absolut."
+            "name": "b",
+            "label": "Beträge",
+            "min": 0,
+            "max": 1,
+            "step": 1,
+            "value": 0,
+            "digits": 0
           }
-        ]
+        ],
+        "limit": 0.6931,
+        "limitLabel": "ln 2",
+        "nMax": 60,
+        "n": 1,
+        "yRange": [
+          -0.2,
+          5
+        ],
+        "readout": "$s_{{N|0}} = {s|4}$"
       },
       "int": [
-        "k"
+        "N"
       ],
       "timeline": [
         {
-          "caption": "Eine bekannte Reihe.",
+          "caption": "Die erste Teilsumme ist $1$. Jedes weitere Glied ist im Betrag kleiner als das vorige und hat das andere Vorzeichen.",
           "to": {
-            "k": 1
+            "N": 6
           },
-          "dur": 900
+          "dur": 1600
         },
         {
-          "caption": "Wir ordnen nur um.",
+          "caption": "Die Teilsummen pendeln um $\\ln 2 \\approx 0{,}693$, und der Ausschlag schrumpft: Die Reihe konvergiert.",
           "to": {
-            "k": 2
+            "N": 60
           },
-          "dur": 900
+          "dur": 2600,
+          "hold": 6500
         },
         {
-          "caption": "Geschickt zusammenfassen.",
-          "to": {
-            "k": 3
+          "caption": "Jetzt dieselben Glieder ohne Vorzeichen: $1 + \\tfrac12 + \\tfrac13 + \\dots$ Die Teilsummen steigen, bei $n = 60$ schon auf etwa $4{,}68$, und wachsen über jede Schranke. Die Linie $\\ln 2$ gehört nur zur alternierenden Reihe.",
+          "set": {
+            "b": 1
           },
-          "dur": 900
+          "hold": 8000
         },
         {
-          "caption": "Ein Muster wird sichtbar.",
-          "to": {
-            "k": 4
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Halber Wert.",
-          "to": {
-            "k": 5
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Möglich, weil die Beträge divergieren.",
-          "to": {
-            "k": 6
-          },
-          "dur": 900
+          "caption": "Konvergent, aber nicht absolut konvergent: Die Konvergenz lebt davon, dass sich positive und negative Glieder gegenseitig aufheben."
         }
       ]
     },
     {
+      "id": "intuition",
       "type": "text",
-      "md": "$\\sum a_n$ heißt **absolut konvergent**, wenn $\\sum|a_n| < \\infty$. Absolut konvergente Reihen konvergieren. Konvergiert $\\sum a_n$, aber nicht $\\sum|a_n|$, heißt sie **bedingt konvergent**.\n\n**Leibniz:** Ist $(a_n)$ monoton fallend mit $a_n \\to 0$, so konvergiert $\\sum(-1)^na_n$, und der Fehler nach $N$ Gliedern ist höchstens $a_{N+1}$.",
-      "id": "t1"
+      "teil": "begriff",
+      "md": "Konvergiert schon die Reihe der Beträge, so ist die Konvergenz **robust**: Sie hängt nicht an den Vorzeichen und übersteht auch ein Umordnen. Ohne Beträge kann eine Reihe dagegen nur deshalb konvergieren, weil sich Glieder mit verschiedenen Vorzeichen gegenseitig **auslöschen**. Diese Konvergenz ist zerbrechlich."
     },
     {
+      "id": "definition",
       "type": "text",
-      "md": "> [!theorem] Umordnung\n> Absolut konvergente Reihen darf man beliebig umordnen, der Wert bleibt. Bei bedingt konvergenten Reihen lässt sich durch Umordnen **jeder** Wert erreichen, auch $\\pm\\infty$ (Riemannscher Umordnungssatz).",
-      "id": "t2"
+      "teil": "begriff",
+      "md": "> [!definition] Absolut und bedingt konvergent (Definition 10.12, Beispiel 10.17)\n> Eine Reihe $\\sum z_k$ in $\\C$ heißt **absolut konvergent**, wenn die Reihe der Beträge $\\sum |z_k|$ konvergiert. Sie heißt **bedingt konvergent**, wenn $\\sum z_k$ konvergiert, $\\sum |z_k|$ aber nicht.\n\n> [!beispiel] Beispiel\n> $\\sum_{k \\ge 1} \\tfrac{(-1)^k}{k^2}$ ist absolut konvergent: Die Beträge $\\tfrac{1}{k^2}$ bilden eine konvergente Reihe (Beispiel 10.11).\n\n> [!beispiel] Nichtbeispiel\n> $\\sum_{k \\ge 1} \\tfrac{(-1)^k}{k}$ konvergiert (Leibniz, siehe unten), aber die Beträge bilden die harmonische Reihe, die divergiert. Die Reihe ist bedingt konvergent, nicht absolut.\n\nWarum die Unterscheidung zählt: Eine bedingt konvergente reelle Reihe lässt sich so umordnen, dass jeder vorgegebene Wert herauskommt (Bemerkung 10.23); bei absolut konvergenten Reihen ändert Umordnen nichts. Die Einzelheiten stehen in der Lektion über Umordnung und Cauchy-Produkt."
+    },
+    {
+      "type": "truefalse",
+      "md": "Jede konvergente Reihe ist absolut konvergent.",
+      "answer": false,
+      "explain": "Gegenbeispiel $\\sum \\tfrac{(-1)^n}{n}$: konvergent nach Leibniz, aber $\\sum \\tfrac1n$ divergiert. Richtig ist nur die Gegenrichtung: absolut konvergent heißt konvergent (Bemerkung 10.13).",
+      "id": "tf2",
+      "teil": "begriff"
     },
     {
       "id": "notiz",
@@ -203,7 +203,8 @@
           }
         ],
         "explain": "Leibniz: $\\tfrac1n$ fällt monoton gegen $0$, also Konvergenz. Die Reihe der Beträge ist die harmonische Reihe und divergiert."
-      }
+      },
+      "teil": "begriff"
     },
     {
       "id": "notiz2",
@@ -308,7 +309,8 @@
           }
         ],
         "explain": "Beide Bedingungen zusammen: fallend und Nullfolge. Dann liegen die Partialsummen in immer kleineren Intervallen."
-      }
+      },
+      "teil": "begriff"
     },
     {
       "id": "notiz3",
@@ -379,7 +381,214 @@
           }
         ],
         "explain": "Es zählt das Verhalten für große $n$: Der Quotient geht gegen $0 < 1$. Die Reihe ist $e^2$."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Bemerkung 10.13 und Korollar 10.14\n> Jede absolut konvergente Reihe $\\sum z_k$ in $\\C$ konvergiert, und $\\bigl|\\sum_{k=1}^\\infty z_k\\bigr| \\le \\sum_{k=1}^\\infty |z_k|$.\n>\n> Beweis: Das Majorantenkriterium mit $a_k := |z_k|$ gibt die Konvergenz, seine Restabschätzung mit $n = 1$ die Ungleichung. Wer eine Reihe mit einer Majorante erledigt, hat damit schon $\\sum |z_k|$ im Griff: Die Schranke betrifft die Beträge.\n\n> [!satz] Satz 10.15\n> Sei $(a_k)$ eine monoton fallende Nullfolge in $\\R$ und $z \\in \\C$ mit $|z| \\le 1$, $z \\ne 1$. Dann konvergiert $\\sum_{k \\ge 1} a_k z^k$, und für jedes $n \\in \\N$ gilt $\\bigl|\\sum_{k=n}^\\infty a_k z^k\\bigr| \\le \\dfrac{2a_n}{|z - 1|}$.\n\n> [!satz] Bemerkung 10.16 (Leibnizkriterium)\n> Der Fall $z = -1$: Ist $(a_k)$ eine monoton fallende Nullfolge in $\\R$, so konvergiert $\\sum_{k \\ge 1} (-1)^k a_k$, und der Rest ab $n$ ist höchstens $a_n$.\n\n> [!warning] Jede Voraussetzung wird gebraucht\n> - **Nullfolge:** $a_k = 1 + \\tfrac1k$ fällt, aber $\\sum (-1)^k a_k$ divergiert, die Glieder bilden keine Nullfolge.\n> - **monoton:** Mit $a_{2j} = \\tfrac1j$ und $a_{2j+1} = \\tfrac{1}{j^2}$ (Indizes ab $k = 2$) ist $(a_k)$ eine Nullfolge, aber nicht monoton. Je zwei Nachbarn ergeben $a_{2j} - a_{2j+1} = \\tfrac1j - \\tfrac{1}{j^2}$, und diese Paare bilden eine divergente Reihe; also divergiert $\\sum (-1)^k a_k$.\n> - **$z \\ne 1$:** Für $z = 1$ und $a_k = \\tfrac1k$ entsteht die harmonische Reihe.\n\nBemerkung 10.27: In einem Banachraum, also einem vollständigen normierten Raum, gelten Cauchykriterium und »absolut konvergent heißt konvergent« genauso, mit der Norm an Stelle des Betrags."
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-leibniz",
+      "teil": "beweis",
+      "knoten": "s-leibniz",
+      "titel": "Leibniz über Abelsche Summation",
+      "md": "Satz 10.15: Für eine monoton fallende Nullfolge $(a_k)$ und $|z| \\le 1$, $z \\ne 1$ konvergiert $\\sum a_k z^k$, mit Rest höchstens $\\tfrac{2a_n}{|z-1|}$. Für $z = -1$ ist das das Leibnizkriterium.",
+      "haben": [
+        "$(a_k)_{k \\ge 1}$ monoton fallende Nullfolge in $\\R$",
+        "$z \\in \\C$ mit $|z| \\le 1$ und $z \\ne 1$"
+      ],
+      "wollen": {
+        "md": "$\\sum_{k \\ge 1} a_k z^k$ konvergiert, und $\\bigl|\\sum_{k=n}^\\infty a_k z^k\\bigr| \\le \\dfrac{2a_n}{|z-1|}$ für alle $n \\in \\N$"
+      },
+      "zuege": [
+        {
+          "frage": "Die Beträge $|a_k z^k| \\le a_k$ führen auf $\\sum a_k$. Welchen Weg zur Konvergenz nimmst du?",
+          "wahl": [
+            {
+              "md": "Cauchykriterium: die Endstücke $\\sum_{k=n}^m a_k z^k$ direkt abschätzen",
+              "richtig": true
+            },
+            {
+              "md": "Majorantenkriterium mit $|a_k z^k| \\le a_k$ und der Reihe $\\sum a_k$",
+              "warum": "Dafür müsste $\\sum a_k$ konvergieren. Bei $a_k = \\tfrac1k$ divergiert sie, obwohl $\\sum \\tfrac{(-1)^k}{k}$ konvergiert."
+            },
+            {
+              "md": "Wurzelkriterium mit $\\sqrt[k]{|a_k z^k|} \\le \\sqrt[k]{a_k} \\le 1$",
+              "warum": "Verlangt ist ein Limes superior unter $1$. Bei $a_k = \\tfrac1k$ und $|z| = 1$ ist er genau $1$: keine Aussage."
+            }
+          ],
+          "zeile": "Nach dem Cauchykriterium (Satz 10.9) genügt es, die Endstücke $\\sum_{k=n}^m a_k z^k$ für $m \\ge n$ klein zu machen.",
+          "grund": "Die Reihe muss nicht absolut konvergieren; das Cauchykriterium kommt ohne Beträge der Reihe und ohne Grenzwert-Kandidaten aus.",
+          "stuetzt": [
+            "s-cauchy-reihe"
+          ]
+        },
+        {
+          "frage": "Womit formst du das Endstück um, damit die Differenzen $a_{k-1} - a_k$ auftauchen?",
+          "wahl": [
+            {
+              "md": "Mit $(z - 1)$ multiplizieren und den Index verschieben",
+              "richtig": true
+            },
+            {
+              "md": "Mit $(z + 1)$ multiplizieren und den Index verschieben",
+              "warum": "Dann entstehen Summen $a_{k-1} + a_k$; über sie sagt die Monotonie nichts, und für $z = -1$ ist der Faktor $0$."
+            },
+            {
+              "md": "Die Summanden mit geraden und ungeraden $k$ trennen",
+              "warum": "Für $z = -1$ und $a_k = \\tfrac1k$ divergieren beide Teilreihen einzeln; das Trennen zerstört die Auslöschung. Für allgemeines $z$ gibt es gar kein Vorzeichenmuster."
+            }
+          ],
+          "zeile": "Für $m \\ge n$ gilt $(z - 1)\\sum_{k=n}^m a_k z^k = \\sum_{k=n+1}^{m+1} a_{k-1} z^k - \\sum_{k=n}^m a_k z^k = -a_n z^n + \\sum_{k=n+1}^m (a_{k-1} - a_k) z^k + a_m z^{m+1}$.",
+          "grund": "Indexverschiebung $k \\mapsto k + 1$ in der ersten Summe; die Randglieder $k = m + 1$ und $k = n$ stehen einzeln.",
+          "stuetzt": [
+            "def-summe"
+          ]
+        },
+        {
+          "frage": "Welche Vorzeichen haben $a_n$, $a_m$ und die Differenzen $a_{k-1} - a_k$?",
+          "wahl": [
+            {
+              "md": "Alle sind $\\ge 0$: Die Folge fällt und strebt gegen $0$",
+              "richtig": true
+            },
+            {
+              "md": "Alle sind $\\ge 0$, denn eine Nullfolge hat Glieder $\\ge 0$",
+              "warum": "$a_k = -\\tfrac1k$ ist eine Nullfolge mit negativen Gliedern. Erst »fallend« und »Grenzwert $0$« zusammen geben $a_k \\ge 0$."
+            },
+            {
+              "md": "Nur $a_{k-1} - a_k \\ge 0$; über $a_k$ selbst ist nichts bekannt",
+              "warum": "Wäre ein $a_j < 0$, so wäre $a_k \\le a_j < 0$ für alle $k \\ge j$ und der Grenzwert höchstens $a_j < 0$, im Widerspruch zu $a_k \\to 0$."
+            }
+          ],
+          "zeile": "Da $(a_k)$ fällt und gegen $0$ strebt, gilt $a_k \\ge 0$ für alle $k$ und $a_{k-1} - a_k \\ge 0$ für alle $k \\ge 2$.",
+          "grund": "Monotonie gibt $a_{k-1} \\ge a_k$. Aus $a_j < 0$ folgte $a_k \\le a_j$ für $k \\ge j$ und mit Satz 9.17 $0 = \\lim a_k \\le a_j < 0$.",
+          "stuetzt": [
+            "def-monoton",
+            "s-ordnung"
+          ]
+        },
+        {
+          "frage": "Wie schätzt du den Betrag der umgeformten Summe so ab, dass eine von $m$ unabhängige Schranke entsteht?",
+          "wahl": [
+            {
+              "md": "Dreiecksungleichung, $|z|^k \\le 1$, Teleskop: höchstens $2a_n$",
+              "richtig": true
+            },
+            {
+              "md": "Dreiecksungleichung, $|z|^k \\le 1$, dann $a_{k-1} - a_k \\le a_{k-1}$",
+              "warum": "Das stimmt, aber $\\sum a_{k-1}$ kann unbeschränkt wachsen ($a_k = \\tfrac1k$). Erst das Teleskop gibt die feste Schranke $a_n - a_m$."
+            },
+            {
+              "md": "Alternierende Summe: höchstens das erste Glied $a_n |z|^n$",
+              "warum": "Für allgemeines $z$ wechseln die Vorzeichen nicht, und die Schranke durch das erste Glied ist gerade die Leibniz-Aussage, die zu beweisen ist."
+            }
+          ],
+          "zeile": "$|z - 1|\\,\\bigl|\\sum_{k=n}^m a_k z^k\\bigr| \\le a_n|z|^n + \\sum_{k=n+1}^m (a_{k-1} - a_k)|z|^k + a_m|z|^{m+1} \\le a_n + (a_n - a_m) + a_m = 2a_n$.",
+          "grund": "Dreiecksungleichung mit den Vorzeichen aus Zug 3, dann $|z|^k \\le 1$; die mittlere Summe teleskopiert zu $a_n - a_m$.",
+          "stuetzt": [
+            "s-dreieck-c",
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Sei $\\varepsilon > 0$. Wie klein muss $a_n$ ab der Schwelle $n_0$ sein?",
+          "wahl": [
+            {
+              "md": "$a_n < \\tfrac{\\varepsilon\\,|z - 1|}{2}$ für alle $n \\ge n_0$",
+              "richtig": true
+            },
+            {
+              "md": "$a_n < \\varepsilon$ für alle $n \\ge n_0$",
+              "warum": "Dann bleibt nur $\\bigl|\\sum_{k=n}^m a_k z^k\\bigr| < \\tfrac{2\\varepsilon}{|z - 1|}$, und für $z$ nahe bei $1$ ist das viel größer als $\\varepsilon$."
+            },
+            {
+              "md": "$a_n < \\tfrac{\\varepsilon}{2}$ für alle $n \\ge n_0$",
+              "warum": "Der Faktor $\\tfrac{1}{|z - 1|}$ fehlt: Für $|z - 1| < 1$ bleibt eine Schranke über $\\varepsilon$."
+            }
+          ],
+          "zeile": "Sei $\\varepsilon > 0$. Wegen $a_n \\to 0$ und $|z - 1| > 0$ gibt es $n_0$ mit $a_n < \\tfrac{\\varepsilon|z - 1|}{2}$ für $n \\ge n_0$. Für $m \\ge n \\ge n_0$ folgt $\\bigl|\\sum_{k=n}^m a_k z^k\\bigr| \\le \\tfrac{2a_n}{|z - 1|} < \\varepsilon$; nach Satz 10.9 konvergiert die Reihe.",
+          "grund": "Hier wird $z \\ne 1$ gebraucht: Nur dann ist $|z - 1| > 0$, man darf teilen, und die Toleranz ist positiv.",
+          "stuetzt": [
+            "def-konvergenz",
+            "s-cauchy-reihe"
+          ]
+        },
+        {
+          "frage": "Wie gewinnst du die Restabschätzung für festes $n$?",
+          "wahl": [
+            {
+              "md": "Grenzwert $m \\to \\infty$ in $\\bigl|\\sum_{k=n}^m a_k z^k\\bigr| \\le \\tfrac{2a_n}{|z-1|}$",
+              "richtig": true
+            },
+            {
+              "md": "Grenzwert $n \\to \\infty$ in derselben Ungleichung",
+              "warum": "Dann gehen beide Seiten gegen $0$. Gesucht ist aber eine Schranke für den Rest ab einem festen $n$."
+            },
+            {
+              "md": "Grenzwert $m \\to \\infty$, wobei aus $\\le$ ein $<$ wird",
+              "warum": "Im Grenzwert bleibt nur $\\le$ erhalten (Satz 9.17); selbst aus $<$ würde höchstens $\\le$."
+            }
+          ],
+          "zeile": "Für festes $n$ und $m \\to \\infty$: $\\bigl|\\sum_{k=n}^\\infty a_k z^k\\bigr| = \\lim_{m\\to\\infty}\\bigl|\\sum_{k=n}^m a_k z^k\\bigr| \\le \\tfrac{2a_n}{|z - 1|}$. Für $z = -1$ ist $|z - 1| = 2$, der Rest also höchstens $a_n$.",
+          "grund": "Die Reihe konvergiert (Zug 5), der Betrag vertauscht mit dem Grenzwert, und $\\le$ bleibt erhalten.",
+          "stuetzt": [
+            "s-ordnung"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Der Weg über das Cauchykriterium ist genannt, nicht über die Majorante $\\sum a_k$.",
+          "Die Umformung mit $(z - 1)$ und Indexverschiebung steht vollständig da, mit den Randgliedern $-a_n z^n$ und $a_m z^{m+1}$.",
+          "$a_k \\ge 0$ und $a_{k-1} - a_k \\ge 0$ sind aus Monotonie und Grenzwert $0$ begründet.",
+          "Die Abschätzung $\\le 2a_n$ entsteht über das Teleskop; $n_0$ kommt aus $a_n < \\tfrac{\\varepsilon|z-1|}{2}$, mit $z \\ne 1$.",
+          "Die Restabschätzung folgt mit $m \\to \\infty$; für $z = -1$ lautet sie $a_n$."
+        ]
       }
+    },
+    {
+      "id": "einordnen",
+      "type": "sort",
+      "teil": "typen",
+      "label": "Konvergenz einer Reihe strukturiert prüfen",
+      "md": "Ordne jede Reihe ein. Prüfe zuerst, ob die Glieder eine Nullfolge bilden, dann die Reihe der Beträge, zuletzt Leibniz.",
+      "categories": [
+        "absolut konvergent",
+        "bedingt konvergent",
+        "divergent"
+      ],
+      "items": [
+        {
+          "md": "$\\sum_{k \\ge 1} \\tfrac{(-1)^k}{k^2}$",
+          "cat": "absolut konvergent"
+        },
+        {
+          "md": "$\\sum_{k \\ge 0} \\tfrac{3^k}{k!}$",
+          "cat": "absolut konvergent"
+        },
+        {
+          "md": "$\\sum_{k \\ge 1} \\tfrac{(-1)^k}{2k+1}$",
+          "cat": "bedingt konvergent"
+        },
+        {
+          "md": "$\\sum_{k \\ge 1} (-1)^k \\tfrac{k+1}{k^2}$",
+          "cat": "bedingt konvergent"
+        },
+        {
+          "md": "$\\sum_{k \\ge 1} (-1)^k \\tfrac{k}{k+1}$",
+          "cat": "divergent"
+        },
+        {
+          "md": "$\\sum_{k \\ge 1} \\tfrac{k}{k^2+1}$",
+          "cat": "divergent"
+        }
+      ],
+      "explain": "- $\\sum \\tfrac{(-1)^k}{k^2}$: Die Beträge $\\tfrac{1}{k^2}$ bilden eine konvergente Reihe (Beispiel 10.11).\n- $\\sum \\tfrac{3^k}{k!}$: Der Quotient $\\tfrac{3}{k+1}$ strebt gegen $0 < 1$ (Quotientenkriterium).\n- $\\sum \\tfrac{(-1)^k}{2k+1}$: $\\tfrac{1}{2k+1}$ fällt monoton gegen $0$ (Leibniz), aber $\\tfrac{1}{2k+1} \\ge \\tfrac{1}{3k}$ ist eine harmonische Minorante der Beträge.\n- $\\sum (-1)^k \\tfrac{k+1}{k^2}$: $\\tfrac{k+1}{k^2} = \\tfrac1k + \\tfrac{1}{k^2}$ fällt monoton gegen $0$ (Leibniz), und $\\tfrac{k+1}{k^2} \\ge \\tfrac1k$: nicht absolut.\n- $\\sum (-1)^k \\tfrac{k}{k+1}$: Die Beträge streben gegen $1$, die Glieder bilden keine Nullfolge (Satz 10.4).\n- $\\sum \\tfrac{k}{k^2+1}$: Aus $k^2 + 1 \\le 2k^2$ folgt $\\tfrac{k}{k^2+1} \\ge \\tfrac{1}{2k}$, eine divergente Minorante."
     },
     {
       "type": "multi",
@@ -390,7 +599,7 @@
           "correct": true
         },
         {
-          "md": "$\\sum\\tfrac{\\sin n}{n^2}$",
+          "md": "$\\sum (-1)^n \\tfrac{n}{3^n}$",
           "correct": true
         },
         {
@@ -402,97 +611,696 @@
           "why": "$\\sum\\tfrac{1}{\\sqrt n}$ divergiert."
         }
       ],
-      "explain": "$|\\tfrac{\\sin n}{n^2}| \\le \\tfrac{1}{n^2}$: Vergleich mit einer konvergenten Majorante.",
-      "label": "Verständnis",
-      "id": "m1"
+      "explain": "$\\bigl|\\tfrac{(-1)^n}{n^2}\\bigr| = \\tfrac{1}{n^2}$: konvergente Majorante (Beispiel 10.11). Bei $(-1)^n \\tfrac{n}{3^n}$ ist der Quotient der Beträge $\\tfrac{n+1}{3n} \\to \\tfrac13 < 1$ (Quotientenkriterium). Die beiden anderen Reihen konvergieren nach Leibniz nur bedingt.",
+      "id": "m1",
+      "teil": "typen"
+    },
+    {
+      "id": "leibniz",
+      "type": "widget",
+      "label": "Leibniz-Restglied abschätzen",
+      "md": "Die Teilsummen von $1 - \\tfrac12 + \\tfrac13 - \\tfrac14 \\pm \\dots$ pendeln um $\\ln 2 \\approx 0{,}6931$. **Stelle $n$ so ein, dass die Teilsumme weniger als $0{,}01$ von $\\ln 2$ entfernt ist.**",
+      "widget": "sequence",
+      "params": {
+        "term": "(-1)^(n+1)/n",
+        "mode": "sums",
+        "limit": "ln(2)",
+        "limitLabel": "ln 2",
+        "eps": 0.01,
+        "nMax": 120,
+        "n": 5,
+        "yRange": [
+          0.4,
+          1.05
+        ],
+        "readout": "$s_{{N|0}} = {s|5}$, Abstand zu $\\ln 2$: ${abs(s - L)|5}$"
+      },
+      "goal": {
+        "when": "abs(s - L) < 0.01",
+        "hints": [
+          {
+            "when": "abs(s - L) >= 0.01",
+            "text": "Der Abstand ist noch {abs(s - L)|4}. Die Teilsummen müssen in den schmalen Streifen."
+          }
+        ],
+        "solve": {
+          "N": 60
+        }
+      },
+      "explain": "Ab $n = 50$ ist der Abstand kleiner als $0{,}01$. Die Restabschätzung aus Bemerkung 10.16, $|s_n - \\ln 2| \\le \\tfrac{1}{n+1}$, garantiert das erst ab $n = 100$. Sie ist sicher, aber vorsichtig.",
+      "teil": "typen"
     },
     {
       "type": "numeric",
-      "label": "Rechnen",
-      "md": "Wie groß ist der Fehler höchstens, wenn man $\\sum_{n \\ge 1}\\tfrac{(-1)^{n+1}}{n}$ nach $9$ Gliedern abbricht?",
-      "answer": 0.1,
+      "md": "Wie groß ist der Fehler höchstens, wenn man $\\sum_{n \\ge 1}\\tfrac{(-1)^{n+1}}{2n-1}$ nach $9$ Gliedern abbricht? (vier Nachkommastellen)",
+      "answer": 0.0526,
       "tolerance": 0.0001,
       "placeholder": "Fehler",
-      "explain": "Leibniz: höchstens das erste weggelassene Glied, $\\tfrac{1}{10}$.",
-      "id": "n1"
+      "explain": "Die Beträge $\\tfrac{1}{2n-1}$ bilden eine monoton fallende Nullfolge. Nach Bemerkung 10.16 ist der Rest ab dem zehnten Glied höchstens dieses Glied selbst: $\\tfrac{1}{19} \\approx 0{,}0526$.",
+      "id": "n1",
+      "teil": "typen"
+    },
+    {
+      "type": "truefalse",
+      "md": "Eine bedingt konvergente Reihe reeller Zahlen lässt sich so umordnen, dass sie gegen $17$ konvergiert.",
+      "answer": true,
+      "explain": "Positiv- und Negativteil divergieren einzeln. Positive Glieder nehmen, bis $17$ überschritten ist, dann negative, bis es unterschritten ist; weil die Glieder gegen $0$ gehen, pendelt man immer enger um $17$. Das ist der Riemannsche Umordnungssatz (Bemerkung 10.23).",
+      "label": "Aussage prüfen",
+      "id": "tf1",
+      "teil": "typen"
+    },
+    {
+      "type": "truefalse",
+      "md": "Konvergiert $\\sum a_n$, so auch $\\sum a_n^2$.",
+      "answer": false,
+      "explain": "Gegenbeispiel $a_n = \\tfrac{(-1)^n}{\\sqrt n}$: Die Reihe konvergiert nach Leibniz, weil $\\tfrac{1}{\\sqrt n}$ monoton gegen $0$ fällt. Aber $\\sum a_n^2 = \\sum \\tfrac1n$ divergiert. Für absolut konvergente Reihen stimmt die Aussage: Ab einem Index ist $|a_n| \\le 1$, also $|a_n^2| = |a_n|^2 \\le |a_n|$.",
+      "id": "v3",
+      "teil": "typen"
     },
     {
       "type": "numeric",
-      "label": "Klausur",
+      "label": "Bekannter Wert",
       "md": "Welchen Wert hat $1 - \\tfrac12 + \\tfrac13 - \\tfrac14 + \\dots$? (vier Nachkommastellen)",
       "answer": 0.6931,
       "tolerance": 0.0002,
       "placeholder": "Wert",
-      "explain": "$\\ln 2$: $\\tfrac{1}{1 + x} = \\sum(-x)^n$ von $0$ bis $1$ integrieren.",
-      "id": "n2"
-    },
-    {
-      "type": "truefalse",
-      "md": "Eine bedingt konvergente Reihe lässt sich so umordnen, dass sie gegen $17$ konvergiert.",
-      "answer": true,
-      "explain": "Positiv- und Negativteil divergieren einzeln. Positive Glieder nehmen, bis $17$ überschritten ist, dann negative, bis es unterschritten ist; weil die Glieder gegen $0$ gehen, pendelt man immer enger um $17$.",
-      "label": "Klausur",
-      "id": "tf1"
-    },
-    {
-      "type": "truefalse",
-      "md": "Jede konvergente Reihe ist absolut konvergent.",
-      "answer": false,
-      "explain": "$\\sum\\tfrac{(-1)^n}{n}$.",
-      "label": "Verständnis",
-      "id": "tf2"
-    },
-    {
-      "type": "truefalse",
-      "md": "Konvergiert jede Umordnung von $\\sum a_n$, so konvergiert $\\sum a_n$ absolut.",
-      "answer": true,
-      "explain": "Kontraposition des Riemannschen Umordnungssatzes.",
-      "label": "Extrem",
-      "id": "tf3"
+      "explain": "Der Wert ist $\\ln 2 \\approx 0{,}6931$. Dass die Reihe konvergiert, zeigt Leibniz; den Wert beweist man erst mit dem Logarithmus (Kapitel 12) und seiner Taylorreihe (Beispiel 16.19). Die Teilsummen pendeln um $\\ln 2$, der Fehler ist höchstens das nächste Glied.",
+      "id": "n2",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-absolut",
       "level": 1,
-      "label": "Leicht",
-      "id": "g1"
+      "id": "g1",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-absolut",
       "level": 2,
-      "label": "Mittel",
-      "id": "g2"
+      "id": "g2",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-absolut",
       "level": 3,
-      "label": "Schwer",
-      "id": "g3"
+      "id": "g3",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-absolut",
       "level": 4,
-      "id": "g4"
+      "id": "g4",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-absolut",
       "level": 4,
-      "id": "g5"
+      "id": "g5",
+      "teil": "typen"
+    },
+    {
+      "type": "gang",
+      "id": "ana1-b08-3b",
+      "teil": "blatt",
+      "knoten": "b8-3b",
+      "label": "Blatt 8 · Aufgabe 3 (ii)",
+      "titel": "Fahrplan für Reihen",
+      "md": "Lege ein Vorgehen fest, mit dem du eine Reihe $\\sum_k z_k$ auf Konvergenz und auf absolute Konvergenz prüfst: welche Tests in welcher Reihenfolge, und was jeder von ihnen entscheidet.",
+      "haben": [
+        "Eine Reihe $\\sum_k z_k$ mit Gliedern $z_k \\in \\C$",
+        "Die Sätze über Reihen aus Kapitel 10"
+      ],
+      "wollen": {
+        "md": "Ein Vorgehen, das entscheidet, ob $\\sum_k z_k$ konvergiert und ob sie absolut konvergiert, und jede Antwort mit einem Satz belegt"
+      },
+      "zuege": [
+        {
+          "frage": "Womit fängst du an, und was kann dieser erste Test entscheiden?",
+          "wahl": [
+            {
+              "md": "Prüfen, ob $z_k \\to 0$; wenn nicht, divergiert die Reihe, sonst bleibt alles offen",
+              "richtig": true
+            },
+            {
+              "md": "Prüfen, ob $z_k \\to 0$; wenn ja, konvergiert die Reihe, sonst divergiert sie",
+              "warum": "$z_k \\to 0$ ist nur notwendig: Die harmonische Reihe $\\sum \\frac1k$ hat Nullfolgenglieder und divergiert (Beispiel 10.6)."
+            },
+            {
+              "md": "Einige Partialsummen ausrechnen und sehen, ob sie sich einem Wert nähern",
+              "warum": "Endlich viele Partialsummen legen nichts fest. Die von $\\sum \\frac1k$ wachsen so langsam, dass sie sich einzupendeln scheinen (nach $1000$ Gliedern etwa $7{,}5$), und sind doch unbeschränkt."
+            }
+          ],
+          "zeile": "Schritt 1: Ist $(z_k)$ keine Nullfolge, so divergiert $\\sum_k z_k$ (Satz 10.4). Ist sie eine, ist noch nichts entschieden.",
+          "grund": "Aus der Konvergenz folgt $z_k = s_k - s_{k-1} \\to s - s = 0$; umgekehrt nicht, wie $\\sum \\frac1k$ zeigt.",
+          "stuetzt": [
+            "s-reihe-nullfolge",
+            "s-harmonische-reihe"
+          ]
+        },
+        {
+          "frage": "Welche Reihe untersuchst du nach diesem Test zuerst, und was gewinnst du, wenn sie konvergiert?",
+          "wahl": [
+            {
+              "md": "Die Betragsreihe $\\sum_k \\abs{z_k}$; dann konvergiert auch $\\sum_k z_k$",
+              "richtig": true
+            },
+            {
+              "md": "Die Reihe $\\sum_k z_k$; dann konvergiert auch $\\sum_k \\abs{z_k}$",
+              "warum": "Diese Richtung ist falsch: $\\sum \\frac{(-1)^k}{k}$ konvergiert (Beispiel 10.17), ihre Betragsreihe $\\sum \\frac1k$ aber nicht."
+            },
+            {
+              "md": "Die Betragsreihe $\\sum_k \\abs{z_k}$; dann hat $\\sum_k z_k$ dieselbe Summe",
+              "warum": "Die Summen sind im Allgemeinen verschieden: $\\sum_{k \\ge 0} \\left(-\\tfrac12\\right)^k = \\tfrac23$, aber $\\sum_{k \\ge 0} \\tfrac{1}{2^k} = 2$. Es gilt nur $\\abs{\\sum z_k} \\le \\sum \\abs{z_k}$ (Korollar 10.14)."
+            }
+          ],
+          "zeile": "Schritt 2: Untersuche zuerst $\\sum_k \\abs{z_k}$. Konvergiert sie, so ist $\\sum_k z_k$ absolut konvergent und damit konvergent (Bemerkung 10.13), und beide Fragen sind beantwortet.",
+          "grund": "Die Betragsreihe hat Glieder $\\ge 0$, für sie greifen Vergleich, Wurzel- und Quotientenkriterium; über $\\abs{\\sum_{k=n}^{m} z_k} \\le \\sum_{k=n}^{m} \\abs{z_k}$ überträgt sich das Cauchy-Kriterium auf $\\sum_k z_k$.",
+          "stuetzt": [
+            "def-absolut",
+            "s-majorante"
+          ]
+        },
+        {
+          "frage": "Bei Potenzen wie $q^k$ oder Fakultäten nimmst du für $\\sum_k \\abs{z_k}$ Wurzel- oder Quotientenkriterium. Wie liest du das Ergebnis ab?",
+          "wahl": [
+            {
+              "md": "Grenzwert unter $1$: absolut konvergent, über $1$: divergent, bei $1$: offen",
+              "richtig": true
+            },
+            {
+              "md": "Liegt jeder Quotient $\\abs{\\frac{z_{k+1}}{z_k}}$ unter $1$, so konvergiert die Reihe",
+              "warum": "Für $z_k = \\frac1k$ ist jeder Quotient $\\frac{k}{k+1} < 1$, und doch divergiert $\\sum \\frac1k$. Nötig ist $\\limsup_{k\\to\\infty} \\abs{\\frac{z_{k+1}}{z_k}} < 1$, also eine feste Schranke $q < 1$ für fast alle Quotienten."
+            },
+            {
+              "md": "Grenzwert unter oder gleich $1$: konvergent, über $1$: divergent",
+              "warum": "Beim Wert $1$ ist alles möglich: Für $\\frac1k$ und für $\\frac{1}{k^2}$ liefern beide Kriterien $1$; die erste Reihe divergiert, die zweite konvergiert (Bemerkung 10.20)."
+            }
+          ],
+          "zeile": "Schritt 3, bei Potenzen und Fakultäten: Ist $\\limsup_{k\\to\\infty} \\sqrt[k]{\\abs{z_k}} < 1$, oder ist $z_k \\ne 0$ für fast alle $k$ und $\\limsup_{k\\to\\infty} \\abs{\\frac{z_{k+1}}{z_k}} < 1$, so konvergiert $\\sum_k z_k$ absolut (Satz 10.18). Ist $\\limsup_{k\\to\\infty} \\sqrt[k]{\\abs{z_k}} > 1$, oder ist $z_k \\ne 0$ für fast alle $k$ und $\\liminf_{k\\to\\infty} \\abs{\\frac{z_{k+1}}{z_k}} > 1$, so divergiert sie (Bemerkung 10.20). Beim Wert $1$ entscheidet das Kriterium nichts.",
+          "grund": "Unter $1$ gibt es eine geometrische Majorante $\\sum q^k$ mit $q < 1$; über $1$ ist $(z_k)$ keine Nullfolge; beim Wert $1$ liegen $\\sum \\frac1k$ und $\\sum \\frac{1}{k^2}$, die verschieden ausgehen.",
+          "stuetzt": [
+            "s-wurzelkriterium",
+            "s-quotientenkriterium",
+            "def-limsup",
+            "s-geometrische-reihe"
+          ]
+        },
+        {
+          "frage": "Bei Brüchen aus Potenzen von $k$, etwa $\\frac{k+1}{k^3+2}$, liefern Wurzel und Quotient den Wert $1$. Wie vergleichst du richtig?",
+          "wahl": [
+            {
+              "md": "$\\abs{z_k}$ nach oben durch eine konvergente oder nach unten durch eine divergente Reihe abschätzen",
+              "richtig": true
+            },
+            {
+              "md": "$\\abs{z_k}$ nach oben durch eine divergente oder nach unten durch eine konvergente Reihe abschätzen",
+              "warum": "So entscheidet der Vergleich nichts: $\\frac{1}{k^2} \\le \\frac1k$, und $\\sum \\frac1k$ divergiert, doch $\\sum \\frac{1}{k^2}$ konvergiert; umgekehrt liegt $\\frac1k$ über der konvergenten Reihe $\\sum \\frac{1}{k^2}$ und divergiert."
+            },
+            {
+              "md": "$z_k$ selbst, ohne Betrag, nach oben durch eine konvergente Reihe abschätzen",
+              "warum": "Ohne Betrag stimmt das nicht: $-\\frac1k \\le \\frac{1}{k^2}$, aber $\\sum \\left(-\\frac1k\\right)$ divergiert. Das Majorantenkriterium verlangt $\\abs{z_k} \\le a_k$."
+            }
+          ],
+          "zeile": "Schritt 4: Gilt $\\abs{z_k} \\le a_k$ für fast alle $k$ und konvergiert $\\sum_k a_k$, so konvergiert $\\sum_k \\abs{z_k}$; gilt $0 \\le d_k \\le \\abs{z_k}$ für fast alle $k$ und divergiert $\\sum_k d_k$, so divergiert $\\sum_k \\abs{z_k}$ (Satz 10.10). Zum Vergleich dienen $\\sum_k k^s$, konvergent für $s \\le -2$ (etwa $\\frac{1}{k^2}$) und divergent für $s \\ge -1$ (etwa $\\frac1k$) nach Beispiel 10.11, und $\\sum q^k$, konvergent genau für $\\abs{q} < 1$ (Beispiel 10.6).",
+          "grund": "Eine Schranke nach oben überträgt Konvergenz, eine nach unten Divergenz; die umgekehrten Paare sagen nichts.",
+          "stuetzt": [
+            "s-majorante",
+            "s-reihe-ks",
+            "s-geometrische-reihe"
+          ]
+        },
+        {
+          "frage": "Eine Voraussetzung (Schranke, Monotonie, $z_k \\ne 0$) gilt erst ab einem Index $n_0$. Was heißt das für den Schluss?",
+          "wahl": [
+            {
+              "md": "Er gilt trotzdem; endlich viele Glieder ändern die Konvergenz nicht, nur den Wert",
+              "richtig": true
+            },
+            {
+              "md": "Er gilt nicht; jede Voraussetzung muss für alle Glieder ab $k = 1$ erfüllt sein",
+              "warum": "Konvergenz hängt nur vom Ende der Reihe ab: $\\sum_{k \\ge 1} z_k$ konvergiert genau dann, wenn $\\sum_{k \\ge n_0} z_k$ konvergiert (Bemerkung 10.2). Satz 10.10 und Satz 10.18 verlangen ihre Voraussetzungen selbst nur ab einem $n_0$."
+            },
+            {
+              "md": "Er gilt nur für den Rest $\\sum_{k \\ge n_0} z_k$, nicht für die ganze Reihe ab $k = 1$",
+              "warum": "Die Partialsummen der ganzen Reihe sind die des Rests plus die feste Zahl $z_1 + \\dots + z_{n_0 - 1}$; konvergieren die einen, dann auch die anderen."
+            }
+          ],
+          "zeile": "Schritt 5: Gelten die Voraussetzungen erst ab $n_0$, wende das Kriterium auf $\\sum_{k \\ge n_0} z_k$ an; Konvergenz und absolute Konvergenz übertragen sich auf $\\sum_k z_k$ (Bemerkung 10.2).",
+          "grund": "Für $n \\ge n_0$ ist $\\sum_{k=1}^{n} z_k = \\sum_{k=1}^{n_0 - 1} z_k + \\sum_{k=n_0}^{n} z_k$, und der erste Summand hängt nicht von $n$ ab.",
+          "stuetzt": [
+            "s-reihe-anfang"
+          ]
+        },
+        {
+          "frage": "Die Betragsreihe divergiert, und die Vorzeichen wechseln: $z_k = (-1)^k b_k$ mit $b_k \\ge 0$. Was ist für das Leibniz-Kriterium noch nachzuweisen?",
+          "wahl": [
+            {
+              "md": "Dass $(b_k)$ monoton fällt; $b_k \\to 0$ steht seit Schritt 1 fest",
+              "richtig": true
+            },
+            {
+              "md": "Nichts mehr; Vorzeichenwechsel und $b_k \\to 0$ reichen schon aus",
+              "warum": "Ohne Monotonie bricht der Schluss: Für $b_k = \\frac1k$ bei geradem und $b_k = \\frac{1}{k^2}$ bei ungeradem $k$ ist $b_k \\to 0$, aber $\\sum (-1)^k b_k$ divergiert. Die Glieder mit geradem $k$ bilden $\\sum_j \\frac{1}{2j}$, die mit ungeradem nur die konvergente Reihe $-\\sum_j \\frac{1}{(2j-1)^2}$."
+            },
+            {
+              "md": "Dass $\\sum_k b_k$ konvergiert; erst dann greift Leibniz",
+              "warum": "Konvergierte $\\sum_k b_k = \\sum_k \\abs{z_k}$, wäre die Reihe schon absolut konvergent. Leibniz ist für den anderen Fall da: $b_k = \\frac1k$ fällt gegen $0$, und $\\sum \\frac1k$ divergiert."
+            }
+          ],
+          "zeile": "Schritt 6: Ist $z_k = (-1)^k b_k$ und $(b_k)$ monoton fallend, so konvergiert $\\sum_k z_k$ nach Leibniz (Bemerkung 10.16); die Nullfolge $b_k = \\abs{z_k} \\to 0$ liefert Schritt 1.",
+          "grund": "Bemerkung 10.16 verlangt eine monoton fallende Nullfolge $(b_k)$; nach Schritt 5 genügt die Monotonie ab einem Index.",
+          "stuetzt": [
+            "s-leibniz",
+            "def-monoton",
+            "s-reihe-anfang"
+          ]
+        },
+        {
+          "frage": "Wie lautet das Ergebnis, wenn $\\sum_k \\abs{z_k}$ divergiert, $\\sum_k z_k$ nach Leibniz aber konvergiert?",
+          "wahl": [
+            {
+              "md": "Bedingt konvergent: konvergent, aber nicht absolut konvergent",
+              "richtig": true
+            },
+            {
+              "md": "Absolut konvergent, Leibniz hat die Konvergenz ja gezeigt",
+              "warum": "Leibniz zeigt nur, dass $\\sum_k z_k$ konvergiert. Absolut konvergent hieße, dass $\\sum_k \\abs{z_k}$ konvergiert (Definition 10.12), und die divergiert hier."
+            },
+            {
+              "md": "Konvergent; ob auch absolut, bleibt dabei unentschieden",
+              "warum": "Das ist schon entschieden: Die Betragsreihe divergiert, also ist $\\sum_k z_k$ nicht absolut konvergent, wie bei $\\sum \\frac{(-1)^k}{k}$."
+            }
+          ],
+          "zeile": "Schritt 7, Ergebnis: absolut konvergent, wenn $\\sum_k \\abs{z_k}$ konvergiert; bedingt konvergent, wenn $\\sum_k \\abs{z_k}$ divergiert und $\\sum_k z_k$ konvergiert; divergent, wenn $(z_k)$ keine Nullfolge ist oder wenn $\\sum_k \\abs{z_k}$ divergiert und alle $z_k \\ge 0$ sind. Greift kein Schritt, bleibt das Cauchy-Kriterium für Reihen (Satz 10.9).",
+          "grund": "Bedingt konvergent heißt konvergent, aber nicht absolut konvergent (Beispiel 10.17); bei Gliedern $z_k \\ge 0$ ist $\\sum_k \\abs{z_k}$ dieselbe Reihe wie $\\sum_k z_k$.",
+          "stuetzt": [
+            "def-absolut",
+            "def-bedingt",
+            "s-reihe-nullfolge",
+            "s-cauchy-reihe"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Der Nullfolgentest steht am Anfang und wird nur für Divergenz benutzt.",
+          "Die Betragsreihe wird zuerst untersucht; ihre Konvergenz gibt mit Bemerkung 10.13 auch die von $\\sum_k z_k$.",
+          "Wurzel- und Quotientenkriterium mit $\\limsup < 1$, nicht »jeder Quotient $< 1$«; der Wert $1$ gilt als unentschieden.",
+          "Vergleiche in der richtigen Richtung, für $\\abs{z_k}$ und ab einem $n_0$; Leibniz mit monoton fallender Nullfolge.",
+          "Das Ergebnis unterscheidet absolut konvergent, bedingt konvergent und divergent, jeweils mit dem Satz, der es belegt."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-b08-3c-a",
+      "teil": "blatt",
+      "knoten": "b8-3c",
+      "label": "Blatt 8 · Aufgabe 3 (iii) · a)",
+      "titel": "Quadratzahlen durch Zweierpotenzen",
+      "md": "Prüfe $\\sum_{k=0}^{\\infty} \\frac{k^2}{2^k}$ auf Konvergenz und auf absolute Konvergenz.",
+      "haben": [
+        "$z_k = \\frac{k^2}{2^k}$ für $k \\ge 0$",
+        "Die Sätze über Reihen aus Kapitel 10"
+      ],
+      "wollen": {
+        "md": "Entscheiden, ob $\\sum_{k=0}^{\\infty} \\frac{k^2}{2^k}$ konvergiert und ob sie absolut konvergiert"
+      },
+      "zuege": [
+        {
+          "frage": "Mit welchem Kriterium gehst du die Reihe an?",
+          "wahl": [
+            {
+              "md": "Quotienten- oder Wurzelkriterium; die Potenz $2^k$ legt es nahe",
+              "richtig": true
+            },
+            {
+              "md": "Leibniz-Kriterium; die Glieder fallen ab $k = 3$ monoton gegen $0$",
+              "warum": "Leibniz braucht die Form $(-1)^k b_k$ mit wechselnden Vorzeichen; hier sind alle Glieder $\\ge 0$. Eine monoton fallende Nullfolge allein reicht nicht, siehe $\\sum \\frac1k$."
+            },
+            {
+              "md": "Nullfolgenkriterium; $\\frac{k^2}{2^k} \\to 0$, also konvergiert sie",
+              "warum": "Glieder gegen $0$ sind für Konvergenz nur notwendig: Auch $\\frac1k \\to 0$, und $\\sum \\frac1k$ divergiert (Beispiel 10.6)."
+            }
+          ],
+          "zeile": "Wir prüfen $\\sum_{k=0}^{\\infty} \\frac{k^2}{2^k}$ mit dem Quotientenkriterium (Satz 10.18).",
+          "grund": "Bei der Potenz $2^k$ im Nenner kürzt sich der Quotient benachbarter Glieder gut; ein Vergleich mit $\\frac{1}{k^2}$ ginge auch, braucht aber erst $k^4 \\le 2^k$ (für $k \\ge 16$).",
+          "stuetzt": [
+            "s-quotientenkriterium"
+          ]
+        },
+        {
+          "frage": "Wie lautet der Quotient $\\frac{z_{k+1}}{z_k}$, und ab welchem $k$ darfst du ihn bilden?",
+          "wahl": [
+            {
+              "md": "$\\frac{(k+1)^2}{2k^2}$, gebildet für $k \\ge 1$",
+              "richtig": true
+            },
+            {
+              "md": "$\\frac{2(k+1)^2}{k^2}$, gebildet für $k \\ge 1$",
+              "warum": "Die Zweierpotenz steht im Nenner: $\\frac{2^k}{2^{k+1}} = \\frac12$, nicht $2$. Der Quotient strebte sonst gegen $2$ und täuschte Divergenz vor."
+            },
+            {
+              "md": "$\\frac{(k+1)^2}{2k^2}$, gebildet für $k \\ge 0$",
+              "warum": "Für $k = 0$ ist $z_0 = 0$, und durch $0$ darf man nicht teilen. Satz 10.18 verlangt $z_k \\ne 0$ ohnehin erst ab einem Index."
+            }
+          ],
+          "zeile": "Für $k \\ge 1$ ist $z_k > 0$ und $\\frac{z_{k+1}}{z_k} = \\frac{(k+1)^2}{2^{k+1}} \\cdot \\frac{2^k}{k^2} = \\frac{(k+1)^2}{2k^2} = \\frac12 \\left(1 + \\frac1k\\right)^2$.",
+          "grund": "Das Quotientenkriterium verlangt $z_k \\ne 0$ nur ab einem Index $n_0$, hier $n_0 = 1$.",
+          "stuetzt": [
+            "s-quotientenkriterium"
+          ]
+        },
+        {
+          "frage": "Was liefert dieser Quotient für die Reihe?",
+          "wahl": [
+            {
+              "md": "Grenzwert $\\frac12 < 1$, die Reihe konvergiert absolut",
+              "richtig": true
+            },
+            {
+              "md": "Grenzwert $\\frac{e}{2} > 1$, die Reihe divergiert",
+              "warum": "Hier steht $\\left(1 + \\frac1k\\right)^2$ mit festem Exponenten $2$, nicht $\\left(1 + \\frac1k\\right)^k$; der Grenzwert ist $\\frac12 \\cdot 1^2 = \\frac12$."
+            },
+            {
+              "md": "Keine Aussage, für $k = 1$ und $k = 2$ liegt der Quotient über $1$",
+              "warum": "Es zählt nur der Limes superior, und endlich viele Quotienten ändern ihn nicht: Ab $k = 3$ liegen alle unter $1$, und sie streben gegen $\\frac12$."
+            }
+          ],
+          "zeile": "Es gilt $\\frac{z_{k+1}}{z_k} = \\frac12 \\left(1 + \\frac1k\\right)^2 \\to \\frac12$, also $\\limsup_{k\\to\\infty} \\abs{\\frac{z_{k+1}}{z_k}} = \\frac12 < 1$, und $\\sum_{k=0}^{\\infty} \\frac{k^2}{2^k}$ konvergiert absolut (Satz 10.18).",
+          "grund": "Mit $1 + \\frac1k \\to 1$ und den Grenzwertsätzen strebt der Quotient gegen $\\frac12$; bei einer konvergenten Folge ist der Limes superior ihr Grenzwert (Korollar 9.44), und das Glied $z_0 = 0$ ändert an der Konvergenz nichts (Bemerkung 10.2).",
+          "stuetzt": [
+            "s-grenzwertsaetze",
+            "s-limsup-konvergenz",
+            "s-quotientenkriterium",
+            "s-reihe-anfang"
+          ]
+        },
+        {
+          "frage": "Was folgt damit für die Konvergenz der Reihe selbst?",
+          "wahl": [
+            {
+              "md": "Sie konvergiert auch; absolute Konvergenz enthält Konvergenz",
+              "richtig": true
+            },
+            {
+              "md": "Offen; dafür braucht $\\sum_k z_k$ noch ein eigenes Kriterium",
+              "warum": "Absolute Konvergenz zieht Konvergenz nach sich (Bemerkung 10.13); hier ist sogar $\\abs{z_k} = z_k$, beide Reihen sind dieselbe."
+            },
+            {
+              "md": "Sie konvergiert, aber nur bedingt, also nicht absolut",
+              "warum": "Bedingt heißt konvergent, aber nicht absolut konvergent. Das Quotientenkriterium hat gerade absolute Konvergenz geliefert (Satz 10.18)."
+            }
+          ],
+          "zeile": "Also ist $\\sum_{k=0}^{\\infty} \\frac{k^2}{2^k}$ absolut konvergent und damit konvergent; wegen $\\abs{z_k} = z_k$ ist das ohnehin dieselbe Reihe.",
+          "grund": "Bemerkung 10.13: Absolute Konvergenz impliziert Konvergenz; bei Gliedern $\\ge 0$ fallen beide Begriffe zusammen.",
+          "stuetzt": [
+            "s-majorante"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Das Kriterium ist genannt, und der Quotient wird erst ab $k = 1$ gebildet ($z_0 = 0$).",
+          "Der Quotient ist richtig gekürzt: $\\frac{z_{k+1}}{z_k} = \\frac{(k+1)^2}{2k^2}$.",
+          "Der Grenzwert $\\frac12 < 1$ ist begründet, nicht nur einzelne Quotienten unter $1$ (mit der Wurzel ebenso: $\\sqrt[k]{z_k} = \\frac{(\\sqrt[k]{k})^2}{2} \\to \\frac12$).",
+          "Das Ergebnis nennt absolute Konvergenz und Konvergenz."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-b08-3c-b",
+      "teil": "blatt",
+      "knoten": "b8-3c",
+      "label": "Blatt 8 · Aufgabe 3 (iii) · b)",
+      "titel": "Kosinus im Zähler",
+      "md": "Prüfe $\\sum_{k=1}^{\\infty} \\frac{\\cos k}{k^2}$ auf Konvergenz und auf absolute Konvergenz.",
+      "haben": [
+        "$z_k = \\frac{\\cos k}{k^2}$ für $k \\ge 1$",
+        "Die Sätze über Reihen aus Kapitel 10"
+      ],
+      "wollen": {
+        "md": "Entscheiden, ob $\\sum_{k=1}^{\\infty} \\frac{\\cos k}{k^2}$ konvergiert und ob sie absolut konvergiert"
+      },
+      "zuege": [
+        {
+          "frage": "Welchen Ansatz wählst du für $\\sum_{k=1}^{\\infty} \\frac{\\cos k}{k^2}$?",
+          "wahl": [
+            {
+              "md": "Den Betrag abschätzen: Mit $\\abs{\\cos k} \\le 1$ eine Majorante suchen",
+              "richtig": true
+            },
+            {
+              "md": "Leibniz: $\\cos k$ wechselt das Vorzeichen, und $\\frac{1}{k^2}$ fällt",
+              "warum": "Die Vorzeichen von $\\cos k$ wechseln nicht regelmäßig: $\\cos 2$, $\\cos 3$ und $\\cos 4$ sind alle negativ. Leibniz braucht die Form $(-1)^k b_k$ mit fallender Nullfolge $(b_k)$."
+            },
+            {
+              "md": "Wurzelkriterium: $\\sqrt[k]{\\abs{z_k}} \\le \\frac{1}{\\sqrt[k]{k^2}} < 1$ für $k \\ge 2$",
+              "warum": "Werte unter $1$ genügen nicht, der Limes superior muss unter $1$ liegen. Die Schranke $\\frac{1}{\\sqrt[k]{k^2}}$ strebt gegen $1$; auch bei $\\frac1k$ liegt jede Wurzel $\\sqrt[k]{1/k}$ für $k \\ge 2$ unter $1$, und $\\sum \\frac1k$ divergiert."
+            }
+          ],
+          "zeile": "Für alle $k \\ge 1$ gilt $\\abs{z_k} = \\frac{\\abs{\\cos k}}{k^2} \\le \\frac{1}{k^2}$.",
+          "grund": "Der Kosinus nimmt nur Werte in $[-1, 1]$ an, und der Nenner $k^2$ ist positiv.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Welche Vergleichsreihe passt zu dieser Abschätzung, und in welcher Rolle?",
+          "wahl": [
+            {
+              "md": "$\\sum \\frac{1}{k^2}$, als konvergente Majorante von $\\sum_k \\abs{z_k}$",
+              "richtig": true
+            },
+            {
+              "md": "$\\sum \\frac1k$, als Majorante, denn auch $\\abs{z_k} \\le \\frac1k$",
+              "warum": "Die Abschätzung stimmt, hilft aber nicht: $\\sum \\frac1k$ divergiert (Beispiel 10.6), und eine divergente Majorante sagt nichts über die Reihe darunter."
+            },
+            {
+              "md": "$\\sum \\frac{1}{k^2}$, als konvergente Minorante von $\\sum_k \\abs{z_k}$",
+              "warum": "Die Vergleichsreihe liegt oben, denn $\\abs{z_k} \\le \\frac{1}{k^2}$. Eine konvergente Minorante bewiese ohnehin nichts: Unter $\\sum \\frac1k$ liegt die konvergente Reihe $\\sum \\frac{1}{k^2}$."
+            }
+          ],
+          "zeile": "Die Reihe $\\sum_{k=1}^{\\infty} \\frac{1}{k^2}$ konvergiert (Beispiel 10.11 mit $s = -2$); nach dem Majorantenkriterium (Satz 10.10) konvergiert $\\sum_{k=1}^{\\infty} \\abs{z_k}$.",
+          "grund": "Satz 10.10, Teil 1, mit $a_k = \\frac{1}{k^2}$ und $\\abs{z_k} \\le a_k$ für alle $k \\ge 1$.",
+          "stuetzt": [
+            "s-reihe-ks",
+            "s-majorante"
+          ]
+        },
+        {
+          "frage": "Was gilt damit für die Reihe $\\sum_{k=1}^{\\infty} \\frac{\\cos k}{k^2}$?",
+          "wahl": [
+            {
+              "md": "Sie ist absolut konvergent, also auch im gewöhnlichen Sinn konvergent",
+              "richtig": true
+            },
+            {
+              "md": "Sie ist absolut konvergent; ob sie selbst konvergiert, ist offen",
+              "warum": "Absolute Konvergenz zieht Konvergenz nach sich (Bemerkung 10.13); Satz 10.10 liefert mit der Majorante sogar direkt die Konvergenz von $\\sum_k z_k$."
+            },
+            {
+              "md": "Sie ist nur bedingt konvergent, die Vorzeichen schwanken ja",
+              "warum": "Bedingt heißt konvergent, aber nicht absolut konvergent. Hier konvergiert die Betragsreihe, gleich wie die Vorzeichen fallen; die Konvergenz ist also absolut."
+            }
+          ],
+          "zeile": "Also ist $\\sum_{k=1}^{\\infty} \\frac{\\cos k}{k^2}$ absolut konvergent und damit konvergent (Bemerkung 10.13).",
+          "grund": "Konvergenz der Betragsreihe heißt absolute Konvergenz (Definition 10.12), und diese impliziert Konvergenz.",
+          "stuetzt": [
+            "def-absolut",
+            "s-majorante"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$\\abs{\\frac{\\cos k}{k^2}} \\le \\frac{1}{k^2}$ für alle $k \\ge 1$ ist mit $\\abs{\\cos k} \\le 1$ begründet.",
+          "Die Konvergenz von $\\sum \\frac{1}{k^2}$ ist belegt, und das Majorantenkriterium ist genannt.",
+          "Das Ergebnis nennt absolute Konvergenz und Konvergenz; ein Leibniz-Argument kommt nicht vor."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-b08-3c-c",
+      "teil": "blatt",
+      "knoten": "b8-3c",
+      "label": "Blatt 8 · Aufgabe 3 (iii) · c)",
+      "titel": "Wechselnde Vorzeichen",
+      "md": "Prüfe $\\sum_{k=1}^{\\infty} \\frac{2k(-1)^k}{k^2+1}$ auf Konvergenz und auf absolute Konvergenz.",
+      "haben": [
+        "$z_k = \\frac{2k(-1)^k}{k^2+1}$ für $k \\ge 1$",
+        "Die Sätze über Reihen aus Kapitel 10"
+      ],
+      "wollen": {
+        "md": "Entscheiden, ob $\\sum_{k=1}^{\\infty} \\frac{2k(-1)^k}{k^2+1}$ konvergiert und ob sie absolut konvergiert"
+      },
+      "szene": {
+        "widget": "sequence",
+        "params": {
+          "term": "2*n*(-1)^n/(n^2+1)",
+          "mode": "sums",
+          "nMax": 40,
+          "n": 3,
+          "nSlider": false,
+          "yRange": [
+            -1.1,
+            0.1
+          ],
+          "readout": "$s_{{N|0}} = {s|4}$"
+        },
+        "caption": "Die ersten Partialsummen $s_n = \\sum_{k=1}^{n} z_k$: $s_1 = -1$, $s_2 = -\\tfrac15$, $s_3 = -\\tfrac45$."
+      },
+      "zuege": [
+        {
+          "frage": "Wie untersuchst du die Betragsreihe $\\sum_k \\abs{z_k} = \\sum_k \\frac{2k}{k^2+1}$?",
+          "wahl": [
+            {
+              "md": "Nach unten abschätzen: $\\frac{2k}{k^2+1} \\ge \\frac1k$ für alle $k \\ge 1$",
+              "richtig": true
+            },
+            {
+              "md": "Nach oben abschätzen: $\\frac{2k}{k^2+1} \\le \\frac2k$ für alle $k \\ge 1$",
+              "warum": "Die Abschätzung stimmt, entscheidet aber nichts: $\\sum \\frac2k$ divergiert, und unter einer divergenten Reihe kann eine konvergente liegen, etwa $\\frac{1}{k^2} \\le \\frac2k$."
+            },
+            {
+              "md": "Quotientenkriterium: Jeder Quotient $\\frac{\\abs{z_{k+1}}}{\\abs{z_k}}$ liegt unter $1$",
+              "warum": "Die Quotienten liegen zwar alle unter $1$, streben aber gegen $1$; das Kriterium verlangt $\\limsup_{k\\to\\infty} \\frac{\\abs{z_{k+1}}}{\\abs{z_k}} < 1$. Bei $\\frac1k$ ist es genauso, und $\\sum \\frac1k$ divergiert."
+            }
+          ],
+          "zeile": "Für $k \\ge 1$ ist $k^2 + 1 \\le 2k^2$, also $\\abs{z_k} = \\frac{2k}{k^2+1} \\ge \\frac{2k}{2k^2} = \\frac1k$.",
+          "grund": "Ein größerer positiver Nenner macht den Bruch kleiner, und $1 \\le k^2$ gilt für alle $k \\ge 1$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Was folgt aus $\\abs{z_k} \\ge \\frac1k$?",
+          "wahl": [
+            {
+              "md": "$\\sum_k \\abs{z_k}$ divergiert: keine absolute Konvergenz, $\\sum_k z_k$ noch offen",
+              "richtig": true
+            },
+            {
+              "md": "$\\sum_k \\abs{z_k}$ divergiert, also divergiert auch die Reihe $\\sum_k z_k$",
+              "warum": "Divergenz der Beträge überträgt sich nicht: $\\sum \\frac{(-1)^k}{k}$ konvergiert (Beispiel 10.17), obwohl $\\sum \\frac1k$ divergiert. Über $\\sum_k z_k$ ist noch zu entscheiden."
+            },
+            {
+              "md": "$\\sum_k \\abs{z_k}$ konvergiert, da die Minorante $\\frac1k$ gegen $0$ geht",
+              "warum": "$\\frac1k \\to 0$ sagt nichts über $\\sum \\frac1k$; die harmonische Reihe divergiert (Beispiel 10.6), und mit ihr jede Reihe, deren Glieder mindestens $\\frac1k$ sind."
+            }
+          ],
+          "zeile": "Da $\\sum_{k=1}^{\\infty} \\frac1k$ divergiert (Beispiel 10.6), divergiert nach dem Minorantenkriterium (Satz 10.10) auch $\\sum_{k=1}^{\\infty} \\abs{z_k}$: Die Reihe ist nicht absolut konvergent.",
+          "grund": "Satz 10.10, Teil 2: Wegen $\\abs{\\frac1k} \\le \\abs{z_k}$ für alle $k \\ge 1$ ist $\\sum_k \\abs{z_k}$ eine Majorante von $\\sum \\frac1k$, und mit $\\sum \\frac1k$ divergiert auch sie.",
+          "stuetzt": [
+            "s-harmonische-reihe",
+            "s-majorante",
+            "def-absolut"
+          ]
+        },
+        {
+          "frage": "Mit $z_k = (-1)^k b_k$ und $b_k = \\frac{2k}{k^2+1}$: Was musst du für das Leibniz-Kriterium nachweisen?",
+          "wahl": [
+            {
+              "md": "$b_k \\to 0$ und $b_{k+1} \\le b_k$ für alle $k \\ge 1$",
+              "richtig": true
+            },
+            {
+              "md": "$b_k \\to 0$ und $b_k \\ge 0$ für alle $k \\ge 1$",
+              "warum": "Ohne Monotonie bricht der Schluss: Für $b_k = \\frac1k$ bei geradem und $b_k = \\frac{1}{k^2}$ bei ungeradem $k$ ist $b_k \\to 0$, aber $\\sum (-1)^k b_k$ divergiert. Die Glieder mit geradem $k$ bilden $\\sum_j \\frac{1}{2j}$, die mit ungeradem nur die konvergente Reihe $-\\sum_j \\frac{1}{(2j-1)^2}$."
+            },
+            {
+              "md": "$b_{k+1} \\le b_k$ und $b_k \\ge 0$ für alle $k \\ge 1$",
+              "warum": "Fallend und nichtnegativ heißt nur konvergent, nicht gegen $0$: $b_k = 1 + \\frac1k$ fällt, und $\\sum (-1)^k b_k$ divergiert, da die Glieder keine Nullfolge bilden."
+            }
+          ],
+          "zeile": "Es ist $z_k = (-1)^k b_k$ mit $b_k = \\frac{2k}{k^2+1} = \\frac{2/k}{1 + 1/k^2} \\to \\frac{0}{1} = 0$.",
+          "grund": "Leibniz (Bemerkung 10.16) verlangt eine monoton fallende Nullfolge $(b_k)$; $b_k \\to 0$ folgt aus der Quotientenregel, da der Nenner gegen $1 \\ne 0$ strebt.",
+          "stuetzt": [
+            "s-leibniz",
+            "s-grenzwertsaetze"
+          ]
+        },
+        {
+          "frage": "Wie zeigst du $b_{k+1} \\le b_k$ für alle $k \\ge 1$?",
+          "wahl": [
+            {
+              "md": "Über Kreuz multiplizieren und auf $k^2 + k \\ge 1$ zurückführen",
+              "richtig": true
+            },
+            {
+              "md": "Zähler und Nenner wachsen beide, also fällt der Bruch",
+              "warum": "Wachsen beide, kann der Bruch auch wachsen: Bei $\\frac{k^2}{k+1}$ wachsen Zähler und Nenner, und der Bruch wächst mit."
+            },
+            {
+              "md": "Abschätzen: $b_k \\le \\frac2k$, und mit $\\frac2k$ fällt dann auch $b_k$",
+              "warum": "Eine fallende obere Schranke macht die Folge nicht fallend: $c_k = \\frac1k$ für gerade und $c_k = \\frac{1}{2k}$ für ungerade $k$ bleibt unter $\\frac2k$, aber $c_4 = \\frac14 > \\frac16 = c_3$."
+            }
+          ],
+          "zeile": "Für $k \\ge 1$ gilt $b_{k+1} \\le b_k \\iff (k+1)(k^2+1) \\le k\\left((k+1)^2 + 1\\right) \\iff k^3 + k^2 + k + 1 \\le k^3 + 2k^2 + 2k \\iff 1 \\le k^2 + k$, und das ist wahr. Nach Leibniz konvergiert also $\\sum_k z_k$.",
+          "grund": "Beide Nenner sind positiv; Multiplizieren mit ihnen und Kürzen des Faktors $2$ ändert die Ungleichung nicht. Damit ist $(b_k)$ eine monoton fallende Nullfolge, und Bemerkung 10.16 greift.",
+          "stuetzt": [
+            "def-monoton",
+            "s-leibniz"
+          ]
+        },
+        {
+          "frage": "Wie lautet das Ergebnis für $\\sum_{k=1}^{\\infty} \\frac{2k(-1)^k}{k^2+1}$?",
+          "wahl": [
+            {
+              "md": "Bedingt konvergent: konvergent, aber nicht absolut konvergent",
+              "richtig": true
+            },
+            {
+              "md": "Absolut konvergent, das Leibniz-Kriterium hat ja gegriffen",
+              "warum": "Leibniz liefert nur die Konvergenz von $\\sum_k z_k$. Die Betragsreihe divergiert nach der Minorante $\\frac1k$, also ist die Konvergenz nicht absolut."
+            },
+            {
+              "md": "Konvergent; ob absolut, lässt sich hier nicht entscheiden",
+              "warum": "Das ist entschieden: Wegen $\\abs{z_k} \\ge \\frac1k$ divergiert die Betragsreihe, die Reihe ist also nicht absolut konvergent."
+            }
+          ],
+          "zeile": "Also konvergiert $\\sum_{k=1}^{\\infty} \\frac{2k(-1)^k}{k^2+1}$, aber nicht absolut: Sie ist bedingt konvergent.",
+          "grund": "Konvergent nach Leibniz, nicht absolut konvergent nach der Minorante $\\frac1k$; das heißt bedingt konvergent (Beispiel 10.17).",
+          "szene": {
+            "to": {
+              "N": 40
+            },
+            "dur": 1600,
+            "caption": "Bis $n = 40$: Die Partialsummen springen abwechselnd auf und ab, und die Sprünge $b_k$ werden kleiner."
+          },
+          "stuetzt": [
+            "def-absolut",
+            "def-bedingt"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$\\abs{z_k} \\ge \\frac1k$ ist mit $k^2 + 1 \\le 2k^2$ begründet, und das Minorantenkriterium gibt die Divergenz der Betragsreihe.",
+          "$b_k \\to 0$ ist gezeigt.",
+          "$b_{k+1} \\le b_k$ ist für alle $k \\ge 1$ nachgerechnet, nicht nur behauptet.",
+          "Das Ergebnis lautet bedingt konvergent: konvergent nach Leibniz, nicht absolut konvergent nach der Minorante."
+        ]
+      }
     },
     {
       "type": "summary",
       "md": "Das Wichtigste:",
       "points": [
-        "Absolut konvergent $\\Rightarrow$ konvergent; umgekehrt nicht.",
-        "Leibniz: Fehler höchstens das erste weggelassene Glied.",
-        "Nur absolut konvergente Reihen darf man umordnen.",
-        "Bedingt konvergente Reihen lassen sich auf jeden Wert umordnen."
+        "Konvergiert $\\sum |z_k|$, so konvergiert auch $\\sum z_k$, und $\\bigl|\\sum z_k\\bigr| \\le \\sum |z_k|$: Das ist das Majorantenkriterium mit $a_k = |z_k|$.",
+        "Bedingt konvergent heißt konvergent ohne absolute Konvergenz; das Musterbeispiel ist $\\sum \\tfrac{(-1)^k}{k}$.",
+        "Leibniz: Für eine monoton fallende Nullfolge $(a_k)$ konvergiert $\\sum (-1)^k a_k$, und der Rest ab $n$ ist höchstens $a_n$.",
+        "Beweisidee von Satz 10.15: mit $z - 1$ multiplizieren, das Teleskop der Differenzen $a_{k-1} - a_k$ ergibt die Schranke $2a_n$.",
+        "Prüfschema: Nullfolge? Dann die Betragsreihe mit Wurzel, Quotient oder Vergleich; erst wenn sie divergiert, Leibniz. Urteil: absolut, bedingt oder divergent."
       ],
-      "id": "summary"
+      "id": "summary",
+      "teil": "blatt"
     }
-  ]
+  ],
+  "moved": {
+    "tf3": "ana1-cauchyprodukt"
+  }
 }

@@ -1,8 +1,8 @@
 {
   "id": "ana1-cauchyprodukt",
-  "title": "Das Cauchy-Produkt",
-  "subtitle": "Reihen multiplizieren",
-  "source": "Lehrbuchstandard Analysis I, ergänzend zum Skript Jarohs",
+  "title": "Umordnung und Cauchy-Produkt",
+  "subtitle": "Wann man unendliche Summen umsortieren und multiplizieren darf",
+  "source": "Skript Jarohs, Kapitel 10 (Definition 10.21 bis Bemerkung 10.26)",
   "vault": [
     {
       "path": "02 Wiki/Mathematik/11 Analysis I/Reihen.md",
@@ -13,34 +13,136 @@
       "title": "Exponentialfunktion"
     }
   ],
+  "teile": {
+    "film": "Quadrate und Diagonalen",
+    "begriff": "Umordnung und Cauchy-Produkt",
+    "satz": "Absolute Konvergenz erlaubt beides",
+    "beweis": "Quadrate, Diagonalen, Umordnung",
+    "typen": "Produkte ausrechnen"
+  },
   "steps": [
     {
       "id": "film",
       "type": "anim",
-      "md": "Wie multipliziert man zwei unendliche Summen? Man sammelt alle Produkte mit gleicher Indexsumme.",
+      "teil": "film",
+      "md": "Zwei Reihen werden multipliziert: $\\sum x^i$ mal $\\sum x^j$. Man kann die Produkte $x^i x^j$ im Quadrat sammeln oder entlang der Diagonalen $i + j = n$.",
+      "widget": "plot",
+      "params": {
+        "x": [
+          -0.95,
+          0.95
+        ],
+        "y": [
+          0,
+          12
+        ],
+        "vars": [
+          {
+            "name": "n",
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "value": 0,
+            "hidden": true
+          }
+        ],
+        "functions": [
+          {
+            "name": "P",
+            "expr": "1/(1 - x)^2",
+            "color": "gray",
+            "width": 4,
+            "label": "Produkt",
+            "labelAt": 0.45
+          },
+          {
+            "name": "Q",
+            "expr": "((1 - x^(n+1))/(1 - x))^2",
+            "color": "orange",
+            "dashed": true
+          },
+          {
+            "name": "D",
+            "expr": "(1 - (n+2)*x^(n+1) + (n+1)*x^(n+2))/(1 - x)^2",
+            "color": "blue"
+          }
+        ],
+        "readout": "Bis $n = {n|0}$, bei $x = 0{,}5$: Quadrat ${(2 - 0.5^n)^2|4}$, Diagonalen ${4 - (n+3)/2^n|4}$, Produkt $4$"
+      },
+      "int": [
+        "n"
+      ],
+      "timeline": [
+        {
+          "caption": "Grau ist das Produkt $\\tfrac{1}{1-x} \\cdot \\tfrac{1}{1-x} = \\tfrac{1}{(1-x)^2}$ der Werte zweier geometrischer Reihen. Am Anfang steht nur das Produkt $x^0 \\cdot x^0 = 1$."
+        },
+        {
+          "caption": "Orange gestrichelt: Partialsumme mal Partialsumme, also alle $x^i x^j$ mit $i, j \\le n$, ein Quadrat von Indexpaaren. Blau: nur die Paare mit $i + j \\le n$, ein Dreieck. Das ist das Cauchy-Produkt.",
+          "to": {
+            "n": 2
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Das Quadrat enthält alle Produkte des Dreiecks und dazu die mit $i + j > n$. Für $x > 0$ liegt es deshalb darüber, für $x < 0$ nicht unbedingt. Erst im Grenzwert sammeln beide alle Produkte.",
+          "to": {
+            "n": 5
+          },
+          "dur": 1400
+        },
+        {
+          "caption": "Beide schmiegen sich an $\\tfrac{1}{(1-x)^2}$ an, nahe $x = 1$ nur langsam. Dass Quadrat und Dreieck denselben Grenzwert haben, liegt an der absoluten Konvergenz.",
+          "to": {
+            "n": 10
+          },
+          "dur": 2200,
+          "hold": 7000
+        }
+      ]
+    },
+    {
+      "id": "intuition",
+      "type": "text",
+      "teil": "begriff",
+      "md": "Eine endliche Summe darf man beliebig umsortieren, und zwei endliche Summen multipliziert man, indem man jedes Glied mit jedem malnimmt. Bei Reihen ist beides nicht selbstverständlich, denn ihr Wert ist ein Grenzwert, und der hängt von der Reihenfolge ab. Zwei Fragen stehen deshalb am Anfang:\n\n1. Ändert sich der Wert einer Reihe, wenn man ihre Glieder in anderer Reihenfolge aufsummiert?\n2. Zählt man alle Produkte $a_i b_j$ zweier Reihen in irgendeiner Reihenfolge auf: Konvergiert diese Reihe, und zwar gegen das Produkt der beiden Werte?\n\nDie Antwort der Lektion: Bei absoluter Konvergenz ja, ohne sie im Allgemeinen nicht."
+    },
+    {
+      "id": "definition",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Umordnung (Definition 10.21)\n> Ist $\\tau\\colon \\N \\to \\N$ bijektiv, so heißt $\\sum_{k\\ge1} z_{\\tau(k)}$ eine **Umordnung** von $\\sum_{k\\ge1} z_k$. Jedes Glied kommt genau einmal vor, nur an anderer Stelle.\n\n> [!beispiel] Beispiel\n> $\\tau(2j-1) = 2j$, $\\tau(2j) = 2j-1$ tauscht Nachbarn: $z_2 + z_1 + z_4 + z_3 + \\dots$\n\n> [!beispiel] Nichtbeispiel\n> $\\tau(k) = 2k$ ist injektiv, aber nicht surjektiv. $\\sum z_{2k}$ lässt alle Glieder mit ungeradem Index aus und ist keine Umordnung.\n\n> [!definition] Cauchy-Produkt (Satz 10.25)\n> Das **Cauchy-Produkt** von $\\sum_{k\\ge0} a_k$ und $\\sum_{k\\ge0} b_k$ ist die Reihe $\\sum_{k\\ge0} C_k$ mit $C_k = \\sum_{j=0}^k a_j b_{k-j}$. Das Glied $C_k$ sammelt alle Produkte $a_i b_j$ mit $i + j = k$.\n\n> [!beispiel] Beispiel\n> Für $a_k = b_k = x^k$ ist $C_k = \\sum_{j=0}^k x^j x^{k-j} = (k+1)\\,x^k$.\n\n> [!beispiel] Nichtbeispiel\n> Die gliedweise Reihe $\\sum a_k b_k$ ist nicht das Produkt: Für $a_k = b_k = 2^{-k}$ ist $\\sum_{k\\ge0} 4^{-k} = \\tfrac43$, das Produkt der Summen aber $2 \\cdot 2 = 4$."
+    },
+    {
+      "id": "umordnung",
+      "type": "anim",
+      "md": "Dieselben Summanden, andere Reihenfolge, anderer Wert: Bei bedingt konvergenten Reihen kann genau das passieren.",
       "widget": "derivation",
       "params": {
         "start": 0,
         "lines": [
           {
-            "tex": "\\Bigl(\\sum_{k \\ge 0}a_k\\Bigr)\\Bigl(\\sum_{m \\ge 0}b_m\\Bigr) \\overset?= \\sum_{n \\ge 0}c_n",
-            "why": "Gesucht: eine Reihe für das Produkt."
+            "tex": "\\ln 2 = 1 - \\tfrac12 + \\tfrac13 - \\tfrac14 + \\tfrac15 - \\dots",
+            "why": "Die alternierende harmonische Reihe."
           },
           {
-            "tex": "c_n = \\sum_{k=0}^{n}a_kb_{n-k}",
-            "why": "Alle Produkte $a_kb_m$ mit $k + m = n$, wie beim Ausmultiplizieren von Polynomen."
+            "tex": "1 - \\tfrac12 - \\tfrac14 + \\tfrac13 - \\tfrac16 - \\tfrac18 + \\tfrac15 - \\dots",
+            "why": "Umgeordnet: ein positives Glied, dann zwei negative."
           },
           {
-            "tex": "\\Bigl(\\sum x^n\\Bigr)^2:\\quad c_n = \\sum_{k=0}^n x^kx^{n-k} = (n + 1)x^n",
-            "why": "Beispiel: die geometrische Reihe mit sich selbst."
+            "tex": "(1 - \\tfrac12) - \\tfrac14 + (\\tfrac13 - \\tfrac16) - \\tfrac18 + \\dots",
+            "why": "Je das positive mit dem ersten negativen zusammenfassen."
           },
           {
-            "tex": "\\sum_{n \\ge 0}(n + 1)x^n = \\frac{1}{(1 - x)^2}",
-            "why": "Für $|x| < 1$, weil beide Faktoren absolut konvergieren."
+            "tex": "= \\tfrac12 - \\tfrac14 + \\tfrac16 - \\tfrac18 + \\dots",
+            "why": "$1 - \\tfrac12 = \\tfrac12$, $\\tfrac13 - \\tfrac16 = \\tfrac16$, und so weiter."
           },
           {
-            "tex": "e^x e^y = \\sum_n\\sum_{k=0}^n\\frac{x^ky^{n-k}}{k!(n-k)!} = \\sum_n\\frac{(x + y)^n}{n!}",
-            "why": "Und so folgt die Funktionalgleichung der Exponentialfunktion."
+            "tex": "= \\tfrac12\\bigl(1 - \\tfrac12 + \\tfrac13 - \\dots\\bigr) = \\tfrac12\\ln 2",
+            "why": "Die Hälfte der ursprünglichen Reihe."
+          },
+          {
+            "tex": "\\textstyle\\sum|a_n| = \\sum\\tfrac1n = \\infty",
+            "why": "Der Grund: Die Reihe konvergiert nicht absolut."
           }
         ]
       },
@@ -49,51 +151,49 @@
       ],
       "timeline": [
         {
-          "caption": "Zwei Reihen sollen multipliziert werden.",
+          "caption": "Ein Beispiel zu Bemerkung 10.23: die alternierende harmonische Reihe. Ihr Wert ist $\\ln 2$.",
           "to": {
             "k": 1
           },
           "dur": 900
         },
         {
-          "caption": "Gleiche Indexsumme zusammenfassen.",
+          "caption": "Wir ordnen nur um.",
           "to": {
             "k": 2
           },
           "dur": 900
         },
         {
-          "caption": "Ein Beispiel.",
+          "caption": "Geschickt zusammenfassen.",
           "to": {
             "k": 3
           },
           "dur": 900
         },
         {
-          "caption": "Die Formel für das Quadrat der geometrischen Reihe.",
+          "caption": "Ein Muster wird sichtbar.",
           "to": {
             "k": 4
           },
           "dur": 900
         },
         {
-          "caption": "Die wichtigste Anwendung.",
+          "caption": "Halber Wert.",
           "to": {
             "k": 5
           },
           "dur": 900
+        },
+        {
+          "caption": "Möglich, weil die Beträge divergieren.",
+          "to": {
+            "k": 6
+          },
+          "dur": 900
         }
-      ]
-    },
-    {
-      "type": "text",
-      "md": "Das **Cauchy-Produkt** von $\\sum a_n$ und $\\sum b_n$ ist $\\sum c_n$ mit $c_n = \\sum_{k=0}^n a_kb_{n-k}$.",
-      "id": "t1"
-    },
-    {
-      "type": "text",
-      "md": "> [!theorem] Cauchy-Produktsatz\n> Konvergieren beide Reihen **absolut**, so konvergiert das Cauchy-Produkt absolut gegen das Produkt der Werte. (Mertens: Es reicht, wenn eine absolut und die andere konvergent ist.)\n>\n> Ohne absolute Konvergenz kann das Cauchy-Produkt divergieren.",
-      "id": "t2"
+      ],
+      "teil": "begriff"
     },
     {
       "id": "notiz",
@@ -155,7 +255,8 @@
         "md": "Berechne $\\displaystyle\\sum_{k=1}^\\infty \\frac{1}{k(k+1)}$.",
         "answer": 1,
         "explain": "Teleskopsumme: $\\tfrac{1}{k(k+1)} = \\tfrac1k - \\tfrac{1}{k+1}$, also $s_n = 1 - \\tfrac{1}{n+1} \\to 1$."
-      }
+      },
+      "teil": "begriff"
     },
     {
       "id": "notiz2",
@@ -234,39 +335,525 @@
           }
         ],
         "explain": "Beide Reihen konvergieren absolut, also darf man sie nach Cauchy multiplizieren. Die Glieder $\\sum_{k} \\tfrac{x^k y^{n-k}}{k!(n-k)!}$ fasst der binomische Lehrsatz zu $\\tfrac{(x + y)^n}{n!}$ zusammen."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 10.22 (Umordnungssatz)\n> Konvergiert $\\sum z_k$ absolut mit Summe $s$, so konvergiert jede Umordnung $\\sum z_{\\tau(k)}$ ebenfalls absolut, und zwar gegen $s$.\n>\n> Ohne absolute Konvergenz ist das falsch: Eine bedingt konvergente reelle Reihe lässt sich so umordnen, dass sie gegen jeden vorgegebenen Wert $c \\in \\R$ konvergiert (Bemerkung 10.23.1, Riemann; ein Beispiel zeigt der Film »Umordnung« oben).\n>\n> Für Reihen mit Gliedern $a_k \\ge 0$ bleibt auch Divergenz erhalten: Aus $\\sum a_k = \\infty$ folgt $\\sum a_{\\tau(k)} = \\infty$ (Bemerkung 10.23.2)."
+    },
+    {
+      "id": "satz2",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 10.25 (Produktsatz)\n> Konvergieren $\\sum_{k\\ge0} a_k = A$ und $\\sum_{k\\ge0} b_k = B$ absolut, so gilt:\n> 1. Ist $\\tau\\colon \\N_0 \\to \\N_0 \\times \\N_0$ bijektiv und $T_k := a_{\\tau_1(k)} b_{\\tau_2(k)}$, so konvergiert $\\sum T_k$ absolut mit Summe $AB$: Jede Aufzählung aller Produkte liefert $AB$.\n> 2. Insbesondere konvergiert das Cauchy-Produkt $\\sum C_k$ absolut gegen $AB$.\n>\n> Ohne absolute Konvergenz ist das falsch (Bemerkung 10.26): $\\sum_{k\\ge0} \\tfrac{(-1)^k}{\\sqrt{k+1}}$ konvergiert nach Leibniz, aber im Cauchy-Produkt mit sich selbst ist $|C_k| \\ge 1$, die Glieder bilden keine Nullfolge.\n\n> [!tip] Über das Skript hinaus\n> Satz von Mertens: Es genügt, dass eine der beiden Reihen absolut und die andere nur konvergiert. Dann konvergiert das Cauchy-Produkt gegen $AB$, im Allgemeinen aber nicht absolut."
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-umordnung",
+      "teil": "beweis",
+      "knoten": "s-umordnung",
+      "titel": "Der Umordnungssatz",
+      "md": "Sei $\\sum_{k\\ge1} z_k$ absolut konvergent mit Summe $s$ und $\\tau\\colon \\N \\to \\N$ bijektiv. Zeige: Die Umordnung $\\sum_{k\\ge1} z_{\\tau(k)}$ konvergiert absolut gegen $s$.",
+      "haben": [
+        "$\\sum_{k\\ge1} |z_k| < \\infty$ und $s = \\sum_{k\\ge1} z_k$",
+        "$\\tau\\colon \\N \\to \\N$ bijektiv"
+      ],
+      "wollen": {
+        "md": "$\\sum_{k\\ge1} z_{\\tau(k)}$ konvergiert absolut gegen $s$",
+        "entpackt": "$\\forall \\varepsilon > 0\\ \\exists \\tilde N\\ \\forall n \\ge \\tilde N:\\ \\bigl|s - \\sum_{k=1}^n z_{\\tau(k)}\\bigr| < \\varepsilon$, und $\\sum_{k\\ge1} |z_{\\tau(k)}| < \\infty$"
+      },
+      "zuege": [
+        {
+          "frage": "Sei $\\varepsilon > 0$. Was holst du aus der absoluten Konvergenz?",
+          "wahl": [
+            {
+              "md": "Ein $N$ mit $\\sum_{k=N+1}^\\infty |z_k| < \\tfrac{\\varepsilon}{2}$",
+              "richtig": true
+            },
+            {
+              "md": "Ein $N$ mit $|z_k| < \\tfrac{\\varepsilon}{2}$ für alle $k > N$",
+              "warum": "Kleine Glieder reichen nicht: Unten werden viele Glieder mit Index $> N$ addiert. Bei $z_k = \\tfrac1k$ sind alle Glieder klein, ihre Summe ist aber unbeschränkt."
+            },
+            {
+              "md": "Ein $N$ mit $\\bigl|s - \\sum_{k=1}^N z_k\\bigr| < \\tfrac{\\varepsilon}{2}$",
+              "warum": "Das betrifft nur die alte Reihenfolge. Die Umordnung enthält einzelne Glieder mit Index $> N$, nicht ihren vollständigen Rest; die lassen sich nur über $\\sum_{k>N} |z_k|$ abschätzen."
+            }
+          ],
+          "zeile": "Sei $\\varepsilon > 0$. Wähle $N \\in \\N$ mit $\\sum_{k=N+1}^\\infty |z_k| < \\tfrac{\\varepsilon}{2}$.",
+          "grund": "$\\sum |z_k|$ konvergiert, also gehen ihre Reste $\\sum_{k>N} |z_k| = \\sum_{k\\ge1} |z_k| - \\sum_{k=1}^N |z_k|$ gegen $0$.",
+          "stuetzt": [
+            "def-absolut",
+            "def-konvergenz"
+          ]
+        },
+        {
+          "frage": "Wie weit musst du in der umgeordneten Reihe gehen, bis $z_1, \\dots, z_N$ alle vorgekommen sind?",
+          "wahl": [
+            {
+              "md": "Bis $\\tilde N := \\max\\{\\tau^{-1}(1), \\dots, \\tau^{-1}(N)\\}$",
+              "richtig": true
+            },
+            {
+              "md": "Bis $\\tilde N := N$",
+              "warum": "$\\tau(1), \\dots, \\tau(N)$ müssen $\\{1, \\dots, N\\}$ nicht treffen: Beim Nachbartausch und $N = 1$ ist $\\tau(1) = 2$, das Glied $z_1$ steht erst an Stelle $2$."
+            },
+            {
+              "md": "Bis $\\tilde N := \\max\\{\\tau(1), \\dots, \\tau(N)\\}$",
+              "warum": "Das ist der größte alte Index unter den ersten $N$ neuen Gliedern, nicht die Stelle von $z_N$. Für $\\tau(1) = 2$, $\\tau(2) = 3$, $\\tau(3) = 1$ und $N = 1$ ergibt es $\\tilde N = 2$, aber $z_1 = z_{\\tau(3)}$ steht an Stelle $3$."
+            }
+          ],
+          "zeile": "Setze $\\tilde N := \\max\\{\\tau^{-1}(1), \\dots, \\tau^{-1}(N)\\}$. Dann gilt $\\{1, \\dots, N\\} \\subset \\{\\tau(1), \\dots, \\tau(\\tilde N)\\}$.",
+          "grund": "$\\tau$ ist bijektiv, also steht jedes $z_j$ mit $j \\le N$ an genau einer Stelle $\\tau^{-1}(j)$ der Umordnung, und alle diese Stellen sind höchstens $\\tilde N$.",
+          "stuetzt": [
+            "def-umordnung",
+            "def-bijektiv"
+          ]
+        },
+        {
+          "frage": "Was bleibt von $\\sum_{k=1}^n z_{\\tau(k)} - \\sum_{k=1}^N z_k$ für $n \\ge \\tilde N$ übrig?",
+          "wahl": [
+            {
+              "md": "Eine Summe verschiedener $z_j$ mit $j > N$",
+              "richtig": true
+            },
+            {
+              "md": "Nichts, die Differenz ist $0$",
+              "warum": "Unter den ersten $n$ Gliedern der Umordnung können auch Glieder mit Index $> N$ stehen: Beim Nachbartausch mit $N = 1$ und $n = 2$ bleibt $z_2 + z_1 - z_1 = z_2$."
+            },
+            {
+              "md": "Eine Summe verschiedener $z_j$ mit $j > \\tilde N$",
+              "warum": "Die übrigen Indizes sind nur größer als $N$: Für $\\tau(1) = 2$, $\\tau(2) = 3$, $\\tau(3) = 1$, $N = 1$ ist $\\tilde N = 3$, und bei $n = 3$ bleibt $z_2 + z_3$; der Index $2$ ist nicht größer als $3$."
+            }
+          ],
+          "zeile": "Für $n \\ge \\tilde N$ ist $\\Bigl|\\sum_{k=1}^n z_{\\tau(k)} - \\sum_{k=1}^N z_k\\Bigr| \\le \\sum_{j=N+1}^\\infty |z_j| < \\tfrac{\\varepsilon}{2}$.",
+          "grund": "Die Glieder $z_1, \\dots, z_N$ heben sich weg. Übrig bleiben Glieder $z_j$ mit $j > N$, jedes höchstens einmal, weil $\\tau$ injektiv ist; Dreiecksungleichung und der Rest der Betragsreihe schätzen sie ab.",
+          "stuetzt": [
+            "def-umordnung",
+            "s-dreieck-c"
+          ]
+        },
+        {
+          "frage": "Wie schätzt du den Abstand von $\\sum_{k=1}^N z_k$ zu $s$ ab?",
+          "wahl": [
+            {
+              "md": "$\\bigl|s - \\sum_{k=1}^N z_k\\bigr| \\le \\sum_{k=N+1}^\\infty |z_k|$",
+              "richtig": true
+            },
+            {
+              "md": "$\\bigl|s - \\sum_{k=1}^N z_k\\bigr| \\le |z_{N+1}|$",
+              "warum": "Das ist die Leibniz-Schranke; sie braucht alternierende, fallende Glieder. Für $z_k = 2^{-k}$ und $N = 1$ ist der Rest $\\tfrac12$, aber $|z_2| = \\tfrac14$."
+            },
+            {
+              "md": "$\\bigl|s - \\sum_{k=1}^N z_k\\bigr| \\ge \\sum_{k=N+1}^\\infty |z_k|$",
+              "warum": "Die Dreiecksungleichung schätzt den Betrag einer Summe nach oben ab, nicht nach unten. In dieser Richtung wäre auch nichts gewonnen."
+            }
+          ],
+          "zeile": "Außerdem ist $\\bigl|s - \\sum_{k=1}^N z_k\\bigr| = \\bigl|\\sum_{k=N+1}^\\infty z_k\\bigr| \\le \\sum_{k=N+1}^\\infty |z_k| < \\tfrac{\\varepsilon}{2}$.",
+          "grund": "Korollar 10.14, angewandt auf die absolut konvergente Restreihe $\\sum_{k>N} z_k$.",
+          "stuetzt": [
+            "s-absolut-konvergent"
+          ]
+        },
+        {
+          "frage": "Für welche $n$ steht jetzt die Abschätzung gegen $\\varepsilon$?",
+          "wahl": [
+            {
+              "md": "Für alle $n \\ge \\tilde N$",
+              "richtig": true
+            },
+            {
+              "md": "Für alle $n \\ge N$",
+              "warum": "Vor $\\tilde N$ fehlen womöglich einige der $z_1, \\dots, z_N$: Beim Nachbartausch mit $N = 1$ und $n = 1$ steht dort $z_2$ statt $z_1$."
+            },
+            {
+              "md": "Für ein $n \\ge \\tilde N$",
+              "warum": "Konvergenz verlangt die Abschätzung für alle $n$ ab einer Schwelle, nicht für ein einzelnes $n$."
+            }
+          ],
+          "zeile": "Für alle $n \\ge \\tilde N$ gilt $\\bigl|s - \\sum_{k=1}^n z_{\\tau(k)}\\bigr| \\le \\bigl|s - \\sum_{k=1}^N z_k\\bigr| + \\bigl|\\sum_{k=1}^N z_k - \\sum_{k=1}^n z_{\\tau(k)}\\bigr| < \\tfrac{\\varepsilon}{2} + \\tfrac{\\varepsilon}{2} = \\varepsilon$. Also $\\sum_k z_{\\tau(k)} = s$.",
+          "grund": "Dreiecksungleichung mit dem Zwischenwert $\\sum_{k=1}^N z_k$; beide Stücke sind aus Zug 3 und 4 kleiner als $\\tfrac{\\varepsilon}{2}$.",
+          "stuetzt": [
+            "def-konvergenz",
+            "s-dreieck-c"
+          ]
+        },
+        {
+          "frage": "Warum konvergiert die Umordnung sogar absolut?",
+          "wahl": [
+            {
+              "md": "Dasselbe Argument für $\\sum |z_k|$ mit demselben $\\tau$",
+              "richtig": true
+            },
+            {
+              "md": "Jede konvergente Reihe konvergiert absolut",
+              "warum": "Falsch: Die alternierende harmonische Reihe $\\sum \\tfrac{(-1)^k}{k}$ konvergiert, $\\sum \\tfrac1k$ nicht."
+            },
+            {
+              "md": "Es gilt $|z_{\\tau(k)}| \\le |z_k|$ für alle $k$",
+              "warum": "Falsch: Beim Nachbartausch und $z_k = 2^{-k}$ ist $|z_{\\tau(2)}| = |z_1| = \\tfrac12 > \\tfrac14 = |z_2|$."
+            }
+          ],
+          "zeile": "Die Reihe $\\sum |z_k|$ konvergiert absolut; dasselbe Argument mit $|z_k|$ statt $z_k$ zeigt $\\sum_k |z_{\\tau(k)}| = \\sum_k |z_k| < \\infty$. Die Umordnung konvergiert absolut.",
+          "grund": "Nichts im Argument benutzt mehr als die absolute Konvergenz der Ausgangsreihe, und $\\sum |z_k|$ ist selbst absolut konvergent.",
+          "stuetzt": [
+            "def-absolut"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$\\varepsilon > 0$ steht fest, und $N$ ist über den Rest der Betragsreihe gewählt: $\\sum_{k>N} |z_k| < \\tfrac{\\varepsilon}{2}$.",
+          "$\\tilde N$ ist so gewählt, dass $\\{1, \\dots, N\\} \\subset \\{\\tau(1), \\dots, \\tau(\\tilde N)\\}$, mit Begründung aus der Bijektivität.",
+          "Für $n \\ge \\tilde N$ ist die Differenz der beiden Partialsummen durch $\\sum_{j>N} |z_j|$ abgeschätzt, weil jedes $z_j$ höchstens einmal vorkommt.",
+          "Die Dreiecksungleichung über den Zwischenwert $\\sum_{k=1}^N z_k$ ergibt $< \\varepsilon$ für alle $n \\ge \\tilde N$.",
+          "Die absolute Konvergenz der Umordnung ist mit $|z_k|$ statt $z_k$ begründet."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-cauchyprodukt",
+      "teil": "beweis",
+      "knoten": "s-cauchyprodukt",
+      "titel": "Produkt absolut konvergenter Reihen",
+      "md": "Seien $\\sum_{k\\ge0} a_k = A$ und $\\sum_{k\\ge0} b_k = B$ absolut konvergent, $A' := \\sum |a_k|$, $B' := \\sum |b_k|$. Zeige: Jede Abzählung $\\sum T_k$ aller Produkte $a_i b_j$ und das Cauchy-Produkt $\\sum C_k$ konvergieren absolut gegen $AB$.",
+      "haben": [
+        "$\\sum a_k = A$ und $\\sum b_k = B$ konvergieren absolut",
+        "$A' = \\sum_{k\\ge0} |a_k|$, $B' = \\sum_{k\\ge0} |b_k|$"
+      ],
+      "wollen": {
+        "md": "$\\sum T_k$ für jede Bijektion $\\tau\\colon \\N_0 \\to \\N_0 \\times \\N_0$, $T_k = a_{\\tau_1(k)} b_{\\tau_2(k)}$, und $\\sum C_k$ konvergieren absolut gegen $AB$"
+      },
+      "zuege": [
+        {
+          "frage": "Mit welcher Abzählung der Paare $(i, j)$ beginnst du?",
+          "wahl": [
+            {
+              "md": "Quadratweise: erst $\\max(i,j) = 0$, dann $= 1$, dann $= 2$, …",
+              "richtig": true
+            },
+            {
+              "md": "Diagonalweise nach $i + j$, also gleich das Cauchy-Produkt",
+              "warum": "Die Partialsummen der Diagonalen sind kein Produkt zweier Partialsummen; $\\bigl(\\sum_{i\\le n} a_i\\bigr)\\bigl(\\sum_{j\\le n} b_j\\bigr)$ enthält auch Paare mit $i + j > n$. Den Vergleich mit $AB$ liefern erst die Quadrate."
+            },
+            {
+              "md": "Zeilenweise: erst alle $(0, j)$, dann alle $(1, j)$, …",
+              "warum": "Schon die erste Zeile ist unendlich; die Paare $(1, j)$ kämen nie an die Reihe. Das ist keine Abzählung von $\\N_0 \\times \\N_0$."
+            }
+          ],
+          "zeile": "Sei $\\sigma\\colon \\N_0 \\to \\N_0 \\times \\N_0$ die quadratweise Abzählung ($\\sigma(0) = (0,0)$, dann die Paare mit $\\max(i,j) = 1$, dann $= 2$, …) und $S_k := a_{\\sigma_1(k)} b_{\\sigma_2(k)}$.",
+          "grund": "Die Paare mit $\\max(i,j) \\le n$ bilden ein Quadrat aus $(n+1)^2$ Paaren; $\\sigma$ zählt sie als die ersten $(n+1)^2$ auf, wie im Beweis von Satz 5.5.",
+          "stuetzt": [
+            "s-nxn"
+          ]
+        },
+        {
+          "frage": "Was ergibt die Partialsumme $P_m := \\sum_{k=0}^m S_k$ für $m = (n+1)^2 - 1$?",
+          "wahl": [
+            {
+              "md": "$\\bigl(\\sum_{i=0}^n a_i\\bigr)\\bigl(\\sum_{j=0}^n b_j\\bigr)$",
+              "richtig": true
+            },
+            {
+              "md": "$\\sum_{k=0}^n C_k$, die Partialsumme des Cauchy-Produkts",
+              "warum": "Das Quadrat enthält auch Paare mit $i + j > n$: Für $n = 1$ fehlt in $C_0 + C_1$ das Produkt $a_1 b_1$."
+            },
+            {
+              "md": "$\\bigl(\\sum_{i=0}^{(n+1)^2-1} a_i\\bigr)\\bigl(\\sum_{j=0}^{(n+1)^2-1} b_j\\bigr)$",
+              "warum": "$(n+1)^2$ ist die Zahl der Paare, nicht die Länge der Faktoren. Im Quadrat laufen $i$ und $j$ nur bis $n$."
+            }
+          ],
+          "zeile": "$P_{(n+1)^2-1} = \\sum_{i=0}^n \\sum_{j=0}^n a_i b_j = \\bigl(\\sum_{i=0}^n a_i\\bigr)\\bigl(\\sum_{j=0}^n b_j\\bigr)$ für jedes $n \\in \\N_0$.",
+          "grund": "Die ersten $(n+1)^2$ Glieder sind genau die Produkte im Quadrat; endliche Summen darf man umordnen und ausmultiplizieren.",
+          "stuetzt": [
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Die Teilfolge $\\bigl(P_{(n+1)^2-1}\\bigr)_n$ konvergiert nach der Produktregel gegen $AB$. Was brauchst du noch, um $\\sum S_k = AB$ zu schließen?",
+          "wahl": [
+            {
+              "md": "Dass $(P_m)$ selbst konvergiert; dann hat sie den Grenzwert der Teilfolge",
+              "richtig": true
+            },
+            {
+              "md": "Nichts, eine konvergente Teilfolge legt den Grenzwert der Folge fest",
+              "warum": "Eine Teilfolge kann konvergieren, ohne dass die Folge es tut: $(-1)^n$ hat die konstante Teilfolge $(-1)^{2n} = 1$."
+            },
+            {
+              "md": "Nur, dass die Glieder $S_k$ gegen $0$ gehen",
+              "warum": "Zwischen zwei Quadraten liegen $2n + 3$ Glieder; auch kleine Glieder summieren sich dort auf. Läuft man $n$-mal $\\tfrac1n$ hinauf und $n$-mal $\\tfrac1n$ zurück, springen die Partialsummen in jedem Block bis $1$."
+            }
+          ],
+          "zeile": "Nach Zeile 2 und der Produktregel gilt $P_{(n+1)^2-1} \\to AB$. Konvergiert $(P_m)_m$, so ist ihr Grenzwert der dieser Teilfolge, also $\\sum S_k = AB$.",
+          "grund": "Satz 9.32: Konvergiert eine Folge, so konvergiert jede Teilfolge gegen denselben Grenzwert.",
+          "stuetzt": [
+            "s-grenzwertsaetze",
+            "s-teilfolge-grenzwert"
+          ]
+        },
+        {
+          "frage": "Wie zeigst du, dass $\\sum S_k$ konvergiert, sogar absolut?",
+          "wahl": [
+            {
+              "md": "Partialsummen von $\\sum |S_k|$ durch $A'B'$ beschränken",
+              "richtig": true
+            },
+            {
+              "md": "Aus $S_k \\to 0$, weil $a_k \\to 0$ und $b_k \\to 0$",
+              "warum": "Glieder gegen $0$ reichen für Konvergenz nicht: Die harmonische Reihe $\\sum \\tfrac1k$ divergiert."
+            },
+            {
+              "md": "Mit dem Quotientenkriterium für $\\tfrac{S_{k+1}}{S_k}$",
+              "warum": "Für $a_k = b_k = \\tfrac{1}{(k+1)^2}$ ist längs eines Quadratrands $\\tfrac{S_{k+1}}{S_k} = \\tfrac{(j+1)^2}{(j+2)^2}$, und diese Quotienten kommen $1$ beliebig nahe. Außerdem darf $S_k = 0$ sein."
+            }
+          ],
+          "zeile": "Zu $m$ wähle $n$ mit $m \\le (n+1)^2 - 1$. Dann $\\sum_{k=0}^m |S_k| \\le \\sum_{k=0}^{(n+1)^2-1} |S_k| = \\bigl(\\sum_{i=0}^n |a_i|\\bigr)\\bigl(\\sum_{j=0}^n |b_j|\\bigr) \\le A'B'$. Nach Satz 10.5 konvergiert $\\sum |S_k|$, also auch $\\sum S_k$, und nach Zeile 3 ist $\\sum S_k = AB$.",
+          "grund": "Zeile 2 mit $|a_i|$, $|b_j|$ statt $a_i$, $b_j$; eine Reihe mit Gliedern $\\ge 0$ und beschränkten Partialsummen konvergiert, und absolute Konvergenz zieht Konvergenz nach sich (Korollar 10.14).",
+          "stuetzt": [
+            "s-reihe-beschraenkt",
+            "s-absolut-konvergent"
+          ]
+        },
+        {
+          "frage": "Wie überträgst du das auf eine beliebige Bijektion $\\tau$ mit $T_k = a_{\\tau_1(k)} b_{\\tau_2(k)}$?",
+          "wahl": [
+            {
+              "md": "$\\eta := \\sigma^{-1} \\circ \\tau$ ist bijektiv auf $\\N_0$, $T_k = S_{\\eta(k)}$: Umordnungssatz",
+              "richtig": true
+            },
+            {
+              "md": "Die Rechnung aus Zeile 2 bis 4 mit $\\tau$ statt $\\sigma$ wiederholen",
+              "warum": "Für ein beliebiges $\\tau$ sind die ersten $(n+1)^2$ Glieder kein Quadrat; Zeile 2 gilt dann nicht, und der Wert $AB$ lässt sich nicht ablesen."
+            },
+            {
+              "md": "Neu beweisen: $\\tau$ bildet nach $\\N_0 \\times \\N_0$ ab, der Umordnungssatz passt nicht",
+              "warum": "Über $\\sigma^{-1}$ wird $\\tau$ zu einer Bijektion $\\N_0 \\to \\N_0$; $\\sum T_k$ ist dann wörtlich eine Umordnung von $\\sum S_k$."
+            }
+          ],
+          "zeile": "Sei $\\tau\\colon \\N_0 \\to \\N_0 \\times \\N_0$ bijektiv. Dann ist $\\eta := \\sigma^{-1} \\circ \\tau\\colon \\N_0 \\to \\N_0$ bijektiv mit $\\tau = \\sigma \\circ \\eta$, also $T_k = S_{\\eta(k)}$. Nach dem Umordnungssatz konvergiert $\\sum T_k$ absolut gegen $\\sum S_k = AB$.",
+          "grund": "Verkettungen von Bijektionen sind bijektiv; Satz 10.22 gilt ebenso für Reihen, die bei $k = 0$ beginnen.",
+          "stuetzt": [
+            "s-umordnung",
+            "def-bijektiv"
+          ]
+        },
+        {
+          "frage": "Wie wird das Cauchy-Produkt zu einem Fall von Teil 1?",
+          "wahl": [
+            {
+              "md": "Diagonal abzählen: $C_k$ ist eine Blocksumme",
+              "richtig": true
+            },
+            {
+              "md": "$C_k$ ist selbst das $k$-te Glied $T_k$ einer Abzählung",
+              "warum": "$C_k$ ist eine Summe aus $k + 1$ Produkten, kein einzelnes Produkt $a_i b_j$; etwa $C_1 = a_0 b_1 + a_1 b_0$."
+            },
+            {
+              "md": "$\\sum C_k$ ist eine Umordnung von $\\sum S_k$",
+              "warum": "Eine Umordnung vertauscht Glieder, fasst aber keine zusammen; $C_1 = a_0 b_1 + a_1 b_0$ besteht aus zwei Gliedern von $\\sum S_k$."
+            }
+          ],
+          "zeile": "Sei $\\gamma$ die diagonale Abzählung ($\\gamma(0) = (0,0)$, dann die Paare mit $i + j = 1$, dann $i + j = 2$, …) und $U_m := a_{\\gamma_1(m)} b_{\\gamma_2(m)}$. Dann ist $C_k = \\sum_{m = k(k+1)/2}^{(k+1)(k+2)/2 - 1} U_m$, also $\\sum_{k=0}^n C_k = \\sum_{m=0}^{(n+1)(n+2)/2 - 1} U_m$. Nach Teil 1 konvergiert $\\sum U_m$ gegen $AB$, also auch diese Teilfolge ihrer Partialsummen: $\\sum C_k = AB$.",
+          "grund": "Die Diagonale $i + j = k$ hat $k + 1$ Paare; vor ihr liegen $1 + 2 + \\dots + k = \\tfrac{k(k+1)}{2}$ Paare. Teilfolgen konvergenter Folgen haben denselben Grenzwert.",
+          "stuetzt": [
+            "def-cauchyprodukt",
+            "s-teilfolge-grenzwert"
+          ]
+        },
+        {
+          "frage": "Warum konvergiert $\\sum C_k$ sogar absolut?",
+          "wahl": [
+            {
+              "md": "$|C_k|$ ist höchstens die Blocksumme der $|U_m|$, und $\\sum |U_m| \\le A'B'$",
+              "richtig": true
+            },
+            {
+              "md": "Weil die Partialsummen von $\\sum C_k$ Teilfolge der Partialsummen von $\\sum U_m$ sind",
+              "warum": "Das gibt nur Konvergenz von $\\sum C_k$. Absolute Konvergenz betrifft $\\sum |C_k|$, und $|C_k|$ ist keine Blocksumme von Gliedern einer Reihe, die man schon kennt."
+            },
+            {
+              "md": "Weil $|C_k| \\le |a_k|\\,|b_k|$ für alle $k$ gilt",
+              "warum": "Falsch: Für $a_0 = a_1 = b_0 = b_1 = 1$ ist $|C_1| = |a_0 b_1 + a_1 b_0| = 2 > 1 = |a_1|\\,|b_1|$."
+            }
+          ],
+          "zeile": "Es ist $|C_k| \\le \\sum_{j=0}^k |a_j|\\,|b_{k-j}|$, also $\\sum_{k=0}^n |C_k| \\le \\sum_{m=0}^{(n+1)(n+2)/2-1} |U_m| \\le A'B'$. Nach Satz 10.5 konvergiert $\\sum C_k$ absolut, mit Summe $AB$.",
+          "grund": "Dreiecksungleichung im Block, dann die absolute Konvergenz von $\\sum U_m$ aus Teil 1 (ihre Partialsummen der Beträge sind durch $A'B'$ beschränkt).",
+          "stuetzt": [
+            "s-dreieck-c",
+            "s-reihe-beschraenkt"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die quadratweise Abzählung $\\sigma$ ist erklärt, und die Quadrat-Partialsumme ist als Produkt $\\bigl(\\sum_{i\\le n} a_i\\bigr)\\bigl(\\sum_{j\\le n} b_j\\bigr)$ erkannt.",
+          "Die absolute Konvergenz von $\\sum S_k$ ist mit der Schranke $A'B'$ und Satz 10.5 begründet; erst dann liefert die Teilfolge den Wert $AB$.",
+          "Eine beliebige Abzählung ist über $\\eta = \\sigma^{-1} \\circ \\tau$ als Umordnung erkannt und der Umordnungssatz zitiert.",
+          "Das Cauchy-Produkt ist über die diagonale Abzählung in Blöcke zerlegt; Konvergenz über die Teilfolge, absolute Konvergenz über $|C_k| \\le \\sum_j |a_j|\\,|b_{k-j}|$."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-t-cauchyprodukt",
+      "teil": "typen",
+      "label": "Cauchy-Produkt berechnen",
+      "titel": "Zwei geometrische Reihen multiplizieren",
+      "md": "Zeige: Für $x \\in \\C$ mit $|x| < \\tfrac12$ gilt $\\sum_{n\\ge0} (2^{n+1} - 1)\\,x^n = \\dfrac{1}{(1 - x)(1 - 2x)}$.",
+      "haben": [
+        "$x \\in \\C$ mit $|x| < \\tfrac12$"
+      ],
+      "wollen": {
+        "md": "$\\sum_{n\\ge0} (2^{n+1} - 1)\\,x^n = \\dfrac{1}{(1 - x)(1 - 2x)}$"
+      },
+      "zuege": [
+        {
+          "frage": "Als Produkt welcher zwei Reihen schreibst du die rechte Seite?",
+          "wahl": [
+            {
+              "md": "$\\sum_{n\\ge0} x^n$ und $\\sum_{n\\ge0} (2x)^n$",
+              "richtig": true
+            },
+            {
+              "md": "$\\sum_{n\\ge0} x^n$ und $\\sum_{n\\ge0} 2x^n$",
+              "warum": "$\\sum 2x^n = \\tfrac{2}{1-x}$, nicht $\\tfrac{1}{1-2x}$. Der Faktor $2$ gehört in die Basis der Potenz."
+            },
+            {
+              "md": "$\\sum_{n\\ge0} 2^n$ und $\\sum_{n\\ge0} x^n$",
+              "warum": "$\\sum 2^n$ divergiert; die $2$ muss mit $x$ zusammen in der Potenz stehen."
+            }
+          ],
+          "zeile": "Es ist $\\tfrac{1}{1-x} = \\sum_{n\\ge0} x^n$ und $\\tfrac{1}{1-2x} = \\sum_{n\\ge0} (2x)^n$.",
+          "grund": "Geometrische Reihe mit $q = x$ und mit $q = 2x$.",
+          "stuetzt": [
+            "s-geometrische-reihe"
+          ]
+        },
+        {
+          "frage": "Welche Bedingung an $x$ brauchst du, und was liefert sie?",
+          "wahl": [
+            {
+              "md": "$|x| < \\tfrac12$: Dann konvergieren beide Reihen absolut",
+              "richtig": true
+            },
+            {
+              "md": "$|x| < 1$: Das reicht für beide Reihen",
+              "warum": "Für $x = \\tfrac34$ ist $|2x| = \\tfrac32 > 1$, und $\\sum (2x)^n$ divergiert."
+            },
+            {
+              "md": "$|x| < \\tfrac12$: Dann konvergieren beide, mehr braucht man nicht",
+              "warum": "Satz 10.25 verlangt absolute Konvergenz; ohne sie kann ein Cauchy-Produkt divergieren (Bemerkung 10.26). Hier liegt sie vor, sie muss aber festgestellt werden."
+            }
+          ],
+          "zeile": "Wegen $|x| < \\tfrac12$ ist $|x| < 1$ und $|2x| < 1$; beide geometrischen Reihen konvergieren absolut.",
+          "grund": "$\\sum |x|^n$ und $\\sum |2x|^n$ sind geometrische Reihen mit Quotient kleiner als $1$.",
+          "stuetzt": [
+            "s-geometrische-reihe",
+            "def-absolut"
+          ]
+        },
+        {
+          "frage": "Wie lautet das $n$-te Glied des Cauchy-Produkts?",
+          "wahl": [
+            {
+              "md": "$C_n = \\sum_{k=0}^n x^k\\,(2x)^{n-k}$",
+              "richtig": true
+            },
+            {
+              "md": "$C_n = x^n\\,(2x)^n$",
+              "warum": "Das ist das gliedweise Produkt. Bei $x = \\tfrac14$ ergibt $\\sum 2^n x^{2n} = \\tfrac{1}{1 - 2x^2} = \\tfrac87$, das Produkt der Summen ist aber $\\tfrac83$."
+            },
+            {
+              "md": "$C_n = \\sum_{k=0}^n x^k\\,(2x)^k$",
+              "warum": "Die Indizes müssen sich zu $n$ ergänzen. Für $n = 1$ ergäbe das $1 + 2x^2$ statt $C_1 = 2x + x = 3x$."
+            }
+          ],
+          "zeile": "Das Cauchy-Produkt hat die Glieder $C_n = \\sum_{k=0}^n x^k\\,(2x)^{n-k}$.",
+          "grund": "Definition: $C_n$ sammelt alle Produkte, deren Indizes sich zu $n$ addieren.",
+          "stuetzt": [
+            "def-cauchyprodukt"
+          ]
+        },
+        {
+          "frage": "Wie vereinfachst du $C_n$?",
+          "wahl": [
+            {
+              "md": "$C_n = x^n \\sum_{k=0}^n 2^{n-k} = (2^{n+1} - 1)\\,x^n$",
+              "richtig": true
+            },
+            {
+              "md": "$C_n = x^n \\sum_{k=0}^n 2^{n-k} = 2^{n+1}\\,x^n$",
+              "warum": "$\\sum_{j=0}^n 2^j = 2^{n+1} - 1$, nicht $2^{n+1}$. Probe $n = 0$: $C_0 = 1$, nicht $2$."
+            },
+            {
+              "md": "$C_n = (n + 1)\\,2^n\\,x^n$",
+              "warum": "Die Summanden $2^{n-k}$ sind nicht alle gleich $2^n$. Für $n = 1$ ist $C_1 = 3x$, nicht $4x$."
+            }
+          ],
+          "zeile": "$C_n = \\sum_{k=0}^n 2^{n-k} x^n = x^n \\sum_{j=0}^n 2^j = (2^{n+1} - 1)\\,x^n$.",
+          "grund": "$x^k (2x)^{n-k} = 2^{n-k} x^n$; die endliche geometrische Summe ist $\\sum_{j=0}^n 2^j = 2^{n+1} - 1$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Welcher Satz verbindet $\\sum C_n$ mit dem Produkt der beiden Werte?",
+          "wahl": [
+            {
+              "md": "Satz 10.25: $\\sum C_n$ konvergiert absolut gegen $\\tfrac{1}{1-x}\\cdot\\tfrac{1}{1-2x}$",
+              "richtig": true
+            },
+            {
+              "md": "Die Produktregel für Folgen: Grenzwert des Produkts der Partialsummen",
+              "warum": "Die Produktregel betrifft $\\bigl(\\sum_{k\\le N} x^k\\bigr)\\bigl(\\sum_{k\\le N} (2x)^k\\bigr)$, also Quadratsummen. $\\sum_{n\\le N} C_n$ ist nicht dieses Produkt; die Quadratsumme enthält mehr Glieder."
+            },
+            {
+              "md": "Satz 10.22: $\\sum C_n$ ist eine Umordnung der Produktreihe",
+              "warum": "Eine Umordnung fasst keine Glieder zusammen; $C_n$ ist eine Summe aus $n + 1$ Produkten. Den Wert $AB$ liefert erst der Produktsatz."
+            }
+          ],
+          "zeile": "Nach Satz 10.25 ist $\\sum_{n\\ge0} (2^{n+1} - 1)\\,x^n = \\sum_{n\\ge0} x^n \\cdot \\sum_{n\\ge0} (2x)^n = \\dfrac{1}{(1 - x)(1 - 2x)}$.",
+          "grund": "Beide Faktoren konvergieren absolut (Zeile 2). Probe bei $x = \\tfrac14$: links $2 \\cdot 2 - \\tfrac43 = \\tfrac83$, rechts $\\tfrac{1}{3/4 \\cdot 1/2} = \\tfrac83$.",
+          "stuetzt": [
+            "s-cauchyprodukt"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Beide Faktoren sind als geometrische Reihen mit $q = x$ und $q = 2x$ erkannt.",
+          "Die Bedingung $|x| < \\tfrac12$ ist für die absolute Konvergenz beider Reihen benutzt.",
+          "$C_n = \\sum_{k=0}^n x^k (2x)^{n-k}$ steht da, mit Indizes, die sich zu $n$ ergänzen.",
+          "Die endliche Summe $\\sum_{j=0}^n 2^j = 2^{n+1} - 1$ ist richtig ausgewertet.",
+          "Satz 10.25 ist mit seiner Voraussetzung zitiert."
+        ]
       }
     },
     {
       "type": "numeric",
-      "label": "Rechnen",
+      "md": "Für $a = (1, 2, 3, \\dots)$ und $b = (1, 1, 1, \\dots)$ (Glieder ab Index $0$): Bestimme das Glied $C_2$ des Cauchy-Produkts.",
+      "answer": 6,
+      "tolerance": 0,
+      "placeholder": "C2",
+      "explain": "$C_2 = a_0 b_2 + a_1 b_1 + a_2 b_0 = 1 + 2 + 3 = 6$. Mit lauter Einsen als $b$ ist $C_k = a_0 + \\dots + a_k$, die $k$-te Partialsumme von $\\sum a_j$.",
+      "id": "n2",
+      "teil": "typen"
+    },
+    {
+      "type": "numeric",
       "md": "Berechne $\\sum_{n \\ge 0}\\tfrac{n + 1}{2^n}$.",
       "answer": 4,
       "tolerance": 0,
       "placeholder": "Wert",
-      "explain": "$\\sum(n + 1)x^n = \\tfrac{1}{(1 - x)^2}$ bei $x = \\tfrac12$: $\\tfrac{1}{1/4} = 4$.",
-      "id": "n1"
-    },
-    {
-      "type": "numeric",
-      "label": "Rechnen",
-      "md": "Für $a = (1, 2, 3, \\dots)$ und $b = (1, 1, 1, \\dots)$ (Glieder ab Index $0$): Bestimme $c_2$ des Cauchy-Produkts.",
-      "answer": 6,
-      "tolerance": 0,
-      "placeholder": "c2",
-      "explain": "$c_2 = a_0b_2 + a_1b_1 + a_2b_0 = 1 + 2 + 3 = 6$. Mit lauter Einsen als $b$ entstehen Partialsummen.",
-      "id": "n2"
-    },
-    {
-      "type": "truefalse",
-      "md": "Das Cauchy-Produkt zweier konvergenter Reihen konvergiert immer.",
-      "answer": false,
-      "explain": "$\\sum\\tfrac{(-1)^n}{\\sqrt{n + 1}}$ mit sich selbst: $|c_n| \\ge 1$, die Glieder gehen nicht gegen $0$.",
-      "label": "Klausur",
-      "id": "tf1"
+      "explain": "Das Cauchy-Produkt der geometrischen Reihe mit sich selbst hat $C_n = (n+1)x^n$, also $\\sum (n+1)x^n = \\tfrac{1}{(1 - x)^2}$ für $|x| < 1$ (Satz 10.25). Bei $x = \\tfrac12$: $\\tfrac{1}{1/4} = 4$.",
+      "id": "n1",
+      "teil": "typen"
     },
     {
       "type": "choice",
-      "md": "Was ist das Cauchy-Produkt von $\\sum\\tfrac{x^n}{n!}$ und $\\sum\\tfrac{(-x)^n}{n!}$?",
+      "md": "Was ist das Cauchy-Produkt von $\\sum \\tfrac{x^n}{n!}$ und $\\sum \\tfrac{(-x)^n}{n!}$?",
       "options": [
         {
           "md": "Die Reihe mit $c_0 = 1$ und $c_n = 0$ für $n \\ge 1$",
@@ -274,7 +861,7 @@
         },
         {
           "md": "$\\sum\\tfrac{x^{2n}}{(n!)^2}$",
-          "why": "$c_n = \\tfrac{(x - x)^n}{n!}$, der binomische Lehrsatz mit $y = -x$."
+          "why": "Das Cauchy-Produkt sammelt Diagonalen: $C_n = \\tfrac{(x + (-x))^n}{n!}$ nach dem binomischen Lehrsatz, also $C_n = 0$ für $n \\ge 1$."
         },
         {
           "md": "$e^{2x}$",
@@ -285,60 +872,85 @@
           "why": "Beide Reihen konvergieren absolut."
         }
       ],
-      "explain": "$e^xe^{-x} = e^0 = 1$, und genau so steht es im Cauchy-Produkt: $c_n = \\tfrac{(x + (-x))^n}{n!} = 0$ für $n \\ge 1$.",
-      "label": "Verständnis",
-      "id": "c1"
+      "explain": "Beide Reihen konvergieren absolut. Im Cauchy-Produkt ist $C_n = \\sum_{k=0}^n \\tfrac{x^k (-x)^{n-k}}{k!\\,(n-k)!} = \\tfrac{(x + (-x))^n}{n!}$, also $C_0 = 1$ und $C_n = 0$ für $n \\ge 1$. Das passt zu $e^x e^{-x} = e^0 = 1$.",
+      "id": "c1",
+      "teil": "typen"
+    },
+    {
+      "type": "truefalse",
+      "md": "Das Cauchy-Produkt zweier konvergenter Reihen konvergiert immer.",
+      "answer": false,
+      "explain": "Falsch (Bemerkung 10.26). $\\sum_{k\\ge0} \\tfrac{(-1)^k}{\\sqrt{k+1}}$ konvergiert nach Leibniz. Im Cauchy-Produkt mit sich selbst ist $|C_k| = \\sum_{j=0}^k \\tfrac{1}{\\sqrt{(j+1)(k-j+1)}}$, und wegen $(j+1)(k-j+1) \\le \\bigl(\\tfrac{k+2}{2}\\bigr)^2$ ist jeder Summand mindestens $\\tfrac{2}{k+2}$, also $|C_k| \\ge \\tfrac{2(k+1)}{k+2} \\ge 1$. Die Glieder bilden keine Nullfolge.",
+      "label": "Aussage prüfen",
+      "id": "tf1",
+      "teil": "typen"
+    },
+    {
+      "type": "truefalse",
+      "md": "Konvergiert jede Umordnung von $\\sum a_n$, so konvergiert $\\sum a_n$ absolut.",
+      "answer": true,
+      "explain": "Kontraposition des Riemannschen Umordnungssatzes (Bemerkung 10.23.1). Divergiert $\\sum a_n$, so ist sie selbst (mit $\\tau = \\mathrm{id}$) eine divergente Umordnung. Konvergiert sie nur bedingt, so liefert der volle Satz von Riemann eine Umordnung, die gegen $\\infty$ divergiert (Bemerkung 10.23.1 nennt davon den Teil mit Umordnungen auf jeden Wert $c \\in \\R$).",
+      "id": "tf3",
+      "teil": "typen"
     },
     {
       "type": "truefalse",
       "md": "Ist eine der beiden Reihen absolut konvergent und die andere konvergent, so konvergiert das Cauchy-Produkt gegen das Produkt.",
       "answer": true,
-      "explain": "Satz von Mertens.",
-      "label": "Extrem",
-      "id": "tf2"
-    },
-    {
-      "type": "gen",
-      "gen": "ana-absolut",
-      "level": 1,
-      "label": "Leicht",
-      "id": "g1"
-    },
-    {
-      "type": "gen",
-      "gen": "ana-absolut",
-      "level": 2,
-      "label": "Mittel",
-      "id": "g2"
+      "explain": "Satz von Mertens, nicht im Skript: Eine absolut konvergente und eine konvergente Reihe haben ein konvergentes Cauchy-Produkt mit dem Produkt der Werte. Absolute Konvergenz des Produkts folgt daraus nicht.",
+      "label": "über das Skript hinaus",
+      "id": "tf2",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-absolut",
       "level": 3,
-      "label": "Schwer",
-      "id": "g3"
+      "id": "g3",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-absolut",
       "level": 4,
-      "id": "g4"
+      "id": "g4",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-exp",
       "level": 4,
-      "id": "g5"
+      "id": "g5",
+      "teil": "typen"
+    },
+    {
+      "type": "gen",
+      "gen": "ana-absolut",
+      "level": 1,
+      "label": "Wiederholung: absolute Konvergenz",
+      "id": "g1",
+      "teil": "typen"
+    },
+    {
+      "type": "gen",
+      "gen": "ana-absolut",
+      "level": 2,
+      "label": "Wiederholung: absolute Konvergenz",
+      "id": "g2",
+      "teil": "typen"
     },
     {
       "type": "summary",
       "md": "Das Wichtigste:",
       "points": [
-        "Cauchy-Produkt: $c_n = \\sum_{k=0}^n a_kb_{n-k}$.",
-        "Bei absoluter Konvergenz konvergiert es gegen das Produkt; daraus folgt $e^{x+y} = e^xe^y$.",
-        "Ohne absolute Konvergenz kann es divergieren."
+        "Eine Umordnung $\\sum z_{\\tau(k)}$ mit bijektivem $\\tau$ ändert bei absolut konvergenten Reihen weder die Konvergenz noch den Wert (Satz 10.22).",
+        "Bedingt konvergente reelle Reihen lassen sich auf jeden Wert $c \\in \\R$ umordnen (Riemann, Bemerkung 10.23).",
+        "Das Cauchy-Produkt sammelt in $C_k = \\sum_{j=0}^k a_j b_{k-j}$ alle Produkte auf der Diagonale $i + j = k$.",
+        "Konvergieren $\\sum a_k = A$ und $\\sum b_k = B$ absolut, so konvergiert jede Abzählung der Produkte $a_i b_j$, insbesondere das Cauchy-Produkt, absolut gegen $AB$ (Satz 10.25).",
+        "Ohne absolute Konvergenz kann das Cauchy-Produkt divergieren: $\\sum \\tfrac{(-1)^k}{\\sqrt{k+1}}$ mit sich selbst hat $|C_k| \\ge 1$."
       ],
-      "id": "summary"
+      "id": "summary",
+      "teil": "typen"
     }
   ]
 }

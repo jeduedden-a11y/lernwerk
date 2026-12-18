@@ -1,8 +1,8 @@
 {
   "id": "ana1-wurzel",
-  "title": "Wurzeln und die Dichtheit von ℚ",
+  "title": "Wurzeln und rationale Potenzen",
   "subtitle": "Warum √2 existiert und trotzdem kein Bruch ist",
-  "source": "Skript Jarohs, Abschnitt 4.1 bis 4.10",
+  "source": "Skript Jarohs, Kapitel 4 (Definition 4.1 bis Bemerkung 4.7)",
   "vault": [
     {
       "path": "02 Wiki/Mathematik/11 Analysis I/Wurzeln und Dichtheit.md",
@@ -13,92 +13,126 @@
       "title": "Supremum und Infimum"
     }
   ],
+  "teile": {
+    "film": "√2 als kleinste obere Schranke",
+    "begriff": "Brüche und Wurzeln",
+    "satz": "√2 ist kein Bruch und existiert doch",
+    "beweis": "Kleinster Nenner, kleinste obere Schranke",
+    "typen": "Mit Wurzeln und Potenzen rechnen und argumentieren"
+  },
   "steps": [
     {
       "id": "film",
       "type": "anim",
-      "md": "Ein Rechteck mit Flächeninhalt $c$ soll zum Quadrat werden. Dessen Seite ist dann $\\sqrt c$. Das Verfahren von **Heron**: Ersetze die eine Seite $a$ durch den Mittelwert von $a$ und $\\tfrac{c}{a}$.",
-      "widget": "sequence",
+      "teil": "film",
+      "md": "Die Kurve ist $y = x^2$, die Linie die Höhe $2$. Das Band über der $x$-Achse ist die Menge $M = \\set{y \\ge 0 : y^2 \\le 2}$. Wo liegt ihre kleinste obere Schranke $s$?",
+      "widget": "plot",
       "params": {
-        "rec": {
-          "a1": 1,
-          "next": "(a + c/a)/2"
-        },
-        "vars": [
+        "x": [
+          0,
+          2.2
+        ],
+        "y": [
+          0,
+          4.5
+        ],
+        "functions": [
           {
-            "name": "c",
-            "label": "c",
-            "min": 2,
-            "max": 10,
-            "step": 1,
-            "value": 2,
-            "digits": 0
+            "expr": "x^2",
+            "label": "x²",
+            "labelAt": 1.85
           }
         ],
-        "limit": "sqrt(c)",
-        "limitLabel": "√c",
-        "nMax": 8,
-        "n": 1,
-        "yRange": [
-          0,
-          6
+        "hlines": [
+          {
+            "y": 2,
+            "color": "orange"
+          }
         ],
-        "readout": "$a_{{N|0}} = {a|8}$, $\\sqrt c = {sqrt(c)|8}$"
+        "vbands": [
+          {
+            "x": "sqrt(2)/2",
+            "d": "sqrt(2)/2",
+            "color": "accent"
+          }
+        ],
+        "vars": [
+          {
+            "name": "s",
+            "min": 0,
+            "max": 2.2,
+            "value": 1.7,
+            "hidden": true
+          },
+          {
+            "name": "d",
+            "min": -0.2,
+            "max": 0.2,
+            "value": -0.1,
+            "hidden": true
+          }
+        ],
+        "points": [
+          {
+            "x": "s",
+            "on": "f",
+            "guides": true,
+            "label": "s"
+          },
+          {
+            "x": "s + d",
+            "on": "f",
+            "color": "orange",
+            "label": "s ± 0,1"
+          }
+        ],
+        "readout": "$s = {s|3}$, $s^2 = {s^2|3}$; Nachbar ${s+d|3}$ mit Quadrat ${(s+d)^2|3}$"
       },
-      "int": [
-        "N"
-      ],
       "timeline": [
         {
-          "caption": "Start mit $a_1 = 1$ für $c = 2$: Ein Rechteck mit den Seiten $1$ und $2$ hat Fläche $2$, ist aber kein Quadrat."
+          "caption": "Versuch $s = 1{,}7$: Hier ist $s^2 = 2{,}89 > 2$. Aber auch $1{,}6$ ist noch obere Schranke von $M$, denn $1{,}6^2 = 2{,}56 > 2$. Also war $1{,}7$ nicht die kleinste."
         },
         {
-          "caption": "Neue Seite: Mittelwert aus $1$ und $\\tfrac21 = 2$, also $a_2 = 1{,}5$. Die andere Seite ist $\\tfrac{2}{1{,}5} \\approx 1{,}333$. Schon fast quadratisch.",
+          "caption": "Versuch $s = 1{,}2$: Hier ist $s^2 = 1{,}44 < 2$. Aber $1{,}3$ liegt noch in $M$, denn $1{,}3^2 = 1{,}69 \\le 2$. Also war $1{,}2$ gar keine obere Schranke.",
           "to": {
-            "N": 2
+            "s": 1.2,
+            "d": 0.1
           },
-          "dur": 600
+          "dur": 1600
         },
         {
-          "caption": "$a_3 \\approx 1{,}41667$, $a_4 \\approx 1{,}4142157$. Die Zahl der richtigen Stellen verdoppelt sich ungefähr in jedem Schritt.",
+          "caption": "Beide Fälle scheitern. Für das Supremum bleibt nur $s^2 = 2$, also $s = \\sqrt2 \\approx 1{,}414$. So beweist Satz 4.4, dass Wurzeln existieren.",
           "to": {
-            "N": 4
+            "s": 1.414,
+            "d": 0
           },
-          "dur": 1200
-        },
-        {
-          "caption": "Ab hier ändert sich auf dem Bildschirm nichts mehr. Die Folge ist fallend, nach unten durch $\\sqrt2$ beschränkt und strebt gegen $\\sqrt2 \\approx 1{,}41421356$.",
-          "to": {
-            "N": 8
-          },
-          "dur": 1200
-        },
-        {
-          "caption": "Dasselbe funktioniert für jedes $c > 0$, hier $c = 7$. Alle Glieder sind rationale Zahlen. Der Grenzwert ist es meistens nicht, und genau deshalb braucht man $\\R$.",
-          "to": {
-            "c": 7
-          },
-          "dur": 1800
+          "dur": 1600
         }
       ]
     },
     {
       "id": "intuition",
       "type": "text",
-      "md": "$\\sqrt2$ existiert als Supremum von $\\set{x \\ge 0 : x^2 < 2}$, denn weder $s^2 < 2$ noch $s^2 > 2$ ist möglich. In $\\Q$ fehlt dieses Supremum: $\\Q$ hat **Löcher**. Trotzdem liegen die Brüche **dicht** in $\\R$.",
-      "more": "Dass $\\sqrt2$ existiert, ist ein **Satz**, kein Rechentrick. Die Idee: Betrachte $M = \\set{x \\ge 0 : x^2 < 2}$. Die Menge ist nicht leer und durch $2$ beschränkt, hat also nach dem Vollständigkeitsaxiom ein Supremum $s$. Man zeigt dann: $s^2 < 2$ ist unmöglich (dann läge ein etwas größeres Element in $M$) und $s^2 > 2$ auch (dann gäbe es eine kleinere obere Schranke). Also ist $s^2 = 2$.\n\nIn $\\Q$ scheitert genau dieser Schritt, denn $\\sqrt2$ ist kein Bruch. Die rationalen Zahlen haben **Löcher**.\n\nTrotzdem liegen die Brüche **dicht**: Zwischen zwei verschiedenen reellen Zahlen liegt immer ein Bruch, sogar unendlich viele. Man kann jede reelle Zahl beliebig genau durch Brüche annähern, so wie Heron es tut, auch wenn man sie nie genau trifft."
+      "teil": "begriff",
+      "md": "In $\\Q$ hat die Gleichung $x^2 = 2$ keine Lösung: Kein Bruch ergibt quadriert genau $2$. In $\\R$ gibt es eine, und die Vollständigkeit liefert sie, als Supremum aller $y \\ge 0$ mit $y^2 \\le 2$. Dieselbe Idee gibt jede $n$-te Wurzel einer Zahl $a \\ge 0$."
     },
     {
       "id": "definition",
       "type": "text",
-      "md": "Zu $c \\ge 0$ gibt es genau ein $x \\ge 0$ mit $x^n = c$. $\\sqrt m$ ist ganz oder irrational. **Dichtheit:** Zwischen $a < b$ liegen ein Bruch und eine irrationale Zahl. Man wählt $n$ mit $\\tfrac1n < b - a$; dann trifft das Gitter der $\\tfrac mn$ das Intervall.",
-      "more": "> [!satz] Existenz von Wurzeln\n> Zu jedem $c \\ge 0$ und $n \\in \\N$ gibt es genau ein $x \\ge 0$ mit $x^n = c$. Man schreibt $x = \\sqrt[n]{c}$.\n\n> [!satz] Irrationalität\n> $\\sqrt2 \\notin \\Q$. Allgemein ist $\\sqrt m$ für eine natürliche Zahl $m$ entweder eine natürliche Zahl oder irrational.\n\n> [!satz] Dichtheit\n> Zu reellen Zahlen $a < b$ gibt es ein $q \\in \\Q$ mit $a < q < b$. Ebenso gibt es eine irrationale Zahl dazwischen.\n\nDie Dichtheit folgt aus dem archimedischen Prinzip: Wähle $n$ mit $\\tfrac1n < b - a$. Die Brüche $\\tfrac{m}{n}$ bilden ein Gitter mit Maschenweite $\\tfrac1n$, und ein Gitterpunkt muss in das Intervall $(a, b)$ fallen, weil es breiter als die Maschenweite ist."
+      "teil": "begriff",
+      "md": "> [!definition] Rationale Zahlen (Definition 4.1)\n> $\\Q = \\set{\\tfrac km : k \\in \\Z,\\ m \\in \\N}$ ist ein angeordneter Körper innerhalb von $\\R$. Zu jedem $r \\in \\Q$ gibt es ein **kleinstes** $m \\in \\N$ mit $mr \\in \\Z$: Die Menge dieser $m$ ist nicht leer, also hat sie nach dem Wohlordnungsprinzip ein kleinstes Element. Mit $k = mr$ heißt $\\tfrac km$ die **vollständig gekürzte** Darstellung von $r$.\n\n> [!beispiel] Beispiel und Nichtbeispiel\n> $r = 0{,}75$: $r$, $2r$ und $3r$ sind nicht ganz, aber $4r = 3$. Also ist $m = 4$, und $\\tfrac34$ ist vollständig gekürzt.\n> $\\tfrac68$ ist dieselbe Zahl, aber nicht vollständig gekürzt, denn ihr Nenner $8$ ist nicht der kleinste."
+    },
+    {
+      "id": "definition2",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] $n$-te Wurzel\n> Für $a \\ge 0$ und $n \\in \\N$ ist $\\sqrt[n]{a}$ die eine Zahl $x \\ge 0$ mit $x^n = a$. Dass es sie gibt und dass es nur eine ist, sagt Satz 4.4.\n\n> [!beispiel] Beispiel und Nichtbeispiel\n> $\\sqrt[3]{8} = 2$, denn $2 \\ge 0$ und $2^3 = 8$.\n> Für $a = 4$ und $n = 2$ löst auch $-2$ die Gleichung $x^2 = 4$, ist aber nicht $\\sqrt4$, weil $-2 < 0$."
     },
     {
       "id": "suchen",
       "type": "widget",
       "label": "Einkreisen",
-      "md": "Der blaue Graph ist $x^2$, die Linie die Höhe $2$. **Ziehe den Punkt so, dass $s^2$ möglichst nahe bei $2$ liegt**, auf zwei Nachkommastellen genau.",
+      "md": "Der rote Graph ist $x^2$, die Linie die Höhe $2$. **Ziehe den Punkt so, dass $s^2$ möglichst nahe bei $2$ liegt**, auf zwei Nachkommastellen genau.",
       "widget": "plot",
       "params": {
         "x": [
@@ -144,7 +178,7 @@
         "readout": "$s = {s|2}$, $s^2 = {s^2|4}$"
       },
       "goal": {
-        "when": "abs(s - sqrt(2)) < 0.006",
+        "when": "abs(s - sqrt(2)) < 0.005",
         "hints": [
           {
             "when": "s^2 > 2",
@@ -159,67 +193,8 @@
           "s": 1.41
         }
       },
-      "explain": "$1{,}41^2 = 1{,}9881 < 2 < 2{,}0164 = 1{,}42^2$. Jede weitere Stelle erfordert ein feineres Gitter, aber kein Bruch trifft $2$ genau."
-    },
-    {
-      "id": "ve1",
-      "type": "anim",
-      "md": "**$\\sqrt2$ ist irrational:** ein Widerspruchsbeweis über gerade Zahlen.",
-      "widget": "derivation",
-      "params": {
-        "start": 0,
-        "lines": [
-          {
-            "tex": "\\sqrt2 = \\tfrac pq,\\ \\ \\text{vollständig gekürzt}",
-            "why": "Angenommen, $\\sqrt2$ wäre ein Bruch."
-          },
-          {
-            "tex": "p^2 = 2q^2",
-            "why": "$p^2$ ist gerade, also auch $p$."
-          },
-          {
-            "tex": "p = 2r \\Rightarrow q^2 = 2r^2",
-            "why": "Also ist auch $q$ gerade."
-          },
-          {
-            "tex": "2 \\mid p,\\ 2 \\mid q",
-            "why": "Der Bruch war nicht gekürzt. Also $\\sqrt2 \\notin \\Q$."
-          }
-        ]
-      },
-      "int": [
-        "k"
-      ],
-      "timeline": [
-        {
-          "caption": "Annahme.",
-          "to": {
-            "k": 1
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Quadrieren.",
-          "to": {
-            "k": 2
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Einsetzen.",
-          "to": {
-            "k": 3
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Widerspruch.",
-          "to": {
-            "k": 4
-          },
-          "dur": 900
-        }
-      ]
+      "explain": "$1{,}41^2 = 1{,}9881 < 2 < 2{,}0164 = 1{,}42^2$. Jede weitere Stelle erfordert ein feineres Gitter, aber kein Bruch trifft $2$ genau.",
+      "teil": "begriff"
     },
     {
       "id": "notiz",
@@ -273,7 +248,8 @@
         "md": "Zwischen je zwei verschiedenen reellen Zahlen liegt eine rationale Zahl.",
         "answer": true,
         "explain": "Für $x < y$ wählt man nach Archimedes $n$ mit $\\tfrac1n < y - x$; dann liegt ein Vielfaches $\\tfrac mn$ zwischen $x$ und $y$. $\\mathbb Q$ liegt dicht in $\\mathbb R$."
-      }
+      },
+      "teil": "begriff"
     },
     {
       "id": "notiz2",
@@ -352,7 +328,421 @@
           }
         ],
         "explain": "Die Elemente $0, \\tfrac12, \\tfrac23, \\dots$ kommen $1$ beliebig nahe, erreichen es aber nie. Das kleinste Element ist $0$ bei $n = 1$."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Lemma 4.3\n> Es gibt keine rationale Zahl $r$ mit $r^2 = 2$.\n\n> [!satz] Satz 4.4 (Existenz $n$-ter Wurzeln)\n> Zu $a \\ge 0$ und $n \\in \\N$ gibt es genau ein $x \\ge 0$ mit $x^n = a$, geschrieben $x = \\sqrt[n]{a}$.\n\nWarum die Voraussetzungen nötig sind:\n- $a \\ge 0$: Für gerades $n$ ist $x^n \\ge 0$, also hat etwa $x^2 = -1$ keine Lösung.\n- $x \\ge 0$: Ohne diese Bedingung hat $x^n = a$ für gerades $n$ und $a > 0$ die zwei Lösungen $\\pm x$.\n- Vollständigkeit: In $\\Q$ scheitert schon $a = 2$, $n = 2$ (Lemma 4.3). Der Beweis braucht das Supremum."
+    },
+    {
+      "id": "satz2",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!definition] Rationale Potenzen (Definition 4.5)\n> Für $a > 0$, $k \\in \\Z$ und $m \\in \\N$ ist $a^{k/m} := \\sqrt[m]{a^k}$. Der Wert hängt nicht davon ab, wie man den Bruch schreibt (etwa $\\tfrac12 = \\tfrac24$), weil Satz 4.4 eindeutige Wurzeln liefert.\n\n> [!satz] Satz 4.6\n> Für $a, b > 0$ und $r, s \\in \\Q$ gilt:\n> 1. $a^{r+s} = a^r a^s$, $(a^r)^s = a^{rs}$ und $(ab)^r = a^r b^r$.\n> 2. Ist $r > 0$, so gilt $a < b$ genau dann, wenn $a^r < b^r$.\n> 3. Ist $r < s$, so gilt $a^r < a^s$ für $a > 1$ und $a^r > a^s$ für $0 < a < 1$.\n\nWarum $a > 0$: Es ist $\\sqrt[3]{-8} = -2$, aber mit $\\tfrac13 = \\tfrac26$ ergäbe die Definition $(-8)^{2/6} = \\sqrt[6]{64} = 2$. Bei negativer Basis hinge der Wert von der Darstellung des Bruchs ab.\n\nBemerkung 4.7: Potenzen mit reellen Exponenten folgen später, zusammen mit der Exponentialfunktion."
+    },
+    {
+      "id": "ana1-s-irrational",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-irrational",
+      "titel": "√2 ist kein Bruch",
+      "md": "Es gibt keine rationale Zahl $r$ mit $r^2 = 2$ (Lemma 4.3). Der Beweis des Skripts benutzt den kleinsten Nenner aus Definition 4.1.",
+      "haben": [
+        "Zu jedem $r \\in \\Q$ gibt es ein kleinstes $m \\in \\N$ mit $mr \\in \\Z$ (Definition 4.1)",
+        "Für $y, z \\ge 0$ und $n \\in \\N$ gilt $y < z \\iff y^n < z^n$ (Satz 3.24)"
+      ],
+      "wollen": {
+        "md": "Es gibt kein $r \\in \\Q$ mit $r^2 = 2$.",
+        "entpackt": "Für alle $r \\in \\Q$ gilt $r^2 \\ne 2$."
+      },
+      "zuege": [
+        {
+          "frage": "Wie beginnst du den Beweis, dass es eine solche Zahl nicht gibt?",
+          "wahl": [
+            {
+              "md": "Annehmen, ein $r \\in \\Q$ erfülle $r^2 = 2$, und einen Widerspruch herleiten",
+              "richtig": true
+            },
+            {
+              "md": "Mit $\\sqrt2 = \\tfrac pq$ anfangen und den Bruch untersuchen",
+              "warum": "Dass es überhaupt eine Zahl $\\sqrt2$ gibt, zeigt erst Satz 4.4, und der braucht die Vollständigkeit. Das Lemma redet nur über rationale $r$ und kommt ohne sie aus."
+            },
+            {
+              "md": "Die Brüche mit kleinem Nenner quadrieren und mit $2$ vergleichen",
+              "warum": "Es gibt unendlich viele Brüche. Endlich viele Proben sagen nichts über alle, und eine Schranke für den Nenner hat man nicht."
+            }
+          ],
+          "zeile": "Angenommen, es gibt $r \\in \\Q$ mit $r^2 = 2$.",
+          "grund": "Eine Aussage der Form »es gibt kein …« zeigt man durch Widerspruch.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Was kannst du über die Lage von $r$ festhalten?",
+          "wahl": [
+            {
+              "md": "Ohne Einschränkung $r > 0$, und dann $1 < r < 2$",
+              "richtig": true
+            },
+            {
+              "md": "$1 < r < 2$, denn $r^2 = 2$ liegt zwischen $1$ und $4$",
+              "warum": "Aus $1 < r^2 < 4$ folgt nur $1 < |r| < 2$; auch $r \\in (-2, -1)$ wäre möglich. Erst das Vorzeichen festlegen, dann Satz 3.24 auf $r > 0$ anwenden."
+            },
+            {
+              "md": "$r > 0$ genügt, eine weitere Schranke für $r$ braucht man nicht",
+              "warum": "Später soll $p = (r - 1)m$ zwischen $0$ und $m$ liegen. Das braucht $0 < r - 1 < 1$, also $1 < r < 2$; ohne $r > 1$ ist schon $p > 0$ nicht gesichert."
+            }
+          ],
+          "zeile": "Wegen $(-r)^2 = r^2$ und $-r \\in \\Q$ sei ohne Einschränkung $r > 0$. Aus $1^2 < r^2 < 2^2$ folgt mit Satz 3.24 dann $1 < r < 2$.",
+          "grund": "Satz 3.24 vergleicht nichtnegative Zahlen über ihre Quadrate.",
+          "stuetzt": [
+            "s-potenzmonotonie"
+          ]
+        },
+        {
+          "frage": "Welchen Nenner von $r$ benutzt du?",
+          "wahl": [
+            {
+              "md": "Das kleinste $m \\in \\N$ mit $mr \\in \\Z$",
+              "richtig": true
+            },
+            {
+              "md": "Irgendein $m \\in \\N$ mit $mr \\in \\Z$",
+              "warum": "Der Widerspruch am Ende ist ein noch kleinerer Nenner. Gegen einen beliebigen Nenner ist das kein Widerspruch: $\\tfrac68$ hat den Nenner $8$, aber auch den kleineren $4$."
+            },
+            {
+              "md": "Den Nenner $2$, denn $r^2 = 2$",
+              "warum": "Nichts sagt, dass $2r$ ganz ist. Der Nenner von $r$ ist unbekannt; der Beweis muss mit jedem möglichen Nenner fertig werden."
+            }
+          ],
+          "zeile": "Sei $m \\in \\N$ minimal mit $mr \\in \\Z$.",
+          "grund": "Die Menge $\\set{m \\in \\N : mr \\in \\Z}$ ist nicht leer, weil $r \\in \\Q$; ihr kleinstes Element gibt es nach Definition 4.1.",
+          "stuetzt": [
+            "def-rational"
+          ]
+        },
+        {
+          "frage": "Welche ganze Zahl soll ein kleinerer Nenner werden?",
+          "wahl": [
+            {
+              "md": "$p := mr - m = (r - 1)m$",
+              "richtig": true
+            },
+            {
+              "md": "$p := mr$",
+              "warum": "$mr$ ist ganz, aber wegen $r > 1$ größer als $m$. Ein Widerspruch zur Minimalität braucht einen Nenner unter $m$."
+            },
+            {
+              "md": "$p := m - 1$",
+              "warum": "$m - 1$ ist kleiner als $m$, aber $(m - 1)r = mr - r$ ist nicht ganz, weil $r$ nicht ganz ist ($1 < r < 2$)."
+            }
+          ],
+          "zeile": "Setze $p := mr - m = (r - 1)m$. Dann ist $p \\in \\Z$, und aus $0 < r - 1 < 1$ folgt $0 < p < m$, also $p \\in \\N$ mit $p < m$.",
+          "grund": "$mr$ und $m$ sind ganz; die Schranken $1 < r < 2$ geben $0 < p < m$.",
+          "stuetzt": [
+            "def-rational"
+          ]
+        },
+        {
+          "frage": "Warum widerspricht $p$ der Wahl von $m$?",
+          "wahl": [
+            {
+              "md": "$pr = 2m - mr$ ist ganz, obwohl $p < m$",
+              "richtig": true
+            },
+            {
+              "md": "$p$ ist eine natürliche Zahl kleiner als $m$",
+              "warum": "Das allein widerspricht nichts: $m$ ist das kleinste unter den $m'$ mit $m'r \\in \\Z$, nicht unter allen natürlichen Zahlen. Zu zeigen ist, dass auch $pr$ ganz ist."
+            },
+            {
+              "md": "$\\tfrac{mr}{m}$ lässt sich durch $p$ kürzen",
+              "warum": "Ob $p$ Zähler und Nenner teilt, weiß man nicht, und darum geht es nicht. Die Minimalität betrifft Zahlen $m'$ mit $m'r \\in \\Z$."
+            }
+          ],
+          "zeile": "Es gilt $pr = (r - 1)mr = mr^2 - mr = 2m - mr \\in \\Z$. Also ist $p \\in \\N$ mit $pr \\in \\Z$ und $p < m$, im Widerspruch zur Minimalität von $m$. Folglich gibt es kein $r \\in \\Q$ mit $r^2 = 2$.",
+          "grund": "Mit $r^2 = 2$ wird $mr^2$ zur ganzen Zahl $2m$.",
+          "stuetzt": [
+            "def-rational"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Der Beweis ist als Widerspruch angelegt und spricht nur über ein angenommenes $r \\in \\Q$, nicht über eine Zahl $\\sqrt2$.",
+          "$r > 0$ ist über $(-r)^2 = r^2$ begründet, danach $1 < r < 2$ mit Satz 3.24.",
+          "$m$ ist der kleinste Nenner mit $mr \\in \\Z$.",
+          "$p = (r - 1)m$ erfüllt $p \\in \\N$ und $p < m$.",
+          "Die Rechnung $pr = 2m - mr \\in \\Z$ steht da und widerspricht der Minimalität von $m$."
+        ]
       }
+    },
+    {
+      "id": "ana1-s-wurzel",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-wurzel",
+      "titel": "n-te Wurzeln existieren",
+      "md": "Zu $a \\ge 0$ und $n \\in \\N$ gibt es genau ein $x \\ge 0$ mit $x^n = a$ (Satz 4.4).",
+      "haben": [
+        "$a \\in \\R$ mit $a \\ge 0$",
+        "$n \\in \\N$"
+      ],
+      "wollen": {
+        "md": "Es gibt genau ein $x \\ge 0$ mit $x^n = a$.",
+        "entpackt": "Es gibt ein $x \\ge 0$ mit $x^n = a$, und aus $x, x' \\ge 0$ mit $x^n = x'^n = a$ folgt $x = x'$."
+      },
+      "zuege": [
+        {
+          "frage": "Welche Menge soll ihr Supremum als Wurzel liefern?",
+          "wahl": [
+            {
+              "md": "$M := \\set{y \\ge 0 : y^n \\le a}$",
+              "richtig": true
+            },
+            {
+              "md": "$M := \\set{y \\ge 0 : y^n < a}$",
+              "warum": "Für $a = 0$ ist diese Menge leer und hat kein Supremum. Mit $\\le$ liegt immer $0$ in $M$."
+            },
+            {
+              "md": "$M := \\set{y \\ge 0 : y^n = a}$",
+              "warum": "Ob diese Menge ein Element hat, ist gerade die Frage. Das Vollständigkeitsaxiom hilft nur bei einer Menge, von der man schon weiß, dass sie nicht leer ist."
+            }
+          ],
+          "zeile": "Für $n = 1$ ist $x = a$. Sei $n \\ge 2$ und $M := \\set{y \\ge 0 : y^n \\le a}$. Wegen $0^n = 0 \\le a$ ist $0 \\in M$.",
+          "grund": "Mit $\\le$ statt $<$ ist $M$ auch für $a = 0$ nicht leer.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Welche obere Schranke hat $M$?",
+          "wahl": [
+            {
+              "md": "$\\max\\set{1, a}$",
+              "richtig": true
+            },
+            {
+              "md": "$a$",
+              "warum": "Für $a = \\tfrac14$ und $n = 2$ liegt $\\tfrac12$ in $M$, denn $(\\tfrac12)^2 = \\tfrac14$; aber $\\tfrac12 > a$."
+            },
+            {
+              "md": "$1$",
+              "warum": "Für $a = 4$ und $n = 2$ liegt $2$ in $M$; $1$ ist dann keine obere Schranke."
+            }
+          ],
+          "zeile": "Ist $y \\in M$ und $y > 1$, so gilt $y < y^n \\le a$. Also ist $y \\le \\max\\set{1, a}$ für alle $y \\in M$, und nach dem Vollständigkeitsaxiom existiert $x := \\sup M \\ge 0$.",
+          "grund": "Für $y > 1$ und $n \\ge 2$ ist $y^n > y$ (Satz 3.24); $M$ ist nicht leer und nach oben beschränkt.",
+          "stuetzt": [
+            "s-potenzmonotonie",
+            "ax-vollstaendigkeit"
+          ]
+        },
+        {
+          "frage": "Wie führst du den Fall $x^n > a$ zum Widerspruch?",
+          "wahl": [
+            {
+              "md": "Eine obere Schranke $x - \\tfrac1k < x$ von $M$ finden",
+              "richtig": true
+            },
+            {
+              "md": "Ein Element $x + \\tfrac1k$ von $M$ finden",
+              "warum": "Für $x^n > a$ ist schon $x$ zu groß: $(x + \\tfrac1k)^n > x^n > a$, also liegt $x + \\tfrac1k$ nicht in $M$. Zu groß heißt, die Schranke lässt sich nach unten schieben."
+            },
+            {
+              "md": "Zeigen, dass $x$ selbst nicht in $M$ liegt",
+              "warum": "Das stimmt, ist aber kein Widerspruch: Ein Supremum muss nicht in der Menge liegen, etwa $\\sup\\,(0, 1) = 1$."
+            }
+          ],
+          "zeile": "Angenommen, $x^n > a$. Dann ist $x > 0$, sonst wäre $x^n = 0 \\le a$. Gesucht ist ein $k \\in \\N$, für das $x - \\tfrac1k$ noch obere Schranke von $M$ ist.",
+          "grund": "Eine obere Schranke unter $\\sup M$ widerspricht der Definition des Supremums als kleinster oberer Schranke.",
+          "stuetzt": [
+            "def-supremum"
+          ]
+        },
+        {
+          "frage": "Wie klein muss $\\tfrac1k$ sein?",
+          "wahl": [
+            {
+              "md": "$\\tfrac1k < \\min\\set{x, \\tfrac{x^n - a}{n x^{n-1}}}$",
+              "richtig": true
+            },
+            {
+              "md": "$\\tfrac1k < \\min\\set{x, x^n - a}$",
+              "warum": "Der Faktor $n x^{n-1}$ fehlt. Für $x = 2$, $a = 3{,}9$, $n = 2$ erfüllt $k = 11$ die Bedingung, aber $(2 - \\tfrac1{11})^2 = (\\tfrac{21}{11})^2 \\approx 3{,}64 < 3{,}9$."
+            },
+            {
+              "md": "$\\tfrac1k < \\min\\set{x, \\tfrac{x^n - a}{n}}$",
+              "warum": "Der Faktor $x^{n-1}$ fehlt. Für $x = 2$, $a = 3{,}9$, $n = 2$ erfüllt $k = 21$ die Bedingung, aber $(2 - \\tfrac1{21})^2 = (\\tfrac{41}{21})^2 \\approx 3{,}81 < 3{,}9$."
+            }
+          ],
+          "zeile": "Nach dem archimedischen Prinzip gibt es $k \\in \\N$ mit $\\tfrac1k < \\min\\set{x, \\tfrac{x^n - a}{n x^{n-1}}}$.",
+          "grund": "Beide Zahlen im Minimum sind positiv; zu jeder positiven Zahl gibt es ein kleineres $\\tfrac1k$.",
+          "stuetzt": [
+            "s-archimedes"
+          ]
+        },
+        {
+          "frage": "Wie schätzt du $(x - \\tfrac1k)^n$ nach unten ab?",
+          "wahl": [
+            {
+              "md": "Bernoulli mit $h = -\\tfrac{1}{kx} \\in (-1, 0)$",
+              "richtig": true
+            },
+            {
+              "md": "$(x - \\tfrac1k)^n \\ge x^n - \\tfrac1{k^n}$",
+              "warum": "Diese Ungleichung ist falsch: Für $x = 1$, $k = 2$, $n = 2$ steht links $\\tfrac14$, rechts $\\tfrac34$."
+            },
+            {
+              "md": "$(x - \\tfrac1k)^n \\ge x^n - \\tfrac1k$",
+              "warum": "Falsch: Für $x = 2$, $k = 2$, $n = 2$ steht links $2{,}25$, rechts $3{,}5$. Der Verlust beim Verkleinern wächst mit $n x^{n-1}$."
+            }
+          ],
+          "zeile": "Mit Bernoulli gilt $(x - \\tfrac1k)^n = x^n\\bigl(1 - \\tfrac1{kx}\\bigr)^n \\ge x^n\\bigl(1 - \\tfrac{n}{kx}\\bigr) = x^n - \\tfrac{n x^{n-1}}{k} > x^n - (x^n - a) = a$. Für $y \\in M$ ist also $y^n \\le a < (x - \\tfrac1k)^n$, nach Satz 3.24 $y < x - \\tfrac1k$. Damit ist $x - \\tfrac1k < x$ eine obere Schranke von $M$, im Widerspruch zu $x = \\sup M$. Also ist $x^n \\le a$.",
+          "grund": "Wegen $\\tfrac1k < x$ ist $x - \\tfrac1k > 0$, also gelten Bernoulli und Satz 3.24; die strenge Ungleichung kommt aus der Wahl von $k$.",
+          "stuetzt": [
+            "s-bernoulli",
+            "s-potenzmonotonie",
+            "def-supremum"
+          ]
+        },
+        {
+          "frage": "Wie klein wählst du den Schritt $\\tfrac1j$ nach rechts im Fall $x^n < a$?",
+          "wahl": [
+            {
+              "md": "$\\tfrac1j < \\tfrac{a - x^n}{c}$ mit $c := \\sum_{i=1}^{n} \\binom ni x^{n-i}$",
+              "richtig": true
+            },
+            {
+              "md": "$\\tfrac1j < a - x^n$, ohne weiteren Faktor",
+              "warum": "Für $x = 1$, $a = 1{,}5$, $n = 2$ und $j = 3$ gilt $\\tfrac13 < \\tfrac12$, aber $(1 + \\tfrac13)^2 = \\tfrac{16}{9} \\approx 1{,}78 > 1{,}5$; $x + \\tfrac1j$ liegt nicht in $M$."
+            },
+            {
+              "md": "$\\tfrac1j < \\tfrac{a - x^n}{n x^{n-1}}$, wie im ersten Fall",
+              "warum": "Nach oben fehlen dann die höheren Glieder. Für $x = 1$, $a = 1{,}7$, $n = 2$ und $j = 3$ gilt $\\tfrac13 < 0{,}35$, aber $(1 + \\tfrac13)^2 \\approx 1{,}78 > 1{,}7$."
+            }
+          ],
+          "zeile": "Angenommen, $x^n < a$. Setze $c := \\sum_{i=1}^{n} \\binom ni x^{n-i} \\ge 1$ und wähle nach dem archimedischen Prinzip $j \\in \\N$ mit $\\tfrac1j < \\tfrac{a - x^n}{c}$.",
+          "grund": "$c$ enthält den Summanden $\\binom nn x^0 = 1$ und ist deshalb positiv.",
+          "stuetzt": [
+            "s-archimedes"
+          ]
+        },
+        {
+          "frage": "Wie schätzt du $(x + \\tfrac1j)^n$ nach oben ab?",
+          "wahl": [
+            {
+              "md": "Binomischer Lehrsatz, dann $(\\tfrac1j)^i \\le \\tfrac1j$ für $i \\ge 1$",
+              "richtig": true
+            },
+            {
+              "md": "Bernoulli: $(x + \\tfrac1j)^n \\le x^n + \\tfrac{n x^{n-1}}{j}$",
+              "warum": "Bernoulli schätzt nach unten ab, nicht nach oben: Für $x = 1$, $j = 1$, $n = 2$ ist $(1 + 1)^2 = 4 > 3 = 1 + 2$."
+            },
+            {
+              "md": "Binomischer Lehrsatz, dann $(\\tfrac1j)^i \\le \\tfrac1{j^n}$ für $i \\ge 1$",
+              "warum": "Für $i < n$ und $j \\ge 2$ ist $(\\tfrac1j)^i > \\tfrac1{j^n}$; die Abschätzung geht in die falsche Richtung."
+            }
+          ],
+          "zeile": "Es gilt $(x + \\tfrac1j)^n = x^n + \\sum_{i=1}^{n} \\binom ni x^{n-i} \\bigl(\\tfrac1j\\bigr)^i \\le x^n + \\tfrac{c}{j} < x^n + (a - x^n) = a$. Also ist $x + \\tfrac1j \\in M$ und größer als $x$, im Widerspruch dazu, dass $x$ obere Schranke von $M$ ist. Aus beiden Fällen folgt $x^n = a$.",
+          "grund": "Alle Summanden sind nichtnegativ, und $(\\tfrac1j)^i \\le \\tfrac1j$ für $i, j \\ge 1$.",
+          "stuetzt": [
+            "s-binom",
+            "def-supremum"
+          ]
+        },
+        {
+          "frage": "Warum gibt es höchstens ein $x \\ge 0$ mit $x^n = a$?",
+          "wahl": [
+            {
+              "md": "Aus $0 \\le y < z$ folgt $y^n < z^n$",
+              "richtig": true
+            },
+            {
+              "md": "Das Supremum von $M$ ist eindeutig",
+              "warum": "Das stimmt, sagt aber nichts über eine zweite Lösung $x'$, die nicht als Supremum gewonnen wurde. Zu zeigen ist, dass jede Lösung $\\ge 0$ gleich $x$ ist."
+            },
+            {
+              "md": "Aus $y^n = z^n$ folgt $y = z$ für alle $y, z \\in \\R$",
+              "warum": "Für gerades $n$ falsch: $(-2)^2 = 2^2$. Erst auf $[0, \\infty)$ ist $y \\mapsto y^n$ injektiv."
+            }
+          ],
+          "zeile": "Sind $y, z \\ge 0$ verschieden, etwa $y < z$, so ist $y^n < z^n$ nach Satz 3.24. Also hat $x^n = a$ höchstens eine Lösung $x \\ge 0$, und $\\sqrt[n]{a} := x$ ist wohldefiniert.",
+          "grund": "Auf $[0, \\infty)$ ist $y \\mapsto y^n$ streng wachsend.",
+          "stuetzt": [
+            "s-potenzmonotonie"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$M = \\set{y \\ge 0 : y^n \\le a}$ ist nicht leer ($0 \\in M$) und durch $\\max\\set{1, a}$ beschränkt; $x = \\sup M$ existiert.",
+          "Fall $x^n > a$: $\\tfrac1k < \\min\\set{x, \\tfrac{x^n - a}{n x^{n-1}}}$, Bernoulli, und $x - \\tfrac1k$ ist eine kleinere obere Schranke.",
+          "Fall $x^n < a$: $\\tfrac1j < \\tfrac{a - x^n}{c}$, binomischer Lehrsatz mit $(\\tfrac1j)^i \\le \\tfrac1j$, und $x + \\tfrac1j \\in M$.",
+          "Die Eindeutigkeit folgt aus der strengen Monotonie von $y \\mapsto y^n$ auf $[0, \\infty)$.",
+          "Der Fall $n = 1$ ist erledigt."
+        ]
+      }
+    },
+    {
+      "id": "ve1",
+      "type": "anim",
+      "md": "**Ein zweiter Beweis für $\\sqrt2 \\notin \\Q$:** der klassische Weg über gerade und ungerade Zahlen. Er geht von einer gekürzten Darstellung $\\tfrac pq$ aus und zeigt, dass Zähler und Nenner trotzdem beide gerade wären.",
+      "widget": "derivation",
+      "params": {
+        "start": 0,
+        "lines": [
+          {
+            "tex": "\\sqrt2 = \\tfrac pq,\\ \\ \\text{vollständig gekürzt}",
+            "why": "Angenommen, $\\sqrt2$ wäre ein Bruch."
+          },
+          {
+            "tex": "p^2 = 2q^2",
+            "why": "$p^2$ ist gerade, also auch $p$."
+          },
+          {
+            "tex": "p = 2r \\Rightarrow q^2 = 2r^2",
+            "why": "Also ist auch $q$ gerade."
+          },
+          {
+            "tex": "2 \\mid p,\\ 2 \\mid q",
+            "why": "Der Bruch war nicht gekürzt. Also $\\sqrt2 \\notin \\Q$."
+          }
+        ]
+      },
+      "int": [
+        "k"
+      ],
+      "timeline": [
+        {
+          "caption": "Annahme.",
+          "to": {
+            "k": 1
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Quadrieren.",
+          "to": {
+            "k": 2
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Einsetzen.",
+          "to": {
+            "k": 3
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Widerspruch.",
+          "to": {
+            "k": 4
+          },
+          "dur": 900
+        }
+      ],
+      "teil": "beweis"
     },
     {
       "type": "choice",
@@ -375,153 +765,225 @@
       ],
       "explain": "$(2k + 1)^2 = 4k^2 + 4k + 1$. Das ist die Kontraposition der Behauptung.",
       "label": "Gerade",
-      "id": "vq1"
+      "id": "vq1",
+      "teil": "beweis"
     },
     {
-      "id": "irrational",
-      "type": "choice",
-      "label": "Beweis",
-      "md": "Beweis, dass $\\sqrt2$ irrational ist: Was ist der Widerspruch?",
-      "options": [
+      "id": "ana1-t-potenz-produkt",
+      "type": "gang",
+      "teil": "typen",
+      "label": "Mit der Eindeutigkeit der Wurzel argumentieren",
+      "titel": "Potenzgesetz für Produkte",
+      "md": "Für $a, b > 0$ und $r \\in \\Q$ gilt $(ab)^r = a^r b^r$ (Satz 4.6, Teil 1). Zeige das; das Skript empfiehlt es als Übung.",
+      "haben": [
+        "$a, b > 0$ und $r = \\tfrac km$ mit $k \\in \\Z$, $m \\in \\N$",
+        "$a^{k/m} = \\sqrt[m]{a^k}$ (Definition 4.5)",
+        "Für ganze Exponenten gilt $x^k y^k = (xy)^k$ (Satz 3.23)"
+      ],
+      "wollen": {
+        "md": "$(ab)^r = a^r b^r$"
+      },
+      "zuege": [
         {
-          "md": "$p$ und $q$ sind beide gerade, obwohl $\\tfrac pq$ gekürzt war.",
-          "correct": true
+          "frage": "Wie vergleichst du $a^r b^r$ mit $(ab)^r = \\sqrt[m]{(ab)^k}$?",
+          "wahl": [
+            {
+              "md": "Zeigen, dass $c := a^r b^r$ nichtnegativ ist und $c^m = (ab)^k$ erfüllt",
+              "richtig": true
+            },
+            {
+              "md": "Die Wurzel aufteilen: $\\sqrt[m]{a^k b^k} = \\sqrt[m]{a^k}\\,\\sqrt[m]{b^k}$",
+              "warum": "Genau das ist zu beweisen. Ohne Argument ist das Aufteilen nicht erlaubt: $\\sqrt{(-4)(-9)} = 6$, aber $\\sqrt{-4}$ und $\\sqrt{-9}$ gibt es in $\\R$ nicht. Deshalb braucht es $a, b > 0$ und einen Beweis."
+            },
+            {
+              "md": "Beide Seiten logarithmieren und die Logarithmen vergleichen",
+              "warum": "Den Logarithmus gibt es im Skript erst später, und er wird über Potenzen erklärt. Der Schluss liefe im Kreis."
+            }
+          ],
+          "zeile": "Setze $c := a^r b^r$. Es genügt zu zeigen: $c \\ge 0$ und $c^m = (ab)^k$.",
+          "grund": "Nach Satz 4.4 ist $(ab)^r = \\sqrt[m]{(ab)^k}$ die einzige Zahl $\\ge 0$, deren $m$-te Potenz $(ab)^k$ ist.",
+          "stuetzt": [
+            "s-wurzel"
+          ]
         },
         {
-          "md": "$p^2 = 2q^2$ hat keine Lösung in $\\R$."
+          "frage": "Was weißt du über das Vorzeichen von $c$?",
+          "wahl": [
+            {
+              "md": "$c > 0$ als Produkt zweier positiver Wurzeln",
+              "richtig": true
+            },
+            {
+              "md": "Nichts nötig, die Gleichung $c^m = (ab)^k$ legt $c$ schon fest",
+              "warum": "Für gerades $m$ löst auch $-c$ die Gleichung, denn $(-c)^m = c^m$. Erst $c \\ge 0$ macht die Lösung eindeutig."
+            },
+            {
+              "md": "$c > 0$ nur für $k \\ge 0$, für negatives $k$ ist $c < 0$",
+              "warum": "Auch für negatives $k$ ist $a^k = (\\tfrac1a)^{-k} > 0$, und seine Wurzel ist positiv. Das Vorzeichen des Exponenten ändert das Vorzeichen nicht."
+            }
+          ],
+          "zeile": "Es ist $a^k, b^k > 0$, also $a^r = \\sqrt[m]{a^k} > 0$ und $b^r = \\sqrt[m]{b^k} > 0$, und damit $c > 0$.",
+          "grund": "Die Wurzel einer positiven Zahl ist positiv, denn $0^m = 0$.",
+          "stuetzt": [
+            "s-wurzel",
+            "def-potenz"
+          ]
         },
         {
-          "md": "$q = 0$."
+          "frage": "Wie rechnest du $c^m$ aus?",
+          "wahl": [
+            {
+              "md": "$c^m = (\\sqrt[m]{a^k})^m (\\sqrt[m]{b^k})^m$ nach Satz 3.23",
+              "richtig": true
+            },
+            {
+              "md": "$c^m = (a^r)^m (b^r)^m = a^{r + m} b^{r + m}$ nach Satz 3.23",
+              "warum": "Die Potenz einer Potenz multipliziert die Exponenten, sie addiert sie nicht. Für rationales $r$ ist diese Regel zudem selbst Teil von Satz 4.6."
+            },
+            {
+              "md": "$c^m = (\\sqrt[m]{a^k})^m + (\\sqrt[m]{b^k})^m = a^k + b^k$",
+              "warum": "Die $m$-te Potenz eines Produkts ist das Produkt der Potenzen, nicht ihre Summe. Für $a = b = 4$, $k = 1$, $m = 2$ ergibt das $8$, richtig ist $(ab)^k = 16$."
+            }
+          ],
+          "zeile": "Mit $x^m y^m = (xy)^m$ für ganze Exponenten gilt $c^m = \\bigl(\\sqrt[m]{a^k}\\bigr)^m \\bigl(\\sqrt[m]{b^k}\\bigr)^m = a^k b^k$.",
+          "grund": "Die $m$-te Potenz der $m$-ten Wurzel gibt den Radikanden zurück.",
+          "stuetzt": [
+            "b2-1",
+            "s-wurzel"
+          ]
         },
         {
-          "md": "$p$ ist ungerade und gerade zugleich."
-        },
-        {
-          "md": "$\\sqrt2 > 2$."
+          "frage": "Wie schließt du den Beweis ab?",
+          "wahl": [
+            {
+              "md": "$c^m = (ab)^k$, dann Eindeutigkeit der Wurzel",
+              "richtig": true
+            },
+            {
+              "md": "$c^m = (ab)^k$, also gleich $c = (ab)^k$",
+              "warum": "Das verwechselt $c$ mit $c^m$. Gezeigt ist nur, dass $c$ die Gleichung $y^m = (ab)^k$ löst; $c$ selbst ist die Wurzel daraus."
+            },
+            {
+              "md": "$c^m = (ab)^k$, also $c = \\sqrt[k]{(ab)^m}$ nach Satz 4.4",
+              "warum": "Zähler und Nenner vertauscht. Für $ab = 4$, $k = 1$, $m = 2$ ergäbe das $16$ statt $4^{1/2} = 2$."
+            }
+          ],
+          "zeile": "Mit Satz 3.23 ist $a^k b^k = (ab)^k$. Also ist $c > 0$ eine Lösung von $y^m = (ab)^k$, und nach der Eindeutigkeit in Satz 4.4 gilt $c = \\sqrt[m]{(ab)^k} = (ab)^r$.",
+          "grund": "Satz 4.4: Es gibt genau ein $y \\ge 0$ mit $y^m = (ab)^k$.",
+          "stuetzt": [
+            "b2-1",
+            "s-wurzel"
+          ]
         }
       ],
-      "explain": "Aus $\\sqrt2 = \\tfrac pq$ folgt $p^2 = 2q^2$. Also ist $p^2$ gerade, und damit auch $p$ (das Quadrat einer ungeraden Zahl ist ungerade). Schreibe $p = 2r$.\n\nDann ist $4r^2 = 2q^2$, also $q^2 = 2r^2$. Genauso folgt: $q$ ist gerade.\n\nDann sind $p$ und $q$ beide durch $2$ teilbar, im Widerspruch zur Annahme, dass der Bruch gekürzt war. Also ist $\\sqrt2 \\notin \\Q$."
-    },
-    {
-      "id": "irrational-welche",
-      "type": "multi",
-      "md": "Welche dieser Zahlen sind irrational?",
-      "options": [
-        {
-          "md": "$\\sqrt8$",
-          "correct": true,
-          "why": "$\\sqrt8 = 2\\sqrt2$, und ein rationales Vielfaches einer irrationalen Zahl ist irrational."
-        },
-        {
-          "md": "$\\sqrt{\\tfrac94}$",
-          "why": "$= \\tfrac32$."
-        },
-        {
-          "md": "$\\sqrt2 \\cdot \\sqrt8$",
-          "why": "$= \\sqrt{16} = 4$. Produkte irrationaler Zahlen können rational sein."
-        },
-        {
-          "md": "$\\sqrt2 + \\sqrt3$",
-          "correct": true,
-          "why": "Wäre $\\sqrt2 + \\sqrt3 = r \\in \\Q$, dann $r^2 = 5 + 2\\sqrt6$, also $\\sqrt6 \\in \\Q$. Aber $6$ ist keine Quadratzahl."
-        }
-      ],
-      "explain": "Irrationale Zahlen sind unter Summe und Produkt nicht abgeschlossen. Man muss jeden Fall einzeln prüfen."
-    },
-    {
-      "id": "dicht-beweis",
-      "type": "order",
-      "label": "Beweis ordnen",
-      "md": "Seien $a < b$ reell. Ordne den Beweis, dass ein Bruch zwischen $a$ und $b$ liegt.",
-      "items": [
-        "Nach Archimedes gibt es $n \\in \\N$ mit $\\tfrac1n < b - a$.",
-        "Sei $m$ die kleinste ganze Zahl mit $m > na$, also $m = \\lfloor na \\rfloor + 1$.",
-        "Dann ist $\\tfrac mn > a$ und $m - 1 \\le na$.",
-        "Also $\\tfrac mn \\le a + \\tfrac1n < a + (b - a) = b$.",
-        "Damit liegt $\\tfrac mn \\in \\Q$ zwischen $a$ und $b$."
-      ],
-      "explain": "Erst wird das Gitter fein genug gewählt, dann der erste Gitterpunkt rechts von $a$ genommen. Er kann $b$ nicht überspringen, weil die Maschen enger sind als das Intervall."
-    },
-    {
-      "type": "truefalse",
-      "md": "$\\sqrt2 + \\sqrt3$ ist irrational.",
-      "answer": true,
-      "explain": "Wäre $q = \\sqrt2 + \\sqrt3$ rational, so auch $q^2 = 5 + 2\\sqrt6$ und damit $\\sqrt6$.",
-      "label": "Verständnis",
-      "id": "v1"
-    },
-    {
-      "type": "truefalse",
-      "md": "Die Summe zweier irrationaler Zahlen ist irrational.",
-      "answer": false,
-      "explain": "$\\sqrt2 + (-\\sqrt2) = 0$.",
-      "label": "Verständnis",
-      "id": "v2"
+      "reinschrift": {
+        "kriterien": [
+          "$r = \\tfrac km$ mit $k \\in \\Z$, $m \\in \\N$ ist angesetzt und $c := a^r b^r$ gesetzt.",
+          "$c \\ge 0$ ist festgehalten; für gerades $m$ löst auch $-c$ die Gleichung.",
+          "$c^m = a^k b^k = (ab)^k$ ist mit den Regeln für ganze Exponenten gerechnet.",
+          "Der Schluss $c = (ab)^r$ beruft sich auf die Eindeutigkeit in Satz 4.4."
+        ]
+      }
     },
     {
       "type": "numeric",
-      "label": "Klausur",
       "md": "Es gilt $\\sqrt{7 + 4\\sqrt3} = a + \\sqrt3$ mit ganzem $a$. Bestimme $a$.",
       "answer": 2,
       "tolerance": 0,
       "placeholder": "a",
-      "explain": "$(a + \\sqrt3)^2 = a^2 + 3 + 2a\\sqrt3 = 7 + 4\\sqrt3$ liefert $a = 2$.",
-      "id": "v3"
+      "explain": "$(a + \\sqrt3)^2 = a^2 + 3 + 2a\\sqrt3 = 7 + 4\\sqrt3$ liefert $a = 2$. Dass $\\sqrt{7 + 4\\sqrt3}$ dann wirklich $2 + \\sqrt3$ ist, sagt die Eindeutigkeit: $2 + \\sqrt3 \\ge 0$ hat das Quadrat $7 + 4\\sqrt3$, und nach Satz 4.4 gibt es nur eine solche Zahl $\\ge 0$.",
+      "id": "v3",
+      "teil": "typen"
     },
     {
-      "type": "truefalse",
-      "md": "Ist $x > 0$ irrational, so ist $\\sqrt x$ irrational.",
-      "answer": true,
-      "explain": "Kontraposition: Ist $\\sqrt x$ rational, so auch $x = (\\sqrt x)^2$.",
-      "label": "Extrem",
-      "id": "v4"
+      "id": "potenz",
+      "type": "numeric",
+      "teil": "typen",
+      "label": "Rationale Potenzen ausrechnen und vergleichen",
+      "md": "Berechne $32^{0{,}6}$.",
+      "answer": 8,
+      "tolerance": 0,
+      "placeholder": "Wert",
+      "hint": "Schreibe den Exponenten als Bruch und zieh zuerst die Wurzel.",
+      "explain": "$0{,}6 = \\tfrac35$, also $32^{0{,}6} = \\sqrt[5]{32^3}$. Wegen $(2^3)^5 = 2^{15} = 32^3$ und $2^3 \\ge 0$ ist das nach der Eindeutigkeit in Satz 4.4 gleich $(\\sqrt[5]{32})^3 = 2^3 = 8$."
+    },
+    {
+      "id": "vergleich",
+      "type": "choice",
+      "teil": "typen",
+      "md": "Welche Ungleichung stimmt?",
+      "options": [
+        {
+          "md": "$\\bigl(\\tfrac12\\bigr)^{2/3} > \\bigl(\\tfrac12\\bigr)^{3/4}$",
+          "correct": true,
+          "why": "Die Basis liegt zwischen $0$ und $1$: Der größere Exponent $\\tfrac34 > \\tfrac23$ gibt den kleineren Wert (Satz 4.6, Teil 3)."
+        },
+        {
+          "md": "$2^{2/3} > 2^{3/4}$",
+          "why": "Für die Basis $2 > 1$ gibt der größere Exponent den größeren Wert: $2^{2/3} < 2^{3/4}$."
+        },
+        {
+          "md": "$0{,}8^{1/3} > 0{,}9^{1/3}$",
+          "why": "Für $r = \\tfrac13 > 0$ bleibt die Reihenfolge der Basen erhalten (Teil 2): Aus $0{,}8 < 0{,}9$ folgt $0{,}8^{1/3} < 0{,}9^{1/3}$."
+        },
+        {
+          "md": "$3^{-1/2} > 2^{-1/2}$",
+          "why": "$3^{-1/2} = \\tfrac1{\\sqrt3} < \\tfrac1{\\sqrt2} = 2^{-1/2}$. Teil 2 gilt nur für positive Exponenten; bei negativen kehrt sich die Reihenfolge um."
+        }
+      ],
+      "explain": "Zwei Regeln aus Satz 4.6: Bei gleichem positivem Exponenten entscheidet die Basis (Teil 2). Bei gleicher Basis entscheidet der Exponent, und zwar gleichsinnig für $a > 1$, gegensinnig für $0 < a < 1$ (Teil 3)."
     },
     {
       "id": "neu1",
       "type": "gen",
       "gen": "ana-wurzel",
       "level": 1,
-      "label": "Einschachteln"
+      "label": "Wurzeln einschachteln",
+      "teil": "typen"
     },
     {
       "id": "neu2",
       "type": "gen",
       "gen": "ana-wurzel",
       "level": 2,
-      "label": "Annähern"
-    },
-    {
-      "id": "neu3",
-      "type": "gen",
-      "gen": "ana-wurzel",
-      "level": 3,
-      "label": "Rational?"
+      "label": "Annähern",
+      "teil": "typen"
     },
     {
       "id": "neu4",
       "type": "gen",
       "gen": "ana-wurzel",
-      "level": 4
+      "level": 4,
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-wurzel",
       "level": 4,
-      "id": "x41"
+      "id": "x41",
+      "teil": "typen"
     },
     {
       "id": "summary",
       "type": "summary",
       "md": "Das Wichtigste:",
       "points": [
-        "Wurzeln existieren in $\\R$ wegen des Vollständigkeitsaxioms: $\\sqrt c = \\sup\\set{x \\ge 0 : x^2 < c}$.",
-        "$\\sqrt2$ ist irrational; $\\sqrt m$ ist für natürliches $m$ ganz oder irrational.",
-        "$\\Q$ ist dicht in $\\R$: Zwischen zwei reellen Zahlen liegt immer ein Bruch.",
-        "Heron: $a_{n+1} = \\tfrac12(a_n + \\tfrac{c}{a_n})$ nähert $\\sqrt c$ sehr schnell durch Brüche an.",
-        "Irrationalität zeigt man meist durch Quadrieren und einen Widerspruch.",
-        "Summen und Produkte irrationaler Zahlen können rational sein.",
-        "$\\sqrt2 \\notin \\Q$: Aus $p^2 = 2q^2$ wären $p$ und $q$ gerade."
-      ]
+        "$\\Q$ besteht aus Brüchen $\\tfrac km$; zu jedem $r \\in \\Q$ gibt es einen kleinsten Nenner $m$ mit $mr \\in \\Z$.",
+        "$\\sqrt2 \\notin \\Q$: Aus einem kleinsten Nenner $m$ macht $p = (r - 1)m$ einen noch kleineren.",
+        "$\\sqrt[n]{a}$ ist das Supremum von $\\set{y \\ge 0 : y^n \\le a}$; die Fälle $x^n > a$ und $x^n < a$ widersprechen beide der Supremumseigenschaft.",
+        "Die Wurzel ist eindeutig, weil $y \\mapsto y^n$ auf $[0, \\infty)$ streng wächst.",
+        "Rationale Potenzen $a^{k/m} = \\sqrt[m]{a^k}$ gibt es für $a > 0$; ihre Rechengesetze folgen aus der Eindeutigkeit der Wurzel."
+      ],
+      "teil": "typen"
     }
-  ]
+  ],
+  "moved": {
+    "dicht-beweis": "ana1-dichtheit",
+    "irrational-welche": "ana1-dichtheit",
+    "irrational": "ana1-dichtheit",
+    "v1": "ana1-dichtheit",
+    "v2": "ana1-dichtheit",
+    "v4": "ana1-dichtheit",
+    "neu3": "ana1-dichtheit"
+  }
 }

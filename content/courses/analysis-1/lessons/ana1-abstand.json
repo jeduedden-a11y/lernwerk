@@ -1,0 +1,1337 @@
+{
+  "id": "ana1-abstand",
+  "title": "Abstand zu einer Menge",
+  "subtitle": "Wie nah kommt ein Punkt an eine Menge heran?",
+  "source": "Skript Jarohs, Kapitel 8 (Definition und Lemma 8.12, Satz 8.13; dazu Satz 6.12); Übungsblatt 6, Aufgabe 1 (i) und (ii) sowie Aufgabe 2",
+  "vault": [
+    {
+      "path": "02 Wiki/Mathematik/11 Analysis I/Supremum und Infimum.md",
+      "title": "Supremum und Infimum"
+    }
+  ],
+  "teile": {
+    "film": "Wie weit ist es bis zur Menge?",
+    "begriff": "Abstand zu einer Menge",
+    "satz": "Der Abstand ist 1-Lipschitz, Punkte lassen sich trennen",
+    "beweis": "Mit dem Infimum abschätzen",
+    "typen": "Abstände berechnen und nutzen",
+    "blatt": {
+      "titel": "Übungsblatt 6",
+      "md": "Aufgabe 1 (i) und (ii): Abstand zu Vereinigungen; Aufgabe 2: die r-Umgebung"
+    }
+  },
+  "steps": [
+    {
+      "id": "film",
+      "type": "anim",
+      "teil": "film",
+      "md": "Die Kurve zeigt für jeden Punkt $x$ seinen Abstand $\\operatorname{dist}(x, M)$ zur Menge $M = [0, 1] \\cup \\{4\\}$, die dick auf der Achse liegt. Die gestrichelte Linie liegt auf der Höhe $r$; grün sind alle $x$, deren Abstand kleiner als $r$ ist.",
+      "widget": "plot",
+      "params": {
+        "x": [
+          -2,
+          6
+        ],
+        "y": [
+          -0.4,
+          2.2
+        ],
+        "grid": false,
+        "height": 220,
+        "vars": [
+          {
+            "name": "r",
+            "min": 0,
+            "max": 2,
+            "value": 0.5,
+            "hidden": true
+          }
+        ],
+        "functions": [
+          {
+            "expr": "min(max(-x, 0, x - 1), abs(x - 4))",
+            "color": "teal"
+          }
+        ],
+        "lines": [
+          {
+            "from": [
+              0,
+              0
+            ],
+            "to": [
+              1,
+              0
+            ],
+            "color": "accent",
+            "width": 7
+          }
+        ],
+        "points": [
+          {
+            "x": 4,
+            "y": 0,
+            "color": "accent"
+          }
+        ],
+        "hlines": [
+          {
+            "y": "r",
+            "color": "orange"
+          }
+        ],
+        "vbands": [
+          {
+            "x": 0.5,
+            "d": "0.5 + r",
+            "color": "green"
+          },
+          {
+            "x": 4,
+            "d": "r",
+            "color": "green"
+          }
+        ],
+        "readout": "$r = {r|2}$"
+      },
+      "timeline": [
+        {
+          "caption": "Bei $r = 0{,}5$ besteht der grüne Bereich aus zwei getrennten Stücken: eines um das Intervall, eines um den Punkt $4$."
+        },
+        {
+          "caption": "Wächst $r$ auf $1{,}2$, wachsen beide Stücke mit: $(-r, 1 + r)$ und $(4 - r, 4 + r)$.",
+          "to": {
+            "r": 1.2
+          },
+          "dur": 1800
+        },
+        {
+          "caption": "Bei $r = 1{,}5$ stoßen die Streifen bei $2{,}5$ zusammen. Genau dieser Punkt fehlt aber: Sein Abstand zu $M$ ist $1{,}5$, also nicht kleiner als $r$.",
+          "to": {
+            "r": 1.5
+          },
+          "dur": 1400,
+          "hold": 7000
+        },
+        {
+          "caption": "Bei $r = 1{,}8$ ist die Lücke zu. Die Punkte mit Abstand unter $r$ bilden das eine Intervall $(-r, 4 + r)$.",
+          "to": {
+            "r": 1.8
+          },
+          "dur": 1400
+        }
+      ]
+    },
+    {
+      "id": "intuition",
+      "type": "text",
+      "teil": "begriff",
+      "md": "Wie weit ist ein Punkt $x$ von einer Menge $M$ entfernt? Naheliegend wäre der Abstand zum nächstgelegenen Punkt von $M$. Den gibt es aber nicht immer: Von $x = 2$ aus kommt man an $(0, 1)$ bis auf jeden Abstand größer als $1$ heran, doch kein Punkt von $(0, 1)$ hat den Abstand $1$. Deshalb nimmt man das **Infimum** aller Abstände statt eines Minimums: die größte Zahl, die unter allen Abständen $d(x, y)$ mit $y \\in M$ liegt."
+    },
+    {
+      "id": "definition",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Abstand zu einer Menge (Definition und Lemma 8.12)\n> Sei $(X, d)$ ein metrischer Raum und $M \\subset X$ nichtleer. Für $x \\in X$ heißt\n> $$\\operatorname{dist}(x, M) = \\inf_{y \\in M} d(x, y)$$\n> der **Abstand** von $x$ zu $M$. Das Infimum existiert: Die Menge der Abstände $d(x, y)$, $y \\in M$, ist nichtleer und hat die untere Schranke $0$.\n\n> [!beispiel] Beispiel\n> $\\operatorname{dist}(3, [0, 1]) = 2$: Für $y \\in [0, 1]$ ist $|3 - y| = 3 - y \\ge 2$, und $y = 1$ erreicht den Wert $2$.\n\n> [!beispiel] Nichtbeispiel\n> $\\operatorname{dist}(0, (0, 1)) = 0$, aber kein Punkt von $(0, 1)$ hat den Abstand $0$ zu $0$. Das Infimum ist hier kein Minimum, und Abstand $0$ heißt nicht, dass der Punkt in $M$ liegt.\n\n> [!definition] $r$-Umgebung einer Menge\n> Für $r > 0$ ist $B_r(M) = \\{x \\in X : \\operatorname{dist}(x, M) < r\\}$ die **$r$-Umgebung** von $M$. Für $M = \\{z\\}$ ist das die Kugel $B_r(z)$."
+    },
+    {
+      "id": "angenommen",
+      "type": "truefalse",
+      "teil": "begriff",
+      "label": "Verständnis",
+      "md": "Zu jeder nichtleeren Menge $M \\subset \\R$ und jedem $x \\in \\R$ gibt es ein $y \\in M$ mit $|x - y| = \\operatorname{dist}(x, M)$.",
+      "answer": false,
+      "explain": "Gegenbeispiel: $M = (0, 1)$ und $x = 2$. Es ist $\\operatorname{dist}(2, M) = 1$, aber $|2 - y| = 2 - y > 1$ für jedes $y \\in (0, 1)$. Das Infimum wird nicht angenommen; einen nächsten Punkt gäbe es erst, wenn $1$ zu $M$ gehörte."
+    },
+    {
+      "id": "notiz",
+      "type": "note",
+      "teil": "begriff",
+      "title": "Supremum und Infimum",
+      "path": "02 Wiki/Mathematik/11 Analysis I/Supremum und Infimum.md",
+      "review": false,
+      "sections": [
+        {
+          "blocks": [
+            {
+              "md": "> [!info] Analysis I (Jarohs), Def. 2.8 bis Satz 2.16\n> Teil der Sammlung **Analysis I (Jarohs) MOC**."
+            }
+          ]
+        },
+        {
+          "title": "Definition",
+          "blocks": [
+            {
+              "md": "Sei $M \\subseteq \\mathbb{R}$ nicht leer.\n- $s$ heißt **obere Schranke** von $M$, wenn $x \\le s$ für alle $x \\in M$.\n- $s$ heißt **Supremum** $\\sup M$, wenn $s$ obere Schranke ist und keine kleinere obere Schranke existiert. Gleichwertig: Für jedes $\\varepsilon > 0$ gibt es ein $x \\in M$ mit $x > s - \\varepsilon$.\n- Liegt $\\sup M$ selbst in $M$, heißt es **Maximum**.\n\nUntere Schranke, **Infimum** und Minimum sind entsprechend erklärt; es gilt $\\inf M = -\\sup(-M)$."
+            }
+          ]
+        },
+        {
+          "title": "Beispiele",
+          "blocks": [
+            {
+              "md": "| Menge | Supremum | Maximum |\n|---|---|---|\n| $[0, 1]$ | $1$ | $1$ |\n| $(0, 1)$ | $1$ | keins |\n| $\\{1 - \\tfrac1n : n \\in \\mathbb{N}\\}$ | $1$ | keins |\n| $\\{x \\in \\mathbb{Q} : x^2 < 2\\}$ | $\\sqrt2$, in $\\mathbb{Q}$ keins | keins |"
+            }
+          ]
+        },
+        {
+          "title": "Ein Supremum nachweisen",
+          "blocks": [
+            {
+              "md": "Man zeigt zwei Dinge: (1) $s$ ist obere Schranke; (2) zu jedem $\\varepsilon > 0$ gibt es ein $x \\in M$ mit $x > s - \\varepsilon$. Für $M = \\{1 - \\tfrac1n\\}$ und $s = 1$: (1) ist klar; zu (2) wählt man nach dem **archimedischen Prinzip** ein $n > \\tfrac1\\varepsilon$, dann ist $1 - \\tfrac1n > 1 - \\varepsilon$."
+            }
+          ]
+        },
+        {
+          "title": "Rechenregeln",
+          "blocks": [
+            {
+              "md": "$\\sup(M + N) = \\sup M + \\sup N$ und $\\sup(cM) = c \\sup M$ für $c > 0$, wobei $M + N = \\{x + y : x \\in M,\\ y \\in N\\}$."
+            }
+          ]
+        },
+        {
+          "title": "Häufige Fehler",
+          "blocks": [
+            {
+              "md": "- Supremum und Maximum gleichsetzen.\n- Annehmen, jede beschränkte Menge habe ein größtes Element.\n\nDass jede nichtleere, nach oben beschränkte Menge reeller Zahlen überhaupt ein Supremum hat, ist das **Vollständigkeitsaxiom**."
+            }
+          ]
+        }
+      ],
+      "check": {
+        "type": "truefalse",
+        "md": "Ist $s = \\inf M$ und $\\varepsilon > 0$, so gibt es ein $m \\in M$ mit $m < s + \\varepsilon$.",
+        "answer": true,
+        "explain": "Sonst wäre $m \\ge s + \\varepsilon$ für alle $m \\in M$, also $s + \\varepsilon$ eine untere Schranke, die größer als $s$ ist. Das widerspricht »größte untere Schranke«. Genau dieses Werkzeug braucht jeder Beweis dieser Lektion."
+      }
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Definition und Lemma 8.12 (der Abstand ist 1-Lipschitz)\n> Sei $M \\subset X$ nichtleer. Für alle $x, y \\in X$ gilt\n> $$|\\operatorname{dist}(x, M) - \\operatorname{dist}(y, M)| \\le d(x, y).$$\n> Der Abstand zu $M$ ändert sich höchstens so stark wie der Punkt selbst. Für $M = \\{z\\}$ ergibt sich die **untere Dreiecksungleichung** $|d(x, z) - d(y, z)| \\le d(x, y)$.\n>\n> Voraussetzung $M \\ne \\emptyset$: Für $M = \\emptyset$ ist $\\operatorname{dist}(x, M)$ nicht erklärt, denn in $\\R$ ist jede Zahl untere Schranke der leeren Menge, eine größte gibt es nicht.\n\n> [!satz] Satz 8.13 (Trennung durch Kugeln; für $\\C$ Satz 6.12)\n> Sind $x \\ne y$ Punkte von $(X, d)$, so sind die Kugeln $B_\\varepsilon(x)$ und $B_\\varepsilon(y)$ mit $\\varepsilon = \\tfrac12 d(x, y)$ disjunkt.\n>\n> Voraussetzung $x \\ne y$: Für $x = y$ wäre der Radius $0$, und eine Kugel vom Radius $0$ gibt es nicht. Zwei Kugeln um denselben Punkt enthalten ihn beide und sind nie disjunkt."
+    },
+    {
+      "id": "ana1-s-dist-lipschitz",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-dist-lipschitz",
+      "titel": "Abstand ist 1-Lipschitz",
+      "md": "Zeige Lemma 8.12: Der Abstand zu einer nichtleeren Menge $M$ ändert sich höchstens um $d(x, y)$, wenn man von $x$ zu $y$ geht. Folgere daraus die untere Dreiecksungleichung.",
+      "haben": [
+        "$(X, d)$ metrischer Raum, $\\emptyset \\ne M \\subset X$",
+        "$x, y \\in X$"
+      ],
+      "wollen": {
+        "md": "$|\\operatorname{dist}(x, M) - \\operatorname{dist}(y, M)| \\le d(x, y)$, und daraus $|d(x, z) - d(y, z)| \\le d(x, y)$ für alle $z \\in X$",
+        "entpackt": "$\\big|\\inf_{m \\in M} d(x, m) - \\inf_{m \\in M} d(y, m)\\big| \\le d(x, y)$"
+      },
+      "zuege": [
+        {
+          "frage": "Welche Ungleichung nimmst du dir zuerst vor?",
+          "wahl": [
+            {
+              "md": "Die Hälfte ohne Betrag: $\\operatorname{dist}(x, M) - \\operatorname{dist}(y, M) \\le d(x, y)$",
+              "richtig": true
+            },
+            {
+              "md": "Die Abschätzung $\\operatorname{dist}(x, M) \\le d(x, y)$, ohne den zweiten Abstand",
+              "warum": "Sie ist im Allgemeinen falsch: Für $M = \\{0\\} \\subset \\R$ und $x = y = 5$ ist $\\operatorname{dist}(x, M) = 5 > 0 = d(x, y)$. Der Abstand von $y$ zu $M$ gehört dazu."
+            },
+            {
+              "md": "Zu $x$ und zu $y$ je einen nächsten Punkt von $M$ wählen und mit ihnen rechnen",
+              "warum": "Einen nächsten Punkt muss es nicht geben: Für $M = (0, 1)$ und $x = 2$ hat kein $m \\in M$ den Abstand $\\operatorname{dist}(2, M) = 1$."
+            }
+          ],
+          "zeile": "Wir zeigen zuerst $\\operatorname{dist}(x, M) - \\operatorname{dist}(y, M) \\le d(x, y)$ für beliebige $x, y \\in X$.",
+          "grund": "$|a| \\le c$ heißt $a \\le c$ und $-a \\le c$. Die Hälfte ohne Betrag lässt sich direkt mit dem Infimum angehen.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Was weißt du über $\\operatorname{dist}(x, M)$ im Vergleich zu einem einzelnen Abstand $d(x, m)$, $m \\in M$?",
+          "wahl": [
+            {
+              "md": "$\\operatorname{dist}(x, M) \\le d(x, m)$ für jedes $m \\in M$",
+              "richtig": true
+            },
+            {
+              "md": "$\\operatorname{dist}(x, M) \\ge d(x, m)$ für jedes $m \\in M$",
+              "warum": "Das Infimum ist eine untere Schranke der Abstände, keine obere: Für $M = [0, 1]$ und $x = 3$ ist $\\operatorname{dist}(3, M) = 2 < 3 = d(3, 0)$."
+            },
+            {
+              "md": "$\\operatorname{dist}(x, M) = d(x, m)$ für ein $m \\in M$",
+              "warum": "Das Infimum muss nicht angenommen werden: $\\operatorname{dist}(2, (0, 1)) = 1$, aber $|2 - m| > 1$ für alle $m \\in (0, 1)$."
+            }
+          ],
+          "zeile": "Für jedes $m \\in M$ gilt $\\operatorname{dist}(x, M) \\le d(x, m)$.",
+          "grund": "Das Infimum ist eine untere Schranke der Menge $\\{d(x, m) : m \\in M\\}$.",
+          "stuetzt": [
+            "def-dist",
+            "def-supremum"
+          ]
+        },
+        {
+          "frage": "Wie bringst du $y$ in die Abschätzung von $d(x, m)$?",
+          "wahl": [
+            {
+              "md": "Dreiecksungleichung über $y$: $d(x, m) \\le d(x, y) + d(y, m)$",
+              "richtig": true
+            },
+            {
+              "md": "Dreiecksungleichung über $m$: $d(x, y) \\le d(x, m) + d(m, y)$",
+              "warum": "Das ist eine obere Schranke für $d(x, y)$. Gebraucht wird eine obere Schranke für $d(x, m)$, in der $d(y, m)$ vorkommt; umgestellt liefert diese Ungleichung nur $d(x, y) - d(y, m) \\le d(x, m)$, die falsche Richtung."
+            },
+            {
+              "md": "Gleichheit über $y$: $d(x, m) = d(x, y) + d(y, m)$",
+              "warum": "Die Dreiecksungleichung gibt nur $\\le$; Gleichheit gilt nur in Sonderfällen. In $\\R$ mit $x = 0$, $y = 2$, $m = 1$ ist $1 \\ne 2 + 1$."
+            }
+          ],
+          "zeile": "Für jedes $m \\in M$ gilt $\\operatorname{dist}(x, M) \\le d(x, m) \\le d(x, y) + d(y, m)$.",
+          "grund": "Dreiecksungleichung mit dem Zwischenpunkt $y$.",
+          "stuetzt": [
+            "def-metrik"
+          ]
+        },
+        {
+          "frage": "Es gilt $\\operatorname{dist}(x, M) - d(x, y) \\le d(y, m)$ für alle $m \\in M$. Was folgt daraus?",
+          "wahl": [
+            {
+              "md": "$\\operatorname{dist}(x, M) - d(x, y)$ ist untere Schranke aller $d(y, m)$, also $\\le \\operatorname{dist}(y, M)$",
+              "richtig": true
+            },
+            {
+              "md": "$\\operatorname{dist}(x, M) - d(x, y)$ ist untere Schranke aller $d(y, m)$, also $\\ge \\operatorname{dist}(y, M)$",
+              "warum": "Das Infimum ist die **größte** untere Schranke. Jede andere untere Schranke liegt darunter, nicht darüber."
+            },
+            {
+              "md": "Nichts über $\\operatorname{dist}(y, M)$; die Ungleichung gilt nur für einzelne Punkte $m$",
+              "warum": "Eine Ungleichung für **alle** $m$ macht die linke Seite zur unteren Schranke der ganzen Menge $\\{d(y, m) : m \\in M\\}$, und daraus folgt eine Aussage über deren Infimum."
+            }
+          ],
+          "zeile": "Also ist $\\operatorname{dist}(x, M) - d(x, y)$ eine untere Schranke von $\\{d(y, m) : m \\in M\\}$ und damit höchstens deren Infimum: $\\operatorname{dist}(x, M) - \\operatorname{dist}(y, M) \\le d(x, y)$.",
+          "grund": "Umstellen der Kette aus dem vorigen Zug; das Infimum ist die größte untere Schranke.",
+          "stuetzt": [
+            "def-supremum",
+            "def-dist"
+          ]
+        },
+        {
+          "frage": "Wie kommst du von dieser Ungleichung zum Betrag?",
+          "wahl": [
+            {
+              "md": "$x$ und $y$ vertauschen und $d(y, x) = d(x, y)$ benutzen",
+              "richtig": true
+            },
+            {
+              "md": "Die gezeigte Ungleichung mit $-1$ multiplizieren",
+              "warum": "Aus $a \\le c$ wird $-a \\ge -c$, nicht $-a \\le c$. Für $a = -5$, $c = 1$ gilt $a \\le c$, aber $-a = 5 > 1$."
+            },
+            {
+              "md": "Nichts mehr tun; eine Richtung genügt, weil $d(x, y) \\ge 0$ ist",
+              "warum": "$d(x, y) \\ge 0$ sagt nichts über $\\operatorname{dist}(y, M) - \\operatorname{dist}(x, M)$. Ist $x \\in M$ und $y$ weit weg, so ist diese Differenz groß und positiv; sie muss eigens beschränkt werden."
+            }
+          ],
+          "zeile": "Mit vertauschten Rollen gilt ebenso $\\operatorname{dist}(y, M) - \\operatorname{dist}(x, M) \\le d(y, x) = d(x, y)$. Beide Ungleichungen zusammen ergeben $|\\operatorname{dist}(x, M) - \\operatorname{dist}(y, M)| \\le d(x, y)$.",
+          "grund": "Die Rechnung der Züge 2 bis 4 gilt für beliebige $x, y$; die Metrik ist symmetrisch.",
+          "stuetzt": [
+            "def-metrik"
+          ]
+        },
+        {
+          "frage": "Welche Wahl von $M$ liefert die untere Dreiecksungleichung?",
+          "wahl": [
+            {
+              "md": "$M = \\{z\\}$ mit einem Punkt $z \\in X$",
+              "richtig": true
+            },
+            {
+              "md": "$M = \\{x, y\\}$, die beiden Punkte selbst",
+              "warum": "Dann ist $\\operatorname{dist}(x, M) = 0 = \\operatorname{dist}(y, M)$, und es bleibt nur $0 \\le d(x, y)$ stehen."
+            },
+            {
+              "md": "$M = X$, der ganze Raum",
+              "warum": "Dann ist jeder Abstand $\\operatorname{dist}(\\cdot, X) = 0$; die Ungleichung wird zu $0 \\le d(x, y)$ und sagt nichts."
+            }
+          ],
+          "zeile": "Für $z \\in X$ und $M = \\{z\\}$ ist $\\operatorname{dist}(x, M) = d(x, z)$, also $|d(x, z) - d(y, z)| \\le d(x, y)$ für alle $x, y, z \\in X$.",
+          "grund": "Das Infimum einer einpunktigen Menge ist ihr einziges Element.",
+          "stuetzt": [
+            "def-dist"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Aus der Definition: $\\operatorname{dist}(x, M) \\le d(x, m)$ für jedes $m \\in M$, ohne einen nächsten Punkt vorauszusetzen.",
+          "Dreiecksungleichung mit dem Zwischenpunkt $y$: $d(x, m) \\le d(x, y) + d(y, m)$.",
+          "Entscheidende Abschätzung: $\\operatorname{dist}(x, M) - d(x, y)$ ist untere Schranke aller $d(y, m)$, also $\\le \\operatorname{dist}(y, M)$.",
+          "Beide Richtungen gezeigt, die zweite durch Vertauschen von $x$ und $y$ mit der Symmetrie von $d$.",
+          "Sonderfall $M = \\{z\\}$ mit $\\operatorname{dist}(x, \\{z\\}) = d(x, z)$ für die untere Dreiecksungleichung."
+        ]
+      }
+    },
+    {
+      "id": "ana1-s-trennung",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-trennung",
+      "titel": "Kugeln trennen Punkte",
+      "md": "Zeige Satz 8.13: Um zwei verschiedene Punkte eines metrischen Raums gibt es Kugeln mit gleichem Radius, die sich nicht schneiden.",
+      "haben": [
+        "$(X, d)$ metrischer Raum",
+        "$x, y \\in X$ mit $x \\ne y$"
+      ],
+      "wollen": {
+        "md": "Es gibt $\\varepsilon > 0$ mit $B_\\varepsilon(x) \\cap B_\\varepsilon(y) = \\emptyset$",
+        "entpackt": "$\\exists \\varepsilon > 0\\ \\forall z \\in X:\\ d(z, x) < \\varepsilon \\Rightarrow d(z, y) \\ge \\varepsilon$"
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "x": [
+            -1.4,
+            2.4
+          ],
+          "y": [
+            -0.5,
+            0.5
+          ],
+          "grid": false,
+          "height": 150,
+          "vars": [
+            {
+              "name": "eps",
+              "min": 0,
+              "max": 1.2,
+              "value": 1,
+              "hidden": true
+            }
+          ],
+          "vbands": [
+            {
+              "x": 0,
+              "d": "eps",
+              "color": "green"
+            },
+            {
+              "x": 1,
+              "d": "eps",
+              "color": "orange"
+            }
+          ],
+          "points": [
+            {
+              "x": 0,
+              "y": 0,
+              "color": "green",
+              "label": "x"
+            },
+            {
+              "x": 1,
+              "y": 0,
+              "color": "orange",
+              "label": "y"
+            }
+          ],
+          "readout": "$\\varepsilon = {eps|2}$"
+        },
+        "caption": "In $\\R$ mit $x = 0$ und $y = 1$: Mit dem Radius $d(x, y) = 1$ überlappen die beiden Kugeln."
+      },
+      "zuege": [
+        {
+          "frage": "Welchen Radius wählst du?",
+          "wahl": [
+            {
+              "md": "$\\varepsilon = \\tfrac12 d(x, y)$",
+              "richtig": true
+            },
+            {
+              "md": "$\\varepsilon = d(x, y)$",
+              "warum": "Zu groß: In $\\R$ mit $x = 0$, $y = 1$ überlappen $(-1, 1)$ und $(0, 2)$, etwa im Punkt $\\tfrac12$."
+            },
+            {
+              "md": "Irgendein $\\varepsilon$ mit $0 < \\varepsilon < d(x, y)$",
+              "warum": "Nicht jedes reicht: Für $x = 0$, $y = 1$ und $\\varepsilon = 0{,}9$ liegt $\\tfrac12$ in beiden Kugeln. In $\\R$ ist $\\varepsilon \\le \\tfrac12 d(x, y)$ nötig; in jedem metrischen Raum sicher funktioniert diese Wahl."
+            }
+          ],
+          "zeile": "Setze $\\varepsilon := \\tfrac12 d(x, y)$.",
+          "grund": "Zwei Kugeln vom Radius $\\varepsilon$ passen nebeneinander, wenn $2\\varepsilon \\le d(x, y)$ ist.",
+          "szene": {
+            "to": {
+              "eps": 0.5
+            },
+            "dur": 1200,
+            "caption": "Mit $\\varepsilon = \\tfrac12$ berühren sich die Streifen nur in $\\tfrac12$, und dieser Punkt liegt in keiner der offenen Kugeln."
+          },
+          "stuetzt": [
+            "def-kugel"
+          ]
+        },
+        {
+          "frage": "Warum ist dieser Radius positiv?",
+          "wahl": [
+            {
+              "md": "Aus $x \\ne y$ folgt $d(x, y) > 0$, also $\\varepsilon > 0$",
+              "richtig": true
+            },
+            {
+              "md": "Jeder Abstand ist positiv, also auch $\\varepsilon$",
+              "warum": "Es gilt nur $d(x, y) \\ge 0$; die Metrik ist definit, $d(x, x) = 0$. Positiv ist der Abstand erst für $x \\ne y$, und ohne diese Voraussetzung wäre $\\varepsilon = 0$."
+            },
+            {
+              "md": "Kugeln vom Radius $0$ sind erlaubt, $\\varepsilon \\ge 0$ genügt",
+              "warum": "$B_0(x) = \\{z : d(z, x) < 0\\}$ ist leer, und die Aussage verlangt ausdrücklich $\\varepsilon > 0$."
+            }
+          ],
+          "zeile": "Wegen $x \\ne y$ ist $d(x, y) > 0$, also $\\varepsilon > 0$.",
+          "grund": "Positive Definitheit der Metrik: $d(x, y) = 0$ genau dann, wenn $x = y$.",
+          "stuetzt": [
+            "def-metrik"
+          ]
+        },
+        {
+          "frage": "Sei $z \\in B_\\varepsilon(x)$. Welche Ungleichung schätzt $d(z, y)$ nach unten ab?",
+          "wahl": [
+            {
+              "md": "Die untere Dreiecksungleichung: $d(z, y) \\ge d(x, y) - d(x, z)$",
+              "richtig": true
+            },
+            {
+              "md": "Die Dreiecksungleichung: $d(z, y) \\le d(z, x) + d(x, y)$",
+              "warum": "Das ist eine obere Schranke für $d(z, y)$. Für $z \\notin B_\\varepsilon(y)$ braucht man $d(z, y) \\ge \\varepsilon$, also eine untere."
+            },
+            {
+              "md": "$d(z, y) \\ge d(x, y)$, da $z$ nahe bei $x$ liegt",
+              "warum": "Das gilt nicht: Mit $x = 0$, $y = 1$, $z = 0{,}2$ ist $d(z, y) = 0{,}8 < 1$. Nähe zu $x$ kann $z$ auch näher an $y$ bringen."
+            }
+          ],
+          "zeile": "Für $z \\in B_\\varepsilon(x)$ gilt $d(z, y) \\ge d(x, y) - d(x, z)$.",
+          "grund": "Lemma 8.12 mit $M = \\{y\\}$: $|d(x, y) - d(z, y)| \\le d(x, z)$.",
+          "stuetzt": [
+            "s-dist-lipschitz"
+          ]
+        },
+        {
+          "frage": "Was ergibt die Abschätzung zusammen mit $d(x, z) < \\varepsilon$?",
+          "wahl": [
+            {
+              "md": "$d(z, y) > 2\\varepsilon - \\varepsilon = \\varepsilon$, also $z \\notin B_\\varepsilon(y)$",
+              "richtig": true
+            },
+            {
+              "md": "$d(z, y) > \\varepsilon - \\varepsilon = 0$, also $z \\notin B_\\varepsilon(y)$",
+              "warum": "Hier steht $\\varepsilon$ statt $d(x, y)$; es ist aber $d(x, y) = 2\\varepsilon$. Und $d(z, y) > 0$ heißt nur $z \\ne y$, nicht $z \\notin B_\\varepsilon(y)$."
+            },
+            {
+              "md": "$d(z, y) < 2\\varepsilon + \\varepsilon$, also $z \\in B_{3\\varepsilon}(y)$",
+              "warum": "Das stimmt, ist aber eine obere Schranke. Sie sagt nichts darüber, ob $z$ in $B_\\varepsilon(y)$ liegt."
+            }
+          ],
+          "zeile": "Mit $d(x, z) < \\varepsilon$ folgt $d(z, y) \\ge d(x, y) - d(x, z) > 2\\varepsilon - \\varepsilon = \\varepsilon$, also $z \\notin B_\\varepsilon(y)$. Da $z \\in B_\\varepsilon(x)$ beliebig war, ist $B_\\varepsilon(x) \\cap B_\\varepsilon(y) = \\emptyset$.",
+          "grund": "Nach Wahl von $\\varepsilon$ ist $d(x, y) = 2\\varepsilon$; $B_\\varepsilon(y)$ enthält nur Punkte mit Abstand kleiner als $\\varepsilon$ zu $y$.",
+          "stuetzt": [
+            "def-kugel"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$\\varepsilon = \\tfrac12 d(x, y)$ gewählt und $\\varepsilon > 0$ mit $x \\ne y$ und der Definitheit begründet.",
+          "Für ein beliebiges $z \\in B_\\varepsilon(x)$ die untere Dreiecksungleichung $d(z, y) \\ge d(x, y) - d(x, z)$ benutzt.",
+          "Entscheidende Abschätzung $d(z, y) > 2\\varepsilon - \\varepsilon = \\varepsilon$, also $z \\notin B_\\varepsilon(y)$.",
+          "Schluss auf $B_\\varepsilon(x) \\cap B_\\varepsilon(y) = \\emptyset$, weil $z$ beliebig war."
+        ]
+      }
+    },
+    {
+      "id": "rechnen",
+      "type": "cloze",
+      "teil": "typen",
+      "label": "Abstand berechnen",
+      "md": "Sei $M = [1, 2] \\cup \\{5\\} \\subset \\R$. Bestimme die Abstände.\n\n$\\operatorname{dist}(0, M) =$ {{0}} $\\qquad \\operatorname{dist}(3{,}5;\\ M) =$ {{1}} $\\qquad \\operatorname{dist}(4{,}5;\\ M) =$ {{2}}",
+      "blanks": [
+        {
+          "accept": [
+            1
+          ],
+          "numeric": true
+        },
+        {
+          "accept": [
+            1.5
+          ],
+          "numeric": true
+        },
+        {
+          "accept": [
+            0.5
+          ],
+          "numeric": true
+        }
+      ],
+      "hint": "Bestimme den Abstand zu $[1, 2]$ und den zu $\\{5\\}$ getrennt und nimm den kleineren.",
+      "explain": "Abstand zu jedem Teil, dann das Minimum. Zu $[1, 2]$ ist der Abstand $1 - x$ links des Intervalls, $0$ darin und $x - 2$ rechts davon; zu $\\{5\\}$ ist er $|x - 5|$. Also $\\operatorname{dist}(0, M) = \\min(1, 5) = 1$, $\\operatorname{dist}(3{,}5;\\ M) = \\min(1{,}5;\\ 1{,}5) = 1{,}5$ und $\\operatorname{dist}(4{,}5;\\ M) = \\min(2{,}5;\\ 0{,}5) = 0{,}5$."
+    },
+    {
+      "id": "schranke",
+      "type": "choice",
+      "teil": "typen",
+      "label": "Gleichung mit Infimum zeigen",
+      "md": "Seien $\\emptyset \\ne B \\subset A \\subset X$ und $x \\in X$. Warum gilt $\\operatorname{dist}(x, A) \\le \\operatorname{dist}(x, B)$?",
+      "options": [
+        {
+          "md": "Über $A$ wird das Infimum einer größeren Menge von Abständen gebildet, und das ist höchstens so groß.",
+          "correct": true
+        },
+        {
+          "md": "Infima wachsen, wenn die Menge wächst.",
+          "why": "Umgekehrt: $\\inf\\{1, 2\\} = 1$, aber $\\inf\\{0, 1, 2\\} = 0$. Mehr Elemente können das Infimum nur senken."
+        },
+        {
+          "md": "Jedes Element von $A$ liegt in $B$.",
+          "why": "Vorausgesetzt ist $B \\subset A$, nicht umgekehrt."
+        },
+        {
+          "md": "Das gilt nur, wenn $A$ und $B$ abgeschlossen sind.",
+          "why": "Abgeschlossenheit wird nicht gebraucht: Die Abstände zu Punkten von $B$ sind ein Teil der Abstände zu Punkten von $A$, und das reicht."
+        }
+      ],
+      "explain": "$\\operatorname{dist}(x, A)$ ist untere Schranke aller $d(x, a)$ mit $a \\in A$, also insbesondere aller $d(x, b)$ mit $b \\in B$. Als größte untere Schranke dieser Abstände ist $\\operatorname{dist}(x, B)$ mindestens so groß. Das ist die erste Hälfte von Blatt 6, Aufgabe 1 (i)."
+    },
+    {
+      "id": "puffer",
+      "type": "choice",
+      "teil": "typen",
+      "label": "Offenheit über den Abstand",
+      "md": "Sei $\\emptyset \\ne M \\subset X$ und $r > 0$. Warum ist $\\{x \\in X : \\operatorname{dist}(x, M) \\le r\\}$ abgeschlossen?",
+      "options": [
+        {
+          "md": "Das Komplement $\\{x : \\operatorname{dist}(x, M) > r\\}$ ist offen: Um $x$ passt die Kugel vom Radius $\\operatorname{dist}(x, M) - r$ (Lemma 8.12).",
+          "correct": true
+        },
+        {
+          "md": "Weil $M$ abgeschlossen ist.",
+          "why": "$M$ ist beliebig. Für $M = (0, 1)$ ist $\\{\\operatorname{dist}(\\cdot, M) \\le r\\} = [-r, 1 + r]$ trotzdem abgeschlossen."
+        },
+        {
+          "md": "Weil das Komplement die $r$-Umgebung $B_r(M)$ ist, und die ist offen.",
+          "why": "Das Komplement von $\\{\\operatorname{dist}(\\cdot, M) \\le r\\}$ ist $\\{\\operatorname{dist}(\\cdot, M) > r\\}$, nicht $\\{\\operatorname{dist}(\\cdot, M) < r\\}$. $B_r(M)$ ist das Komplement von $\\{\\operatorname{dist}(\\cdot, M) \\ge r\\}$."
+        },
+        {
+          "md": "Weil $\\operatorname{dist}$ keine negativen Werte annimmt.",
+          "why": "Damit hat Abgeschlossenheit nichts zu tun: Auch $B_r(M)$ besteht aus Punkten mit nichtnegativem Abstand und ist für $M = (0, 1) \\subset \\R$ das Intervall $(-r, 1 + r)$, nicht abgeschlossen."
+        }
+      ],
+      "explain": "Sei $\\operatorname{dist}(x, M) > r$ und $\\varepsilon = \\operatorname{dist}(x, M) - r > 0$. Für $y \\in B_\\varepsilon(x)$ gibt Lemma 8.12 $\\operatorname{dist}(y, M) \\ge \\operatorname{dist}(x, M) - d(x, y) > \\operatorname{dist}(x, M) - \\varepsilon = r$. Also liegt $B_\\varepsilon(x)$ im Komplement, das Komplement ist offen und die Menge abgeschlossen. Dasselbe Puffer-Argument, nach oben statt nach unten, beweist Blatt 6, Aufgabe 2 (i)."
+    },
+    {
+      "id": "ana1-b06-1a",
+      "type": "gang",
+      "teil": "blatt",
+      "knoten": "b6-1a",
+      "label": "Blatt 6 · Aufgabe 1",
+      "titel": "Abstand zu zwei Mengen",
+      "md": "In einem metrischen Raum $(X, d)$ seien $x \\in X$ und $M, N \\subset X$ nichtleer. Zeige: Der Abstand von $x$ zur Vereinigung $M \\cup N$ ist der kleinere der beiden Abstände zu $M$ und zu $N$.",
+      "haben": [
+        "$x \\in X$",
+        "$M, N \\subset X$ nichtleer"
+      ],
+      "wollen": {
+        "md": "$\\operatorname{dist}(x, M \\cup N) = \\min\\{\\operatorname{dist}(x, M), \\operatorname{dist}(x, N)\\}$",
+        "entpackt": "$\\inf_{y \\in M \\cup N} d(x, y) = \\min\\big\\{\\inf_{y \\in M} d(x, y),\\ \\inf_{y \\in N} d(x, y)\\big\\}$"
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "x": [
+            -2,
+            6
+          ],
+          "y": [
+            -0.4,
+            2.4
+          ],
+          "grid": false,
+          "height": 200,
+          "functions": [
+            {
+              "expr": "max(-x, 0, x - 1)",
+              "color": "gray",
+              "dashed": true,
+              "width": 1.8
+            },
+            {
+              "expr": "abs(x - 4)",
+              "color": "orange",
+              "dashed": true,
+              "width": 1.8
+            },
+            {
+              "expr": "min(f(x), f2(x))",
+              "color": "accent"
+            }
+          ],
+          "lines": [
+            {
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                1,
+                0
+              ],
+              "color": "accent",
+              "width": 7
+            }
+          ],
+          "points": [
+            {
+              "x": 4,
+              "y": 0,
+              "color": "accent"
+            }
+          ]
+        },
+        "caption": "Gestrichelt: der Abstand zu $M = [0, 1]$ und der zu $N = \\{4\\}$. Durchgezogen: der Abstand zu $M \\cup N$, an jeder Stelle der kleinere der beiden."
+      },
+      "zuege": [
+        {
+          "frage": "Wie zeigst du eine Gleichung, in der auf einer Seite ein Infimum steht?",
+          "wahl": [
+            {
+              "md": "Zwei Ungleichungen getrennt: erst $\\le$, dann $\\ge$",
+              "richtig": true
+            },
+            {
+              "md": "Einen nächsten Punkt von $M \\cup N$ bestimmen und seinen Abstand ausrechnen",
+              "warum": "Einen nächsten Punkt gibt es nicht immer: Für $M = (0, 1)$, $N = (2, 3)$ und $x = 1{,}5$ wird keiner der Abstände angenommen."
+            },
+            {
+              "md": "Nur $\\operatorname{dist}(x, M \\cup N) \\le \\operatorname{dist}(x, M)$ zeigen; das genügt",
+              "warum": "Das ist eine Richtung und nur gegen einen der beiden Werte. Für das Minimum braucht man $\\le$ gegen beide Abstände und dazu $\\ge$."
+            }
+          ],
+          "zeile": "Setze $\\mu := \\min\\{\\operatorname{dist}(x, M), \\operatorname{dist}(x, N)\\}$. Wir zeigen $\\operatorname{dist}(x, M \\cup N) \\le \\mu$ und $\\operatorname{dist}(x, M \\cup N) \\ge \\mu$.",
+          "grund": "Aus $a \\le b$ und $a \\ge b$ folgt $a = b$; für jede Richtung gibt es ein eigenes Werkzeug des Infimums.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Wie vergleichst du $\\operatorname{dist}(x, M \\cup N)$ mit $\\operatorname{dist}(x, M)$?",
+          "wahl": [
+            {
+              "md": "$M \\subset M \\cup N$: Das Infimum über mehr Abstände ist höchstens so groß",
+              "richtig": true
+            },
+            {
+              "md": "$M \\subset M \\cup N$: Das Infimum über mehr Abstände ist mindestens so groß",
+              "warum": "Mehr Elemente können das Infimum nur senken: $\\inf\\{1, 2\\} = 1$, aber $\\inf\\{0, 1, 2\\} = 0$."
+            },
+            {
+              "md": "Erst $M \\cap N = \\emptyset$ annehmen, sonst lässt sich nichts vergleichen",
+              "warum": "Disjunktheit wird nirgends gebraucht. Der Vergleich benutzt nur $M \\subset M \\cup N$, und das gilt immer."
+            }
+          ],
+          "zeile": "Für $y \\in M$ ist $y \\in M \\cup N$, also $\\operatorname{dist}(x, M \\cup N) \\le d(x, y)$. Damit ist $\\operatorname{dist}(x, M \\cup N)$ eine untere Schranke aller $d(x, y)$ mit $y \\in M$, also $\\operatorname{dist}(x, M \\cup N) \\le \\operatorname{dist}(x, M)$.",
+          "grund": "Das Infimum ist untere Schranke seiner Menge, und jede untere Schranke liegt unter dem Infimum.",
+          "stuetzt": [
+            "def-dist",
+            "def-supremum"
+          ]
+        },
+        {
+          "frage": "Was folgt daraus für das Minimum $\\mu$?",
+          "wahl": [
+            {
+              "md": "Ebenso $\\le \\operatorname{dist}(x, N)$, also $\\operatorname{dist}(x, M \\cup N) \\le \\mu$",
+              "richtig": true
+            },
+            {
+              "md": "Nichts, solange man nicht weiß, welcher der beiden Abstände kleiner ist",
+              "warum": "Das muss man nicht wissen: Eine Zahl, die unter beiden Werten liegt, liegt unter dem kleineren, gleich welcher es ist."
+            },
+            {
+              "md": "$\\operatorname{dist}(x, M \\cup N) \\le \\operatorname{dist}(x, M) + \\operatorname{dist}(x, N)$",
+              "warum": "Das stimmt, ist aber zu schwach: Für $\\operatorname{dist}(x, M) = 1$ und $\\operatorname{dist}(x, N) = 2$ erlaubt es den Wert $3$, gezeigt werden soll höchstens $1$."
+            }
+          ],
+          "zeile": "Genauso folgt $\\operatorname{dist}(x, M \\cup N) \\le \\operatorname{dist}(x, N)$ aus $N \\subset M \\cup N$, zusammen $\\operatorname{dist}(x, M \\cup N) \\le \\mu$.",
+          "grund": "Eine untere Schranke zweier Zahlen ist auch untere Schranke ihres Minimums.",
+          "stuetzt": [
+            "def-dist",
+            "def-supremum"
+          ]
+        },
+        {
+          "frage": "Für die Richtung $\\ge$ sei $y \\in M \\cup N$ beliebig. Was weißt du über $d(x, y)$?",
+          "wahl": [
+            {
+              "md": "$y \\in M$ oder $y \\in N$; jedes Mal $d(x, y) \\ge \\mu$",
+              "richtig": true
+            },
+            {
+              "md": "Es ist $y \\in M$, also $d(x, y) \\ge \\operatorname{dist}(x, M) \\ge \\mu$",
+              "warum": "Ein Punkt der Vereinigung kann auch nur in $N$ liegen. Für diesen Fall sagt $\\operatorname{dist}(x, M)$ nichts; er muss eigens behandelt werden."
+            },
+            {
+              "md": "In jedem Fall $d(x, y) \\ge \\max\\{\\operatorname{dist}(x, M), \\operatorname{dist}(x, N)\\}$",
+              "warum": "Für $y \\in M$ weiß man nur $d(x, y) \\ge \\operatorname{dist}(x, M)$. In $\\R$ mit $M = \\{1\\}$, $N = \\{5\\}$, $x = 0$ und $y = 1$ ist $d(x, y) = 1 < 5$."
+            }
+          ],
+          "zeile": "Sei $y \\in M \\cup N$. Ist $y \\in M$, so ist $d(x, y) \\ge \\operatorname{dist}(x, M) \\ge \\mu$; ist $y \\in N$, so ist $d(x, y) \\ge \\operatorname{dist}(x, N) \\ge \\mu$.",
+          "grund": "Fallunterscheidung nach der Definition der Vereinigung; das Infimum ist untere Schranke.",
+          "stuetzt": [
+            "def-dist"
+          ]
+        },
+        {
+          "frage": "Wie schließt du von den einzelnen $d(x, y)$ auf $\\operatorname{dist}(x, M \\cup N)$?",
+          "wahl": [
+            {
+              "md": "$\\mu$ ist untere Schranke aller $d(x, y)$, also $\\mu \\le$ ihr Infimum",
+              "richtig": true
+            },
+            {
+              "md": "$\\mu$ ist untere Schranke aller $d(x, y)$, also $\\mu \\ge$ ihr Infimum",
+              "warum": "Das Infimum ist die größte untere Schranke; jede andere liegt darunter. Die Richtung ist vertauscht."
+            },
+            {
+              "md": "Das kleinste $d(x, y)$ nehmen: $\\min_y d(x, y) \\ge \\mu$",
+              "warum": "Ein kleinstes muss es nicht geben, etwa für $M = (0, 1)$, $N = (2, 3)$, $x = 1{,}5$. Der Schluss geht über das Infimum."
+            }
+          ],
+          "zeile": "Also ist $\\mu$ eine untere Schranke von $\\{d(x, y) : y \\in M \\cup N\\}$ und damit $\\mu \\le \\operatorname{dist}(x, M \\cup N)$. Mit Zug 3 folgt $\\operatorname{dist}(x, M \\cup N) = \\mu$.",
+          "grund": "Das Infimum ist die größte untere Schranke; $M \\cup N$ ist nichtleer, das Infimum also erklärt.",
+          "stuetzt": [
+            "def-supremum",
+            "def-dist"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Beide Richtungen getrennt gezeigt.",
+          "$\\le$: aus $M \\subset M \\cup N$ und $N \\subset M \\cup N$, ohne einen nächsten Punkt vorauszusetzen.",
+          "$\\ge$: Fallunterscheidung $y \\in M$ oder $y \\in N$, beide Fälle ausgeführt.",
+          "Entscheidender Schluss: $\\mu$ ist untere Schranke aller $d(x, y)$ mit $y \\in M \\cup N$, also $\\mu \\le \\operatorname{dist}(x, M \\cup N)$."
+        ]
+      }
+    },
+    {
+      "id": "ana1-b06-1b",
+      "type": "gang",
+      "teil": "blatt",
+      "knoten": "b6-1b",
+      "label": "Blatt 6 · Aufgabe 1",
+      "titel": "Von zwei auf n Mengen",
+      "md": "Zeige: Für nichtleere $M_1, \\dots, M_n \\subset X$ und $x \\in X$ ist der Abstand zur Vereinigung das Minimum der einzelnen Abstände. Das Blatt sagt »nichtleer« nicht ausdrücklich; ohne das ist $\\operatorname{dist}$ nicht erklärt.",
+      "haben": [
+        "$x \\in X$",
+        "$M_1, \\dots, M_n \\subset X$ nichtleer",
+        "Teil (i): $\\operatorname{dist}(x, P \\cup Q) = \\min\\{\\operatorname{dist}(x, P), \\operatorname{dist}(x, Q)\\}$ für nichtleere $P, Q \\subset X$"
+      ],
+      "wollen": {
+        "md": "$\\operatorname{dist}\\big(x, \\bigcup_{i=1}^n M_i\\big) = \\min\\{\\operatorname{dist}(x, M_i) : 1 \\le i \\le n\\}$ für alle $n \\in \\N$"
+      },
+      "zuege": [
+        {
+          "frage": "Welche Beweistechnik passt?",
+          "wahl": [
+            {
+              "md": "Induktion nach $n$, mit Teil (i) im Induktionsschritt",
+              "richtig": true
+            },
+            {
+              "md": "Teil (i) einmal anwenden, mit $P = M_1$ und $Q = M_2 \\cup \\dots \\cup M_n$",
+              "warum": "Dann bleibt $\\operatorname{dist}(x, M_2 \\cup \\dots \\cup M_n)$ stehen, ein Abstand zu $n - 1$ Mengen. Dass er das Minimum ist, ist wieder die Behauptung, nur kleiner; genau dafür braucht man die Induktion."
+            },
+            {
+              "md": "Induktion nach der Zahl der Punkte in den Mengen $M_i$",
+              "warum": "Die $M_i$ dürfen unendlich sein, etwa Intervalle. Nach ihrer Punktzahl kann man nicht induzieren."
+            }
+          ],
+          "zeile": "Induktion nach $n$. Anfang $n = 1$: Beide Seiten sind $\\operatorname{dist}(x, M_1)$.",
+          "grund": "Die Aussage hängt von $n \\in \\N$ ab, und Teil (i) führt von zwei auf eine Menge mehr.",
+          "stuetzt": [
+            "ax-induktion"
+          ]
+        },
+        {
+          "frage": "Was nimmst du im Induktionsschritt an?",
+          "wahl": [
+            {
+              "md": "Die Formel für ein festes $n$ und je $n$ nichtleere Mengen",
+              "richtig": true
+            },
+            {
+              "md": "Die Formel für $n + 1$ nichtleere Mengen $M_1, \\dots, M_{n+1}$",
+              "warum": "Das ist die Behauptung des Schritts. Sie vorauszusetzen wäre ein Zirkelschluss."
+            },
+            {
+              "md": "Die Formel für alle $n \\in \\N$ und alle nichtleeren Mengen",
+              "warum": "Das ist die ganze Behauptung. Angenommen wird sie nur für das eine $n$, von dem aus der Schritt geht."
+            }
+          ],
+          "zeile": "Die Formel gelte für ein $n \\in \\N$ und je $n$ nichtleere Teilmengen von $X$. Seien $M_1, \\dots, M_{n+1}$ nichtleer.",
+          "grund": "Induktionsannahme; der Schritt zeigt die Formel für $n + 1$.",
+          "stuetzt": [
+            "ax-induktion"
+          ]
+        },
+        {
+          "frage": "Wie zerlegst du die Vereinigung, damit Teil (i) greift?",
+          "wahl": [
+            {
+              "md": "$\\bigcup_{i=1}^{n+1} M_i = \\big(\\bigcup_{i=1}^{n} M_i\\big) \\cup M_{n+1}$",
+              "richtig": true
+            },
+            {
+              "md": "$\\bigcup_{i=1}^{n+1} M_i = M_1 \\cup M_{n+1}$",
+              "warum": "$M_1 \\cup M_{n+1}$ ist nicht die ganze Vereinigung; $M_2, \\dots, M_n$ fehlen."
+            },
+            {
+              "md": "$\\bigcup_{i=1}^{n+1} M_i = \\big(\\bigcup_{i=1}^{n} M_i\\big) \\cap M_{n+1}$",
+              "warum": "Das ist der Durchschnitt, nicht die Vereinigung. Er kann sogar leer sein, und dann ist $\\operatorname{dist}$ nicht erklärt."
+            }
+          ],
+          "zeile": "Es ist $\\bigcup_{i=1}^{n+1} M_i = P \\cup M_{n+1}$ mit $P := \\bigcup_{i=1}^{n} M_i$; beide Teile sind nichtleer.",
+          "grund": "Die Vereinigung ist assoziativ, und $P \\supset M_1 \\ne \\emptyset$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Was liefert Teil (i) für $P \\cup M_{n+1}$?",
+          "wahl": [
+            {
+              "md": "$\\operatorname{dist}(x, P \\cup M_{n+1}) = \\min\\{\\operatorname{dist}(x, P), \\operatorname{dist}(x, M_{n+1})\\}$",
+              "richtig": true
+            },
+            {
+              "md": "$\\operatorname{dist}(x, P \\cup M_{n+1}) = \\operatorname{dist}(x, P) + \\operatorname{dist}(x, M_{n+1})$",
+              "warum": "Abstände zu Teilen addieren sich nicht: Für $x \\in P$ ist der Abstand zur Vereinigung $0$, die Summe aber $\\operatorname{dist}(x, M_{n+1})$, und die kann positiv sein."
+            },
+            {
+              "md": "$\\operatorname{dist}(x, P \\cup M_{n+1}) = \\min\\{\\operatorname{dist}(x, M_1), \\operatorname{dist}(x, M_{n+1})\\}$",
+              "warum": "Teil (i) liefert den Abstand zu $P$, nicht zu $M_1$. Dass $\\operatorname{dist}(x, P)$ ein Minimum über $M_1, \\dots, M_n$ ist, kommt erst aus der Induktionsannahme."
+            }
+          ],
+          "zeile": "Nach Teil (i) ist $\\operatorname{dist}\\big(x, \\bigcup_{i=1}^{n+1} M_i\\big) = \\min\\{\\operatorname{dist}(x, P), \\operatorname{dist}(x, M_{n+1})\\}$.",
+          "grund": "Teil (i) mit den nichtleeren Mengen $P$ und $M_{n+1}$.",
+          "stuetzt": [
+            "b6-1a"
+          ]
+        },
+        {
+          "frage": "Wie wird daraus das Minimum über alle $n + 1$ Abstände?",
+          "wahl": [
+            {
+              "md": "Für $\\operatorname{dist}(x, P)$ die Induktionsannahme einsetzen, dann die Minima zusammenfassen",
+              "richtig": true
+            },
+            {
+              "md": "Für $\\operatorname{dist}(x, P)$ den Wert $\\operatorname{dist}(x, M_n)$ einsetzen, die zuletzt hinzugekommene Menge",
+              "warum": "$P$ ist die Vereinigung aller $M_1, \\dots, M_n$; ihr Abstand ist das Minimum aller $n$ Abstände, nicht der zu $M_n$."
+            },
+            {
+              "md": "Teil (i) noch einmal auf $P$ anwenden",
+              "warum": "$P$ ist eine Vereinigung von $n$ Mengen, Teil (i) behandelt nur zwei. Für $n$ Mengen ist die Induktionsannahme zuständig."
+            }
+          ],
+          "zeile": "Nach Induktionsannahme ist $\\operatorname{dist}(x, P) = \\min\\{\\operatorname{dist}(x, M_i) : i \\le n\\}$, also $\\operatorname{dist}\\big(x, \\bigcup_{i=1}^{n+1} M_i\\big) = \\min\\big\\{\\min_{i \\le n} \\operatorname{dist}(x, M_i),\\ \\operatorname{dist}(x, M_{n+1})\\big\\} = \\min\\{\\operatorname{dist}(x, M_i) : i \\le n + 1\\}$.",
+          "grund": "Das Minimum von $\\min\\{a_1, \\dots, a_n\\}$ und $a_{n+1}$ ist das Minimum von $a_1, \\dots, a_{n+1}$.",
+          "stuetzt": [
+            "ax-induktion",
+            "def-dist"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Induktion nach $n$ mit Anfang $n = 1$.",
+          "Induktionsannahme für ein festes $n$, nicht für $n + 1$.",
+          "Zerlegung $\\bigcup_{i=1}^{n+1} M_i = \\big(\\bigcup_{i=1}^{n} M_i\\big) \\cup M_{n+1}$ in zwei nichtleere Teile, dann Teil (i).",
+          "Induktionsannahme eingesetzt und $\\min\\{\\min_{i \\le n} a_i, a_{n+1}\\} = \\min_{i \\le n+1} a_i$ benutzt."
+        ]
+      }
+    },
+    {
+      "id": "ana1-b06-2",
+      "type": "gang",
+      "teil": "blatt",
+      "knoten": "b6-2",
+      "label": "Blatt 6 · Aufgabe 2",
+      "titel": "Die r-Umgebung ist offen",
+      "md": "Sei $M \\subset X$ nichtleer und $r > 0$. Zeige, dass die $r$-Umgebung $B_r(M) = \\{x \\in X : \\operatorname{dist}(x, M) < r\\}$ offen ist.",
+      "haben": [
+        "$\\emptyset \\ne M \\subset X$",
+        "$r > 0$"
+      ],
+      "wollen": {
+        "md": "$B_r(M)$ ist offen",
+        "entpackt": "$\\forall x \\in B_r(M)\\ \\exists \\varepsilon > 0:\\ B_\\varepsilon(x) \\subset B_r(M)$"
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "x": [
+            -1,
+            2.2
+          ],
+          "y": [
+            -0.3,
+            1.2
+          ],
+          "grid": false,
+          "height": 190,
+          "vars": [
+            {
+              "name": "x0",
+              "min": -1,
+              "max": 2.2,
+              "value": 1.3,
+              "hidden": true
+            },
+            {
+              "name": "e",
+              "min": 0,
+              "max": 1,
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "expr": "max(-x, 0, x - 1)",
+              "color": "teal"
+            }
+          ],
+          "lines": [
+            {
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                1,
+                0
+              ],
+              "color": "accent",
+              "width": 6
+            }
+          ],
+          "hlines": [
+            {
+              "y": 0.5,
+              "color": "gray"
+            }
+          ],
+          "vbands": [
+            {
+              "x": 0.5,
+              "d": 1,
+              "color": "green"
+            },
+            {
+              "x": "x0",
+              "d": "e",
+              "color": "orange"
+            }
+          ],
+          "points": [
+            {
+              "x": "x0",
+              "y": 0,
+              "color": "orange",
+              "label": "x"
+            }
+          ],
+          "readout": "$x = {x0|2}$, $\\varepsilon = {e|2}$"
+        },
+        "caption": "$M = [0, 1]$ (dick), der Graph von $\\operatorname{dist}(\\cdot, M)$ und die Höhe $r = 0{,}5$. Grün ist $B_r(M) = (-0{,}5;\\ 1{,}5)$."
+      },
+      "zuege": [
+        {
+          "frage": "Womit beginnt der Nachweis der Offenheit?",
+          "wahl": [
+            {
+              "md": "Ein beliebiges $x \\in B_r(M)$ festhalten",
+              "richtig": true
+            },
+            {
+              "md": "Ein $\\varepsilon > 0$ wählen, das für alle Punkte passt",
+              "warum": "Ein gemeinsames $\\varepsilon$ gibt es meist nicht: Je näher $\\operatorname{dist}(x, M)$ an $r$ liegt, desto kleiner muss die Kugel sein. $\\varepsilon$ darf von $x$ abhängen und kommt deshalb nach $x$."
+            },
+            {
+              "md": "Ein beliebiges $x \\in M$ festhalten",
+              "warum": "Zu prüfen sind alle Punkte von $B_r(M)$, nicht nur die von $M$. Gerade die Punkte nahe am Rand von $B_r(M)$ liegen meist nicht in $M$."
+            }
+          ],
+          "zeile": "Sei $x \\in B_r(M)$, also $\\operatorname{dist}(x, M) < r$.",
+          "grund": "Offenheit verlangt zu jedem Punkt der Menge eine Kugel; das Ziel beginnt mit »für alle $x$«.",
+          "szene": {
+            "caption": "Der Punkt $x = 1{,}3$ hat den Abstand $0{,}3 < r$ zu $M$: Er liegt in $B_r(M)$."
+          },
+          "stuetzt": [
+            "def-offen"
+          ]
+        },
+        {
+          "frage": "Welchen Radius wählst du um $x$?",
+          "wahl": [
+            {
+              "md": "$\\varepsilon = r - \\operatorname{dist}(x, M)$",
+              "richtig": true
+            },
+            {
+              "md": "$\\varepsilon = r$",
+              "warum": "Zu groß, wenn der Abstand von $x$ nahe bei $r$ liegt: Für $M = \\{0\\} \\subset \\R$, $r = 1$ und $x = 0{,}9$ enthält $B_1(0{,}9)$ den Punkt $1{,}5$ mit Abstand $1{,}5 > r$."
+            },
+            {
+              "md": "$\\varepsilon = \\operatorname{dist}(x, M)$",
+              "warum": "Für $x \\in M$ ist das $0$, und eine Kugel vom Radius $0$ gibt es nicht. Auch sonst passt es nicht: Für $M = \\{0\\}$, $r = 1$, $x = 0{,}9$ reicht $B_{0{,}9}(0{,}9)$ bis $1{,}8$."
+            }
+          ],
+          "zeile": "Setze $\\varepsilon := r - \\operatorname{dist}(x, M)$; es ist $\\varepsilon > 0$.",
+          "grund": "Der Puffer zwischen dem Abstand von $x$ und der Schranke $r$; positiv nach dem vorigen Zug.",
+          "szene": {
+            "to": {
+              "e": 0.2
+            },
+            "dur": 1200,
+            "caption": "Puffer $\\varepsilon = 0{,}5 - 0{,}3 = 0{,}2$: Die Kugel $(1{,}1;\\ 1{,}5)$ reicht genau bis zum Rand von $B_r(M)$."
+          },
+          "stuetzt": [
+            "def-kugel",
+            "def-dist"
+          ]
+        },
+        {
+          "frage": "Sei $y \\in B_\\varepsilon(x)$. Welche Abschätzung brauchst du für $\\operatorname{dist}(y, M)$?",
+          "wahl": [
+            {
+              "md": "Eine obere: $\\operatorname{dist}(y, M) \\le \\operatorname{dist}(x, M) + d(x, y)$",
+              "richtig": true
+            },
+            {
+              "md": "Eine untere: $\\operatorname{dist}(y, M) \\ge \\operatorname{dist}(x, M) - d(x, y)$",
+              "warum": "Die Ungleichung stimmt (Lemma 8.12), hilft aber nicht: Für $y \\in B_r(M)$ muss $\\operatorname{dist}(y, M)$ unter $r$ bleiben, und dazu braucht man eine obere Schranke."
+            },
+            {
+              "md": "Die Abschätzung $\\operatorname{dist}(y, M) \\le d(x, y)$",
+              "warum": "Das vergisst den Abstand von $x$ selbst: Für $M = \\{0\\}$, $x = 0{,}9$, $y = 1$ ist $\\operatorname{dist}(y, M) = 1 > 0{,}1 = d(x, y)$."
+            }
+          ],
+          "zeile": "Für $y \\in B_\\varepsilon(x)$ gilt $\\operatorname{dist}(y, M) \\le \\operatorname{dist}(x, M) + d(x, y)$.",
+          "grund": "Lemma 8.12: $\\operatorname{dist}(y, M) - \\operatorname{dist}(x, M) \\le |\\operatorname{dist}(x, M) - \\operatorname{dist}(y, M)| \\le d(x, y)$.",
+          "stuetzt": [
+            "s-dist-lipschitz"
+          ]
+        },
+        {
+          "frage": "Was folgt mit $d(x, y) < \\varepsilon$?",
+          "wahl": [
+            {
+              "md": "$\\operatorname{dist}(y, M) < \\operatorname{dist}(x, M) + \\varepsilon = r$, also $y \\in B_r(M)$",
+              "richtig": true
+            },
+            {
+              "md": "$\\operatorname{dist}(y, M) \\le \\operatorname{dist}(x, M) + \\varepsilon = r$, also $y \\in B_r(M)$",
+              "warum": "$B_r(M)$ verlangt $\\operatorname{dist}(y, M) < r$, echt kleiner. Die strikte Ungleichung kommt aus $d(x, y) < \\varepsilon$ und darf nicht verloren gehen."
+            },
+            {
+              "md": "$\\operatorname{dist}(y, M) < \\varepsilon$, also $y \\in B_\\varepsilon(M) \\subset B_r(M)$",
+              "warum": "$\\operatorname{dist}(y, M) < \\varepsilon$ folgt nicht, der Summand $\\operatorname{dist}(x, M)$ fehlt: Für $M = [0, 1]$, $x = 1{,}3$, $\\varepsilon = 0{,}2$ und $y = 1{,}4$ ist $\\operatorname{dist}(y, M) = 0{,}4 > \\varepsilon$."
+            }
+          ],
+          "zeile": "Wegen $d(x, y) < \\varepsilon$ ist $\\operatorname{dist}(y, M) < \\operatorname{dist}(x, M) + \\varepsilon = r$, also $y \\in B_r(M)$. Damit ist $B_\\varepsilon(x) \\subset B_r(M)$; da $x$ beliebig war, ist $B_r(M)$ offen.",
+          "grund": "Wahl von $\\varepsilon$ und die strikte Ungleichung aus $y \\in B_\\varepsilon(x)$.",
+          "szene": {
+            "caption": "Jeder Punkt der orangen Kugel hat einen Abstand unter $0{,}5$ zu $M$: Die Kugel liegt in $B_r(M)$."
+          },
+          "stuetzt": [
+            "def-offen",
+            "def-dist"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Ansatz für ein beliebiges $x \\in B_r(M)$.",
+          "Radius $\\varepsilon = r - \\operatorname{dist}(x, M) > 0$ gewählt.",
+          "Für $y \\in B_\\varepsilon(x)$ die obere Abschätzung $\\operatorname{dist}(y, M) \\le \\operatorname{dist}(x, M) + d(x, y)$ aus Lemma 8.12.",
+          "Strikte Ungleichung $\\operatorname{dist}(y, M) < r$ erreicht, also $B_\\varepsilon(x) \\subset B_r(M)$."
+        ]
+      }
+    },
+    {
+      "id": "blatt2a",
+      "type": "cloze",
+      "teil": "blatt",
+      "label": "Blatt 6 · Aufgabe 2",
+      "md": "Sei $M = (-1, 0) \\cup \\{2\\} \\subset \\R$. Bestimme $\\operatorname{dist}(x, M)$ an den Stellen\n\n$x = -3$: {{0}} $\\qquad x = -0{,}5$: {{1}} $\\qquad x = 0{,}75$: {{2}} $\\qquad x = 1{,}5$: {{3}} $\\qquad x = 4$: {{4}}",
+      "blanks": [
+        {
+          "accept": [
+            2
+          ],
+          "numeric": true
+        },
+        {
+          "accept": [
+            0
+          ],
+          "numeric": true
+        },
+        {
+          "accept": [
+            0.75
+          ],
+          "numeric": true
+        },
+        {
+          "accept": [
+            0.5
+          ],
+          "numeric": true
+        },
+        {
+          "accept": [
+            2
+          ],
+          "numeric": true
+        }
+      ],
+      "hint": "Nach Aufgabe 1 (i) ist $\\operatorname{dist}(x, M)$ das Minimum aus dem Abstand zu $(-1, 0)$ und dem zu $\\{2\\}$.",
+      "explain": "Nach Aufgabe 1 (i) ist $\\operatorname{dist}(x, M) = \\min\\{\\operatorname{dist}(x, (-1, 0)),\\ |x - 2|\\}$. Für $x = -3$: $\\min(2, 5) = 2$. Für $x = -0{,}5 \\in M$: $0$. Für $x = 0{,}75$: $\\min(0{,}75;\\ 1{,}25) = 0{,}75$. Für $x = 1{,}5$: $\\min(1{,}5;\\ 0{,}5) = 0{,}5$. Für $x = 4$: $\\min(4, 2) = 2$."
+    },
+    {
+      "id": "formel",
+      "type": "choice",
+      "teil": "blatt",
+      "label": "Blatt 6 · Aufgabe 2",
+      "md": "Jetzt für alle $x \\in \\R$: Welche Formel gibt $\\operatorname{dist}(x, M)$ für $M = (-1, 0) \\cup \\{2\\}$?",
+      "options": [
+        {
+          "md": "$-1 - x$ auf $(-\\infty, -1]$, $0$ auf $[-1, 0]$, $x$ auf $[0, 1]$, $2 - x$ auf $[1, 2]$, $x - 2$ auf $[2, \\infty)$",
+          "correct": true
+        },
+        {
+          "md": "$-1 - x$ auf $(-\\infty, -1]$, $0$ auf $[-1, 0]$, $x$ auf $[0, 2)$, $x - 2$ auf $[2, \\infty)$",
+          "why": "Zwischen $1$ und $2$ liegt der Punkt $2$ näher als das Intervall: $\\operatorname{dist}(1{,}5;\\ M) = 0{,}5$, nicht $1{,}5$. Der Wechsel liegt in der Mitte der Lücke, bei $1$."
+        },
+        {
+          "md": "$|x + \\tfrac12|$ auf $(-\\infty, \\tfrac34]$, $|x - 2|$ auf $[\\tfrac34, \\infty)$",
+          "why": "Gemessen wird zum nächsten Punkt des Intervalls, nicht zu seinem Mittelpunkt $-\\tfrac12$: $\\operatorname{dist}(-3, M) = 2$, nicht $2{,}5$, und auf $[-1, 0]$ ist der Abstand $0$."
+        },
+        {
+          "md": "$-1 - x$ auf $(-\\infty, -1]$, $0$ auf $[-1, 0]$, $x$ auf $[0, \\infty)$",
+          "why": "Der Punkt $2$ fehlt: Für $x = 4$ ergäbe sich $4$, richtig ist $\\operatorname{dist}(4, M) = 2$."
+        }
+      ],
+      "hint": "Bestimme den Abstand zu $(-1, 0)$ und den zu $\\{2\\}$ getrennt für alle $x$, nimm das Minimum (Aufgabe 1 (i)) und suche die Stelle, an der beide gleich sind.",
+      "explain": "Nach Aufgabe 1 (i) ist $\\operatorname{dist}(x, M) = \\min\\{\\operatorname{dist}(x, (-1, 0)),\\ |x - 2|\\}$. Der Abstand zum Intervall ist $-1 - x$ links davon, $0$ auf $[-1, 0]$ (Randpunkte eingeschlossen, das Infimum ist $0$) und $x$ rechts davon. Für $x \\le -1$ ist $-1 - x < 2 - x$; für $x \\ge 0$ ist $x \\le |x - 2|$ genau dann, wenn $x \\le 1$. Daraus ergeben sich die fünf Stücke; an den Nahtstellen $-1, 0, 1, 2$ stimmen benachbarte Ausdrücke überein."
+    },
+    {
+      "id": "blatt2b",
+      "type": "cloze",
+      "teil": "blatt",
+      "label": "Blatt 6 · Aufgabe 2",
+      "md": "Sei weiter $M = (-1, 0) \\cup \\{2\\}$. Für $r = \\tfrac12$ ist $B_r(M)$ die Vereinigung zweier offener Intervalle $(a_1, b_1) \\cup (a_2, b_2)$ mit $a_1 < b_1 < a_2 < b_2$. Bestimme die Randpunkte.\n\n$a_1 =$ {{0}} $\\qquad b_1 =$ {{1}} $\\qquad a_2 =$ {{2}} $\\qquad b_2 =$ {{3}}",
+      "blanks": [
+        {
+          "accept": [
+            -1.5
+          ],
+          "numeric": true
+        },
+        {
+          "accept": [
+            0.5
+          ],
+          "numeric": true
+        },
+        {
+          "accept": [
+            1.5
+          ],
+          "numeric": true
+        },
+        {
+          "accept": [
+            2.5
+          ],
+          "numeric": true
+        }
+      ],
+      "hint": "Löse $\\operatorname{dist}(x, M) < \\tfrac12$ auf jedem Stück der Formel aus der vorigen Aufgabe.",
+      "explain": "Mit der stückweisen Formel und $r = \\tfrac12$: $-1 - x < \\tfrac12$ heißt $x > -1{,}5$; auf $[-1, 0]$ ist der Abstand $0$; $x < \\tfrac12$ auf $[0, 1]$; $2 - x < \\tfrac12$ heißt $x > 1{,}5$; $x - 2 < \\tfrac12$ heißt $x < 2{,}5$. Also $B_{1/2}(M) = (-1{,}5;\\ 0{,}5) \\cup (1{,}5;\\ 2{,}5)$."
+    },
+    {
+      "id": "umgebung",
+      "type": "choice",
+      "teil": "blatt",
+      "label": "Blatt 6 · Aufgabe 2",
+      "md": "Welche Menge ist die $r$-Umgebung $B_r(M)$ von $M = (-1, 0) \\cup \\{2\\}$ für ein beliebiges $r > 0$?",
+      "options": [
+        {
+          "md": "$(-1 - r, r) \\cup (2 - r, 2 + r)$",
+          "correct": true
+        },
+        {
+          "md": "$(-1 - r, r] \\cup [2 - r, 2 + r]$",
+          "why": "Die Bedingung $\\operatorname{dist}(x, M) < r$ ist strikt. Für $r \\le 1$ ist $\\operatorname{dist}(r, M) = r$, und $\\operatorname{dist}(2 + r, M) = r$ für jedes $r$; diese Punkte gehören nicht dazu."
+        },
+        {
+          "md": "$(-1 - r, r) \\cup \\{2\\}$",
+          "why": "Auch um den einzelnen Punkt $2$ liegt ein Intervall: $\\operatorname{dist}(2 + \\tfrac r2, M) = \\tfrac r2 < r$."
+        },
+        {
+          "md": "$(-1 - r, r) \\cup (2 - r, 2 + r)$ für $r \\le 1$, aber ganz $\\R$ für $r > 1$",
+          "why": "Auch für $r > 1$ bleibt $B_r(M)$ beschränkt: $2 + r$ hat den Abstand $r$ zu $M$ und liegt nicht darin. Für $r > 1$ ist $B_r(M) = (-1 - r, 2 + r)$."
+        }
+      ],
+      "hint": "Löse $\\operatorname{dist}(x, M) < r$ auf jedem der fünf Stücke der Formel.",
+      "explain": "Auf den Stücken der Formel: $-1 - x < r$ heißt $x > -1 - r$; auf $[-1, 0]$ ist $0 < r$ immer erfüllt; $x < r$ auf $[0, 1]$; $2 - x < r$ heißt $x > 2 - r$; $x - 2 < r$ heißt $x < 2 + r$. Zusammen ist $B_r(M) = (-1 - r, r) \\cup (2 - r, 2 + r)$ für jedes $r > 0$. Für $r > 1$ überlappen die beiden Intervalle, und die Vereinigung ist $(-1 - r, 2 + r)$."
+    },
+    {
+      "id": "blatt2c",
+      "type": "choice",
+      "teil": "blatt",
+      "label": "Blatt 6 · Aufgabe 2",
+      "md": "Für welche $r > 0$ ist die $r$-Umgebung von $M = (-1, 0) \\cup \\{2\\}$ ein Intervall?",
+      "options": [
+        {
+          "md": "Genau für $r > 1$; dann ist $B_r(M) = (-1 - r, 2 + r)$.",
+          "correct": true
+        },
+        {
+          "md": "Genau für $r \\ge 1$.",
+          "why": "Für $r = 1$ fehlt der Punkt $1$: $\\operatorname{dist}(1, M) = 1$ ist nicht kleiner als $r$. Dann ist $B_1(M) = (-2, 1) \\cup (1, 3)$."
+        },
+        {
+          "md": "Genau für $r > 2$.",
+          "why": "Schon für $1 < r \\le 2$ überlappen $(-1 - r, r)$ und $(2 - r, 2 + r)$, denn $2 - r < r$."
+        },
+        {
+          "md": "Für kein $r$; die Lücke zwischen $0$ und $2$ bleibt.",
+          "why": "Die Lücke ist $[r, 2 - r]$, und die ist für $r > 1$ leer."
+        }
+      ],
+      "explain": "Die Stücke $(-1 - r, r)$ und $(2 - r, 2 + r)$ hängen zusammen, wenn $2 - r < r$ ist, also $r > 1$. Die Lücke zwischen $0$ und $2$ hat die Länge $2$; ihr Mittelpunkt $1$ hat den Abstand $1$ zu $M$ und gehört erst für $r > 1$ dazu."
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "teil": "blatt",
+      "md": "Das Wichtigste:",
+      "points": [
+        "$\\operatorname{dist}(x, M)$ ist das Infimum der Abstände von $x$ zu den Punkten von $M$; einen nächsten Punkt muss es nicht geben.",
+        "Der Abstand zu $M$ ändert sich höchstens so stark wie der Punkt: $|\\operatorname{dist}(x, M) - \\operatorname{dist}(y, M)| \\le d(x, y)$.",
+        "Für $M = \\{z\\}$ folgt die untere Dreiecksungleichung; mit ihr sind die Kugeln vom Radius $\\tfrac12 d(x, y)$ um verschiedene Punkte $x, y$ disjunkt.",
+        "Der Abstand zu einer endlichen Vereinigung ist das Minimum der Abstände zu den einzelnen Mengen.",
+        "Die $r$-Umgebung $B_r(M)$ ist offen: Um $x$ passt die Kugel vom Radius $r - \\operatorname{dist}(x, M)$.",
+        "In $\\R$ schließt sich eine Lücke der Länge $l$ zwischen zwei Teilen von $M$ in der $r$-Umgebung genau dann, wenn $r > \\tfrac l2$."
+      ]
+    }
+  ]
+}

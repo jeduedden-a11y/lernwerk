@@ -2,105 +2,109 @@
   "id": "ana1-limsup",
   "title": "Häufungspunkte, Limes superior und inferior",
   "subtitle": "Was von einer nicht konvergenten Folge übrig bleibt",
-  "source": "Lehrbuchstandard Analysis I, ergänzend zum Skript Jarohs",
+  "source": "Skript Jarohs, Kapitel 9 (Lemma 9.31, Definition 9.41 bis Korollar 9.47); Übungsblatt 8, Aufgaben 1, 2 und 4",
   "vault": [
     {
       "path": "02 Wiki/Mathematik/11 Analysis I/Teilfolgen und Cauchy-Folgen.md",
       "title": "Teilfolgen und Cauchy-Folgen"
+    },
+    {
+      "path": "02 Wiki/Mathematik/11 Analysis I/Supremum und Infimum.md",
+      "title": "Supremum und Infimum"
     }
   ],
+  "teile": {
+    "film": "Was vom Ende einer Folge übrig bleibt",
+    "begriff": "Größter und kleinster Häufungspunkt",
+    "satz": "Endstücke, Konvergenz und Ungleichungen",
+    "beweis": "Limes superior über die Endstücke",
+    "typen": "Bestimmen und anwenden",
+    "blatt": {
+      "titel": "Übungsblatt 8",
+      "md": "Die Testaufgaben 1 und 2 für den Kurztest und die Kette aus Aufgabe 4, Zug für Zug bewiesen."
+    }
+  },
   "steps": [
     {
       "id": "film",
       "type": "anim",
-      "md": "Auch eine Folge, die nicht konvergiert, hat einen größten und einen kleinsten Häufungspunkt. Man findet sie über die Suprema der Restfolgen.",
-      "widget": "derivation",
+      "teil": "film",
+      "md": "Die Folge $a_n = (-1)^n\\bigl(1 + \\tfrac1n\\bigr)$ konvergiert nicht. Was bleibt von ihr übrig, wenn man nur noch auf ihr Ende schaut?",
+      "widget": "sequence",
       "params": {
-        "start": 0,
-        "lines": [
+        "term": "(1-t-u)*(-1)^n*(1+1/n) + t*(1+1/(n+(1-(-1)^n)/2)) + u*(-1-1/(n+(1+(-1)^n)/2))",
+        "nMax": 30,
+        "n": 30,
+        "nSlider": false,
+        "height": 200,
+        "yRange": [
+          -2.2,
+          1.8
+        ],
+        "highlight": "parity",
+        "vars": [
           {
-            "tex": "a_n = (-1)^n\\bigl(1 + \\tfrac1n\\bigr)",
-            "why": "Eine springende Folge: $-2, \\tfrac32, -\\tfrac43, \\tfrac54, \\dots$"
+            "name": "t",
+            "label": "obere Hüllfolge",
+            "min": 0,
+            "max": 1,
+            "step": 0.05,
+            "value": 0,
+            "digits": 2
           },
           {
-            "tex": "s_k = \\sup_{n \\ge k} a_n",
-            "why": "Das Supremum der Folge ab der Stelle $k$."
-          },
-          {
-            "tex": "s_1 \\ge s_2 \\ge s_3 \\ge \\dots",
-            "why": "Je weniger Glieder, desto kleiner das Supremum: $(s_k)$ fällt."
-          },
-          {
-            "tex": "s_k \\to 1 = \\limsup a_n",
-            "why": "Der Grenzwert der fallenden Folge ist der **Limes superior**."
-          },
-          {
-            "tex": "\\inf_{n \\ge k} a_n \\to -1 = \\liminf a_n",
-            "why": "Ebenso von unten: der **Limes inferior**."
-          },
-          {
-            "tex": "\\liminf a_n \\le \\limsup a_n,\\ \\text{Gleichheit} \\iff \\text{Konvergenz}",
-            "why": "Hier $-1 < 1$: keine Konvergenz."
+            "name": "u",
+            "label": "untere Hüllfolge",
+            "min": 0,
+            "max": 1,
+            "step": 0.05,
+            "value": 0,
+            "digits": 2
           }
         ]
       },
-      "int": [
-        "k"
-      ],
       "timeline": [
         {
-          "caption": "Eine Folge mit zwei Häufungspunkten.",
-          "to": {
-            "k": 1
-          },
-          "dur": 900
+          "caption": "Die Glieder springen hin und her: Die geraden liegen über 1, die ungeraden unter −1."
         },
         {
-          "caption": "Wir schauen nur noch auf das Ende der Folge.",
+          "caption": "Statt jedes Glied zeigen wir jetzt das Supremum aller Glieder ab dieser Stelle. Diese Werte fallen.",
           "to": {
-            "k": 2
+            "t": 1
           },
-          "dur": 900
+          "dur": 1600
         },
         {
-          "caption": "Die Suprema fallen.",
-          "to": {
-            "k": 3
-          },
-          "dur": 900
+          "caption": "Sie fallen gegen 1, den größten Häufungspunkt: den Limes superior."
         },
         {
-          "caption": "Ihr Grenzwert ist der größte Häufungspunkt.",
+          "caption": "Von unten genauso: Die Infima der Endstücke wachsen gegen −1, den Limes inferior.",
           "to": {
-            "k": 4
+            "t": 0,
+            "u": 1
           },
-          "dur": 900
+          "dur": 1600
         },
         {
-          "caption": "Von unten genauso.",
+          "caption": "Oben 1, unten −1: Die beiden Werte sind verschieden, also konvergiert die Folge nicht.",
           "to": {
-            "k": 5
+            "u": 0
           },
-          "dur": 900
-        },
-        {
-          "caption": "Fallen beide zusammen, konvergiert die Folge.",
-          "to": {
-            "k": 6
-          },
-          "dur": 900
+          "dur": 1400
         }
       ]
     },
     {
+      "id": "intuition",
       "type": "text",
-      "md": "Für eine beschränkte Folge ist $\\limsup a_n = \\lim_{k \\to \\infty}\\sup_{n \\ge k}a_n$ der **größte** und $\\liminf a_n$ der **kleinste Häufungspunkt**. Beide existieren immer (für unbeschränkte Folgen als $\\pm\\infty$).",
-      "id": "t1"
+      "teil": "begriff",
+      "md": "Eine Folge, die nicht konvergiert, kann sich trotzdem an bestimmten Stellen häufen. Der **Limes superior** sagt, wie weit nach oben sie auf Dauer reicht, der **Limes inferior**, wie weit nach unten. Endlich viele Ausreißer zählen dabei nicht."
     },
     {
+      "id": "definition",
       "type": "text",
-      "md": "> [!theorem] Eigenschaften\n> $(a_n)$ konvergiert genau dann, wenn $\\limsup a_n = \\liminf a_n$ (endlich). Ist $\\limsup a_n < c$, so gilt $a_n < c$ für fast alle $n$; ist $\\limsup a_n > c$, so gilt $a_n > c$ für unendlich viele $n$.\n>\n> Anwendung: **Cauchy-Hadamard**, $R = 1/\\limsup\\sqrt[n]{|a_n|}$ für Potenzreihen.",
-      "id": "t2"
+      "teil": "begriff",
+      "md": "> [!definition] Limes superior und inferior (Definition 9.41)\n> Sei $(a_n)$ eine reelle Folge und $H$ die Menge ihrer Häufungspunkte. Dann ist\n> - $\\limsup_{n\\to\\infty} a_n = \\sup H$, wenn $(a_n)$ nach oben beschränkt ist, sonst $\\infty$;\n> - $\\liminf_{n\\to\\infty} a_n = \\inf H$, wenn $(a_n)$ nach unten beschränkt ist, sonst $-\\infty$.\n>\n> Für $H = \\emptyset$ gilt dabei $\\sup \\emptyset = -\\infty$ und $\\inf \\emptyset = \\infty$.\n\n> [!beispiel] Beispiel\n> $a_n = (-1)^n$ hat $H = \\set{-1, 1}$ und ist beschränkt, also $\\limsup_{n\\to\\infty} a_n = 1$ und $\\liminf_{n\\to\\infty} a_n = -1$.\n> $a_n = n$ für gerade und $a_n = \\tfrac1n$ für ungerade $n$ ist nach oben unbeschränkt, also $\\limsup_{n\\to\\infty} a_n = \\infty$; nach unten ist sie durch $0$ beschränkt mit $H = \\set{0}$, also $\\liminf_{n\\to\\infty} a_n = 0$.\n\n> [!beispiel] Nichtbeispiel\n> Der Limes superior ist nicht das Supremum der Glieder: $a_n = \\tfrac1n$ hat $\\sup_n a_n = 1$, aber $\\limsup_{n\\to\\infty} a_n = 0$.\n> Und $a_n = n^2$ hat keinen Häufungspunkt; sie ist nach unten beschränkt, also $\\liminf_{n\\to\\infty} a_n = \\inf \\emptyset = \\infty$."
     },
     {
       "id": "notiz",
@@ -171,11 +175,386 @@
           }
         ],
         "explain": "Die geraden Glieder $1 + \\tfrac1n$ gehen gegen $1$, die ungeraden $-1 + \\tfrac1n$ gegen $-1$. Nach Bolzano-Weierstraß hat jede beschränkte Folge mindestens einen."
+      },
+      "teil": "begriff"
+    },
+    {
+      "type": "truefalse",
+      "md": "Hat eine Folge ein größtes Glied, so ist dieses Glied ihr Limes superior.",
+      "answer": false,
+      "explain": "$a_n = \\tfrac{(-1)^n}{n}$: Das größte Glied ist $a_2 = \\tfrac12$, aber $H = \\set{0}$, also $\\limsup a_n = 0$. Ein einzelnes Glied ist kein Grenzwert einer Teilfolge; endlich viele Ausreißer zählen nicht.",
+      "label": "Verständnis",
+      "id": "tf1",
+      "teil": "begriff"
+    },
+    {
+      "id": "notiz1",
+      "type": "note",
+      "teil": "begriff",
+      "title": "Supremum und Infimum",
+      "path": "02 Wiki/Mathematik/11 Analysis I/Supremum und Infimum.md",
+      "review": false,
+      "sections": [
+        {
+          "blocks": [
+            {
+              "md": "> [!info] Analysis I (Jarohs), Def. 2.8 bis Satz 2.16\n> Teil der Sammlung **Analysis I (Jarohs) MOC**."
+            }
+          ]
+        },
+        {
+          "title": "Definition",
+          "blocks": [
+            {
+              "md": "Sei $M \\subseteq \\mathbb{R}$ nicht leer.\n- $s$ heißt **obere Schranke** von $M$, wenn $x \\le s$ für alle $x \\in M$.\n- $s$ heißt **Supremum** $\\sup M$, wenn $s$ obere Schranke ist und keine kleinere obere Schranke existiert. Gleichwertig: Für jedes $\\varepsilon > 0$ gibt es ein $x \\in M$ mit $x > s - \\varepsilon$.\n- Liegt $\\sup M$ selbst in $M$, heißt es **Maximum**.\n\nUntere Schranke, **Infimum** und Minimum sind entsprechend erklärt; es gilt $\\inf M = -\\sup(-M)$."
+            }
+          ]
+        },
+        {
+          "title": "Beispiele",
+          "blocks": [
+            {
+              "md": "| Menge | Supremum | Maximum |\n|---|---|---|\n| $[0, 1]$ | $1$ | $1$ |\n| $(0, 1)$ | $1$ | keins |\n| $\\{1 - \\tfrac1n : n \\in \\mathbb{N}\\}$ | $1$ | keins |\n| $\\{x \\in \\mathbb{Q} : x^2 < 2\\}$ | $\\sqrt2$, in $\\mathbb{Q}$ keins | keins |"
+            }
+          ]
+        },
+        {
+          "title": "Ein Supremum nachweisen",
+          "blocks": [
+            {
+              "md": "Man zeigt zwei Dinge: (1) $s$ ist obere Schranke; (2) zu jedem $\\varepsilon > 0$ gibt es ein $x \\in M$ mit $x > s - \\varepsilon$. Für $M = \\{1 - \\tfrac1n\\}$ und $s = 1$: (1) ist klar; zu (2) wählt man nach dem **archimedischen Prinzip** ein $n > \\tfrac1\\varepsilon$, dann ist $1 - \\tfrac1n > 1 - \\varepsilon$."
+            }
+          ]
+        },
+        {
+          "title": "Rechenregeln",
+          "blocks": [
+            {
+              "md": "$\\sup(M + N) = \\sup M + \\sup N$ und $\\sup(cM) = c \\sup M$ für $c > 0$, wobei $M + N = \\{x + y : x \\in M,\\ y \\in N\\}$."
+            }
+          ]
+        },
+        {
+          "title": "Häufige Fehler",
+          "blocks": [
+            {
+              "md": "- Supremum und Maximum gleichsetzen.\n- Annehmen, jede beschränkte Menge habe ein größtes Element.\n\nDass jede nichtleere, nach oben beschränkte Menge reeller Zahlen überhaupt ein Supremum hat, ist das **Vollständigkeitsaxiom**."
+            }
+          ]
+        }
+      ],
+      "check": {
+        "type": "truefalse",
+        "md": "Ist $s = \\inf M$ und $\\varepsilon > 0$, so gibt es ein $m \\in M$ mit $m < s + \\varepsilon$.",
+        "answer": true,
+        "explain": "Sonst wäre $m \\ge s + \\varepsilon$ für alle $m \\in M$, also $s + \\varepsilon$ eine untere Schranke, die größer als $s$ ist. Das widerspricht »größte untere Schranke«. Genau dieses Werkzeug braucht jeder Beweis dieser Lektion."
       }
     },
     {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 9.43 (Limes superior über Endstücke)\n> Ist $(a_n)$ nach oben beschränkt, so fällt $c_n = \\sup_{m \\ge n} a_m$, und $\\limsup_{n\\to\\infty} a_n = \\lim_{n\\to\\infty} c_n \\in [-\\infty, \\infty)$. Ist $H \\ne \\emptyset$, so ist der Limes superior selbst ein Häufungspunkt, der größte. Für den Limes inferior gilt dasselbe mit $d_n = \\inf_{m \\ge n} a_m$.\n>\n> Ist $(a_n)$ beschränkt, so ist $H \\ne \\emptyset$, und $\\limsup a_n$ und $\\liminf a_n$ sind Häufungspunkte: der größte und der kleinste.\n>\n> Ohne die Schranke nach oben wäre schon $c_n = \\infty$ für jedes $n$; die Definition setzt dann direkt $\\limsup = \\infty$.\n\n> [!satz] Korollar 9.44\n> Eine **beschränkte** Folge konvergiert genau dann gegen $a$, wenn $\\liminf_{n\\to\\infty} a_n = \\limsup_{n\\to\\infty} a_n = a$.\n>\n> Ohne Beschränktheit: $a_n = n$ hat $\\liminf = \\limsup = \\infty$ und konvergiert in $\\R$ nicht (sie divergiert bestimmt gegen $\\infty$, Bemerkung 9.45).\n\n> [!satz] Bemerkung 9.45\n> Ist $(a_n)$ nach oben unbeschränkt, so hat sie eine Teilfolge mit Grenzwert $\\infty$; nach unten entsprechend mit $-\\infty$. Insbesondere gilt $a_n \\to \\infty$ genau dann, wenn $\\liminf a_n = \\infty$, und $a_n \\to -\\infty$ genau dann, wenn $\\limsup a_n = -\\infty$.\n>\n> $\\limsup a_n = \\infty$ allein reicht dafür nicht: $a_n = n$ für gerade und $a_n = 0$ für ungerade $n$ hat $\\limsup = \\infty$, divergiert aber nicht bestimmt."
+    },
+    {
+      "id": "satz2",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Bemerkung 9.46 (Ungleichungen bleiben erhalten)\n> Aus $a_n \\le b_n$ für alle $n$ folgen $\\limsup_{n\\to\\infty} a_n \\le \\limsup_{n\\to\\infty} b_n$ und $\\liminf_{n\\to\\infty} a_n \\le \\liminf_{n\\to\\infty} b_n$. Es genügt, dass $a_n \\le b_n$ für fast alle $n$ gilt (Bemerkung 9.51).\n>\n> Über Kreuz gilt das nicht: Für $a_n = b_n = (-1)^n$ ist $\\limsup a_n = 1 > -1 = \\liminf b_n$.\n\n> [!satz] Lemma 9.31 und Korollar 9.47 (Nullfolgen ändern nichts)\n> Ist $(b_n)$ eine Nullfolge, so hat $(a_n + b_n)$ dieselben Häufungspunkte wie $(a_n)$, bestimmt divergente Teilfolgen bleiben bestimmt divergent, und\n> $$\\limsup_{n\\to\\infty}(a_n + b_n) = \\limsup_{n\\to\\infty} a_n, \\qquad \\liminf_{n\\to\\infty}(a_n + b_n) = \\liminf_{n\\to\\infty} a_n.$$\n>\n> Ohne $b_n \\to 0$ stimmt das nicht: Für $a_n = 0$ und $b_n = (-1)^n$ ist $\\limsup(a_n + b_n) = 1 \\ne 0 = \\limsup a_n$."
+    },
+    {
+      "id": "ana1-s-limsup",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-limsup-grenzwert",
+      "titel": "Limes superior über die Endstücke",
+      "md": "Satz 9.43, Teil 1 (Hauptaussage): Für eine nach oben beschränkte reelle Folge ist der Limes superior der Grenzwert der Suprema ihrer Endstücke, und ist $H \\ne \\emptyset$, so ist er der größte Häufungspunkt.",
+      "haben": [
+        "$(a_n) \\subset \\R$ nach oben beschränkt",
+        "$H$ die Menge der Häufungspunkte, $\\limsup a_n = \\sup H$ (mit $\\sup \\emptyset = -\\infty$)"
+      ],
+      "wollen": {
+        "md": "$\\limsup_{n\\to\\infty} a_n = \\lim_{n\\to\\infty} \\sup_{m \\ge n} a_m$; ist $H \\ne \\emptyset$, so ist das $\\max H$"
+      },
+      "szene": {
+        "widget": "sequence",
+        "params": {
+          "term": "(1-t-u)*(-1)^n*(1+1/n) + t*(1+1/(n+(1-(-1)^n)/2)) + u*(-1-1/(n+(1+(-1)^n)/2))",
+          "nMax": 30,
+          "n": 30,
+          "nSlider": false,
+          "height": 200,
+          "yRange": [
+            -2.2,
+            1.8
+          ],
+          "highlight": "parity",
+          "vars": [
+            {
+              "name": "t",
+              "label": "obere Hüllfolge",
+              "min": 0,
+              "max": 1,
+              "step": 0.05,
+              "value": 0,
+              "digits": 2
+            },
+            {
+              "name": "u",
+              "label": "untere Hüllfolge",
+              "min": 0,
+              "max": 1,
+              "step": 0.05,
+              "value": 0,
+              "digits": 2
+            }
+          ]
+        },
+        "caption": "Ein Beispiel zum Mitdenken: $a_n = (-1)^n\\bigl(1 + \\tfrac1n\\bigr)$."
+      },
+      "zuege": [
+        {
+          "frage": "Was weißt du über $c_n := \\sup_{m \\ge n} a_m$?",
+          "wahl": [
+            {
+              "md": "$c_n$ existiert, $a_n \\le c_n$ und $c_{n+1} \\le c_n$",
+              "richtig": true
+            },
+            {
+              "md": "$c_n$ existiert, $a_n \\le c_n$ und $c_{n+1} \\ge c_n$",
+              "warum": "Das Endstück ab $n + 1$ hat weniger Glieder als das ab $n$, sein Supremum ist also höchstens so groß. Die Folge $(c_n)$ fällt."
+            },
+            {
+              "md": "$c_n = a_n$: Das Supremum sitzt vorn im Endstück",
+              "warum": "Für $a_n = (-1)^n$ ist $c_1 = \\sup\\set{-1, 1, -1, \\dots} = 1$, aber $a_1 = -1$."
+            }
+          ],
+          "zeile": "Für jedes $n$ ist $\\set{a_m : m \\ge n}$ nichtleer und nach oben beschränkt, also existiert $c_n := \\sup_{m \\ge n} a_m \\in \\R$. Es gilt $a_n \\le c_n$ und $c_{n+1} \\le c_n$.",
+          "grund": "Vollständigkeitsaxiom; das Endstück ab $n + 1$ ist eine Teilmenge des Endstücks ab $n$.",
+          "szene": {
+            "to": {
+              "t": 1
+            },
+            "dur": 1400,
+            "caption": "Statt $a_n$ zeigt das Bild jetzt $c_n$: Die Werte fallen."
+          },
+          "stuetzt": [
+            "ax-vollstaendigkeit"
+          ]
+        },
+        {
+          "frage": "Welche Fallunterscheidung braucht der Beweis für die fallende Folge $(c_n)$?",
+          "wahl": [
+            {
+              "md": "$(c_n)$ nach unten unbeschränkt, oder beschränkt mit $c_n \\to S \\in \\R$",
+              "richtig": true
+            },
+            {
+              "md": "Keine: $(c_n)$ konvergiert stets nach dem Monotoniekriterium",
+              "warum": "Korollar 9.22 braucht eine Schranke nach unten. Für $a_n = -n$ ist $c_n = -n$, und das fällt unter jede Schranke."
+            },
+            {
+              "md": "$(a_n)$ konvergent oder nicht konvergent, je nach Folge",
+              "warum": "Über $(c_n)$ sagt das nichts: $(-1)^n$ konvergiert nicht, trotzdem gilt $c_n = 1$. Entscheidend ist, ob Korollar 9.22 auf $(c_n)$ anwendbar ist."
+            }
+          ],
+          "zeile": "Fall 1: $(c_n)$ ist nach unten unbeschränkt. Fall 2: $(c_n)$ ist nach unten beschränkt; dann gilt $c_n \\to S \\in \\R$ nach Korollar 9.22.",
+          "grund": "Eine fallende, nach unten beschränkte Folge konvergiert gegen ihr Infimum.",
+          "stuetzt": [
+            "s-monotonie"
+          ]
+        },
+        {
+          "frage": "Fall 1: $(c_n)$ ist nach unten unbeschränkt. Was folgt?",
+          "wahl": [
+            {
+              "md": "$c_n \\to -\\infty$, wegen $a_n \\le c_n$ auch $a_n \\to -\\infty$, also $H = \\emptyset$",
+              "richtig": true
+            },
+            {
+              "md": "Der Fall tritt nie ein, denn $c_n \\ge a_n$ hält $(c_n)$ oben",
+              "warum": "$c_n \\ge a_n$ hilft nicht, wenn die Glieder selbst fallen: Für $a_n = -n$ ist $c_n = -n$."
+            },
+            {
+              "md": "$c_n \\to -\\infty$, aber $H$ kann trotzdem reelle Punkte enthalten",
+              "warum": "Strebt $a_n \\to -\\infty$, so liegt jede Teilfolge ab einem Index unter jeder Schranke; keine ist beschränkt, keine konvergiert in $\\R$."
+            }
+          ],
+          "zeile": "Fall 1: Als fallende, nach unten unbeschränkte Folge divergiert $(c_n)$ bestimmt gegen $-\\infty$; aus $a_n \\le c_n$ folgt $a_n \\to -\\infty$ (Bemerkung 9.19). Keine Teilfolge konvergiert in $\\R$, also $H = \\emptyset$ und $\\limsup a_n = \\sup \\emptyset = -\\infty = \\lim c_n$.",
+          "grund": "Zu $R$ gibt es $N$ mit $c_N < -R$, wegen der Monotonie dann $c_n < -R$ für alle $n \\ge N$; dazu die Vereinbarung $\\sup\\emptyset = -\\infty$.",
+          "stuetzt": [
+            "def-bestimmt-divergent",
+            "def-limsup"
+          ]
+        },
+        {
+          "frage": "Fall 2: $c_n \\to S \\in \\R$. Wie zeigst du, dass $S$ ein Häufungspunkt ist?",
+          "wahl": [
+            {
+              "md": "Mit Lemma 9.30: zu $\\varepsilon$ und $N$ ein $m \\ge N$ mit $|a_m - S| < \\varepsilon$",
+              "richtig": true
+            },
+            {
+              "md": "$S$ ist Grenzwert der $c_n$, und die $c_n$ sind Folgenglieder",
+              "warum": "$c_n$ ist ein Supremum und muss kein Glied sein: Für $a_n = 1 - \\tfrac1n$ ist $c_n = 1$, und kein Glied ist $1$."
+            },
+            {
+              "md": "Zeigen, dass $a_n \\to S$; dann ist $S$ Häufungspunkt",
+              "warum": "Das ist zu viel verlangt: Für $(-1)^n$ ist $S = 1$, aber die Folge konvergiert nicht."
+            }
+          ],
+          "zeile": "Fall 2: Seien $\\varepsilon > 0$ und $N \\in \\N$. Gesucht ist ein $m \\ge N$ mit $|a_m - S| < \\varepsilon$; dann ist $S$ nach Lemma 9.30 ein Häufungspunkt.",
+          "grund": "Lemma 9.30 kennzeichnet Häufungspunkte ohne Teilfolge: Hinter jeder Schwelle liegt ein Glied nahe bei $S$.",
+          "stuetzt": [
+            "s-haeufungspunkt-eps"
+          ]
+        },
+        {
+          "frage": "Wie findest du dieses $m$?",
+          "wahl": [
+            {
+              "md": "$n \\ge N$ mit $|c_n - S| < \\tfrac\\varepsilon2$, dann $m \\ge n$ mit $a_m > c_n - \\tfrac\\varepsilon2$",
+              "richtig": true
+            },
+            {
+              "md": "Irgendein $m \\ge N$; wegen $a_m \\le c_m$ liegt $a_m$ dann nahe bei $S$",
+              "warum": "$a_m \\le c_m$ beschränkt nur von oben; $a_m$ kann weit darunter liegen. Für $(-1)^n$ und ungerades $m$ ist $a_m = -1$, aber $S = 1$."
+            },
+            {
+              "md": "$m := n$ für ein $n \\ge N$ mit $|c_n - S| < \\varepsilon$",
+              "warum": "$a_n$ kann weit unter $c_n$ liegen: Für $(-1)^n$ und ungerades $n$ ist $c_n = 1$, aber $a_n = -1$."
+            }
+          ],
+          "zeile": "Wähle $n \\ge N$ mit $|c_n - S| < \\tfrac\\varepsilon2$. Da $c_n - \\tfrac\\varepsilon2$ keine obere Schranke von $\\set{a_m : m \\ge n}$ ist, gibt es $m \\ge n$ mit $c_n - \\tfrac\\varepsilon2 < a_m \\le c_n$. Dann ist $m \\ge N$ und $|a_m - S| \\le |a_m - c_n| + |c_n - S| < \\varepsilon$.",
+          "grund": "$c_n \\to S$ liefert $n$ (auch $n \\ge N$ ist möglich); die $\\varepsilon$-Kennzeichnung des Supremums $c_n$ liefert $m$; dazu die Dreiecksungleichung.",
+          "stuetzt": [
+            "def-konvergenz",
+            "s-sup-eps"
+          ]
+        },
+        {
+          "frage": "Warum liegt kein Häufungspunkt über $S$?",
+          "wahl": [
+            {
+              "md": "Aus $a_{n_k} \\to h$ und $a_{n_k} \\le c_{n_k} \\to S$ folgt $h \\le S$",
+              "richtig": true
+            },
+            {
+              "md": "Alle Glieder erfüllen $a_n \\le S$, also auch jeder Grenzwert",
+              "warum": "Glieder dürfen über $S$ liegen: $a_n = \\tfrac1n$ hat $S = 0$, aber jedes Glied ist positiv."
+            },
+            {
+              "md": "Aus $a_{n_k} < c_{n_k}$ folgt $h < S$ für jeden Häufungspunkt",
+              "warum": "Strikte Ungleichungen überleben den Grenzübergang nicht, und $h = S$ kommt tatsächlich vor, denn $S$ selbst ist ein Häufungspunkt."
+            }
+          ],
+          "zeile": "Sei $h \\in H$, etwa $a_{n_k} \\to h$. Wegen $a_{n_k} \\le c_{n_k}$ und $c_{n_k} \\to S$ folgt $h \\le S$. Also ist $S = \\max H = \\sup H = \\limsup a_n$; in beiden Fällen gilt $\\limsup a_n = \\lim c_n$.",
+          "grund": "$(c_{n_k})_k$ ist Teilfolge von $(c_n)$ und erbt den Grenzwert $S$ (Satz 9.32); Grenzwerte erhalten $\\le$ (Satz 9.17).",
+          "szene": {
+            "caption": "Im Beispiel fallen die $c_n$ auf $S = 1$; kein Häufungspunkt liegt darüber."
+          },
+          "stuetzt": [
+            "s-teilfolge-grenzwert",
+            "s-ordnung",
+            "def-limsup"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$c_n$ existiert nach dem Vollständigkeitsaxiom, und $a_n \\le c_n$ sowie $c_{n+1} \\le c_n$ sind begründet.",
+          "Beide Fälle sind behandelt: $(c_n)$ nach unten unbeschränkt gibt $H = \\emptyset$ und $-\\infty$, sonst $c_n \\to S$ nach Korollar 9.22.",
+          "$S \\in H$ ist mit Lemma 9.30 gezeigt: $\\tfrac\\varepsilon2$ für $c_n$ und für $a_m$, und $m \\ge n \\ge N$.",
+          "Jeder Häufungspunkt $h$ erfüllt $h \\le S$, über $a_{n_k} \\le c_{n_k}$, Satz 9.32 und Satz 9.17."
+        ]
+      }
+    },
+    {
+      "id": "beweisfilm",
+      "type": "anim",
+      "md": "Die Idee von Satz 9.43 in sechs Zeilen: Man ersetzt jedes Glied durch das Supremum seines Endstücks.",
+      "widget": "derivation",
+      "params": {
+        "start": 0,
+        "lines": [
+          {
+            "tex": "a_n = (-1)^n\\bigl(1 + \\tfrac1n\\bigr)",
+            "why": "Eine springende Folge: $-2, \\tfrac32, -\\tfrac43, \\tfrac54, \\dots$"
+          },
+          {
+            "tex": "c_k = \\sup_{n \\ge k} a_n",
+            "why": "Das Supremum der Folge ab der Stelle $k$."
+          },
+          {
+            "tex": "c_1 \\ge c_2 \\ge c_3 \\ge \\dots",
+            "why": "Je weniger Glieder, desto kleiner das Supremum: $(c_k)$ fällt."
+          },
+          {
+            "tex": "c_k \\to 1 = \\limsup a_n",
+            "why": "Der Grenzwert der fallenden Folge ist der **Limes superior**."
+          },
+          {
+            "tex": "\\inf_{n \\ge k} a_n \\to -1 = \\liminf a_n",
+            "why": "Ebenso von unten: der **Limes inferior**."
+          },
+          {
+            "tex": "\\text{beschränkt: } \\liminf a_n = \\limsup a_n \\iff \\text{Konvergenz}",
+            "why": "Korollar 9.44, nur für beschränkte Folgen ($a_n = n$ hat beide gleich $\\infty$). Hier $-1 < 1$: keine Konvergenz."
+          }
+        ]
+      },
+      "int": [
+        "k"
+      ],
+      "timeline": [
+        {
+          "caption": "Eine Folge mit zwei Häufungspunkten.",
+          "to": {
+            "k": 1
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Wir schauen nur noch auf das Ende der Folge.",
+          "to": {
+            "k": 2
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Die Suprema fallen.",
+          "to": {
+            "k": 3
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Ihr Grenzwert ist der größte Häufungspunkt.",
+          "to": {
+            "k": 4
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Von unten genauso.",
+          "to": {
+            "k": 5
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Fallen beide zusammen, konvergiert eine beschränkte Folge.",
+          "to": {
+            "k": 6
+          },
+          "dur": 900
+        }
+      ],
+      "teil": "beweis"
+    },
+    {
       "type": "cloze",
-      "label": "Lücken",
+      "label": "Limes superior und inferior bestimmen",
       "md": "Bestimme $\\limsup$ und $\\liminf$ von $a_n = (-1)^n + \\tfrac1n$.\n\n$\\limsup =$ {{0}} $\\qquad \\liminf =$ {{1}}",
       "blanks": [
         {
@@ -193,34 +572,19 @@
           "tolerance": 0
         }
       ],
-      "explain": "Gerade Glieder $1 + \\tfrac1n \\to 1$, ungerade $-1 + \\tfrac1n \\to -1$.",
-      "id": "cl1"
-    },
-    {
-      "type": "truefalse",
-      "md": "$\\limsup a_n$ ist das Supremum der Menge der Folgenglieder.",
-      "answer": false,
-      "explain": "$a_n = \\tfrac{(-1)^n}{n}$: $\\sup = \\tfrac12$, aber $\\limsup = 0$. Der Limes superior ignoriert endlich viele Ausreißer.",
-      "label": "Verständnis",
-      "id": "tf1"
-    },
-    {
-      "type": "truefalse",
-      "md": "Für beschränkte Folgen gilt $\\limsup(a_n + b_n) \\le \\limsup a_n + \\limsup b_n$, nicht immer mit Gleichheit.",
-      "answer": true,
-      "explain": "$a_n = (-1)^n$, $b_n = -(-1)^n$: links $0$, rechts $2$.",
-      "label": "Klausur",
-      "id": "tf2"
+      "explain": "Gerade Glieder $1 + \\tfrac1n \\to 1$, ungerade $-1 + \\tfrac1n \\to -1$. Die Folge ist beschränkt, und jede konvergente Teilfolge hat unendlich viele gerade oder unendlich viele ungerade Indizes; also $H = \\set{-1, 1}$ (Beispiel 9.42).",
+      "id": "cl1",
+      "teil": "typen"
     },
     {
       "type": "numeric",
-      "label": "Klausur",
-      "md": "$a_n = 2^n$ für gerade, $3^n$ für ungerade $n$. Bestimme $\\limsup\\sqrt[n]{a_n}$.",
-      "answer": 3,
+      "md": "Sei $a_n = 5^n$ für gerade und $a_n = n \\cdot 2^n$ für ungerade $n$. Bestimme $\\liminf_{n\\to\\infty} \\sqrt[n]{a_n}$.",
+      "answer": 2,
       "tolerance": 0,
       "placeholder": "Zahl",
-      "explain": "Die Teilfolgen liefern $2$ und $3$, der größere ist der Limes superior. Damit hat $\\sum a_nx^n$ den Radius $\\tfrac13$.",
-      "id": "n1"
+      "explain": "Für gerade $n$ ist $\\sqrt[n]{a_n} = 5$, für ungerade $n$ ist $\\sqrt[n]{a_n} = 2\\sqrt[n]{n} \\to 2$ (Blatt 6, Aufgabe 4: $\\sqrt[n]{n} \\to 1$). Die Wurzeln sind beschränkt, und jede konvergente Teilfolge hat unendlich viele gerade oder unendlich viele ungerade Indizes. Also ist $H = \\set{2, 5}$ und $\\liminf \\sqrt[n]{a_n} = \\min H = 2$.",
+      "id": "n1",
+      "teil": "typen"
     },
     {
       "type": "multi",
@@ -243,61 +607,902 @@
           "why": "Der Limes inferior kann kleiner sein."
         }
       ],
-      "explain": "Genau diese zwei Eigenschaften kennzeichnen den Limes superior.",
-      "label": "Verständnis",
-      "id": "m1"
+      "explain": "Genau diese zwei Eigenschaften kennzeichnen den Limes superior. Die erste folgt aus Blatt 8, Aufgabe 1 mit $\\varepsilon = \\tfrac{c - 2}{2}$: dann $a_n \\le 2 + \\varepsilon < c$ für fast alle $n$; die zweite folgt, weil $2$ ein Häufungspunkt ist (Satz 9.43).",
+      "label": "Schranken aus Limes superior und inferior",
+      "id": "m1",
+      "teil": "typen"
     },
     {
       "type": "truefalse",
-      "md": "$\\limsup_{n \\to \\infty}\\sin n = 1$.",
+      "md": "Für beschränkte Folgen gilt $\\liminf(a_n + b_n) \\ge \\liminf a_n + \\liminf b_n$, nicht immer mit Gleichheit.",
       "answer": true,
-      "explain": "Die Reste $n \\bmod 2\\pi$ liegen dicht in $[0, 2\\pi)$, weil $\\pi$ irrational ist; $\\sin n$ kommt $1$ beliebig nahe.",
-      "label": "Extrem",
-      "id": "tf3"
+      "explain": "Für jedes $n$ ist $\\inf_{m \\ge n}(a_m + b_m) \\ge \\inf_{m \\ge n} a_m + \\inf_{m \\ge n} b_m$; mit Satz 9.43 und $n \\to \\infty$ folgt die Ungleichung. Gleichheit fehlt etwa bei $a_n = (-1)^n$, $b_n = -(-1)^n$: Es ist $a_n + b_n = 0$, links steht $0$, rechts $-1 + (-1) = -2$.",
+      "label": "Aussage prüfen",
+      "id": "tf2",
+      "teil": "typen"
+    },
+    {
+      "type": "truefalse",
+      "md": "$\\liminf_{n \\to \\infty}\\sin n = -1$.",
+      "answer": true,
+      "explain": "Die Reste von $n$ modulo $2\\pi$ liegen dicht in $[0, 2\\pi)$, weil $\\pi$ irrational ist. Also kommt $n$ immer wieder beliebig nahe an Stellen $\\tfrac{3\\pi}{2} + 2\\pi j$, an denen der Sinus $-1$ ist. Wegen $\\sin n \\ge -1$ ist $-1$ der kleinste Häufungspunkt. Die Dichtheit dieser Reste steht nicht im Skript.",
+      "label": "Über das Skript hinaus",
+      "id": "tf3",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-limsup",
       "level": 1,
-      "label": "Leicht",
-      "id": "g1"
+      "id": "g1",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-limsup",
       "level": 2,
-      "label": "Mittel",
-      "id": "g2"
+      "id": "g2",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-limsup",
       "level": 3,
-      "label": "Schwer",
-      "id": "g3"
+      "id": "g3",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-limsup",
       "level": 4,
-      "id": "g4"
+      "id": "g4",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-limsup",
       "level": 4,
-      "id": "g5"
+      "id": "g5",
+      "teil": "typen"
+    },
+    {
+      "type": "gang",
+      "id": "ana1-b08-1",
+      "teil": "blatt",
+      "knoten": "b8-1",
+      "label": "Blatt 8 · Aufgabe 1",
+      "titel": "Limes superior als Schranke",
+      "md": "Für eine reelle Folge $(a_n)$ gelte $\\limsup_{n\\to\\infty} a_n = a$ mit $a \\in (-\\infty, \\infty]$. Zu zeigen: Zu jedem $\\varepsilon > 0$ gibt es einen Index $N$, ab dem alle Glieder die Ungleichung $a_n \\le a + \\varepsilon$ erfüllen; dabei sei $\\infty + \\varepsilon = \\infty$.",
+      "haben": [
+        "$(a_n)$ ist eine Folge in $\\mathbb R$",
+        "$\\limsup_{n\\to\\infty} a_n = a \\in (-\\infty, \\infty]$"
+      ],
+      "wollen": {
+        "md": "Zu jedem $\\varepsilon > 0$ ein $N$ mit $a_n \\le a + \\varepsilon$ für alle $n \\ge N$",
+        "entpackt": "$\\forall \\varepsilon > 0\\ \\exists N \\in \\mathbb N\\ \\forall n \\ge N:\\ a_n \\le a + \\varepsilon$, wobei $\\infty + \\varepsilon = \\infty$"
+      },
+      "szene": {
+        "widget": "sequence",
+        "params": {
+          "term": "(1-t)*(-1)^n*(1+1/n) + t*(1+1/(n+(1-(-1)^n)/2))",
+          "nMax": 30,
+          "n": 30,
+          "nSlider": false,
+          "height": 200,
+          "yRange": [
+            -2.2,
+            1.8
+          ],
+          "highlight": "parity",
+          "limit": 1,
+          "limitLabel": "a = 1",
+          "eps": "eps",
+          "vars": [
+            {
+              "name": "eps",
+              "label": "ε",
+              "min": 0.05,
+              "max": 0.5,
+              "step": 0.05,
+              "value": 0.3,
+              "digits": 2
+            },
+            {
+              "name": "t",
+              "label": "cₙ statt aₙ",
+              "min": 0,
+              "max": 1,
+              "step": 0.05,
+              "value": 0,
+              "digits": 2
+            }
+          ],
+          "readout": "Ab $N = {2*ceil(1/(2*eps)) - 1|0}$ liegt kein Punkt über $a + \\varepsilon$."
+        },
+        "caption": "$a_n = (-1)^n\\bigl(1 + \\tfrac1n\\bigr)$ hat $\\limsup_{n\\to\\infty} a_n = 1$. Über der Oberkante $a + \\varepsilon$ des Bandes liegen nur endlich viele Glieder, im Band dagegen unendlich viele."
+      },
+      "zuege": [
+        {
+          "frage": "Welcher Wert von $a$ ist ohne Rechnung erledigt?",
+          "wahl": [
+            {
+              "md": "$a = \\infty$: Dann ist $a + \\varepsilon = \\infty$",
+              "richtig": true
+            },
+            {
+              "md": "$a = -\\infty$: Dann gilt $a_n \\to -\\infty$",
+              "warum": "Die Voraussetzung $a \\in (-\\infty, \\infty]$ schließt diesen Wert aus, und erledigt wäre dort nichts: Mit $-\\infty + \\varepsilon = -\\infty$ verlangte die Behauptung $a_n \\le -\\infty$, und das erfüllt keine reelle Zahl."
+            },
+            {
+              "md": "Keiner: Als Häufungspunkt ist $a$ immer reell",
+              "warum": "Der Limes superior kann $\\infty$ sein: $a_n = n$ ist nach oben unbeschränkt, also $\\limsup_{n\\to\\infty} a_n = \\infty$ nach Definition 9.41, und diese Folge hat nicht einmal einen Häufungspunkt."
+            }
+          ],
+          "zeile": "Fall $a = \\infty$: Für jedes $\\varepsilon > 0$ ist $a + \\varepsilon = \\infty$, und $a_n \\le \\infty$ gilt für alle $n$. Also leistet $N = 1$ das Verlangte.",
+          "grund": "Festlegung $\\infty + \\varepsilon = \\infty$; jede reelle Zahl ist kleiner als $\\infty$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Sei nun $a \\ne \\infty$. Was folgt daraus für die Folge $(a_n)$?",
+          "wahl": [
+            {
+              "md": "Sie ist nach oben beschränkt",
+              "richtig": true
+            },
+            {
+              "md": "Sie ist nach oben und nach unten beschränkt",
+              "warum": "Nach unten muss sie es nicht sein: $a_n = 0$ für gerade und $a_n = -n$ für ungerade $n$ hat nur den Häufungspunkt $0$, also $\\limsup_{n\\to\\infty} a_n = 0$, und ist nach unten unbeschränkt."
+            },
+            {
+              "md": "Sie konvergiert gegen $a$",
+              "warum": "Ein endlicher Limes superior erzwingt keine Konvergenz: $a_n = (-1)^n$ hat $\\limsup_{n\\to\\infty} a_n = 1$ und divergiert."
+            }
+          ],
+          "zeile": "Fall $a \\in \\mathbb R$ (wegen $a > -\\infty$ der einzige weitere): Dann ist $(a_n)$ nach oben beschränkt, denn sonst wäre $\\limsup_{n\\to\\infty} a_n = \\infty$.",
+          "grund": "Nach Definition 9.41 ist der Limes superior einer nach oben unbeschränkten Folge $\\infty$.",
+          "stuetzt": [
+            "def-limsup"
+          ]
+        },
+        {
+          "frage": "Welche Darstellung von $a$ führt zu einer Schranke für alle $a_n$ ab einem Index?",
+          "wahl": [
+            {
+              "md": "$a = \\lim_{n\\to\\infty} c_n$ mit $c_n := \\sup_{m \\ge n} a_m$",
+              "richtig": true
+            },
+            {
+              "md": "$a = \\lim_{k\\to\\infty} a_{n_k}$ für eine Teilfolge $(a_{n_k})$",
+              "warum": "Eine solche Teilfolge gibt es, $a$ ist ja der größte Häufungspunkt. Sie erfasst aber nur die Glieder $a_{n_k}$; über die Glieder zwischen den $n_k$ sagt sie nichts, und die Schranke soll für alle $a_n$ mit $n \\ge N$ gelten."
+            },
+            {
+              "md": "$a = \\sup_{n \\in \\mathbb N} a_n$, das Supremum aller Glieder",
+              "warum": "Der Limes superior ist nicht das Supremum aller Glieder: Für $a_n = \\tfrac1n$ ist $\\sup_n a_n = 1$, aber $\\limsup_{n\\to\\infty} a_n = 0$, und $a_n \\le 0$ gilt für kein $n$."
+            }
+          ],
+          "zeile": "Für $n \\in \\mathbb N$ sei $c_n := \\sup\\{a_m : m \\ge n\\}$, eine reelle Zahl, da die Menge nichtleer und nach oben beschränkt ist. Die $c_n$ fallen, und nach Satz 9.43 gilt $c_n \\to a$.",
+          "grund": "Satz 9.43, Teil 1, für die nach oben beschränkte Folge; da $a$ reell ist (nicht $-\\infty$), konvergieren die $c_n$ in $\\mathbb R$. Sie fallen, weil das Supremum über immer weniger Glieder läuft.",
+          "szene": {
+            "to": {
+              "t": 1
+            },
+            "dur": 1200,
+            "caption": "Aus jedem $a_n$ wird $c_n = \\sup_{m \\ge n} a_m$: Die $c_n$ fallen und laufen von oben gegen $a = 1$."
+          },
+          "stuetzt": [
+            "s-limsup-grenzwert",
+            "ax-vollstaendigkeit"
+          ]
+        },
+        {
+          "frage": "Wie gewinnst du aus $c_n \\to a$ das $N$?",
+          "wahl": [
+            {
+              "md": "Erst $\\varepsilon > 0$ festhalten, dann $N$ mit $c_n < a + \\varepsilon$ für $n \\ge N$",
+              "richtig": true
+            },
+            {
+              "md": "Erst $N$ mit $c_n < a + \\varepsilon$ für $n \\ge N$ wählen, dann $\\varepsilon > 0$ beliebig",
+              "warum": "Ein $N$, das vor $\\varepsilon$ feststeht, müsste für jedes $\\varepsilon$ taugen, also $c_n \\le a$ ab $N$ liefern. Für $a_n = \\tfrac1n$ ist aber $c_N = \\tfrac1N > a + \\varepsilon$, sobald $\\varepsilon < \\tfrac1N$. $N$ darf von $\\varepsilon$ abhängen."
+            },
+            {
+              "md": "Ein $N$ mit $c_n \\le a$ für $n \\ge N$; dann braucht man kein $\\varepsilon$",
+              "warum": "So ein $N$ gibt es im Allgemeinen nicht: Die $c_n$ fallen gegen $a$, also gilt $c_n \\ge a$ für alle $n$. Für $a_n = \\tfrac1n$ ist $c_n = \\tfrac1n > 0 = a$ für jedes $n$."
+            }
+          ],
+          "zeile": "Sei $\\varepsilon > 0$. Wegen $c_n \\to a$ gibt es $N \\in \\mathbb N$ mit $|c_n - a| < \\varepsilon$ für alle $n \\ge N$, insbesondere $c_n < a + \\varepsilon$.",
+          "grund": "Konvergenz der $c_n$ mit der Toleranz $\\varepsilon$. $N$ hängt von $\\varepsilon$ ab; gebraucht wird nur die obere Hälfte von $|c_n - a| < \\varepsilon$.",
+          "szene": {
+            "to": {
+              "eps": 0.1
+            },
+            "dur": 900,
+            "caption": "Bei kleinerem $\\varepsilon$ fallen die $c_n$ erst später unter $a + \\varepsilon$: $N$ hängt von $\\varepsilon$ ab."
+          },
+          "stuetzt": [
+            "def-konvergenz"
+          ]
+        },
+        {
+          "frage": "Wie kommt die Schranke von den $c_n$ zu den Gliedern $a_n$?",
+          "wahl": [
+            {
+              "md": "Mit $a_n \\le c_n$: Für $n \\ge N$ ist $a_n \\le c_n < a + \\varepsilon$",
+              "richtig": true
+            },
+            {
+              "md": "Mit $a_n \\to a$: Ab einem Index ist $a_n < a + \\varepsilon$",
+              "warum": "Die $a_n$ müssen nicht konvergieren: Für $a_n = (-1)^n$ ist $c_n = 1$ für alle $n$, also $c_n \\to 1$, doch $(a_n)$ springt zwischen $-1$ und $1$. Aus $c_n \\to a$ folgt nichts über die Konvergenz der $a_n$."
+            },
+            {
+              "md": "Als größter Häufungspunkt hat $a$ nur endlich viele Glieder über $a + \\varepsilon$",
+              "warum": "Das ist die Behauptung in anderen Worten, kein Argument. Dass oberhalb des größten Häufungspunkts nur endlich viele Glieder liegen, muss man gerade beweisen."
+            }
+          ],
+          "zeile": "Für jedes $n$ ist $a_n \\in \\{a_m : m \\ge n\\}$, also $a_n \\le c_n$. Für $n \\ge N$ folgt $a_n \\le c_n < a + \\varepsilon$. Da $\\varepsilon > 0$ beliebig war, ist die Behauptung bewiesen.",
+          "grund": "$c_n$ ist eine obere Schranke der Glieder ab dem Index $n$, und $a_n$ ist eines davon.",
+          "szene": {
+            "to": {
+              "t": 0
+            },
+            "dur": 1200,
+            "caption": "Zurück zu den $a_n$: Kein Glied liegt über seinem $c_n$, ab $N$ also keines über $a + \\varepsilon$."
+          },
+          "stuetzt": []
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Der Fall $a = \\infty$ ist eigens erledigt: $a + \\varepsilon = \\infty$, jedes $N$ passt.",
+          "Für $a \\in \\mathbb R$ ist begründet, dass $(a_n)$ nach oben beschränkt ist (sonst $\\limsup_{n\\to\\infty} a_n = \\infty$); damit sind die $c_n = \\sup_{m \\ge n} a_m$ reell.",
+          "$c_n \\to a$ ist mit Satz 9.43 begründet, und $a$ ist reell, weil $a > -\\infty$ vorausgesetzt ist.",
+          "$\\varepsilon > 0$ steht fest, bevor $N$ gewählt wird; $N$ kommt aus $c_n \\to a$ mit $c_n < a + \\varepsilon$ für alle $n \\ge N$.",
+          "Die Kette $a_n \\le c_n < a + \\varepsilon$ steht für alle $n \\ge N$ da, mit dem Grund für $a_n \\le c_n$."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-b08-2",
+      "teil": "blatt",
+      "knoten": "b8-2",
+      "label": "Blatt 8 · Aufgabe 2",
+      "titel": "Limes inferior als Schranke",
+      "md": "Für eine reelle Folge $(a_n)$ gelte $\\liminf_{n\\to\\infty} a_n = b$ mit $b \\in [-\\infty, \\infty)$. Zu zeigen: Zu jedem $\\varepsilon > 0$ gibt es einen Index $N$, ab dem alle Glieder die Ungleichung $a_n \\ge b - \\varepsilon$ erfüllen; dabei sei $-\\infty - \\varepsilon = -\\infty$.",
+      "haben": [
+        "$(a_n)$ ist eine Folge in $\\mathbb R$",
+        "$\\liminf_{n\\to\\infty} a_n = b \\in [-\\infty, \\infty)$"
+      ],
+      "wollen": {
+        "md": "Zu jedem $\\varepsilon > 0$ ein $N$ mit $a_n \\ge b - \\varepsilon$ für alle $n \\ge N$",
+        "entpackt": "$\\forall \\varepsilon > 0\\ \\exists N \\in \\mathbb N\\ \\forall n \\ge N:\\ a_n \\ge b - \\varepsilon$, wobei $-\\infty - \\varepsilon = -\\infty$"
+      },
+      "szene": {
+        "widget": "sequence",
+        "params": {
+          "term": "(1-t)*((-1)^n - 1/n) + t*(-1 - 1/(n+(1+(-1)^n)/2))",
+          "nMax": 30,
+          "n": 30,
+          "nSlider": false,
+          "height": 200,
+          "yRange": [
+            -2.2,
+            1.2
+          ],
+          "highlight": "parity",
+          "limit": -1,
+          "limitLabel": "b = −1",
+          "eps": "eps",
+          "vars": [
+            {
+              "name": "eps",
+              "label": "ε",
+              "min": 0.05,
+              "max": 0.5,
+              "step": 0.05,
+              "value": 0.3,
+              "digits": 2
+            },
+            {
+              "name": "t",
+              "label": "dₙ statt aₙ",
+              "min": 0,
+              "max": 1,
+              "step": 0.05,
+              "value": 0,
+              "digits": 2
+            }
+          ],
+          "readout": "Ab $N = {2*ceil((1/eps - 1)/2)|0}$ liegt kein Punkt unter $b - \\varepsilon$."
+        },
+        "caption": "$a_n = (-1)^n - \\tfrac1n$ hat $\\liminf_{n\\to\\infty} a_n = -1$. Unter der Unterkante $b - \\varepsilon$ des Bandes liegen nur endlich viele Glieder, im Band dagegen unendlich viele."
+      },
+      "zuege": [
+        {
+          "frage": "Was ist im Fall $b = -\\infty$ zu zeigen?",
+          "wahl": [
+            {
+              "md": "Nichts: $a_n \\ge -\\infty$ gilt für jedes $n$",
+              "richtig": true
+            },
+            {
+              "md": "Dass $a_n \\to -\\infty$ gilt",
+              "warum": "Das wird nicht verlangt, und es stimmt auch nicht immer: $a_n = (-1)^n n$ hat $\\liminf_{n\\to\\infty} a_n = -\\infty$, doch die geraden Glieder wachsen über jede Schranke."
+            },
+            {
+              "md": "Nichts: Die Voraussetzung schließt $b = -\\infty$ aus",
+              "warum": "Ausgeschlossen ist $b = \\infty$, nicht $b = -\\infty$: Das Intervall $[-\\infty, \\infty)$ enthält $-\\infty$. Etwa $a_n = -n$ hat $\\liminf_{n\\to\\infty} a_n = -\\infty$, und auch dieser Fall gehört zum Beweis."
+            }
+          ],
+          "zeile": "Fall $b = -\\infty$: Für jedes $\\varepsilon > 0$ ist $b - \\varepsilon = -\\infty$, und $a_n \\ge -\\infty$ gilt für alle $n$; $N = 1$ reicht.",
+          "grund": "Festlegung $-\\infty - \\varepsilon = -\\infty$; jede reelle Zahl ist größer als $-\\infty$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Sei nun $b \\ne -\\infty$. Welche Schranke hat die Folge dann sicher?",
+          "wahl": [
+            {
+              "md": "Eine untere: $(a_n)$ ist nach unten beschränkt",
+              "richtig": true
+            },
+            {
+              "md": "Eine obere: $(a_n)$ ist nach oben beschränkt",
+              "warum": "Der Limes inferior begrenzt die Folge nicht nach oben: $a_n = n$ für gerade und $a_n = 0$ für ungerade $n$ hat $\\liminf_{n\\to\\infty} a_n = 0$ und ist nach oben unbeschränkt."
+            },
+            {
+              "md": "Keine: Bei reellem $b$ darf die Folge nach beiden Seiten fliehen",
+              "warum": "Nach unten nicht: Ohne untere Schranke wäre $\\liminf_{n\\to\\infty} a_n = -\\infty$ nach Definition 9.41, und $b$ ist hier reell."
+            }
+          ],
+          "zeile": "Fall $b \\in \\mathbb R$ (wegen $b < \\infty$ der einzige weitere): Dann ist $(a_n)$ nach unten beschränkt, denn sonst wäre $\\liminf_{n\\to\\infty} a_n = -\\infty$.",
+          "grund": "Nach Definition 9.41 ist der Limes inferior einer nach unten unbeschränkten Folge $-\\infty$.",
+          "stuetzt": [
+            "def-limsup"
+          ]
+        },
+        {
+          "frage": "Welche Hilfsfolge gehört zum Limes inferior?",
+          "wahl": [
+            {
+              "md": "$d_n := \\inf_{m \\ge n} a_m$, wachsend mit $d_n \\to b$",
+              "richtig": true
+            },
+            {
+              "md": "$c_n := \\sup_{m \\ge n} a_m$, fallend mit $c_n \\to b$",
+              "warum": "Die Suprema der Endstücke streben gegen den Limes superior, nicht gegen $b$: Für $a_n = (-1)^n$ ist $c_n = 1$ für alle $n$, aber $b = -1$. Ist die Folge nach oben unbeschränkt, sind die $c_n$ nicht einmal reell."
+            },
+            {
+              "md": "$d_n := \\inf_{m \\ge n} a_m$, fallend mit $d_n \\to b$",
+              "warum": "Die Richtung stimmt nicht: Für größeres $n$ wird das Infimum über weniger Glieder gebildet, also gilt $d_{n+1} \\ge d_n$. Für $a_n = -\\tfrac1n$ ist $d_n = -\\tfrac1n$, und das wächst."
+            }
+          ],
+          "zeile": "Für $n \\in \\mathbb N$ sei $d_n := \\inf\\{a_m : m \\ge n\\}$, eine reelle Zahl, da die Menge nichtleer und nach unten beschränkt ist. Die $d_n$ wachsen, und nach Satz 9.43 gilt $d_n \\to b$.",
+          "grund": "Satz 9.43, Teil 2, für die nach unten beschränkte Folge; da $b$ reell ist (nicht $\\infty$), konvergieren die $d_n$ in $\\mathbb R$. Sie wachsen, weil das Infimum über immer weniger Glieder läuft.",
+          "szene": {
+            "to": {
+              "t": 1
+            },
+            "dur": 1200,
+            "caption": "Aus jedem $a_n$ wird $d_n = \\inf_{m \\ge n} a_m$: Die $d_n$ wachsen und laufen von unten gegen $b = -1$."
+          },
+          "stuetzt": [
+            "s-limsup-grenzwert",
+            "ax-vollstaendigkeit"
+          ]
+        },
+        {
+          "frage": "Zu $\\varepsilon > 0$ liefert $d_n \\to b$ ein $N$. Welche Schranke für die $d_n$ nimmst du mit?",
+          "wahl": [
+            {
+              "md": "Die untere: $d_n > b - \\varepsilon$ für alle $n \\ge N$",
+              "richtig": true
+            },
+            {
+              "md": "Die obere: $d_n < b + \\varepsilon$ für alle $n \\ge N$",
+              "warum": "Die obere Hälfte gilt hier ohnehin, denn die $d_n$ wachsen gegen $b$, also $d_n \\le b$. Sie sagt nur, dass die $d_n$ nicht zu hoch liegen. Verlangt ist, dass kein $a_n$ zu tief liegt, und über $a_n \\ge d_n$ trägt dazu nur eine untere Schranke für $d_n$."
+            },
+            {
+              "md": "Keine: $d_n \\ge b$ gilt ohnehin für alle $n$",
+              "warum": "Umgekehrt: Die $d_n$ wachsen gegen $b$, also gilt $d_n \\le b$. Für $a_n = -\\tfrac1n$ ist $d_n = -\\tfrac1n < 0 = b$ für jedes $n$. Ohne das $\\varepsilon$ geht es nicht."
+            }
+          ],
+          "zeile": "Sei $\\varepsilon > 0$. Wegen $d_n \\to b$ gibt es $N \\in \\mathbb N$ mit $|d_n - b| < \\varepsilon$ für alle $n \\ge N$, insbesondere $d_n > b - \\varepsilon$.",
+          "grund": "Konvergenz der $d_n$ mit der Toleranz $\\varepsilon$. $N$ hängt von $\\varepsilon$ ab; da die Glieder nach unten abgeschätzt werden, zählt die untere Hälfte von $|d_n - b| < \\varepsilon$.",
+          "szene": {
+            "to": {
+              "eps": 0.1
+            },
+            "dur": 900,
+            "caption": "Bei kleinerem $\\varepsilon$ steigen die $d_n$ erst später über $b - \\varepsilon$: $N$ hängt von $\\varepsilon$ ab."
+          },
+          "stuetzt": [
+            "def-konvergenz"
+          ]
+        },
+        {
+          "frage": "Warum liegt dann jedes $a_n$ mit $n \\ge N$ über $b - \\varepsilon$?",
+          "wahl": [
+            {
+              "md": "Wegen $a_n \\ge d_n$: Es gilt $a_n \\ge d_n > b - \\varepsilon$",
+              "richtig": true
+            },
+            {
+              "md": "Wegen $a_n \\le d_n$: Es gilt $a_n \\le d_n < b + \\varepsilon$",
+              "warum": "Zweimal falsch herum: $d_n$ ist das Infimum der Glieder ab $n$, also $a_n \\ge d_n$; für $a_n = (-1)^n$ ist $a_2 = 1 > -1 = d_2$. Und eine Kette $a_n \\le \\dots < b + \\varepsilon$ schätzt $a_n$ nach oben ab, verlangt ist eine untere Schranke."
+            },
+            {
+              "md": "Wegen einer Teilfolge $a_{n_k} \\to b$: Ab einem $K$ ist $a_{n_k} > b - \\varepsilon$",
+              "warum": "Das erfasst nur die Glieder $a_{n_k}$. Verlangt ist $a_n \\ge b - \\varepsilon$ für alle $n \\ge N$; über die Glieder zwischen den $n_k$ sagt die Teilfolge nichts."
+            }
+          ],
+          "zeile": "Für jedes $n$ ist $a_n \\in \\{a_m : m \\ge n\\}$, also $a_n \\ge d_n$. Für $n \\ge N$ folgt $a_n \\ge d_n > b - \\varepsilon$. Da $\\varepsilon > 0$ beliebig war, ist die Behauptung bewiesen.",
+          "grund": "$d_n$ ist eine untere Schranke der Glieder ab dem Index $n$, und $a_n$ ist eines davon.",
+          "szene": {
+            "to": {
+              "t": 0
+            },
+            "dur": 1200,
+            "caption": "Zurück zu den $a_n$: Kein Glied liegt unter seinem $d_n$, ab $N$ also keines unter $b - \\varepsilon$."
+          },
+          "stuetzt": []
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Der Fall $b = -\\infty$ ist eigens erledigt: $b - \\varepsilon = -\\infty$, jedes $N$ passt.",
+          "Für $b \\in \\mathbb R$ ist begründet, dass $(a_n)$ nach unten beschränkt ist (sonst $\\liminf_{n\\to\\infty} a_n = -\\infty$); damit sind die $d_n = \\inf_{m \\ge n} a_m$ reell.",
+          "Benutzt ist das Infimum der Endstücke, nicht das Supremum, und $d_n \\to b$ ist mit Satz 9.43 begründet ($b$ reell, weil $b < \\infty$ vorausgesetzt ist).",
+          "$\\varepsilon > 0$ steht vor der Wahl von $N$, und aus $|d_n - b| < \\varepsilon$ ist die untere Hälfte $d_n > b - \\varepsilon$ genommen.",
+          "Für alle $n \\ge N$ steht $a_n \\ge d_n > b - \\varepsilon$ da, mit dem Grund für $a_n \\ge d_n$."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-b08-4a",
+      "teil": "blatt",
+      "knoten": "b8-4",
+      "label": "Blatt 8 · Aufgabe 4 · a)",
+      "titel": "Teleskopprodukt nach unten",
+      "md": "Für jede Folge $(a_n)$ positiver Zahlen gilt $\\liminf_{n\\to\\infty} \\frac{a_{n+1}}{a_n} \\le \\liminf_{n\\to\\infty} \\sqrt[n]{a_n} \\le \\limsup_{n\\to\\infty} \\sqrt[n]{a_n} \\le \\limsup_{n\\to\\infty} \\frac{a_{n+1}}{a_n}$; hier geht es um die linke Ungleichung im Fall, dass der Limes inferior der Quotienten endlich ist. Die mittlere braucht keinen eigenen Beweis: Die Folge $(\\sqrt[n]{a_n})$ ist nach unten durch $0$ beschränkt, und ist sie auch nach oben beschränkt, so sind nach Satz 9.43 Limes inferior und Limes superior ihr kleinster und ihr größter Häufungspunkt, sonst ist der Limes superior $\\infty$.",
+      "haben": [
+        "$a_n > 0$ für alle $n \\in \\mathbb N$",
+        "$q := \\liminf_{n\\to\\infty} \\frac{a_{n+1}}{a_n} < \\infty$"
+      ],
+      "wollen": {
+        "md": "$q \\le \\liminf_{n\\to\\infty} \\sqrt[n]{a_n}$"
+      },
+      "szene": {
+        "widget": "sequence",
+        "params": {
+          "term": "c^(1/n)*1.5",
+          "nMax": 40,
+          "n": 40,
+          "nSlider": false,
+          "height": 190,
+          "yRange": [
+            0,
+            3.2
+          ],
+          "limit": 1.5,
+          "limitLabel": "1,5",
+          "vars": [
+            {
+              "name": "c",
+              "label": "C",
+              "min": 0.01,
+              "max": 4,
+              "step": 0.01,
+              "value": 2,
+              "digits": 2
+            }
+          ],
+          "readout": "$n = {N|0}$: $\\sqrt[n]{C} \\cdot 1{,}5 = {a|3}$"
+        },
+        "caption": "Ein Beispiel: Für $a_n = C \\cdot 1{,}5^n$ ist jeder Quotient $\\frac{a_{n+1}}{a_n}$ gleich $1{,}5$. Die Punkte zeigen $\\sqrt[n]{a_n}$ bis $n = 40$; verschiebe $C$."
+      },
+      "zuege": [
+        {
+          "frage": "Gibt es einen Wert von $q$, für den die Behauptung ohne $\\varepsilon$-Argument folgt?",
+          "wahl": [
+            {
+              "md": "Ja, $q = 0$: Dann gilt $\\liminf_{n\\to\\infty} \\sqrt[n]{a_n} \\ge 0 = q$ sofort",
+              "richtig": true
+            },
+            {
+              "md": "Ja, $q = 0$: Dann gilt $\\liminf_{n\\to\\infty} \\sqrt[n]{a_n} = 0$ sofort",
+              "warum": "Gleichheit folgt nicht. Für $a_n = n^{(-1)^n}$ ist $q = 0$, denn bei geradem $n$ ist $\\frac{a_{n+1}}{a_n} = \\frac{1}{n(n+1)}$; trotzdem gilt $\\sqrt[n]{a_n} = n^{\\pm 1/n} \\to 1$."
+            },
+            {
+              "md": "Nein; auch $q = 0$ läuft über ein $\\varepsilon > 0$ und die Schranke $q - \\varepsilon$",
+              "warum": "Für $q = 0$ ist $q - \\varepsilon < 0$: Die Schranke $\\frac{a_{n+1}}{a_n} \\ge -\\varepsilon$ sagt nichts, und aus negativen Schranken entsteht weder ein gültiges Produkt noch eine $n$-te Wurzel."
+            }
+          ],
+          "zeile": "Alle Quotienten $\\frac{a_{n+1}}{a_n}$ und alle $\\sqrt[n]{a_n}$ sind positiv, also $q \\ge 0$ und $\\liminf_{n\\to\\infty} \\sqrt[n]{a_n} \\ge 0$. Für $q = 0$ ist damit $\\liminf_{n\\to\\infty} \\sqrt[n]{a_n} \\ge q$ gezeigt; sei ab jetzt $q > 0$.",
+          "grund": "Bemerkung 9.46 mit der konstanten Folge $0$: Aus $0 < \\frac{a_{n+1}}{a_n}$ und $0 < \\sqrt[n]{a_n}$ folgen $q \\ge 0$ und $\\liminf_{n\\to\\infty} \\sqrt[n]{a_n} \\ge 0$.",
+          "stuetzt": [
+            "s-limsup-monoton"
+          ]
+        },
+        {
+          "frage": "Welche $\\varepsilon$ lässt du für $q > 0$ zu?",
+          "wahl": [
+            {
+              "md": "Jedes $\\varepsilon$ mit $0 < \\varepsilon < q$",
+              "richtig": true
+            },
+            {
+              "md": "Jedes $\\varepsilon > 0$, auch $\\varepsilon \\ge q$",
+              "warum": "Für $\\varepsilon \\ge q$ ist $q - \\varepsilon \\le 0$, und die Schranke $\\frac{a_{n+1}}{a_n} \\ge q - \\varepsilon$ sagt nichts. Ungleichungen mit negativer Seite darf man nicht multiplizieren: Aus $1 \\ge -2$ folgt nicht $1 \\cdot 1 \\ge (-2) \\cdot (-2)$."
+            },
+            {
+              "md": "Ein festes $\\varepsilon$, etwa $\\varepsilon = \\frac{q}{2}$",
+              "warum": "Dann endet der Beweis bei $\\liminf_{n\\to\\infty} \\sqrt[n]{a_n} \\ge \\frac{q}{2}$. Um bis $q$ zu kommen, muss $\\varepsilon$ beliebig klein sein dürfen."
+            }
+          ],
+          "zeile": "Sei $\\varepsilon \\in (0, q)$ beliebig. Dann ist $q - \\varepsilon > 0$.",
+          "grund": "Eine positive Schranke lässt sich später multiplizieren und radizieren; dass $\\varepsilon$ beliebig klein sein darf, trägt den Schluss am Ende bis $q$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Welche Schranke für die Quotienten liefert Aufgabe 2?",
+          "wahl": [
+            {
+              "md": "Ein $n_0$ mit $\\frac{a_{n+1}}{a_n} \\ge q - \\varepsilon$ für alle $n \\ge n_0$",
+              "richtig": true
+            },
+            {
+              "md": "Ein $n_0$ mit $\\frac{a_{n+1}}{a_n} \\ge q$ für alle $n \\ge n_0$",
+              "warum": "Der Limes inferior darf von unten erreicht werden. Für $a_n = \\frac1n$ ist $\\frac{a_{n+1}}{a_n} = \\frac{n}{n+1} < 1 = q$ für jedes $n$."
+            },
+            {
+              "md": "Ein $n_0$ mit $\\abs{\\frac{a_{n+1}}{a_n} - q} < \\varepsilon$ für alle $n \\ge n_0$",
+              "warum": "Das hieße $\\frac{a_{n+1}}{a_n} \\to q$, doch der Limes inferior ist kein Grenzwert. Für $a_n = 2 + (-1)^n$ ist $q = \\frac13$, aber jeder zweite Quotient ist $3$."
+            }
+          ],
+          "zeile": "Nach Aufgabe 2 gibt es $n_0 \\in \\mathbb N$ mit $\\frac{a_{n+1}}{a_n} \\ge q - \\varepsilon$ für alle $n \\ge n_0$.",
+          "grund": "Aufgabe 2 dieses Blatts, angewandt auf die Folge der Quotienten mit $b = q \\in (0, \\infty)$; $n_0$ hängt von $\\varepsilon$ ab.",
+          "stuetzt": [
+            "b8-2"
+          ]
+        },
+        {
+          "frage": "Wie schätzt du $a_n$ für $n > n_0$ nach unten ab?",
+          "wahl": [
+            {
+              "md": "$\\frac{a_n}{a_{n_0}} = \\prod_{k=n_0}^{n-1} \\frac{a_{k+1}}{a_k} \\ge (q-\\varepsilon)^{n-n_0}$",
+              "richtig": true
+            },
+            {
+              "md": "$\\frac{a_n}{a_{n_0}} = \\sum_{k=n_0}^{n-1} \\frac{a_{k+1}}{a_k} \\ge (n-n_0)(q-\\varepsilon)$",
+              "warum": "Der Quotient zerfällt in ein Produkt, nicht in eine Summe. Für $a_n = 2^n$ ist $\\frac{a_{n_0+3}}{a_{n_0}} = 8$, die Summe der drei Quotienten aber $6$."
+            },
+            {
+              "md": "$\\frac{a_n}{a_1} = \\prod_{k=1}^{n-1} \\frac{a_{k+1}}{a_k} \\ge (q-\\varepsilon)^{n-1}$",
+              "warum": "Die Schranke gilt erst ab $n_0$, davor können Quotienten winzig sein. Für $a_1 = 1$ und $a_n = 10^{-6}$ ($n \\ge 2$) ist $q = 1$; mit $\\varepsilon = \\frac12$ passt $n_0 = 2$, aber $\\frac{a_2}{a_1} = 10^{-6} < \\frac12$."
+            }
+          ],
+          "zeile": "Für $n > n_0$ ist $\\frac{a_n}{a_{n_0}} = \\prod_{k=n_0}^{n-1} \\frac{a_{k+1}}{a_k} \\ge (q-\\varepsilon)^{n-n_0}$. Mit $C := a_{n_0}(q-\\varepsilon)^{-n_0} > 0$ gilt also $a_n \\ge C\\,(q-\\varepsilon)^n$ für alle $n \\ge n_0$ (für $n = n_0$ mit Gleichheit).",
+          "grund": "Das Produkt teleskopiert, jeder seiner $n - n_0$ Faktoren ist mindestens $q - \\varepsilon > 0$, und Ungleichungen zwischen positiven Zahlen darf man multiplizieren; $C$ hängt von $\\varepsilon$ und $n_0$ ab, nicht von $n$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Was ergibt die $n$-te Wurzel aus $a_n \\ge C\\,(q-\\varepsilon)^n$?",
+          "wahl": [
+            {
+              "md": "$\\sqrt[n]{a_n} \\ge \\sqrt[n]{C}\\,(q-\\varepsilon)$ für alle $n \\ge n_0$",
+              "richtig": true
+            },
+            {
+              "md": "$\\sqrt[n]{a_n} \\ge C\\,(q-\\varepsilon)$ für alle $n \\ge n_0$",
+              "warum": "Die Wurzel wirkt auf beide Faktoren: $\\sqrt[n]{C\\,x^n} = \\sqrt[n]{C}\\,x$. Für $a_n = 4$ (alle $n$) ist $q = 1$; mit $\\varepsilon = \\frac12$ passt $n_0 = 1$, also $C = 8$, aber $\\sqrt{a_2} = 2 < C\\,(q - \\varepsilon) = 4$."
+            },
+            {
+              "md": "$\\sqrt[n]{a_n} \\ge q - \\varepsilon$ für alle $n \\ge n_0$",
+              "warum": "Das unterschlägt den Faktor $\\sqrt[n]{C}$, und der ist kleiner als $1$, wenn $C < 1$ ist. Für $a_n = \\frac12$ (alle $n$) ist $q = 1$; mit $\\varepsilon = \\frac14$ passt $n_0 = 1$, aber $a_1 = \\frac12 < \\frac34$."
+            }
+          ],
+          "zeile": "Für alle $n \\ge n_0$ gilt $\\sqrt[n]{a_n} \\ge \\sqrt[n]{C\\,(q-\\varepsilon)^n} = \\sqrt[n]{C}\\,(q-\\varepsilon)$.",
+          "grund": "Die $n$-te Wurzel ist auf $(0, \\infty)$ streng wachsend und multiplikativ (Satz 4.6).",
+          "szene": {
+            "set": {
+              "c": 0.5
+            },
+            "caption": "Die Schranke $C\\,(q-\\varepsilon)^n$ ist gebaut wie das Beispiel. Die Punkte zeigen ihre $n$-te Wurzel $\\sqrt[n]{C}\\,(q-\\varepsilon)$ für $C = \\tfrac12$ und $q - \\varepsilon = 1{,}5$: Sie liegt unter $q - \\varepsilon$ und steigt."
+          },
+          "stuetzt": [
+            "s-potenzen"
+          ]
+        },
+        {
+          "frage": "Was folgt aus dieser Schranke für $\\liminf_{n\\to\\infty} \\sqrt[n]{a_n}$?",
+          "wahl": [
+            {
+              "md": "$\\liminf_{n\\to\\infty} \\sqrt[n]{a_n} \\ge q - \\varepsilon$ nach Bemerkung 9.46",
+              "richtig": true
+            },
+            {
+              "md": "Nur $\\liminf_{n\\to\\infty} \\sqrt[n]{a_n} \\ge 0$, falls $C < 1$ ist",
+              "warum": "Auch für $C < 1$ gilt $\\sqrt[n]{C} \\to 1$ (Blatt 6, Aufgabe 4): Für $C = 10^{-6}$ ist $\\sqrt[100]{C} \\approx 0{,}87$ und $\\sqrt[1000]{C} \\approx 0{,}986$. Für einzelne $n$ zählt $C$, im Grenzwert nicht."
+            },
+            {
+              "md": "$\\lim_{n\\to\\infty} \\sqrt[n]{a_n} \\ge q - \\varepsilon$ nach Satz 9.17",
+              "warum": "Satz 9.17 vergleicht Grenzwerte und setzt voraus, dass beide Folgen konvergieren. Ob $(\\sqrt[n]{a_n})$ konvergiert, ist nicht bekannt; den Limes inferior gibt es immer, und Bemerkung 9.46 vergleicht ihn."
+            }
+          ],
+          "zeile": "Nach Blatt 6, Aufgabe 4 gilt $\\sqrt[n]{C} \\to 1$, also $\\sqrt[n]{C}\\,(q-\\varepsilon) \\to q - \\varepsilon$. Mit Bemerkung 9.46, angewandt auf die Glieder ab $n_0$, folgt $\\liminf_{n\\to\\infty} \\sqrt[n]{a_n} \\ge \\lim_{n\\to\\infty} \\sqrt[n]{C}\\,(q-\\varepsilon) = q - \\varepsilon$.",
+          "grund": "Bemerkung 9.46 braucht die Ungleichung nur für fast alle $n$, denn endlich viele Glieder ändern weder Häufungspunkte noch Beschränktheit (Bemerkung 9.51); der Limes inferior einer konvergenten Folge ist ihr Grenzwert (Korollar 9.44).",
+          "szene": {
+            "set": {
+              "c": 0.02
+            },
+            "caption": "Mit $C = 0{,}02$ beginnt die Schranke tief unten und strebt doch gegen $q - \\varepsilon$, denn $\\sqrt[n]{C} \\to 1$ für jedes $C > 0$."
+          },
+          "stuetzt": [
+            "b6-4",
+            "s-grenzwertsaetze",
+            "s-limsup-monoton",
+            "s-limsup-konvergenz"
+          ]
+        },
+        {
+          "frage": "Wie kommst du von $\\liminf_{n\\to\\infty} \\sqrt[n]{a_n} \\ge q - \\varepsilon$ für jedes $\\varepsilon \\in (0, q)$ zu $q$?",
+          "wahl": [
+            {
+              "md": "$\\varepsilon \\in (0, q)$ war beliebig, also $\\liminf_{n\\to\\infty} \\sqrt[n]{a_n} \\ge q$",
+              "richtig": true
+            },
+            {
+              "md": "$\\varepsilon = 0$ einsetzen, also $\\liminf_{n\\to\\infty} \\sqrt[n]{a_n} \\ge q$",
+              "warum": "$\\varepsilon = 0$ ist nicht erlaubt: Dann gäbe es im Allgemeinen kein $n_0$, etwa bei $a_n = \\frac1n$, wo jeder Quotient unter $q = 1$ liegt. Der Schluss läuft über alle $\\varepsilon > 0$ zugleich."
+            },
+            {
+              "md": "$\\varepsilon \\to 0$ gehen lassen, also $\\liminf_{n\\to\\infty} \\sqrt[n]{a_n} = q$",
+              "warum": "Die Abschätzungen gehen nur in eine Richtung. Für $a_n = 2 + (-1)^n$ ist $q = \\frac13$, aber $\\sqrt[n]{a_n} \\to 1$."
+            }
+          ],
+          "zeile": "Wäre $L := \\liminf_{n\\to\\infty} \\sqrt[n]{a_n} < q$, so läge $\\varepsilon := \\frac{q - L}{2}$ wegen $0 \\le L < q$ in $(0, q)$, und es folgte $L \\ge q - \\varepsilon = \\frac{q + L}{2} > L$. Also ist $\\liminf_{n\\to\\infty} \\sqrt[n]{a_n} \\ge q$; zusammen mit dem Fall $q = 0$ gilt die linke Ungleichung für jedes $q < \\infty$.",
+          "grund": "Die Schranke $L \\ge q - \\varepsilon$ gilt für jedes einzelne $\\varepsilon \\in (0, q)$ und enthält weder $n_0$ noch $C$, also darf man $\\varepsilon$ nachträglich passend zu $L$ wählen.",
+          "stuetzt": []
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Der Fall $q = 0$ ist eigens erledigt ($\\sqrt[n]{a_n} > 0$), und für $q > 0$ ist $\\varepsilon \\in (0, q)$ beliebig, sodass $q - \\varepsilon > 0$.",
+          "Aufgabe 2 ist zitiert: $\\frac{a_{n+1}}{a_n} \\ge q - \\varepsilon$ für alle $n \\ge n_0$, mit $n_0$ abhängig von $\\varepsilon$.",
+          "Das Teleskopprodukt steht da: $a_n \\ge a_{n_0}(q-\\varepsilon)^{n-n_0} = C\\,(q-\\varepsilon)^n$ für $n \\ge n_0$, mit $C > 0$ unabhängig von $n$.",
+          "Nach der $n$-ten Wurzel ist $\\sqrt[n]{C} \\to 1$ mit Blatt 6, Aufgabe 4 begründet, und $\\liminf_{n\\to\\infty} \\sqrt[n]{a_n} \\ge q - \\varepsilon$ ist mit Bemerkung 9.46 geschlossen, obwohl die Schranke erst ab $n_0$ gilt.",
+          "Der Schluss von $q - \\varepsilon$ auf $q$ ist ausgeführt, nicht durch Einsetzen von $\\varepsilon = 0$."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-b08-4a-inf",
+      "teil": "blatt",
+      "knoten": "b8-4",
+      "label": "Blatt 8 · Aufgabe 4 · a), Fall ∞",
+      "titel": "Quotienten über jeder Schranke",
+      "md": "Ist für eine Folge $(a_n)$ positiver Zahlen $\\liminf_{n\\to\\infty} \\frac{a_{n+1}}{a_n} = \\infty$, so gilt die linke Ungleichung der Kette ebenfalls.",
+      "haben": [
+        "$a_n > 0$ für alle $n \\in \\mathbb N$",
+        "$\\liminf_{n\\to\\infty} \\frac{a_{n+1}}{a_n} = \\infty$"
+      ],
+      "wollen": {
+        "md": "$\\infty \\le \\liminf_{n\\to\\infty} \\sqrt[n]{a_n}$"
+      },
+      "zuege": [
+        {
+          "frage": "Was verlangt die Ungleichung $\\infty \\le \\liminf_{n\\to\\infty} \\sqrt[n]{a_n}$ genau?",
+          "wahl": [
+            {
+              "md": "$\\liminf_{n\\to\\infty} \\sqrt[n]{a_n} = \\infty$, also $\\liminf_{n\\to\\infty} \\sqrt[n]{a_n} \\ge r$ für jedes $r > 0$",
+              "richtig": true
+            },
+            {
+              "md": "Nichts: Eine Ungleichung mit $\\infty$ ist immer erfüllt",
+              "warum": "Immer erfüllt ist $x \\le \\infty$. Hier steht $\\infty$ links, und $\\infty \\le x$ gilt nur für $x = \\infty$; das ist die stärkste mögliche Aussage über $x$."
+            },
+            {
+              "md": "Die Folge $(\\sqrt[n]{a_n})$ ist nach oben unbeschränkt",
+              "warum": "Unbeschränkt heißt nur $\\limsup_{n\\to\\infty} \\sqrt[n]{a_n} = \\infty$: Die Folge $1, 2, 1, 4, 1, 6, \\dots$ ist unbeschränkt, hat aber den Limes inferior $1$."
+            }
+          ],
+          "zeile": "Zu zeigen ist $\\liminf_{n\\to\\infty} \\sqrt[n]{a_n} = \\infty$, also $\\liminf_{n\\to\\infty} \\sqrt[n]{a_n} \\ge r$ für jedes $r > 0$.",
+          "grund": "In $[-\\infty, \\infty]$ gilt $\\infty \\le x$ nur für $x = \\infty$, und ein $x$, das jede Zahl $r > 0$ erreicht oder übertrifft, ist $\\infty$.",
+          "stuetzt": [
+            "def-limsup"
+          ]
+        },
+        {
+          "frage": "Woher kommt zu gegebenem $r > 0$ ein $n_0$ mit $\\frac{a_{n+1}}{a_n} \\ge r$ für alle $n \\ge n_0$?",
+          "wahl": [
+            {
+              "md": "Aus Bemerkung 9.45: Die Quotienten divergieren bestimmt gegen $\\infty$",
+              "richtig": true
+            },
+            {
+              "md": "Aus Aufgabe 2, angewandt mit $b = \\infty$ und $\\varepsilon = 1$",
+              "warum": "Aufgabe 2 setzt $b \\in [-\\infty, \\infty)$ voraus und schließt $b = \\infty$ aus: Eine Schranke $\\infty - \\varepsilon$ gibt es nicht."
+            },
+            {
+              "md": "Aus einer Teilfolge der Quotienten, die gegen $\\infty$ strebt",
+              "warum": "Eine Teilfolge liefert $\\frac{a_{n+1}}{a_n} \\ge r$ nur für unendlich viele $n$; das Teleskopprodukt braucht alle $n \\ge n_0$. Für $a_n = n^{(-1)^n}$ streben die Quotienten mit ungeradem $n$ gegen $\\infty$, die mit geradem gegen $0$."
+            }
+          ],
+          "zeile": "Sei $r > 0$. Nach Bemerkung 9.45 ist $\\liminf_{n\\to\\infty} \\frac{a_{n+1}}{a_n} = \\infty$ gleichbedeutend mit $\\lim_{n\\to\\infty} \\frac{a_{n+1}}{a_n} = \\infty$. Also gibt es $n_0$ mit $\\frac{a_{n+1}}{a_n} \\ge r$ für alle $n \\ge n_0$.",
+          "grund": "Bestimmte Divergenz gegen $\\infty$ heißt, dass zu jeder Schranke ab einem Index alle Glieder darüber liegen; ohne Bemerkung 9.45 hilft Satz 9.43: Lägen unendlich viele Quotienten in $(0, r)$, so hätte diese beschränkte Teilfolge einen Häufungspunkt in $[0, r]$, und der Limes inferior wäre höchstens $r$.",
+          "stuetzt": [
+            "s-limsup-unendlich",
+            "def-limsup",
+            "s-limsup-grenzwert"
+          ]
+        },
+        {
+          "frage": "Was liefert das Teleskopargument aus a), jetzt mit $r$ statt $q - \\varepsilon$?",
+          "wahl": [
+            {
+              "md": "$\\liminf_{n\\to\\infty} \\sqrt[n]{a_n} \\ge r$, und das für jedes $r > 0$",
+              "richtig": true
+            },
+            {
+              "md": "Nichts: $C = a_{n_0} r^{-n_0}$ kann für großes $r$ beliebig klein werden",
+              "warum": "Für jedes feste $r$ geht nur $n$ gegen $\\infty$, und $\\sqrt[n]{C} \\to 1$, wie klein $C$ auch ist. Erst danach wird $r$ variiert, und in $\\liminf_{n\\to\\infty} \\sqrt[n]{a_n} \\ge r$ kommt $C$ nicht mehr vor."
+            },
+            {
+              "md": "$\\sqrt[n]{a_n} \\to \\infty$ schon aus $a_n \\to \\infty$",
+              "warum": "Aus $a_n \\to \\infty$ folgt das nicht: Für $a_n = n$ gilt $\\sqrt[n]{n} \\to 1$ (Blatt 6, Aufgabe 4). Erst geometrisches Wachstum wie $a_n \\ge C\\,r^n$ übersteht die Wurzel."
+            }
+          ],
+          "zeile": "Für $n > n_0$ ist $a_n = a_{n_0} \\prod_{k=n_0}^{n-1} \\frac{a_{k+1}}{a_k} \\ge C\\,r^n$ mit $C := a_{n_0} r^{-n_0} > 0$, also $\\sqrt[n]{a_n} \\ge \\sqrt[n]{C}\\,r$ für $n \\ge n_0$, und wegen $\\sqrt[n]{C}\\,r \\to r$ ist $\\liminf_{n\\to\\infty} \\sqrt[n]{a_n} \\ge r$. Da $r > 0$ beliebig war, ist $\\liminf_{n\\to\\infty} \\sqrt[n]{a_n} = \\infty$.",
+          "grund": "Es ist das Argument aus a) mit $r$ statt $q - \\varepsilon$: Teleskopprodukt, $n$-te Wurzel (Satz 4.6), $\\sqrt[n]{C} \\to 1$ (Blatt 6, Aufgabe 4) und Bemerkung 9.46 für fast alle $n$, wobei $n_0$ und $C$ bei festem $r$ nicht von $n$ abhängen.",
+          "stuetzt": [
+            "s-potenzen",
+            "b6-4",
+            "s-grenzwertsaetze",
+            "s-limsup-monoton",
+            "s-limsup-konvergenz"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Das Ziel ist richtig gelesen: $\\liminf_{n\\to\\infty} \\sqrt[n]{a_n} = \\infty$, gezeigt als $\\liminf_{n\\to\\infty} \\sqrt[n]{a_n} \\ge r$ für jedes $r > 0$.",
+          "Das $n_0$ mit $\\frac{a_{n+1}}{a_n} \\ge r$ für alle $n \\ge n_0$ ist begründet, mit Bemerkung 9.45 oder über Häufungspunkte, nicht mit Aufgabe 2.",
+          "Die Abschätzung $\\sqrt[n]{a_n} \\ge \\sqrt[n]{C}\\,r$ für $n \\ge n_0$ mit $C = a_{n_0} r^{-n_0}$ steht da, $\\sqrt[n]{C} \\to 1$ gibt bei festem $r$ mit Bemerkung 9.46 $\\liminf_{n\\to\\infty} \\sqrt[n]{a_n} \\ge r$, und erst danach wird $r > 0$ beliebig."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-b08-4b",
+      "teil": "blatt",
+      "knoten": "b8-4",
+      "label": "Blatt 8 · Aufgabe 4 · b)",
+      "titel": "Teleskopprodukt nach oben",
+      "md": "Für jede Folge $(a_n)$ positiver Zahlen gilt die rechte Ungleichung der Kette, $\\limsup_{n\\to\\infty} \\sqrt[n]{a_n} \\le \\limsup_{n\\to\\infty} \\frac{a_{n+1}}{a_n}$. Im Skript steht die Kette in Bemerkung 10.20; ihr rechter Teil zeigt: Wo das Quotientenkriterium (Satz 10.18) Konvergenz zeigt, zeigt sie auch das Wurzelkriterium.",
+      "haben": [
+        "$a_n > 0$ für alle $n \\in \\mathbb N$",
+        "$p := \\limsup_{n\\to\\infty} \\frac{a_{n+1}}{a_n}$"
+      ],
+      "wollen": {
+        "md": "$\\limsup_{n\\to\\infty} \\sqrt[n]{a_n} \\le p$"
+      },
+      "zuege": [
+        {
+          "frage": "Welcher Randfall von $p$ ist hier ohne $\\varepsilon$-Argument erledigt?",
+          "wahl": [
+            {
+              "md": "$p = \\infty$: Jeder Limes superior ist höchstens $\\infty$",
+              "richtig": true
+            },
+            {
+              "md": "$p = 0$: Das erledigt $\\sqrt[n]{a_n} > 0$, wie $q = 0$ in a)",
+              "warum": "Positivität gibt nur $\\limsup_{n\\to\\infty} \\sqrt[n]{a_n} \\ge 0$, die falsche Richtung. Für $p = 0$, etwa bei $a_n = \\frac{1}{n!}$, braucht $\\limsup_{n\\to\\infty} \\sqrt[n]{a_n} \\le 0$ das volle Argument."
+            },
+            {
+              "md": "Keiner: Auch $p = \\infty$ braucht ein eigenes Argument wie in a)",
+              "warum": "Für $p = \\infty$ ist $\\limsup_{n\\to\\infty} \\sqrt[n]{a_n} \\le \\infty$ immer wahr. In a) war $\\infty$ der schwere Fall, weil es dort links stand: $\\infty \\le \\liminf_{n\\to\\infty} \\sqrt[n]{a_n}$."
+            }
+          ],
+          "zeile": "Ist $p = \\infty$, so ist nichts zu zeigen. Sonst ist $p \\in [0, \\infty)$, da alle Quotienten positiv sind.",
+          "grund": "Jedes Element von $[-\\infty, \\infty]$ ist höchstens $\\infty$; $p \\ge 0$ folgt mit Bemerkung 9.46 aus $0 < \\frac{a_{n+1}}{a_n}$.",
+          "stuetzt": [
+            "s-limsup-monoton"
+          ]
+        },
+        {
+          "frage": "Was liefert Aufgabe 1 für die Quotienten, und für welche $\\varepsilon$?",
+          "wahl": [
+            {
+              "md": "Zu jedem $\\varepsilon > 0$ ein $n_0$ mit $\\frac{a_{n+1}}{a_n} \\le p + \\varepsilon$ für $n \\ge n_0$",
+              "richtig": true
+            },
+            {
+              "md": "Nur zu $\\varepsilon \\in (0, p)$ ein $n_0$ mit $\\frac{a_{n+1}}{a_n} \\le p + \\varepsilon$ für $n \\ge n_0$",
+              "warum": "Aufgabe 1 gilt für jedes $\\varepsilon > 0$, und hier stört keins: $p + \\varepsilon$ ist von selbst positiv. Mit der Einschränkung aus a) fiele $p = 0$ heraus, etwa $a_n = \\frac{1}{n!}$, denn $(0, 0)$ ist leer."
+            },
+            {
+              "md": "Zu jedem $\\varepsilon > 0$ ein $n_0$ mit $\\frac{a_{n+1}}{a_n} \\ge p - \\varepsilon$ für $n \\ge n_0$",
+              "warum": "Der Limes superior begrenzt die Quotienten nur von oben. Für $a_n = 2 + (-1)^n$ ist $p = 3$, aber jeder zweite Quotient ist $\\frac13$."
+            }
+          ],
+          "zeile": "Sei $\\varepsilon > 0$. Nach Aufgabe 1 gibt es $n_0 \\in \\mathbb N$ mit $\\frac{a_{n+1}}{a_n} \\le p + \\varepsilon$ für alle $n \\ge n_0$.",
+          "grund": "Aufgabe 1 dieses Blatts, angewandt auf die Folge der Quotienten mit $a = p \\in [0, \\infty)$; anders als in a) ist $p + \\varepsilon > 0$ für jedes $\\varepsilon > 0$, auch für $p = 0$.",
+          "stuetzt": [
+            "b8-1"
+          ]
+        },
+        {
+          "frage": "Was ergeben Teleskopprodukt und $n$-te Wurzel jetzt, mit $C := a_{n_0}(p+\\varepsilon)^{-n_0}$?",
+          "wahl": [
+            {
+              "md": "$\\sqrt[n]{a_n} \\le \\sqrt[n]{C}\\,(p+\\varepsilon)$ für alle $n \\ge n_0$",
+              "richtig": true
+            },
+            {
+              "md": "$\\sqrt[n]{a_n} \\ge \\sqrt[n]{C}\\,(p+\\varepsilon)$ für alle $n \\ge n_0$",
+              "warum": "Obere Schranken der Quotienten geben eine obere Schranke ihres Produkts, keine untere. Für $a_n = \\frac1n$ ist $p = 1$, und $\\frac1n \\ge \\frac{1}{n_0}(1+\\varepsilon)^{n-n_0}$ scheitert für große $n$."
+            },
+            {
+              "md": "$\\sqrt[n]{a_n} \\le \\sqrt[n]{C}\\,(p+\\varepsilon)$ für $n \\ge n_0$, aber nur bei $p + \\varepsilon < 1$",
+              "warum": "Eine Schranke unter $1$ braucht erst das Quotientenkriterium, um mit einer geometrischen Reihe zu vergleichen. Das Teleskopprodukt gilt für jede Schranke $p + \\varepsilon > 0$, etwa für $a_n = 2^n$ mit $p = 2$."
+            }
+          ],
+          "zeile": "Mit $C := a_{n_0}(p+\\varepsilon)^{-n_0} > 0$ ist für $n > n_0$ dann $\\frac{a_n}{a_{n_0}} = \\prod_{k=n_0}^{n-1} \\frac{a_{k+1}}{a_k} \\le (p+\\varepsilon)^{n-n_0}$, also $a_n \\le C\\,(p+\\varepsilon)^n$ und $\\sqrt[n]{a_n} \\le \\sqrt[n]{C}\\,(p+\\varepsilon)$ für alle $n \\ge n_0$.",
+          "grund": "Die Quotienten sind positiv, also darf man ihre oberen Schranken ohne Bedingung an $\\varepsilon$ multiplizieren; die $n$-te Wurzel ist streng wachsend und multiplikativ (Satz 4.6).",
+          "stuetzt": [
+            "s-potenzen"
+          ]
+        },
+        {
+          "frage": "Was folgt für $\\limsup_{n\\to\\infty} \\sqrt[n]{a_n}$, obwohl die Schranke erst ab $n_0$ gilt?",
+          "wahl": [
+            {
+              "md": "$\\limsup_{n\\to\\infty} \\sqrt[n]{a_n} \\le p + \\varepsilon$ für jedes $\\varepsilon > 0$, also $\\le p$",
+              "richtig": true
+            },
+            {
+              "md": "Nichts, solange die Schranke nicht für alle $n$ gilt",
+              "warum": "Endlich viele Glieder ändern weder Häufungspunkte noch Beschränktheit, also auch den Limes superior nicht (Bemerkung 9.51). Bemerkung 9.46 darf man deshalb auf die Glieder ab $n_0$ anwenden."
+            },
+            {
+              "md": "$\\limsup_{n\\to\\infty} \\sqrt[n]{a_n} \\le p + \\varepsilon$ für jedes $\\varepsilon > 0$, also $< p$",
+              "warum": "Aus $\\le p + \\varepsilon$ für alle $\\varepsilon > 0$ folgt nur $\\le p$. Für $a_n = 2^n$ ist $p = 2$ und $\\sqrt[n]{a_n} = 2$, der Limes superior also gleich $p$."
+            }
+          ],
+          "zeile": "Nach Blatt 6, Aufgabe 4 strebt $\\sqrt[n]{C}\\,(p+\\varepsilon)$ gegen $p + \\varepsilon$; mit Bemerkung 9.46, angewandt auf die Glieder ab $n_0$, ist $\\limsup_{n\\to\\infty} \\sqrt[n]{a_n} \\le p + \\varepsilon$. Da $\\varepsilon > 0$ beliebig war, folgt $\\limsup_{n\\to\\infty} \\sqrt[n]{a_n} \\le p$.",
+          "grund": "Bemerkung 9.46 braucht die Ungleichung nur für fast alle $n$ (Bemerkung 9.51), der Limes superior einer konvergenten Folge ist ihr Grenzwert (Korollar 9.44), und wäre $L := \\limsup_{n\\to\\infty} \\sqrt[n]{a_n} > p$, so widerspräche $\\varepsilon := \\frac{L - p}{2}$.",
+          "stuetzt": [
+            "b6-4",
+            "s-grenzwertsaetze",
+            "s-limsup-monoton",
+            "s-limsup-konvergenz"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Der Fall $p = \\infty$ ist als trivial abgetrennt, und für $p < \\infty$ ist $p \\ge 0$ festgehalten.",
+          "Aufgabe 1 ist zitiert: zu jedem $\\varepsilon > 0$ ein $n_0$ mit $\\frac{a_{n+1}}{a_n} \\le p + \\varepsilon$ für $n \\ge n_0$, ohne obere Grenze für $\\varepsilon$.",
+          "Die Abschätzung $a_n \\le C\\,(p+\\varepsilon)^n$ für $n \\ge n_0$ mit $C = a_{n_0}(p+\\varepsilon)^{-n_0}$ steht da, danach $\\sqrt[n]{a_n} \\le \\sqrt[n]{C}\\,(p+\\varepsilon)$.",
+          "$\\sqrt[n]{C} \\to 1$ (Blatt 6, Aufgabe 4) und Bemerkung 9.46 ab $n_0$ geben $\\limsup_{n\\to\\infty} \\sqrt[n]{a_n} \\le p + \\varepsilon$; der Schluss auf $\\le p$ ist ausgeführt."
+        ]
+      }
     },
     {
       "type": "summary",
       "md": "Das Wichtigste:",
       "points": [
-        "$\\limsup$ und $\\liminf$: größter und kleinster Häufungspunkt; immer vorhanden.",
-        "Konvergenz $\\iff \\limsup = \\liminf$ (endlich).",
-        "$\\limsup a_n < c$: fast alle Glieder unter $c$; $> c$: unendlich viele darüber.",
-        "Cauchy-Hadamard: $R = 1/\\limsup\\sqrt[n]{|a_n|}$."
+        "Limes superior und inferior: Supremum und Infimum der Häufungspunkte, bei unbeschränkten Folgen $\\pm\\infty$ (Definition 9.41).",
+        "Nach oben beschränkt: $\\limsup_{n\\to\\infty} a_n = \\lim_{n\\to\\infty} \\sup_{m \\ge n} a_m$; mit $H \\ne \\emptyset$ ist er der größte Häufungspunkt (Satz 9.43).",
+        "Eine beschränkte Folge konvergiert genau dann, wenn $\\liminf = \\limsup$ (Korollar 9.44).",
+        "Ist $\\limsup a_n$ reell, so liegen über $\\limsup a_n + \\varepsilon$ nur endlich viele Glieder; für einen reellen $\\liminf$ entsprechend darunter.",
+        "Der Limes superior ist nicht das Supremum der Glieder: endlich viele Ausreißer zählen nicht.",
+        "Aus $a_n \\le b_n$ folgt dieselbe Ungleichung für $\\limsup$ und $\\liminf$, und ein Nullfolgen-Summand ändert beide nicht (Bemerkung 9.46, Korollar 9.47)."
       ],
-      "id": "summary"
+      "id": "summary",
+      "teil": "blatt"
     }
   ]
 }

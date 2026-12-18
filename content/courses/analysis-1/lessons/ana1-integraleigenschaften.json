@@ -1,0 +1,740 @@
+{
+  "id": "ana1-integraleigenschaften",
+  "title": "Rechenregeln und Mittelwertsatz des Integrals",
+  "subtitle": "Was das Integral mit einer Summe gemeinsam hat",
+  "source": "Skript Jarohs, Kapitel 14 (Satz 14.13 bis Satz 14.18, Definition und Bemerkung 14.35)",
+  "vault": [
+    {
+      "path": "02 Wiki/Mathematik/06 Anwendungen der Integration/Aufgabentypen/Mittelwert einer Funktion.md",
+      "title": "Mittelwert einer Funktion"
+    }
+  ],
+  "teile": {
+    "film": "Zwischen Unter- und Obersumme",
+    "begriff": "Riemann-Summen",
+    "satz": "Rechenregeln, Additivität, Mittelwertsatz",
+    "beweis": "Betrag und Mittelwert",
+    "typen": "Abschätzen, Mittelwert, Grenzwerte"
+  },
+  "steps": [
+    {
+      "id": "film",
+      "type": "anim",
+      "teil": "film",
+      "md": "Unter- und Obersumme nehmen auf jedem Streifen den kleinsten und den größten Wert. Eine **Riemann-Summe** nimmt irgendeinen Wert aus dem Streifen, hier den in der Mitte. Was passiert mit ihr, wenn die Streifen schmal werden?",
+      "widget": "plot",
+      "params": {
+        "x": [
+          -0.1,
+          3.1
+        ],
+        "y": [
+          -0.1,
+          1.8
+        ],
+        "vars": [
+          {
+            "name": "n",
+            "min": 1,
+            "max": 60,
+            "step": 1,
+            "value": 3,
+            "hidden": true
+          },
+          {
+            "name": "q",
+            "min": 0,
+            "max": 1,
+            "step": 1,
+            "value": 0,
+            "hidden": true
+          }
+        ],
+        "functions": [
+          {
+            "expr": "1 + 0.5*sin(2*x) + 0.2*x",
+            "domain": [
+              0,
+              3
+            ],
+            "name": "f",
+            "label": "f",
+            "labelAt": 2.6
+          }
+        ],
+        "riemann": [
+          {
+            "f": "f",
+            "from": 0,
+            "to": "3*(1 - q)",
+            "n": "n",
+            "kind": "lower",
+            "name": "U",
+            "color": "accent"
+          },
+          {
+            "f": "f",
+            "from": 0,
+            "to": "3*(1 - q)",
+            "n": "n",
+            "kind": "mid",
+            "name": "R",
+            "color": "green"
+          },
+          {
+            "f": "f",
+            "from": 0,
+            "to": "3*(1 - q)",
+            "n": "n",
+            "kind": "upper",
+            "name": "O",
+            "color": "orange"
+          }
+        ],
+        "areas": [
+          {
+            "f": "f",
+            "from": 0,
+            "to": "3*q"
+          }
+        ],
+        "hlines": [
+          {
+            "y": "q > 0.5 ? 1.3033 : -9",
+            "color": "green"
+          }
+        ],
+        "vlines": [
+          {
+            "x": "q > 0.5 ? 0.2627 : -9",
+            "color": "green"
+          }
+        ],
+        "readout": "$U = {q > 0.5 ? 0/0 : U|3}$, $R = {q > 0.5 ? 0/0 : R|3}$, $O = {q > 0.5 ? 0/0 : O|3}$",
+        "aria": "Unter-, Mittelpunkt- und Obersumme einer Funktion auf dem Intervall von 0 bis 3"
+      },
+      "int": [
+        "n"
+      ],
+      "timeline": [
+        {
+          "caption": "Drei Streifen: weinrot die Untersumme, grün die Riemann-Summe mit den Mittelpunkten als Stützstellen, orange die Obersumme. Die grüne liegt dazwischen."
+        },
+        {
+          "caption": "Acht Streifen: Unter- und Obersumme rücken zusammen.",
+          "to": {
+            "n": 8
+          },
+          "dur": 1300
+        },
+        {
+          "caption": "Dreißig Streifen: Die Riemann-Summe ist zwischen beiden eingeklemmt und wird mitgezogen. Sie strebt gegen das Integral, gleich welche Stützstellen man wählt (Satz 14.13).",
+          "to": {
+            "n": 30
+          },
+          "dur": 1800
+        },
+        {
+          "caption": "Dieselbe Fläche als Rechteck über $[0, 3]$: Seine Höhe ist der Mittelwert $m = \\tfrac13 \\int_0^3 f \\approx 1{,}303$. Die stetige Funktion $f$ erreicht diese Höhe an einer Stelle $\\xi \\approx 0{,}263$ (und an zwei weiteren). Das ist der Mittelwertsatz der Integralrechnung.",
+          "set": {
+            "q": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "intuition",
+      "type": "text",
+      "teil": "begriff",
+      "md": "Eine Riemann-Summe misst die Fläche mit beliebigen Probepunkten: In jedem Streifen nimmt man irgendeinen Funktionswert als Höhe. Weil solche Summen gegen das Integral streben, erbt das Integral die Rechenregeln von Summen: Es ist **linear**, **monoton** und **additiv** über aneinanderliegende Teilstücke."
+    },
+    {
+      "id": "begriff",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Riemann-Summe (Satz 14.13)\n> Sei $Z = \\{x_0, \\dots, x_n\\}$ eine Zerlegung von $I$ und $y_k \\in I_k = [x_{k-1}, x_k]$ für $k = 1, \\dots, n$. Dann heißt\n> $$\\sum_{k=1}^n f(y_k)\\,(x_k - x_{k-1})$$\n> **Riemann-Summe** zu $Z$ mit den **Stützstellen** $y_1, \\dots, y_n$. Sie liegt stets zwischen $U(f, Z)$ und $O(f, Z)$.\n\n> [!beispiel] Beispiel\n> Die Mittelpunktsumme: $y_k = \\tfrac{x_{k-1} + x_k}{2}$. Ebenso erlaubt sind die linken oder rechten Randpunkte.\n\n> [!beispiel] Nichtbeispiel\n> Liegt eine Stützstelle außerhalb ihres Teilintervalls, etwa $y_1 = 0{,}7$ für $I_1 = [0, \\tfrac12]$, ist die Summe keine Riemann-Summe zu $Z$."
+    },
+    {
+      "id": "notiz",
+      "type": "note",
+      "title": "Mittelwert einer Funktion",
+      "path": "02 Wiki/Mathematik/06 Anwendungen der Integration/Aufgabentypen/Mittelwert einer Funktion.md",
+      "review": false,
+      "sections": [
+        {
+          "title": "Wann dieser Aufgabentyp vorliegt",
+          "blocks": [
+            {
+              "md": "Signalformulierungen: *\"Berechnen Sie den durchschnittlichen Funktionswert von $f$ auf $[a;b]$\"*, *\"Wie groß ist die mittlere Temperatur im Zeitraum...\"*, *\"Bestimmen Sie den mittleren Bestand\"*, *\"Gibt es eine Stelle, an der $f$ genau diesen Mittelwert annimmt?\"*."
+            }
+          ]
+        },
+        {
+          "title": "Die Formel",
+          "blocks": [
+            {
+              "md": "> [!important] Integral durch Intervallbreite\n> $$m = \\frac{1}{b-a} \\int_a^b f(x)\\,dx$$\n> Anschaulich: die Fläche unter dem Graphen wird zu einem Rechteck derselben Breite $b-a$ \"eingeebnet\" -- $m$ ist die Höhe dieses flächengleichen Rechtecks.\n\nDer Integralmittelwert ist **nicht** dasselbe wie der einfache Mittelwert der Randwerte $\\dfrac{f(a)+f(b)}{2}$ -- diese beiden stimmen nur bei **linearen** Funktionen überein."
+            }
+          ]
+        },
+        {
+          "title": "Mittelwertsatz der Integralrechnung",
+          "blocks": [
+            {
+              "md": "Ist $f$ auf $[a;b]$ stetig, existiert **mindestens eine** Stelle $x_0 \\in [a;b]$ mit $f(x_0) = m$ -- der Graph nimmt seinen eigenen Durchschnittswert also tatsächlich irgendwo an."
+            }
+          ]
+        },
+        {
+          "title": "Lösungsschema",
+          "blocks": [
+            {
+              "md": "1. **Intervall $[a;b]$ und Funktion $f$ identifizieren.**\n2. **Stammfunktion bilden** und das bestimmte Integral $\\int_a^b f(x)\\,dx$ auswerten.\n3. **Durch $b-a$ teilen** -- das ergibt $m$.\n4. **Falls gefragt:** $f(x_0) = m$ auflösen, um die Stelle $x_0$ zu finden, und prüfen, ob $x_0 \\in [a;b]$ liegt."
+            }
+          ]
+        },
+        {
+          "title": "Durchgerechnetes Beispiel",
+          "blocks": [
+            {
+              "md": "*Gegeben ist $f(x) = x^2$ auf dem Intervall $[0;3]$. Bestimmen Sie den Mittelwert und eine Stelle $x_0$, an der $f$ diesen Wert annimmt.*\n\n**Schritt 2:**\n$$\\int_0^3 x^2\\,dx = \\left[\\frac{x^3}{3}\\right]_0^3 = \\frac{27}{3} - 0 = 9$$\n\n**Schritt 3:**\n$$m = \\frac{1}{3-0} \\cdot 9 = 3$$\n\n**Schritt 4:** $f(x_0) = 3 \\;\\Longrightarrow\\; x_0^2 = 3 \\;\\Longrightarrow\\; x_0 = \\sqrt{3} \\approx 1{,}732$ (die negative Lösung $-\\sqrt3$ entfällt, da $-\\sqrt3 \\notin [0;3]$).\n\n$x_0 \\approx 1{,}732 \\in [0;3]$ -- der Mittelwertsatz ist erfüllt.\n\n**Kontrolle über den einfachen Randmittelwert:** $\\dfrac{f(0)+f(3)}{2} = \\dfrac{0+9}{2} = 4{,}5 \\neq 3$ -- der Integralmittelwert unterscheidet sich deutlich vom bloßen Randmittel, weil $f$ nicht linear ist."
+            }
+          ]
+        },
+        {
+          "title": "Sachkontext-Übersetzung",
+          "blocks": [
+            {
+              "md": "*\"Wie groß war die durchschnittliche Fließgeschwindigkeit im Zeitraum von 2 bis 5 Stunden?\"* bedeutet: Integralmittelwert von $f$ (der Geschwindigkeits- bzw. Ratenfunktion) auf $[2;5]$ bilden -- derselbe Rechenweg wie oben, nur mit Sachkontext-Einheiten versehen (z. B. Liter pro Stunde)."
+            }
+          ]
+        },
+        {
+          "title": "Typische Fallen",
+          "blocks": [
+            {
+              "md": "- **Mittelwert mit dem einfachen Randmittel $\\frac{f(a)+f(b)}{2}$ verwechseln.** Nur bei linearen Funktionen identisch.\n- **Division durch $b-a$ vergessen** und einfach das Integral als Mittelwert angeben.\n- **Beim Auflösen von $f(x_0)=m$ Lösungen außerhalb von $[a;b]$ nicht verwerfen.**\n- **Den Mittelwertsatz für unstetige Funktionen anwenden wollen.** Die Existenz von $x_0$ ist nur für stetige Funktionen garantiert.\n- **Vorzeichen bei negativen Funktionswerten übersehen.** Liegt $f$ streckenweise unter der x-Achse, kann $m$ auch negativ werden -- das ist korrekt und kein Rechenfehler."
+            }
+          ]
+        },
+        {
+          "title": "Verwandte Aufgabentypen",
+          "blocks": [
+            {
+              "md": "**Integralbegriff und Hauptsatz** · **Fläche zwischen Kurven** · **Bestände und Änderungsraten**"
+            }
+          ]
+        }
+      ],
+      "teil": "begriff",
+      "check": {
+        "type": "numeric",
+        "md": "Welchen Mittelwert $\\tfrac{1}{b-a}\\int_a^b f$ hat $f(x) = x^3$ auf $[0, 2]$?",
+        "answer": 2,
+        "tolerance": 0.001,
+        "explain": "$\\int_0^2 x^3\\,dx = \\tfrac{2^4}{4} = 4$, geteilt durch die Breite $2$ ergibt $2$. Der Mittelwert der Randwerte, $\\tfrac{0 + 8}{2} = 4$, ist etwas anderes; beide stimmen nur bei affinen Funktionen überein."
+      }
+    },
+    {
+      "id": "rsumme",
+      "type": "choice",
+      "teil": "begriff",
+      "md": "Welche Summe ist eine Riemann-Summe von $f$ auf $[0, 1]$ zur Zerlegung $Z = \\{0, \\tfrac12, 1\\}$?",
+      "options": [
+        {
+          "md": "$\\tfrac12 f(0{,}2) + \\tfrac12 f(1)$",
+          "correct": true,
+          "why": "$0{,}2 \\in [0, \\tfrac12]$, $1 \\in [\\tfrac12, 1]$, und beide Breiten sind $\\tfrac12$."
+        },
+        {
+          "md": "$\\tfrac12 f(0{,}7) + \\tfrac12 f(0{,}9)$",
+          "why": "$0{,}7$ liegt nicht im ersten Teilintervall $[0, \\tfrac12]$."
+        },
+        {
+          "md": "$\\tfrac12 f(0) + f(1)$",
+          "why": "Der zweite Summand hat die Breite $1$ statt $\\tfrac12$."
+        },
+        {
+          "md": "$\\tfrac13 f(0{,}2) + \\tfrac23 f(0{,}8)$",
+          "why": "Die Gewichte müssen die Breiten der Teilintervalle von $Z$ sein, also $\\tfrac12$ und $\\tfrac12$; $\\tfrac13$ und $\\tfrac23$ gehören zu einer Zerlegung mit Teilpunkt $\\tfrac13$."
+        }
+      ],
+      "explain": "Eine Riemann-Summe zu $Z$ hat je Teilintervall genau einen Summanden: Breite des Teilintervalls mal Funktionswert an einer Stelle aus diesem Teilintervall."
+    },
+    {
+      "id": "begriff2",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Stückweise stetig (Bemerkung 14.17)\n> $f\\colon [a, b] \\to \\mathbb R$ heißt **stückweise stetig**, wenn es eine Zerlegung $Z = \\{x_0, \\dots, x_n\\}$ gibt, so dass $f$ auf $[a, b] \\setminus Z$ stetig ist und in jedem Teilpunkt die einseitigen Grenzwerte existieren (in $a$ der von rechts, in $b$ der von links).\n\n> [!beispiel] Beispiel\n> Jede Treppenfunktion, etwa $f = 0$ auf $[0, 1)$ und $f = 1$ auf $[1, 2]$.\n\n> [!beispiel] Nichtbeispiel\n> $f(x) = \\sin\\tfrac1x$ für $x \\in (0, 1]$, $f(0) = 0$: In $0$ gibt es keinen Grenzwert von rechts. Integrierbar ist $f$ trotzdem, nach Satz 14.12 (beschränkt und stetig im Innern)."
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 14.13 (Riemann-Summen)\n> Sei $f\\colon I \\to \\mathbb R$ beschränkt und $c \\in \\mathbb R$. Es gilt $f \\in R(I)$ mit $\\int f = c$ genau dann, wenn es zu jedem $\\varepsilon > 0$ ein $\\delta > 0$ gibt, so dass für jede Zerlegung $Z$ mit $\\delta(Z) \\le \\delta$ und **jede** Wahl der Stützstellen $y_k \\in I_k$\n> $$\\Bigl|\\,c - \\sum_{k=1}^n f(y_k)(x_k - x_{k-1})\\Bigr| \\le \\varepsilon.$$\n> Insbesondere: Für $f \\in R(I)$ streben die Riemann-Summen zu den äquidistanten $Z_n$ gegen $\\int f$, mit beliebigen Stützstellen.\n>\n> Die Beschränktheit ist nötig: Für unbeschränktes $f$ kann man in einem Teilintervall eine Stützstelle mit riesigem Funktionswert wählen, und die Summen schwanken unbegrenzt."
+    },
+    {
+      "id": "satz2",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 14.14 (Rechenregeln)\n> Seien $f, g \\in R(I)$ und $\\alpha \\in \\mathbb R$. Dann gilt:\n> 1. $\\alpha f \\in R(I)$ und $\\int \\alpha f = \\alpha \\int f$.\n> 2. $f + g \\in R(I)$ und $\\int (f + g) = \\int f + \\int g$.\n> 3. Aus $f \\le g$ auf $I$ folgt $\\int f \\le \\int g$.\n> 4. $|f| \\in R(I)$ und $\\left|\\int f\\right| \\le \\int |f|$.\n> 5. $fg \\in R(I)$.\n>\n> $R(I)$ ist also ein Vektorraum und $\\int$ eine lineare, monotone Abbildung. **Beweisidee** zu 1 und 2: Riemann-Summen von $\\alpha f + g$ sind $\\alpha$ mal die von $f$ plus die von $g$; man wählt $\\delta$ für $f$ zur Toleranz $\\tfrac{\\varepsilon}{2|\\alpha|}$ (bei $\\alpha \\ne 0$), für $g$ zu $\\tfrac{\\varepsilon}{2}$, und nimmt das kleinere.\n>\n> Teil 4 lässt sich nicht umkehren: $f = 1$ auf $\\mathbb Q$ und $-1$ sonst ist nicht integrierbar, $|f| = 1$ schon.\n\n> [!satz] Korollar 14.15 (Standardabschätzung)\n> Für $f \\in R([a, b])$ gilt $\\left|\\int_a^b f\\right| \\le \\|f\\|_\\infty\\,(b - a)$."
+    },
+    {
+      "id": "satz3",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 14.16 (Intervalladditivität)\n> Seien $a < b < c$ und $f\\colon [a, c] \\to \\mathbb R$ beschränkt. $f$ ist genau dann auf $[a, c]$ integrierbar, wenn es auf $[a, b]$ und auf $[b, c]$ integrierbar ist, und dann gilt $\\int_a^c f = \\int_a^b f + \\int_b^c f$. Mit den Festsetzungen $\\int_b^a f := -\\int_a^b f$ und $\\int_c^c f := 0$ gilt die Formel für jede Lage von $a, b, c$.\n> **Folgerung (Bemerkung 14.17):** Stückweise stetige Funktionen sind beschränkt und integrierbar: Auf jedem Teilintervall greift Satz 14.12, Satz 14.16 setzt die Stücke zusammen.\n\n> [!satz] Satz 14.18 (Mittelwertsatz der Integralrechnung)\n> Sei $f\\colon [a, b] \\to \\mathbb R$ stetig und $g \\in R(a, b)$ mit $g \\ge 0$. Dann gibt es $\\xi \\in [a, b]$ mit $\\int_a^b f g = f(\\xi) \\int_a^b g$; für $g = 1$ also $\\int_a^b f = f(\\xi)(b - a)$.\n> - Ohne Stetigkeit falsch: $f = 0$ auf $[0, 1)$, $f = 1$ auf $[1, 2]$, $g = 1$. Dann ist $\\int_0^2 f = 1$, gebraucht wäre $f(\\xi) = \\tfrac12$, und diesen Wert nimmt $f$ nicht an.\n> - Ohne $g \\ge 0$ falsch: $f = g = x$ auf $[-1, 1]$ gibt $\\int fg = \\tfrac23$, aber $\\int g = 0$.\n\n> [!info] Komplexwertige Integrale (Definition und Bemerkung 14.35)\n> Für $f\\colon I \\to \\mathbb C$ setzt man $\\int f := \\int \\operatorname{Re} f + i \\int \\operatorname{Im} f$. Die Rechenregeln bleiben, auch $\\left|\\int f\\right| \\le \\int |f|$. Der Mittelwertsatz dagegen nicht: Für $f(t) = e^{it}$ und $g = 1$ auf $[0, 2\\pi]$ ist $\\int_0^{2\\pi} e^{it}\\,dt = \\int_0^{2\\pi} \\cos t\\,dt + i\\int_0^{2\\pi} \\sin t\\,dt = 0$. Die Gleichung $0 = f(\\xi) \\cdot 2\\pi$ verlangte $f(\\xi) = 0$, aber $|e^{it}| = 1$ für alle $t$. (Im Reellen sorgt der Zwischenwertsatz für $\\xi$; für komplexe Werte gibt es ihn nicht.)"
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-integral-betrag",
+      "teil": "beweis",
+      "knoten": "s-betrag-produkt",
+      "titel": "Mit f ist auch |f| integrierbar",
+      "md": "Sei $f \\in R(I)$. Zeige: $|f| \\in R(I)$ und $\\left|\\int f\\right| \\le \\int |f|$ (Satz 14.14, Teil 4).",
+      "haben": [
+        "$f \\in R(I)$",
+        "Linearität und Monotonie des Integrals (Satz 14.14, Teile 1 bis 3)"
+      ],
+      "wollen": {
+        "md": "$|f| \\in R(I)$ und $\\left|\\int f\\right| \\le \\int |f|$"
+      },
+      "zuege": [
+        {
+          "frage": "Womit zeigst du, dass $|f|$ integrierbar ist?",
+          "wahl": [
+            {
+              "md": "Mit dem Riemann-Kriterium für $|f|$",
+              "richtig": true
+            },
+            {
+              "md": "Linearität: $|f|$ ist $f$ oder $-f$",
+              "warum": "Das Vorzeichen von $f$ kann auf $I$ wechseln, sogar unendlich oft. Dann ist $|f|$ weder $f$ noch $-f$."
+            },
+            {
+              "md": "$\\int |f|$ aus $\\int f$ ausrechnen",
+              "warum": "$\\int f$ legt $\\int |f|$ nicht fest: $f = 1$ auf $[0, \\tfrac12)$ und $-1$ auf $[\\tfrac12, 1]$ hat $\\int f = 0$, aber $\\int |f| = 1$."
+            }
+          ],
+          "zeile": "Sei $\\varepsilon > 0$. Nach Satz 14.11 gibt es eine Zerlegung $Z = \\{x_0, \\dots, x_n\\}$ mit $O(f, Z) - U(f, Z) \\le \\varepsilon$. Diese Zerlegung soll auch für $|f|$ taugen.",
+          "grund": "Das Riemann-Kriterium in beide Richtungen: Für $f$ liefert es $Z$, für $|f|$ ist es das Ziel.",
+          "stuetzt": [
+            "s-riemann-kriterium"
+          ]
+        },
+        {
+          "frage": "Wie vergleichst du die Schwankung von $|f|$ mit der von $f$ auf einem Teilintervall?",
+          "wahl": [
+            {
+              "md": "$\\bigl||f(x)| - |f(y)|\\bigr| \\le |f(x) - f(y)|$, also $\\operatorname{osc}_{I_k}|f| \\le \\operatorname{osc}_{I_k} f$",
+              "richtig": true
+            },
+            {
+              "md": "$\\bigl||f(x)| - |f(y)|\\bigr| \\ge |f(x) - f(y)|$, also $\\operatorname{osc}_{I_k}|f| \\ge \\operatorname{osc}_{I_k} f$",
+              "warum": "Falsche Richtung: Für $f(x) = 1$ und $f(y) = -1$ ist links $0$, rechts $2$."
+            },
+            {
+              "md": "$\\operatorname{osc}_{I_k}|f| = \\operatorname{osc}_{I_k} f$, der Betrag ändert keine Abstände",
+              "warum": "Doch: Nimmt $f$ auf $I_k$ die Werte $1$ und $-1$ an, ist $\\operatorname{osc} f = 2$, aber $|f|$ ist dort konstant $1$."
+            }
+          ],
+          "zeile": "Für $x, y \\in I_k$ gilt $\\bigl||f(x)| - |f(y)|\\bigr| \\le |f(x) - f(y)|$, also $\\operatorname{osc}_{I_k}|f| \\le \\operatorname{osc}_{I_k} f$ für $k = 1, \\dots, n$.",
+          "grund": "Umgekehrte Dreiecksungleichung, dann das Supremum über $x, y \\in I_k$ (Bemerkung 14.2).",
+          "stuetzt": [
+            "def-oszillation"
+          ]
+        },
+        {
+          "frage": "Was folgt für die Lücke von $|f|$ zur selben Zerlegung?",
+          "wahl": [
+            {
+              "md": "$O(|f|, Z) - U(|f|, Z) \\le O(f, Z) - U(f, Z) \\le \\varepsilon$",
+              "richtig": true
+            },
+            {
+              "md": "$O(|f|, Z) = |O(f, Z)|$ und $U(|f|, Z) = |U(f, Z)|$",
+              "warum": "Betrag und Supremum vertauschen nicht: Nimmt $f$ auf $I_k$ die Werte $-1$ und $\\tfrac12$ an, ist $\\sup_{I_k}|f| = 1$, aber $|\\sup_{I_k} f| = \\tfrac12$."
+            },
+            {
+              "md": "Für $|f|$ braucht man eine feinere Zerlegung als $Z$",
+              "warum": "Nicht nötig: Die Oszillationen von $|f|$ sind auf jedem Teilintervall von $Z$ schon höchstens die von $f$."
+            }
+          ],
+          "zeile": "Mit Bemerkung 14.6 ist $O(|f|, Z) - U(|f|, Z) = \\sum_k (x_k - x_{k-1}) \\operatorname{osc}_{I_k}|f| \\le \\sum_k (x_k - x_{k-1}) \\operatorname{osc}_{I_k} f = O(f, Z) - U(f, Z) \\le \\varepsilon$. Nach Satz 14.11 ist $|f| \\in R(I)$.",
+          "grund": "Die Lücke ist die Summe der gewichteten Oszillationen; jede von $|f|$ ist höchstens die von $f$.",
+          "stuetzt": [
+            "def-oszillation",
+            "s-riemann-kriterium"
+          ]
+        },
+        {
+          "frage": "Welche punktweise Ungleichung liefert $\\left|\\int f\\right| \\le \\int |f|$?",
+          "wahl": [
+            {
+              "md": "$-|f| \\le f \\le |f|$ auf $I$",
+              "richtig": true
+            },
+            {
+              "md": "$|f| \\le f$ auf $I$",
+              "warum": "Falsch, wo $f < 0$: Dort ist $|f| = -f > f$."
+            },
+            {
+              "md": "$|f| \\le \\|f\\|_\\infty$ auf $I$",
+              "warum": "Das gibt nur die Standardabschätzung $\\int |f| \\le \\|f\\|_\\infty (b - a)$ und vergleicht $\\int f$ nicht mit $\\int |f|$."
+            }
+          ],
+          "zeile": "Auf $I$ gilt $-|f| \\le f \\le |f|$. Mit Monotonie und Linearität folgt $-\\int |f| \\le \\int f \\le \\int |f|$, also $\\left|\\int f\\right| \\le \\int |f|$.",
+          "grund": "Satz 14.14, Teile 1 und 3, angewandt auf die integrierbaren Funktionen $f$ und $|f|$.",
+          "stuetzt": [
+            "s-integral-linear"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Zerlegung kommt aus dem Riemann-Kriterium für $f$.",
+          "$\\operatorname{osc}_{I_k}|f| \\le \\operatorname{osc}_{I_k} f$ ist mit der umgekehrten Dreiecksungleichung begründet.",
+          "Die Lücke von $|f|$ ist über Bemerkung 14.6 durch die von $f$ abgeschätzt.",
+          "$\\left|\\int f\\right| \\le \\int |f|$ folgt aus $-|f| \\le f \\le |f|$ erst, nachdem $|f| \\in R(I)$ gezeigt ist."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-mws-integral",
+      "teil": "beweis",
+      "knoten": "s-mws-integral",
+      "titel": "Mittelwertsatz der Integralrechnung",
+      "md": "Sei $f\\colon [a, b] \\to \\mathbb R$ stetig und $g \\in R(a, b)$ mit $g \\ge 0$. Zeige: Es gibt $\\xi \\in [a, b]$ mit $\\int_a^b f g = f(\\xi) \\int_a^b g$ (Satz 14.18).",
+      "haben": [
+        "$f$ stetig auf $[a, b]$",
+        "$g \\in R(a, b)$ und $g \\ge 0$ auf $[a, b]$"
+      ],
+      "wollen": {
+        "md": "$\\exists \\xi \\in [a, b]:\\ \\int_a^b f(t) g(t)\\,dt = f(\\xi) \\int_a^b g(t)\\,dt$"
+      },
+      "zuege": [
+        {
+          "frage": "Zwischen welchen Werten von $f$ soll der gesuchte Wert eingeschlossen werden?",
+          "wahl": [
+            {
+              "md": "Zwischen Minimum $m$ und Maximum $M$ von $f$ auf $[a, b]$",
+              "richtig": true
+            },
+            {
+              "md": "Zwischen $-\\|f\\|_\\infty$ und $\\|f\\|_\\infty$",
+              "warum": "Diese Schranken sind meist keine Werte von $f$; der Zwischenwertsatz braucht am Ende zwei Funktionswerte. Für $f(x) = x + 2$ auf $[0, 1]$ ist $-3$ kein Wert."
+            },
+            {
+              "md": "Zwischen den Randwerten $f(a)$ und $f(b)$",
+              "warum": "Die Randwerte müssen nicht die extremen sein: $f(x) = x(1 - x)$ auf $[0, 1]$ hat $f(0) = f(1) = 0$ und liegt dazwischen darüber."
+            }
+          ],
+          "zeile": "Da $f$ auf dem kompakten Intervall $[a, b]$ stetig ist, gibt es $m := \\min_{[a, b]} f$ und $M := \\max_{[a, b]} f$.",
+          "grund": "Satz vom Maximum und Minimum (Satz 12.27).",
+          "stuetzt": [
+            "s-maximum"
+          ]
+        },
+        {
+          "frage": "Wie übertragen sich die Schranken $m \\le f \\le M$ auf $fg$?",
+          "wahl": [
+            {
+              "md": "$m\\,g(t) \\le f(t)\\,g(t) \\le M\\,g(t)$ für alle $t$",
+              "richtig": true
+            },
+            {
+              "md": "$m \\le f(t)\\,g(t) \\le M$ für alle $t$",
+              "warum": "Der Faktor $g(t)$ fehlt: Für $g = 2$ und $f = 1$ ist $fg = 2 > M = 1$."
+            },
+            {
+              "md": "$M\\,g(t) \\le f(t)\\,g(t) \\le m\\,g(t)$ für alle $t$",
+              "warum": "So drehte es sich bei $g \\le 0$. Für $g \\ge 0$ bleibt die Richtung von $m \\le f \\le M$ erhalten."
+            }
+          ],
+          "zeile": "Wegen $g \\ge 0$ folgt aus $m \\le f(t) \\le M$ die Ungleichung $m\\,g(t) \\le f(t) g(t) \\le M\\,g(t)$ für alle $t \\in [a, b]$.",
+          "grund": "Multiplikation mit $g(t) \\ge 0$ erhält $\\le$; hier wird $g \\ge 0$ gebraucht.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Was musst du wissen, bevor du diese Ungleichung integrierst?",
+          "wahl": [
+            {
+              "md": "Dass $fg$ integrierbar ist: $f$ stetig, dann Satz 14.14.5",
+              "richtig": true
+            },
+            {
+              "md": "Nichts, Produkte lassen sich immer integrieren",
+              "warum": "Nur Produkte integrierbarer Funktionen: Mit der Dirichlet-Funktion als $g$ und $f = 1$ ist $fg$ nicht integrierbar."
+            },
+            {
+              "md": "Dass $\\int fg = \\int f \\cdot \\int g$ gilt",
+              "warum": "Das Integral ist nicht multiplikativ: Für $f = g = x$ auf $[0, 1]$ ist $\\int fg = \\tfrac13$, aber $\\int f \\cdot \\int g = \\tfrac14$."
+            }
+          ],
+          "zeile": "$f$ ist stetig, also $f \\in R(a, b)$ (Satz 14.12), und damit $fg \\in R(a, b)$ (Satz 14.14.5). Monotonie und Linearität geben $m \\int_a^b g \\le \\int_a^b f g \\le M \\int_a^b g$.",
+          "grund": "Satz 14.14, Teile 1, 3 und 5.",
+          "stuetzt": [
+            "s-stetig-integrierbar",
+            "s-betrag-produkt",
+            "s-integral-linear"
+          ]
+        },
+        {
+          "frage": "Welche Zahl soll $f(\\xi)$ werden, und was ist dabei zu beachten?",
+          "wahl": [
+            {
+              "md": "$c := \\int fg \\big/ \\int g$, nach Abtrennen des Falls $\\int g = 0$",
+              "richtig": true
+            },
+            {
+              "md": "$c := \\int fg \\big/ \\int g$, ohne Fallunterscheidung",
+              "warum": "Ist $\\int g = 0$ (etwa $g = 0$ außer in einem Punkt), wird durch $0$ geteilt. Dieser Fall muss getrennt erledigt werden."
+            },
+            {
+              "md": "$c := \\tfrac{m + M}{2}$, die Mitte der Schranken",
+              "warum": "Die Mitte hat mit den Integralen nichts zu tun: Für $f(x) = x^2$, $g = 1$ auf $[0, 1]$ ist $\\int fg = \\tfrac13$, aber $\\tfrac{m + M}{2} \\int g = \\tfrac12$."
+            }
+          ],
+          "zeile": "Ist $\\int_a^b g = 0$, so ist auch $\\int_a^b fg = 0$, und jedes $\\xi \\in [a, b]$ erfüllt die Behauptung. Sonst ist $\\int_a^b g > 0$, und $c := \\int_a^b fg \\big/ \\int_a^b g$ liegt in $[m, M]$.",
+          "grund": "Die Ungleichung aus Zug 3, geteilt durch $\\int g > 0$; $\\int g \\ge 0$ folgt aus $g \\ge 0$ und der Monotonie.",
+          "stuetzt": [
+            "s-integral-linear"
+          ]
+        },
+        {
+          "frage": "Wie bekommst du ein $\\xi$ mit $f(\\xi) = c$?",
+          "wahl": [
+            {
+              "md": "Zwischenwertsatz für das stetige $f$",
+              "richtig": true
+            },
+            {
+              "md": "Mittelwertsatz der Differentialrechnung für $f$",
+              "warum": "$f$ ist nur stetig, nicht differenzierbar; außerdem liefert er eine Stelle für $f'$, nicht für $f$."
+            },
+            {
+              "md": "$\\xi := \\tfrac{a + b}{2}$, die Mitte des Intervalls",
+              "warum": "Nichts zwingt die Mitte: Für $f(x) = x^2$, $g = 1$ auf $[0, 1]$ ist $c = \\tfrac13$, aber $f(\\tfrac12) = \\tfrac14$."
+            }
+          ],
+          "zeile": "$f$ nimmt $m$ und $M$ an Stellen $x_m, x_M \\in [a, b]$ an. Nach dem Zwischenwertsatz gibt es $\\xi$ zwischen $x_m$ und $x_M$ mit $f(\\xi) = c$. Also $\\int_a^b fg = c \\int_a^b g = f(\\xi) \\int_a^b g$.",
+          "grund": "Zwischenwertsatz für das stetige $f$ auf dem Intervall zwischen $x_m$ und $x_M$.",
+          "stuetzt": [
+            "s-zws"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Minimum und Maximum von $f$ sind mit dem Satz vom Maximum begründet.",
+          "$g \\ge 0$ wird beim Multiplizieren von $m \\le f \\le M$ benutzt.",
+          "Die Integrierbarkeit von $fg$ ist begründet, bevor integriert wird.",
+          "Der Fall $\\int g = 0$ ist getrennt behandelt.",
+          "Der Zwischenwertsatz liefert $\\xi$ mit $f(\\xi) = c$."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-t-integral-abschaetzen",
+      "teil": "typen",
+      "label": "Integral abschätzen",
+      "titel": "Eine Folge von Integralen",
+      "md": "Zeige: $a_n := \\int_0^{1/2} \\frac{x^n}{1 + x}\\,dx \\to 0$ für $n \\to \\infty$.",
+      "haben": [
+        "$a_n = \\int_0^{1/2} \\frac{x^n}{1 + x}\\,dx$ für $n \\in \\mathbb N$"
+      ],
+      "wollen": {
+        "md": "$a_n \\to 0$",
+        "entpackt": "$\\forall \\varepsilon > 0\\ \\exists N\\ \\forall n \\ge N:\\ |a_n| < \\varepsilon$"
+      },
+      "zuege": [
+        {
+          "frage": "Existiert $a_n$ überhaupt?",
+          "wahl": [
+            {
+              "md": "Ja, der Integrand ist auf $[0, \\tfrac12]$ stetig",
+              "richtig": true
+            },
+            {
+              "md": "Nur, wenn man eine Stammfunktion angeben kann",
+              "warum": "Integrierbarkeit hängt nicht an einer Stammfunktion in geschlossener Form; Satz 14.12 genügt."
+            },
+            {
+              "md": "Nein, bei $x = -1$ ist der Integrand nicht definiert",
+              "warum": "$-1$ liegt nicht in $[0, \\tfrac12]$; dort ist $1 + x \\ge 1$."
+            }
+          ],
+          "zeile": "Auf $[0, \\tfrac12]$ ist $1 + x \\ge 1 > 0$, also ist $x \\mapsto \\frac{x^n}{1 + x}$ stetig und nach Satz 14.12 integrierbar.",
+          "grund": "Quotient stetiger Funktionen, Nenner ohne Nullstelle.",
+          "stuetzt": [
+            "s-stetig-integrierbar"
+          ]
+        },
+        {
+          "frage": "Welche Schranke für den Integranden brauchst du?",
+          "wahl": [
+            {
+              "md": "$0 \\le \\frac{x^n}{1 + x} \\le x^n \\le (\\tfrac12)^n$",
+              "richtig": true
+            },
+            {
+              "md": "$\\frac{x^n}{1 + x} \\le \\tfrac23 x^n$, aus $1 + x \\le \\tfrac32$",
+              "warum": "Ein kleinerer Nenner macht den Bruch größer: Aus $1 + x \\le \\tfrac32$ folgt $\\frac{x^n}{1+x} \\ge \\tfrac23 x^n$, eine untere Schranke."
+            },
+            {
+              "md": "$\\frac{x^n}{1 + x} \\le \\tfrac12$, aus $x^n \\le \\tfrac12$",
+              "warum": "Das stimmt, hängt aber nicht von $n$ ab und gibt nur $a_n \\le \\tfrac14$, nicht $a_n \\to 0$."
+            }
+          ],
+          "zeile": "Für $x \\in [0, \\tfrac12]$ ist $1 + x \\ge 1$ und $0 \\le x^n \\le (\\tfrac12)^n$, also $0 \\le \\frac{x^n}{1 + x} \\le (\\tfrac12)^n$.",
+          "grund": "Ein größerer Nenner verkleinert den Bruch; $x^n$ wächst auf $[0, \\tfrac12]$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Wie kommst du von der Schranke des Integranden zur Schranke des Integrals?",
+          "wahl": [
+            {
+              "md": "Standardabschätzung: Supremumsnorm mal Länge $\\tfrac12$",
+              "richtig": true
+            },
+            {
+              "md": "Ein Integral ist höchstens das Maximum des Integranden",
+              "warum": "Ohne die Länge stimmt das nicht: $\\int_0^3 1\\,dx = 3 > 1$. Die Standardabschätzung trägt den Faktor $b - a$."
+            },
+            {
+              "md": "Der Integrand geht punktweise gegen $0$, also auch $a_n$",
+              "warum": "Punktweise Konvergenz reicht für Integrale nicht: $f_n = n$ auf $(0, \\tfrac1n)$ und $0$ sonst geht punktweise gegen $0$, hat aber Integral $1$."
+            }
+          ],
+          "zeile": "Nach der Standardabschätzung (Korollar 14.15) ist $|a_n| \\le (\\tfrac12)^n \\cdot \\tfrac12 = (\\tfrac12)^{n+1}$.",
+          "grund": "$\\left|\\int_a^b f\\right| \\le \\|f\\|_\\infty (b - a)$ mit $\\|f\\|_\\infty \\le (\\tfrac12)^n$ und $b - a = \\tfrac12$.",
+          "stuetzt": [
+            "s-standardabschaetzung"
+          ]
+        },
+        {
+          "frage": "Wie schließt du auf $a_n \\to 0$?",
+          "wahl": [
+            {
+              "md": "$0 \\le |a_n| \\le (\\tfrac12)^{n+1}$ und $(\\tfrac12)^{n+1} \\to 0$: Einschließung",
+              "richtig": true
+            },
+            {
+              "md": "$a_n$ fällt und ist $\\ge 0$, also $a_n \\to 0$",
+              "warum": "Monoton fallend und nach unten beschränkt gibt nur Konvergenz gegen irgendeinen Grenzwert $\\ge 0$, nicht gegen $0$."
+            },
+            {
+              "md": "$|a_n| \\le (\\tfrac12)^{n+1}$ zeigt nur Beschränktheit",
+              "warum": "Die Schranke hängt von $n$ ab und geht selbst gegen $0$; mit dem Einschließungskriterium folgt $|a_n| \\to 0$, also mehr als Beschränktheit."
+            }
+          ],
+          "zeile": "Da $0 < \\tfrac12 < 1$, ist $(\\tfrac12)^{n+1} \\to 0$. Aus $0 \\le |a_n| \\le (\\tfrac12)^{n+1}$ folgt $|a_n| \\to 0$, also $a_n \\to 0$.",
+          "grund": "Potenzen $q^n$ mit $|q| < 1$ bilden eine Nullfolge (Beispiel 9.5); Einschließungskriterium.",
+          "stuetzt": [
+            "s-geometrische-folge",
+            "s-einschliessung"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Integrierbarkeit des Integranden ist begründet (stetig auf $[0, \\tfrac12]$).",
+          "Die Schranke $\\frac{x^n}{1 + x} \\le (\\tfrac12)^n$ nutzt den Nenner in der richtigen Richtung.",
+          "Die Standardabschätzung steht mit der Intervalllänge $\\tfrac12$ da.",
+          "Der Grenzübergang läuft über $(\\tfrac12)^{n+1} \\to 0$ und Einschließung."
+        ]
+      }
+    },
+    {
+      "id": "absch1",
+      "type": "choice",
+      "teil": "typen",
+      "md": "Welche Aussage über $\\int_0^1 e^{-x^2}\\,dx$ ist richtig?",
+      "options": [
+        {
+          "md": "$\\tfrac23 \\le \\int_0^1 e^{-x^2}\\,dx \\le 1$",
+          "correct": true,
+          "why": "Aus $1 - x^2 \\le e^{-x^2} \\le 1$ auf $[0, 1]$ mit Monotonie und Linearität."
+        },
+        {
+          "md": "$\\int_0^1 e^{-x^2}\\,dx \\le \\tfrac23$",
+          "why": "Falsche Richtung: $1 - x^2$ liegt unter $e^{-x^2}$ und liefert eine untere Schranke. Der Wert ist etwa $0{,}747$."
+        },
+        {
+          "md": "$\\int_0^1 e^{-x^2}\\,dx \\ge 1$",
+          "why": "$e^{-x^2} \\le 1$ mit Gleichheit nur in $0$; das Integral ist höchstens $1$."
+        },
+        {
+          "md": "$\\int_0^1 e^{-x^2}\\,dx = 1 - \\tfrac13 + \\tfrac1{10}$",
+          "why": "Das sind nur die ersten drei Glieder der Reihe $\\sum_k \\frac{(-1)^k}{k!\\,(2k+1)}$, zusammen $0{,}7\\overline{6}$; der wahre Wert ist etwa $0{,}7468$."
+        }
+      ],
+      "explain": "Für alle $t$ gilt $e^t \\ge 1 + t$, mit $t = -x^2$ also $1 - x^2 \\le e^{-x^2} \\le 1$ auf $[0, 1]$. Monotonie und Linearität des Integrals und $\\int_0^1 x^2\\,dx = \\tfrac13$ (Lektion Ober- und Untersummen) geben $\\tfrac23 \\le \\int_0^1 e^{-x^2}\\,dx \\le 1$."
+    },
+    {
+      "id": "mittel1",
+      "type": "numeric",
+      "teil": "typen",
+      "label": "Mittelwert und Zwischenstelle",
+      "md": "Nach dem Mittelwertsatz gibt es $\\xi \\in [0, 1]$ mit $\\int_0^1 x^2\\,dx = \\xi^2 \\cdot (1 - 0)$. Bestimme $\\xi$ auf drei Nachkommastellen.",
+      "answer": 0.57735,
+      "tolerance": 0.001,
+      "answerText": "0,577",
+      "placeholder": "ξ",
+      "explain": "$\\int_0^1 x^2\\,dx = \\tfrac13$ (Lektion Ober- und Untersummen), also $\\xi^2 = \\tfrac13$ und $\\xi = \\tfrac{1}{\\sqrt3} \\approx 0{,}577$. Diese Stelle liegt in $[0, 1]$, wie der Satz verspricht; sie ist nicht die Mitte $\\tfrac12$."
+    },
+    {
+      "id": "mittel2",
+      "type": "truefalse",
+      "teil": "typen",
+      "md": "Der Mittelwertsatz der Integralrechnung gilt auch ohne $g \\ge 0$: Für stetiges $f$ und integrierbares $g$ gibt es stets $\\xi \\in [a, b]$ mit $\\int_a^b fg = f(\\xi) \\int_a^b g$.",
+      "answer": false,
+      "whyNot": "Für $f = g = x$ auf $[-1, 1]$ ist $\\int fg = \\int_{-1}^1 x^2\\,dx = \\tfrac23$, aber $\\int g = 0$; kein $\\xi$ macht $f(\\xi) \\cdot 0 = \\tfrac23$.",
+      "explain": "Im Beweis wird $m \\le f \\le M$ mit $g$ multipliziert. Das erhält die Ungleichungen nur bei $g \\ge 0$; wechselt $g$ das Vorzeichen, kann $\\int fg$ außerhalb von $[m, M] \\cdot \\int g$ liegen."
+    },
+    {
+      "id": "rsum1",
+      "type": "numeric",
+      "teil": "typen",
+      "label": "Grenzwert als Riemann-Summe",
+      "md": "Berechne $\\displaystyle\\lim_{n \\to \\infty} \\frac1n \\sum_{k=1}^{n} \\Bigl(\\frac kn\\Bigr)^3$.",
+      "answer": 0.25,
+      "tolerance": 0.0001,
+      "placeholder": "Grenzwert",
+      "hint": "Lies die Summe als Riemann-Summe: Breite $\\tfrac1n$, Stützstellen $\\tfrac kn$.",
+      "explain": "Die Summe ist die Riemann-Summe von $f(x) = x^3$ zur Zerlegung $Z_n$ von $[0, 1]$ mit den rechten Randpunkten $\\tfrac kn$ als Stützstellen. $f$ ist stetig, also integrierbar, und $\\delta(Z_n) = \\tfrac1n \\to 0$; nach Satz 14.13 strebt die Summe gegen $\\int_0^1 x^3\\,dx = \\tfrac14$ (Beispiel 14.10 im Skript)."
+    },
+    {
+      "type": "truefalse",
+      "md": "Ist $|f|$ auf $[a, b]$ integrierbar, so ist auch $f$ integrierbar.",
+      "answer": false,
+      "explain": "Gegenbeispiel: $f = 1$ auf $\\mathbb Q \\cap [0, 1]$ und $f = -1$ sonst. $|f| = 1$ ist integrierbar, aber jede Untersumme von $f$ ist $-1$ und jede Obersumme $1$. Teil 4 von Satz 14.14 lässt sich also nicht umkehren.",
+      "label": "Aussage prüfen",
+      "id": "v3",
+      "teil": "typen"
+    },
+    {
+      "id": "aussage1",
+      "type": "truefalse",
+      "teil": "typen",
+      "md": "Sind $f, g \\in R(I)$, so ist auch $\\max(f, g)$ integrierbar.",
+      "answer": true,
+      "explain": "Es ist $\\max(f, g) = \\tfrac12\\bigl(f + g + |f - g|\\bigr)$. Summen, Vielfache und Beträge integrierbarer Funktionen sind integrierbar (Satz 14.14, Teile 1, 2 und 4)."
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "teil": "typen",
+      "md": "Das Wichtigste:",
+      "points": [
+        "Riemann-Summen mit beliebigen Stützstellen streben gegen das Integral, sobald die Feinheit gegen $0$ geht (Satz 14.13).",
+        "Das Integral ist linear und monoton: $\\int(\\alpha f + g) = \\alpha\\int f + \\int g$, und aus $f \\le g$ folgt $\\int f \\le \\int g$.",
+        "$|f|$ und $fg$ sind integrierbar, und $\\left|\\int f\\right| \\le \\int |f| \\le \\|f\\|_\\infty (b - a)$.",
+        "Das Integral ist additiv über aneinanderliegende Teilintervalle; deshalb sind stückweise stetige Funktionen integrierbar.",
+        "Mittelwertsatz: Für stetiges $f$ und $g \\ge 0$ ist $\\int fg = f(\\xi)\\int g$ mit einem $\\xi \\in [a, b]$."
+      ]
+    }
+  ]
+}

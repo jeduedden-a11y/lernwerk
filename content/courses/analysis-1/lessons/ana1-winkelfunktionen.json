@@ -1,0 +1,901 @@
+{
+  "id": "ana1-winkelfunktionen",
+  "title": "Kosinus, Sinus und die Eulersche Formel",
+  "subtitle": "Wie Kosinus und Sinus aus der Exponentialfunktion entstehen",
+  "source": "Skript Jarohs, Kapitel 11 (Definition 11.7 bis Bemerkung 11.13); Beispiel 10.17",
+  "vault": [
+    {
+      "path": "02 Wiki/Mathematik/11 Analysis I/Exponentialfunktion.md",
+      "title": "Exponentialfunktion"
+    },
+    {
+      "path": "02 Wiki/Mathematik/11 Analysis I/Komplexe Zahlen.md",
+      "title": "Komplexe Zahlen"
+    }
+  ],
+  "teile": {
+    "film": "Die Kosinusreihe",
+    "begriff": "cos, sin, cosh, sinh",
+    "satz": "Euler und die Additionstheoreme",
+    "beweis": "Alles aus exp",
+    "typen": "Abschätzen und nachrechnen"
+  },
+  "steps": [
+    {
+      "id": "film",
+      "type": "anim",
+      "teil": "film",
+      "md": "Grau ist $\\cos x$. Blau sind die Teilsummen der Reihe $\\sum_k (-1)^k \\tfrac{x^{2k}}{(2k)!} = 1 - \\tfrac{x^2}{2} + \\tfrac{x^4}{24} - \\dots$: die geraden Glieder der Exponentialreihe mit wechselndem Vorzeichen.",
+      "widget": "plot",
+      "params": {
+        "x": [
+          -4,
+          4
+        ],
+        "y": [
+          -3,
+          3
+        ],
+        "vars": [
+          {
+            "name": "n",
+            "min": 0,
+            "max": 5,
+            "step": 1,
+            "value": 0,
+            "hidden": true
+          }
+        ],
+        "functions": [
+          {
+            "name": "c",
+            "expr": "cos(x)",
+            "color": "gray",
+            "width": 4,
+            "label": "cos",
+            "labelAt": 3.1
+          },
+          {
+            "name": "T",
+            "expr": "1 + (n >= 1 ? -x^2/2 : 0) + (n >= 2 ? x^4/24 : 0) + (n >= 3 ? -x^6/720 : 0) + (n >= 4 ? x^8/40320 : 0) + (n >= 5 ? -x^10/3628800 : 0)",
+            "color": "blue"
+          }
+        ],
+        "points": [
+          {
+            "x": 2,
+            "on": "T",
+            "label": "x = 2",
+            "color": "orange"
+          }
+        ],
+        "readout": "Teilsumme bis $x^{{2*n|0}}$, Wert bei $x = 2$: ${T(2)|4}$"
+      },
+      "int": [
+        "n"
+      ],
+      "timeline": [
+        {
+          "caption": "Zuerst nur der Summand $1$. Bei $x = 0$ stimmt er schon, sonst nirgends."
+        },
+        {
+          "caption": "$1 - \\tfrac{x^2}{2}$: eine Parabel, die nahe $0$ gut passt. Bei $x = 2$ liefert sie $-1$.",
+          "to": {
+            "n": 1
+          },
+          "dur": 600
+        },
+        {
+          "caption": "Mit $+\\tfrac{x^4}{24}$ liegt die Teilsumme auf einem größeren Stück auf dem Graphen. Bei $x = 2$ ist sie $1 - 2 + \\tfrac{16}{24} = -\\tfrac13$, immer noch negativ.",
+          "to": {
+            "n": 2
+          },
+          "dur": 600
+        },
+        {
+          "caption": "Bis $x^{10}$ ist zwischen $-4$ und $4$ kaum noch ein Unterschied zu sehen. Die Reihe konvergiert für jedes $x$, wie die Exponentialreihe, aus der sie stammt.",
+          "to": {
+            "n": 5
+          },
+          "dur": 2000
+        },
+        {
+          "caption": "Der Punkt bei $x = 2$ bleibt unter $0$: $\\cos 2 < 0$. Aus dieser Tatsache gewinnt Kapitel 12 die Zahl $\\pi$.",
+          "hold": 7000
+        }
+      ]
+    },
+    {
+      "id": "intuition",
+      "type": "text",
+      "teil": "begriff",
+      "md": "Kosinus und Sinus kommen hier nicht aus Dreiecken, sondern aus der Exponentialfunktion. Man zerlegt $e^{iz}$ in einen geraden und einen ungeraden Anteil: $\\cos z = \\tfrac12\\bigl(e^{iz} + e^{-iz}\\bigr)$ bleibt gleich, wenn man $z$ durch $-z$ ersetzt, $i\\sin z = \\tfrac12\\bigl(e^{iz} - e^{-iz}\\bigr)$ wechselt das Vorzeichen, und zusammen ergeben sie $e^{iz}$. Für reelles $t$ liegt $e^{it}$ auf dem Einheitskreis, und $\\cos t$, $\\sin t$ sind seine beiden Koordinaten. Alles Weitere folgt aus der Funktionalgleichung von $\\exp$."
+    },
+    {
+      "id": "definition",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Kosinus und Sinus (Definition 11.7)\n> Für $z \\in \\C$ ist $\\cos z := \\tfrac12\\bigl(e^{iz} + e^{-iz}\\bigr)$ und $\\sin z := \\tfrac{1}{2i}\\bigl(e^{iz} - e^{-iz}\\bigr)$.\n\n> [!beispiel] Beispiel\n> $\\cos 0 = \\tfrac12(1 + 1) = 1$ und $\\sin 0 = 0$. Für reelles $t$ sind $\\cos t$ und $\\sin t$ reell (Bemerkung 11.13).\n\n> [!beispiel] Nichtbeispiel\n> »$|\\cos z| \\le 1$« gilt in $\\C$ nicht: $\\cos i = \\tfrac12\\bigl(e^{-1} + e\\bigr) \\approx 1{,}543$.\n\n> [!definition] Kosinus und Sinus hyperbolicus (Definition 11.11)\n> Für $z \\in \\C$ ist $\\cosh z := \\tfrac12\\bigl(e^z + e^{-z}\\bigr) = \\cos(iz)$ und $\\sinh z := \\tfrac12\\bigl(e^z - e^{-z}\\bigr) = -i\\sin(iz)$.\n\n> [!beispiel] Beispiel\n> $\\cosh 0 = 1$, $\\sinh 0 = 0$, und $\\cosh 1 = \\tfrac12(e + e^{-1}) = \\cos i$.\n\n> [!beispiel] Nichtbeispiel\n> Die Schranke $|\\cos t| \\le 1$ auf $\\R$ hat $\\cosh$ nicht: $\\cosh 2 = \\tfrac12\\bigl(e^2 + e^{-2}\\bigr) \\approx 3{,}76$."
+    },
+    {
+      "id": "notiz",
+      "type": "note",
+      "title": "Exponentialfunktion",
+      "path": "02 Wiki/Mathematik/11 Analysis I/Exponentialfunktion.md",
+      "review": false,
+      "sections": [
+        {
+          "blocks": [
+            {
+              "md": "> [!info] Analysis I (Jarohs), Kapitel 11\n> Teil der Sammlung **Analysis I (Jarohs) MOC**. Schulfassung: **Exponentialfunktionen (Grundlagen)**."
+            }
+          ]
+        },
+        {
+          "title": "Definition als Reihe",
+          "blocks": [
+            {
+              "md": "$$\\exp(x) = \\sum_{k=0}^{\\infty} \\frac{x^k}{k!} = 1 + x + \\frac{x^2}{2} + \\frac{x^3}{6} + \\dots$$\nDie Reihe konvergiert für jedes reelle (und komplexe) $x$ absolut: Der Quotient $\\frac{|x|}{k+1}$ geht gegen $0$."
+            }
+          ]
+        },
+        {
+          "title": "Funktionalgleichung",
+          "blocks": [
+            {
+              "md": "$$\\exp(x + y) = \\exp(x)\\,\\exp(y).$$\nBeweis über das Cauchy-Produkt der Reihen und den **binomischen Lehrsatz**. Folgerungen: $\\exp(0) = 1$, $\\exp(-x) = \\frac{1}{\\exp(x)}$, also $\\exp(x) > 0$; $\\exp(n) = e^n$ mit $e = \\exp(1) = \\sum \\frac{1}{k!} = \\lim \\left(1 + \\frac1n\\right)^n$."
+            }
+          ]
+        },
+        {
+          "title": "Eigenschaften",
+          "blocks": [
+            {
+              "md": "- $\\exp$ ist stetig, streng wachsend und bildet $\\mathbb{R}$ bijektiv auf $(0, \\infty)$ ab. Die Umkehrfunktion ist $\\ln$, und man definiert $a^x = \\exp(x \\ln a)$ für $a > 0$.\n- $\\exp' = \\exp$, gliedweise abgeleitet.\n- $\\exp$ wächst schneller als jedes Polynom: $\\frac{x^n}{\\exp(x)} \\to 0$ für $x \\to \\infty$."
+            }
+          ]
+        },
+        {
+          "title": "Fehlerabschätzung",
+          "blocks": [
+            {
+              "md": "Bricht man nach dem Glied $\\frac{x^N}{N!}$ ab, gilt für $|x| \\le 1 + \\frac N2$\n$$\\left|\\exp(x) - \\sum_{k=0}^{N} \\frac{x^k}{k!}\\right| \\le 2\\,\\frac{|x|^{N+1}}{(N+1)!}.$$\nBeispiel: $\\sum_{k=0}^{6} \\frac{1}{k!} \\approx 2{,}71806$ weicht von $e$ um höchstens $\\frac{2}{7!} \\approx 0{,}0004$ ab."
+            }
+          ]
+        },
+        {
+          "title": "Komplex",
+          "blocks": [
+            {
+              "md": "Für reelles $\\varphi$ gilt $\\exp(i\\varphi) = \\cos\\varphi + i \\sin\\varphi$; Kosinus und Sinus lassen sich so über Reihen definieren (**Komplexe Zahlen**)."
+            }
+          ]
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "md": "Woraus folgt die Funktionalgleichung $\\exp(x + y) = \\exp(x)\\exp(y)$, wenn $\\exp$ als Reihe definiert ist?",
+        "options": [
+          {
+            "md": "aus dem Cauchy-Produkt der beiden Reihen und dem binomischen Lehrsatz",
+            "correct": true
+          },
+          {
+            "md": "aus dem Mittelwertsatz"
+          },
+          {
+            "md": "aus dem Zwischenwertsatz"
+          },
+          {
+            "md": "aus der Kettenregel"
+          },
+          {
+            "md": "aus der Definition $e^x = \\lim (1 + \\tfrac xn)^n$ allein"
+          }
+        ],
+        "explain": "Beide Reihen konvergieren absolut, also darf man sie nach Cauchy multiplizieren. Die Glieder $\\sum_{k} \\tfrac{x^k y^{n-k}}{k!(n-k)!}$ fasst der binomische Lehrsatz zu $\\tfrac{(x + y)^n}{n!}$ zusammen."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "notiz2",
+      "type": "note",
+      "title": "Komplexe Zahlen",
+      "path": "02 Wiki/Mathematik/11 Analysis I/Komplexe Zahlen.md",
+      "review": false,
+      "sections": [
+        {
+          "blocks": [
+            {
+              "md": "> [!info] Analysis I (Jarohs), Kapitel 6\n> Teil der Sammlung **Analysis I (Jarohs) MOC**. Schulnahe Einführung: **Komplexe Zahlen (Grundlagen)** und **Polarform komplexer Zahlen**."
+            }
+          ]
+        },
+        {
+          "title": "Definition",
+          "blocks": [
+            {
+              "md": "$\\mathbb{C} = \\mathbb{R}^2$ mit $(a, b) + (c, d) = (a + c,\\ b + d)$ und $(a, b) \\cdot (c, d) = (ac - bd,\\ ad + bc)$. Mit $i = (0, 1)$ schreibt man $z = a + bi$, und es gilt $i^2 = -1$. $\\mathbb{C}$ ist ein Körper, lässt sich aber nicht anordnen.\n\nZu $z = a + bi$ gehören Realteil $\\operatorname{Re} z = a$, Imaginärteil $\\operatorname{Im} z = b$, die konjugierte Zahl $\\bar z = a - bi$ und der Betrag $|z| = \\sqrt{a^2 + b^2} = \\sqrt{z \\bar z}$. Für $z \\ne 0$ ist $\\frac1z = \\frac{\\bar z}{|z|^2}$."
+            }
+          ]
+        },
+        {
+          "title": "Polarform",
+          "blocks": [
+            {
+              "md": "Jedes $z \\ne 0$ lässt sich schreiben als $z = r(\\cos\\varphi + i \\sin\\varphi) = r\\,e^{i\\varphi}$ mit $r = |z|$ und Argument $\\varphi$. Für $w = s\\,e^{i\\psi}$ gilt\n$$z\\,w = r s\\, e^{i(\\varphi + \\psi)}:$$\n**Multiplizieren heißt Beträge multiplizieren und Winkel addieren**, also drehen und strecken. Daraus folgt die Formel von de Moivre $(\\cos\\varphi + i \\sin\\varphi)^n = \\cos(n\\varphi) + i \\sin(n\\varphi)$."
+            }
+          ]
+        },
+        {
+          "title": "Einheitswurzeln",
+          "blocks": [
+            {
+              "md": "Die Lösungen von $z^n = 1$ sind $e^{2\\pi i k / n}$ für $k = 0, \\dots, n - 1$: die Ecken eines regelmäßigen $n$-Ecks auf dem Einheitskreis."
+            }
+          ]
+        },
+        {
+          "title": "Rechenregeln",
+          "blocks": [
+            {
+              "md": "$\\overline{z + w} = \\bar z + \\bar w$, $\\overline{z w} = \\bar z\\, \\bar w$, $|z w| = |z|\\,|w|$, $|z + w| \\le |z| + |w|$."
+            }
+          ]
+        },
+        {
+          "title": "Ausblick",
+          "blocks": [
+            {
+              "md": "Nach dem Fundamentalsatz der Algebra hat jedes nichtkonstante Polynom in $\\mathbb{C}$ eine Nullstelle. Mit der **Exponentialfunktion** als Reihe wird $e^{i\\varphi} = \\cos\\varphi + i \\sin\\varphi$ von einer Merkregel zu einem Satz."
+            }
+          ]
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "md": "Berechne $(1 + i)^4$.",
+        "options": [
+          {
+            "md": "$-4$",
+            "correct": true
+          },
+          {
+            "md": "$4$"
+          },
+          {
+            "md": "$4i$"
+          },
+          {
+            "md": "$-4i$"
+          },
+          {
+            "md": "$2i$"
+          }
+        ],
+        "explain": "$(1 + i)^2 = 1 + 2i - 1 = 2i$, also $(1 + i)^4 = (2i)^2 = -4$."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "cos-komplex",
+      "type": "truefalse",
+      "teil": "begriff",
+      "md": "Für alle $z \\in \\C$ gilt $|\\cos z| \\le 1$.",
+      "answer": false,
+      "explain": "Falsch. $\\cos i = \\tfrac12\\bigl(e^{i \\cdot i} + e^{-i \\cdot i}\\bigr) = \\tfrac12\\bigl(e^{-1} + e\\bigr) \\approx 1{,}543$. Die Schranke $|\\cos t| \\le 1$ gilt nur für reelles $t$; dort sind $\\cos t$ und $\\sin t$ reell mit $\\cos^2 t + \\sin^2 t = 1$."
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Bemerkung 11.8\n> 1. Für $z \\in \\C$ ist $\\cos z = \\sum_{k\\ge0} (-1)^k \\tfrac{z^{2k}}{(2k)!}$ und $\\sin z = \\sum_{k\\ge0} (-1)^k \\tfrac{z^{2k+1}}{(2k+1)!}$.\n> 2. **Eulersche Formel:** Für $t \\in \\R$ ist $\\cos t = \\operatorname{Re} e^{it}$, $\\sin t = \\operatorname{Im} e^{it}$, also $e^{it} = \\cos t + i\\sin t$. Wegen $|e^{it}| = 1$ folgt $\\cos^2 t + \\sin^2 t = 1$ und $\\cos t, \\sin t \\in [-1, 1]$.\n>\n> Die Gleichung $e^{iz} = \\cos z + i\\sin z$ selbst gilt für jedes $z \\in \\C$ (Definition einsetzen). Dass $\\cos t$ und $\\sin t$ Real- und Imaginärteil sind, braucht aber $t \\in \\R$: Für $z = i$ ist $e^{i \\cdot i} = e^{-1}$ reell, und $\\cos i \\approx 1{,}543$ ist nicht ihr Realteil.\n\n> [!satz] Satz 11.9\n> $\\cos(-z) = \\cos z$ und $\\sin(-z) = -\\sin z$ für $z \\in \\C$: Ersetzt man $z$ durch $-z$, tauschen $e^{iz}$ und $e^{-iz}$ die Plätze.\n\n> [!satz] Satz 11.10 (Additionstheoreme)\n> Für alle $z, w \\in \\C$ gilt\n> - $\\cos(z + w) = \\cos z \\cos w - \\sin z \\sin w$ und $\\sin(z + w) = \\sin z \\cos w + \\cos z \\sin w$,\n> - $\\cos z - \\cos w = -2\\sin\\tfrac{z+w}{2}\\,\\sin\\tfrac{z-w}{2}$ und $\\sin z - \\sin w = 2\\cos\\tfrac{z+w}{2}\\,\\sin\\tfrac{z-w}{2}$."
+    },
+    {
+      "id": "satz2",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 11.12\n> Für $z, w \\in \\C$: $\\cosh z + \\sinh z = e^z$ und $\\cosh^2 z - \\sinh^2 z = 1$; $\\cosh$ ist gerade, $\\sinh$ ungerade; $\\cosh(z + w) = \\cosh z\\cosh w + \\sinh z \\sinh w$ und $\\sinh(z + w) = \\sinh z \\cosh w + \\cosh z \\sinh w$. Die Differenzformeln gelten entsprechend.\n\n> [!satz] Bemerkung 11.13\n> Auf $\\R$ sind $\\exp$, $\\cos$, $\\sin$, $\\cosh$ und $\\sinh$ reellwertig."
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-euler",
+      "teil": "beweis",
+      "knoten": "s-euler-formel",
+      "titel": "Die Eulersche Formel",
+      "md": "Sei $t \\in \\R$. Zeige: $\\cos t = \\operatorname{Re} e^{it}$, $\\sin t = \\operatorname{Im} e^{it}$, also $e^{it} = \\cos t + i\\sin t$, und $\\cos^2 t + \\sin^2 t = 1$.",
+      "haben": [
+        "$t \\in \\R$",
+        "$\\overline{\\exp(z)} = \\exp(\\bar z)$ und $\\exp(z)\\exp(-z) = 1$ für $z \\in \\C$ (Korollar 11.5)"
+      ],
+      "wollen": {
+        "md": "$e^{it} = \\cos t + i\\sin t$ mit $\\cos t = \\operatorname{Re} e^{it}$, $\\sin t = \\operatorname{Im} e^{it}$, und $\\cos^2 t + \\sin^2 t = 1$"
+      },
+      "szene": {
+        "widget": "complex",
+        "params": {
+          "mode": "conj",
+          "z": [
+            0.5403,
+            0.8415
+          ],
+          "range": 1.5
+        },
+        "caption": "Der Punkt $w = e^{it}$ für $t = 1$ und sein Spiegelbild $\\bar w$. Die Anzeige zeigt $w \\cdot \\bar w = |w|^2$."
+      },
+      "zuege": [
+        {
+          "frage": "Was ist $\\overline{e^{it}}$?",
+          "wahl": [
+            {
+              "md": "$\\overline{e^{it}} = e^{\\overline{it}} = e^{-it}$",
+              "richtig": true
+            },
+            {
+              "md": "$\\overline{e^{it}} = e^{it}$, also ist $e^{it}$ reell",
+              "warum": "Konjugiert wird das Argument: $\\overline{e^{it}} = e^{\\overline{it}}$, und $\\overline{it} = -it \\ne it$ für $t \\ne 0$."
+            },
+            {
+              "md": "$\\overline{e^{it}} = -e^{it}$",
+              "warum": "Für $t = 0$ ist $\\overline{e^0} = 1$, aber $-e^0 = -1$."
+            }
+          ],
+          "zeile": "Nach Korollar 11.5 ist $\\overline{e^{it}} = e^{\\overline{it}} = e^{-it}$, denn $t$ ist reell.",
+          "grund": "Konjugation vertauscht mit $\\exp$; für reelles $t$ ist $\\overline{it} = -it$.",
+          "stuetzt": [
+            "s-exp-eigenschaften"
+          ]
+        },
+        {
+          "frage": "Was ist $\\cos t$, ausgedrückt durch $w := e^{it}$?",
+          "wahl": [
+            {
+              "md": "$\\cos t = \\tfrac12(w + \\bar w) = \\operatorname{Re} w$",
+              "richtig": true
+            },
+            {
+              "md": "$\\cos t = \\tfrac12(w + \\bar w) = \\operatorname{Im} w$",
+              "warum": "In $w + \\bar w$ heben sich die Imaginärteile weg: $w + \\bar w = 2\\operatorname{Re} w$."
+            },
+            {
+              "md": "$\\cos t = \\tfrac12(w - \\bar w) = \\operatorname{Re} w$",
+              "warum": "Die Definition hat ein Plus, und $\\tfrac12(w - \\bar w) = i\\operatorname{Im} w$ ist rein imaginär."
+            }
+          ],
+          "zeile": "Mit $w := e^{it}$ ist $\\cos t = \\tfrac12\\bigl(e^{it} + e^{-it}\\bigr) = \\tfrac12(w + \\bar w) = \\operatorname{Re} w$.",
+          "grund": "Definition 11.7 und Zeile 1; für jede komplexe Zahl gilt $w + \\bar w = 2\\operatorname{Re} w$.",
+          "szene": {
+            "caption": "$w$ und $\\bar w$ haben denselben Realteil; ihre Summe liegt auf der reellen Achse."
+          },
+          "stuetzt": [
+            "def-kosinus-sinus"
+          ]
+        },
+        {
+          "frage": "Und $\\sin t$?",
+          "wahl": [
+            {
+              "md": "$\\sin t = \\tfrac{1}{2i}(w - \\bar w) = \\operatorname{Im} w$",
+              "richtig": true
+            },
+            {
+              "md": "$\\sin t = \\tfrac{1}{2i}(w - \\bar w) = i\\operatorname{Im} w$",
+              "warum": "$w - \\bar w = 2i\\operatorname{Im} w$; geteilt durch $2i$ bleibt $\\operatorname{Im} w$, ohne den Faktor $i$."
+            },
+            {
+              "md": "$\\sin t = \\tfrac12(w - \\bar w) = \\operatorname{Im} w$",
+              "warum": "$\\tfrac12(w - \\bar w) = i\\operatorname{Im} w$ ist nicht reell. Der Faktor $\\tfrac{1}{2i}$ der Definition macht daraus $\\operatorname{Im} w$."
+            }
+          ],
+          "zeile": "$\\sin t = \\tfrac{1}{2i}(w - \\bar w) = \\tfrac{2i\\operatorname{Im} w}{2i} = \\operatorname{Im} w$. Also $e^{it} = w = \\operatorname{Re} w + i\\operatorname{Im} w = \\cos t + i\\sin t$.",
+          "grund": "Definition 11.7 und Zeile 1; $w - \\bar w = 2i\\operatorname{Im} w$.",
+          "stuetzt": [
+            "def-kosinus-sinus"
+          ]
+        },
+        {
+          "frage": "Wie bekommst du den Betrag $|w|$?",
+          "wahl": [
+            {
+              "md": "$|w|^2 = w\\bar w = e^{it}e^{-it} = e^0 = 1$",
+              "richtig": true
+            },
+            {
+              "md": "$|w|^2 = w^2 = e^{2it}$",
+              "warum": "$|w|^2 = w\\bar w$, nicht $w^2$: Für die Zahl $i$ ist $i^2 = -1$, aber $|i|^2 = 1$."
+            },
+            {
+              "md": "$|w| = |\\cos t| + |\\sin t|$",
+              "warum": "Der Betrag ist $\\sqrt{(\\operatorname{Re} w)^2 + (\\operatorname{Im} w)^2}$, nicht die Summe der Beträge: $|1 + i| = \\sqrt2$, nicht $2$."
+            }
+          ],
+          "zeile": "$|e^{it}|^2 = w\\bar w = e^{it}e^{-it} = e^0 = 1$.",
+          "grund": "Für jede komplexe Zahl ist $|w|^2 = w\\bar w$; dann Zeile 1 und die Funktionalgleichung.",
+          "szene": {
+            "caption": "Die Anzeige bestätigt $w \\cdot \\bar w = |w|^2 = 1$: Der Punkt liegt auf dem Einheitskreis."
+          },
+          "stuetzt": [
+            "s-funktionalgleichung",
+            "def-komplex"
+          ]
+        },
+        {
+          "frage": "Was folgt daraus für $\\cos t$ und $\\sin t$?",
+          "wahl": [
+            {
+              "md": "$\\cos^2 t + \\sin^2 t = 1$, also beide in $[-1, 1]$",
+              "richtig": true
+            },
+            {
+              "md": "$\\cos t + \\sin t = 1$",
+              "warum": "$|w|^2$ ist $(\\operatorname{Re} w)^2 + (\\operatorname{Im} w)^2$, nicht $\\operatorname{Re} w + \\operatorname{Im} w$; die Quadrate fehlen."
+            },
+            {
+              "md": "$\\cos^2 t + \\sin^2 t = 1$, also $|\\cos z| \\le 1$ auch für $z \\in \\C$",
+              "warum": "Für komplexes $z$ sind $\\cos z$, $\\sin z$ nicht reell, und aus der Summe ihrer Quadrate folgt keine Schranke: $\\cos i \\approx 1{,}543$."
+            }
+          ],
+          "zeile": "Also $\\cos^2 t + \\sin^2 t = (\\operatorname{Re} w)^2 + (\\operatorname{Im} w)^2 = |w|^2 = 1$. Als reelle Zahlen, deren Quadrate höchstens $1$ sind, liegen $\\cos t$ und $\\sin t$ in $[-1, 1]$.",
+          "grund": "Zeilen 2 bis 4; für reelles $a$ folgt aus $a^2 \\le 1$, dass $|a| \\le 1$.",
+          "stuetzt": [
+            "def-komplex"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$\\overline{e^{it}} = e^{-it}$ ist mit Korollar 11.5 und $t \\in \\R$ begründet.",
+          "$\\cos t = \\operatorname{Re} e^{it}$ und $\\sin t = \\operatorname{Im} e^{it}$ folgen aus der Definition mit $w + \\bar w = 2\\operatorname{Re} w$ und $w - \\bar w = 2i\\operatorname{Im} w$.",
+          "$|e^{it}|^2 = e^{it}e^{-it} = 1$ ist über die Funktionalgleichung gezeigt.",
+          "Die Schranke $[-1, 1]$ benutzt, dass $\\cos t$ und $\\sin t$ reell sind."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-additionstheorem",
+      "teil": "beweis",
+      "knoten": "s-additionstheoreme",
+      "titel": "Additionstheorem des Kosinus",
+      "md": "Zeige $\\cos(z + w) = \\cos z\\cos w - \\sin z\\sin w$ für alle $z, w \\in \\C$. Das Additionstheorem des Sinus geht genauso.",
+      "haben": [
+        "$\\cos z = \\tfrac12\\bigl(e^{iz} + e^{-iz}\\bigr)$, $\\sin z = \\tfrac{1}{2i}\\bigl(e^{iz} - e^{-iz}\\bigr)$",
+        "$\\exp(x + y) = \\exp(x)\\exp(y)$ für $x, y \\in \\C$"
+      ],
+      "wollen": {
+        "md": "$\\cos(z + w) = \\cos z\\cos w - \\sin z\\sin w$ für alle $z, w \\in \\C$"
+      },
+      "zuege": [
+        {
+          "frage": "Von welcher Seite gehst du aus?",
+          "wahl": [
+            {
+              "md": "Von rechts: Definitionen einsetzen, ausmultiplizieren",
+              "richtig": true
+            },
+            {
+              "md": "Von links: $\\cos(z + w) = \\cos z + \\cos w$ aufspalten",
+              "warum": "Der Kosinus ist nicht additiv: Für $z = w = 0$ ist $\\cos 0 = 1$, aber $\\cos 0 + \\cos 0 = 2$."
+            },
+            {
+              "md": "Für reelle $z, w$ am Einheitskreis, dann auf $\\C$ übertragen",
+              "warum": "Ein Bild am Einheitskreis gibt es nur für reelle Argumente, und »übertragen« ist kein Schluss. Die Definition gilt direkt für alle $z, w \\in \\C$."
+            }
+          ],
+          "zeile": "Setze $a := e^{iz}$ und $b := e^{iw}$. Dann ist $e^{-iz} = a^{-1}$, $e^{-iw} = b^{-1}$, also $\\cos z = \\tfrac12(a + a^{-1})$, $\\sin z = \\tfrac{1}{2i}(a - a^{-1})$ und ebenso für $w$ mit $b$.",
+          "grund": "Definition 11.7; $\\exp(-x) = \\tfrac{1}{\\exp(x)}$ nach Korollar 11.5.",
+          "stuetzt": [
+            "def-kosinus-sinus",
+            "s-exp-eigenschaften"
+          ]
+        },
+        {
+          "frage": "Was ergibt $\\cos z\\cos w$?",
+          "wahl": [
+            {
+              "md": "$\\tfrac14\\bigl(ab + ab^{-1} + a^{-1}b + a^{-1}b^{-1}\\bigr)$",
+              "richtig": true
+            },
+            {
+              "md": "$\\tfrac12\\bigl(ab + a^{-1}b^{-1}\\bigr)$, ohne Mischterme",
+              "warum": "Ausmultiplizieren ergibt vier Produkte und den Faktor $\\tfrac12 \\cdot \\tfrac12 = \\tfrac14$; hier fehlen die Mischterme und der Faktor stimmt nicht."
+            },
+            {
+              "md": "$\\tfrac14\\bigl(ab + a^{-1}b^{-1}\\bigr)$, nur reine Terme",
+              "warum": "$(a + a^{-1})(b + b^{-1})$ hat vier Summanden; die Mischterme $ab^{-1}$ und $a^{-1}b$ fehlen."
+            }
+          ],
+          "zeile": "$\\cos z\\cos w = \\tfrac14(a + a^{-1})(b + b^{-1}) = \\tfrac14\\bigl(ab + ab^{-1} + a^{-1}b + a^{-1}b^{-1}\\bigr)$.",
+          "grund": "Distributivgesetz in $\\C$.",
+          "stuetzt": [
+            "def-komplex"
+          ]
+        },
+        {
+          "frage": "Welchen Vorfaktor hat $\\sin z\\sin w$?",
+          "wahl": [
+            {
+              "md": "$\\tfrac{1}{2i}\\cdot\\tfrac{1}{2i} = -\\tfrac14$",
+              "richtig": true
+            },
+            {
+              "md": "$\\tfrac{1}{2i}\\cdot\\tfrac{1}{2i} = +\\tfrac14$",
+              "warum": "$(2i)^2 = 4i^2 = -4$. Mit $+\\tfrac14$ bleiben am Ende die Mischterme stehen, und es kommt $\\cos(z - w)$ heraus."
+            },
+            {
+              "md": "$\\tfrac{1}{2i}\\cdot\\tfrac{1}{2i} = \\tfrac{1}{4i}$",
+              "warum": "$(2i)(2i) = 4i^2 = -4$, nicht $4i$; das $i$ quadriert sich mit."
+            }
+          ],
+          "zeile": "$\\sin z\\sin w = -\\tfrac14(a - a^{-1})(b - b^{-1}) = -\\tfrac14\\bigl(ab - ab^{-1} - a^{-1}b + a^{-1}b^{-1}\\bigr)$.",
+          "grund": "$\\bigl(\\tfrac{1}{2i}\\bigr)^2 = \\tfrac{1}{4i^2} = -\\tfrac14$.",
+          "stuetzt": [
+            "def-komplex"
+          ]
+        },
+        {
+          "frage": "Was bleibt in $\\cos z\\cos w - \\sin z\\sin w$ übrig?",
+          "wahl": [
+            {
+              "md": "$\\tfrac12\\bigl(ab + a^{-1}b^{-1}\\bigr)$: Die Mischterme heben sich weg",
+              "richtig": true
+            },
+            {
+              "md": "$\\tfrac12\\bigl(ab^{-1} + a^{-1}b\\bigr)$: Die reinen Terme heben sich weg",
+              "warum": "Abgezogen wird $-\\tfrac14(\\dots)$, also addiert man $\\tfrac14\\bigl(ab - ab^{-1} - a^{-1}b + a^{-1}b^{-1}\\bigr)$; dabei fallen die Mischterme weg, nicht $ab$."
+            },
+            {
+              "md": "$\\tfrac14\\bigl(ab + a^{-1}b^{-1}\\bigr)$: Nur ein Viertel bleibt",
+              "warum": "$ab$ und $a^{-1}b^{-1}$ kommen aus beiden Produkten mit je $\\tfrac14$ und addieren sich zu $\\tfrac12$."
+            }
+          ],
+          "zeile": "$\\cos z\\cos w - \\sin z\\sin w = \\tfrac14\\bigl(ab + ab^{-1} + a^{-1}b + a^{-1}b^{-1}\\bigr) + \\tfrac14\\bigl(ab - ab^{-1} - a^{-1}b + a^{-1}b^{-1}\\bigr) = \\tfrac12\\bigl(ab + a^{-1}b^{-1}\\bigr)$.",
+          "grund": "Zeile 2 minus Zeile 3; die Mischterme haben entgegengesetzte Vorzeichen.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Wie erkennst du darin $\\cos(z + w)$?",
+          "wahl": [
+            {
+              "md": "$ab = e^{i(z+w)}$ und $a^{-1}b^{-1} = e^{-i(z+w)}$",
+              "richtig": true
+            },
+            {
+              "md": "$ab = e^{iz \\cdot iw}$ und $a^{-1}b^{-1} = e^{-iz \\cdot iw}$",
+              "warum": "Die Funktionalgleichung macht aus Summen im Argument Produkte: $e^{iz}e^{iw} = e^{iz + iw}$, nicht $e^{iz \\cdot iw}$."
+            },
+            {
+              "md": "$ab = e^{i(z+w)}$ und $a^{-1}b^{-1} = e^{-i(z-w)}$",
+              "warum": "$a^{-1}b^{-1} = e^{-iz}e^{-iw} = e^{-iz - iw} = e^{-i(z+w)}$; beide Exponenten tragen ein Minus."
+            }
+          ],
+          "zeile": "Nach der Funktionalgleichung ist $ab = e^{i(z+w)}$ und $a^{-1}b^{-1} = e^{-i(z+w)}$, also $\\cos z\\cos w - \\sin z\\sin w = \\tfrac12\\bigl(e^{i(z+w)} + e^{-i(z+w)}\\bigr) = \\cos(z + w)$.",
+          "grund": "Satz 11.3 und Definition 11.7 an der Stelle $z + w$.",
+          "stuetzt": [
+            "s-funktionalgleichung",
+            "def-kosinus-sinus"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Definitionen von $\\cos$ und $\\sin$ sind für $z$ und $w$ eingesetzt.",
+          "$\\bigl(\\tfrac{1}{2i}\\bigr)^2 = -\\tfrac14$ ist richtig verwendet.",
+          "Alle vier Produkte sind ausmultipliziert; die Mischterme $ab^{-1}$ und $a^{-1}b$ heben sich weg.",
+          "Die Funktionalgleichung macht $ab$ zu $e^{i(z+w)}$ und $a^{-1}b^{-1}$ zu $e^{-i(z+w)}$."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-t-cos2",
+      "teil": "typen",
+      "label": "Vorzeichen mit dem Leibniz-Restglied",
+      "titel": "cos 2 ist negativ",
+      "md": "Zeige $\\cos 2 < 0$.",
+      "haben": [
+        "$\\cos z = \\sum_{k\\ge0} (-1)^k \\tfrac{z^{2k}}{(2k)!}$ (Bemerkung 11.8)",
+        "Leibniz-Restglied: Ist $(b_k)_{k\\ge1}$ eine monoton fallende Nullfolge, so ist $\\bigl|\\sum_{k\\ge n} (-1)^k b_k\\bigr| \\le b_n$"
+      ],
+      "wollen": {
+        "md": "$\\cos 2 < 0$"
+      },
+      "zuege": [
+        {
+          "frage": "Wie schreibst du $\\cos 2$ als alternierende Reihe?",
+          "wahl": [
+            {
+              "md": "$\\cos 2 = \\sum_{k\\ge0} (-1)^k a_{2k}$ mit $a_k := \\tfrac{2^k}{k!}$",
+              "richtig": true
+            },
+            {
+              "md": "$\\cos 2 = \\sum_{k\\ge0} (-1)^k a_k$ mit $a_k := \\tfrac{2^k}{k!}$",
+              "warum": "Das ist die Reihe von $e^{-2}$. Der Kosinus nimmt nur die geraden Potenzen."
+            },
+            {
+              "md": "$\\cos 2 = \\sum_{k\\ge0} (-1)^k \\tfrac{2^k}{(2k)!}$",
+              "warum": "An der Stelle $z = 2$ ist $z^{2k} = 4^k = 2^{2k}$, nicht $2^k$."
+            }
+          ],
+          "zeile": "Mit $a_k := \\tfrac{2^k}{k!}$ ist $\\cos 2 = \\sum_{k\\ge0} (-1)^k a_{2k} = 1 - 2 + \\tfrac23 - \\tfrac{4}{45} + \\dots$",
+          "grund": "Reihe des Kosinus an der Stelle $2$: $\\tfrac{2^{2k}}{(2k)!} = a_{2k}$.",
+          "stuetzt": [
+            "s-euler-formel",
+            "def-kosinus-sinus"
+          ]
+        },
+        {
+          "frage": "Ab wann ist $(a_k)$ monoton fallend?",
+          "wahl": [
+            {
+              "md": "Ab $k = 1$: $a_{k+1} = \\tfrac{2}{k+1}\\,a_k \\le a_k$",
+              "richtig": true
+            },
+            {
+              "md": "Ab $k = 0$: $a_{k+1} = \\tfrac{2}{k+1}\\,a_k \\le a_k$",
+              "warum": "Für $k = 0$ ist $\\tfrac{2}{k+1} = 2$: $a_1 = 2 > 1 = a_0$."
+            },
+            {
+              "md": "Erst ab $k = 2$, vorher wachsen die Glieder",
+              "warum": "Zwischen $k = 1$ und $k = 2$ wachsen sie nicht: $a_1 = a_2 = 2$. Die Rekursion zeigt $a_{k+1} \\le a_k$ schon für $k \\ge 1$."
+            }
+          ],
+          "zeile": "Für $k \\ge 1$ ist $a_{k+1} = \\tfrac{2}{k+1}\\,a_k \\le a_k$. Außerdem ist $0 \\le a_k = \\tfrac21 \\cdot \\tfrac22 \\cdots \\tfrac2k \\le \\tfrac4k$, also $a_k \\to 0$.",
+          "grund": "Für $k \\ge 1$ ist $\\tfrac{2}{k+1} \\le 1$. Im Produkt sind die mittleren Faktoren höchstens $1$, es bleiben $\\tfrac21 \\cdot \\tfrac2k$.",
+          "stuetzt": [
+            "s-einschliessung"
+          ]
+        },
+        {
+          "frage": "Ab welchem Index liefert das Restglied für $(a_{2k})_k$ eine Schranke, die das Vorzeichen von $\\cos 2$ entscheidet?",
+          "wahl": [
+            {
+              "md": "Ab $k = 2$: Schranke $a_4$ für $\\sum_{k\\ge2} (-1)^k a_{2k}$",
+              "richtig": true
+            },
+            {
+              "md": "Ab $k = 0$: Schranke $a_0$ für die ganze Reihe",
+              "warum": "$(a_{2k})$ fällt erst ab $k = 1$: $a_0 = 1 < a_2 = 2$. Ohne Monotonie gilt das Restglied nicht."
+            },
+            {
+              "md": "Ab $k = 1$: Schranke $a_2$ für $\\sum_{k\\ge1} (-1)^k a_{2k}$",
+              "warum": "Das ist richtig, aber zu grob: Es gibt nur $|\\cos 2 - 1| \\le 2$, also $\\cos 2 \\in [-1, 3]$, und über das Vorzeichen sagt das nichts."
+            }
+          ],
+          "zeile": "$(a_{2k})_{k\\ge1}$ ist eine monoton fallende Nullfolge. Das Leibniz-Restglied gibt $\\bigl|\\sum_{k\\ge2} (-1)^k a_{2k}\\bigr| \\le a_4 = \\tfrac{16}{24} = \\tfrac23$.",
+          "grund": "Teilfolge einer ab $k = 1$ fallenden Nullfolge; Satz 10.15 mit $z = -1$ (Bemerkung 10.16) für die Reihe ab $k = 1$.",
+          "stuetzt": [
+            "s-leibniz",
+            "s-reihe-anfang"
+          ]
+        },
+        {
+          "frage": "Was folgt für $\\cos 2$?",
+          "wahl": [
+            {
+              "md": "$|\\cos 2 + 1| \\le \\tfrac23$, also $\\cos 2 \\le -\\tfrac13$",
+              "richtig": true
+            },
+            {
+              "md": "$\\cos 2 \\le a_0 - a_2 = -1$",
+              "warum": "Der Rest ab $k = 2$ beginnt mit $+a_4 > 0$ und kann bis zu $\\tfrac23$ betragen; tatsächlich ist $\\cos 2 \\approx -0{,}416 > -1$."
+            },
+            {
+              "md": "$|\\cos 2| \\le \\tfrac23$, also $\\cos 2 < 0$",
+              "warum": "Ein Betrag unter $\\tfrac23$ sagt nichts über das Vorzeichen. Abgeschätzt ist außerdem der Abstand zu $a_0 - a_2 = -1$, nicht zu $0$."
+            }
+          ],
+          "zeile": "Mit $a_0 - a_2 = 1 - 2 = -1$ ist $|\\cos 2 + 1| = \\bigl|\\sum_{k\\ge2} (-1)^k a_{2k}\\bigr| \\le \\tfrac23$, also $-\\tfrac53 \\le \\cos 2 \\le -\\tfrac13 < 0$.",
+          "grund": "$\\cos 2 = (a_0 - a_2) + \\sum_{k\\ge2} (-1)^k a_{2k}$; Zeile 3.",
+          "stuetzt": []
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Reihe von $\\cos 2$ ist mit $a_{2k} = \\tfrac{4^k}{(2k)!}$ richtig angesetzt.",
+          "Die Monotonie ist ab $k = 1$ über $a_{k+1} = \\tfrac{2}{k+1}a_k$ gezeigt, die Nullfolge über $a_k \\le \\tfrac4k$.",
+          "Das Restglied wird erst ab $k = 2$ angewandt, wo die Folge sicher fällt.",
+          "Aus $|\\cos 2 + 1| \\le \\tfrac23$ ist $\\cos 2 \\le -\\tfrac13 < 0$ gefolgert."
+        ]
+      }
+    },
+    {
+      "id": "cos1-rest",
+      "type": "numeric",
+      "teil": "typen",
+      "md": "Wie groß ist $\\bigl|\\cos 1 - \\tfrac12\\bigr|$ nach dem Leibniz-Restglied höchstens? (Vier Nachkommastellen.)",
+      "answer": 0.0417,
+      "tolerance": 0.0001,
+      "placeholder": "Schranke",
+      "explain": "$\\cos 1 = \\sum_{k\\ge0} (-1)^k b_k$ mit $b_k = \\tfrac{1}{(2k)!}$; $(b_k)$ fällt schon ab $k = 0$ und ist eine Nullfolge. Die Glieder zu $k = 0$ und $k = 1$ ergeben $1 - \\tfrac12 = \\tfrac12$, der Rest ab $k = 2$ ist höchstens $b_2 = \\tfrac{1}{24} \\approx 0{,}0417$. Tatsächlich ist $\\cos 1 - \\tfrac12 \\approx 0{,}0403$."
+    },
+    {
+      "type": "gang",
+      "id": "ana1-t-cosh-sinh",
+      "teil": "typen",
+      "label": "Identität aus der Exponentialdarstellung nachrechnen",
+      "titel": "cosh² minus sinh² ist 1",
+      "md": "Zeige $\\cosh^2 z - \\sinh^2 z = 1$ für alle $z \\in \\C$.",
+      "haben": [
+        "$\\cosh z = \\tfrac12\\bigl(e^z + e^{-z}\\bigr)$, $\\sinh z = \\tfrac12\\bigl(e^z - e^{-z}\\bigr)$",
+        "$\\exp(x + y) = \\exp(x)\\exp(y)$ für $x, y \\in \\C$"
+      ],
+      "wollen": {
+        "md": "$\\cosh^2 z - \\sinh^2 z = 1$ für alle $z \\in \\C$"
+      },
+      "zuege": [
+        {
+          "frage": "Welche Struktur nutzt du für $\\cosh^2 z - \\sinh^2 z$?",
+          "wahl": [
+            {
+              "md": "Dritte binomische Formel: $(\\cosh z + \\sinh z)(\\cosh z - \\sinh z)$",
+              "richtig": true
+            },
+            {
+              "md": "Wie bei $\\cos$ und $\\sin$: $\\cosh^2 z + \\sinh^2 z = 1$ verwenden",
+              "warum": "Das gilt nicht: $\\cosh^2 z + \\sinh^2 z = \\cosh 2z$, bei $z = 1$ also etwa $3{,}76$."
+            },
+            {
+              "md": "Für reelles $z$ als Punkt auf einer Hyperbel deuten",
+              "warum": "Die Aussage soll für alle $z \\in \\C$ gelten; ein Bild für reelle $z$ beweist sie weder dort noch in $\\C$."
+            }
+          ],
+          "zeile": "$\\cosh^2 z - \\sinh^2 z = (\\cosh z + \\sinh z)(\\cosh z - \\sinh z)$.",
+          "grund": "$\\C$ ist ein Körper, also gilt $A^2 - B^2 = (A + B)(A - B)$.",
+          "stuetzt": [
+            "def-komplex"
+          ]
+        },
+        {
+          "frage": "Was ist $\\cosh z + \\sinh z$?",
+          "wahl": [
+            {
+              "md": "$\\cosh z + \\sinh z = e^z$",
+              "richtig": true
+            },
+            {
+              "md": "$\\cosh z + \\sinh z = e^{2z}$",
+              "warum": "$\\tfrac12 e^z + \\tfrac12 e^z = e^z$; die beiden Hälften addieren sich, die Exponenten nicht."
+            },
+            {
+              "md": "$\\cosh z + \\sinh z = \\tfrac12 e^z$",
+              "warum": "$e^z$ kommt in beiden Summanden mit $\\tfrac12$ vor, zusammen also ganz."
+            }
+          ],
+          "zeile": "$\\cosh z + \\sinh z = \\tfrac12\\bigl(e^z + e^{-z}\\bigr) + \\tfrac12\\bigl(e^z - e^{-z}\\bigr) = e^z$.",
+          "grund": "Definition 11.11; die Glieder $\\pm\\tfrac12 e^{-z}$ heben sich weg.",
+          "stuetzt": [
+            "def-hyperbelfunktionen"
+          ]
+        },
+        {
+          "frage": "Und $\\cosh z - \\sinh z$?",
+          "wahl": [
+            {
+              "md": "$\\cosh z - \\sinh z = e^{-z}$",
+              "richtig": true
+            },
+            {
+              "md": "$\\cosh z - \\sinh z = 0$",
+              "warum": "Die Glieder mit $e^z$ heben sich weg, die mit $e^{-z}$ addieren sich: $\\tfrac12 e^{-z} + \\tfrac12 e^{-z} = e^{-z} \\ne 0$."
+            },
+            {
+              "md": "$\\cosh z - \\sinh z = -e^{-z}$",
+              "warum": "$-\\tfrac12\\bigl(e^z - e^{-z}\\bigr) = -\\tfrac12 e^z + \\tfrac12 e^{-z}$; das Glied mit $e^{-z}$ ist positiv."
+            }
+          ],
+          "zeile": "$\\cosh z - \\sinh z = \\tfrac12\\bigl(e^z + e^{-z}\\bigr) - \\tfrac12\\bigl(e^z - e^{-z}\\bigr) = e^{-z}$.",
+          "grund": "Definition 11.11; die Glieder $\\pm\\tfrac12 e^z$ heben sich weg.",
+          "stuetzt": [
+            "def-hyperbelfunktionen"
+          ]
+        },
+        {
+          "frage": "Wie wertest du $e^z e^{-z}$ aus?",
+          "wahl": [
+            {
+              "md": "Funktionalgleichung: $e^z e^{-z} = e^{z - z} = e^0 = 1$",
+              "richtig": true
+            },
+            {
+              "md": "Exponenten multiplizieren: $e^z e^{-z} = e^{-z^2}$",
+              "warum": "Bei einem Produkt addieren sich die Exponenten. Für $z = 1$ ist $e \\cdot e^{-1} = 1$, aber $e^{-1} \\ne 1$."
+            },
+            {
+              "md": "$e^z e^{-z} = 1$ gilt nur für reelles $z$",
+              "warum": "$\\exp(-z) = \\tfrac{1}{\\exp(z)}$ gilt für alle $z \\in \\C$ (Korollar 11.5.1), es folgt direkt aus der Funktionalgleichung."
+            }
+          ],
+          "zeile": "Also $\\cosh^2 z - \\sinh^2 z = e^z e^{-z} = e^{z - z} = e^0 = 1$.",
+          "grund": "Satz 11.3 mit $x = z$, $y = -z$, und $\\exp(0) = 1$.",
+          "stuetzt": [
+            "s-funktionalgleichung"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die dritte binomische Formel ist in $\\C$ angewandt.",
+          "$\\cosh z + \\sinh z = e^z$ und $\\cosh z - \\sinh z = e^{-z}$ sind aus der Definition nachgerechnet.",
+          "Die Funktionalgleichung liefert $e^z e^{-z} = 1$ für alle $z \\in \\C$, ohne Einschränkung auf reelle $z$."
+        ]
+      }
+    },
+    {
+      "id": "sin-reihe",
+      "type": "choice",
+      "teil": "typen",
+      "md": "Welche Reihe stellt $\\sin z$ für $z \\in \\C$ dar?",
+      "options": [
+        {
+          "md": "$\\sum_{k\\ge0} (-1)^k \\tfrac{z^{2k+1}}{(2k+1)!}$",
+          "correct": true
+        },
+        {
+          "md": "$\\sum_{k\\ge0} \\tfrac{z^{2k+1}}{(2k+1)!}$",
+          "why": "Das ist $\\sinh z$: ungerade Potenzen ohne wechselndes Vorzeichen."
+        },
+        {
+          "md": "$\\sum_{k\\ge0} (-1)^k \\tfrac{z^{2k}}{(2k)!}$",
+          "why": "Das ist $\\cos z$: gerade Potenzen."
+        },
+        {
+          "md": "$\\sum_{k\\ge0} (-1)^k \\tfrac{z^k}{k!}$",
+          "why": "Das ist $\\exp(-z)$: alle Potenzen."
+        }
+      ],
+      "explain": "$e^{iz} - e^{-iz} = \\sum_{k\\ge0} \\bigl(i^k - (-i)^k\\bigr)\\tfrac{z^k}{k!}$ (Differenz zweier konvergenter Reihen, Satz 10.7). Für gerades $k$ ist der Faktor $0$, für $k = 2m + 1$ ist $i^{2m+1} - (-i)^{2m+1} = 2i(-1)^m$. Geteilt durch $2i$ bleibt $\\sin z = \\sum_{m\\ge0} (-1)^m \\tfrac{z^{2m+1}}{(2m+1)!}$."
+    },
+    {
+      "id": "sin-i",
+      "type": "numeric",
+      "teil": "typen",
+      "md": "Berechne den Imaginärteil von $\\sin(i)$ (vier Nachkommastellen).",
+      "answer": 1.1752,
+      "tolerance": 0.0002,
+      "placeholder": "Im sin(i)",
+      "explain": "$\\sin(i) = \\tfrac{1}{2i}\\bigl(e^{i \\cdot i} - e^{-i \\cdot i}\\bigr) = \\tfrac{e^{-1} - e}{2i} = i\\,\\tfrac{e - e^{-1}}{2} = i\\sinh 1$, denn $\\tfrac1i = -i$. Also $\\operatorname{Im}\\sin(i) = \\sinh 1 \\approx 1{,}1752$."
+    },
+    {
+      "type": "truefalse",
+      "md": "$\\sum_{n \\ge 1}\\tfrac{\\sin n}{n}$ konvergiert.",
+      "answer": true,
+      "explain": "Wahr. Setze $z := e^i$. Nach der Eulerschen Formel ist $|z| = 1$ und $\\operatorname{Re} z = \\cos 1 \\le \\tfrac12 + \\tfrac1{24} < 1$ (Leibniz-Restglied wie in der Aufgabe oben), also $z \\ne 1$. Satz 10.15 mit der monoton fallenden Nullfolge $a_k = \\tfrac1k$ gibt die Konvergenz von $\\sum_{k\\ge1} \\tfrac{z^k}{k}$, und $z^k = e^{ik}$ (Korollar 11.4). Nach Satz 10.8 konvergiert dann auch der Imaginärteil $\\sum_{k\\ge1} \\tfrac{\\operatorname{Im} e^{ik}}{k} = \\sum_{k\\ge1} \\tfrac{\\sin k}{k}$.",
+      "label": "Reihen mit cos k und sin k",
+      "id": "v4",
+      "teil": "typen"
+    },
+    {
+      "type": "truefalse",
+      "md": "$\\exp: \\mathbb{C} \\to \\mathbb{C}\\setminus\\{0\\}$ ist surjektiv, aber nicht injektiv.",
+      "answer": true,
+      "explain": "Polarform: Jedes $w \\ne 0$ ist $w = e^{\\ln|w| + i\\varphi}$, und $e^{z + 2\\pi i} = e^z$. Vorgriff: $\\ln$, $\\pi$ und die Polarform kommen erst in Kapitel 12 (Definition 12.44, Korollar 12.47, Satz 12.50); $\\pi$ gewinnt das Skript aus der Nullstelle des Kosinus, die $\\cos 2 < 0$ liefert.",
+      "label": "Ausblick: Periodizität",
+      "id": "v2",
+      "teil": "typen"
+    },
+    {
+      "type": "numeric",
+      "md": "Wie viele $z \\in \\mathbb{C}$ mit $|z| < 20$ erfüllen $e^z = 1$?",
+      "answer": 7,
+      "tolerance": 0,
+      "placeholder": "Anzahl",
+      "explain": "$e^z = 1$ genau für $z = 2\\pi i k$ mit $k \\in \\Z$. Davon liegen die mit $|k| \\le 3$ in $|z| < 20$, weil $2\\pi \\cdot 3 \\approx 18{,}8 < 20 < 25{,}1 \\approx 2\\pi \\cdot 4$: sieben Lösungen. Vorgriff auf Definition 12.44 und Korollar 12.47.",
+      "id": "v3",
+      "teil": "typen"
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "teil": "typen",
+      "md": "Das Wichtigste:",
+      "points": [
+        "$\\cos z = \\tfrac12\\bigl(e^{iz} + e^{-iz}\\bigr)$ und $\\sin z = \\tfrac1{2i}\\bigl(e^{iz} - e^{-iz}\\bigr)$: der gerade und der ungerade Anteil von $e^{iz}$.",
+        "Für reelles $t$ gilt die Eulersche Formel $e^{it} = \\cos t + i\\sin t$ mit $\\cos t = \\operatorname{Re} e^{it}$ und $\\sin t = \\operatorname{Im} e^{it}$.",
+        "Auf $\\R$ ist $\\cos^2 t + \\sin^2 t = 1$, also $|\\cos t|, |\\sin t| \\le 1$; in $\\C$ ist der Kosinus unbeschränkt, etwa $\\cos i \\approx 1{,}543$.",
+        "Die Additionstheoreme und $\\cosh^2 z - \\sinh^2 z = 1$ folgen aus der Funktionalgleichung von $\\exp$.",
+        "Das Leibniz-Restglied zeigt $\\cos 2 \\le -\\tfrac13 < 0$."
+      ]
+    }
+  ]
+}

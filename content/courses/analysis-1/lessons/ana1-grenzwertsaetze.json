@@ -2,7 +2,7 @@
   "id": "ana1-grenzwertsaetze",
   "title": "Grenzwertsätze und ihre Grenzen",
   "subtitle": "Rechnen mit Grenzwerten, und wann es schiefgeht",
-  "source": "Lehrbuchstandard Analysis I, ergänzend zum Skript Jarohs",
+  "source": "Skript Jarohs, Kapitel 9 (Satz 9.8 bis Korollar 9.11, Lemma 9.15 bis Bemerkung 9.19); Übungsblatt 6, Aufgabe 3 (i) und (ii)",
   "vault": [
     {
       "path": "02 Wiki/Mathematik/11 Analysis I/Konvergenz von Folgen.md",
@@ -13,87 +13,95 @@
       "title": "Folgen und Konvergenz"
     }
   ],
+  "teile": {
+    "film": "∞ − ∞ legt nichts fest",
+    "begriff": "Wann man lim hineinziehen darf",
+    "satz": "Produkt, Quotient, Ordnung, Einschließung",
+    "beweis": "Produkt- und Ordnungsregel",
+    "typen": "Rechnen mit Grenzwerten",
+    "blatt": {
+      "titel": "Übungsblatt 6",
+      "md": "Aufgabe 3 (i) und (ii): unbestimmte Formen, die jeden Wert annehmen, und drei Grenzwerte."
+    }
+  },
   "steps": [
     {
       "id": "film",
       "type": "anim",
-      "md": "Warum konvergiert ein Produkt konvergenter Folgen gegen das Produkt der Grenzwerte? Der Beweis ist ein Musterbeispiel für Abschätzungen.",
-      "widget": "derivation",
+      "teil": "film",
+      "md": "Die Punkte sind $a_n = \\sqrt{n^2 + cn} - n$. Beide Teile, $\\sqrt{n^2 + cn}$ und $n$, wachsen über jede Schranke. Wo landet ihre Differenz?",
+      "widget": "sequence",
       "params": {
-        "start": 0,
-        "lines": [
+        "term": "sqrt(n^2 + c*n) - n",
+        "limit": "c/2",
+        "nMax": 30,
+        "n": 30,
+        "yRange": [
+          0,
+          2.2
+        ],
+        "vars": [
           {
-            "tex": "a_n \\to a,\\quad b_n \\to b",
-            "why": "Voraussetzung."
-          },
-          {
-            "tex": "a_nb_n - ab = a_n(b_n - b) + b(a_n - a)",
-            "why": "Der Trick: $a_nb$ abziehen und wieder addieren."
-          },
-          {
-            "tex": "|a_nb_n - ab| \\le |a_n|\\,|b_n - b| + |b|\\,|a_n - a|",
-            "why": "Dreiecksungleichung."
-          },
-          {
-            "tex": "|a_n| \\le M \\text{ für alle } n",
-            "why": "Konvergente Folgen sind beschränkt."
-          },
-          {
-            "tex": "|a_nb_n - ab| \\le M|b_n - b| + |b|\\,|a_n - a| \\to 0",
-            "why": "Beide Summanden gehen gegen $0$."
+            "name": "c",
+            "label": "c",
+            "min": 0,
+            "max": 4,
+            "step": 0.1,
+            "value": 1,
+            "digits": 1
           }
-        ]
+        ],
+        "readout": "$a_{{N|0}} = {a|4}$"
       },
-      "int": [
-        "k"
-      ],
       "timeline": [
         {
-          "caption": "Zwei konvergente Folgen.",
-          "to": {
-            "k": 1
-          },
-          "dur": 900
+          "caption": "Bei $c = 1$ nähern sich die Glieder der Linie bei $0{,}5$.",
+          "set": {
+            "c": 1
+          }
         },
         {
-          "caption": "Ein Nullsummentrick.",
+          "caption": "Bei $c = 2$ landet dieselbe Bauart bei $1$.",
           "to": {
-            "k": 2
+            "c": 2
           },
-          "dur": 900
+          "dur": 1600
         },
         {
-          "caption": "Abschätzen.",
+          "caption": "Bei $c = 4$ bei $2$. Allgemein ist der Grenzwert $\\tfrac c2$.",
           "to": {
-            "k": 3
+            "c": 4
           },
-          "dur": 900
+          "dur": 1600
         },
         {
-          "caption": "Beschränktheit liefert eine Konstante.",
-          "to": {
-            "k": 4
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Fertig.",
-          "to": {
-            "k": 5
-          },
-          "dur": 900
+          "caption": "»$\\infty - \\infty$« legt also nichts fest. Erst eine Umformung zeigt, wohin die Folge geht."
         }
       ]
     },
     {
+      "id": "intuition",
       "type": "text",
-      "md": "**Grenzwertsätze:** Aus $a_n \\to a$ und $b_n \\to b$ folgt $a_n \\pm b_n \\to a \\pm b$, $a_nb_n \\to ab$, $\\tfrac{a_n}{b_n} \\to \\tfrac ab$ (falls $b \\ne 0$), $|a_n| \\to |a|$, und aus $a_n \\le b_n$ folgt $a \\le b$.\n\n**Einschließung:** Ist $a_n \\le c_n \\le b_n$ und $a_n, b_n \\to L$, so $c_n \\to L$. Spezialfall: Nullfolge mal beschränkte Folge ist Nullfolge.",
-      "id": "t1"
+      "teil": "begriff",
+      "md": "Rechenregeln setzen Grenzwerte aus Bausteinen zusammen, etwa $\\lim (a_n b_n) = \\lim a_n \\cdot \\lim b_n$. Das klappt, solange jeder Baustein einen endlichen Grenzwert hat und kein Nenner gegen $0$ geht. Wachsen zwei Teile über jede Schranke, verrät ihre Differenz oder ihr Quotient zunächst nichts, wie der Film zeigt."
+    },
+    {
+      "id": "begriff",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Bestimmte Divergenz (Bemerkung 9.4)\n> Eine reelle Folge $(a_n)$ **divergiert bestimmt gegen $\\infty$**, wenn es zu jedem $r \\in \\R$ ein $n_0$ gibt mit $a_n > r$ für alle $n \\ge n_0$. Man schreibt $\\lim_{n\\to\\infty} a_n = \\infty$. Entsprechend gegen $-\\infty$ mit $a_n < r$. Die Folge bleibt divergent: $\\infty$ ist keine reelle Zahl.\n\n> [!beispiel] Beispiel\n> $a_n = n$ divergiert bestimmt gegen $\\infty$: Zu $r \\in \\R$ liefert das archimedische Prinzip ein $n_0 > r$, und für $n \\ge n_0$ ist $n > r$.\n\n> [!beispiel] Nichtbeispiel\n> $a_n = (-1)^n n$ ist unbeschränkt, divergiert aber weder gegen $\\infty$ noch gegen $-\\infty$: Die geraden Glieder sind positiv, die ungeraden negativ.\n\n**Wann man $\\lim$ hineinziehen darf:** in Summe und Produkt, wenn beide Folgen konvergieren; in einen Quotienten, wenn zudem der Nennergrenzwert nicht $0$ ist."
+    },
+    {
+      "id": "begriff2",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Rechnen mit $\\pm\\infty$ (Bemerkung 9.16)\n> Für $a \\in \\R$ setzt man $a \\pm \\infty = \\pm\\infty$ und $\\tfrac{a}{\\pm\\infty} = 0$; für $a > 0$ ist $a \\cdot (\\pm\\infty) = \\pm\\infty$, für $a < 0$ ist $a \\cdot (\\pm\\infty) = \\mp\\infty$; ferner $\\infty + \\infty = \\infty$, $-\\infty - \\infty = -\\infty$, $\\infty \\cdot (\\pm\\infty) = \\pm\\infty$ und $(-\\infty) \\cdot (\\pm\\infty) = \\mp\\infty$. Mit diesen Festlegungen gelten die Rechenregeln auch, wenn eine oder beide Folgen bestimmt divergieren, sofern der Ausdruck festgelegt ist. Sie beschreiben, wie sich Folgen verhalten, und sind keine Rechnung mit Zahlen.\n\n> [!beispiel] Beispiel\n> $n + \\tfrac1n$: Es gilt $n \\to \\infty$ und $\\tfrac1n \\to 0$, also $n + \\tfrac1n \\to \\infty + 0 = \\infty$.\n\n> [!beispiel] Nichtbeispiel\n> $\\infty - \\infty$, $0 \\cdot \\infty$, $\\tfrac00$ und $\\tfrac{\\infty}{\\infty}$ sind nicht festgelegt. Je nach Folgen kommt jeder Wert $c$ heraus (Blatt 6, Aufgabe 3 (i)) oder gar keiner."
     },
     {
       "type": "text",
-      "md": "> [!warning] Wo die Sätze nicht greifen\n> Die Sätze setzen voraus, dass **beide** Folgen konvergieren. Ausdrücke wie $\\infty - \\infty$, $0 \\cdot \\infty$, $\\tfrac00$, $1^\\infty$ sind **unbestimmt**: Man muss umformen (erweitern, durch die höchste Potenz teilen, Logarithmus nehmen).",
-      "id": "t2"
+      "md": "> [!warning] Erst umformen, dann die Regeln\n> Steht eine unbestimmte Form da, formt man um: durch die höchste Potenz teilen, mit der Summe zweier Wurzeln erweitern, ausklammern. Erst wenn jeder Baustein konvergiert und kein Nennergrenzwert $0$ ist, greifen die Sätze.",
+      "id": "t2",
+      "teil": "begriff"
     },
     {
       "id": "notiz",
@@ -155,7 +163,8 @@
         "md": "Für $a_n = \\tfrac1n$ und $\\varepsilon = 0{,}01$: Welches ist das kleinste $n_0$, sodass $|a_n| < \\varepsilon$ für alle $n \\ge n_0$?",
         "answer": 101,
         "explain": "$\\tfrac1n < 0{,}01$ heißt $n > 100$. Bei $n = 100$ gilt nur Gleichheit."
-      }
+      },
+      "teil": "begriff"
     },
     {
       "id": "notiz2",
@@ -250,37 +259,586 @@
         "md": "Berechne $\\displaystyle\\lim_{n \\to \\infty} \\frac{3n^2 + 1}{2n^2 - n}$.",
         "answer": 1.5,
         "explain": "Durch die höchste Potenz $n^2$ teilen: $\\tfrac{3 + 1/n^2}{2 - 1/n} \\to \\tfrac32$."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 9.8, Teile 2 und 3 (Produkt und Quotient)\n> Sei $(V, \\|\\cdot\\|)$ ein normierter Raum über $\\K$, $r_n \\to r$ in $\\K$ und $v_n \\to v$ in $V$. Dann gilt $r_n v_n \\to r v$. Ist $r \\ne 0$, so ist $r_n \\ne 0$ ab einem Index $m$ (dort gilt sogar $|r_n| > \\tfrac{|r|}{2}$), und $\\tfrac{1}{r_n} \\to \\tfrac1r$.\n>\n> Beide Folgen müssen konvergieren: $(-1)^n \\cdot (-1)^n = 1$ konvergiert, die Faktoren nicht. Ohne $r \\ne 0$ scheitert Teil 3: $r_n = \\tfrac1n \\to 0$, aber $\\tfrac{1}{r_n} = n$ divergiert. Per Induktion folgt $v_n^k \\to v^k$ für $k \\in \\N_0$, bei $v \\ne 0$ auch für $k \\in \\Z$ (Bemerkung 9.10).\n\n> [!satz] Korollar 9.11 (komplexe Folgen)\n> $z_n \\to z$ in $\\C$ gilt genau dann, wenn $\\overline{z_n} \\to \\overline z$, und genau dann, wenn $\\operatorname{Re} z_n \\to \\operatorname{Re} z$ und $\\operatorname{Im} z_n \\to \\operatorname{Im} z$. Der Grenzwert einer reellen Folge ist reell.\n\n> [!satz] Lemma 9.15\n> Divergiert $(a_n)$ bestimmt, so ist $a_n \\ne 0$ ab einem Index, und $\\bigl(\\tfrac{1}{a_n}\\bigr)$ ist eine Nullfolge.\n>\n> Die Umkehrung braucht ein festes Vorzeichen (Bemerkung 9.16): Ist $(a_n)$ eine Nullfolge mit $a_n > 0$, so gilt $\\tfrac{1}{a_n} \\to \\infty$. Bei $a_n = \\tfrac{(-1)^n}{n}$ springt $\\tfrac{1}{a_n} = (-1)^n n$ dagegen hin und her."
+    },
+    {
+      "id": "satz2",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 9.17 (Ordnung und Einschließung)\n> Seien $(a_n)$, $(b_n)$ reelle Folgen mit $a_n \\to a$ und $b_n \\to b$.\n> 1. Aus $a_n \\le b_n$ für alle $n$ folgt $a \\le b$. Auch aus $a_n < b_n$ folgt nur $a \\le b$: $0 < \\tfrac1n$, und beide Grenzwerte sind $0$.\n> 2. Ist $a = b$ und $a_n \\le c_n \\le b_n$ für alle $n$, so konvergiert auch $(c_n)$ gegen $a$. Die Schranken brauchen denselben Grenzwert: $-1 \\le (-1)^n \\le 1$, doch $(-1)^n$ konvergiert nicht.\n\n> [!satz] Bemerkung 9.19, Teil 2\n> Gilt $a_n \\le b_n$ für alle $n$, so vererbt sich bestimmte Divergenz: Aus $a_n \\to \\infty$ folgt $b_n \\to \\infty$, aus $b_n \\to -\\infty$ folgt $a_n \\to -\\infty$."
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-produkt",
+      "teil": "beweis",
+      "knoten": "s-grenzwertsaetze",
+      "titel": "Produktregel",
+      "md": "Sei $(V, \\|\\cdot\\|)$ ein normierter Raum über $\\K$, $r_n \\to r$ in $\\K$ und $v_n \\to v$ in $V$. Zeige $r_n v_n \\to r v$ (Satz 9.8, Teil 2).",
+      "haben": [
+        "$r_n \\to r$ in $\\K$",
+        "$v_n \\to v$ in $(V, \\|\\cdot\\|)$"
+      ],
+      "wollen": {
+        "md": "$r_n v_n \\to r v$",
+        "entpackt": "$\\forall \\varepsilon > 0\\ \\exists n_0\\ \\forall n \\ge n_0:\\ \\|r_n v_n - r v\\| < \\varepsilon$"
+      },
+      "zuege": [
+        {
+          "frage": "Wie zerlegst du $r_n v_n - r v$, damit die bekannten Abstände auftauchen?",
+          "wahl": [
+            {
+              "md": "$r_n(v_n - v) + (r_n - r)\\,v$",
+              "richtig": true
+            },
+            {
+              "md": "$(r_n - r)(v_n - v)$",
+              "warum": "Das ist nicht dasselbe: Für $r_n = r = 1$ und $v_n \\ne v$ steht links $v_n - v \\ne 0$, rechts $0$."
+            },
+            {
+              "md": "$(r_n - r) + (v_n - v)$",
+              "warum": "Ein Skalar und ein Vektor lassen sich nicht addieren. Auch in $\\R$ stimmt es nicht: $r_n = v_n = 2$, $r = v = 1$ gibt links $3$, rechts $2$."
+            }
+          ],
+          "zeile": "Für jedes $n$ gilt $r_n v_n - r v = r_n(v_n - v) + (r_n - r)\\,v$.",
+          "grund": "$r_n v$ abziehen und wieder addieren.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Wie schätzt du die Norm dieser Summe ab?",
+          "wahl": [
+            {
+              "md": "$\\le |r_n|\\,\\|v_n - v\\| + |r_n - r|\\,\\|v\\|$",
+              "richtig": true
+            },
+            {
+              "md": "$\\le r_n\\,\\|v_n - v\\| + (r_n - r)\\,\\|v\\|$",
+              "warum": "Die Norm zieht den Betrag heraus, $\\|\\lambda x\\| = |\\lambda|\\,\\|x\\|$. Ist $r_n$ negativ oder komplex, ist die rechte Seite keine Schranke."
+            },
+            {
+              "md": "$\\le |r_n| + \\|v_n - v\\| + |r_n - r| + \\|v\\|$",
+              "warum": "Für ein Produkt gilt keine Summenregel: Für $v = 0$, $r_n = r = 3$ und $\\|v_n\\| = 3$ steht links $\\|3 v_n\\| = 9$, rechts $3 + 3 + 0 + 0 = 6$."
+            }
+          ],
+          "zeile": "$\\|r_n v_n - r v\\| \\le |r_n|\\,\\|v_n - v\\| + |r_n - r|\\,\\|v\\|$.",
+          "grund": "Dreiecksungleichung, dann Homogenität der Norm.",
+          "stuetzt": [
+            "def-norm"
+          ]
+        },
+        {
+          "frage": "Wie bekommst du den Faktor $|r_n|$ in den Griff?",
+          "wahl": [
+            {
+              "md": "Eine Schranke $R > 0$ mit $|r_n| \\le R$ für alle $n$",
+              "richtig": true
+            },
+            {
+              "md": "Die Schranke $|r_n| \\le |r|$ für alle $n$",
+              "warum": "Falsch: $r_n = 1 + \\tfrac1n \\to 1$, aber $|r_1| = 2 > 1$."
+            },
+            {
+              "md": "Die Schranke $|r_n| < 1$ für alle großen $n$",
+              "warum": "Nur wenn $|r| < 1$ ist. Die konstante Folge $r_n = 5$ unterschreitet $1$ nie."
+            }
+          ],
+          "zeile": "Nach Satz 9.6 gibt es $R > 0$ mit $|r_n| \\le R$ für alle $n \\in \\N$.",
+          "grund": "$(r_n)$ konvergiert, ist also beschränkt; eine Schranke darf man vergrößern, also ist $R > 0$ möglich.",
+          "stuetzt": [
+            "s-beschraenkt"
+          ]
+        },
+        {
+          "frage": "Durch welche feste Zahl $R'$ teilst du gleich $\\varepsilon$?",
+          "wahl": [
+            {
+              "md": "$R' := \\max\\{R, \\|v\\|, 1\\}$",
+              "richtig": true
+            },
+            {
+              "md": "$R' := \\|v\\|$",
+              "warum": "$v = 0$ ist erlaubt, dann teilt man durch $0$. Die $1$ im Maximum verhindert das, und $R$ fehlt ganz."
+            },
+            {
+              "md": "$R' := R$",
+              "warum": "Dann ist der zweite Summand nur kleiner als $\\|v\\|\\,\\tfrac{\\varepsilon}{2R}$, und für $\\|v\\| > R$ ist das mehr als $\\tfrac{\\varepsilon}{2}$."
+            }
+          ],
+          "zeile": "Setze $R' := \\max\\{R, \\|v\\|, 1\\} > 0$.",
+          "grund": "$R'$ schätzt beide Faktoren $|r_n|$ und $\\|v\\|$ ab, ist positiv und hängt nicht von $\\varepsilon$ ab.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Welche Toleranz verlangst du von $|r_n - r|$ und $\\|v_n - v\\|$?",
+          "wahl": [
+            {
+              "md": "Je $\\tfrac{\\varepsilon}{2R'}$",
+              "richtig": true
+            },
+            {
+              "md": "Je $\\tfrac{\\varepsilon}{2}$",
+              "warum": "Die Faktoren bleiben stehen: Man erhält nur $(R + \\|v\\|)\\tfrac{\\varepsilon}{2}$, und das ist für große $R$ mehr als $\\varepsilon$."
+            },
+            {
+              "md": "Je $\\tfrac{\\varepsilon R'}{2}$",
+              "warum": "Dann wird mit $R'$ multipliziert statt geteilt; übrig bleibt bis zu $R'^2 \\varepsilon$, für $R' > 1$ mehr als $\\varepsilon$."
+            }
+          ],
+          "zeile": "Sei $\\varepsilon > 0$. Wähle $n_1$ mit $|r_n - r| < \\tfrac{\\varepsilon}{2R'}$ für $n \\ge n_1$ und $n_2$ mit $\\|v_n - v\\| < \\tfrac{\\varepsilon}{2R'}$ für $n \\ge n_2$.",
+          "grund": "Konvergenz von $(r_n)$ und $(v_n)$ mit der Toleranz $\\tfrac{\\varepsilon}{2R'} > 0$.",
+          "stuetzt": [
+            "def-konvergenz"
+          ]
+        },
+        {
+          "frage": "Welche Kette schließt den Beweis?",
+          "wahl": [
+            {
+              "md": "Für $n \\ge \\max\\{n_1, n_2\\}$: $\\|r_n v_n - r v\\| < R\\tfrac{\\varepsilon}{2R'} + \\|v\\|\\tfrac{\\varepsilon}{2R'} \\le \\varepsilon$",
+              "richtig": true
+            },
+            {
+              "md": "Für $n \\ge \\min\\{n_1, n_2\\}$: $\\|r_n v_n - r v\\| < R\\tfrac{\\varepsilon}{2R'} + \\|v\\|\\tfrac{\\varepsilon}{2R'} \\le \\varepsilon$",
+              "warum": "Zwischen dem kleineren und dem größeren Index ist nur eine der beiden Toleranzen gesichert."
+            },
+            {
+              "md": "Für $n \\ge \\max\\{n_1, n_2\\}$: $\\|r_n v_n - r v\\| < \\tfrac{\\varepsilon}{2R'} + \\tfrac{\\varepsilon}{2R'} \\le \\varepsilon$",
+              "warum": "Die Faktoren $|r_n|$ und $\\|v\\|$ sind unterwegs verloren gegangen. Für $|r_n| = 5$ ist $|r_n|\\,\\|v_n - v\\|$ bis zu fünfmal so groß."
+            }
+          ],
+          "zeile": "Für $n \\ge n_0 := \\max\\{n_1, n_2\\}$ gilt $\\|r_n v_n - r v\\| \\le |r_n|\\,\\|v_n - v\\| + |r_n - r|\\,\\|v\\| < R\\,\\tfrac{\\varepsilon}{2R'} + \\|v\\|\\,\\tfrac{\\varepsilon}{2R'} \\le \\tfrac{\\varepsilon}{2} + \\tfrac{\\varepsilon}{2} = \\varepsilon$. Also $r_n v_n \\to r v$.",
+          "grund": "Die Abschätzung aus Zug 2, die Wahlen aus Zug 5, dann $R \\le R'$ und $\\|v\\| \\le R'$.",
+          "stuetzt": [
+            "def-konvergenz"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "reihenfolge": [
+          3,
+          4,
+          5,
+          1,
+          2,
+          6
+        ],
+        "hinweis": "Gefunden wird zuerst die Zerlegung, denn sie zeigt, welche Faktoren man beschränken muss. Auf dem Papier stehen $R$, $R'$ und die Wahl der Schwellen davor.",
+        "kriterien": [
+          "$R > 0$ mit $|r_n| \\le R$ kommt aus Satz 9.6, und $R' = \\max\\{R, \\|v\\|, 1\\}$ steht fest, bevor $\\varepsilon$ kommt.",
+          "Die Zerlegung $r_n v_n - r v = r_n(v_n - v) + (r_n - r)v$ ist hingeschrieben.",
+          "Dreiecksungleichung und Homogenität $\\|\\lambda x\\| = |\\lambda|\\,\\|x\\|$ sind benutzt.",
+          "Beide Schwellen gehören zur Toleranz $\\tfrac{\\varepsilon}{2R'}$, und $n_0 = \\max\\{n_1, n_2\\}$.",
+          "Die Kette endet mit $< \\varepsilon$, mit $R \\le R'$ und $\\|v\\| \\le R'$ begründet."
+        ]
       }
     },
     {
+      "type": "gang",
+      "id": "ana1-s-ordnung",
+      "teil": "beweis",
+      "knoten": "s-ordnung",
+      "titel": "Grenzwerte erhalten ≤",
+      "md": "Für reelle Folgen gelte $a_n \\le b_n$ für alle $n$, $a_n \\to a$ und $b_n \\to b$. Zeige $a \\le b$ (Satz 9.17, Teil 1).",
+      "haben": [
+        "$a_n \\le b_n$ für alle $n \\in \\N$",
+        "$a_n \\to a$",
+        "$b_n \\to b$"
+      ],
+      "wollen": {
+        "md": "$a \\le b$"
+      },
+      "zuege": [
+        {
+          "frage": "Wie greifst du $a \\le b$ an?",
+          "wahl": [
+            {
+              "md": "Annehmen, dass $a > b$ ist, und einen Widerspruch herleiten",
+              "richtig": true
+            },
+            {
+              "md": "$a_n \\le b_n$ in den Grenzwert ziehen: $\\lim a_n \\le \\lim b_n$",
+              "warum": "Genau das ist zu zeigen. Man darf es nicht als Rechenregel voraussetzen."
+            },
+            {
+              "md": "Zeigen, dass sogar $a < b$ gilt",
+              "warum": "Das ist im Allgemeinen falsch: $a_n = 0 \\le b_n = \\tfrac1n$, und beide Grenzwerte sind $0$."
+            }
+          ],
+          "zeile": "Angenommen, $a > b$.",
+          "grund": "Widerspruchsbeweis: In $\\R$ ist $a \\le b$ die Verneinung von $a > b$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Welche Toleranz $\\varepsilon$ wählst du?",
+          "wahl": [
+            {
+              "md": "$\\varepsilon := \\tfrac{a - b}{2}$",
+              "richtig": true
+            },
+            {
+              "md": "$\\varepsilon := a - b$",
+              "warum": "Die Streifen um $a$ und $b$ berühren sich dann. Man erhält nur $b_n < a$ und $a_n > b$, und das widerspricht $a_n \\le b_n$ nicht."
+            },
+            {
+              "md": "$\\varepsilon := b - a$",
+              "warum": "Unter der Annahme $a > b$ ist $b - a < 0$, also keine erlaubte Toleranz."
+            }
+          ],
+          "zeile": "Setze $\\varepsilon := \\tfrac{a - b}{2}$; wegen $a > b$ ist $\\varepsilon > 0$.",
+          "grund": "Mit dem halben Abstand trennt die Mitte $\\tfrac{a+b}{2}$ die Streifen um $a$ und um $b$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Was liefern die Voraussetzungen zu diesem $\\varepsilon$?",
+          "wahl": [
+            {
+              "md": "Je eine Schwelle: $n_1$ für $(a_n)$ und $n_2$ für $(b_n)$",
+              "richtig": true
+            },
+            {
+              "md": "Eine Schwelle $n_1$ aus $a_n \\to a$, die auch für $(b_n)$ gilt",
+              "warum": "$n_1$ kommt aus der Konvergenz von $(a_n)$ und sagt nichts über $(b_n)$. Dafür braucht es eine eigene Schwelle."
+            },
+            {
+              "md": "$|a_n - a| < \\varepsilon$ und $|b_n - b| < \\varepsilon$ für alle $n \\in \\N$",
+              "warum": "Konvergenz gibt die Abschätzung erst ab einer Schwelle: Bei $a_n = \\tfrac1n$, $a = 0$ und $\\varepsilon = \\tfrac12$ ist $|a_1 - a| = 1$."
+            }
+          ],
+          "zeile": "Es gibt $n_1$ mit $|a_n - a| < \\varepsilon$ für $n \\ge n_1$ und $n_2$ mit $|b_n - b| < \\varepsilon$ für $n \\ge n_2$.",
+          "grund": "Definition der Konvergenz, für beide Folgen mit derselben Toleranz.",
+          "stuetzt": [
+            "def-konvergenz"
+          ]
+        },
+        {
+          "frage": "Welches Glied betrachtest du?",
+          "wahl": [
+            {
+              "md": "Das mit $n_0 := \\max\\{n_1, n_2\\}$",
+              "richtig": true
+            },
+            {
+              "md": "Das mit $n_0 := \\min\\{n_1, n_2\\}$",
+              "warum": "Liegt $n_0$ vor einer der beiden Schwellen, ist eine Abschätzung nicht gesichert."
+            },
+            {
+              "md": "Das erste, $n_0 := 1$",
+              "warum": "Vor den Schwellen ist keine der beiden Abschätzungen gesichert; $a_1$ und $b_1$ können weit weg liegen."
+            }
+          ],
+          "zeile": "Sei $n_0 := \\max\\{n_1, n_2\\}$. Dann gilt $|a_{n_0} - a| < \\varepsilon$ und $|b_{n_0} - b| < \\varepsilon$.",
+          "grund": "$n_0$ liegt hinter beiden Schwellen.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Welche Kette führt zum Widerspruch?",
+          "wahl": [
+            {
+              "md": "$b_{n_0} < b + \\varepsilon = \\tfrac{a+b}{2} = a - \\varepsilon < a_{n_0}$",
+              "richtig": true
+            },
+            {
+              "md": "$a_{n_0} < a + \\varepsilon$ und $b_{n_0} > b - \\varepsilon$",
+              "warum": "Beides stimmt, widerspricht aber $a_{n_0} \\le b_{n_0}$ nicht. Gebraucht werden eine obere Schranke für $b_{n_0}$ und eine untere für $a_{n_0}$."
+            },
+            {
+              "md": "$b_{n_0} \\le b < a \\le a_{n_0}$",
+              "warum": "Die Glieder müssen nicht auf der richtigen Seite ihres Grenzwerts liegen: Bei $b_n = b + \\tfrac1n$ ist $b_{n_0} > b$."
+            }
+          ],
+          "zeile": "Dann gilt $b_{n_0} < b + \\varepsilon = \\tfrac{a + b}{2} = a - \\varepsilon < a_{n_0}$.",
+          "grund": "$|b_{n_0} - b| < \\varepsilon$ gibt $b_{n_0} < b + \\varepsilon$, $|a_{n_0} - a| < \\varepsilon$ gibt $a_{n_0} > a - \\varepsilon$; beide Grenzen sind die Mitte $\\tfrac{a+b}{2}$.",
+          "stuetzt": [
+            "def-konvergenz"
+          ]
+        },
+        {
+          "frage": "Was folgt aus $b_{n_0} < a_{n_0}$?",
+          "wahl": [
+            {
+              "md": "Ein Widerspruch zu $a_{n_0} \\le b_{n_0}$; also $a \\le b$",
+              "richtig": true
+            },
+            {
+              "md": "Ein Widerspruch zu $a_{n_0} \\le b_{n_0}$; also $a < b$",
+              "warum": "Die Verneinung von $a > b$ ist $a \\le b$. Gleichheit kommt vor: $0 \\le \\tfrac1n$, beide Grenzwerte $0$."
+            },
+            {
+              "md": "Die Folgen konvergieren doch nicht gegen $a$ und $b$",
+              "warum": "Die Konvergenz ist vorausgesetzt. Widerlegt wird nur die zusätzliche Annahme $a > b$."
+            }
+          ],
+          "zeile": "Das widerspricht $a_{n_0} \\le b_{n_0}$. Also ist die Annahme falsch, und es gilt $a \\le b$.",
+          "grund": "Aus $a > b$ folgte eine falsche Aussage.",
+          "stuetzt": []
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Annahme $a > b$ steht vor der Wahl von $\\varepsilon = \\tfrac{a - b}{2} > 0$.",
+          "Für $(a_n)$ und $(b_n)$ ist je eine Schwelle gewählt, und $n_0 = \\max\\{n_1, n_2\\}$.",
+          "Die Kette $b_{n_0} < \\tfrac{a+b}{2} < a_{n_0}$ ist aus den richtigen Seiten der Beträge begründet.",
+          "Der Widerspruch zu $a_{n_0} \\le b_{n_0}$ ist benannt, und der Schluss lautet $a \\le b$, nicht $a < b$."
+        ]
+      }
+    },
+    {
+      "id": "beweisfilm",
+      "type": "anim",
+      "md": "Die Produktregel in Kurzform, für reelle Folgen: dieselbe Zerlegung wie im geführten Beweis, mit $M$ als Schranke für $|a_n|$.",
+      "widget": "derivation",
+      "params": {
+        "start": 0,
+        "lines": [
+          {
+            "tex": "a_n \\to a,\\quad b_n \\to b",
+            "why": "Voraussetzung."
+          },
+          {
+            "tex": "a_nb_n - ab = a_n(b_n - b) + b(a_n - a)",
+            "why": "Der Trick: $a_nb$ abziehen und wieder addieren."
+          },
+          {
+            "tex": "|a_nb_n - ab| \\le |a_n|\\,|b_n - b| + |b|\\,|a_n - a|",
+            "why": "Dreiecksungleichung."
+          },
+          {
+            "tex": "|a_n| \\le M \\text{ für alle } n",
+            "why": "Konvergente Folgen sind beschränkt."
+          },
+          {
+            "tex": "|a_nb_n - ab| \\le M|b_n - b| + |b|\\,|a_n - a| \\to 0",
+            "why": "Beide Summanden gehen gegen $0$."
+          }
+        ]
+      },
+      "int": [
+        "k"
+      ],
+      "timeline": [
+        {
+          "caption": "Zwei konvergente Folgen.",
+          "to": {
+            "k": 1
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Ein Nullsummentrick.",
+          "to": {
+            "k": 2
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Abschätzen.",
+          "to": {
+            "k": 3
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Beschränktheit liefert eine Konstante.",
+          "to": {
+            "k": 4
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Fertig.",
+          "to": {
+            "k": 5
+          },
+          "dur": 900
+        }
+      ],
+      "teil": "beweis"
+    },
+    {
       "type": "numeric",
-      "label": "Rechnen",
-      "md": "Bestimme $\\lim_{n \\to \\infty}\\tfrac{n^2 + 1}{n^2 - n}$.",
+      "label": "Grenzwert mit Rechenregeln",
+      "md": "Bestimme $\\lim_{n \\to \\infty}\\tfrac{n^2 + 1}{n^2 - n}$ (die Folge ist für $n \\ge 2$ erklärt).",
       "answer": 1,
       "tolerance": 0,
       "placeholder": "Grenzwert",
       "explain": "Durch $n^2$ teilen: $\\tfrac{1 + 1/n^2}{1 - 1/n} \\to 1$. Erst umformen, dann Grenzwertsätze.",
-      "id": "n1"
+      "id": "n1",
+      "teil": "typen"
     },
     {
-      "type": "truefalse",
-      "md": "Konvergiert $(a_nb_n)$, so konvergieren $(a_n)$ und $(b_n)$.",
-      "answer": false,
-      "explain": "$(-1)^n \\cdot (-1)^n = 1$. Die Grenzwertsätze gehen nur in eine Richtung.",
-      "label": "Verständnis",
-      "id": "tf1"
+      "type": "gang",
+      "id": "ana1-t-rechenregeln",
+      "teil": "typen",
+      "label": "Grenzwert mit Rechenregeln",
+      "titel": "Durch die höchste Potenz teilen",
+      "md": "Bestimme $\\lim_{n\\to\\infty} \\dfrac{3n^3 - 2n + 1}{n^3 + 4n^2}$ und begründe jeden Schritt mit einer Rechenregel samt ihrer Voraussetzung.",
+      "haben": [
+        "$a_n = \\dfrac{3n^3 - 2n + 1}{n^3 + 4n^2}$ für $n \\in \\N$",
+        "$\\tfrac1n \\to 0$ (Korollar 3.14)"
+      ],
+      "wollen": {
+        "md": "$\\lim_{n\\to\\infty} a_n$, jeder Schritt begründet"
+      },
+      "szene": {
+        "widget": "sequence",
+        "params": {
+          "term": "(3*n^3 - 2*n + 1)/(n^3 + 4*n^2)",
+          "limit": 3,
+          "limitLabel": "3",
+          "nMax": 40,
+          "n": 40,
+          "nSlider": false,
+          "yRange": [
+            0,
+            3.2
+          ]
+        },
+        "caption": "Die Glieder nähern sich $3$ nur langsam: Der Summand $\\tfrac4n$ im Nenner bremst lange."
+      },
+      "zuege": [
+        {
+          "frage": "Wie formst du $a_n$ zuerst um?",
+          "wahl": [
+            {
+              "md": "Zähler und Nenner durch $n^3$ teilen",
+              "richtig": true
+            },
+            {
+              "md": "Zähler und Nenner getrennt gegen $\\infty$ schicken",
+              "warum": "»$\\tfrac{\\infty}{\\infty}$« ist kein Wert. Wer hier $1$ einsetzt, liegt falsch: Der Grenzwert ist $3$."
+            },
+            {
+              "md": "Zähler und Nenner durch $n$ teilen",
+              "warum": "Es bleibt $\\dfrac{3n^2 - 2 + 1/n}{n^2 + 4n}$, wieder eine Form »$\\tfrac{\\infty}{\\infty}$«."
+            }
+          ],
+          "zeile": "Für $n \\in \\N$ ist $a_n = \\dfrac{3 - \\tfrac{2}{n^2} + \\tfrac{1}{n^3}}{1 + \\tfrac4n}$.",
+          "grund": "Durch die höchste Potenz des Nenners geteilt; $n^3 \\ne 0$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Warum gehen $\\tfrac{1}{n^2}$ und $\\tfrac{1}{n^3}$ gegen $0$?",
+          "wahl": [
+            {
+              "md": "Produktregel: $\\tfrac{1}{n^2} = \\tfrac1n \\cdot \\tfrac1n \\to 0 \\cdot 0$",
+              "richtig": true
+            },
+            {
+              "md": "Quotientenregel: $\\tfrac{1}{n^2} \\to \\tfrac{1}{\\lim n^2}$",
+              "warum": "Die Quotientenregel verlangt einen konvergenten Nenner mit Grenzwert $\\ne 0$; $(n^2)$ konvergiert nicht."
+            },
+            {
+              "md": "Summenregel: $\\tfrac{1}{n^2} = \\tfrac1n - \\tfrac{n-1}{n^2}$",
+              "warum": "Die Zerlegung stimmt, hilft aber nicht: Dass $\\tfrac{n-1}{n^2} \\to 0$, ist so schwer wie die Frage selbst."
+            }
+          ],
+          "zeile": "Mit $\\tfrac1n \\to 0$ und der Produktregel gilt $\\tfrac{1}{n^2} = \\tfrac1n \\cdot \\tfrac1n \\to 0$ und $\\tfrac{1}{n^3} = \\tfrac1n \\cdot \\tfrac{1}{n^2} \\to 0$.",
+          "grund": "Satz 9.8 (Produktregel) für konvergente Faktoren; Korollar 3.14 für den Anfang.",
+          "stuetzt": [
+            "s-grenzwertsaetze",
+            "s-archimedes"
+          ]
+        },
+        {
+          "frage": "Gegen welche Werte gehen Zähler und Nenner?",
+          "wahl": [
+            {
+              "md": "Zähler gegen $3$, Nenner gegen $1$",
+              "richtig": true
+            },
+            {
+              "md": "Zähler gegen $3$, Nenner gegen $5$",
+              "warum": "$\\tfrac4n = 4 \\cdot \\tfrac1n \\to 0$, nicht gegen $4$."
+            },
+            {
+              "md": "Zähler gegen $1$, Nenner gegen $1$",
+              "warum": "Die Konstante $3$ bleibt stehen: Die konstante Folge $3$ konvergiert gegen $3$."
+            }
+          ],
+          "zeile": "Nach Summen- und Produktregel gilt $3 - \\tfrac{2}{n^2} + \\tfrac{1}{n^3} \\to 3 - 0 + 0 = 3$ und $1 + \\tfrac4n \\to 1$.",
+          "grund": "Konstante Folgen konvergieren gegen ihren Wert; Vielfache und Summen konvergenter Folgen konvergieren.",
+          "stuetzt": [
+            "s-summe",
+            "s-grenzwertsaetze"
+          ]
+        },
+        {
+          "frage": "Darfst du jetzt die Quotientenregel anwenden?",
+          "wahl": [
+            {
+              "md": "Ja: Der Nenner strebt gegen $1 \\ne 0$",
+              "richtig": true
+            },
+            {
+              "md": "Ja: Zähler und Nenner konvergieren, das genügt",
+              "warum": "Bei Nennergrenzwert $0$ nicht: $\\tfrac{1/n}{1/n^2} = n$ divergiert, obwohl Zähler und Nenner konvergieren."
+            },
+            {
+              "md": "Nein: Erst muss feststehen, dass $(a_n)$ konvergiert",
+              "warum": "Die Quotientenregel liefert die Konvergenz mit. Vorausgesetzt ist nur die Konvergenz von Zähler und Nenner."
+            }
+          ],
+          "zeile": "Da $1 + \\tfrac4n \\to 1 \\ne 0$ (und kein Nenner $0$ ist), gibt die Quotientenregel zusammen mit der Produktregel $a_n \\to \\tfrac31 = 3$.",
+          "grund": "Satz 9.8, Teil 3: $\\tfrac{1}{1 + 4/n} \\to 1$; dann Produktregel für Zähler mal Kehrwert.",
+          "szene": {
+            "caption": "Der Grenzwert ist $3$, obwohl die Glieder bei $n = 40$ erst bei etwa $2{,}73$ liegen."
+          },
+          "stuetzt": [
+            "s-grenzwertsaetze"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Zähler und Nenner sind durch $n^3$ geteilt.",
+          "$\\tfrac{1}{n^2} \\to 0$ und $\\tfrac{1}{n^3} \\to 0$ sind aus $\\tfrac1n \\to 0$ mit der Produktregel begründet.",
+          "Die Summenregel ist für Zähler und Nenner genannt.",
+          "Vor der Quotientenregel ist geprüft, dass der Nennergrenzwert nicht $0$ ist."
+        ]
+      }
     },
     {
-      "type": "truefalse",
-      "md": "Ist $a_n \\to 0$ und $(b_n)$ beschränkt, so gilt $a_nb_n \\to 0$.",
-      "answer": true,
-      "explain": "$|a_nb_n| \\le M|a_n| \\to 0$. Damit erledigt man etwa $\\tfrac{\\sin n}{n} \\to 0$, obwohl $\\sin n$ nicht konvergiert.",
-      "label": "Verständnis",
-      "id": "tf2"
+      "id": "komplex",
+      "type": "cloze",
+      "teil": "typen",
+      "md": "Sei $z_n = \\dfrac{(1 + 2i)\\,n^2 + 3}{n^2 - i n}$. Bestimme $\\lim z_n$ mit Satz 9.8 und lies Real- und Imaginärteil ab.\n\n$\\operatorname{Re}\\bigl(\\lim z_n\\bigr) =$ {{0}} $\\qquad \\operatorname{Im}\\bigl(\\lim z_n\\bigr) =$ {{1}}",
+      "blanks": [
+        {
+          "accept": [
+            1
+          ],
+          "numeric": true
+        },
+        {
+          "accept": [
+            2
+          ],
+          "numeric": true
+        }
+      ],
+      "hint": "Teile Zähler und Nenner durch $n^2$.",
+      "explain": "Durch $n^2$ geteilt: $z_n = \\dfrac{1 + 2i + \\tfrac{3}{n^2}}{1 - \\tfrac in}$. Der Zähler geht gegen $1 + 2i$, der Nenner gegen $1 \\ne 0$, also $z_n \\to 1 + 2i$ nach Satz 9.8. Nach Korollar 9.11 gehen dann $\\operatorname{Re} z_n \\to 1$ und $\\operatorname{Im} z_n \\to 2$. (So rechnet auch Beispiel 9.9.)"
+    },
+    {
+      "type": "numeric",
+      "label": "Grenzwert durch Einschließen",
+      "md": "Bestimme $\\lim_{n \\to \\infty}\\sqrt[n]{3^n + 5^n}$.",
+      "answer": 5,
+      "tolerance": 0,
+      "placeholder": "Grenzwert",
+      "explain": "$5^n \\le 3^n + 5^n \\le 2 \\cdot 5^n$, also $5 \\le \\sqrt[n]{3^n + 5^n} \\le 5\\sqrt[n]2$. Wegen $\\sqrt[n]2 \\to 1$ (Blatt 6, Aufgabe 4 (ii)) gehen beide Schranken gegen $5$, und die Einschließung (Satz 9.17) gibt den Grenzwert $5$. Nach demselben Muster rechnet Beispiel 9.18 mit $\\sqrt[n]{n^2 + 1}$.",
+      "id": "n2",
+      "teil": "typen"
     },
     {
       "type": "spot",
-      "label": "Fehler finden",
+      "label": "Unbestimmte Formen",
       "md": "Bestimmt wird $\\lim n\\bigl(\\sqrt{n^2 + 1} - n\\bigr)$. Welche Zeile ist falsch?",
       "lines": [
         {
@@ -298,25 +856,35 @@
       ],
       "answer": 1,
       "explain": "Unbestimmte Formen sind ein Signal zum Umformen, nicht zum Raten.",
-      "id": "sp1"
+      "id": "sp1",
+      "teil": "typen"
     },
     {
       "type": "truefalse",
-      "md": "Aus $a_n < b_n$ für alle $n$ folgt $\\lim a_n < \\lim b_n$.",
+      "md": "Konvergiert $(a_nb_n)$, so konvergieren $(a_n)$ und $(b_n)$.",
       "answer": false,
-      "explain": "$0 < \\tfrac1n$, beide Grenzwerte $0$.",
-      "label": "Verständnis",
-      "id": "tf3"
+      "explain": "$(-1)^n \\cdot (-1)^n = 1$. Die Grenzwertsätze gehen nur in eine Richtung.",
+      "label": "Aussage prüfen",
+      "id": "tf1",
+      "teil": "typen"
     },
     {
-      "type": "numeric",
-      "label": "Klausur",
-      "md": "Bestimme $\\lim_{n \\to \\infty}\\sqrt[n]{3^n + 5^n}$.",
-      "answer": 5,
-      "tolerance": 0,
-      "placeholder": "Grenzwert",
-      "explain": "$5 \\le \\sqrt[n]{3^n + 5^n} \\le 5\\sqrt[n]2 \\to 5$: Einschließung.",
-      "id": "n2"
+      "type": "truefalse",
+      "md": "Ist $a_n \\to 0$ und $(b_n)$ beschränkt, so gilt $a_nb_n \\to 0$.",
+      "answer": true,
+      "explain": "$|a_n b_n| \\le M|a_n| \\to 0$. Damit erledigt man etwa $\\tfrac{\\sin n}{n} \\to 0$, obwohl $\\sin n$ nicht konvergiert. Bewiesen wird die Aussage als Blatt 7, Aufgabe 2 in der Lektion »Grenzwerte beweisen«.",
+      "label": "Verständnis",
+      "id": "tf2",
+      "teil": "typen"
+    },
+    {
+      "type": "truefalse",
+      "md": "Aus $a_n \\le b_n$ für alle $n$ und der Konvergenz beider Folgen folgt $\\lim a_n \\le \\lim b_n$.",
+      "answer": true,
+      "explain": "Wahr, das ist Satz 9.17, Teil 1. Selbst aus $a_n < b_n$ folgt nur $\\le$: $0 < \\tfrac1n$, und beide Grenzwerte sind $0$.",
+      "label": "Verständnis",
+      "id": "tf3",
+      "teil": "typen"
     },
     {
       "type": "truefalse",
@@ -324,51 +892,243 @@
       "answer": true,
       "explain": "Ab einem $N$ ist $\\tfrac{a_{n+1}}{a_n} \\le r$ mit $q < r < 1$, also $a_n \\le a_Nr^{n-N} \\to 0$. So zeigt man $\\tfrac{n^{10}}{2^n} \\to 0$ in einer Zeile.",
       "label": "Extrem",
-      "id": "tf4"
+      "id": "tf4",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-grenzwert",
       "level": 1,
-      "label": "Leicht",
-      "id": "g1"
+      "id": "g1",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-grenzwert",
       "level": 2,
-      "label": "Mittel",
-      "id": "g2"
+      "id": "g2",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-grenzwert",
       "level": 3,
-      "label": "Schwer",
-      "id": "g3"
-    },
-    {
-      "type": "gen",
-      "gen": "ana-epsilon",
-      "level": 4,
-      "id": "g4"
+      "id": "g3",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-grenzwert",
       "level": 4,
-      "id": "g5"
+      "id": "g5",
+      "teil": "typen"
+    },
+    {
+      "id": "fehler",
+      "type": "gen",
+      "teil": "typen",
+      "label": "Fehler in einer Grenzwertrechnung",
+      "gen": "ana-fehler",
+      "level": 3,
+      "params": {
+        "kind": "grenzwert",
+        "noExtend": true
+      }
+    },
+    {
+      "type": "gen",
+      "gen": "ana-epsilon",
+      "level": 4,
+      "id": "g4",
+      "teil": "typen",
+      "label": "Wiederholung: Grenzwert per Definition"
+    },
+    {
+      "type": "gang",
+      "id": "ana1-b06-3a",
+      "teil": "blatt",
+      "knoten": "b6-3a",
+      "label": "Blatt 6 · Aufgabe 3 (i)",
+      "titel": "Unbestimmte Formen mit Zielwert c",
+      "md": "Sei $c \\in \\R$ beliebig. Konstruiere jeweils zwei reelle Folgen $(a_n)$, $(b_n)$ mit (a) $a_n \\to \\infty$, $b_n \\to 0$ und $a_n b_n \\to c$; (b) $a_n \\ne 0$ und $b_n \\ne 0$ für alle $n$, $a_n \\to 0$, $b_n \\to 0$ und $\\tfrac{a_n}{b_n} \\to c$; (c) $a_n \\to \\infty$, $b_n \\to -\\infty$ und $a_n + b_n \\to c$.",
+      "haben": [
+        "$c \\in \\R$ beliebig"
+      ],
+      "wollen": {
+        "md": "Je ein Folgenpaar zu (a), (b) und (c), das die drei Bedingungen erfüllt"
+      },
+      "zuege": [
+        {
+          "frage": "Welches Paar löst (a)?",
+          "wahl": [
+            {
+              "md": "$a_n = n$ und $b_n = \\tfrac cn$",
+              "richtig": true
+            },
+            {
+              "md": "$a_n = cn$ und $b_n = \\tfrac1n$",
+              "warum": "Für $c \\le 0$ geht $cn$ nicht gegen $+\\infty$: Bei $c = -1$ geht sie gegen $-\\infty$, bei $c = 0$ ist sie konstant $0$."
+            },
+            {
+              "md": "$a_n = n$ und $b_n = \\tfrac{1}{cn}$",
+              "warum": "Für $c = 0$ ist das nicht erklärt, und das Produkt ist $\\tfrac1c$, nicht $c$."
+            }
+          ],
+          "zeile": "(a) $a_n := n$ und $b_n := \\tfrac cn$. Dann $a_n \\to \\infty$, $b_n \\to 0$ und $a_n b_n = c \\to c$.",
+          "grund": "$n \\to \\infty$ nach dem archimedischen Prinzip, $\\tfrac cn = c \\cdot \\tfrac1n \\to 0$ nach der Produktregel, und das Produkt ist die konstante Folge $c$. Für $c = 0$ ist $b_n = 0$ erlaubt; (a) verbietet es nicht.",
+          "stuetzt": [
+            "def-bestimmt-divergent",
+            "s-grenzwertsaetze",
+            "s-archimedes"
+          ]
+        },
+        {
+          "frage": "Welches Paar löst (b)?",
+          "wahl": [
+            {
+              "md": "$a_n = \\tfrac cn$ und $b_n = \\tfrac1n$",
+              "richtig": true
+            },
+            {
+              "md": "$a_n = \\tfrac1n$ und $b_n = \\tfrac cn$",
+              "warum": "Der Quotient ist dann $\\tfrac1c$, nicht $c$; für $c = 2$ also $\\tfrac12$."
+            },
+            {
+              "md": "$a_n = \\tfrac cn$ und $b_n = \\tfrac{1}{n^2}$",
+              "warum": "Der Quotient ist $cn$ und divergiert für $c \\ne 0$."
+            }
+          ],
+          "zeile": "(b) $a_n := \\tfrac cn$ und $b_n := \\tfrac1n$. Beide gehen gegen $0$, und $\\tfrac{a_n}{b_n} = c$.",
+          "grund": "Produktregel für $\\tfrac cn$; der Quotient ist konstant.",
+          "stuetzt": [
+            "s-grenzwertsaetze"
+          ]
+        },
+        {
+          "frage": "Funktioniert dieses Paar für jedes $c \\in \\R$?",
+          "wahl": [
+            {
+              "md": "Nein: Für $c = 0$ nimm $a_n = \\tfrac{1}{n^2}$, $b_n = \\tfrac1n$",
+              "richtig": true
+            },
+            {
+              "md": "Ja: $a_n = \\tfrac cn$ und $b_n = \\tfrac1n$ passen für jedes $c$",
+              "warum": "Für $c = 0$ ist $a_n = 0$ für alle $n$, und (b) verlangt $a_n \\ne 0$."
+            },
+            {
+              "md": "Nein: Für $c = 0$ nimm $a_n = \\tfrac1n$, $b_n = \\tfrac{1}{n^2}$",
+              "warum": "Der Quotient ist $n$ und divergiert gegen $\\infty$, nicht gegen $0$."
+            }
+          ],
+          "zeile": "Für $c \\ne 0$ sind $\\tfrac cn$ und $\\tfrac1n$ nie $0$, das Paar passt. Für $c = 0$ wäre $a_n = 0$; dann $a_n := \\tfrac{1}{n^2}$ und $b_n := \\tfrac1n$: Beide sind nie $0$, beide gehen gegen $0$, und $\\tfrac{a_n}{b_n} = \\tfrac1n \\to 0$.",
+          "grund": "(b) verlangt $a_n \\ne 0$; ein schneller fallender Zähler gibt den Quotienten $\\tfrac1n$.",
+          "stuetzt": [
+            "s-grenzwertsaetze"
+          ]
+        },
+        {
+          "frage": "Welches Paar löst (c)?",
+          "wahl": [
+            {
+              "md": "$a_n = n + c$ und $b_n = -n$",
+              "richtig": true
+            },
+            {
+              "md": "$a_n = n$ und $b_n = -n$",
+              "warum": "Die Summe ist $0$; das passt nur für $c = 0$."
+            },
+            {
+              "md": "$a_n = cn$ und $b_n = -n$",
+              "warum": "Die Summe ist $(c - 1)n$: Für $c \\ne 1$ divergiert sie, für $c = 1$ ist sie $0$ statt $1$. Für $c \\le 0$ geht $a_n$ nicht einmal gegen $+\\infty$."
+            }
+          ],
+          "zeile": "(c) $a_n := n + c$ und $b_n := -n$. Dann ist $a_n + b_n = c$ für alle $n$, also $a_n + b_n \\to c$.",
+          "grund": "Die Summe ist eine konstante Folge.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Wie zeigst du $a_n = n + c \\to \\infty$?",
+          "wahl": [
+            {
+              "md": "Zu $r \\in \\R$ ein $n_0 \\in \\N$ mit $n_0 > r - c$ wählen",
+              "richtig": true
+            },
+            {
+              "md": "Zu $r \\in \\R$ ein $n_0 \\in \\N$ mit $n_0 > r$ wählen",
+              "warum": "Für $c < 0$ reicht das nicht: Bei $r = 5$ und $c = -10$ ist $n = 6 > r$, aber $a_6 = -4 < r$."
+            },
+            {
+              "md": "Es genügt $a_n > 0$ für alle großen $n$",
+              "warum": "Positiv heißt nicht unbeschränkt wachsend: $\\tfrac1n > 0$ geht gegen $0$."
+            }
+          ],
+          "zeile": "Sei $r \\in \\R$. Nach dem archimedischen Prinzip gibt es $n_0 \\in \\N$ mit $n_0 > r - c$; für $n \\ge n_0$ ist $a_n = n + c > r$. Also $a_n \\to \\infty$, und ebenso $b_n = -n \\to -\\infty$.",
+          "grund": "Definition der bestimmten Divergenz (Bemerkung 9.4).",
+          "stuetzt": [
+            "def-bestimmt-divergent",
+            "s-archimedes"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "(a): $a_n = n$, $b_n = \\tfrac cn$; das Produkt ist konstant $c$, und $b_n \\to 0$ ist begründet.",
+          "(b) unterscheidet $c \\ne 0$ und $c = 0$; in beiden Fällen sind alle $a_n$ und $b_n$ von $0$ verschieden.",
+          "(c): Die Summe ist konstant $c$, und $a_n \\to \\infty$, $b_n \\to -\\infty$ sind mit der Definition der bestimmten Divergenz begründet.",
+          "Für jedes Paar sind alle drei geforderten Grenzwerte nachgewiesen."
+        ]
+      }
+    },
+    {
+      "id": "b63ii-a",
+      "type": "numeric",
+      "teil": "blatt",
+      "label": "Blatt 6 · Aufgabe 3 (ii) a)",
+      "md": "Das Blatt fasst die drei Folgen als Folgen in $\\C$ auf; sie sind aber reell, und die Grenzwerte sind dieselben. Untersuche $a_n = \\dfrac{(3 - n)^2}{3n^2 - 1}$ auf Konvergenz und gib den Grenzwert an (als Bruch oder Dezimalzahl).",
+      "answer": 0.333333,
+      "tolerance": 0.001,
+      "answerText": "1/3",
+      "placeholder": "Grenzwert",
+      "hint": "Multipliziere den Zähler aus und teile durch $n^2$.",
+      "explain": "$(3 - n)^2 = n^2 - 6n + 9$. Durch $n^2$ geteilt: $a_n = \\dfrac{1 - \\tfrac6n + \\tfrac{9}{n^2}}{3 - \\tfrac{1}{n^2}} \\to \\dfrac13$ nach Summen-, Produkt- und Quotientenregel; der Nennergrenzwert ist $3 \\ne 0$."
+    },
+    {
+      "id": "b63ii-b",
+      "type": "numeric",
+      "teil": "blatt",
+      "label": "Blatt 6 · Aufgabe 3 (ii) b)",
+      "md": "Untersuche $b_n = \\sqrt{n + 1} - \\sqrt n$ auf Konvergenz und gib den Grenzwert an.",
+      "answer": 0,
+      "tolerance": 0,
+      "placeholder": "Grenzwert",
+      "hint": "Erweitere mit $\\sqrt{n+1} + \\sqrt n$.",
+      "explain": "Erweitern: $b_n = \\dfrac{(n + 1) - n}{\\sqrt{n+1} + \\sqrt n} = \\dfrac{1}{\\sqrt{n+1} + \\sqrt n} \\le \\dfrac{1}{2\\sqrt n}$, und $b_n > 0$. Zu $\\varepsilon > 0$ ist $\\tfrac{1}{2\\sqrt n} < \\varepsilon$ für alle $n > \\tfrac{1}{4\\varepsilon^2}$. Also $b_n \\to 0$ (Vergleich mit einer Nullfolge). Die Form »$\\infty - \\infty$« hat hier den Wert $0$."
+    },
+    {
+      "id": "b63ii-c",
+      "type": "numeric",
+      "teil": "blatt",
+      "label": "Blatt 6 · Aufgabe 3 (ii) c)",
+      "md": "Untersuche $c_n = \\dfrac{n^{3/2}}{2^n}$ auf Konvergenz und gib den Grenzwert an.",
+      "answer": 0,
+      "tolerance": 0,
+      "placeholder": "Grenzwert",
+      "hint": "Schätze $2^n = (1 + 1)^n$ mit dem binomischen Lehrsatz nach unten ab.",
+      "explain": "Für $n \\ge 4$ gilt $2^n = (1 + 1)^n \\ge \\binom n3 = \\tfrac{n(n-1)(n-2)}{6} \\ge \\tfrac{n^3}{24}$, denn $n - 1 \\ge \\tfrac n2$ und $n - 2 \\ge \\tfrac n2$. Also $0 \\le c_n \\le \\dfrac{24\\, n^{3/2}}{n^3} = \\dfrac{24}{n^{3/2}} \\le \\dfrac{24}{n} \\to 0$, und die Einschließung (Satz 9.17) gibt $c_n \\to 0$."
     },
     {
       "type": "summary",
       "md": "Das Wichtigste:",
       "points": [
         "Grenzwertsätze nur für konvergente Folgen; unbestimmte Formen erst umformen.",
+        "Die Quotientenregel braucht einen Nennergrenzwert $\\ne 0$; dann sind die Nenner ab einer Stelle von $0$ verschieden.",
         "Einschließung: zwischen zwei Folgen mit demselben Grenzwert.",
-        "Nullfolge mal beschränkt ist Nullfolge.",
-        "Strikte Ungleichungen werden im Grenzwert zu $\\le$."
+        "Strikte Ungleichungen werden im Grenzwert zu $\\le$.",
+        "Eine komplexe Folge konvergiert genau dann, wenn Real- und Imaginärteil konvergieren (Korollar 9.11).",
+        "Bestimmte Divergenz gegen $\\pm\\infty$ ist keine Konvergenz. Mit $\\pm\\infty$ rechnet man nach festen Regeln; $\\infty - \\infty$, $0 \\cdot \\infty$, $\\tfrac00$ und $\\tfrac\\infty\\infty$ bleiben offen."
       ],
-      "id": "summary"
+      "id": "summary",
+      "teil": "blatt"
     }
   ]
 }

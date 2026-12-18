@@ -2,18 +2,511 @@
   "id": "ana1-koerper",
   "title": "Körper- und Anordnungsaxiome",
   "subtitle": "Warum minus mal minus plus ergibt",
-  "source": "Skript Jarohs, Abschnitt 2.1 bis 2.7",
+  "source": "Skript Jarohs, Kapitel 2 (Definition 2.1 bis Lemma 2.7); Betrag als Vorgriff auf Bemerkung 6.4 und Satz 6.7",
   "vault": [
     {
       "path": "02 Wiki/Mathematik/11 Analysis I/Körper- und Anordnungsaxiome.md",
       "title": "Körper- und Anordnungsaxiome"
     }
   ],
+  "teile": {
+    "film": "Ein negativer Faktor dreht die Ungleichung um",
+    "begriff": "Körper, Anordnung, Betrag",
+    "satz": "Was aus den Axiomen folgt",
+    "beweis": "Inverse eindeutig, Quadrate positiv",
+    "typen": "Regeln beweisen, Ungleichungen lösen"
+  },
   "steps": [
     {
       "id": "film",
       "type": "anim",
-      "md": "In der Schule sind $0 \\cdot a = 0$ und $(-1) \\cdot (-1) = 1$ Regeln, die man glaubt. In der Analysis werden sie **bewiesen**, und zwar nur aus einer kurzen Liste von Grundregeln, den Axiomen.",
+      "teil": "film",
+      "md": "Zwei feste Stellen $a = 1 < b = 3$ und die Gerade $y = c \\cdot x$. Sie multipliziert jede Stelle mit $c$; die Höhen $c \\cdot a$ und $c \\cdot b$ liest man an den gestrichelten Linien ab. Was passiert mit der Reihenfolge, wenn $c$ das Vorzeichen wechselt?",
+      "widget": "plot",
+      "params": {
+        "x": [
+          -1,
+          4
+        ],
+        "y": [
+          -6,
+          7
+        ],
+        "vars": [
+          {
+            "name": "c",
+            "min": -2,
+            "max": 3,
+            "value": 2,
+            "hidden": true
+          }
+        ],
+        "functions": [
+          {
+            "expr": "c*x",
+            "label": "y = c·x",
+            "labelAt": 3.3
+          }
+        ],
+        "hlines": [
+          {
+            "y": "c"
+          },
+          {
+            "y": "3*c"
+          }
+        ],
+        "points": [
+          {
+            "x": 1,
+            "y": 0,
+            "label": "a",
+            "color": "gray"
+          },
+          {
+            "x": 3,
+            "y": 0,
+            "label": "b",
+            "color": "gray"
+          },
+          {
+            "x": 1,
+            "y": "c",
+            "label": "c·a",
+            "color": "orange"
+          },
+          {
+            "x": 3,
+            "y": "3*c",
+            "label": "c·b",
+            "color": "orange"
+          }
+        ],
+        "readout": "$c = {c|1}$: $c \\cdot a = {c|1}$, $c \\cdot b = {3*c|1}$"
+      },
+      "timeline": [
+        {
+          "caption": "$c = 2$: Die Gerade hebt $a$ auf $c \\cdot a = 2$ und $b$ auf $c \\cdot b = 6$. Wie bei $a < b$ liegt $c \\cdot b$ oben."
+        },
+        {
+          "caption": "$c = 0{,}5$: Beide Höhen schrumpfen, aber die Reihenfolge bleibt. Für jedes $c > 0$ gilt $c \\cdot a < c \\cdot b$.",
+          "to": {
+            "c": 0.5
+          },
+          "dur": 1800
+        },
+        {
+          "caption": "$c = 0$: Die Gerade liegt auf der Achse, beide Höhen sind $0$. Aus $a < b$ wird $c \\cdot a = c \\cdot b$; die strikte Ungleichung ist verloren.",
+          "to": {
+            "c": 0
+          },
+          "dur": 1400,
+          "hold": 5600
+        },
+        {
+          "caption": "$c = -1{,}5$: Jetzt ist $c \\cdot a = -1{,}5$ und $c \\cdot b = -4{,}5$. $c \\cdot b$ liegt **unter** $c \\cdot a$: Ein negativer Faktor dreht die Ungleichung um.",
+          "to": {
+            "c": -1.5
+          },
+          "dur": 1800,
+          "hold": 6000
+        },
+        {
+          "caption": "Das ist Lemma 2.7: Aus $x < y$ folgt $xz < yz$ für $z > 0$ und $xz > yz$ für $z < 0$. Der Grund steckt in den Axiomen: $yz - xz = (y - x) \\cdot z$, und das Vorzeichen dieses Produkts entscheidet."
+        }
+      ]
+    },
+    {
+      "id": "intuition",
+      "type": "text",
+      "teil": "begriff",
+      "md": "Die Analysis beweist Aussagen, bei denen die Anschauung versagt, etwa über unendliche Summen. Dafür braucht sie eine kurze Liste von Grundannahmen, auf die sich jede Beweiszeile berufen kann. Die Liste hat drei Stockwerke:\n\n1. **Körperaxiome:** wie man mit $+$ und $\\cdot$ rechnet.\n2. **Anordnungsaxiome:** welche Elemente positiv sind. Daraus entstehen alle Regeln für Ungleichungen.\n3. **Vollständigkeit:** Sie unterscheidet $\\R$ von $\\Q$ und hat eine eigene Lektion, »Das Vollständigkeitsaxiom«.\n\nDiese Lektion baut die ersten beiden Stockwerke. Danach sind selbst $0 \\cdot a = 0$ und $1 > 0$ keine Gewohnheiten mehr, sondern bewiesene Folgerungen."
+    },
+    {
+      "id": "definition",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Körper (Definition 2.1)\n> Ein **Körper** $\\K$ ist eine Menge mit zwei Verknüpfungen $+$ und $\\cdot$ und zwei Elementen $0 \\ne 1$, so dass für alle $x, y, z \\in \\K$ gilt:\n> - (K1) Assoziativität: $(x + y) + z = x + (y + z)$ und $(xy)z = x(yz)$.\n> - (K2) Kommutativität: $x + y = y + x$ und $xy = yx$.\n> - (K3) Neutrale Elemente: $x + 0 = x$ und $1 \\cdot x = x$.\n> - (K4) Inverse: Zu jedem $x$ gibt es ein $x_1$ mit $x + x_1 = 0$, zu jedem $x \\ne 0$ ein $x_2$ mit $x \\cdot x_2 = 1$.\n> - (K5) Distributivgesetz: $(x + y) \\cdot z = xz + yz$.\n>\n> Das Skript trennt (K1) bis (K4) in eine Fassung für die Addition, (K1)+ bis (K4)+, und eine für die Multiplikation, (K1)· bis (K4)·.\n\nSobald feststeht, dass Inverse eindeutig sind (Lemma 2.2), schreibt man $-x$ und $x^{-1}$ und kürzt ab (Bemerkung 2.4): $x - y := x + (-y)$ und $\\tfrac{x}{y} := x \\cdot y^{-1}$ für $y \\ne 0$.\n\n> [!beispiel] Beispiel\n> $\\Q$ und $\\R$. Auch die Menge $\\set{0, 1}$ ist ein Körper, wenn man $1 + 1 = 0$ setzt und sonst wie gewohnt rechnet ($0 + 1 = 1$, $0 \\cdot 1 = 0$, $1 \\cdot 1 = 1$).\n\n> [!beispiel] Nichtbeispiel\n> $\\Z$ ist kein Körper: (K4)· verlangt ein $x_2$ mit $2 \\cdot x_2 = 1$, und keine ganze Zahl leistet das."
+    },
+    {
+      "id": "anordnung",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Angeordneter Körper (Definition 2.5)\n> Ein Körper $\\K$ mit einer fest gewählten Teilmenge $\\K^+$, den **positiven** Elementen, heißt **angeordnet**, wenn gilt:\n> - (A1) Für jedes $x \\in \\K$ trifft genau eine der Aussagen zu: $x \\in \\K^+$, $x = 0$, $-x \\in \\K^+$.\n> - (A2) Sind $x, y \\in \\K^+$, so auch $x + y \\in \\K^+$ und $x \\cdot y \\in \\K^+$.\n>\n> Man schreibt $x < y$ (oder $y > x$), wenn $y - x \\in \\K^+$, und $x \\le y$, wenn $y - x \\in \\K^+ \\cup \\set{0}$. Insbesondere heißt $x > 0$ dasselbe wie $x \\in \\K^+$.\n\n> [!beispiel] Beispiel\n> $\\Q$ und $\\R$ mit den gewohnten positiven Zahlen; dort ist $\\K^+ = (0, \\infty)$ (Beispiel 2.9).\n\n> [!beispiel] Nichtbeispiel\n> Der Körper $\\set{0, 1}$ mit $1 + 1 = 0$ lässt sich auf keine Weise anordnen. Den Grund liefert Satz 2.6; die Aufgabe dazu steht unter »Aussage zur Anordnung prüfen«."
+    },
+    {
+      "id": "betrag-def",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Betrag und Abstand (Vorgriff auf Bemerkung 6.4)\n> Für $x \\in \\R$ ist $\\abs{x} := \\max\\set{x, -x}$, also $\\abs{x} = x$ für $x \\ge 0$ und $\\abs{x} = -x$ für $x < 0$. Die Zahl $\\abs{x - y}$ ist der **Abstand** von $x$ und $y$. Für $r > 0$ gilt\n> $$\\abs{x - a} < r \\iff a - r < x < a + r.$$\n\n> [!beispiel] Beispiel\n> $\\abs{-3} = \\max\\set{-3, 3} = 3$, und $\\abs{x - 1} < 2$ beschreibt das Intervall $(-1, 3)$: alle $x$ mit Abstand unter $2$ von der $1$.\n\n> [!beispiel] Nichtbeispiel\n> $\\abs{x} = x$ gilt nicht für jedes $x$: Für $x = -2$ ist $\\abs{x} = 2 \\ne x$.\n\nIm Skript kommt der Betrag erst in Kapitel 6, gleich für komplexe Zahlen. Er steht hier vorab, weil ab Kapitel 3 fast jede Abschätzung mit Abständen $\\abs{x - a} < r$ arbeitet."
+    },
+    {
+      "id": "notiz",
+      "type": "note",
+      "title": "Körper- und Anordnungsaxiome",
+      "path": "02 Wiki/Mathematik/11 Analysis I/Körper- und Anordnungsaxiome.md",
+      "review": false,
+      "sections": [
+        {
+          "blocks": [
+            {
+              "md": "> [!info] Analysis I (Jarohs), Abschnitt 2.1 bis 2.7\n> Teil der Sammlung **Analysis I (Jarohs) MOC**."
+            }
+          ]
+        },
+        {
+          "title": "Körperaxiome",
+          "blocks": [
+            {
+              "md": "$(\\mathbb{R}, +, \\cdot)$ ist ein **Körper**: Für alle $a, b, c$ gelten\n- Assoziativität und Kommutativität von $+$ und $\\cdot$,\n- Distributivität $a(b + c) = ab + ac$,\n- neutrale Elemente $0$ und $1$ mit $0 \\ne 1$,\n- Inverse: zu jedem $a$ ein $-a$ mit $a + (-a) = 0$, zu jedem $a \\ne 0$ ein $a^{-1}$ mit $a \\cdot a^{-1} = 1$.\n\nAlle Rechenregeln der Schule folgen daraus, zum Beispiel:\n- $0 \\cdot a = 0$: Aus $0 \\cdot a = (0 + 0) \\cdot a = 0 \\cdot a + 0 \\cdot a$ folgt durch Addieren von $-(0 \\cdot a)$ die Behauptung.\n- $(-a)(-b) = ab$: Aus $(-a)b + ab = (-a + a)b = 0$ folgt $(-a)b = -(ab)$; zweimal angewandt ergibt das „minus mal minus gleich plus“."
+            }
+          ]
+        },
+        {
+          "title": "Anordnungsaxiome",
+          "blocks": [
+            {
+              "md": "Es gibt eine Menge $P$ der **positiven** Zahlen mit\n1. für jedes $a$ gilt genau eins von $a \\in P$, $a = 0$, $-a \\in P$ (Trichotomie),\n2. $a, b \\in P \\Rightarrow a + b \\in P$ und $a b \\in P$.\n\nMan definiert $a < b :\\Leftrightarrow b - a \\in P$. Folgerungen: $a < b \\Rightarrow a + c < b + c$; aus $a < b$ und $c > 0$ folgt $ac < bc$, aus $a < b$ und $c < 0$ folgt $ac > bc$; $a^2 > 0$ für $a \\ne 0$, insbesondere $1 > 0$."
+            }
+          ]
+        },
+        {
+          "title": "Betrag",
+          "blocks": [
+            {
+              "md": "$|a| = a$ für $a \\ge 0$ und $|a| = -a$ sonst. Es gilt $|ab| = |a|\\,|b|$ und die **Dreiecksungleichung** $|a + b| \\le |a| + |b|$; aus ihr folgt $\\big|\\,|a| - |b|\\,\\big| \\le |a - b|$."
+            }
+          ]
+        },
+        {
+          "title": "Einordnung",
+          "blocks": [
+            {
+              "md": "Auch $\\mathbb{Q}$ ist ein angeordneter Körper. Was $\\mathbb{R}$ auszeichnet, ist erst das **Vollständigkeitsaxiom**. Andere Körper lassen sich gar nicht anordnen: In $\\mathbb{C}$ wäre $i^2 = -1$ ein Quadrat und zugleich negativ, in $\\mathbb{Z}/p\\mathbb{Z}$ ergibt $1 + 1 + \\dots + 1$ ($p$-mal) null."
+            }
+          ]
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "md": "Welche Menge ist mit der üblichen Addition und Multiplikation **kein** Körper?",
+        "options": [
+          {
+            "md": "$\\mathbb Z$",
+            "correct": true
+          },
+          {
+            "md": "$\\mathbb Q$"
+          },
+          {
+            "md": "$\\mathbb R$"
+          },
+          {
+            "md": "$\\mathbb C$"
+          },
+          {
+            "md": "$\\mathbb Z / 5\\mathbb Z$"
+          }
+        ],
+        "explain": "In $\\mathbb Z$ hat $2$ kein multiplikatives Inverses. $\\mathbb Z / 5\\mathbb Z$ ist ein Körper, weil $5$ prim ist."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Lemma 2.2 (Inverse sind eindeutig)\n> In einem Körper gibt es zu jedem $x$ **genau ein** $\\tilde x$ mit $x + \\tilde x = 0$ und zu jedem $x \\ne 0$ genau ein $\\hat x$ mit $x \\hat x = 1$.\n>\n> (K4) sichert nur, dass es solche Elemente gibt. Erst die Eindeutigkeit rechtfertigt die Namen $-x$ und $x^{-1}$; sonst wäre offen, welches Inverse gemeint ist.\n\n> [!satz] Lemma 2.3 (Rechenregeln im Körper)\n> Für alle $x, y \\in \\K$ gilt:\n> 1. $x \\cdot 0 = 0$.\n> 2. $-x = (-1) \\cdot x$.\n> 3. $xy = 0$ genau dann, wenn $x = 0$ oder $y = 0$.\n> 4. $-(x + y) = (-x) + (-y)$.\n> 5. $(xy)^{-1} = x^{-1} y^{-1}$, falls $x \\ne 0$ und $y \\ne 0$.\n> 6. $-(-x) = x$, und $(x^{-1})^{-1} = x$ für $x \\ne 0$.\n>\n> In Regel 5 müssen beide Faktoren ungleich $0$ sein: $0$ hat kein Inverses, denn nach Regel 1 ist $x \\cdot 0 = 0 \\ne 1$ für jedes $x$. Die Beweise lässt das Skript als Übung.\n\n> [!satz] Satz 2.6 (Quadrate sind positiv)\n> In einem angeordneten Körper ist $x^2 = x \\cdot x > 0$ für jedes $x \\ne 0$. Insbesondere ist $1 = 1 \\cdot 1 > 0$.\n>\n> Ohne $x \\ne 0$ geht es nicht: $0^2 = 0$ ist nicht positiv."
+    },
+    {
+      "id": "satz2",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Lemma 2.7 (Rechnen mit Ungleichungen)\n> In einem angeordneten Körper gilt für alle $x, y, z$:\n> - **Teil 1:** Genau eine der Aussagen $x < y$, $x = y$, $x > y$ trifft zu.\n> - **Teil 2 i):** Aus $x < y$ und $y < z$ folgt $x < z$.\n> - **Teil 2 ii):** Aus $x < y$ folgt $x + z < y + z$.\n> - **Teil 2 iii):** Aus $x < y$ und $z > 0$ folgt $xz < yz$; aus $x < y$ und $z < 0$ folgt $xz > yz$.\n> - **Teil 2 iv):** Aus $0 < x < y$ folgt $0 < \\tfrac1y < \\tfrac1x$.\n> - **Teil 2 v):** $x = y$ genau dann, wenn $x \\le y$ und $y \\le x$.\n>\n> Die Vorzeichen in iii) und iv) sind nötig: $1 < 2$, aber $(-1) \\cdot 1 = -1 > -2 = (-1) \\cdot 2$; und für $x = -1 < 1 = y$ ist $\\tfrac1y = 1 > -1 = \\tfrac1x$.\n\nDie Beweisidee des Skripts: $x < y$ heißt $y - x \\in \\K^+$. (A1), angewandt auf $y - x$, ergibt Teil 1. Für Teil 2 i) ist $z - x = (y - x) + (z - y)$ eine Summe positiver Elemente, also positiv nach (A2). Den Rest lässt das Skript als Übung; Teil 2 iv) übst du im geführten Beweis »Kehrwerte drehen die Ordnung«."
+    },
+    {
+      "id": "satz3",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Dreiecksungleichung (Vorgriff auf Satz 6.7)\n> Für $x, y \\in \\R$ gilt $\\abs{x + y} \\le \\abs{x} + \\abs{y}$, mit Gleichheit genau dann, wenn $xy \\ge 0$.\n>\n> Das Skript beweist sie in Satz 6.7 gleich für $\\C$. Die reelle Fassung steht hier vorab, weil Abstände ab Kapitel 3 ständig abgeschätzt werden."
+    },
+    {
+      "id": "ana1-s-inverse",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-inverse-eindeutig",
+      "titel": "Inverse sind eindeutig",
+      "md": "Zeige Lemma 2.2: In einem Körper hat jedes $x$ genau ein additives Inverses. Der zweite Teil, genau ein multiplikatives Inverses für $x \\ne 0$, geht wörtlich gleich mit (K1)· bis (K4)·.",
+      "haben": [
+        "$\\K$ ist ein Körper, $x \\in \\K$",
+        "die Axiome (K1) bis (K5)"
+      ],
+      "wollen": {
+        "md": "Es gibt genau ein $\\tilde x \\in \\K$ mit $x + \\tilde x = 0$",
+        "entpackt": "Die Gleichung $x + \\square = 0$ hat in $\\K$ eine Lösung, und zwar nur eine."
+      },
+      "zuege": [
+        {
+          "frage": "»Genau ein« besteht aus zwei Aussagen. Wie teilst du den Beweis auf?",
+          "wahl": [
+            {
+              "md": "Erst die Existenz, dann zwei Inverse miteinander vergleichen",
+              "richtig": true
+            },
+            {
+              "md": "Nur zeigen, dass $-x$ die Gleichung $x + (-x) = 0$ erfüllt",
+              "warum": "Das ist bloß die Existenz, und die liefert (K4)+ ohnehin. »Genau ein« verlangt zusätzlich, dass jedes weitere Inverse mit dem ersten übereinstimmt."
+            },
+            {
+              "md": "Erst zwei Inverse vergleichen; die Existenz folgt dann von selbst",
+              "warum": "Ein Vergleich zeigt nur »höchstens ein Inverses«; er setzt voraus, dass es eins gibt. Die Existenz muss eigens aus (K4)+ kommen."
+            }
+          ],
+          "zeile": "Nach (K4)+ gibt es $x_1 \\in \\K$ mit $x + x_1 = 0$; mit (K2)+ ist auch $x_1 + x = 0$. Damit existiert ein Inverses.",
+          "grund": "Die Existenz ist (K4)+. Die vertauschte Gleichung $x_1 + x = 0$ wird gleich in der Kette gebraucht.",
+          "stuetzt": [
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Wie setzt du die Eindeutigkeit an?",
+          "wahl": [
+            {
+              "md": "Sei $y \\in \\K$ beliebig mit $x + y = 0$; zu zeigen ist $y = x_1$",
+              "richtig": true
+            },
+            {
+              "md": "Sei $y := -x$; zu zeigen ist $y = x_1$",
+              "warum": "Das Zeichen $-x$ ist erst nach dem Beweis erklärt, es setzt die Eindeutigkeit voraus. Außerdem muss jedes Element mit $x + y = 0$ erfasst werden, nicht ein bestimmtes."
+            },
+            {
+              "md": "Seien $y, z$ beliebig mit $y + z = 0$; zu zeigen ist $y = z$",
+              "warum": "Das vergleicht ein Element mit seinem eigenen Inversen und hat mit $x$ nichts zu tun. Für $y = 1$ und $z = -1$ in $\\Q$ ist $y \\ne z$."
+            }
+          ],
+          "zeile": "Sei $y \\in \\K$ mit $x + y = 0$. Zu zeigen ist $y = x_1$.",
+          "grund": "Eindeutigkeit heißt: Jedes Element mit derselben Eigenschaft wie $x_1$ ist gleich $x_1$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Du hast $x + x_1 = 0 = x + y$ und willst $x_1 = y$. Wie fängst du an?",
+          "wahl": [
+            {
+              "md": "$x_1$ als $x_1 + 0$ schreiben und die $0$ durch $x + y$ ersetzen",
+              "richtig": true
+            },
+            {
+              "md": "Auf beiden Seiten von $x + x_1 = x + y$ das $x$ kürzen",
+              "warum": "Kürzen ist kein Axiom. Begründen ließe es sich nur, indem man ein Inverses von $x$ addiert und umklammert, und genau diese Rechnung ist der Beweis."
+            },
+            {
+              "md": "$x_1 = y$ gilt, weil beide die Gleichung $x + \\square = 0$ lösen",
+              "warum": "Das ist die Behauptung in anderen Worten: Dass diese Gleichung höchstens eine Lösung hat, ist gerade zu zeigen."
+            }
+          ],
+          "zeile": "$x_1 = x_1 + 0 = x_1 + (x + y)$.",
+          "grund": "(K3)+ für das erste Gleichheitszeichen, die Annahme $x + y = 0$ für das zweite.",
+          "stuetzt": [
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Wie bringst du in $x_1 + (x + y)$ das $x_1$ an das $x$ heran?",
+          "wahl": [
+            {
+              "md": "Umklammern mit (K1)+: $(x_1 + x) + y$",
+              "richtig": true
+            },
+            {
+              "md": "Vertauschen mit (K2)+: $x_1 + (y + x)$",
+              "warum": "Erlaubt, aber nutzlos: $y + x = 0$ führt nur zurück zu $x_1 + 0$. Die Kette dreht sich im Kreis."
+            },
+            {
+              "md": "Die Klammer weglassen: $x_1 + x + y = 0 + y$",
+              "warum": "Stillschweigend ist (K1)+ benutzt. In einem Beweis aus den Axiomen braucht jede Umklammerung ihr Axiom; ohne (K1)+ ist $x_1 + x + y$ nicht einmal erklärt."
+            }
+          ],
+          "zeile": "$x_1 + (x + y) = (x_1 + x) + y = 0 + y$.",
+          "grund": "Assoziativität (K1)+, dann $x_1 + x = 0$ aus dem ersten Zug.",
+          "stuetzt": [
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Wie wird aus $0 + y$ das Element $y$?",
+          "wahl": [
+            {
+              "md": "Erst mit (K2)+ vertauschen, dann (K3)+ anwenden",
+              "richtig": true
+            },
+            {
+              "md": "(K3)+ direkt anwenden: $0 + y = y$",
+              "warum": "(K3)+ sagt nur $y + 0 = y$, die $0$ steht rechts. Für $0 + y$ braucht man vorher (K2)+; in einem Beweis aus den Axiomen zählt jedes Gleichheitszeichen."
+            },
+            {
+              "md": "$0 + y = 0$ setzen; die Null verschluckt alles",
+              "warum": "Das verwechselt Addition mit Multiplikation: $0 \\cdot y = 0$, aber $0 + y = y$. Mit dieser Zeile wäre $x_1 = 0$ für jedes $x$."
+            }
+          ],
+          "zeile": "$0 + y = y + 0 = y$. Zusammen: $x_1 = x_1 + 0 = x_1 + (x + y) = (x_1 + x) + y = 0 + y = y + 0 = y$.",
+          "grund": "(K2)+ und (K3)+. Also stimmt jedes Inverse $y$ von $x$ mit $x_1$ überein.",
+          "stuetzt": [
+            "ax-koerper"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Existenz ist mit (K4)+ begründet, $x_1 + x = 0$ mit (K2)+.",
+          "Ein beliebiges $y$ mit $x + y = 0$ ist angesetzt, nicht schon das Zeichen $-x$.",
+          "Die Kette $x_1 = x_1 + 0 = x_1 + (x + y) = (x_1 + x) + y = 0 + y = y + 0 = y$ steht da, jedes Gleichheitszeichen mit seinem Axiom.",
+          "Nirgends wird gekürzt; nur Axiome und die Annahme über $y$ kommen vor.",
+          "Der multiplikative Teil ist in einem Satz erledigt: dieselbe Kette mit (K1)· bis (K4)· für $x \\ne 0$."
+        ]
+      }
+    },
+    {
+      "id": "ana1-s-quadrat",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-quadrat-positiv",
+      "titel": "Quadrate sind positiv",
+      "md": "Zeige Satz 2.6: In einem angeordneten Körper ist $x \\cdot x > 0$ für jedes $x \\ne 0$. Folgere daraus $1 > 0$.",
+      "haben": [
+        "$\\K$ ist ein angeordneter Körper",
+        "$x \\in \\K$, $x \\ne 0$"
+      ],
+      "wollen": {
+        "md": "$x^2 > 0$, und insbesondere $1 > 0$",
+        "entpackt": "$x \\cdot x \\in \\K^+$ für jedes $x \\ne 0$, und $1 \\in \\K^+$."
+      },
+      "zuege": [
+        {
+          "frage": "Was weißt du über das Vorzeichen von $x$?",
+          "wahl": [
+            {
+              "md": "Zwei Fälle: $x > 0$ oder $-x > 0$",
+              "richtig": true
+            },
+            {
+              "md": "Ohne Einschränkung $x > 0$ annehmen, der Rest ist gleich",
+              "warum": "Der Fall $-x > 0$ lässt sich nicht auf $x > 0$ zurückführen, ohne mit Vorzeichen zu rechnen. Genau diese Rechnung ist der Kern des Beweises."
+            },
+            {
+              "md": "$x^2 = \\abs{x}^2$ benutzen und $\\abs{x} > 0$",
+              "warum": "$\\abs{x}^2 = x^2$ gilt für $x < 0$ nur, wenn $(-x)(-x) = x \\cdot x$ schon bewiesen ist. Diese Vorzeichenrechnung ist gerade zu leisten."
+            }
+          ],
+          "zeile": "Sei $x \\ne 0$. Nach (A1) ist $x > 0$ oder $-x > 0$.",
+          "grund": "(A1): Genau einer der Fälle $x \\in \\K^+$, $x = 0$, $-x \\in \\K^+$ tritt ein, und $x = 0$ ist ausgeschlossen.",
+          "stuetzt": [
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Wie erledigst du den Fall $x > 0$?",
+          "wahl": [
+            {
+              "md": "(A2) auf die Faktoren $x$ und $x$ anwenden",
+              "richtig": true
+            },
+            {
+              "md": "Aus $x > 0$ folgt $x \\ge 1$, also $x^2 \\ge x > 0$",
+              "warum": "Positive Elemente können kleiner als $1$ sein, etwa $x = \\tfrac12$ in $\\Q$."
+            },
+            {
+              "md": "(A1) auf das Element $x \\cdot x$ anwenden",
+              "warum": "(A1) sagt nur, dass genau einer der drei Fälle eintritt, nicht welcher. Dass $x \\cdot x$ positiv ist, liefert erst (A2)."
+            }
+          ],
+          "zeile": "Fall $x > 0$: Nach (A2) ist $x \\cdot x > 0$.",
+          "grund": "(A2) mit $y = x$: Produkte positiver Elemente sind positiv.",
+          "stuetzt": [
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Fall $-x > 0$: Wie bringst du $x \\cdot x$ auf positive Faktoren?",
+          "wahl": [
+            {
+              "md": "$x \\cdot x$ mit Körperregeln zu $(-x) \\cdot (-x)$ umformen",
+              "richtig": true
+            },
+            {
+              "md": "Minus mal minus ergibt plus, also $x \\cdot x > 0$",
+              "warum": "Für $x \\cdot x$ mit $x < 0$ ist das genau die Behauptung. Ein Beweis darf sie nicht als Regel benutzen."
+            },
+            {
+              "md": "$x \\cdot x = -\\bigl(x \\cdot (-x)\\bigr)$ und (A2) auf $x \\cdot (-x)$",
+              "warum": "In $x \\cdot (-x)$ ist der Faktor $x$ nicht positiv; (A2) greift nur, wenn beide Faktoren positiv sind."
+            }
+          ],
+          "zeile": "Fall $-x > 0$: $x \\cdot x = x \\cdot \\bigl(-(-x)\\bigr) = x \\cdot (-1) \\cdot (-x) = (-x) \\cdot (-x)$.",
+          "grund": "Lemma 2.3, Teil 6 ($x = -(-x)$, die Eindeutigkeit aus Lemma 2.2, angewandt auf $-x$), dann Teil 2 ($-y = (-1) \\cdot y$) zweimal, dazwischen (K1)· und (K2)·.",
+          "stuetzt": [
+            "ax-koerper",
+            "s-inverse-eindeutig"
+          ]
+        },
+        {
+          "frage": "Woher weißt du, dass $(-x) \\cdot (-x)$ positiv ist?",
+          "wahl": [
+            {
+              "md": "Aus dem ersten Fall, angewandt auf das positive Element $-x$",
+              "richtig": true
+            },
+            {
+              "md": "Aus $(-x)(-x) = x^2$ und $x^2 \\ge 0$",
+              "warum": "$x^2 \\ge 0$ ist eine schwächere Form der Behauptung. Ein Beweis darf sie nicht schon benutzen."
+            },
+            {
+              "md": "Aus $-x > 0$ folgt $x < 0$, und dann ist $x \\cdot x > 0$",
+              "warum": "Das dreht sich im Kreis: Dass $x \\cdot x > 0$ für $x < 0$ gilt, ist gerade die Behauptung dieses Falls."
+            }
+          ],
+          "zeile": "Wegen $-x > 0$ ist nach dem ersten Fall $(-x) \\cdot (-x) > 0$, also auch $x \\cdot x > 0$.",
+          "grund": "Der erste Fall gilt für jedes positive Element, also auch für $-x$.",
+          "stuetzt": [
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Wie folgt daraus $1 > 0$?",
+          "wahl": [
+            {
+              "md": "$1 = 1 \\cdot 1$ schreiben und $1 \\ne 0$ benutzen",
+              "richtig": true
+            },
+            {
+              "md": "$1 > 0$ ist eines der Anordnungsaxiome",
+              "warum": "(A1) und (A2) sagen nichts über $1$. Ohne Beweis könnte ebenso $-1 \\in \\K^+$ sein; erst Satz 2.6 schließt das aus."
+            },
+            {
+              "md": "In $\\Q$ und $\\R$ ist $1 > 0$, also überall",
+              "warum": "Beispiele beweisen keine Aussage über alle angeordneten Körper. Sie muss aus den Axiomen folgen."
+            }
+          ],
+          "zeile": "Es ist $1 \\ne 0$ nach Definition 2.1, also $1 = 1 \\cdot 1 > 0$.",
+          "grund": "$1 \\cdot 1 = 1$ nach (K3)·, und $1 \\ne 0$ gehört zur Definition des Körpers; dann greift das eben Bewiesene mit $x = 1$.",
+          "stuetzt": [
+            "ax-koerper"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Fallunterscheidung stammt aus (A1), und $x = 0$ ist ausgeschlossen.",
+          "Im Fall $x > 0$ ist (A2) genannt.",
+          "Im Fall $-x > 0$ ist $x \\cdot x = (-x) \\cdot (-x)$ mit Lemma 2.3 (Teile 6 und 2) begründet, nicht mit »minus mal minus«.",
+          "Der erste Fall wird auf $-x$ angewandt.",
+          "$1 > 0$ folgt aus $1 = 1 \\cdot 1$ und $1 \\ne 0$."
+        ]
+      }
+    },
+    {
+      "id": "beweisfilm",
+      "type": "anim",
+      "md": "Lemma 2.3, Teil 1, und eine Folgerung daraus, Zeile für Zeile aus den Axiomen: $0 \\cdot a = 0$ (mit (K2)· dasselbe wie $a \\cdot 0 = 0$) und $(-1)(-1) = 1$. Die letzte Zeile braucht die Eindeutigkeit der Inversen aus Lemma 2.2.",
       "widget": "derivation",
       "params": {
         "start": 0,
@@ -81,24 +574,268 @@
           },
           "dur": 800
         }
-      ]
+      ],
+      "teil": "beweis"
     },
     {
-      "id": "intuition",
-      "type": "text",
-      "md": "Die Analysis braucht ein Fundament, auf das sich jeder Schritt berufen kann. Es hat drei Stockwerke: **Körperaxiome** (Rechnen), **Anordnungsaxiome** (Ungleichungen) und **Vollständigkeit**, die $\\R$ von $\\Q$ unterscheidet. Wichtigstes Werkzeug: der Betrag mit der **Dreiecksungleichung**.",
-      "more": "Warum dieser Aufwand für Selbstverständliches? Weil die Analysis Aussagen beweisen will, bei denen die Anschauung versagt, etwa über unendliche Summen. Dafür braucht sie ein Fundament, auf das man sich in jedem Schritt berufen kann.\n\nDas Fundament hat drei Stockwerke:\n\n1. **Körperaxiome:** Rechnen mit $+$ und $\\cdot$ wie gewohnt. Das erfüllen $\\Q$, $\\R$, aber auch exotische Körper wie $\\set{0, 1}$ mit $1 + 1 = 0$.\n2. **Anordnungsaxiome:** Es gibt positive Zahlen, und Summen und Produkte positiver Zahlen sind positiv. Daraus folgen alle Regeln für Ungleichungen.\n3. **Vollständigkeit:** Sie unterscheidet $\\R$ von $\\Q$ und kommt in der nächsten Lektion.\n\nDiese Lektion behandelt die ersten beiden Stockwerke. Das wichtigste Werkzeug daraus ist der **Betrag** $|x|$ mit der **Dreiecksungleichung**. Sie wird dir in fast jedem Beweis der Analysis wieder begegnen."
+      "id": "dreieck",
+      "type": "choice",
+      "label": "Dreiecksungleichung",
+      "md": "Vorgriff auf Satz 6.7: Beweise $\\abs{x + y} \\le \\abs{x} + \\abs{y}$ für $x, y \\in \\R$. Welcher Schritt folgt auf das Addieren von $-\\abs{x} \\le x \\le \\abs{x}$ und $-\\abs{y} \\le y \\le \\abs{y}$?",
+      "options": [
+        {
+          "md": "Man benutzt: $-r \\le z \\le r$ genau dann, wenn $\\abs{z} \\le r$.",
+          "correct": true
+        },
+        {
+          "md": "Man quadriert beide Seiten."
+        },
+        {
+          "md": "Man unterscheidet vier Vorzeichenfälle."
+        },
+        {
+          "md": "Man teilt durch $|x| + |y|$."
+        },
+        {
+          "md": "Man benutzt die Cauchy-Schwarz-Ungleichung."
+        }
+      ],
+      "explain": "Addiere $-|x| \\le x \\le |x|$ und $-|y| \\le y \\le |y|$:\n\n$$-(|x| + |y|) \\le x + y \\le |x| + |y|.$$\n\nFür jede Zahl $z$ und jedes $r \\ge 0$ gilt $-r \\le z \\le r \\iff |z| \\le r$. Mit $z = x + y$ und $r = |x| + |y|$ folgt die Behauptung.\n\nDer Name kommt aus der Geometrie: Ein Umweg über einen dritten Punkt ist nie kürzer als der direkte Weg.",
+      "teil": "beweis"
     },
     {
-      "id": "definition",
-      "type": "text",
-      "md": "Ein **Körper** hat $+$ und $\\cdot$, beide assoziativ und kommutativ, mit Distributivgesetz, $0 \\ne 1$, Negativen und Inversen für $x \\ne 0$. **Angeordnet** heißt: Für jedes $x$ gilt genau eins von $x > 0$, $x = 0$, $-x > 0$, und Summen und Produkte positiver Elemente sind positiv.",
-      "more": "> [!definition] Körper\n> Eine Menge $\\K$ mit $+$ und $\\cdot$ ist ein **Körper**, wenn beide Verknüpfungen assoziativ und kommutativ sind, es neutrale Elemente $0 \\ne 1$ gibt, jedes $x$ ein Negatives $-x$ und jedes $x \\ne 0$ ein Inverses $x^{-1}$ hat, und das Distributivgesetz gilt.\n\n> [!definition] Angeordneter Körper\n> $\\K$ heißt **angeordnet**, wenn es eine Teilmenge $P$ der positiven Elemente gibt mit:\n> - Für jedes $x$ gilt genau eins: $x \\in P$, $x = 0$ oder $-x \\in P$.\n> - Aus $x, y \\in P$ folgt $x + y \\in P$ und $x \\cdot y \\in P$.\n>\n> Man schreibt $x < y$, wenn $y - x \\in P$.\n\n> [!definition] Betrag\n> $|x| = x$ für $x \\ge 0$ und $|x| = -x$ für $x < 0$. Es gilt $|xy| = |x|\\,|y|$ und die **Dreiecksungleichung** $|x + y| \\le |x| + |y|$.\n\n$|x - a|$ ist der **Abstand** von $x$ zu $a$. Deshalb beschreibt $|x - a| < r$ alle Punkte, die weniger als $r$ von $a$ entfernt sind: das Intervall $(a - r, a + r)$."
+      "id": "ana1-t-axiomregel",
+      "type": "gang",
+      "teil": "typen",
+      "label": "Regel aus den Axiomen beweisen",
+      "titel": "Kehrwerte drehen die Ordnung",
+      "md": "Beweise Lemma 2.7, Teil 2 iv) aus den Axiomen: In einem angeordneten Körper folgt aus $0 < x < y$, dass $0 < \\tfrac1y < \\tfrac1x$.",
+      "haben": [
+        "$\\K$ ist ein angeordneter Körper",
+        "$0 < x$ und $x < y$"
+      ],
+      "wollen": {
+        "md": "$0 < \\tfrac1y < \\tfrac1x$",
+        "entpackt": "$\\tfrac1y \\in \\K^+$ und $\\tfrac1x - \\tfrac1y \\in \\K^+$."
+      },
+      "zuege": [
+        {
+          "frage": "Was musst du über $y$ wissen, bevor du mit $\\tfrac1y$ rechnest?",
+          "wahl": [
+            {
+              "md": "$y > 0$, aus $0 < x$ und $x < y$ mit der Transitivität",
+              "richtig": true
+            },
+            {
+              "md": "Nur $y \\ne 0$; das Vorzeichen von $y$ spielt keine Rolle",
+              "warum": "Für die Existenz von $\\tfrac1y$ reicht $y \\ne 0$, für die Ungleichung nicht: Der Beweis braucht $\\tfrac1y > 0$, und das hängt am Vorzeichen von $y$."
+            },
+            {
+              "md": "$y > 1$, weil $y$ größer als das positive $x$ ist",
+              "warum": "Aus $0 < x < y$ folgt nichts über $1$: In $\\Q$ ist $0 < \\tfrac13 < \\tfrac12$."
+            }
+          ],
+          "zeile": "Aus $0 < x$ und $x < y$ folgt $0 < y$. Insbesondere sind $x \\ne 0$ und $y \\ne 0$, also existieren $\\tfrac1x$ und $\\tfrac1y$.",
+          "grund": "Transitivität (Lemma 2.7, Teil 2 i); ein positives Element ist nach (A1) nicht $0$, und (K4)· liefert die Inversen.",
+          "stuetzt": [
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Wie zeigst du $\\tfrac1x > 0$?",
+          "wahl": [
+            {
+              "md": "$\\tfrac1x = x \\cdot \\bigl(\\tfrac1x\\bigr)^2$ schreiben und (A2) anwenden",
+              "richtig": true
+            },
+            {
+              "md": "Die Ungleichung $1 > 0$ durch $x > 0$ teilen",
+              "warum": "Dass Teilen durch ein positives Element die Ordnung erhält, ist hier gerade zu zeigen; es ist dieselbe Aussage in anderer Gestalt."
+            },
+            {
+              "md": "$\\tfrac1x = 1 \\cdot x^{-1}$ ist ein Produkt positiver Elemente",
+              "warum": "Das setzt $x^{-1} > 0$ schon voraus, und genau das ist zu zeigen."
+            }
+          ],
+          "zeile": "Es ist $\\tfrac1x \\ne 0$, sonst wäre $1 = x \\cdot \\tfrac1x = x \\cdot 0 = 0$. Also ist $\\bigl(\\tfrac1x\\bigr)^2 > 0$ und $\\tfrac1x = x \\cdot \\bigl(\\tfrac1x\\bigr)^2 > 0$.",
+          "grund": "Satz 2.6 für $\\tfrac1x \\ne 0$; dann (A2) für die positiven Faktoren $x$ und $\\bigl(\\tfrac1x\\bigr)^2$, und $x \\cdot \\tfrac1x \\cdot \\tfrac1x = 1 \\cdot \\tfrac1x$ nach (K4)·.",
+          "stuetzt": [
+            "s-quadrat-positiv",
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Woher kommt $\\tfrac1y > 0$?",
+          "wahl": [
+            {
+              "md": "Derselbe Schluss wie für $\\tfrac1x$, mit $y$ statt $x$",
+              "richtig": true
+            },
+            {
+              "md": "Aus $\\tfrac1x > 0$ und $\\tfrac1y < \\tfrac1x$",
+              "warum": "$\\tfrac1y < \\tfrac1x$ ist ein Teil der Behauptung, nicht schon bekannt. Und selbst dann folgte daraus nichts über das Vorzeichen von $\\tfrac1y$."
+            },
+            {
+              "md": "Aus $\\tfrac1x > 0$ und $y > x$ folgt $\\tfrac1y > \\tfrac1x > 0$",
+              "warum": "Die Ungleichung zeigt in die falsche Richtung: $1 < 2$, aber $\\tfrac12 < 1$."
+            }
+          ],
+          "zeile": "Ebenso ist $\\tfrac1y \\ne 0$ und $\\tfrac1y = y \\cdot \\bigl(\\tfrac1y\\bigr)^2 > 0$.",
+          "grund": "Der Schluss braucht nur $y > 0$ aus dem ersten Zug.",
+          "stuetzt": [
+            "s-quadrat-positiv",
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Wie vergleichst du $\\tfrac1y$ mit $\\tfrac1x$?",
+          "wahl": [
+            {
+              "md": "$\\tfrac1x - \\tfrac1y = (y - x) \\cdot \\tfrac1x \\cdot \\tfrac1y$ ausrechnen",
+              "richtig": true
+            },
+            {
+              "md": "Auf beiden Seiten von $x < y$ den Kehrwert nehmen",
+              "warum": "Kehrwerte nehmen ist keine erlaubte Umformung, sondern genau die Aussage, die zu beweisen ist."
+            },
+            {
+              "md": "$\\tfrac1y - \\tfrac1x = (y - x) \\cdot \\tfrac1x \\cdot \\tfrac1y$ ausrechnen",
+              "warum": "Vorzeichenfehler: $(y - x) \\cdot \\tfrac1x \\cdot \\tfrac1y = \\tfrac1x - \\tfrac1y$. Mit der falschen Seite käme $\\tfrac1y > \\tfrac1x$ heraus."
+            }
+          ],
+          "zeile": "$\\tfrac1x - \\tfrac1y = (y - x) \\cdot \\tfrac1x \\cdot \\tfrac1y$.",
+          "grund": "Ausmultiplizieren mit (K5): $y \\cdot \\tfrac1x \\cdot \\tfrac1y = \\tfrac1x$ und $x \\cdot \\tfrac1x \\cdot \\tfrac1y = \\tfrac1y$.",
+          "stuetzt": [
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Was folgt für das Produkt $(y - x) \\cdot \\tfrac1x \\cdot \\tfrac1y$?",
+          "wahl": [
+            {
+              "md": "Alle drei Faktoren sind positiv, also nach (A2) auch das Produkt",
+              "richtig": true
+            },
+            {
+              "md": "Es ist positiv, weil der erste Faktor $y - x$ positiv ist",
+              "warum": "Ein positiver Faktor allein reicht nicht; (A2) braucht lauter positive Faktoren. Ohne $\\tfrac1x > 0$ und $\\tfrac1y > 0$ wäre das Vorzeichen offen."
+            },
+            {
+              "md": "Es ist $\\ge 0$; mehr lässt sich nicht sagen",
+              "warum": "Alle drei Faktoren sind echt positiv, (A2) liefert also echte Positivität. Mit $\\ge$ allein bekäme man nur $\\tfrac1y \\le \\tfrac1x$."
+            }
+          ],
+          "zeile": "Wegen $y - x > 0$, $\\tfrac1x > 0$ und $\\tfrac1y > 0$ ist $\\tfrac1x - \\tfrac1y > 0$ nach (A2), das heißt $\\tfrac1y < \\tfrac1x$. Mit $\\tfrac1y > 0$ folgt $0 < \\tfrac1y < \\tfrac1x$.",
+          "grund": "(A2) zweimal angewandt; $x < y$ heißt $y - x \\in \\K^+$, und $\\tfrac1y < \\tfrac1x$ heißt $\\tfrac1x - \\tfrac1y \\in \\K^+$.",
+          "stuetzt": [
+            "ax-koerper"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$y > 0$ ist mit der Transitivität aus $0 < x < y$ begründet.",
+          "$\\tfrac1x > 0$ ist bewiesen, ohne das Teilen durch Positive vorauszusetzen (etwa über $\\tfrac1x = x \\cdot (\\tfrac1x)^2$ mit Satz 2.6 und (A2), oder per Widerspruch); ebenso $\\tfrac1y > 0$.",
+          "Die Differenz $\\tfrac1x - \\tfrac1y = (y - x) \\cdot \\tfrac1x \\cdot \\tfrac1y$ ist richtig ausgerechnet.",
+          "Die Positivität des Produkts ist mit (A2) begründet, und $\\tfrac1y < \\tfrac1x$ ist als $\\tfrac1x - \\tfrac1y > 0$ gelesen."
+        ]
+      }
+    },
+    {
+      "id": "begruenden",
+      "type": "proof",
+      "mode": "justify",
+      "teil": "typen",
+      "md": "Lemma 2.3, Teil 3, Richtung »⇒«: Aus $xy = 0$ folgt $x = 0$ oder $y = 0$. Ist $x = 0$, ist nichts zu zeigen. Für $x \\ne 0$ steht die Rechnung da; wähle zu jeder Zeile die Begründung.",
+      "given": "$\\K$ ist ein Körper, $x, y \\in \\K$ mit $xy = 0$ und $x \\ne 0$.",
+      "claim": "$y = 0$.",
+      "steps": [
+        {
+          "md": "$y = 1 \\cdot y$",
+          "by": "Neutrales Element (K3)·",
+          "why": "(K3)· sagt $1 \\cdot y = y$."
+        },
+        {
+          "md": "$1 \\cdot y = (x^{-1} x) \\cdot y$",
+          "by": "Inverses (K4)· mit Kommutativität (K2)·",
+          "why": "Wegen $x \\ne 0$ gibt es $x^{-1}$ mit $x \\cdot x^{-1} = 1$, und (K2)· dreht das Produkt um."
+        },
+        {
+          "md": "$(x^{-1} x) \\cdot y = x^{-1} \\cdot (xy)$",
+          "by": "Assoziativität (K1)·",
+          "why": "Die Klammer wandert; die Reihenfolge der Faktoren bleibt."
+        },
+        {
+          "md": "$x^{-1} \\cdot (xy) = x^{-1} \\cdot 0$",
+          "by": "Voraussetzung",
+          "why": "Nach Voraussetzung ist $xy = 0$."
+        },
+        {
+          "md": "$x^{-1} \\cdot 0 = 0$, also $y = 0$",
+          "by": "Lemma 2.3, Teil 1",
+          "why": "Ein Produkt mit dem Faktor $0$ ist $0$."
+        }
+      ],
+      "reasons": [
+        "Durch x kürzen",
+        "Distributivgesetz (K5)",
+        "Anordnungsaxiom (A2)"
+      ],
+      "explain": "»Kürzen« ist kein Axiom: Es ist genau das Multiplizieren mit $x^{-1}$, und das geht nur für $x \\ne 0$. Die Gegenrichtung ist Teil 1: Ist $x = 0$ oder $y = 0$, so ist $xy = 0$, denn $x \\cdot 0 = 0$ und mit (K2)· auch $0 \\cdot y = y \\cdot 0 = 0$."
+    },
+    {
+      "id": "regeln",
+      "type": "multi",
+      "md": "Welche Regeln gelten in jedem angeordneten Körper?",
+      "options": [
+        {
+          "md": "Aus $a < b$ und $c > 0$ folgt $ac < bc$.",
+          "correct": true,
+          "why": "$b - a \\in \\K^+$ und $c \\in \\K^+$, also nach (A2) auch $(b - a) c = bc - ac \\in \\K^+$."
+        },
+        {
+          "md": "Aus $a < b$ folgt $-a > -b$.",
+          "correct": true,
+          "why": "$(-a) - (-b) = b - a \\in \\K^+$."
+        },
+        {
+          "md": "Aus $a < b$ folgt $a^2 < b^2$.",
+          "why": "Gegenbeispiel: $a = -2$, $b = 1$."
+        },
+        {
+          "md": "$x^2 \\ge 0$ für alle $x$.",
+          "correct": true,
+          "why": "Für $x \\ne 0$ ist $x^2 > 0$ nach Satz 2.6, und $0^2 = 0$."
+        }
+      ],
+      "explain": "Multiplizieren mit einer negativen Zahl dreht Ungleichungen um. Quadrieren ist nur für nichtnegative Zahlen monoton.",
+      "teil": "typen",
+      "label": "Ungleichungen umformen"
+    },
+    {
+      "type": "truefalse",
+      "md": "Aus $a < b \\le 0$ folgt $a^2 < b^2$.",
+      "answer": false,
+      "explain": "Es ist $a^2 - b^2 = (a - b)(a + b)$. Wegen $a < b$ ist $a - b < 0$, und wegen $a < b \\le 0$ ist $a < 0$ und $a + b < 0$. Das Produkt zweier negativer Zahlen ist positiv, also $a^2 > b^2$: Für nichtpositive Zahlen dreht Quadrieren die Ordnung um. Beispiel: $-2 < -1$, aber $4 > 1$.",
+      "label": "Verständnis",
+      "id": "v2",
+      "teil": "typen"
+    },
+    {
+      "type": "numeric",
+      "label": "Klausur",
+      "md": "Welchen kleinsten Wert hat $x + \\tfrac9x$ für $x > 0$?",
+      "answer": 6,
+      "tolerance": 0,
+      "placeholder": "Wert",
+      "explain": "Für $x > 0$ ist $x + \\tfrac9x - 6 = \\tfrac{x^2 - 6x + 9}{x} = \\tfrac{(x - 3)^2}{x} \\ge 0$: Der Zähler ist ein Quadrat, der Nenner positiv. Also $x + \\tfrac9x \\ge 6$, mit Gleichheit genau bei $x = 3$.",
+      "id": "v3",
+      "teil": "typen"
     },
     {
       "id": "betrag",
       "type": "widget",
-      "label": "Einstellen",
+      "label": "Betragsungleichung lösen",
       "md": "Der Graph zeigt $|x - 1|$, die waagerechte Linie die Höhe $2$. **Ziehe $u$ und $v$ an die Ränder der Lösungsmenge von $|x - 1| < 2$.**",
       "widget": "plot",
       "params": {
@@ -181,137 +918,8 @@
           "v": 3
         }
       },
-      "explain": "$|x - 1| < 2 \\iff -2 < x - 1 < 2 \\iff -1 < x < 3$. Geometrisch: alle Punkte mit Abstand weniger als $2$ von der $1$."
-    },
-    {
-      "id": "notiz",
-      "type": "note",
-      "title": "Körper- und Anordnungsaxiome",
-      "path": "02 Wiki/Mathematik/11 Analysis I/Körper- und Anordnungsaxiome.md",
-      "review": false,
-      "sections": [
-        {
-          "blocks": [
-            {
-              "md": "> [!info] Analysis I (Jarohs), Abschnitt 2.1 bis 2.7\n> Teil der Sammlung **Analysis I (Jarohs) MOC**."
-            }
-          ]
-        },
-        {
-          "title": "Körperaxiome",
-          "blocks": [
-            {
-              "md": "$(\\mathbb{R}, +, \\cdot)$ ist ein **Körper**: Für alle $a, b, c$ gelten\n- Assoziativität und Kommutativität von $+$ und $\\cdot$,\n- Distributivität $a(b + c) = ab + ac$,\n- neutrale Elemente $0$ und $1$ mit $0 \\ne 1$,\n- Inverse: zu jedem $a$ ein $-a$ mit $a + (-a) = 0$, zu jedem $a \\ne 0$ ein $a^{-1}$ mit $a \\cdot a^{-1} = 1$.\n\nAlle Rechenregeln der Schule folgen daraus, zum Beispiel:\n- $0 \\cdot a = 0$: Aus $0 \\cdot a = (0 + 0) \\cdot a = 0 \\cdot a + 0 \\cdot a$ folgt durch Addieren von $-(0 \\cdot a)$ die Behauptung.\n- $(-a)(-b) = ab$: Aus $(-a)b + ab = (-a + a)b = 0$ folgt $(-a)b = -(ab)$; zweimal angewandt ergibt das „minus mal minus gleich plus“."
-            }
-          ]
-        },
-        {
-          "title": "Anordnungsaxiome",
-          "blocks": [
-            {
-              "md": "Es gibt eine Menge $P$ der **positiven** Zahlen mit\n1. für jedes $a$ gilt genau eins von $a \\in P$, $a = 0$, $-a \\in P$ (Trichotomie),\n2. $a, b \\in P \\Rightarrow a + b \\in P$ und $a b \\in P$.\n\nMan definiert $a < b :\\Leftrightarrow b - a \\in P$. Folgerungen: $a < b \\Rightarrow a + c < b + c$; aus $a < b$ und $c > 0$ folgt $ac < bc$, aus $a < b$ und $c < 0$ folgt $ac > bc$; $a^2 > 0$ für $a \\ne 0$, insbesondere $1 > 0$."
-            }
-          ]
-        },
-        {
-          "title": "Betrag",
-          "blocks": [
-            {
-              "md": "$|a| = a$ für $a \\ge 0$ und $|a| = -a$ sonst. Es gilt $|ab| = |a|\\,|b|$ und die **Dreiecksungleichung** $|a + b| \\le |a| + |b|$; aus ihr folgt $\\big|\\,|a| - |b|\\,\\big| \\le |a - b|$."
-            }
-          ]
-        },
-        {
-          "title": "Einordnung",
-          "blocks": [
-            {
-              "md": "Auch $\\mathbb{Q}$ ist ein angeordneter Körper. Was $\\mathbb{R}$ auszeichnet, ist erst das **Vollständigkeitsaxiom**. Andere Körper lassen sich gar nicht anordnen: In $\\mathbb{C}$ wäre $i^2 = -1$ ein Quadrat und zugleich negativ, in $\\mathbb{Z}/p\\mathbb{Z}$ ergibt $1 + 1 + \\dots + 1$ ($p$-mal) null."
-            }
-          ]
-        }
-      ],
-      "check": {
-        "type": "choice",
-        "md": "Welche Menge ist mit der üblichen Addition und Multiplikation **kein** Körper?",
-        "options": [
-          {
-            "md": "$\\mathbb Z$",
-            "correct": true
-          },
-          {
-            "md": "$\\mathbb Q$"
-          },
-          {
-            "md": "$\\mathbb R$"
-          },
-          {
-            "md": "$\\mathbb C$"
-          },
-          {
-            "md": "$\\mathbb Z / 5\\mathbb Z$"
-          }
-        ],
-        "explain": "In $\\mathbb Z$ hat $2$ kein multiplikatives Inverses. $\\mathbb Z / 5\\mathbb Z$ ist ein Körper, weil $5$ prim ist."
-      }
-    },
-    {
-      "id": "regeln",
-      "type": "multi",
-      "md": "Welche Regeln gelten in jedem angeordneten Körper?",
-      "options": [
-        {
-          "md": "Aus $a < b$ und $c > 0$ folgt $ac < bc$.",
-          "correct": true,
-          "why": "$b - a \\in P$ und $c \\in P$, also $(b - a)c \\in P$."
-        },
-        {
-          "md": "Aus $a < b$ folgt $-a > -b$.",
-          "correct": true,
-          "why": "$(-a) - (-b) = b - a \\in P$."
-        },
-        {
-          "md": "Aus $a < b$ folgt $a^2 < b^2$.",
-          "why": "Gegenbeispiel: $a = -2$, $b = 1$."
-        },
-        {
-          "md": "$x^2 \\ge 0$ für alle $x$.",
-          "correct": true,
-          "why": "Für $x \\in P$ ist $x \\cdot x \\in P$, für $-x \\in P$ ist $x \\cdot x = (-x)(-x) \\in P$."
-        }
-      ],
-      "explain": "Multiplizieren mit einer negativen Zahl dreht Ungleichungen um. Quadrieren ist nur für nichtnegative Zahlen monoton."
-    },
-    {
-      "id": "dreieck",
-      "type": "choice",
-      "label": "Beweis",
-      "md": "Beweise $|x + y| \\le |x| + |y|$. Welcher Schritt folgt auf das Addieren von $-|x| \\le x \\le |x|$ und $-|y| \\le y \\le |y|$?",
-      "options": [
-        {
-          "md": "Aus $-(|x| + |y|) \\le x + y \\le |x| + |y|$ folgt $|x + y| \\le |x| + |y|$, weil $-r \\le z \\le r \\iff |z| \\le r$.",
-          "correct": true
-        },
-        {
-          "md": "Man quadriert beide Seiten."
-        },
-        {
-          "md": "Man unterscheidet vier Vorzeichenfälle."
-        },
-        {
-          "md": "Man teilt durch $|x| + |y|$."
-        },
-        {
-          "md": "Man benutzt die Cauchy-Schwarz-Ungleichung."
-        }
-      ],
-      "explain": "Addiere $-|x| \\le x \\le |x|$ und $-|y| \\le y \\le |y|$:\n\n$$-(|x| + |y|) \\le x + y \\le |x| + |y|.$$\n\nFür jede Zahl $z$ und jedes $r \\ge 0$ gilt $-r \\le z \\le r \\iff |z| \\le r$. Mit $z = x + y$ und $r = |x| + |y|$ folgt die Behauptung.\n\nDer Name kommt aus der Geometrie: Ein Umweg über einen dritten Punkt ist nie kürzer als der direkte Weg."
-    },
-    {
-      "id": "eins-positiv",
-      "type": "truefalse",
-      "md": "In jedem angeordneten Körper gilt $1 > 0$.",
-      "answer": true,
-      "explain": "$1 = 1 \\cdot 1 = 1^2$, und Quadrate von Elementen ungleich $0$ sind positiv. Weil $1 \\ne 0$ ist, folgt $1 > 0$. Selbst das muss bewiesen werden."
+      "explain": "$|x - 1| < 2 \\iff -2 < x - 1 < 2 \\iff -1 < x < 3$. Geometrisch: alle Punkte mit Abstand weniger als $2$ von der $1$.",
+      "teil": "typen"
     },
     {
       "id": "f2",
@@ -328,44 +936,38 @@
         },
         {
           "md": "Ja, mit $1 < 0$.",
-          "why": "In jedem angeordneten Körper ist $1 > 0$."
+          "why": "In jedem angeordneten Körper ist $1 > 0$ (Satz 2.6), also $1 < 0$ unmöglich."
         }
       ],
-      "explain": "In einem angeordneten Körper sind $1, 1+1, 1+1+1, \\dots$ alle positiv und damit nie $0$. Endliche Körper können deshalb nie angeordnet sein."
+      "explain": "In einem angeordneten Körper sind $1, 1+1, 1+1+1, \\dots$ alle positiv und damit nie $0$. Endliche Körper können deshalb nie angeordnet sein.",
+      "teil": "typen",
+      "label": "Aussage zur Anordnung prüfen"
+    },
+    {
+      "type": "truefalse",
+      "md": "In einem angeordneten Körper kann die Gleichung $x^2 = -1$ eine Lösung haben.",
+      "answer": false,
+      "explain": "Für jedes $x$ ist $x^2 \\ge 0$ (Satz 2.6, und $0^2 = 0$). Dagegen ist $-1 < 0$, weil $1 > 0$. Also kann $x^2$ nie $-1$ sein: Ein Körper, in dem $-1$ ein Quadrat ist, lässt sich nicht anordnen.",
+      "label": "Klausur",
+      "id": "v4",
+      "teil": "typen"
+    },
+    {
+      "id": "eins-positiv",
+      "type": "truefalse",
+      "md": "In jedem angeordneten Körper gilt $1 > 0$.",
+      "answer": true,
+      "explain": "$1 = 1 \\cdot 1 = 1^2$, und nach Satz 2.6 sind Quadrate von Elementen ungleich $0$ positiv. Weil $1 \\ne 0$ zur Definition des Körpers gehört, folgt $1 > 0$. Selbst das muss bewiesen werden.",
+      "teil": "typen"
     },
     {
       "type": "truefalse",
       "md": "$|a + b| = |a| + |b|$ gilt genau dann, wenn $ab \\ge 0$.",
       "answer": true,
-      "explain": "Quadrieren: $2ab = 2|ab|$ genau dann, wenn $ab \\ge 0$.",
+      "explain": "Beide Seiten sind $\\ge 0$, also darf man sie quadriert vergleichen: $(a + b)^2 = a^2 + 2ab + b^2$ und $(\\abs{a} + \\abs{b})^2 = a^2 + 2\\abs{ab} + b^2$. Gleich sind sie genau dann, wenn $ab = \\abs{ab}$, also $ab \\ge 0$.",
       "label": "Verständnis",
-      "id": "v1"
-    },
-    {
-      "type": "truefalse",
-      "md": "Aus $a < b$ folgt $a^2 < b^2$.",
-      "answer": false,
-      "explain": "$-3 < 1$, aber $9 > 1$. Quadrieren erhält die Ordnung nur für nichtnegative Zahlen.",
-      "label": "Verständnis",
-      "id": "v2"
-    },
-    {
-      "type": "numeric",
-      "label": "Klausur",
-      "md": "Welchen kleinsten Wert hat $x + \\tfrac9x$ für $x > 0$?",
-      "answer": 6,
-      "tolerance": 0,
-      "placeholder": "Wert",
-      "explain": "AM-GM: $x + \\tfrac9x \\ge 2\\sqrt{x \\cdot \\tfrac9x} = 6$, Gleichheit bei $x = 3$.",
-      "id": "v3"
-    },
-    {
-      "type": "truefalse",
-      "md": "$\\mathbb{C}$ lässt sich so anordnen, dass ein angeordneter Körper entsteht.",
-      "answer": false,
-      "explain": "In einem angeordneten Körper sind Quadrate $\\ge 0$; dann wäre $-1 = i^2 \\ge 0$, aber $1 = 1^2 > 0$ ergäbe $0 > 0$.",
-      "label": "Klausur",
-      "id": "v4"
+      "id": "v1",
+      "teil": "typen"
     },
     {
       "type": "truefalse",
@@ -373,52 +975,58 @@
       "answer": true,
       "explain": "Wegen $1 > 0$ sind $1, 1 + 1, \\dots$ alle positiv und verschieden: Die Charakteristik ist $0$, und die Brüche $\\tfrac{m \\cdot 1}{n \\cdot 1}$ bilden ein Abbild von $\\mathbb{Q}$.",
       "label": "Extrem",
-      "id": "v5"
+      "id": "v5",
+      "teil": "typen"
     },
     {
       "id": "neu1",
       "type": "gen",
       "gen": "ana-anordnung",
       "level": 1,
-      "label": "Regel prüfen"
+      "label": "Regel prüfen",
+      "teil": "typen"
     },
     {
       "id": "neu2",
       "type": "gen",
       "gen": "ana-anordnung",
       "level": 2,
-      "label": "Regel prüfen"
+      "label": "Regel prüfen",
+      "teil": "typen"
     },
     {
       "id": "neu3",
       "type": "gen",
       "gen": "ana-anordnung",
       "level": 3,
-      "label": "Betrag lösen"
+      "label": "Betrag lösen",
+      "teil": "typen"
     },
     {
       "id": "neu4",
       "type": "gen",
       "gen": "ana-anordnung",
-      "level": 4
+      "level": 4,
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-anordnung",
       "level": 4,
-      "id": "x41"
+      "id": "x41",
+      "teil": "typen"
     },
     {
       "id": "summary",
       "type": "summary",
+      "teil": "typen",
       "md": "Das Wichtigste:",
       "points": [
-        "Alle Rechenregeln folgen aus den Körperaxiomen, etwa $0 \\cdot a = 0$ und $(-1)(-1) = 1$.",
-        "Die Anordnung kommt von den positiven Elementen: Summen und Produkte positiver Zahlen sind positiv.",
+        "Alle Rechenregeln folgen aus den Körperaxiomen. Weil Inverse eindeutig sind, sind $-x$ und $x^{-1}$ wohldefiniert, und Regeln wie $x \\cdot 0 = 0$ und $(-1)(-1) = 1$ werden beweisbar.",
+        "Die Anordnung kommt von den positiven Elementen: Summen und Produkte positiver Elemente sind positiv, und $x < y$ heißt, dass $y - x$ positiv ist.",
         "Mit einer negativen Zahl multipliziert dreht sich eine Ungleichung um.",
-        "$|x - a| < r$ heißt: Abstand zu $a$ kleiner als $r$. Dreiecksungleichung: $|x + y| \\le |x| + |y|$.",
-        "Quadrate sind in angeordneten Körpern nichtnegativ; deshalb ist $\\mathbb{C}$ nicht anordenbar.",
-        "Dreiecksungleichung mit Gleichheit genau bei gleichem Vorzeichen."
+        "Für $x \\ne 0$ ist $x^2 > 0$, also $1 > 0$; ein Körper mit $1 + 1 = 0$ lässt sich deshalb nicht anordnen.",
+        "$\\abs{x - a} < r$ heißt Abstand zu $a$ kleiner als $r$. Die Dreiecksungleichung $\\abs{x + y} \\le \\abs{x} + \\abs{y}$ wird genau bei $xy \\ge 0$ zur Gleichung."
       ]
     }
   ]

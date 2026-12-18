@@ -1,8 +1,8 @@
 {
   "id": "ana1-cauchy",
-  "title": "Teilfolgen, Bolzano-Weierstraß, Cauchy-Folgen",
-  "subtitle": "Was in jeder beschränkten Folge steckt",
-  "source": "Skript Jarohs, Abschnitt 9.26 bis 9.50",
+  "title": "Teilfolgen und Häufungspunkte",
+  "subtitle": "Welche Ziele eine Folge ansteuert, auch wenn sie nicht konvergiert",
+  "source": "Skript Jarohs, Kapitel 9 (Definition 9.26 bis Lemma 9.35); Übungsblatt 6, Aufgabe 3 (iii); Übungsblatt 7, Aufgabe 4",
   "vault": [
     {
       "path": "02 Wiki/Mathematik/11 Analysis I/Teilfolgen und Cauchy-Folgen.md",
@@ -11,17 +11,24 @@
     {
       "path": "02 Wiki/Mathematik/11 Analysis I/Konvergenz von Folgen.md",
       "title": "Konvergenz von Folgen"
-    },
-    {
-      "path": "02 Wiki/Mathematik/11 Analysis I/Satz von Bolzano-Weierstraß.md",
-      "title": "Satz von Bolzano-Weierstraß"
     }
   ],
+  "teile": {
+    "film": "Zwei Ziele in einer Folge",
+    "begriff": "Teilfolge und Häufungspunkt",
+    "satz": "Indizes, ε-Form, Teilfolgenkriterium",
+    "beweis": "nₖ ≥ k",
+    "typen": "Häufungspunkte und Divergenz",
+    "blatt": {
+      "titel": "Übungsblätter 6 und 7",
+      "md": "Aus Blatt 7: fünf Aussagen über Teilfolgen, als Kette von Implikationen."
+    }
+  },
   "steps": [
     {
       "id": "film",
       "type": "anim",
-      "md": "Die Folge $a_n = (-1)^n\\left(1 + \\tfrac1n\\right)$ springt hin und her. Gerade Glieder sind blau, ungerade orange.",
+      "md": "Die Folge $a_n = (-1)^n\\left(1 + \\tfrac1n\\right)$ springt hin und her. Gerade Glieder sind orange, ungerade weinrot.",
       "widget": "sequence",
       "params": {
         "term": "(-1)^n*(1 + 1/n)",
@@ -54,7 +61,7 @@
           "hold": 6500
         },
         {
-          "caption": "$1$ und $-1$ heißen **Häufungspunkte**: Grenzwerte von Teilfolgen. Der größte ist der **Limes superior**, der kleinste der **Limes inferior**.",
+          "caption": "$1$ und $-1$ heißen **Häufungspunkte** der Folge: Sie sind Grenzwerte von Teilfolgen. Die Folge selbst hat keinen Grenzwert, aber zwei Ziele.",
           "to": {
             "N": 40
           },
@@ -62,27 +69,29 @@
           "hold": 6000
         },
         {
-          "caption": "Der Satz von **Bolzano-Weierstraß** sagt: Das ist kein Zufall. **Jede** beschränkte Folge in $\\R$ hat mindestens eine konvergente Teilfolge, egal wie wild sie springt."
+          "caption": "Ein Ausblick: Später zeigen wir mit dem Satz von **Bolzano-Weierstraß**, dass das kein Zufall ist. Jede beschränkte Folge hat mindestens eine konvergente Teilfolge, egal wie wild sie springt."
         }
-      ]
+      ],
+      "teil": "film"
     },
     {
       "id": "intuition",
       "type": "text",
-      "md": "Eine **Teilfolge** wählt unendlich viele Glieder in ihrer Reihenfolge. Jede beschränkte Folge hat eine konvergente: Man halbiert das Intervall immer wieder und behält eine Hälfte mit unendlich vielen Gliedern. Die Intervalle schrumpfen auf einen Punkt.",
-      "more": "Eine **Teilfolge** entsteht, wenn man unendlich viele Glieder auswählt und ihre Reihenfolge beibehält, etwa jedes zweite oder alle mit Primzahlindex.\n\n**Warum hat jede beschränkte Folge eine konvergente Teilfolge?** Die Glieder liegen in einem Intervall $[A, B]$. Halbiere es. Mindestens eine Hälfte enthält **unendlich viele** Glieder, denn sonst hätte die Folge insgesamt nur endlich viele. Halbiere diese Hälfte wieder, und so weiter. Die Intervalle schrumpfen auf einen Punkt zusammen, und aus jedem Intervall nimmt man ein Glied. Das gibt eine Teilfolge, die gegen diesen Punkt konvergiert. Es ist die Intervallhalbierung vom Anfang des Kurses, nur auf Folgen angewendet.\n\n**Cauchy-Folgen** lösen ein anderes Problem: Man will Konvergenz zeigen, ohne den Grenzwert zu kennen, und die Folge ist nicht monoton. Dann prüft man, ob die Glieder **untereinander** beliebig nahe zusammenrücken. In $\\R$ reicht das für Konvergenz. Es ist eine weitere Form der Vollständigkeit."
+      "teil": "begriff",
+      "md": "Eine **Teilfolge** pickt aus einer Folge unendlich viele Glieder heraus und behält ihre Reihenfolge bei, etwa jedes zweite. Eine Folge, die selbst nicht konvergiert, kann Teilfolgen haben, die es tun. Deren Grenzwerte heißen **Häufungspunkte**: die Ziele, die die Folge immer wieder ansteuert.",
+      "more": "Bei $(-1)^n\\bigl(1 + \\tfrac1n\\bigr)$ steuern die geraden Glieder $1$ an, die ungeraden $-1$. Die Folge als Ganzes hat kein Ziel, wohl aber zwei Häufungspunkte.\n\nUmgekehrt bringt eine konvergente Folge nichts Neues: Jede ihrer Teilfolgen erbt den Grenzwert. Teilfolgen sind deshalb ein Werkzeug in beide Richtungen. Zwei Teilfolgen mit verschiedenen Zielen beweisen Divergenz; eine einzige konvergente Teilfolge beweist dagegen gar nichts über die ganze Folge."
     },
     {
       "id": "definition",
       "type": "text",
-      "md": "**Bolzano-Weierstraß:** Jede beschränkte Folge in $\\R$ hat eine konvergente Teilfolge. **Cauchy-Folge:** $|a_n - a_m| < \\varepsilon$ für alle $n, m \\ge n_0$. **Cauchy-Kriterium:** In $\\R$ konvergiert eine Folge genau dann, wenn sie eine Cauchy-Folge ist.",
-      "more": "> [!definition] Teilfolge und Häufungspunkt\n> Ist $n_1 < n_2 < n_3 < \\dots$, dann ist $(a_{n_k})_k$ eine **Teilfolge** von $(a_n)$. Eine Zahl $h$ heißt **Häufungspunkt**, wenn eine Teilfolge gegen $h$ konvergiert.\n\n> [!satz] Bolzano-Weierstraß\n> Jede beschränkte Folge in $\\R$ besitzt eine konvergente Teilfolge.\n\n> [!definition] Cauchy-Folge\n> $(a_n)$ heißt **Cauchy-Folge**, wenn es zu jedem $\\varepsilon > 0$ ein $n_0$ gibt mit $|a_n - a_m| < \\varepsilon$ für alle $n, m \\ge n_0$.\n\n> [!satz] Cauchy-Kriterium\n> In $\\R$ konvergiert eine Folge genau dann, wenn sie eine Cauchy-Folge ist.\n\nDie Richtung »konvergent ⇒ Cauchy« gilt überall. Die Umkehrung braucht Vollständigkeit: In $\\Q$ ist die Folge der Dezimalnäherungen von $\\sqrt2$ eine Cauchy-Folge ohne Grenzwert."
+      "teil": "begriff",
+      "md": "> [!definition] Teilfolge (Definition 9.26)\n> Sei $(z_n)$ eine Folge in einem metrischen Raum $(M,d)$ und $(n_k)_{k \\in \\N}$ eine Folge natürlicher Zahlen mit $n_k < n_{k+1}$ für alle $k$. Dann heißt $(z_{n_k})_{k \\in \\N}$ eine **Teilfolge** von $(z_n)$.\n\n> [!definition] Häufungspunkt (Definition 9.28)\n> $z \\in M$ heißt **Häufungspunkt** von $(z_n)$, wenn eine Teilfolge von $(z_n)$ in $(M,d)$ gegen $z$ konvergiert.\n\n> [!beispiel] Beispiel\n> Für $z_n = (-1)^n$ liefert $n_k = 2k$ die Teilfolge $1, 1, 1, \\dots$ und $n_k = 2k - 1$ die Teilfolge $-1, -1, -1, \\dots$; also sind $1$ und $-1$ Häufungspunkte. Aus $\\tfrac1n$ macht $n_k = k^2$ die Teilfolge $1, \\tfrac14, \\tfrac19, \\tfrac1{16}, \\dots$\n\n> [!beispiel] Nichtbeispiel\n> Die Indizes $1, 1, 2, 2, 3, 3, \\dots$ wachsen nicht streng, und $2, 1, 4, 3, 6, 5, \\dots$ vertauschen die Reihenfolge. In beiden Fällen entsteht keine Teilfolge."
     },
     {
       "id": "erkunden",
       "type": "widget",
       "label": "Erkunden",
-      "md": "$a_n = (-1)^n \\dfrac{n}{n+1}$. Ziehe $n$ hoch und beobachte, wohin die blauen und die orangen Punkte streben.",
+      "md": "$a_n = (-1)^n \\dfrac{n}{n+1}$. Ziehe $n$ hoch und beobachte, wohin die orangen Punkte (gerade $n$) und die weinroten (ungerade $n$) streben.",
       "widget": "sequence",
       "params": {
         "term": "(-1)^n*n/(n+1)",
@@ -94,67 +103,8 @@
           1.2
         ],
         "readout": "$a_{{N|0}} = {a|4}$"
-      }
-    },
-    {
-      "id": "ve1",
-      "type": "anim",
-      "md": "**Bolzano-Weierstraß durch Halbieren:** eine Teilfolge in immer kleineren Intervallen.",
-      "widget": "derivation",
-      "params": {
-        "start": 0,
-        "lines": [
-          {
-            "tex": "a_n \\in [A, B] = I_0",
-            "why": "Alle Glieder liegen in einem Intervall."
-          },
-          {
-            "tex": "I_{k+1} \\subset I_k,\\ \\ |I_{k+1}| = \\tfrac12\\, |I_k|",
-            "why": "Eine Hälfte mit unendlich vielen Gliedern behalten."
-          },
-          {
-            "tex": "n_{k+1} > n_k,\\ \\ a_{n_{k+1}} \\in I_{k+1}",
-            "why": "Aus jedem Intervall ein Glied mit größerem Index."
-          },
-          {
-            "tex": "a_{n_k} \\to h,\\ \\ \\set{h} = \\textstyle\\bigcap_k I_k",
-            "why": "Intervallschachtelung."
-          }
-        ]
       },
-      "int": [
-        "k"
-      ],
-      "timeline": [
-        {
-          "caption": "Beschränkt.",
-          "to": {
-            "k": 1
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Halbieren.",
-          "to": {
-            "k": 2
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Auswählen.",
-          "to": {
-            "k": 3
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Grenzwert.",
-          "to": {
-            "k": 4
-          },
-          "dur": 900
-        }
-      ]
+      "teil": "begriff"
     },
     {
       "id": "notiz",
@@ -225,7 +175,8 @@
           }
         ],
         "explain": "Die geraden Glieder $1 + \\tfrac1n$ gehen gegen $1$, die ungeraden $-1 + \\tfrac1n$ gegen $-1$. Nach Bolzano-Weierstraß hat jede beschränkte Folge mindestens einen."
-      }
+      },
+      "teil": "begriff"
     },
     {
       "id": "notiz2",
@@ -287,67 +238,8 @@
         "md": "Für $a_n = \\tfrac1n$ und $\\varepsilon = 0{,}01$: Welches ist das kleinste $n_0$, sodass $|a_n| < \\varepsilon$ für alle $n \\ge n_0$?",
         "answer": 101,
         "explain": "$\\tfrac1n < 0{,}01$ heißt $n > 100$. Bei $n = 100$ gilt nur Gleichheit."
-      }
-    },
-    {
-      "id": "notiz3",
-      "type": "note",
-      "title": "Satz von Bolzano-Weierstraß",
-      "path": "02 Wiki/Mathematik/11 Analysis I/Satz von Bolzano-Weierstraß.md",
-      "review": false,
-      "sections": [
-        {
-          "blocks": [
-            {
-              "md": "> [!info] Analysis I (Jarohs), Abschnitt 9.26 bis 9.50\n> Teil der Sammlung **Analysis I (Jarohs) MOC**.\n\n> [!abstract] Aussage\n> Jede beschränkte Folge reeller Zahlen besitzt eine konvergente Teilfolge.\n\n> [!info] Warum sollte das stimmen?\n> Unendlich viele Folgenglieder liegen in einem Intervall endlicher Länge. Halbiert man es immer wieder, bleibt stets eine Hälfte übrig, in der sich unendlich viele Glieder drängen. Diese Hälften ziehen sich auf einen einzigen Punkt zusammen, und eine Teilfolge läuft genau dorthin.\n\n> [!tip] Beweisidee in einem Satz\n> Intervall halbieren, immer die Hälfte mit unendlich vielen Gliedern behalten und aus jeder Hälfte ein Glied mit größerem Index nehmen."
-            }
-          ]
-        },
-        {
-          "title": "Voraussetzungen und wo sie gebraucht werden",
-          "blocks": [
-            {
-              "md": "- **V1: $(a_n)$ ist beschränkt.** Gebraucht in Schritt 1. Ohne sie: $a_n = n$; jede Teilfolge ist unbeschränkt, also divergent.\n- **V2: $\\mathbb{R}$ ist vollständig (Intervallschachtelung).** Gebraucht in Schritt 4. Ohne sie: In $\\mathbb{Q}$ ist $1;\\ 1{,}4;\\ 1{,}41;\\ 1{,}414;\\ \\dots$ beschränkt, aber jede Teilfolge strebt gegen $\\sqrt2 \\notin \\mathbb{Q}$."
-            }
-          ]
-        },
-        {
-          "title": "Beweis in Schritten",
-          "blocks": [
-            {
-              "md": "1. **Startintervall (V1).** Es gibt $A_0 < B_0$ mit $a_n \\in [A_0, B_0]$ für alle $n$.\n2. **Halbieren.** Für $[A_k, B_k]$ gelte: $a_n \\in [A_k, B_k]$ für unendlich viele $n$. Dann gilt das für mindestens eine der beiden Hälften, sonst lägen in $[A_k, B_k]$ nur endlich viele Glieder. Diese Hälfte heißt $[A_{k+1}, B_{k+1}]$; ihre Länge ist $(B_0 - A_0)/2^{k+1}$.\n3. **Teilfolge auswählen.** Wähle $n_1$ mit $a_{n_1} \\in [A_1, B_1]$ und dann jeweils $n_{k+1} > n_k$ mit $a_{n_{k+1}} \\in [A_{k+1}, B_{k+1}]$. Das geht, weil dort unendlich viele Indizes zur Wahl stehen, also auch einer jenseits von $n_k$.\n4. **Grenzpunkt (V2).** Die Intervalle sind ineinander geschachtelt, und ihre Längen gehen gegen $0$ (Archimedes: $2^k \\ge k$). Nach dem Intervallschachtelungsprinzip gibt es genau ein $h$ mit $h \\in [A_k, B_k]$ für alle $k$.\n5. **Konvergenz.** $a_{n_k}$ und $h$ liegen beide in $[A_k, B_k]$, also $|a_{n_k} - h| \\le (B_0 - A_0)/2^k \\to 0$. Damit gilt $a_{n_k} \\to h$. $\\blacksquare$\n\n> [!important] Schlüsselschritt\n> Schritt 2: Mindestens eine Hälfte enthält unendlich viele Glieder. Das ist ein Schubfachargument für unendliche Mengen. Es sichert, dass eine passende Hälfte existiert, sagt aber nicht, welche es ist. Deshalb liefert der Beweis kein Verfahren, um $h$ zu berechnen.\n\n> [!example] Grenzen und Varianten\n> - Die Teilfolge ist nicht eindeutig: $(-1)^n$ hat Teilfolgen mit Grenzwert $1$ und mit Grenzwert $-1$.\n> - Der Satz sagt nichts über die ganze Folge; $(-1)^n$ ist beschränkt und divergent.\n> - Anderer Beweis: Jede reelle Folge hat eine monotone Teilfolge („Gipfelstellen“); beschränkt und monoton heißt konvergent, siehe **Monotone Folgen**.\n> - Der Satz gilt auch in $\\mathbb{R}^n$: Ist $(x_k)_k$ eine beschränkte Folge im $\\mathbb{R}^n$, so ist jede ihrer $n$ Koordinatenfolgen beschränkt. Man wählt eine Teilfolge, auf der die erste Koordinate konvergiert, aus ihr eine weitere Teilfolge, auf der auch die zweite konvergiert, und so fort. Da jede Teilfolge einer konvergenten Folge denselben Grenzwert hat, bleibt die Konvergenz früherer Koordinaten erhalten; nach $n$ Auswahlschritten konvergieren alle Koordinaten, und das ist in $\\mathbb{R}^n$ gleichbedeutend mit Konvergenz der Teilfolge."
-            }
-          ]
-        },
-        {
-          "title": "Einordnung",
-          "blocks": [
-            {
-              "md": "- **Benutzt:** **Intervallschachtelung** (aus dem **Vollständigkeitsaxiom**), **Archimedisches Prinzip**, Teilfolgen aus **Teilfolgen und Cauchy-Folgen**.\n- **Wird benutzt von:** Cauchy-Folgen konvergieren in $\\mathbb{R}$; **Satz vom Maximum** für stetige Funktionen auf $[a, b]$ (siehe auch **Stetigkeit**); Kompaktheit abgeschlossener beschränkter Intervalle.\n\n> [!warning] Häufige Fehler\n> - Aus jedem Intervall „irgendein“ Glied wählen, ohne $n_{k+1} > n_k$ zu sichern. Dann entsteht keine Teilfolge.\n> - Folgern, die ganze Folge konvergiere.\n> - Das Intervallschachtelungsprinzip benutzen, ohne zu sagen, dass es aus der Vollständigkeit folgt."
-            }
-          ]
-        }
-      ],
-      "check": {
-        "type": "choice",
-        "md": "In welchem Schritt des Halbierungsbeweises von Bolzano-Weierstraß geht die Vollständigkeit von $\\mathbb{R}$ ein?",
-        "options": [
-          {
-            "md": "Beim gemeinsamen Punkt $h$ der geschachtelten Intervalle",
-            "correct": true
-          },
-          {
-            "md": "Bei der Wahl des Startintervalls $[A_0, B_0]$"
-          },
-          {
-            "md": "Beim Argument, dass eine Hälfte unendlich viele Glieder enthält"
-          },
-          {
-            "md": "Bei der Wahl eines Index $n_{k+1} > n_k$"
-          }
-        ],
-        "explain": "Das Startintervall liefert die Beschränktheit, das Halbieren ein Schubfachargument, die Indexwahl die unendlich vielen Glieder. Erst die Intervallschachtelung braucht die Vollständigkeit: In $\\mathbb{Q}$ schrumpfen die Intervalle der Dezimalnäherungen von $\\sqrt2$ auf keinen rationalen Punkt."
-      }
+      },
+      "teil": "begriff"
     },
     {
       "type": "choice",
@@ -368,18 +260,193 @@
           "md": "$a_n = \\tfrac{(-1)^n\\, n}{n + 1}$"
         }
       ],
-      "explain": "Alle anderen sind beschränkt, also greift Bolzano-Weierstraß. $a_n = n$ wächst über jede Schranke.",
+      "explain": "Bei $(-1)^n$ und bei $(-1)^n\\tfrac{n}{n+1}$ bilden die geraden Glieder eine konvergente Teilfolge (gegen $1$). Dass auch das beschränkte $\\sin n$ eine konvergente Teilfolge hat, garantiert erst Satz 9.43 in der nächsten Lektion (allgemein der Satz von Bolzano-Weierstraß). $a_n = n$ dagegen wächst über jede Schranke, und wegen $n_k \\ge k$ tut das jede Teilfolge auch.",
       "label": "Teilfolge",
-      "id": "vq1"
+      "id": "vq1",
+      "teil": "begriff"
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Indizes einer Teilfolge (Zusatz zu Definition 9.26)\n> Für die Indizes $n_1 < n_2 < \\dots$ einer Teilfolge gilt $n_k \\ge k$ für alle $k \\in \\N$. Die $k$-te Stelle der Teilfolge liegt also nie vor der $k$-ten Stelle der Folge.\n>\n> Dafür müssen die Indizes **streng** wachsen: Bei $1, 1, 2, 2, \\dots$ wäre $n_4 = 2 < 4$.\n\n> [!satz] Lemma 9.30 (Häufungspunkt in $\\varepsilon$-Form)\n> $z \\in M$ ist genau dann Häufungspunkt von $(z_n)$, wenn es zu jedem $\\varepsilon > 0$ und jedem $N \\in \\N$ ein $n \\ge N$ gibt mit $d(z_n, z) < \\varepsilon$.\n>\n> Vergleich mit der Konvergenz: Dort liegen **alle** $z_n$ mit $n \\ge N$ in $B_\\varepsilon(z)$, hier genügt **ein** solches $n$, aber hinter jeder Schwelle $N$ wieder eines.\n>\n> Das »jedes $N$« ist nötig: Sonst wäre jedes Glied ein Häufungspunkt. Für $a_n = n$ und $z = 1$ gibt es zu jedem $\\varepsilon$ das Glied $a_1 = 1$, aber $1$ ist kein Häufungspunkt.\n\n**Beweisidee der Rückrichtung.** Man wählt die Indizes rekursiv: $n_1 := 1$, und $n_{k+1}$ ist der kleinste Index $n > n_k$ mit $d(z_n, z) < \\tfrac{1}{k+1}$. Dieser kleinste existiert nach dem Wohlordnungsprinzip (Satz 3.21), denn nach Voraussetzung ist die Menge solcher Indizes nicht leer. Dann wachsen die $n_k$ streng, und $d(z_{n_k}, z) < \\tfrac1k$ für $k \\ge 2$ gibt $z_{n_k} \\to z$."
+    },
+    {
+      "id": "satz2",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 9.32 (Konvergenz über Teilfolgen)\n> Für eine Folge $(z_n)$ in $(M,d)$ sind gleichwertig:\n> 1. $(z_n)$ konvergiert.\n> 2. Jede Teilfolge von $(z_n)$ konvergiert.\n> 3. $(z_{2n})$, $(z_{2n+1})$ und $(z_{3n})$ konvergieren.\n> 4. $(z_{2n})$ und $(z_{2n+1})$ konvergieren gegen denselben Grenzwert.\n> 5. Es gibt ein $z \\in M$, so dass jede Teilfolge eine weitere Teilfolge mit Grenzwert $z$ hat.\n>\n> In 3. ist $(z_{3n})$ nötig: Bei $(-1)^n$ konvergieren $(z_{2n})$ und $(z_{2n+1})$, die Folge aber nicht. $(z_{3n})$ trifft gerade und ungerade Indizes und koppelt so die beiden Grenzwerte. Den Beweis führt Übungsblatt 7, Aufgabe 4.\n\n> [!satz] Korollar 9.33\n> Eine konvergente Folge hat genau einen Häufungspunkt, nämlich ihren Grenzwert.\n\n> [!satz] Bemerkung 9.34\n> Eine Folge mit zwei verschiedenen Häufungspunkten divergiert, etwa $(-1)^n$. Ein einziger Häufungspunkt erzwingt aber keine Konvergenz: $z_n = 1$ für gerade und $z_n = n$ für ungerade $n$ hat nur den Häufungspunkt $1$, ist unbeschränkt und divergiert daher (Satz 9.6).\n\n> [!satz] Lemma 9.35\n> Eine reelle Folge divergiert genau dann bestimmt gegen $\\infty$, wenn jede ihrer Teilfolgen bestimmt gegen $\\infty$ divergiert; ebenso für $-\\infty$."
+    },
+    {
+      "id": "ana1-s-teilindex",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-teilindex",
+      "titel": "Indizes wachsen mindestens wie k",
+      "md": "Für die Indizes $n_1 < n_2 < n_3 < \\dots$ einer Teilfolge gilt $n_k \\ge k$ für alle $k \\in \\N$.",
+      "haben": [
+        "$n_k \\in \\N$ für alle $k$",
+        "$n_k < n_{k+1}$ für alle $k$"
+      ],
+      "wollen": {
+        "md": "$n_k \\ge k$ für alle $k \\in \\N$"
+      },
+      "szene": {
+        "widget": "index-raster",
+        "params": {
+          "bis": 12,
+          "reihen": [
+            {
+              "titel": "alle n",
+              "art": "alle"
+            },
+            {
+              "titel": "Teilfolge nₖ",
+              "art": "liste",
+              "liste": [
+                2,
+                3,
+                5,
+                8,
+                9,
+                12
+              ]
+            }
+          ]
+        },
+        "caption": "Oben alle Indizes, unten die Indizes $n_1 < n_2 < \\dots$ einer Teilfolge: $2, 3, 5, 8, 9, 12$."
+      },
+      "zuege": [
+        {
+          "frage": "Welches Beweisverfahren passt zu »für alle $k \\in \\N$«?",
+          "wahl": [
+            {
+              "md": "Induktion über $k$, Anfang bei $k = 1$",
+              "richtig": true
+            },
+            {
+              "md": "Ein Beispiel wie $n_k = 2k$ nachrechnen",
+              "warum": "Ein Beispiel zeigt nichts über alle Teilfolgen. Gefordert ist die Aussage für beliebige streng wachsende Indizes."
+            },
+            {
+              "md": "Widerspruch: Annahme $n_k < k$ für alle $k$",
+              "warum": "Die Verneinung von »für alle $k$: $n_k \\ge k$« lautet »für ein $k$: $n_k < k$«. Der Quantor ist vertauscht."
+            }
+          ],
+          "zeile": "Wir zeigen $n_k \\ge k$ per Induktion über $k$.",
+          "grund": "Die Behauptung ist eine Aussage über alle natürlichen Zahlen $k$.",
+          "stuetzt": [
+            "ax-induktion"
+          ]
+        },
+        {
+          "frage": "Was gilt im Induktionsanfang $k = 1$?",
+          "wahl": [
+            {
+              "md": "$n_1 \\ge 1$, als natürliche Zahl",
+              "richtig": true
+            },
+            {
+              "md": "$n_1 = 1$, die Teilfolge beginnt vorn",
+              "warum": "Eine Teilfolge darf später beginnen: Für $n_k = 2k$ ist $n_1 = 2$."
+            },
+            {
+              "md": "$n_1 > 1$, die Teilfolge lässt etwas aus",
+              "warum": "Für $n_k = k$, die Folge selbst, ist $n_1 = 1$. Auch das ist eine Teilfolge."
+            }
+          ],
+          "zeile": "Anfang: $n_1 \\in \\N$, also $n_1 \\ge 1$.",
+          "grund": "Jede natürliche Zahl ist mindestens $1$.",
+          "szene": {
+            "set": {
+              "mark": [
+                2
+              ]
+            },
+            "caption": "Hier ist $n_1 = 2 \\ge 1$."
+          },
+          "stuetzt": [
+            "def-natuerlich"
+          ]
+        },
+        {
+          "frage": "Im Schritt gilt $n_k \\ge k$. Was liefert die Definition der Teilfolge?",
+          "wahl": [
+            {
+              "md": "$n_{k+1} > n_k \\ge k$",
+              "richtig": true
+            },
+            {
+              "md": "$n_{k+1} = n_k + 1 \\ge k + 1$",
+              "warum": "Indizes dürfen springen: Bei $n_k = 2k$ ist $n_2 = 4$, nicht $n_1 + 1 = 3$."
+            },
+            {
+              "md": "$n_{k+1} \\ge n_k \\ge k$",
+              "warum": "Mit $\\ge$ statt $>$ ginge nur $n_{k+1} \\ge k$, und der Schritt scheitert: Die Indizes $1, 1, 2, 2, \\dots$ erfüllen $\\ge$, aber $n_4 = 2 < 4$."
+            }
+          ],
+          "zeile": "Schritt: Es gelte $n_k \\ge k$. Da die Indizes streng wachsen, ist $n_{k+1} > n_k \\ge k$.",
+          "grund": "Definition 9.26 verlangt $n_k < n_{k+1}$.",
+          "szene": {
+            "set": {
+              "mark": [
+                5,
+                8
+              ]
+            },
+            "caption": "Etwa $n_4 = 8 > n_3 = 5 \\ge 3$."
+          },
+          "stuetzt": [
+            "def-teilfolge"
+          ]
+        },
+        {
+          "frage": "Wie wird aus $n_{k+1} > k$ die Behauptung $n_{k+1} \\ge k + 1$?",
+          "wahl": [
+            {
+              "md": "Zwischen $k$ und $k + 1$ liegt keine natürliche Zahl",
+              "richtig": true
+            },
+            {
+              "md": "Aus $x > k$ folgt $x \\ge k + 1$ für jedes $x \\in \\R$",
+              "warum": "In $\\R$ ist das falsch: $1{,}5 > 1$, aber $1{,}5 < 2$. Man braucht, dass $n_{k+1}$ eine natürliche Zahl ist."
+            },
+            {
+              "md": "Mit der Induktionsvoraussetzung für $k + 1$",
+              "warum": "Das ist ein Zirkelschluss: $n_{k+1} \\ge k + 1$ ist genau das, was der Schritt zeigen soll."
+            }
+          ],
+          "zeile": "$n_{k+1}$ und $k$ sind natürliche Zahlen mit $n_{k+1} > k$. Da $\\N \\cap (k, k+1) = \\emptyset$, folgt $n_{k+1} \\ge k + 1$. Nach dem Induktionsprinzip gilt $n_k \\ge k$ für alle $k \\in \\N$.",
+          "grund": "Korollar 3.11: Zwischen $k$ und $k + 1$ liegt keine natürliche Zahl.",
+          "szene": {
+            "set": {
+              "mark": [],
+              "ab1": 4
+            },
+            "caption": "Ab der vierten Stelle der Teilfolge ist jeder Index mindestens $4$, hier sogar $n_4 = 8$."
+          },
+          "stuetzt": [
+            "s-naechste-zahl",
+            "ax-induktion"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Induktion über $k$ mit Anfang $n_1 \\ge 1$ und Schritt von $k$ auf $k + 1$.",
+          "Im Schritt ist $n_{k+1} > n_k$ benutzt, nicht $n_{k+1} = n_k + 1$.",
+          "Der Übergang von $n_{k+1} > k$ zu $n_{k+1} \\ge k + 1$ ist mit der Ganzzahligkeit begründet (Korollar 3.11)."
+        ]
+      }
     },
     {
       "id": "haeufung",
       "type": "cloze",
-      "md": "Bestimme für $a_n = (-1)^n \\dfrac{n}{n+1}$ die Häufungspunkte.\n\n$\\limsup a_n =$ {{0}} $\\qquad \\liminf a_n =$ {{1}}",
+      "md": "Bestimme für $a_n = (-1)^n \\dfrac{n}{n+1} + \\dfrac{1 + (-1)^n}{2}$ den größten und den kleinsten Häufungspunkt.\n\ngrößter Häufungspunkt: {{0}} $\\qquad$ kleinster Häufungspunkt: {{1}}",
       "blanks": [
         {
           "accept": [
-            1
+            2
           ],
           "numeric": true
         },
@@ -390,21 +457,151 @@
           "numeric": true
         }
       ],
-      "explain": "Gerade $n$: $\\tfrac{n}{n+1} \\to 1$. Ungerade $n$: $-\\tfrac{n}{n+1} \\to -1$. Die Werte $\\pm1$ selbst werden nie erreicht, sind aber Grenzwerte von Teilfolgen."
+      "explain": "Für gerade $n$ ist $a_n = \\tfrac{n}{n+1} + 1 \\to 2$, für ungerade $n$ ist $a_n = -\\tfrac{n}{n+1} \\to -1$. Eine konvergente Teilfolge hat unendlich viele gerade oder unendlich viele ungerade Indizes, ihr Grenzwert ist also $2$ oder $-1$. Damit ist $H = \\set{-1, 2}$. Die Werte selbst werden nie angenommen, sind aber Grenzwerte von Teilfolgen.",
+      "teil": "typen",
+      "label": "Häufungspunkte bestimmen"
     },
     {
-      "id": "bw-beweis",
-      "type": "order",
-      "label": "Beweis ordnen",
-      "md": "Ordne den Beweis von Bolzano-Weierstraß für eine Folge mit Gliedern in $[A, B]$.",
-      "items": [
-        "Setze $I_0 = [A, B]$. Es enthält alle Glieder, also unendlich viele.",
-        "Halbiere $I_k$. Eine Hälfte enthält unendlich viele Glieder, nenne sie $I_{k+1}$.",
-        "Wähle aus $I_{k+1}$ ein Glied $a_{n_{k+1}}$ mit $n_{k+1} > n_k$. Das geht, weil dort unendlich viele liegen.",
-        "Die $I_k$ sind geschachtelt mit Länge $\\tfrac{B - A}{2^k} \\to 0$, also gibt es genau einen Punkt $h$ in allen.",
-        "Wegen $|a_{n_k} - h| \\le \\tfrac{B - A}{2^k}$ konvergiert die Teilfolge gegen $h$."
+      "id": "neu3",
+      "type": "gen",
+      "gen": "ana-teilfolgen",
+      "level": 3,
+      "label": "Zählen",
+      "teil": "typen"
+    },
+    {
+      "id": "ana1-t-teilfolgen",
+      "type": "gang",
+      "teil": "typen",
+      "label": "Divergenz über Teilfolgen",
+      "titel": "Zwei Teilfolgen, zwei Grenzwerte",
+      "md": "Zeige, dass die Folge $x_n = (-1)^n\\bigl(1 + \\tfrac1n\\bigr)$ in $\\R$ nicht konvergiert.",
+      "haben": [
+        "$x_n = (-1)^n\\bigl(1 + \\tfrac1n\\bigr)$ für $n \\in \\N$"
       ],
-      "explain": "Wichtig ist »unendlich viele« in Schritt 2: Nur so kann man in Schritt 3 immer einen noch späteren Index finden."
+      "wollen": {
+        "md": "$(x_n)$ konvergiert nicht",
+        "entpackt": "Es gibt kein $x \\in \\R$ mit $x_n \\to x$."
+      },
+      "szene": {
+        "widget": "sequence",
+        "params": {
+          "term": "(-1)^n*(1 + 1/n)",
+          "highlight": "parity",
+          "nMax": 30,
+          "n": 4,
+          "nSlider": false,
+          "yRange": [
+            -2.2,
+            1.8
+          ],
+          "readout": "$x_{{N|0}} = {a|4}$"
+        },
+        "caption": "$x_n = (-1)^n\\bigl(1 + \\tfrac1n\\bigr)$: gerade Glieder orange, ungerade weinrot."
+      },
+      "zuege": [
+        {
+          "frage": "Welche Strategie zeigt hier Divergenz?",
+          "wahl": [
+            {
+              "md": "Zwei Teilfolgen mit verschiedenen Grenzwerten finden",
+              "richtig": true
+            },
+            {
+              "md": "Beschränktheit zeigen, $|x_n| \\le 2$; daraus folgt alles",
+              "warum": "Beschränktheit ist für Konvergenz nur notwendig (Satz 9.6), nicht hinreichend: $(-1)^n$ ist beschränkt und divergiert."
+            },
+            {
+              "md": "Eine einzige konvergente Teilfolge finden",
+              "warum": "Eine konvergente Teilfolge sagt über die ganze Folge nichts: Auch jede konvergente Folge hat welche."
+            }
+          ],
+          "zeile": "Wir suchen zwei Teilfolgen von $(x_n)$ mit verschiedenen Grenzwerten.",
+          "grund": "Konvergiert eine Folge, so erben alle Teilfolgen ihren einen Grenzwert; zwei verschiedene Ziele sind dann ausgeschlossen.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Welche Indizes wählst du?",
+          "wahl": [
+            {
+              "md": "$n_k = 2k$ und $n_k = 2k + 1$",
+              "richtig": true
+            },
+            {
+              "md": "$n_k = 2k$ und die Indizes $2, 1, 4, 3, 6, 5, \\dots$",
+              "warum": "Die zweite Indexfolge wächst nicht streng, sie springt zurück. Sie liefert also keine Teilfolge."
+            },
+            {
+              "md": "$n_k = 2k$ und $n_k = 4k$",
+              "warum": "Beide Indexfolgen sind gerade. Beide Teilfolgen streben gegen $1$, ein Widerspruch entsteht so nicht."
+            }
+          ],
+          "zeile": "Die Indexfolgen $n_k = 2k$ und $n_k = 2k + 1$ wachsen streng; $(x_{2k})_k$ und $(x_{2k+1})_k$ sind Teilfolgen.",
+          "grund": "Definition 9.26: streng wachsende Indizes.",
+          "szene": {
+            "to": {
+              "N": 30
+            },
+            "dur": 1400,
+            "caption": "Die orangen Punkte (gerade Indizes) sammeln sich oben, die weinroten (ungerade) unten."
+          },
+          "stuetzt": [
+            "def-teilfolge"
+          ]
+        },
+        {
+          "frage": "Wogegen streben die beiden Teilfolgen?",
+          "wahl": [
+            {
+              "md": "$x_{2k} = 1 + \\tfrac{1}{2k} \\to 1$ und $x_{2k+1} = -1 - \\tfrac{1}{2k+1} \\to -1$",
+              "richtig": true
+            },
+            {
+              "md": "$x_{2k} = 1 + \\tfrac{1}{2k} \\to 1$ und $x_{2k+1} = 1 + \\tfrac{1}{2k+1} \\to 1$",
+              "warum": "Bei ungeradem Exponenten ist $(-1)^{2k+1} = -1$, also $x_{2k+1} = -\\bigl(1 + \\tfrac{1}{2k+1}\\bigr)$."
+            },
+            {
+              "md": "$x_{2k} = 1 + \\tfrac{1}{2k} \\to 2$ und $x_{2k+1} = -1 - \\tfrac{1}{2k+1} \\to -2$",
+              "warum": "$\\tfrac1{2k} \\to 0$, nicht $\\to 1$. Die Werte $\\pm 2$ gehören nur zum Anfang, etwa $x_1 = -2$."
+            }
+          ],
+          "zeile": "$x_{2k} = 1 + \\tfrac{1}{2k} \\to 1$ und $x_{2k+1} = -1 - \\tfrac{1}{2k+1} \\to -1$ für $k \\to \\infty$.",
+          "grund": "$\\tfrac{1}{2k} \\to 0$ und $\\tfrac{1}{2k+1} \\to 0$, dazu die Summenregel.",
+          "stuetzt": [
+            "s-summe"
+          ]
+        },
+        {
+          "frage": "Wie führst du die Annahme $x_n \\to x$ zum Widerspruch?",
+          "wahl": [
+            {
+              "md": "Jede Teilfolge strebt dann gegen $x$, also $x = 1$ und $x = -1$",
+              "richtig": true
+            },
+            {
+              "md": "Dann strebt $x_{2k}$ gegen $x$, also $x = 1$, und damit $x_n \\to 1$",
+              "warum": "So wird nur eine Teilfolge benutzt, und der Widerspruch fehlt. Die ungeraden Glieder streben gegen $-1$, also nicht gegen $1$."
+            },
+            {
+              "md": "Dann ist $x = 0$, der Mittelwert der beiden Grenzwerte",
+              "warum": "Nichts zwingt den Grenzwert in die Mitte. Gesucht ist ein Widerspruch, keine Vermutung über $x$."
+            }
+          ],
+          "zeile": "Angenommen, $x_n \\to x$. Nach Satz 9.32 strebt dann jede Teilfolge gegen $x$, also $x_{2k} \\to x$ und $x_{2k+1} \\to x$. Wegen der Eindeutigkeit der Grenzwerte ist $x = 1$ und $x = -1$, ein Widerspruch. Also divergiert $(x_n)$.",
+          "grund": "Teilfolgen erben den Grenzwert (Satz 9.32, Blatt 7.4: (i) $\\Rightarrow$ (ii)); Grenzwerte sind eindeutig.",
+          "stuetzt": [
+            "s-teilfolge-grenzwert",
+            "s-eindeutig"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Zwei Teilfolgen mit streng wachsenden Indizes sind angegeben, etwa $2k$ und $2k + 1$.",
+          "Ihre Grenzwerte $1$ und $-1$ sind berechnet.",
+          "Der Widerspruch benutzt, dass jede Teilfolge einer konvergenten Folge deren Grenzwert erbt, und die Eindeutigkeit des Grenzwerts."
+        ]
+      }
     },
     {
       "id": "fakten",
@@ -412,9 +609,9 @@
       "md": "Welche Aussagen gelten für Folgen in $\\R$?",
       "options": [
         {
-          "md": "Jede konvergente Folge ist eine Cauchy-Folge.",
+          "md": "Eine konvergente Folge hat genau einen Häufungspunkt, ihren Grenzwert.",
           "correct": true,
-          "why": "$|a_n - a_m| \\le |a_n - a| + |a - a_m| < \\tfrac\\varepsilon2 + \\tfrac\\varepsilon2$."
+          "why": "Jede Teilfolge erbt den Grenzwert (Satz 9.32), keine kann also gegen etwas anderes streben (Korollar 9.33)."
         },
         {
           "md": "Jede Teilfolge einer konvergenten Folge konvergiert gegen denselben Grenzwert.",
@@ -431,86 +628,987 @@
           "why": "Zum Beispiel $a_n = n$ für gerade $n$ und $a_n = 0$ für ungerade $n$."
         }
       ],
-      "explain": "Bolzano-Weierstraß braucht Beschränktheit als Voraussetzung, aber auch unbeschränkte Folgen können Häufungspunkte haben."
+      "explain": "Teilfolgen einer konvergenten Folge erben ihren Grenzwert. Umgekehrt sagt eine einzelne konvergente Teilfolge nichts über die ganze Folge, und auch unbeschränkte Folgen können Häufungspunkte haben.",
+      "teil": "typen",
+      "label": "Aussage prüfen"
     },
     {
       "type": "truefalse",
       "md": "Hat $(a_n)$ genau einen Häufungspunkt, so konvergiert sie.",
       "answer": false,
-      "explain": "$a_n = n$ für ungerade, $0$ für gerade $n$: Häufungspunkt nur $0$, aber unbeschränkt. Für beschränkte Folgen stimmt es.",
+      "explain": "$a_n = n$ für ungerade, $0$ für gerade $n$: Der einzige Häufungspunkt ist $0$, aber die Folge ist unbeschränkt und divergiert (Bemerkung 9.34). Für beschränkte Folgen stimmt die Aussage; das zeigt die nächste Lektion.",
       "label": "Klausur",
-      "id": "v1"
-    },
-    {
-      "type": "truefalse",
-      "md": "In $\\mathbb{Q}$ konvergiert jede Cauchy-Folge.",
-      "answer": false,
-      "explain": "Die Dezimalnäherungen von $\\sqrt2$ sind eine Cauchy-Folge ohne Grenzwert in $\\mathbb{Q}$.",
-      "label": "Verständnis",
-      "id": "v2"
+      "id": "v1",
+      "teil": "typen"
     },
     {
       "type": "truefalse",
       "md": "Jede reelle Folge hat eine monotone Teilfolge.",
       "answer": true,
-      "explain": "Spitzen-Argument: unendlich viele Spitzen geben eine fallende, endlich viele eine wachsende Teilfolge. Mit Beschränktheit folgt Bolzano-Weierstraß.",
+      "explain": "Spitzen-Argument: Ein Index $n$ heißt Spitze, wenn $a_n \\ge a_m$ für alle $m > n$. Unendlich viele Spitzen bilden eine fallende Teilfolge; gibt es nur endlich viele, so findet man hinter der letzten zu jedem Index einen späteren mit größerem Glied, also eine wachsende Teilfolge. Ausblick: Zusammen mit dem Monotoniekriterium gibt das einen zweiten Weg zum Satz von Bolzano-Weierstraß.",
       "label": "Klausur",
-      "id": "v3"
+      "id": "v3",
+      "teil": "typen"
     },
     {
       "type": "truefalse",
       "md": "Es gibt eine Folge, deren Häufungspunkte genau die rationalen Zahlen sind.",
       "answer": false,
-      "explain": "Die Menge der Häufungspunkte ist immer abgeschlossen, $\\mathbb{Q}$ nicht. Eine Aufzählung von $\\mathbb{Q}$ hat alle reellen Zahlen als Häufungspunkte.",
-      "label": "Extrem",
-      "id": "v4"
+      "explain": "Die Menge der Häufungspunkte einer Folge ist immer abgeschlossen, $\\mathbb{Q}$ aber nicht. Eine Aufzählung von $\\mathbb{Q}$ hat sogar jede reelle Zahl als Häufungspunkt. Dass die Häufungspunktmenge abgeschlossen ist, steht nicht im Skript.",
+      "label": "Über das Skript hinaus",
+      "id": "v4",
+      "teil": "typen"
     },
     {
       "id": "neu1",
       "type": "gen",
       "gen": "ana-teilfolgen",
       "level": 1,
-      "label": "Häufungspunkte"
+      "label": "Häufungspunkte",
+      "teil": "typen"
     },
     {
       "id": "neu2",
       "type": "gen",
       "gen": "ana-teilfolgen",
       "level": 2,
-      "label": "Häufungspunkte"
-    },
-    {
-      "id": "neu3",
-      "type": "gen",
-      "gen": "ana-teilfolgen",
-      "level": 3,
-      "label": "Zählen"
+      "label": "Häufungspunkte",
+      "teil": "typen"
     },
     {
       "id": "neu4",
       "type": "gen",
       "gen": "ana-teilfolgen",
-      "level": 4
+      "level": 4,
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-teilfolgen",
       "level": 4,
-      "id": "x41"
+      "id": "x41",
+      "teil": "typen"
+    },
+    {
+      "id": "ana1-b06-3c",
+      "type": "gang",
+      "teil": "blatt",
+      "knoten": "b6-3c",
+      "label": "Blatt 6 · Aufgabe 3 (iii)",
+      "titel": "Häufungspunkte einer springenden Potenz",
+      "md": "Bestimme alle Häufungspunkte der reellen Folge $a_n = \\bigl(\\tfrac32 + (-1)^n\\bigr)^n$, $n \\in \\N$.",
+      "haben": [
+        "$a_n = \\bigl(\\tfrac32 + (-1)^n\\bigr)^n$ für $n \\in \\N$"
+      ],
+      "wollen": {
+        "md": "Die Menge $H \\subset \\R$ aller Häufungspunkte von $(a_n)$"
+      },
+      "zuege": [
+        {
+          "frage": "Wie zerlegst du die Folge?",
+          "wahl": [
+            {
+              "md": "Nach der Parität: $a_{2k} = (\\tfrac52)^{2k}$ und $a_{2k+1} = (\\tfrac12)^{2k+1}$",
+              "richtig": true
+            },
+            {
+              "md": "Die Basis schwankt um $\\tfrac32$, also wie $(\\tfrac32)^n$ behandeln",
+              "warum": "Die Basis ist abwechselnd $\\tfrac52$ und $\\tfrac12$, nie $\\tfrac32$. Mit $(\\tfrac32)^n \\to \\infty$ übersähe man, dass die ungeraden Glieder gegen $0$ gehen."
+            },
+            {
+              "md": "Den binomischen Lehrsatz auf $\\bigl(\\tfrac32 + (-1)^n\\bigr)^n$ anwenden",
+              "warum": "Das gibt eine lange Summe mit wechselnden Vorzeichen. Dabei ist $(-1)^n$ einfach $\\pm 1$, und die Basis lässt sich je nach Parität sofort ausrechnen."
+            }
+          ],
+          "zeile": "Für gerade $n$ ist $a_n = (\\tfrac52)^n$, für ungerade $n$ ist $a_n = (\\tfrac12)^n$.",
+          "grund": "$\\tfrac32 + 1 = \\tfrac52$ und $\\tfrac32 - 1 = \\tfrac12$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Welcher Häufungspunkt ist sofort zu sehen?",
+          "wahl": [
+            {
+              "md": "$0$: Die ungeraden Glieder $(\\tfrac12)^{2k+1}$ streben gegen $0$",
+              "richtig": true
+            },
+            {
+              "md": "$\\infty$: Die geraden Glieder $(\\tfrac52)^{2k}$ wachsen über jede Schranke",
+              "warum": "Häufungspunkte sind Punkte von $M = \\R$, und $\\infty$ ist keiner. Die geraden Glieder divergieren bestimmt und liefern keinen Häufungspunkt."
+            },
+            {
+              "md": "$\\tfrac12$ und $\\tfrac52$, die beiden Werte der Basis",
+              "warum": "Die Glieder sind Potenzen dieser Basen, nicht die Basen selbst; $(\\tfrac12)^n$ strebt gegen $0$, nicht gegen $\\tfrac12$."
+            }
+          ],
+          "zeile": "Die Teilfolge $(a_{2k+1})_k = \\bigl((\\tfrac12)^{2k+1}\\bigr)_k$ konvergiert gegen $0$. Also ist $0 \\in H$.",
+          "grund": "Beispiel 9.5: $q^n \\to 0$ für $|q| < 1$; die Indizes $2k + 1$ wachsen streng.",
+          "stuetzt": [
+            "s-geometrische-folge",
+            "def-haeufungspunkt"
+          ]
+        },
+        {
+          "frage": "Ist $H = \\set{0}$ damit gezeigt?",
+          "wahl": [
+            {
+              "md": "Nein: Jede konvergente Teilfolge muss noch gegen $0$ streben",
+              "richtig": true
+            },
+            {
+              "md": "Ja: Die geraden Glieder konvergieren nicht, mehr gibt es nicht",
+              "warum": "Eine Teilfolge darf gerade und ungerade Indizes mischen. Dass jede konvergente Teilfolge gegen $0$ strebt, ist die zweite Inklusion und muss bewiesen werden."
+            },
+            {
+              "md": "Nein: Es gibt gar keinen, weil die Folge unbeschränkt ist",
+              "warum": "Auch unbeschränkte Folgen können Häufungspunkte haben; $0$ ist einer, wie gerade gezeigt."
+            }
+          ],
+          "zeile": "Es bleibt $H \\subset \\set{0}$. Sei dazu $(a_{n_k})_k$ eine Teilfolge mit $a_{n_k} \\to h \\in \\R$.",
+          "grund": "Zwei Inklusionen: $\\set{0} \\subset H$ ist gezeigt, jetzt folgt $H \\subset \\set{0}$.",
+          "stuetzt": [
+            "def-haeufungspunkt"
+          ]
+        },
+        {
+          "frage": "Welche Eigenschaft der konvergenten Teilfolge $(a_{n_k})$ nutzt du als Erstes?",
+          "wahl": [
+            {
+              "md": "Sie ist beschränkt: $a_{n_k} \\le C$ für alle $k$",
+              "richtig": true
+            },
+            {
+              "md": "Ihr Grenzwert ist $0$, der einzige bisher gefundene Häufungspunkt",
+              "warum": "Dass $0$ ein Häufungspunkt ist, sagt über eine andere Teilfolge nichts. Genau $h = 0$ ist ja zu zeigen."
+            },
+            {
+              "md": "Sie ist monoton, also gilt $a_{n_k} \\le h$",
+              "warum": "Konvergente Folgen müssen nicht monoton sein, etwa $\\tfrac{(-1)^k}{k}$."
+            }
+          ],
+          "zeile": "Als konvergente Folge ist $(a_{n_k})_k$ beschränkt: Es gibt $C > 0$ mit $a_{n_k} \\le C$ für alle $k$.",
+          "grund": "Satz 9.6: Konvergente Folgen sind beschränkt.",
+          "stuetzt": [
+            "s-beschraenkt"
+          ]
+        },
+        {
+          "frage": "Warum ist $n_k$ für große $k$ ungerade?",
+          "wahl": [
+            {
+              "md": "Gerades $n_k$ gibt $a_{n_k} \\ge (\\tfrac52)^k$, und das übersteigt $C$",
+              "richtig": true
+            },
+            {
+              "md": "Gerades $n_k$ gibt $a_{n_k} \\ge \\tfrac52$, im Widerspruch zu $a_{n_k} \\to h$",
+              "warum": "Ein Wert über $\\tfrac52$ widerspricht der Konvergenz nicht; $h$ könnte über $\\tfrac52$ liegen. Erst das Wachsen über jede Schranke gibt den Widerspruch."
+            },
+            {
+              "md": "Gerade Indizes sind ausgeschlossen, auch für kleine $k$",
+              "warum": "Endlich viele gerade Indizes sind erlaubt, etwa $n_1 = 2$ vor lauter ungeraden. Ausgeschlossen werden sie erst ab einem $K$."
+            }
+          ],
+          "zeile": "Wähle $K$ mit $(\\tfrac52)^K > C$. Wäre für ein $k \\ge K$ der Index $n_k$ gerade, so wäre $a_{n_k} = (\\tfrac52)^{n_k} \\ge (\\tfrac52)^k \\ge (\\tfrac52)^K > C$, ein Widerspruch. Also ist $n_k$ ungerade für alle $k \\ge K$.",
+          "grund": "$n_k \\ge k$, und Potenzen mit Basis $\\tfrac52 > 1$ wachsen mit dem Exponenten über jede Schranke (Beispiel 9.5).",
+          "stuetzt": [
+            "s-teilindex",
+            "s-geometrische-folge"
+          ]
+        },
+        {
+          "frage": "Wie folgt jetzt $h = 0$?",
+          "wahl": [
+            {
+              "md": "Für $k \\ge K$: $0 < a_{n_k} = (\\tfrac12)^{n_k} \\le (\\tfrac12)^k \\to 0$",
+              "richtig": true
+            },
+            {
+              "md": "Alle Glieder sind positiv, also $h \\ge 0$ und damit $h = 0$",
+              "warum": "Positivität gibt nur $h \\ge 0$. Dass $h$ nicht größer als $0$ ist, folgt daraus nicht."
+            },
+            {
+              "md": "Für alle $k$: $a_{n_k} \\le (\\tfrac12)^k$, also $h = 0$",
+              "warum": "Für $k < K$ kann $n_k$ gerade sein, etwa $a_{n_1} = a_2 = \\tfrac{25}{4}$. Die Abschätzung gilt erst ab $K$."
+            }
+          ],
+          "zeile": "Für $k \\ge K$ ist $0 < a_{n_k} = (\\tfrac12)^{n_k} \\le (\\tfrac12)^k$, und $(\\tfrac12)^k \\to 0$. Mit dem Einschließungskriterium (ab $K$) gilt $a_{n_k} \\to 0$, wegen der Eindeutigkeit also $h = 0$. Damit ist $H = \\set{0}$.",
+          "grund": "$n_k \\ge k$ und $0 < \\tfrac12 < 1$; endlich viele Anfangsglieder ändern den Grenzwert nicht (Bemerkung 9.51).",
+          "stuetzt": [
+            "s-einschliessung",
+            "s-teilindex",
+            "s-eindeutig"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Folge ist nach der Parität zerlegt: $(\\tfrac52)^n$ für gerade, $(\\tfrac12)^n$ für ungerade $n$.",
+          "$0 \\in H$ ist über die Teilfolge der ungeraden Glieder gezeigt.",
+          "Für eine beliebige konvergente Teilfolge: beschränkt, also mit $n_k \\ge k$ ab einem $K$ nur ungerade Indizes.",
+          "$h = 0$ folgt aus $(\\tfrac12)^{n_k} \\le (\\tfrac12)^k$ und der Eindeutigkeit; $\\infty$ zählt nicht als Häufungspunkt."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-b07-4",
+      "teil": "blatt",
+      "knoten": "b7-4",
+      "label": "Blatt 7 · Aufgabe 4",
+      "titel": "Fünf äquivalente Aussagen: der Plan",
+      "md": "Für eine Folge $(z_n)$ in $(M,d)$ sind äquivalent: (i) $(z_n)$ konvergiert. (ii) Jede Teilfolge konvergiert. (iii) $(z_{2n})$, $(z_{2n+1})$ und $(z_{3n})$ konvergieren. (iv) $\\lim z_{2n} = \\lim z_{2n+1}$, und beide Grenzwerte existieren. (v) Es gibt $z \\in M$, so dass jede Teilfolge eine Teilfolge mit Grenzwert $z$ hat.",
+      "haben": [
+        "Fünf Aussagen (i) bis (v)"
+      ],
+      "wollen": {
+        "md": "Alle fünf sind äquivalent"
+      },
+      "szene": {
+        "widget": "index-raster",
+        "params": {
+          "bis": 12,
+          "reihen": [
+            {
+              "titel": "gerade",
+              "art": "gerade"
+            },
+            {
+              "titel": "ungerade",
+              "art": "ungerade"
+            },
+            {
+              "titel": "durch 3",
+              "art": "drei"
+            }
+          ]
+        },
+        "caption": "Gerade, ungerade und durch 3 teilbare Indizes in drei Reihen. $(z_{2n+1})$ beginnt bei $z_3$."
+      },
+      "zuege": [
+        {
+          "frage": "Welcher Plan zeigt die Äquivalenz und hält jeden Einzelschritt kurz?",
+          "wahl": [
+            {
+              "md": "Ring (i) $\\Rightarrow$ (ii) $\\Rightarrow$ (iii) $\\Rightarrow$ (iv) $\\Rightarrow$ (i), dazu (i) $\\Leftrightarrow$ (v)",
+              "richtig": true
+            },
+            {
+              "md": "Ring (i) $\\Rightarrow$ (ii) $\\Rightarrow$ (iii) $\\Rightarrow$ (iv) $\\Rightarrow$ (i), dazu nur (v) $\\Rightarrow$ (i)",
+              "warum": "Dann folgt (v) aus keiner anderen Aussage. Es fehlt (i) $\\Rightarrow$ (v)."
+            },
+            {
+              "md": "Kette (i) $\\Rightarrow$ (ii) $\\Rightarrow$ (iii) $\\Rightarrow$ (iv) $\\Rightarrow$ (v)",
+              "warum": "Eine Kette ohne Rückweg zeigt die Implikationen nur in eine Richtung. Für Äquivalenz muss sich der Kreis schließen."
+            }
+          ],
+          "zeile": "Plan: (i) $\\Rightarrow$ (ii) $\\Rightarrow$ (iii) $\\Rightarrow$ (iv) $\\Rightarrow$ (i) und (i) $\\Rightarrow$ (v) $\\Rightarrow$ (i).",
+          "grund": "Ein Ringschluss macht die Aussagen im Ring äquivalent. (v) hängt über (i) $\\Rightarrow$ (v) und (v) $\\Rightarrow$ (i) an (i); ein Ring durch alle fünf spart eine Implikation, bräuchte aber (iv) $\\Rightarrow$ (v) direkt.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Welche Implikation braucht ein indirektes Argument?",
+          "wahl": [
+            {
+              "md": "(v) $\\Rightarrow$ (i)",
+              "richtig": true
+            },
+            {
+              "md": "(iii) $\\Rightarrow$ (iv)",
+              "warum": "Direkt: Teilfolgen, die zu zwei der drei Folgen gehören, verbinden die Grenzwerte."
+            },
+            {
+              "md": "(iv) $\\Rightarrow$ (i)",
+              "warum": "Direkt: Aus $N_1$ und $N_2$ baut man ein $N$ für die ganze Folge."
+            }
+          ],
+          "zeile": "(v) $\\Rightarrow$ (i) indirekt; die übrigen Schritte gehen direkt.",
+          "grund": "Aus (v) bekommt man kein $N$ für die ganze Folge. Die Annahme $z_n \\not\\to z$ dagegen liefert eine Teilfolge, die sich von $z$ fernhält.",
+          "stuetzt": []
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Der Plan ist vor den Einzelbeweisen genannt.",
+          "Der Plan schließt sich: Von jeder der fünf Aussagen führt eine Kette von Implikationen zu jeder anderen.",
+          "Alle sechs Implikationen sind einzeln bewiesen, auch (i) $\\Rightarrow$ (v) und (v) $\\Rightarrow$ (i).",
+          "Für (v) $\\Rightarrow$ (i) ist der indirekte Weg geplant: aus $z_n \\not\\to z$ eine Teilfolge bauen, die sich von $z$ fernhält."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-b07-4a",
+      "teil": "blatt",
+      "knoten": "b7-4",
+      "label": "Blatt 7 · Aufgabe 4 · (i) ⇒ (ii)",
+      "titel": "Teilfolgen erben den Grenzwert",
+      "haben": [
+        "$z_n \\to z$",
+        "$(n_k)$ streng wachsend"
+      ],
+      "wollen": {
+        "md": "$z_{n_k} \\to z$",
+        "entpackt": "$\\forall \\varepsilon > 0\\ \\exists K\\ \\forall k \\ge K:\\ d(z_{n_k}, z) < \\varepsilon$"
+      },
+      "szene": {
+        "widget": "index-raster",
+        "params": {
+          "bis": 12,
+          "reihen": [
+            {
+              "titel": "alle n",
+              "art": "alle"
+            },
+            {
+              "titel": "Teilfolge nₖ",
+              "art": "liste",
+              "liste": [
+                2,
+                3,
+                5,
+                8,
+                9,
+                12
+              ]
+            }
+          ]
+        },
+        "caption": "Oben alle Indizes, unten die Indizes $n_1 < n_2 < \\dots$ einer Teilfolge."
+      },
+      "zuege": [
+        {
+          "frage": "Womit beginnt der Beweis?",
+          "wahl": [
+            {
+              "md": "Sei $\\varepsilon > 0$",
+              "richtig": true
+            },
+            {
+              "md": "Sei $k \\ge K$",
+              "warum": "$K$ hängt von $\\varepsilon$ ab und steht noch nicht fest."
+            },
+            {
+              "md": "Setze $n_k := k$",
+              "warum": "Die Teilfolge ist gegeben; du darfst sie nicht wählen."
+            }
+          ],
+          "zeile": "Sei $\\varepsilon > 0$.",
+          "grund": "Das Ziel beginnt mit »für alle $\\varepsilon$«.",
+          "stuetzt": [
+            "def-konvergenz"
+          ]
+        },
+        {
+          "frage": "Was liefert $z_n \\to z$?",
+          "wahl": [
+            {
+              "md": "Ein $N$ mit $d(z_n, z) < \\varepsilon$ für alle $n \\ge N$",
+              "richtig": true
+            },
+            {
+              "md": "Ein $N$ mit $d(z_{n_k}, z) < \\varepsilon$ für alle $k \\ge N$",
+              "warum": "Das ist schon die Behauptung. Die Voraussetzung spricht über die ganze Folge."
+            },
+            {
+              "md": "$d(z_n, z) = 0$ für große $n$",
+              "warum": "Konvergenz liefert »kleiner als $\\varepsilon$«, nicht $0$."
+            }
+          ],
+          "zeile": "Es gibt $N$ mit $d(z_n, z) < \\varepsilon$ für alle $n \\ge N$.",
+          "grund": "Definition der Konvergenz der ganzen Folge.",
+          "szene": {
+            "set": {
+              "ab0": 5
+            },
+            "caption": "Ab $N = 5$ liegen alle Glieder nahe bei $z$."
+          },
+          "stuetzt": [
+            "def-konvergenz"
+          ]
+        },
+        {
+          "frage": "Warum gilt das auch für $z_{n_k}$ ab $K := N$?",
+          "wahl": [
+            {
+              "md": "Für $k \\ge N$ ist $n_k \\ge k \\ge N$",
+              "richtig": true
+            },
+            {
+              "md": "Weil $n_k = k$",
+              "warum": "Das gilt nur für die Folge selbst, nicht etwa für $n_k = 2k$. Sicher ist für jede Teilfolge nur die Ungleichung $n_k \\ge k$."
+            },
+            {
+              "md": "Weil $(n_k)$ beschränkt ist",
+              "warum": "Eine streng wachsende Folge natürlicher Zahlen ist nie beschränkt."
+            }
+          ],
+          "zeile": "Setze $K := N$. Für $k \\ge K$ gilt $n_k \\ge k \\ge N$, also $d(z_{n_k}, z) < \\varepsilon$. Da $\\varepsilon > 0$ beliebig war, folgt $z_{n_k} \\to z$.",
+          "grund": "$n_k \\ge k$ folgt per Induktion aus $n_{k+1} > n_k$.",
+          "szene": {
+            "set": {
+              "ab1": 5
+            },
+            "caption": "Die Teilfolge springt nur vorwärts: Ab der fünften Stelle ist jeder Index mindestens $5$."
+          },
+          "stuetzt": [
+            "def-teilfolge",
+            "s-teilindex"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Geführt für eine beliebige Teilfolge $(z_{n_k})$ und ein beliebiges $\\varepsilon > 0$, nicht für ein Beispiel wie $n_k = 2k$.",
+          "$n_k \\ge k$ ist begründet, etwa per Induktion aus $n_{k+1} > n_k$.",
+          "$K := N$ mit dem $N$ aus $z_n \\to z$, und für $k \\ge K$ steht $d(z_{n_k}, z) < \\varepsilon$ wegen $n_k \\ge k \\ge N$ da."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-b07-4b",
+      "teil": "blatt",
+      "knoten": "b7-4",
+      "label": "Blatt 7 · Aufgabe 4 · (ii) ⇒ (iii)",
+      "titel": "Drei besondere Teilfolgen",
+      "haben": [
+        "Jede Teilfolge konvergiert"
+      ],
+      "wollen": {
+        "md": "$(z_{2n})$, $(z_{2n+1})$, $(z_{3n})$ konvergieren"
+      },
+      "szene": {
+        "widget": "index-raster",
+        "params": {
+          "bis": 12,
+          "reihen": [
+            {
+              "titel": "gerade",
+              "art": "gerade"
+            },
+            {
+              "titel": "ungerade",
+              "art": "ungerade"
+            },
+            {
+              "titel": "durch 3",
+              "art": "drei"
+            }
+          ]
+        },
+        "caption": "Gerade, ungerade und durch 3 teilbare Indizes in drei Reihen. $(z_{2n+1})$ beginnt bei $z_3$."
+      },
+      "zuege": [
+        {
+          "frage": "Was ist hier zu prüfen?",
+          "wahl": [
+            {
+              "md": "Dass $2n$, $2n+1$ und $3n$ streng wachsend sind",
+              "richtig": true
+            },
+            {
+              "md": "Dass die drei Grenzwerte gleich sind",
+              "warum": "Das verlangt (iii) nicht. Dass die Grenzwerte übereinstimmen, zeigt erst der Schritt (iii) $\\Rightarrow$ (iv)."
+            },
+            {
+              "md": "Nichts; (iii) folgt aus (ii) ohne Begründung",
+              "warum": "Ein Satz Begründung gehört dazu: Warum sind es Teilfolgen?"
+            }
+          ],
+          "zeile": "$n_k = 2k$, $n_k = 2k+1$ und $n_k = 3k$ sind streng wachsend. Also sind die drei Folgen Teilfolgen und konvergieren nach (ii).",
+          "grund": "Definition der Teilfolge: streng wachsende Indexfolge.",
+          "stuetzt": [
+            "def-teilfolge"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die drei Indexfolgen sind genannt: $n_k = 2k$, $n_k = 2k + 1$ und $n_k = 3k$.",
+          "Für jede ist $n_{k+1} > n_k$ geprüft, etwa $2(k+1) + 1 > 2k + 1$.",
+          "Der Schluss beruft sich auf (ii): Als Teilfolgen konvergieren alle drei."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-b07-4c",
+      "teil": "blatt",
+      "knoten": "b7-4",
+      "label": "Blatt 7 · Aufgabe 4 · (iii) ⇒ (iv)",
+      "titel": "Gemeinsame Indizes",
+      "haben": [
+        "$z_{2n} \\to a$",
+        "$z_{2n+1} \\to b$",
+        "$z_{3n} \\to c$"
+      ],
+      "wollen": {
+        "md": "$a = b$"
+      },
+      "szene": {
+        "widget": "index-raster",
+        "params": {
+          "bis": 12,
+          "reihen": [
+            {
+              "titel": "gerade",
+              "art": "gerade"
+            },
+            {
+              "titel": "ungerade",
+              "art": "ungerade"
+            },
+            {
+              "titel": "durch 3",
+              "art": "drei"
+            }
+          ]
+        },
+        "caption": "Gerade, ungerade und durch 3 teilbare Indizes in drei Reihen. $(z_{2n+1})$ beginnt bei $z_3$."
+      },
+      "zuege": [
+        {
+          "frage": "Wie verbindest du $a$ und $b$?",
+          "wahl": [
+            {
+              "md": "Über $(z_{3n})$: Sie teilt unendlich viele Indizes mit beiden",
+              "richtig": true
+            },
+            {
+              "md": "Über $(z_n)$: Alle drei Folgen sind Teilfolgen von ihr",
+              "warum": "Dass $(z_n)$ konvergiert, ist noch nicht bekannt. Das ist das Ziel des Rings."
+            },
+            {
+              "md": "Direkt: $z_{2n}$ und $z_{2n+1}$ sind Nachbarn, also $a = b$",
+              "warum": "Das Argument benutzt $(z_{3n})$ nicht und gälte ebenso für $z_n = (-1)^n$: Dort ist $a = 1$ und $b = -1$. Nachbarglieder können weit auseinanderliegen."
+            }
+          ],
+          "zeile": "Idee: $(z_{3n})$ als Brücke zwischen $(z_{2n})$ und $(z_{2n+1})$.",
+          "grund": "Unter den Vielfachen von 3 sind unendlich viele gerade und unendlich viele ungerade.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Welche Indizes liegen in den Reihen »gerade« und »durch 3« zugleich?",
+          "zeile": "$(z_{6n})$ ist Teilfolge von $(z_{2n})$ und von $(z_{3n})$. Also $a = \\lim z_{6n} = c$.",
+          "grund": "$6n = 2 \\cdot 3n = 3 \\cdot 2n$. Teilfolgen erben den Grenzwert, und der Grenzwert ist eindeutig.",
+          "szene": {
+            "caption": "Die Indizes 6 und 12 liegen in »gerade« und in »durch 3«: Dort laufen $(z_{2n})$ und $(z_{3n})$ durch dieselben Glieder."
+          },
+          "stuetzt": [
+            "s-eindeutig",
+            "def-teilfolge"
+          ],
+          "tippen": {
+            "ziel": [
+              6,
+              12
+            ],
+            "reihen": [
+              0,
+              2
+            ]
+          }
+        },
+        {
+          "frage": "Und welche Teilfolge verbindet $b$ mit $c$?",
+          "wahl": [
+            {
+              "md": "$(z_{6n+3})$",
+              "richtig": true
+            },
+            {
+              "md": "$(z_{6n+1})$",
+              "warum": "$6n + 1$ ist ungerade, lässt aber bei Division durch $3$ den Rest $1$: $z_7$ und $z_{13}$ gehören nicht zu $(z_{3n})$."
+            },
+            {
+              "md": "$(z_{9n})$",
+              "warum": "$9n$ ist durch $3$ teilbar, für gerade $n$ aber selbst gerade: $z_{18}$ gehört nicht zu $(z_{2n+1})$."
+            }
+          ],
+          "zeile": "$(z_{6n+3})$ ist Teilfolge von $(z_{2n+1})$ und von $(z_{3n})$. Also $b = c$, und zusammen $a = c = b$.",
+          "grund": "$6n+3 = 2(3n+1)+1 = 3(2n+1)$. Wie in der Zeile davor: Teilfolgen erben den Grenzwert, und er ist eindeutig.",
+          "szene": {
+            "set": {
+              "mark": [
+                3,
+                9
+              ]
+            },
+            "caption": "Die Indizes 3 und 9 liegen in »ungerade« und in »durch 3«. $(z_{6n+3})$ beginnt bei $z_9$."
+          },
+          "stuetzt": [
+            "s-eindeutig",
+            "def-teilfolge"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Beide Brücken als Teilfolgen beider Folgen nachgewiesen: $6n = 2 \\cdot 3n = 3 \\cdot 2n$ und $6n+3 = 2(3n+1)+1 = 3(2n+1)$.",
+          "Teilfolgen erben den Grenzwert: $(z_{6n})$ konvergiert gegen $a$ und gegen $c$, $(z_{6n+3})$ gegen $b$ und gegen $c$.",
+          "Mit der Eindeutigkeit des Grenzwerts folgt $a = c$ und $b = c$, also $a = b$."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-b07-4d",
+      "teil": "blatt",
+      "knoten": "b7-4",
+      "label": "Blatt 7 · Aufgabe 4 · (iv) ⇒ (i)",
+      "titel": "Gerade und ungerade zusammensetzen",
+      "haben": [
+        "$z_{2n} \\to z$",
+        "$z_{2n+1} \\to z$"
+      ],
+      "wollen": {
+        "md": "$z_m \\to z$",
+        "entpackt": "$\\forall \\varepsilon > 0\\ \\exists N\\ \\forall m \\ge N:\\ d(z_m, z) < \\varepsilon$"
+      },
+      "szene": {
+        "widget": "index-raster",
+        "params": {
+          "bis": 12,
+          "reihen": [
+            {
+              "titel": "gerade",
+              "art": "gerade"
+            },
+            {
+              "titel": "ungerade",
+              "art": "ungerade"
+            }
+          ]
+        },
+        "caption": "Jeder Index ist gerade oder ungerade. $(z_{2n+1})$ beginnt bei $z_3$."
+      },
+      "zuege": [
+        {
+          "frage": "Womit beginnt der Beweis?",
+          "wahl": [
+            {
+              "md": "Sei $\\varepsilon > 0$",
+              "richtig": true
+            },
+            {
+              "md": "Sei $m \\ge N$",
+              "warum": "Ein $N$ gibt es noch nicht; es wird erst zu einem festen $\\varepsilon$ gewählt."
+            },
+            {
+              "md": "Setze $N := N_1$",
+              "warum": "$N_1$ gibt es erst, wenn $\\varepsilon$ feststeht."
+            }
+          ],
+          "zeile": "Sei $\\varepsilon > 0$.",
+          "grund": "Das Ziel beginnt mit »für alle $\\varepsilon$«.",
+          "stuetzt": [
+            "def-konvergenz"
+          ]
+        },
+        {
+          "frage": "Was liefern die beiden Voraussetzungen unmittelbar?",
+          "wahl": [
+            {
+              "md": "Zwei Schranken: $N_1$ für $(z_{2n})$ und $N_2$ für $(z_{2n+1})$",
+              "richtig": true
+            },
+            {
+              "md": "Eine Schranke $N$, die für beide Teilfolgen zugleich gilt",
+              "warum": "Jede Voraussetzung liefert ihr eigenes $N$, denn $(z_{2n})$ und $(z_{2n+1})$ dürfen verschieden schnell konvergieren. Eine gemeinsame Schranke muss man erst bilden."
+            },
+            {
+              "md": "Eine Schranke $N_1$ mit $d(z_m, z) < \\varepsilon$ für alle $m \\ge N_1$",
+              "warum": "Das wäre schon die Behauptung. Die Voraussetzungen sprechen nur über gerade und über ungerade Indizes, jede für sich."
+            }
+          ],
+          "zeile": "Wähle $N_1, N_2$ mit $d(z_{2n}, z) < \\varepsilon$ für $n \\ge N_1$ und $d(z_{2n+1}, z) < \\varepsilon$ für $n \\ge N_2$.",
+          "grund": "Konvergenz der beiden Teilfolgen, je mit der Toleranz $\\varepsilon$.",
+          "szene": {
+            "set": {
+              "ab0": 6,
+              "ab1": 5
+            },
+            "caption": "Grün hinterlegt sind die Indizes, für die die Schranken gelten, in jeder Reihe ab einer eigenen Stelle."
+          },
+          "stuetzt": [
+            "def-konvergenz"
+          ]
+        },
+        {
+          "frage": "Ab welchem Index $m$ gilt $d(z_m, z) < \\varepsilon$?",
+          "wahl": [
+            {
+              "md": "Ab $N := \\max(2N_1, 2N_2 + 1)$",
+              "richtig": true
+            },
+            {
+              "md": "Ab $N := \\max(2N_1, N_2)$",
+              "warum": "Bei den ungeraden fehlt die Übersetzung: Aus $n \\ge N_2$ wird $m = 2n + 1 \\ge 2N_2 + 1$. Mit $N_1 = 1$, $N_2 = 10$ wäre $m = 11 = 2 \\cdot 5 + 1$ erlaubt, aber $5 < N_2$."
+            },
+            {
+              "md": "Ab $N := \\max(N_1, 2N_2 + 1)$",
+              "warum": "Bei den geraden fehlt die Übersetzung: Aus $n \\ge N_1$ wird $m = 2n \\ge 2N_1$. Mit $N_1 = 10$, $N_2 = 1$ wäre $m = 10 = 2 \\cdot 5$ erlaubt, aber $5 < N_1$."
+            }
+          ],
+          "zeile": "Sei $m \\ge N := \\max(2N_1, 2N_2 + 1)$. Ist $m = 2n$, so ist $n \\ge N_1$; ist $m = 2n + 1$, so ist $n \\ge N_2$. In beiden Fällen gilt $d(z_m, z) < \\varepsilon$. Da $\\varepsilon > 0$ beliebig war, folgt $z_m \\to z$.",
+          "grund": "Jeder Index ist gerade oder ungerade; die Schranken übersetzt man von $n$ auf $m$.",
+          "szene": {
+            "set": {
+              "abAlle": 6
+            },
+            "caption": "Mit $N_1 = 3$ und $N_2 = 2$: gerade ab $2N_1 = 6$, ungerade ab $2N_2 + 1 = 5$. Ab $N = 6$ gelten beide Schranken."
+          },
+          "stuetzt": [
+            "def-teilfolge"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$\\varepsilon > 0$ steht fest, bevor $N_1$ und $N_2$ gewählt werden.",
+          "$N = \\max(2N_1, 2N_2 + 1)$: Die Schranken für $n$ sind in Schranken für den Index $m$ übersetzt.",
+          "Für $m \\ge N$ sind beide Fälle ausgeschrieben, $m = 2n$ mit $n \\ge N_1$ und $m = 2n + 1$ mit $n \\ge N_2$, jeweils mit $d(z_m, z) < \\varepsilon$."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-b07-4e",
+      "teil": "blatt",
+      "knoten": "b7-4",
+      "label": "Blatt 7 · Aufgabe 4 · (i) ⇒ (v)",
+      "titel": "Der Grenzwert als gemeinsames Ziel",
+      "haben": [
+        "$(z_n)$ konvergiert"
+      ],
+      "wollen": {
+        "md": "Es gibt $z \\in M$, so dass jede Teilfolge eine Teilfolge mit Grenzwert $z$ hat",
+        "entpackt": "$\\exists z \\in M$: Zu jeder Teilfolge $(z_{n_k})_k$ gibt es eine Teilfolge $(z_{n_{k_j}})_j$ mit $z_{n_{k_j}} \\to z$ für $j \\to \\infty$"
+      },
+      "zuege": [
+        {
+          "frage": "Welches $z$ wählst du?",
+          "wahl": [
+            {
+              "md": "Den Grenzwert der ganzen Folge, $z := \\lim z_n$",
+              "richtig": true
+            },
+            {
+              "md": "Zu jeder Teilfolge ihren eigenen Grenzwert",
+              "warum": "(v) verlangt ein $z$ für alle Teilfolgen zugleich: Erst steht $z$ fest, dann kommt die Teilfolge. Ein $z$ je Teilfolge vertauscht die Quantoren."
+            },
+            {
+              "md": "Einen beliebigen Punkt $z \\in M$; (v) gilt für jeden",
+              "warum": "(v) verlangt ein passendes $z$, und nicht jedes passt: Für $z_n = \\tfrac1n$ in $\\mathbb R$ und $z = 1$ hat keine Teilfolge den Grenzwert $1$."
+            }
+          ],
+          "zeile": "Setze $z := \\lim_{n \\to \\infty} z_n$.",
+          "grund": "Den Grenzwert gibt es nach Voraussetzung (i), und er ist eindeutig.",
+          "stuetzt": [
+            "s-eindeutig"
+          ]
+        },
+        {
+          "frage": "Sei $(z_{n_k})$ eine beliebige Teilfolge. Was folgt aus $z_n \\to z$ für sie?",
+          "wahl": [
+            {
+              "md": "Sie konvergiert gegen denselben Grenzwert $z$",
+              "richtig": true
+            },
+            {
+              "md": "Sie konvergiert, aber ihr Grenzwert hängt von $(n_k)$ ab",
+              "warum": "Bei einer konvergenten Folge nicht: Teilfolgen erben den Grenzwert, wie in (i) $\\Rightarrow$ (ii) gezeigt. Teilfolgen mit verschiedenen Grenzwerten gibt es nur bei divergenten Folgen wie $(-1)^n$."
+            },
+            {
+              "md": "Nichts; erst eine Teilfolge von ihr konvergiert",
+              "warum": "Sie konvergiert schon selbst: Ist $d(z_n, z) < \\varepsilon$ für $n \\ge N$, so ist $d(z_{n_k}, z) < \\varepsilon$ für $k \\ge N$, denn $n_k \\ge k$."
+            }
+          ],
+          "zeile": "Sei $(z_{n_k})$ eine Teilfolge von $(z_n)$. Dann gilt $z_{n_k} \\to z$.",
+          "grund": "Teilfolgen erben den Grenzwert; das ist der Beweis von (i) $\\Rightarrow$ (ii).",
+          "stuetzt": [
+            "def-teilfolge"
+          ]
+        },
+        {
+          "frage": "Welche Teilfolge von $(z_{n_k})$ hat den Grenzwert $z$?",
+          "wahl": [
+            {
+              "md": "$(z_{n_k})$ selbst, mit der Indexfolge $k \\mapsto k$",
+              "richtig": true
+            },
+            {
+              "md": "$(z_n)$ selbst, die nach (i) gegen $z$ konvergiert",
+              "warum": "$(z_n)$ ist im Allgemeinen keine Teilfolge von $(z_{n_k})$: Für $n_k = 2k$ hat jede Teilfolge davon nur Glieder mit geradem Index, $(z_n)$ aber auch die mit ungeradem."
+            },
+            {
+              "md": "Eine Teilfolge nach Bolzano-Weierstraß",
+              "warum": "Bolzano-Weierstraß gilt in $\\mathbb R$ und $\\mathbb C$, nicht in jedem metrischen Raum, und er sagt nichts über den Grenzwert. Gebraucht wird er nicht: $(z_{n_k})$ konvergiert schon selbst gegen $z$."
+            }
+          ],
+          "zeile": "$(z_{n_k})$ ist Teilfolge von sich selbst (Indexfolge $k \\mapsto k$) und konvergiert gegen $z$. Da $(z_{n_k})$ beliebig war, gilt (v).",
+          "grund": "Die Indexfolge $k \\mapsto k$ ist streng wachsend; mehr verlangt die Definition der Teilfolge nicht.",
+          "stuetzt": [
+            "def-teilfolge"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$z := \\lim z_n$ ist festgelegt, bevor eine Teilfolge betrachtet wird.",
+          "Für eine beliebige Teilfolge ist $z_{n_k} \\to z$ begründet, wie in (i) $\\Rightarrow$ (ii).",
+          "Die Teilfolge $(z_{n_k})$ selbst dient als Teilfolge mit Grenzwert $z$ (Indexfolge $k \\mapsto k$)."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-b07-4f",
+      "teil": "blatt",
+      "knoten": "b7-4",
+      "label": "Blatt 7 · Aufgabe 4 · (v) ⇒ (i)",
+      "titel": "Ausreißer zu einer Teilfolge sammeln",
+      "haben": [
+        "$z \\in M$: Jede Teilfolge hat eine Teilfolge mit Grenzwert $z$"
+      ],
+      "wollen": {
+        "md": "$z_n \\to z$"
+      },
+      "szene": {
+        "widget": "metrik-folgen",
+        "params": {
+          "modus": "ausreisser",
+          "spur": 12,
+          "eps": 1
+        },
+        "caption": "Die Folge mit der Kugel $B_\\varepsilon(z)$. Einige Glieder liegen draußen."
+      },
+      "zuege": [
+        {
+          "frage": "Wie greifst du die Aussage an?",
+          "wahl": [
+            {
+              "md": "Indirekt: Angenommen, $z_n \\not\\to z$",
+              "richtig": true
+            },
+            {
+              "md": "Direkt: Sei $\\varepsilon > 0$, wähle $N$ …",
+              "warum": "Aus (v) bekommst du kein $N$ für die ganze Folge, nur Aussagen über Teilfolgen von Teilfolgen."
+            },
+            {
+              "md": "Bolzano-Weierstraß anwenden",
+              "warum": "Bolzano-Weierstraß gilt in $\\mathbb R$ und $\\mathbb C$, nicht in jedem metrischen Raum, und Beschränktheit ist nicht vorausgesetzt."
+            }
+          ],
+          "zeile": "Sei $z$ wie in (v). Angenommen, $z_n \\not\\to z$.",
+          "grund": "Indirekter Beweis: Aus der Annahme bauen wir eine Teilfolge, von der keine Teilfolge gegen $z$ konvergiert.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Was heißt »$z_n \\not\\to z$« ausgeschrieben?",
+          "wahl": [
+            {
+              "md": "Es gibt $\\varepsilon > 0$, so dass zu jedem $N$ ein $n \\ge N$ mit $d(z_n, z) \\ge \\varepsilon$ existiert",
+              "richtig": true
+            },
+            {
+              "md": "Es gibt $\\varepsilon > 0$ und ein $N$, so dass $d(z_n, z) \\ge \\varepsilon$ für alle $n \\ge N$ gilt",
+              "warum": "Das ist mehr als die Verneinung: Ab $N$ lägen alle Glieder draußen. Für $z_n = (-1)^n$ in $\\mathbb R$ und $z = 1$ ist jedes gerade Glied gleich $z$, und doch gilt $z_n \\not\\to 1$. Verneint wird jeder Quantor: $\\exists N$ wird $\\forall N$, $\\forall n \\ge N$ wird $\\exists n \\ge N$."
+            },
+            {
+              "md": "Es gibt $\\varepsilon > 0$, so dass $d(z_n, z) \\ge \\varepsilon$ für mindestens ein $n$ gilt",
+              "warum": "Ein einzelner Ausreißer genügt nicht: Für $z_n = \\tfrac1n$ in $\\mathbb R$, $z = 0$ und $\\varepsilon = 1$ ist $z_1$ einer, und doch gilt $z_n \\to 0$. Die Ausreißer müssen hinter jedem $N$ wieder auftreten."
+            }
+          ],
+          "zeile": "Es gibt $\\varepsilon > 0$ mit: Zu jedem $N$ gibt es $n \\ge N$ mit $d(z_n, z) \\ge \\varepsilon$.",
+          "grund": "Verneinung von $\\forall \\varepsilon\\ \\exists N\\ \\forall n \\ge N:\\ d(z_n, z) < \\varepsilon$.",
+          "szene": {
+            "set": {
+              "zeige": 1
+            },
+            "caption": "Die Ausreißer außerhalb von $B_\\varepsilon(z)$ tauchen immer wieder auf."
+          },
+          "stuetzt": [
+            "def-konvergenz"
+          ]
+        },
+        {
+          "frage": "Wie baust du daraus eine Teilfolge?",
+          "wahl": [
+            {
+              "md": "Rekursiv: $n_{k+1} > n_k$ mit $d(z_{n_{k+1}}, z) \\ge \\varepsilon$",
+              "richtig": true
+            },
+            {
+              "md": "Zu jedem $k$ ein $n_k \\ge k$ mit $d(z_{n_k}, z) \\ge \\varepsilon$",
+              "warum": "So können sich Indizes wiederholen, etwa $n_1 = n_2 = 5$, und dann ist $(z_{n_k})$ keine Teilfolge. Eine Teilfolge braucht $n_{k+1} > n_k$."
+            },
+            {
+              "md": "Rekursiv: $n_{k+1} > n_k$ mit $d(z_{n_{k+1}}, z) < \\varepsilon$",
+              "warum": "Das sammelt Glieder nahe bei $z$, und solche muss es nicht unendlich oft geben. Gebraucht wird eine Teilfolge, die sich von $z$ fernhält: die Ausreißer."
+            }
+          ],
+          "zeile": "Zu $N = 1$ gibt es $n_1$ mit $d(z_{n_1}, z) \\ge \\varepsilon$. Ist $n_k$ gewählt, gibt es zu $N = n_k + 1$ ein $n_{k+1} > n_k$ mit $d(z_{n_{k+1}}, z) \\ge \\varepsilon$. So entsteht eine Teilfolge mit $d(z_{n_k}, z) \\ge \\varepsilon$ für alle $k$.",
+          "grund": "Hinter jedem $N$ liegt ein Ausreißer (Zeile 2), also kann man streng wachsend weiterwählen.",
+          "szene": {
+            "set": {
+              "teilfolge": 1
+            },
+            "caption": "Die Ausreißer bilden eine Teilfolge."
+          },
+          "stuetzt": [
+            "def-teilfolge"
+          ]
+        },
+        {
+          "frage": "Warum widerspricht das (v)?",
+          "wahl": [
+            {
+              "md": "Kein Glied von $(z_{n_k})$ liegt in $B_\\varepsilon(z)$, also konvergiert keine Teilfolge gegen $z$",
+              "richtig": true
+            },
+            {
+              "md": "$(z_{n_k})$ ist unbeschränkt, hat also keine konvergente Teilfolge",
+              "warum": "Unbeschränkt muss sie nicht sein; sie hält nur Abstand zu $z$. Für $z_n = (-1)^n$ und $z = 1$ sind alle Ausreißer gleich $-1$. Auch unbeschränkte Folgen können konvergente Teilfolgen haben."
+            },
+            {
+              "md": "$(z_{n_k})$ konvergiert gegen ein $w \\ne z$, also keine Teilfolge gegen $z$",
+              "warum": "Ob $(z_{n_k})$ konvergiert, ist offen; die Ausreißer dürfen etwa zwischen zwei Punkten springen. Es reicht der Abstand: Kein Glied kommt $z$ näher als $\\varepsilon$."
+            }
+          ],
+          "zeile": "Kein Glied von $(z_{n_k})$ kommt $z$ näher als $\\varepsilon$. Also konvergiert keine Teilfolge von $(z_{n_k})$ gegen $z$, im Widerspruch zu (v). Folglich gilt $z_n \\to z$; insbesondere konvergiert $(z_n)$.",
+          "grund": "Konvergenz gegen $z$ verlangte Abstände kleiner als $\\varepsilon$ ab einem Index.",
+          "stuetzt": [
+            "def-teilfolge",
+            "def-konvergenz"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Indirekt angesetzt: Annahme $z_n \\not\\to z$ für das $z$ aus (v).",
+          "Verneinung mit allen Quantoren: Es gibt $\\varepsilon > 0$, so dass zu jedem $N$ ein $n \\ge N$ mit $d(z_n, z) \\ge \\varepsilon$ existiert.",
+          "Rekursive Wahl mit Start $n_1$ und $n_{k+1} > n_k$, alle mit $d(z_{n_k}, z) \\ge \\varepsilon$.",
+          "Widerspruch zu (v): Keine Teilfolge von $(z_{n_k})$ konvergiert gegen $z$, da kein Glied in $B_\\varepsilon(z)$ liegt."
+        ]
+      }
     },
     {
       "id": "summary",
       "type": "summary",
       "md": "Das Wichtigste:",
       "points": [
-        "Eine Teilfolge wählt unendlich viele Glieder in ihrer Reihenfolge aus. Ihre Grenzwerte heißen Häufungspunkte.",
-        "Bolzano-Weierstraß: Jede beschränkte Folge hat eine konvergente Teilfolge. Beweis durch Halbieren.",
-        "Cauchy-Folge: Die Glieder rücken untereinander beliebig nahe zusammen.",
-        "In $\\R$ ist jede Cauchy-Folge konvergent, in $\\Q$ nicht.",
-        "Beschränkt mit genau einem Häufungspunkt heißt konvergent.",
-        "Cauchy-Folgen konvergieren in $\\mathbb{R}$, nicht in $\\mathbb{Q}$.",
-        "Bolzano-Weierstraß: Halbieren und eine Hälfte mit unendlich vielen Gliedern behalten."
-      ]
+        "Eine Teilfolge wählt mit streng wachsenden Indizes $n_1 < n_2 < \\dots$ unendlich viele Glieder aus; dabei ist stets $n_k \\ge k$.",
+        "Ein Häufungspunkt ist der Grenzwert einer Teilfolge. In $\\varepsilon$-Form: In jeder Kugel um ihn liegen Glieder mit beliebig großem Index (Lemma 9.30).",
+        "Eine Folge konvergiert genau dann, wenn jede Teilfolge konvergiert; dann haben alle denselben Grenzwert (Satz 9.32).",
+        "Zwei Teilfolgen mit verschiedenen Grenzwerten beweisen Divergenz; eine einzige konvergente Teilfolge beweist nichts.",
+        "Ein einziger Häufungspunkt erzwingt keine Konvergenz, denn die Folge kann unbeschränkt sein.",
+        "Häufungspunkte bestimmen heißt zwei Richtungen zeigen: Kandidaten über Teilfolgen finden, dann jeden anderen Grenzwert ausschließen."
+      ],
+      "teil": "blatt"
     }
-  ]
+  ],
+  "moved": {
+    "bw-beweis": "ana1-bolzano",
+    "v2": "ana1-cauchyfolgen"
+  }
 }

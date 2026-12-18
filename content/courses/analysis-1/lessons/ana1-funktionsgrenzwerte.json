@@ -1,0 +1,1052 @@
+{
+  "id": "ana1-funktionsgrenzwerte",
+  "title": "Grenzwerte von Funktionen",
+  "subtitle": "Was f nahe a tut, auch wenn a nicht im Definitionsbereich liegt",
+  "source": "Skript Jarohs, Kapitel 12 (Bemerkung 12.17 bis Beispiel 12.25)",
+  "vault": [
+    {
+      "path": "02 Wiki/Mathematik/11 Analysis I/Stetigkeit.md",
+      "title": "Stetigkeit"
+    },
+    {
+      "path": "02 Wiki/Mathematik/02 Analysis Grundlagen/Aufgabentypen/Verhalten im Unendlichen.md",
+      "title": "Verhalten im Unendlichen"
+    }
+  ],
+  "teile": {
+    "film": "Folgen tasten sich heran",
+    "begriff": "Häufungspunkt, Grenzwert, o und O",
+    "satz": "Grenzwert und Stetigkeit",
+    "beweis": "Teilfolgen retten den Grenzwert",
+    "typen": "Grenzwerte bestimmen und widerlegen"
+  },
+  "steps": [
+    {
+      "id": "film",
+      "type": "anim",
+      "teil": "film",
+      "md": "$f(x) = \\dfrac{x^2 - 1}{x - 1}$ ist an der Stelle $1$ nicht definiert. Was tut $f$ in der Nähe von $1$?",
+      "widget": "plot",
+      "params": {
+        "x": [
+          -1.5,
+          2.5
+        ],
+        "y": [
+          -2.6,
+          3.6
+        ],
+        "vars": [
+          {
+            "name": "n",
+            "min": 1,
+            "max": 40,
+            "value": 1,
+            "hidden": true
+          },
+          {
+            "name": "j",
+            "min": 0,
+            "max": 1,
+            "value": 0,
+            "hidden": true
+          },
+          {
+            "name": "s",
+            "min": 0,
+            "max": 1,
+            "value": 0,
+            "hidden": true
+          }
+        ],
+        "functions": [
+          {
+            "expr": "(x^2 - 1)/(x - 1)",
+            "domain": [
+              "-1.5 + 10*j",
+              "0.94 + 10*j"
+            ],
+            "samples": 300
+          },
+          {
+            "expr": "(x^2 - 1)/(x - 1)",
+            "domain": [
+              "1.06 + 10*j",
+              "2.5 + 10*j"
+            ],
+            "samples": 200,
+            "label": "f",
+            "labelAt": "2.1 + 10*j"
+          },
+          {
+            "expr": "x + 1",
+            "domain": [
+              "0.0001 + 10*(1 - j)",
+              "2.5 + 10*(1 - j)"
+            ],
+            "samples": 200
+          },
+          {
+            "expr": "x - 1",
+            "domain": [
+              "-1.5 + 10*(1 - j)",
+              "-0.0001 + 10*(1 - j)"
+            ],
+            "samples": 200
+          }
+        ],
+        "hlines": [
+          {
+            "y": "j > 0.5 ? 1 : 2"
+          },
+          {
+            "y": "j > 0.5 ? -1 : 20"
+          }
+        ],
+        "points": [
+          {
+            "x": "1 - j - 1/n",
+            "y": "j > 0.5 ? -1/n - 1 : 2 - 1/n",
+            "color": "orange"
+          },
+          {
+            "x": "1 - j + 1/n",
+            "y": "j > 0.5 ? 1/n + 1 : 2 + 1/n",
+            "color": "accent"
+          },
+          {
+            "x": 1,
+            "y": "s > 0.5 ? 2 : 50",
+            "label": "f(1) := 2",
+            "color": "green"
+          }
+        ]
+      },
+      "timeline": [
+        {
+          "caption": "Bei $x = 1$ steht $\\tfrac00$: $f(1)$ gibt es nicht, der Graph hat dort ein Loch. Zwei Punkte starten links und rechts davon."
+        },
+        {
+          "caption": "Die Stellen $1 - \\tfrac1n$ und $1 + \\tfrac1n$ rücken an $1$ heran, ohne $1$ zu erreichen. Ihre Funktionswerte streben gegen $2$.",
+          "to": {
+            "n": 30
+          },
+          "dur": 2600
+        },
+        {
+          "caption": "Das ist der **Grenzwert** $\\lim_{x \\to 1} f(x) = 2$. Er fragt nicht nach $f(1)$, sondern nur, wohin die Werte bei Annäherung streben."
+        },
+        {
+          "caption": "Eine andere Funktion: $x + 1$ für $x > 0$ und $x - 1$ für $x < 0$. Von rechts streben die Werte gegen $1$, von links gegen $-1$.",
+          "set": {
+            "j": 1,
+            "n": 1
+          },
+          "to": {
+            "n": 30
+          },
+          "dur": 2600
+        },
+        {
+          "caption": "Zwei Folgen gegen $0$, zwei verschiedene Ziele: Diese Funktion hat in $0$ **keinen** Grenzwert."
+        },
+        {
+          "caption": "Zurück zur ersten Funktion. Setzt man $f(1) := 2$, ist das Loch gestopft, und die Fortsetzung ist stetig in $1$.",
+          "set": {
+            "j": 0,
+            "n": 30,
+            "s": 1
+          },
+          "hold": 6500
+        }
+      ]
+    },
+    {
+      "id": "intuition",
+      "type": "text",
+      "teil": "begriff",
+      "md": "**Stetigkeit** vergleicht die Werte $f(z_n)$ mit $f(a)$. Der **Grenzwert einer Funktion** fragt nur, wohin $f(z_n)$ strebt, wenn $z_n \\to a$ mit $z_n \\ne a$; der Wert $f(a)$ spielt keine Rolle und darf sogar fehlen. Nur erreichbar muss $a$ sein: Es braucht Folgen in $D \\setminus \\set{a}$, die gegen $a$ laufen.",
+      "more": "Typische Fälle sind Lücken wie bei $\\tfrac{x^2 - 1}{x - 1}$ in $1$, Ränder eines Intervalls wie $0$ bei $(0, 1]$ und das Verhalten für $x \\to \\pm\\infty$. Existiert der Grenzwert in einer Lücke, stopft man sie mit ihm: Das ist die stetige Fortsetzung.\n\nDie Landau-Symbole $o$ und $O$ machen daraus eine Sprache für Größenordnungen: $f = o(g)$ heißt, $f$ wird nahe $a$ gegenüber $g$ vernachlässigbar, $f = O(g)$, $f$ ist höchstens so groß wie ein Vielfaches von $g$. In der Differentialrechnung (Kapitel 13) beschreiben sie die Ableitung."
+    },
+    {
+      "id": "definition",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Häufungspunkt einer Menge (Definition 12.18.1)\n> Sei $(M, d)$ ein metrischer Raum und $D \\subset M$ nicht leer. Ein Punkt $a \\in M$ heißt **Häufungspunkt von $D$**, wenn es eine Folge in $D \\setminus \\set{a}$ gibt, die gegen $a$ konvergiert. $a$ darf in $D$ liegen, muss aber nicht.\n\n> [!beispiel] Beispiel\n> $0$ ist der einzige Häufungspunkt von $\\set{\\tfrac1n : n \\in \\N}$, obwohl $0$ nicht dazugehört. Bei einem Intervall mit mehr als einem Punkt ist jeder Punkt und jeder Randpunkt ein Häufungspunkt (Beispiel 12.19.1 und 3).\n\n> [!beispiel] Nichtbeispiel\n> $\\Z$ hat keinen Häufungspunkt (Beispiel 12.19.2): Eine konvergente Folge ganzer Zahlen ist ab einem Index konstant, ihr Grenzwert wird also angenommen. Eine Folge in $\\Z \\setminus \\set{a}$ kann deshalb nicht gegen $a$ laufen.\n\nNicht verwechseln mit dem Häufungspunkt einer **Folge** (Definition 9.28): Die konstante Folge $a_n = 5$ hat den Häufungspunkt $5$, die Menge $\\set{5}$ ihrer Glieder hat keinen."
+    },
+    {
+      "id": "notiz",
+      "type": "note",
+      "title": "Verhalten im Unendlichen",
+      "path": "02 Wiki/Mathematik/02 Analysis Grundlagen/Aufgabentypen/Verhalten im Unendlichen.md",
+      "review": false,
+      "sections": [
+        {
+          "title": "Wann dieser Aufgabentyp vorliegt",
+          "blocks": [
+            {
+              "md": "Gefragt ist, wohin die Funktionswerte streben, wenn $x$ sehr groß oder sehr klein wird. Signalformulierungen: *\"Untersuchen Sie das Verhalten für $x \\to \\pm\\infty$\"*, *\"Bestimmen Sie die Asymptoten\"*, *\"Wie verhält sich der Graph für große $x$?\"*, *\"Geben Sie den Grenzwert an\"*.\n\nFester Bestandteil jeder Kurvendiskussion und Voraussetzung für eine korrekte Skizze."
+            }
+          ]
+        },
+        {
+          "title": "Ganzrationale Funktionen",
+          "blocks": [
+            {
+              "md": "Für große $|x|$ bestimmt allein der **Term mit dem höchsten Exponenten** das Verhalten -- alle anderen fallen demgegenüber nicht ins Gewicht.\n\n| Grad | Leitkoeffizient | $x \\to +\\infty$ | $x \\to -\\infty$ |\n|---|---|---|---|\n| gerade | positiv | $+\\infty$ | $+\\infty$ |\n| gerade | negativ | $-\\infty$ | $-\\infty$ |\n| ungerade | positiv | $+\\infty$ | $-\\infty$ |\n| ungerade | negativ | $-\\infty$ | $+\\infty$ |\n\n> [!important] Zwei Fragen genügen\n> **Ist der höchste Exponent gerade oder ungerade?** Gerade bedeutet: beide Enden zeigen in dieselbe Richtung. Ungerade: in entgegengesetzte.\n>\n> **Ist der Leitkoeffizient positiv oder negativ?** Positiv bedeutet: rechts nach oben. Negativ: rechts nach unten.\n>\n> Damit lässt sich das Randverhalten jedes Polynoms in Sekunden angeben, ohne zu rechnen.\n\n*Beispiel:* $f(x) = -2x^3 + 5x^2 - 1$. Grad 3 (ungerade), Leitkoeffizient $-2$ (negativ). Also $x \\to +\\infty \\Rightarrow f(x) \\to -\\infty$ und $x \\to -\\infty \\Rightarrow f(x) \\to +\\infty$."
+            }
+          ]
+        },
+        {
+          "title": "Gebrochenrationale Funktionen",
+          "blocks": [
+            {
+              "md": "Entscheidend ist der Vergleich der Grade von Zähler ($z$) und Nenner ($n$):\n\n| Fall | Verhalten | Asymptote |\n|---|---|---|\n| $z < n$ | $f(x) \\to 0$ | waagerecht: $y = 0$ |\n| $z = n$ | $f(x) \\to \\dfrac{a_z}{a_n}$ (Quotient der Leitkoeffizienten) | waagerecht: $y = \\dfrac{a_z}{a_n}$ |\n| $z = n+1$ | wächst linear | **schief**, per Polynomdivision |\n| $z > n+1$ | wächst stärker | Näherungskurve, per Polynomdivision |"
+            }
+          ]
+        },
+        {
+          "title": "Lösungsschema",
+          "blocks": [
+            {
+              "md": "1. **Funktionstyp bestimmen:** ganzrational, gebrochenrational, exponentiell, gemischt.\n2. **Bei Polynomen:** Grad und Leitkoeffizient ablesen, Tabelle anwenden.\n3. **Bei Brüchen:** Grade vergleichen, Tabelle anwenden.\n4. **Bei $z \\ge n+1$:** **Polynomdivision** durchführen; der ganzrationale Anteil ist die Asymptote, der Restbruch geht gegen null.\n5. **Grenzwertschreibweise verwenden:** $\\lim\\limits_{x \\to \\infty} f(x) = \\dots$\n6. **Beide Richtungen angeben** -- $+\\infty$ und $-\\infty$ getrennt prüfen."
+            }
+          ]
+        },
+        {
+          "title": "Durchgerechnetes Beispiel",
+          "blocks": [
+            {
+              "md": "*Untersuchen Sie das Verhalten von $f(x) = \\dfrac{2x^2 + 3x}{x - 1}$ für $x \\to \\pm\\infty$.*\n\n**Schritt 3:** Zählergrad 2, Nennergrad 1, also $z = n + 1$ -- schiefe Asymptote.\n\n**Schritt 4:** Polynomdivision:\n$$(2x^2 + 3x) : (x - 1) = 2x + 5 \\ \\text{Rest} \\ 5$$\n\nalso\n$$f(x) = 2x + 5 + \\frac{5}{x-1}$$\n\nFür $x \\to \\pm\\infty$ geht $\\dfrac{5}{x-1} \\to 0$, es bleibt:\n\n**Schritt 5:**\n$$\\lim_{x \\to \\pm\\infty} \\left( f(x) - (2x+5) \\right) = 0$$\n\n*Der Graph nähert sich für $x \\to \\pm\\infty$ der schiefen Asymptote $y = 2x + 5$.* Für $x \\to +\\infty$ gilt $f(x) \\to +\\infty$, für $x \\to -\\infty$ gilt $f(x) \\to -\\infty$.\n\n**Zusatz:** Von welcher Seite? Für $x > 1$ ist der Restterm $\\tfrac{5}{x-1}$ positiv, der Graph liegt also **oberhalb** der Asymptote; für $x < 1$ unterhalb. Diese Feinheit wird im Leistungskurs gelegentlich verlangt."
+            }
+          ]
+        },
+        {
+          "title": "Exponentialfunktionen",
+          "blocks": [
+            {
+              "md": "Bei Termen wie $f(x) = x^2 \\cdot e^{-x}$ gilt die Regel: **Die Exponentialfunktion dominiert jede Potenzfunktion.**\n\n$$\\lim_{x \\to \\infty} x^n \\cdot e^{-x} = 0 \\qquad\\text{für jedes } n$$\n\nAnschaulich: $e^{-x}$ fällt schneller gegen null, als $x^n$ wachsen kann. Für $x \\to -\\infty$ dagegen wächst $e^{-x}$ unbeschränkt, und das Produkt geht gegen $+\\infty$ (bei geradem $n$)."
+            }
+          ]
+        },
+        {
+          "title": "Typische Fallen",
+          "blocks": [
+            {
+              "md": "- **Nur eine Richtung untersuchen.** Gefragt ist fast immer $x \\to +\\infty$ **und** $x \\to -\\infty$.\n- **Bei ungeradem Grad beide Enden gleich behandeln.** Sie zeigen in entgegengesetzte Richtungen.\n- **Das Vorzeichen des Leitkoeffizienten übersehen.** Bei $-2x^3$ dreht sich das gesamte Verhalten um.\n- **Bei $z = n$ nur \"waagerechte Asymptote\" schreiben** ohne den Wert. Gefordert ist $y = \\tfrac{a_z}{a_n}$.\n- **Schiefe Asymptote ohne Polynomdivision raten.**\n- **Grenzwert mit Funktionswert verwechseln.** $\\lim f(x) = 0$ bedeutet nicht, dass $f$ irgendwo den Wert null annimmt.\n- **Bei $x^n \\cdot e^{-x}$ die Dominanz falsch herum annehmen.** Die $e$-Funktion gewinnt immer."
+            }
+          ]
+        },
+        {
+          "title": "Verwandte Aufgabentypen",
+          "blocks": [
+            {
+              "md": "**Definitionsbereich bestimmen** · **Symmetrie untersuchen** · **Polynomdivision** · **Kurvendiskussion**"
+            }
+          ]
+        }
+      ],
+      "teil": "begriff",
+      "check": {
+        "type": "choice",
+        "md": "Wogegen strebt $\\dfrac{3x^2 - x}{5 - 2x^2}$ für $x \\to \\infty$?",
+        "options": [
+          {
+            "md": "$-\\tfrac32$",
+            "correct": true
+          },
+          {
+            "md": "$\\tfrac35$",
+            "why": "Das sind die Koeffizienten der falschen Glieder. Für große $x$ zählen die höchsten Potenzen, im Nenner also $-2x^2$, nicht $5$."
+          },
+          {
+            "md": "$0$",
+            "why": "Gegen $0$ ginge der Bruch nur, wenn der Nenner einen höheren Grad hätte. Hier sind beide Grade $2$."
+          },
+          {
+            "md": "$\\tfrac32$",
+            "why": "Der Betrag stimmt, das Vorzeichen nicht: Der Leitkoeffizient im Nenner ist $-2$."
+          }
+        ],
+        "explain": "Zähler und Nenner durch $x^2$ teilen: $\\dfrac{3 - 1/x}{5/x^2 - 2} \\to \\dfrac{3}{-2}$ nach den Grenzwertsätzen, weil $1/x \\to 0$ und $5/x^2 \\to 0$."
+      }
+    },
+    {
+      "id": "hp",
+      "type": "multi",
+      "teil": "begriff",
+      "md": "Welche Punkte sind Häufungspunkte von $D = (0, 1) \\cup \\set{2}$?",
+      "options": [
+        {
+          "md": "$0$",
+          "correct": true,
+          "why": "$\\tfrac1{n+1} \\in D$ und $\\tfrac1{n+1} \\to 0$; dass $0 \\notin D$ ist, stört nicht."
+        },
+        {
+          "md": "$\\tfrac12$",
+          "correct": true,
+          "why": "$\\tfrac12 + \\tfrac{1}{4n}$ liegt in $D \\setminus \\set{\\tfrac12}$ und konvergiert gegen $\\tfrac12$."
+        },
+        {
+          "md": "$1$",
+          "correct": true,
+          "why": "$1 - \\tfrac{1}{n+1} \\in D$ läuft gegen den Randpunkt $1$."
+        },
+        {
+          "md": "$2$",
+          "why": "$D \\setminus \\set{2} = (0, 1)$ hat zu $2$ mindestens den Abstand $1$; keine Folge darin läuft gegen $2$. $2$ ist ein isolierter Punkt von $D$."
+        },
+        {
+          "md": "$3$",
+          "why": "Jeder Punkt von $D$ hat von $3$ mindestens den Abstand $1$."
+        }
+      ],
+      "explain": "Die Häufungspunkte von $D$ bilden das Intervall $[0, 1]$. Der Punkt $2$ gehört zu $D$, ist aber isoliert: In ihm gibt es keine Testfolge, also auch keinen Funktionsgrenzwert."
+    },
+    {
+      "id": "definition2",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Grenzwert einer Funktion (Definition 12.18.2 und 3)\n> Sei $f\\colon D \\to W$ und $a$ ein Häufungspunkt von $D$. Gilt $f(z_n) \\to \\lambda$ für **jede** Folge $(z_n)$ in $D \\setminus \\set{a}$ mit $z_n \\to a$, so schreibt man $\\lim_{z \\to a} f(z) = \\lambda$ oder $f(z) \\to \\lambda$ für $z \\to a$. Für reellwertiges $f$ ist ebenso $\\lambda = \\infty$ oder $\\lambda = -\\infty$ erlaubt: Jede solche Bildfolge divergiert bestimmt dorthin.\n>\n> $\\limsup_{z \\to a} f(z)$ ist das Supremum der Werte $\\limsup_n f(z_n)$ über alle diese Testfolgen, $\\liminf_{z \\to a} f(z)$ entsprechend das Infimum; der Grenzwert existiert genau dann, wenn beide übereinstimmen.\n\n> [!definition] Einseitig und im Unendlichen (Definition 12.20)\n> Für $D \\subset \\R$ benutzt der **linksseitige Grenzwert** $\\lim_{x \\to a^-} f(x)$ nur Folgen in $D \\cap (-\\infty, a)$, der **rechtsseitige** $\\lim_{x \\to a^+} f(x)$ nur Folgen in $D \\cap (a, \\infty)$. $\\lim_{x \\to \\infty} f(x) = c$ heißt: $f(x_n) \\to c$ für jede Folge in $D$ mit $x_n \\to \\infty$, und mindestens eine solche Folge gibt es. Für $-\\infty$ ebenso.\n\n> [!beispiel] Beispiel\n> $\\lim_{x \\to 1} \\tfrac{x^2 - 1}{x - 1} = 2$: Für $x_n \\to 1$ mit $x_n \\ne 1$ ist $\\tfrac{x_n^2 - 1}{x_n - 1} = x_n + 1 \\to 2$.\n\n> [!beispiel] Nichtbeispiel\n> $g(x) = \\tfrac1x$ auf $\\R \\setminus \\set{0}$ hat in $0$ keinen Grenzwert: $\\limsup_{x \\to 0} g(x) = \\infty$ und $\\liminf_{x \\to 0} g(x) = -\\infty$ (Beispiel 12.19.9). Auf $(0, \\infty)$ dagegen gilt $\\lim_{x \\to 0} \\tfrac1x = \\infty$."
+    },
+    {
+      "id": "definition3",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Landau-Symbole (Definition 12.22)\n> Sei $a \\in \\C$ ein Häufungspunkt von $D \\subset \\C$, oder $a = \\infty$ ($a = -\\infty$) bei nach oben (unten) unbeschränktem $D \\subset \\R$. Umgebungen sind $U_\\delta(a) = B_\\delta(a)$ für $a \\in \\C$, $U_\\delta(\\infty) = (\\tfrac1\\delta, \\infty)$ und $U_\\delta(-\\infty) = (-\\infty, -\\tfrac1\\delta)$. Für $f, g\\colon D \\to \\C$ heißt\n> - $f = o(g)$ für $z \\to a$: Es gibt $\\delta > 0$ und $\\varphi$ mit $\\varphi(z) \\to 0$ für $z \\to a$ und $f(z) = \\varphi(z)\\,g(z)$ für alle $z \\in (D \\cap U_\\delta(a)) \\setminus \\set{a}$;\n> - $f = O(g)$ für $z \\to a$: Es gibt $\\delta > 0$ und $C \\ge 0$ mit $|f(z)| \\le C\\,|g(z)|$ für alle $z \\in (D \\cap U_\\delta(a)) \\setminus \\set{a}$.\n>\n> $f = h + o(g)$ bedeutet $f - h = o(g)$, entsprechend mit $O$.\n\n> [!beispiel] Beispiel\n> $x^2 = o(x)$ für $x \\to 0$: Mit $\\varphi(x) = x \\to 0$ ist $x^2 = \\varphi(x) \\cdot x$.\n\n> [!beispiel] Nichtbeispiel\n> $x = o(x^2)$ gilt für $x \\to 0$ nicht: $\\tfrac{x}{x^2} = \\tfrac1x$ ist nahe $0$ unbeschränkt. Für $x \\to \\infty$ gilt es dagegen, denn dort strebt $\\tfrac1x$ gegen $0$."
+    },
+    {
+      "id": "notiz1",
+      "type": "note",
+      "title": "Stetigkeit",
+      "path": "02 Wiki/Mathematik/11 Analysis I/Stetigkeit.md",
+      "review": false,
+      "sections": [
+        {
+          "blocks": [
+            {
+              "md": "> [!info] Analysis I (Jarohs), Abschnitt 12.1 bis 12.12\n> Teil der Sammlung **Analysis I (Jarohs) MOC**. Aufgabentypen aus der Schule: **Stetigkeit (Aufgabentypen)**."
+            }
+          ]
+        },
+        {
+          "title": "Zwei gleichwertige Definitionen",
+          "blocks": [
+            {
+              "md": "Sei $f: D \\to \\mathbb{R}$ und $x_0 \\in D$.\n- **Folgenstetigkeit:** Für jede Folge $x_n \\to x_0$ in $D$ gilt $f(x_n) \\to f(x_0)$.\n- **ε-δ-Stetigkeit:** $\\forall \\varepsilon > 0\\ \\exists \\delta > 0\\ \\forall x \\in D: \\ |x - x_0| < \\delta \\Rightarrow |f(x) - f(x_0)| < \\varepsilon$.\n\nKleine Ursache, kleine Wirkung: Wer $f(x_0)$ auf $\\varepsilon$ genau treffen will, muss $x$ nur auf $\\delta$ genau kennen. $f$ heißt stetig, wenn es in jedem Punkt stetig ist."
+            }
+          ]
+        },
+        {
+          "title": "Beispiel mit δ",
+          "blocks": [
+            {
+              "md": "$f(x) = x^2$ in $x_0 = 1$: $|x^2 - 1| = |x - 1|\\,|x + 1| < 3\\,|x - 1|$, falls $|x - 1| < 1$. Also genügt $\\delta = \\min\\left(1, \\frac{\\varepsilon}{3}\\right)$."
+            }
+          ]
+        },
+        {
+          "title": "Stetige und unstetige Funktionen",
+          "blocks": [
+            {
+              "md": "- Stetig: Polynome, rationale Funktionen auf ihrem Definitionsbereich, $\\exp$, $\\sin$, $\\cos$, Beträge; Summen, Produkte, Quotienten und Verkettungen stetiger Funktionen.\n- Unstetig in $0$: die Vorzeichenfunktion. Die Dirichlet-Funktion ($1$ auf $\\mathbb{Q}$, $0$ sonst) ist nirgends stetig.\n- **Stetig ergänzbar:** $\\frac{x^2 - 1}{x - 1}$ mit dem Wert $2$ an der Stelle $1$; $x \\sin\\frac1x$ mit dem Wert $0$. Nicht ergänzbar: $\\sin\\frac1x$ in $0$, denn die Folgen $x_n = \\frac{1}{n\\pi}$ und $x_n = \\frac{1}{2n\\pi + \\pi/2}$ liefern die Grenzwerte $0$ und $1$."
+            }
+          ]
+        },
+        {
+          "title": "Gleichmäßige Stetigkeit",
+          "blocks": [
+            {
+              "md": "Hängt $\\delta$ nur von $\\varepsilon$ und nicht von $x_0$ ab, heißt $f$ gleichmäßig stetig. Jede stetige Funktion auf einem abgeschlossenen Intervall $[a, b]$ ist gleichmäßig stetig; $\\frac1x$ auf $(0, 1]$ ist es nicht."
+            }
+          ]
+        },
+        {
+          "title": "Häufige Fehler",
+          "blocks": [
+            {
+              "md": "- Stetigkeit mit „zeichnen ohne abzusetzen“ gleichsetzen; das passt nur auf Intervallen.\n- Nur eine Folge prüfen: Für Unstetigkeit genügt eine Folge, für Stetigkeit braucht man alle."
+            }
+          ]
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "md": "$f(x) = x \\sin\\tfrac1x$ für $x \\ne 0$ und $f(0) = 0$. Wie verhält sich $f$ in $0$?",
+        "options": [
+          {
+            "md": "stetig, aber nicht differenzierbar",
+            "correct": true
+          },
+          {
+            "md": "unstetig, weil $\\sin\\tfrac1x$ keinen Grenzwert hat"
+          },
+          {
+            "md": "stetig und differenzierbar mit $f'(0) = 0$"
+          },
+          {
+            "md": "differenzierbar, aber nicht stetig"
+          }
+        ],
+        "explain": "$|f(x)| \\le |x| \\to 0$, also stetig. Der Differenzenquotient $\\tfrac{f(h)}{h} = \\sin\\tfrac1h$ hat keinen Grenzwert. Differenzierbar ohne stetig gibt es nicht."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Beispiel 12.19.6 bis 8 (Grenzwert und Stetigkeit)\n> Sei $f\\colon D \\to W$ und $a \\in M$.\n> - Ist $a \\in D$ ein Häufungspunkt von $D$, so ist $f$ genau dann stetig in $a$, wenn $\\lim_{z \\to a} f(z) = f(a)$. Die Richtung »$\\Rightarrow$« ist eine Zeile: Folgen in $D \\setminus \\set{a}$ sind Folgen in $D$.\n> - Ist $a \\in D$ kein Häufungspunkt (ein isolierter Punkt), so ist jede Funktion in $a$ stetig: Jede Folge in $D$ gegen $a$ ist ab einem Index konstant $a$. So ist jede Funktion $\\Z \\to W$ stetig.\n> - Ist $a \\notin D$ ein Häufungspunkt, $f$ stetig auf $D$ und $\\lambda = \\lim_{z \\to a} f(z)$, so ist $\\tilde f$ mit $\\tilde f = f$ auf $D$ und $\\tilde f(a) := \\lambda$ stetig auf $D \\cup \\set{a}$: die **stetige Fortsetzung**.\n>\n> Ohne »Häufungspunkt« wäre der Grenzwert sinnlos: In einem isolierten Punkt gibt es keine einzige Folge in $D \\setminus \\set{a}$ gegen $a$, die Bedingung wäre leer, und jedes $\\lambda$ wäre »Grenzwert«.\n\n> [!satz] Bemerkung 12.17 (Stetigkeit ist lokal)\n> Ist $f$ stetig in $a$, so auch jede Einschränkung von $f$ auf eine Menge, die $a$ enthält. Umgekehrt genügt die Stetigkeit der Einschränkung auf $M \\cap B_\\delta(a)$ für ein $\\delta > 0$: Ob $f$ in $a$ stetig ist, entscheidet nur die Nähe von $a$."
+    },
+    {
+      "id": "satz3",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Bemerkung und Beispiel 12.21 (einseitig und im Unendlichen)\n> - $f\\colon (a, b) \\to \\R$ ist in $x$ genau dann stetig, wenn beide einseitigen Grenzwerte in $x$ existieren und gleich $f(x)$ sind. An einem endlichen Rand lässt sich $f$ stetig fortsetzen, wenn dort der einseitige Grenzwert existiert.\n> - Für ein Polynom $p(x) = a_n x^n + \\dots + a_0$ mit $a_n \\ne 0$, $n \\ge 1$, gilt $p(x) = a_n x^n \\bigl(1 + \\tfrac{a_{n-1}}{a_n x} + \\dots + \\tfrac{a_0}{a_n x^n}\\bigr)$, und die Klammer strebt für $x \\to \\pm\\infty$ gegen $1$. Also $p(x) \\to \\infty$ für $x \\to \\infty$, wenn $a_n > 0$, und $-\\infty$, wenn $a_n < 0$; für $x \\to -\\infty$ entscheidet das Vorzeichen von $a_n(-1)^n$.\n> - Vorgriff (Lektion zum Logarithmus): Für $a > 1$ gilt $a^x \\to \\infty$ für $x \\to \\infty$ und $a^x \\to 0$ für $x \\to -\\infty$, für $0 < a < 1$ umgekehrt."
+    },
+    {
+      "id": "satz2",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Bemerkung 12.23 (o und O lesen)\n> - Ist $g(z) \\ne 0$ nahe $a$ (ohne $a$ selbst), so gilt $f = o(g)$ genau dann, wenn $\\tfrac{f(z)}{g(z)} \\to 0$, und $f = O(g)$ genau dann, wenn $\\tfrac fg$ nahe $a$ beschränkt ist. Die Definition über $\\varphi$ kommt auch mit Nullstellen von $g$ aus.\n> - $f = o(g)$ ist eine Zugehörigkeit, keine Gleichung: $o(g)$ ist eine Klasse von Funktionen, und zwei Funktionen derselben Klasse müssen nicht gleich sein. So sind $z^2$ und $z^3$ beide $o(z)$ für $z \\to 0$.\n> - Für Folgen ($D = \\N$, $a = \\infty$) heißt $a_n = o(1)$ Nullfolge und $a_n = O(1)$ beschränkt. Für $a \\in D$ ist $f$ genau dann stetig in $a$, wenn $f(z) = f(a) + o(1)$ für $z \\to a$.\n\n> [!satz] Lemma 12.24 (Rechenregeln, im Skript Übung)\n> Für $z \\to a$ gilt:\n> 1. $o(g) \\subset O(g)$.\n> 2. $o(g) + o(g) = o(g)$, $O(g) + O(g) = O(g)$, $\\lambda\\, o(g) = o(g)$ und $\\lambda\\, O(g) = O(g)$.\n> 3. $O(f) \\cdot o(g) = o(fg)$ und $O(f) \\cdot O(g) = O(fg)$.\n> 4. Aus $f = O(g)$ und $g = o(h)$ folgt $f = o(h)$, ebenso aus $f = o(g)$ und $g = O(h)$.\n\n> [!satz] Beispiel 12.25\n> - Für $m > k$ ist $z^m = o(z^k)$ für $z \\to 0$, aber $x^k = o(x^m)$ für $x \\to \\infty$.\n> - Ein Polynom $p$ vom Grad $n$ erfüllt $p(x) = O(x^n)$ für $x \\to \\pm\\infty$ und $p(z) = p(0) + O(z)$ für $z \\to 0$.\n> - $e^h = 1 + h + O(h^2)$ für $h \\to 0$, denn für $|h| \\le 1$ ist $|e^h - 1 - h| \\le \\sum_{k \\ge 2} \\tfrac{|h|^k}{k!} \\le |h|^2$. Daraus folgt $\\tfrac{e^h - 1}{h} \\to 1$."
+    },
+    {
+      "id": "ana1-s-stetig-grenzwert",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-stetig-grenzwert",
+      "titel": "Grenzwert gleich Funktionswert",
+      "md": "Beispiel 12.19.6, Richtung »$\\Leftarrow$«: Ist $a \\in D$ ein Häufungspunkt von $D$ und $\\lim_{z \\to a} f(z) = f(a)$, so ist $f$ stetig in $a$.",
+      "haben": [
+        "$f\\colon D \\to W$, $D \\subset M$, und $a \\in D$ ist Häufungspunkt von $D$",
+        "$\\lim_{z \\to a} f(z) = f(a)$: Für jede Folge in $D \\setminus \\set{a}$ mit $z_n \\to a$ gilt $f(z_n) \\to f(a)$"
+      ],
+      "wollen": {
+        "md": "$f$ ist stetig in $a$",
+        "entpackt": "Für jede Folge $(z_n)$ in $D$ mit $z_n \\to a$ gilt $f(z_n) \\to f(a)$."
+      },
+      "zuege": [
+        {
+          "frage": "Mit welchen Folgen musst du arbeiten?",
+          "wahl": [
+            {
+              "md": "Mit einer beliebigen Folge $(z_n)$ in $D$ mit $z_n \\to a$",
+              "richtig": true
+            },
+            {
+              "md": "Mit einer beliebigen Folge $(z_n)$ in $D \\setminus \\set{a}$ mit $z_n \\to a$",
+              "warum": "Über diese Folgen spricht schon die Voraussetzung. Stetigkeit verlangt mehr: auch Folgen, die $a$ treffen, etwa $z_n = a$ für gerade $n$."
+            },
+            {
+              "md": "Mit einer passenden Folge, etwa einer, die nie $a$ trifft",
+              "warum": "Eine ausgesuchte Folge belegt nur einen Fall. Definition 12.1 verlangt $f(z_n) \\to f(a)$ für jede Folge in $D$ gegen $a$."
+            }
+          ],
+          "zeile": "Sei $(z_n)$ eine Folge in $D$ mit $z_n \\to a$. Zu zeigen ist $f(z_n) \\to f(a)$.",
+          "grund": "Definition 12.1 der Stetigkeit in $a$.",
+          "stuetzt": [
+            "def-stetig"
+          ]
+        },
+        {
+          "frage": "Die Voraussetzung spricht nur über Folgen in $D \\setminus \\set{a}$. Wie gehst du vor?",
+          "wahl": [
+            {
+              "md": "Indirekt: annehmen, dass $f(z_n) \\not\\to f(a)$, und die schlechten Glieder ansehen",
+              "richtig": true
+            },
+            {
+              "md": "Die Voraussetzung direkt auf $(z_n)$ anwenden, denn $z_n \\to a$",
+              "warum": "$(z_n)$ darf $a$ treffen, sogar unendlich oft, und liegt dann nicht in $D \\setminus \\set{a}$. Die Voraussetzung sagt über diese Folge nichts."
+            },
+            {
+              "md": "Eine eigene Folge $(w_n)$ in $D \\setminus \\set{a}$ mit $w_n \\to a$ wählen und mit ihr arbeiten",
+              "warum": "Dass es so eine Folge gibt, sagt die Häufungspunkt-Eigenschaft, und für sie gilt $f(w_n) \\to f(a)$. Zu zeigen ist aber $f(z_n) \\to f(a)$ für die gegebene Folge $(z_n)$, und über deren Bilder sagt $(w_n)$ nichts."
+            }
+          ],
+          "zeile": "Angenommen, $f(z_n) \\not\\to f(a)$.",
+          "grund": "Widerspruchsbeweis; der Widerspruch soll aus der Voraussetzung über Folgen in $D \\setminus \\set{a}$ kommen.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Was heißt $f(z_n) \\not\\to f(a)$ ausgeschrieben?",
+          "wahl": [
+            {
+              "md": "Es gibt $\\varepsilon > 0$ und Indizes $n_1 < n_2 < \\dots$ mit $d_W(f(z_{n_k}), f(a)) \\ge \\varepsilon$",
+              "richtig": true
+            },
+            {
+              "md": "Es gibt $\\varepsilon > 0$ mit $d_W(f(z_n), f(a)) \\ge \\varepsilon$ für alle $n \\in \\N$",
+              "warum": "Das ist zu stark. Die Verneinung liefert nur: Zu jedem $N$ gibt es ein schlechtes $n \\ge N$. Die schlechten Glieder können etwa genau die ungeraden sein."
+            },
+            {
+              "md": "Es gibt $\\varepsilon > 0$ und ein $n$ mit $d_W(f(z_n), f(a)) \\ge \\varepsilon$",
+              "warum": "Ein einzelnes schlechtes Glied verträgt sich mit Konvergenz; endlich viele Glieder darf eine konvergente Folge beliebig setzen. Die Verneinung liefert unendlich viele."
+            }
+          ],
+          "zeile": "Dann gibt es $\\varepsilon > 0$, so dass für jedes $N$ ein $n \\ge N$ mit $d_W(f(z_n), f(a)) \\ge \\varepsilon$ existiert. Schrittweise erhält man Indizes $n_1 < n_2 < \\dots$ mit $d_W(f(z_{n_k}), f(a)) \\ge \\varepsilon$ für alle $k$.",
+          "grund": "Verneinung von $\\exists N\\ \\forall n \\ge N$; nach $n_k$ wählt man $n_{k+1}$ mit $N = n_k + 1$.",
+          "stuetzt": [
+            "def-konvergenz",
+            "def-quantoren",
+            "def-teilfolge"
+          ]
+        },
+        {
+          "frage": "Warum liegt die Teilfolge $(z_{n_k})$ in $D \\setminus \\set{a}$?",
+          "wahl": [
+            {
+              "md": "Aus $z_{n_k} = a$ folgte $d_W(f(z_{n_k}), f(a)) = 0 < \\varepsilon$",
+              "richtig": true
+            },
+            {
+              "md": "Weil $a$ ein Häufungspunkt von $D$ ist",
+              "warum": "Häufungspunkt heißt: Es gibt irgendeine Folge in $D \\setminus \\set{a}$ gegen $a$. Über die Glieder dieser Folge $(z_n)$ sagt das nichts."
+            },
+            {
+              "md": "Weil eine konvergente Folge ihren Grenzwert nie annimmt",
+              "warum": "Falsch: Die konstante Folge $z_n = a$ konvergiert gegen $a$ und nimmt den Wert in jedem Glied an."
+            }
+          ],
+          "zeile": "Für jedes $k$ ist $z_{n_k} \\ne a$, sonst wäre $d_W(f(z_{n_k}), f(a)) = 0 < \\varepsilon$. Also ist $(z_{n_k})$ eine Folge in $D \\setminus \\set{a}$.",
+          "grund": "Die schlechten Glieder haben einen Abstand $\\ge \\varepsilon > 0$ von $f(a)$, und $d_W(y, y) = 0$.",
+          "stuetzt": [
+            "def-metrik"
+          ]
+        },
+        {
+          "frage": "Was liefert die Voraussetzung für die Teilfolge?",
+          "wahl": [
+            {
+              "md": "$z_{n_k} \\to a$ als Teilfolge, also $f(z_{n_k}) \\to f(a)$",
+              "richtig": true
+            },
+            {
+              "md": "Nichts: Eine Teilfolge konvergiert nur, wenn sie monoton ist",
+              "warum": "Jede Teilfolge einer konvergenten Folge konvergiert gegen denselben Grenzwert, ob monoton oder nicht (Satz 9.32)."
+            },
+            {
+              "md": "$f(z_{n_k}) \\to f(a)$ folgt aus der Stetigkeit von $f$ in $a$",
+              "warum": "Die Stetigkeit in $a$ ist gerade zu zeigen. Wer sie benutzt, argumentiert im Kreis."
+            }
+          ],
+          "zeile": "Als Teilfolge von $(z_n)$ konvergiert $(z_{n_k})$ gegen $a$. Nach Voraussetzung, angewandt auf diese Folge in $D \\setminus \\set{a}$, gilt $f(z_{n_k}) \\to f(a)$.",
+          "grund": "Teilfolgen konvergenter Folgen haben denselben Grenzwert; dann die Definition von $\\lim_{z \\to a} f(z) = f(a)$.",
+          "stuetzt": [
+            "s-teilfolge-grenzwert",
+            "def-funktionsgrenzwert"
+          ]
+        },
+        {
+          "frage": "Wo liegt der Widerspruch?",
+          "wahl": [
+            {
+              "md": "$f(z_{n_k}) \\to f(a)$, aber $d_W(f(z_{n_k}), f(a)) \\ge \\varepsilon$ für alle $k$",
+              "richtig": true
+            },
+            {
+              "md": "$f(a)$ ist gar nicht definiert, weil $a$ Häufungspunkt ist",
+              "warum": "Hier ist $a \\in D$ vorausgesetzt, also ist $f(a)$ definiert. Häufungspunkt und Zugehörigkeit zu $D$ schließen sich nicht aus."
+            },
+            {
+              "md": "$(z_{n_k})$ hätte zwei verschiedene Grenzwerte",
+              "warum": "$(z_{n_k})$ konvergiert nur gegen $a$. Der Widerspruch steckt in den Bildern $f(z_{n_k})$, nicht in den Stellen."
+            }
+          ],
+          "zeile": "Ab einem $K$ müsste $d_W(f(z_{n_k}), f(a)) < \\varepsilon$ gelten, im Widerspruch zu $\\ge \\varepsilon$ für alle $k$. Also gilt $f(z_n) \\to f(a)$, und da $(z_n)$ beliebig war, ist $f$ stetig in $a$.",
+          "grund": "Definition der Konvergenz der Bildfolge mit der Toleranz $\\varepsilon$.",
+          "stuetzt": [
+            "def-konvergenz",
+            "def-stetig"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Folge $(z_n)$ stammt aus $D$, nicht nur aus $D \\setminus \\set{a}$.",
+          "Die Verneinung von $f(z_n) \\to f(a)$ liefert ein $\\varepsilon > 0$ und unendlich viele Indizes $n_1 < n_2 < \\dots$",
+          "$z_{n_k} \\ne a$ ist über den Abstand $\\ge \\varepsilon$ begründet.",
+          "Die Teilfolge konvergiert gegen $a$, die Voraussetzung wird auf sie angewandt, und der Widerspruch ist benannt."
+        ]
+      }
+    },
+    {
+      "id": "ana1-t-kein-grenzwert",
+      "type": "gang",
+      "teil": "typen",
+      "label": "Nichtexistenz eines Grenzwerts zeigen",
+      "titel": "Zwei Folgen, zwei Grenzwerte",
+      "md": "Zeige: $f\\colon \\R \\setminus \\set{0} \\to \\R$, $f(x) = \\dfrac{x^2 + |x|}{x}$, hat in $0$ keinen Grenzwert. Bestimme die einseitigen Grenzwerte in $0$.",
+      "haben": [
+        "$f(x) = \\dfrac{x^2 + |x|}{x}$ auf $D = \\R \\setminus \\set{0}$"
+      ],
+      "wollen": {
+        "md": "$\\lim_{x \\to 0} f(x)$ existiert nicht; $\\lim_{x \\to 0^+} f(x)$ und $\\lim_{x \\to 0^-} f(x)$ sind bestimmt"
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "x": [
+            -2,
+            2
+          ],
+          "y": [
+            -3,
+            3
+          ],
+          "vars": [
+            {
+              "name": "n",
+              "min": 1,
+              "max": 40,
+              "value": 1,
+              "hidden": true
+            },
+            {
+              "name": "q",
+              "min": 0,
+              "max": 10,
+              "value": 10,
+              "hidden": true
+            },
+            {
+              "name": "h",
+              "min": 0,
+              "max": 1,
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "expr": "(x^2 + abs(x))/x",
+              "domain": [
+                0.0001,
+                2
+              ],
+              "samples": 200,
+              "label": "f",
+              "labelAt": 1.5
+            },
+            {
+              "expr": "(x^2 + abs(x))/x",
+              "domain": [
+                -2,
+                -0.0001
+              ],
+              "samples": 200
+            }
+          ],
+          "hlines": [
+            {
+              "y": "h > 0.5 ? 1 : 20"
+            },
+            {
+              "y": "h > 0.5 ? -1 : 20"
+            }
+          ],
+          "points": [
+            {
+              "x": "1/n + q",
+              "y": "1/n + 1 + q",
+              "color": "accent"
+            },
+            {
+              "x": "-1/n - q",
+              "y": "-1/n - 1 - q",
+              "color": "orange"
+            }
+          ]
+        },
+        "caption": "$f(x) = \\dfrac{x^2 + |x|}{x}$ auf $\\R \\setminus \\set{0}$."
+      },
+      "zuege": [
+        {
+          "frage": "Kann man nach $\\lim_{x \\to 0} f(x)$ überhaupt fragen, obwohl $f(0)$ fehlt?",
+          "wahl": [
+            {
+              "md": "Ja: $0$ ist Häufungspunkt von $\\R \\setminus \\set{0}$, etwa über $\\tfrac1n \\to 0$",
+              "richtig": true
+            },
+            {
+              "md": "Nein: $f(0)$ ist nicht definiert, also gibt es keinen Grenzwert",
+              "warum": "Der Grenzwert braucht $f(a)$ nicht, $a$ muss nicht in $D$ liegen. $\\tfrac{x^2 - 1}{x - 1}$ hat in $1$ den Grenzwert $2$, obwohl $1$ nicht im Definitionsbereich liegt."
+            },
+            {
+              "md": "Ja, und zwar weil $f$ auf $\\R \\setminus \\set{0}$ stetig ist",
+              "warum": "Stetigkeit auf $D$ sagt nichts über den Punkt $0$. Nötig ist, dass Folgen in $D \\setminus \\set{0}$ gegen $0$ laufen, also dass $0$ Häufungspunkt ist."
+            }
+          ],
+          "zeile": "$0$ ist Häufungspunkt von $D = \\R \\setminus \\set{0}$, denn $\\tfrac1n \\in D$ und $\\tfrac1n \\to 0$. Die Frage nach $\\lim_{x \\to 0} f(x)$ ist also sinnvoll.",
+          "grund": "Definition 12.18: Der Grenzwert ist für Häufungspunkte von $D$ erklärt.",
+          "stuetzt": [
+            "def-haeufungspunkt-menge"
+          ]
+        },
+        {
+          "frage": "Wie vereinfachst du $f$?",
+          "wahl": [
+            {
+              "md": "Fallweise: $x + 1$ für $x > 0$ und $x - 1$ für $x < 0$",
+              "richtig": true
+            },
+            {
+              "md": "Kürzen: $f(x) = x + 1$ auf ganz $\\R \\setminus \\set{0}$",
+              "warum": "$\\tfrac{|x|}{x}$ ist nur für $x > 0$ gleich $1$, für $x < 0$ ist es $-1$. Probe: $f(-1) = \\tfrac{1 + 1}{-1} = -2$, aber $-1 + 1 = 0$."
+            },
+            {
+              "md": "Kürzen: $f(x) = x + |x|$ auf ganz $\\R \\setminus \\set{0}$",
+              "warum": "$\\tfrac{|x|}{x}$ ist nicht $|x|$. Probe: $f(2) = \\tfrac{4 + 2}{2} = 3$, aber $2 + |2| = 4$."
+            }
+          ],
+          "zeile": "Für $x > 0$ ist $|x| = x$ und $f(x) = \\tfrac{x^2 + x}{x} = x + 1$; für $x < 0$ ist $|x| = -x$ und $f(x) = \\tfrac{x^2 - x}{x} = x - 1$.",
+          "grund": "Definition des Betrags, dann kürzen durch $x \\ne 0$.",
+          "szene": {
+            "caption": "Zwei Geradenstücke: $x + 1$ rechts von $0$, $x - 1$ links davon."
+          },
+          "stuetzt": []
+        },
+        {
+          "frage": "Womit zeigst du, dass kein Grenzwert existiert?",
+          "wahl": [
+            {
+              "md": "Mit zwei Folgen in $D$ gegen $0$, deren Bilder verschiedene Grenzwerte haben",
+              "richtig": true
+            },
+            {
+              "md": "Mit einer Folge gegen $0$, deren Bilder nicht gegen $f(0)$ streben",
+              "warum": "Das ist das Muster für Unstetigkeit, und $f(0)$ gibt es hier nicht. Der Grenzwert vergleicht die Bildfolgen untereinander, nicht mit einem Funktionswert."
+            },
+            {
+              "md": "Mit dem Nachweis, dass $f$ nahe $0$ unbeschränkt ist",
+              "warum": "$f$ ist nahe $0$ beschränkt: Auf $[-1, 1] \\setminus \\set{0}$ ist $|f(x)| \\le 2$. Beschränktheit entscheidet hier nichts."
+            }
+          ],
+          "zeile": "Es genügen zwei Folgen in $D$ gegen $0$, deren Bildfolgen verschiedene Grenzwerte haben: Die Definition verlangt für jede Testfolge denselben Grenzwert $\\lambda$.",
+          "grund": "Verneinung von Definition 12.18.2; Grenzwerte von Folgen sind eindeutig.",
+          "stuetzt": [
+            "def-funktionsgrenzwert",
+            "s-eindeutig"
+          ]
+        },
+        {
+          "frage": "Welche beiden Folgen nimmst du?",
+          "wahl": [
+            {
+              "md": "$x_n = \\tfrac1n$ und $y_n = -\\tfrac1n$",
+              "richtig": true
+            },
+            {
+              "md": "$x_n = \\tfrac1n$ und $y_n = \\tfrac{1}{2n}$",
+              "warum": "Beide kommen von rechts, beide Bildfolgen streben gegen $1$. Der Unterschied zeigt sich erst, wenn eine Folge von links kommt."
+            },
+            {
+              "md": "$x_n = \\tfrac1n$ und $y_n = -1$",
+              "warum": "$(y_n)$ konvergiert nicht gegen $0$, sondern ist konstant $-1$. Testfolgen müssen gegen die Stelle $0$ laufen."
+            }
+          ],
+          "zeile": "$x_n = \\tfrac1n$ und $y_n = -\\tfrac1n$ liegen in $D$ und konvergieren gegen $0$, aber $f(x_n) = \\tfrac1n + 1 \\to 1$ und $f(y_n) = -\\tfrac1n - 1 \\to -1$. Also existiert $\\lim_{x \\to 0} f(x)$ nicht.",
+          "grund": "Fallformeln aus dem zweiten Zug, dann die Summenregel für Folgen.",
+          "szene": {
+            "set": {
+              "q": 0,
+              "n": 1,
+              "h": 1
+            },
+            "to": {
+              "n": 30
+            },
+            "dur": 1800,
+            "caption": "Von rechts streben die Werte gegen $1$, von links gegen $-1$."
+          },
+          "stuetzt": [
+            "s-summe"
+          ]
+        },
+        {
+          "frage": "Was gilt für die einseitigen Grenzwerte?",
+          "wahl": [
+            {
+              "md": "Für jede Folge $x_n \\to 0$ mit $x_n > 0$ gilt $f(x_n) = x_n + 1 \\to 1$; links ebenso $-1$",
+              "richtig": true
+            },
+            {
+              "md": "$\\lim_{x \\to 0^+} f(x) = 1$, belegt durch die Folge $x_n = \\tfrac1n$",
+              "warum": "Der rechtsseitige Grenzwert verlangt $f(x_n) \\to 1$ für jede Folge in $(0, \\infty)$ gegen $0$. Eine Folge zeigt nur, dass $1$ der einzige Kandidat ist."
+            },
+            {
+              "md": "Keiner der beiden existiert, da der Grenzwert nicht existiert",
+              "warum": "Einseitige Grenzwerte können existieren, obwohl der Grenzwert fehlt; hier sind es $1$ und $-1$. Sie existieren genau dann beide und sind gleich, wenn der Grenzwert existiert."
+            }
+          ],
+          "zeile": "Für jede Folge $(x_n)$ in $(0, \\infty)$ mit $x_n \\to 0$ ist $f(x_n) = x_n + 1 \\to 1$, für jede Folge in $(-\\infty, 0)$ mit $x_n \\to 0$ ist $f(x_n) = x_n - 1 \\to -1$. Also $\\lim_{x \\to 0^+} f(x) = 1$ und $\\lim_{x \\to 0^-} f(x) = -1$.",
+          "grund": "Definition 12.20; auf jeder Seite gilt eine einzige Formel, und die Summenregel erledigt alle Folgen zugleich.",
+          "stuetzt": [
+            "def-einseitiger-grenzwert",
+            "s-summe"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$0$ ist als Häufungspunkt von $D$ begründet; dass $0 \\notin D$ ist, stört nicht.",
+          "Die Fallunterscheidung $|x| = x$ bzw. $|x| = -x$ ist ausgeführt.",
+          "Zwei Folgen in $D$ gegen $0$ mit Bildgrenzwerten $1$ und $-1$ sind angegeben.",
+          "Die einseitigen Grenzwerte sind für jede Folge der jeweiligen Seite gezeigt, nicht nur für eine."
+        ]
+      }
+    },
+    {
+      "id": "gauss-grenzwert",
+      "type": "choice",
+      "teil": "typen",
+      "md": "Was gilt für $\\lim_{x \\to 1} \\lfloor x \\rfloor$?",
+      "options": [
+        {
+          "md": "Er existiert nicht: $x_n = 1 - \\tfrac1n$ liefert $0$, $x_n = 1 + \\tfrac{1}{2n}$ liefert $1$.",
+          "correct": true
+        },
+        {
+          "md": "Er ist $1$, weil $\\lfloor 1 \\rfloor = 1$ ist.",
+          "why": "Der Grenzwert fragt nicht nach dem Funktionswert in $1$, sondern nur nach Folgen in $\\R \\setminus \\set{1}$. Von links sind alle Werte $0$."
+        },
+        {
+          "md": "Er ist $0$.",
+          "why": "Von rechts sind die Werte $1$: Für $x_n = 1 + \\tfrac{1}{2n}$ ist $\\lfloor x_n \\rfloor = 1$."
+        },
+        {
+          "md": "Er existiert nicht, weil $\\lfloor x \\rfloor$ in $1$ unstetig ist.",
+          "why": "Die Folgerung stimmt nicht: $f = 0$ außer $f(1) = 1$ ist in $1$ unstetig, hat dort aber den Grenzwert $0$. Entscheidend sind die zwei verschiedenen Grenzwerte der Testfolgen."
+        }
+      ],
+      "explain": "Für $x_n = 1 - \\tfrac1n$ ist $0 \\le x_n < 1$, also $\\lfloor x_n \\rfloor = 0$; für $x_n = 1 + \\tfrac{1}{2n}$ ist $1 < x_n < 2$, also $\\lfloor x_n \\rfloor = 1$. Beide Folgen laufen in $\\R \\setminus \\set{1}$ gegen $1$, die Bildfolgen haben verschiedene Grenzwerte. Die einseitigen Grenzwerte sind $0$ (links) und $1$ (rechts)."
+    },
+    {
+      "type": "numeric",
+      "label": "Stetige Fortsetzung und Nahtstellen",
+      "md": "Für welches $c$ ist $f(x) = x^2 + c$ ($x < 1$), $f(x) = 3x - 1$ ($x \\ge 1$) stetig?",
+      "answer": 1,
+      "tolerance": 0,
+      "placeholder": "c",
+      "explain": "Nach Bemerkung und Beispiel 12.21 ist $f$ in $1$ genau dann stetig, wenn beide einseitigen Grenzwerte gleich $f(1) = 2$ sind. Von rechts: $3x - 1 \\to 2$. Von links: $x^2 + c \\to 1 + c$. Also $1 + c = 2$, $c = 1$. An allen anderen Stellen ist $f$ ohnehin stetig: Nahe jeder Stelle $x \\ne 1$ stimmt $f$ mit einem Polynom überein, und Stetigkeit ist lokal (Bemerkung 12.17).",
+      "id": "v2",
+      "teil": "typen"
+    },
+    {
+      "id": "fortsetzung",
+      "type": "numeric",
+      "teil": "typen",
+      "md": "Welchen Wert muss $f(0)$ bekommen, damit $f(x) = \\dfrac{\\sqrt{1 + x} - 1}{x}$ (für $x \\in [-1, \\infty)$, $x \\ne 0$) stetig auf $[-1, \\infty)$ wird?",
+      "answer": 0.5,
+      "tolerance": 0.001,
+      "placeholder": "f(0)",
+      "hint": "Mit $\\sqrt{1 + x} + 1$ erweitern.",
+      "explain": "Erweitern mit $\\sqrt{1 + x} + 1$: $f(x) = \\dfrac{(1 + x) - 1}{x\\,(\\sqrt{1 + x} + 1)} = \\dfrac{1}{\\sqrt{1 + x} + 1}$ für $x \\ne 0$. Aus derselben Rechnung folgt $|\\sqrt{1 + x} - 1| = \\dfrac{|x|}{\\sqrt{1 + x} + 1} \\le |x|$, also $\\sqrt{1 + x} \\to 1$ für $x \\to 0$ und mit der Quotientenregel $f(x) \\to \\tfrac12$. Mit $f(0) := \\tfrac12$ ist das die stetige Fortsetzung (Beispiel 12.19.8); an den übrigen Stellen ist $f$ ohnehin stetig."
+    },
+    {
+      "id": "polynom-minus",
+      "type": "choice",
+      "teil": "typen",
+      "label": "Grenzwerte für x → ±∞",
+      "md": "Bestimme $\\lim_{x \\to -\\infty} \\bigl(-2x^5 + 3x^2 - 1\\bigr)$.",
+      "options": [
+        {
+          "md": "$+\\infty$",
+          "correct": true
+        },
+        {
+          "md": "$-\\infty$",
+          "why": "Das wäre richtig für $x \\to +\\infty$. Für $x \\to -\\infty$ zählt das Vorzeichen von $a_n(-1)^n = (-2)(-1)^5 = 2 > 0$."
+        },
+        {
+          "md": "$-2$",
+          "why": "Ein Grenzwert aus den Leitkoeffizienten (ihr Quotient) entsteht nur bei Quotienten zweier Polynome gleichen Grades. Ein Polynom vom Grad $\\ge 1$ wächst betragsmäßig über alle Grenzen."
+        },
+        {
+          "md": "Der Grenzwert existiert nicht.",
+          "why": "Ein Polynom vom Grad $n \\ge 1$ strebt für $x \\to -\\infty$ immer gegen $+\\infty$ oder $-\\infty$ (Bemerkung und Beispiel 12.21)."
+        }
+      ],
+      "explain": "$-2x^5 + 3x^2 - 1 = -2x^5\\bigl(1 - \\tfrac{3}{2x^3} + \\tfrac{1}{2x^5}\\bigr)$, und die Klammer strebt gegen $1$. Für $x \\to -\\infty$ ist $x^5 \\to -\\infty$, also $-2x^5 \\to +\\infty$. Kurz: Das Vorzeichen von $a_n(-1)^n = 2$ ist positiv."
+    },
+    {
+      "id": "ana1-t-landau",
+      "type": "gang",
+      "teil": "typen",
+      "label": "Mit o und O rechnen",
+      "titel": "O mal o ist o",
+      "md": "Lemma 12.24.3 (im Skript Übung): Aus $f_1 = O(f)$ und $g_1 = o(g)$ für $z \\to a$ folgt $f_1 g_1 = o(fg)$ für $z \\to a$.",
+      "haben": [
+        "$f_1 = O(f)$: Es gibt $\\delta_1 > 0$ und $C \\ge 0$ mit $|f_1(z)| \\le C\\,|f(z)|$ für $z \\in (D \\cap U_{\\delta_1}(a)) \\setminus \\set{a}$",
+        "$g_1 = o(g)$: Es gibt $\\delta_2 > 0$ und $\\varphi$ mit $\\varphi(z) \\to 0$ und $g_1 = \\varphi\\,g$ auf $(D \\cap U_{\\delta_2}(a)) \\setminus \\set{a}$"
+      ],
+      "wollen": {
+        "md": "$f_1 g_1 = o(fg)$ für $z \\to a$",
+        "entpackt": "Es gibt $\\delta > 0$ und $\\psi\\colon D \\cap U_\\delta(a) \\to \\C$ mit $\\psi(z) \\to 0$ für $z \\to a$ und $f_1(z)\\,g_1(z) = \\psi(z)\\,f(z)\\,g(z)$ für alle $z \\in (D \\cap U_\\delta(a)) \\setminus \\set{a}$."
+      },
+      "zuege": [
+        {
+          "frage": "Auf welcher Umgebung von $a$ arbeitest du?",
+          "wahl": [
+            {
+              "md": "$\\delta := \\min(\\delta_1, \\delta_2)$: dort gelten beide Voraussetzungen",
+              "richtig": true
+            },
+            {
+              "md": "$\\delta := \\max(\\delta_1, \\delta_2)$: dort gilt mindestens eine",
+              "warum": "Auf der größeren Umgebung kann eine Voraussetzung verletzt sein, etwa die Schranke $|f_1| \\le C|f|$ außerhalb von $U_{\\delta_1}(a)$. Gebraucht werden beide zugleich."
+            },
+            {
+              "md": "$\\delta := \\delta_1 \\delta_2$: dort gelten beide Voraussetzungen",
+              "warum": "Das Produkt kann größer sein als beide: $\\delta_1 = \\delta_2 = 2$ ergibt $4$. Dann liegt $U_\\delta(a)$ nicht in den beiden Umgebungen."
+            }
+          ],
+          "zeile": "Sei $\\delta := \\min(\\delta_1, \\delta_2)$ und $U := (D \\cap U_\\delta(a)) \\setminus \\set{a}$. Auf $U$ gelten $|f_1| \\le C|f|$ und $g_1 = \\varphi\\,g$.",
+          "grund": "Für $\\delta \\le \\delta_i$ ist $U_\\delta(a) \\subset U_{\\delta_i}(a)$, auch für $a = \\pm\\infty$.",
+          "stuetzt": [
+            "def-landau"
+          ]
+        },
+        {
+          "frage": "Wie definierst du $\\psi$?",
+          "wahl": [
+            {
+              "md": "$\\psi := \\varphi\\,\\tfrac{f_1}{f}$, wo $f(z) \\ne 0$, und $\\psi := 0$ sonst",
+              "richtig": true
+            },
+            {
+              "md": "$\\psi := \\varphi\\,\\tfrac{f_1}{f}$ auf ganz $U$, ohne Fallunterscheidung",
+              "warum": "$f$ darf auf $U$ Nullstellen haben, im Extremfall $f = 0$ auf ganz $U$. Dort ist der Quotient nicht erklärt, also auch $\\psi$ nicht."
+            },
+            {
+              "md": "$\\psi := C\\,\\varphi$ auf ganz $U$, mit der Schranke $C$",
+              "warum": "Damit hättest du nur $|f_1 g_1| \\le |C\\varphi|\\,|fg|$, eine Ungleichung. Klein-o verlangt eine Darstellung $f_1 g_1 = \\psi\\,fg$ mit Gleichheit."
+            }
+          ],
+          "zeile": "Setze $\\psi(z) := \\varphi(z)\\,\\tfrac{f_1(z)}{f(z)}$, falls $f(z) \\ne 0$, und $\\psi(z) := 0$ sonst (auch in $z = a$, falls $a \\in D$).",
+          "grund": "So ist $\\psi$ auf ganz $D \\cap U_\\delta(a)$ erklärt, wie Definition 12.22 es verlangt.",
+          "stuetzt": [
+            "def-landau"
+          ]
+        },
+        {
+          "frage": "Gilt $f_1 g_1 = \\psi\\,fg$ auch an Stellen mit $f(z) = 0$?",
+          "wahl": [
+            {
+              "md": "Ja: Dort ist $|f_1(z)| \\le C \\cdot 0$, beide Seiten sind $0$",
+              "richtig": true
+            },
+            {
+              "md": "Nein, diese Stellen nimmt man aus $U$ heraus",
+              "warum": "Die Gleichung muss auf ganz $U$ gelten; Stellen herausnehmen erlaubt die Definition nicht. Es ist auch nicht nötig, weil die $O$-Schranke dort $f_1 = 0$ erzwingt."
+            },
+            {
+              "md": "Ja: Dort ist auch $g(z) = 0$",
+              "warum": "$g$ muss dort nicht verschwinden; $f$ und $g$ sind unabhängig. Der Grund ist, dass $f_1(z) = 0$ ist."
+            }
+          ],
+          "zeile": "Für $z \\in U$ mit $f(z) \\ne 0$ ist $\\psi f g = \\varphi f_1 g = f_1 g_1$. Für $z \\in U$ mit $f(z) = 0$ ist $|f_1(z)| \\le C|f(z)| = 0$, also $f_1 g_1 = 0 = \\psi f g$.",
+          "grund": "Einsetzen der Definition von $\\psi$ und $g_1 = \\varphi g$; im zweiten Fall die Schranke aus $f_1 = O(f)$.",
+          "stuetzt": [
+            "def-landau"
+          ]
+        },
+        {
+          "frage": "Wie zeigst du $\\psi(z) \\to 0$ für $z \\to a$?",
+          "wahl": [
+            {
+              "md": "$|\\psi(z)| \\le C\\,|\\varphi(z)|$ auf $U$, und $\\varphi(z) \\to 0$",
+              "richtig": true
+            },
+            {
+              "md": "$\\tfrac{f_1}{f} \\to 0$ nahe $a$, also auch $\\psi \\to 0$",
+              "warum": "$f_1 = O(f)$ heißt nur, dass $\\tfrac{f_1}{f}$ beschränkt ist, nicht dass es gegen $0$ geht. Für $f_1 = f$ ist der Quotient konstant $1$."
+            },
+            {
+              "md": "$\\psi(a) = 0$ nach Definition, also $\\psi(z) \\to 0$",
+              "warum": "Der Grenzwert in $a$ sieht den Wert in $a$ nicht an, und $\\psi(a) := 0$ war frei gesetzt. Es kommt auf die Werte nahe $a$ an."
+            }
+          ],
+          "zeile": "Auf $U$ gilt $|\\psi(z)| \\le C|\\varphi(z)|$: für $f(z) \\ne 0$ wegen $\\tfrac{|f_1(z)|}{|f(z)|} \\le C$, sonst ist $\\psi(z) = 0$. Jede Testfolge $z_n \\to a$ liegt ab einem Index in $U$, und dort ist $|\\psi(z_n)| \\le C|\\varphi(z_n)| \\to 0$. Also $\\psi(z) \\to 0$ und $f_1 g_1 = o(fg)$.",
+          "grund": "Einschließung mit $\\varphi(z_n) \\to 0$.",
+          "stuetzt": [
+            "def-funktionsgrenzwert",
+            "s-einschliessung",
+            "def-landau"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$\\delta = \\min(\\delta_1, \\delta_2)$: beide Voraussetzungen auf derselben punktierten Umgebung.",
+          "$\\psi$ ist auch an Nullstellen von $f$ erklärt.",
+          "$f_1 g_1 = \\psi\\,fg$ ist in beiden Fällen gezeigt, $f(z) \\ne 0$ und $f(z) = 0$.",
+          "Die entscheidende Abschätzung $|\\psi| \\le C|\\varphi| \\to 0$ steht da."
+        ]
+      }
+    },
+    {
+      "id": "einbahn",
+      "type": "truefalse",
+      "teil": "typen",
+      "md": "Aus $f = o(g)$ und $h = o(g)$ für $z \\to a$ folgt $f = h$.",
+      "answer": false,
+      "explain": "Falsch: $z^2 = o(z)$ und $z^3 = o(z)$ für $z \\to 0$, aber $z^2 \\ne z^3$. $f = o(g)$ drückt eine Zugehörigkeit zur Klasse $o(g)$ aus; zwei Elemente derselben Klasse können verschieden sein (Bemerkung 12.23)."
+    },
+    {
+      "id": "ordnung",
+      "type": "choice",
+      "teil": "typen",
+      "md": "Was folgt aus $e^h = 1 + h + O(h^2)$ für $h \\to 0$?",
+      "options": [
+        {
+          "md": "$\\dfrac{e^h - 1}{h} \\to 1$ für $h \\to 0$",
+          "correct": true
+        },
+        {
+          "md": "$e^h - 1 = O(h^2)$ für $h \\to 0$",
+          "why": "Es ist $e^h - 1 = h + O(h^2)$, und $h$ ist nicht $O(h^2)$: $\\tfrac{h}{h^2} = \\tfrac1h$ ist nahe $0$ unbeschränkt."
+        },
+        {
+          "md": "$\\dfrac{e^h - 1}{h} \\to 0$ für $h \\to 0$",
+          "why": "Der Quotient ist $1 + \\tfrac{O(h^2)}{h} = 1 + O(h)$ und strebt deshalb gegen $1$, nicht gegen $0$. Der lineare Term $h$ in $e^h - 1$ bleibt nach Division durch $h$ als $1$ stehen."
+        },
+        {
+          "md": "$e^h - 1 - h = o(h^2)$ für $h \\to 0$",
+          "why": "$O(h^2)$ sagt nur, dass $\\tfrac{e^h - 1 - h}{h^2}$ beschränkt bleibt, nicht dass es gegen $0$ geht. Tatsächlich strebt der Quotient gegen $\\tfrac12$."
+        }
+      ],
+      "explain": "Aus $|e^h - 1 - h| \\le |h|^2$ für $|h| \\le 1$ folgt $\\Bigl|\\dfrac{e^h - 1}{h} - 1\\Bigr| = \\dfrac{|e^h - 1 - h|}{|h|} \\le |h| \\to 0$. In Symbolen: $O(h^2) = o(h)$ (Lemma 12.24.4 mit $h^2 = o(h)$), also $e^h = 1 + h + o(h)$. Das ist der Schritt, den die Differentialrechnung für $\\exp' = \\exp$ braucht."
+    },
+    {
+      "id": "neu1",
+      "type": "gen",
+      "gen": "ana-stetig",
+      "level": 1,
+      "label": "Nahtstelle",
+      "teil": "typen"
+    },
+    {
+      "id": "neu2",
+      "type": "gen",
+      "gen": "ana-stetig",
+      "level": 2,
+      "label": "Lücke schließen",
+      "teil": "typen"
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "teil": "typen",
+      "md": "Das Wichtigste:",
+      "points": [
+        "$\\lim_{z \\to a} f(z) = \\lambda$ heißt: $f(z_n) \\to \\lambda$ für jede Folge in $D \\setminus \\set{a}$ mit $z_n \\to a$; der Wert $f(a)$ spielt keine Rolle.",
+        "Der Grenzwert setzt voraus, dass $a$ Häufungspunkt von $D$ ist; $a$ selbst muss nicht in $D$ liegen.",
+        "In einem Häufungspunkt $a \\in D$ ist $f$ genau dann stetig, wenn der Grenzwert existiert und gleich $f(a)$ ist.",
+        "An Nahtstellen stückweise definierter Funktionen vergleicht man links- und rechtsseitigen Grenzwert mit dem Funktionswert.",
+        "Zwei Testfolgen mit verschiedenen Grenzwerten der Bilder zeigen, dass kein Grenzwert existiert.",
+        "$o(g)$ und $O(g)$ sind Klassen von Funktionen einer Größenordnung nahe $a$; $f = o(g)$ meint Zugehörigkeit, keine Gleichung."
+      ]
+    }
+  ]
+}

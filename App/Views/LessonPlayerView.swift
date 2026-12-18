@@ -554,6 +554,8 @@ struct LessonPlayerView: View {
             "logMistakes": session.logMistakes,
             // widgets offer a button for their vault note; handle(.vault) opens it in the sheet
             "vaultLinks": true,
+            // guided proofs as kept with the progress, also from other devices: the next run starts in the right pass
+            "gangs": model.state.gangJSON,
         ]
         // a free lab: its file is a lesson with the lab widget
         if let lab = session.labURL {
@@ -658,6 +660,9 @@ struct LessonPlayerView: View {
             finished = FinishedSheet(result: result, xp: xp)
         case .vault(let path, _):
             vaultNote = VaultNoteTarget(path: model.wikiPath(forVaultPath: path))
+        case .gang(let outcome):
+            // a free lab or a video proof records nothing; exams send none
+            if session.labURL == nil && session.videoProofTask == nil && session.mode != .exam { model.noteGang(outcome) }
         case .error(let text):
             runtimeError = text
         case .tools(let calculator, let formulas):

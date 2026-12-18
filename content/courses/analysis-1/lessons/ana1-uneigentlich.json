@@ -1,8 +1,8 @@
 {
   "id": "ana1-uneigentlich",
   "title": "Uneigentliche Integrale",
-  "subtitle": "Integrale über unendlich lange Intervalle und über Polstellen",
-  "source": "Lehrbuchstandard Analysis I, ergänzend zum Skript Jarohs",
+  "subtitle": "Integrale bis ins Unendliche und über Polstellen, dazu Jensen und Hölder",
+  "source": "Skript Jarohs, Kapitel 14 (Definition 14.27 bis Satz 14.34)",
   "vault": [
     {
       "path": "02 Wiki/Mathematik/03 Integrationstechniken/Uneigentliche Integrale.md",
@@ -17,87 +17,125 @@
       "title": "p-Reihe"
     }
   ],
+  "teile": {
+    "film": "Unendlich lang, endlich groß",
+    "begriff": "Integral als Grenzwert",
+    "satz": "Majorante, Integralkriterium, Jensen und Hölder",
+    "beweis": "Treppen unter und über dem Graphen",
+    "typen": "Berechnen, vergleichen, Reihen prüfen"
+  },
   "steps": [
     {
       "id": "film",
       "type": "anim",
-      "md": "Ein unendlich langes Gebiet kann eine endliche Fläche haben. Und das entscheidet zugleich über die Konvergenz von Reihen.",
-      "widget": "derivation",
+      "teil": "film",
+      "md": "Zwei Kurven, die beide gegen $0$ gehen. Unter der einen bleibt die Fläche bis ins Unendliche endlich, unter der anderen nicht.",
+      "widget": "plot",
       "params": {
-        "start": 0,
-        "lines": [
+        "x": [
+          0,
+          12.5
+        ],
+        "y": [
+          -0.05,
+          1.1
+        ],
+        "vars": [
           {
-            "tex": "\\int_1^\\infty\\frac{dx}{x^2} := \\lim_{R \\to \\infty}\\int_1^R\\frac{dx}{x^2}",
-            "why": "Definition über einen Grenzwert."
-          },
-          {
-            "tex": "= \\lim_{R \\to \\infty}\\Bigl[-\\frac1x\\Bigr]_1^R = \\lim_{R \\to \\infty}\\Bigl(1 - \\frac1R\\Bigr) = 1",
-            "why": "Endliche Fläche."
-          },
-          {
-            "tex": "\\int_1^\\infty\\frac{dx}{x} = \\lim_{R \\to \\infty}\\ln R = \\infty",
-            "why": "Bei $\\tfrac1x$ divergiert es."
-          },
-          {
-            "tex": "\\sum_{n=2}^N\\frac{1}{n^2} \\le \\int_1^N\\frac{dx}{x^2} \\le 1",
-            "why": "Integralkriterium: Die Treppe unter dem Graphen."
-          },
-          {
-            "tex": "\\sum\\frac{1}{n^p} < \\infty \\iff p > 1",
-            "why": "Reihe und Integral konvergieren gemeinsam."
+            "name": "R",
+            "min": 2,
+            "max": 12,
+            "value": 2,
+            "hidden": true
           }
-        ]
+        ],
+        "functions": [
+          {
+            "expr": "1/x^2",
+            "domain": [
+              1,
+              12
+            ],
+            "label": "1/x²",
+            "labelAt": 2.2
+          },
+          {
+            "expr": "1/x",
+            "domain": [
+              1,
+              12
+            ],
+            "label": "1/x",
+            "labelAt": 10.5,
+            "color": "orange"
+          }
+        ],
+        "areas": [
+          {
+            "f": "f2",
+            "from": 1,
+            "to": "R",
+            "color": "orange",
+            "opacity": 0.15
+          },
+          {
+            "f": "f",
+            "from": 1,
+            "to": "R",
+            "color": "accent",
+            "opacity": 0.3
+          }
+        ],
+        "riemann": [
+          {
+            "f": "f",
+            "from": 1,
+            "to": "max(2, floor(R))",
+            "n": "max(1, floor(R) - 1)",
+            "kind": "right",
+            "name": "S",
+            "color": "accent"
+          }
+        ],
+        "readout": "$R = {R|1}$. Fläche unter $1/x^2$ von $1$ bis $R$: ${1 - 1/R|3}$, unter $1/x$: ${ln(R)|3}$, Treppe: ${S|3}$"
       },
-      "int": [
-        "k"
-      ],
       "timeline": [
         {
-          "caption": "Ein Integral bis unendlich.",
-          "to": {
-            "k": 1
-          },
-          "dur": 900
+          "caption": "Von $1$ bis $R = 2$: unter $\\tfrac{1}{x^2}$ (weinrot) und unter $\\tfrac1x$ (orange) sammeln wir Fläche.",
+          "set": {
+            "R": 2
+          }
         },
         {
-          "caption": "Endlicher Wert.",
+          "caption": "Bis $R = 5$. Die weinrote Fläche ist $1 - \\tfrac1R$ und bleibt unter $1$. Die orange ist $\\ln R$ und wächst weiter.",
           "to": {
-            "k": 2
+            "R": 5
           },
-          "dur": 900
+          "dur": 2200
         },
         {
-          "caption": "Bei $\\tfrac1x$ nicht.",
+          "caption": "Bis $R = 12$. Die orange Fläche wächst ohne Grenze. Die Treppe unter der weinroten Kurve ist $\\sum_{k=2}^{N} \\tfrac{1}{k^2}$; sie liegt unter der Fläche, also bleibt auch die Reihe beschränkt. So arbeitet das Integralkriterium.",
           "to": {
-            "k": 3
+            "R": 12
           },
-          "dur": 900
-        },
-        {
-          "caption": "Vergleich mit einer Reihe.",
-          "to": {
-            "k": 4
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Das $p$-Kriterium.",
-          "to": {
-            "k": 5
-          },
-          "dur": 900
+          "dur": 2600,
+          "hold": 9000
         }
       ]
     },
     {
+      "id": "intuition",
       "type": "text",
-      "md": "Uneigentliche Integrale definiert man als Grenzwerte: $\\int_a^\\infty f = \\lim_{R \\to \\infty}\\int_a^R f$ und, bei einer Polstelle in $a$, $\\int_a^b f = \\lim_{\\varepsilon \\to 0^+}\\int_{a+\\varepsilon}^b f$.\n\nMerkregel: $\\int_1^\\infty x^{-p}$ konvergiert für $p > 1$, $\\int_0^1 x^{-p}$ für $p < 1$.",
-      "id": "t1"
+      "teil": "begriff",
+      "label": "Intuition",
+      "md": "Das Riemann-Integral kennt nur beschränkte Funktionen auf kompakten Intervallen. Über $[1, \\infty)$ oder bis an eine Polstelle integriert man deshalb nur bis zu einer Stelle $y$ davor und lässt $y$ wandern. Hat die Fläche dabei einen Grenzwert, ist er der Wert des **uneigentlichen Integrals**."
     },
     {
+      "id": "definition",
       "type": "text",
-      "md": "> [!theorem] Integralkriterium\n> Ist $f \\ge 0$ monoton fallend auf $[1, \\infty)$, so konvergiert $\\sum_{n \\ge 1}f(n)$ genau dann, wenn $\\int_1^\\infty f(x)\\,dx$ konvergiert.",
-      "id": "t2"
+      "teil": "begriff",
+      "label": "Definition",
+      "md": "> [!definition] Uneigentliches Integral (Definition 14.27)\n> Sei $I$ ein Intervall mit Randpunkten $a < b$ in $\\R \\cup \\{\\pm\\infty\\}$ und $f\\colon I \\to \\R$.\n> 1. $a \\in I$, $b \\notin I$, $f$ auf jedem $[a, y] \\subset I$ integrierbar: $\\int_a^b f(t)\\,dt := \\lim_{y \\to b} \\int_a^y f(t)\\,dt$, falls der Grenzwert existiert.\n> 2. $b \\in I$, $a \\notin I$: ebenso mit $\\lim_{y \\to a} \\int_y^b f(t)\\,dt$.\n> 3. $a, b \\notin I$: an einem $c \\in I$ teilen, $\\int_a^b f := \\int_a^c f + \\int_c^b f$. **Beide** Teile müssen im Sinne von 1 und 2 existieren; dann ist die Wahl von $c$ gleichgültig.\n\n> [!beispiel] Beispiel (Beispiel 14.28)\n> $\\int_0^1 t^s\\,dt = \\frac{1}{s+1}$ für $s > -1$, obwohl $t^s$ für $s < 0$ bei $0$ unbeschränkt ist. $\\int_1^\\infty t^s\\,dt = -\\frac{1}{s+1}$ für $s < -1$.\n\n> [!beispiel] Nichtbeispiel\n> $\\int_0^\\infty t^s\\,dt$ existiert für kein $s$: Der Teil über $(0, 1]$ verlangt $s > -1$, der über $[1, \\infty)$ verlangt $s < -1$.\n> $\\int_{-\\infty}^\\infty x\\,dx$ existiert nicht, obwohl $\\int_{-R}^R x\\,dx = 0$ für jedes $R$: Schon $\\int_0^\\infty x\\,dx = \\lim_{y \\to \\infty} \\tfrac{y^2}{2}$ gibt es nicht."
     },
     {
       "id": "notiz",
@@ -160,7 +198,8 @@
         "md": "Berechne $\\displaystyle\\int_1^\\infty \\frac{1}{x^2}\\,\\mathrm dx$.",
         "answer": 1,
         "explain": "$\\displaystyle\\lim_{b \\to \\infty} \\Big[-\\tfrac1x\\Big]_1^b = \\lim_{b \\to \\infty}\\left(1 - \\tfrac1b\\right) = 1$."
-      }
+      },
+      "teil": "begriff"
     },
     {
       "id": "notiz2",
@@ -247,7 +286,8 @@
           }
         ],
         "explain": "$f(x) = \\tfrac{1}{x \\ln x}$ ist stetig, positiv und fallend. Substitution $u = \\ln x$ gibt $\\ln u$, und das wächst über alle Grenzen."
-      }
+      },
+      "teil": "begriff"
     },
     {
       "id": "notiz3",
@@ -337,107 +377,726 @@
           }
         ],
         "explain": "$\\sum \\tfrac{1}{n^p}$ konvergiert genau für $p > 1$. $n\\sqrt n = n^{3/2}$; bei $p = 1$ (harmonisch) und $p = \\tfrac12$ divergiert sie."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "sym",
+      "type": "truefalse",
+      "teil": "begriff",
+      "md": "$\\int_{-\\infty}^{\\infty} x\\,dx$ existiert und ist $0$, weil $\\int_{-R}^{R} x\\,dx = 0$ für alle $R > 0$.",
+      "answer": false,
+      "whyNot": "Der symmetrische Grenzwert ist nicht die Definition: Fehlen beide Randpunkte, muss jede Hälfte für sich existieren.",
+      "explain": "Nach Definition 14.27.3 teilt man etwa bei $c = 0$. Dann müsste $\\int_0^\\infty x\\,dx = \\lim_{y \\to \\infty} \\tfrac{y^2}{2}$ existieren, und das tut es nicht. Dass sich $\\int_{-R}^R x\\,dx = 0$ ergibt, liegt nur an der Symmetrie der Grenzen: Mit $\\int_{-R}^{2R} x\\,dx = \\tfrac{3R^2}{2}$ käme etwas ganz anderes heraus."
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Bemerkung 14.29 (Majorantenkriterium)\n> Sind $f, g\\colon I \\to \\R$ auf jedem kompakten Teilintervall von $I$ integrierbar und gilt $|f| \\le g$ auf $I$, so folgt aus der Existenz von $\\int_a^b g$ die von $\\int_a^b f$.\n>\n> Ohne Betrag geht es nicht: $f \\equiv -1 \\le 0 = g$ auf $[1, \\infty)$, aber $\\int_1^\\infty (-1)\\,dt$ existiert nicht.\n\n> [!satz] Satz 14.30 (Integralkriterium)\n> Ist $c \\in \\N$ und $f\\colon [c, \\infty) \\to [0, \\infty)$ monoton fallend, so konvergiert $\\sum_{k=c}^\\infty f(k)$ genau dann, wenn $\\int_c^\\infty f(t)\\,dt$ existiert.\n\n**Warum die Voraussetzungen?**\n- Monoton fallend: $f(t) = |\\sin(\\pi t)|$ ist an allen ganzen Zahlen $0$, die Reihe konvergiert. Das Integral nicht, jeder Bogen trägt $\\tfrac{2}{\\pi}$.\n- Nichtnegativ: Damit wachsen Partialsummen und Integrale, und Konvergenz heißt Beschränktheit. Nimmt eine fallende Funktion einen negativen Wert an, divergieren ohnehin beide.\n- Das Integral entscheidet nur über Konvergenz. Den Wert der Reihe liefert es nicht."
+    },
+    {
+      "id": "satz2",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 14.32 (Jensensche Ungleichung)\n> Sei $\\varphi\\colon \\R \\to \\R$ konvex.\n> 1. Für $\\lambda_1, \\dots, \\lambda_n \\in [0, 1]$ mit $\\sum_k \\lambda_k = 1$ und $x_1, \\dots, x_n \\in \\R$ gilt $\\varphi\\bigl(\\sum_k \\lambda_k x_k\\bigr) \\le \\sum_k \\lambda_k\\,\\varphi(x_k)$.\n> 2. Ist $\\rho\\colon (a, b) \\to [0, \\infty)$ mit $\\int_a^b \\rho = 1$ und existiert $\\int_a^b \\rho f$, so gilt $\\varphi\\bigl(\\int_a^b \\rho f\\bigr) \\le \\int_a^b \\rho\\,\\varphi(f)$.\n>\n> Ist $\\varphi \\ge 0$, so gilt 2. für jedes $f \\ge 0$, auch wenn $\\int_a^b \\rho f = \\infty$ ist (Bemerkung 14.33). Ohne Konvexität bricht es: $\\varphi(t) = -t^2$ mit $x_{1,2} = \\pm1$ und $\\lambda_{1,2} = \\tfrac12$ gibt links $0$, rechts $-1$.\n\n> [!satz] Satz 14.34 (Höldersche Ungleichung)\n> Seien $p \\in (1, \\infty)$ und $p' = \\tfrac{p}{p-1}$, also $\\tfrac1p + \\tfrac1{p'} = 1$. Dann gilt $\\sum_{k=1}^n |x_k y_k| \\le \\bigl(\\sum_k |x_k|^p\\bigr)^{1/p}\\bigl(\\sum_k |y_k|^{p'}\\bigr)^{1/p'}$ und ebenso $\\int_a^b |fg| \\le \\bigl(\\int_a^b |f|^p\\bigr)^{1/p}\\bigl(\\int_a^b |g|^{p'}\\bigr)^{1/p'}$, sofern die rechte Seite existiert.\n>\n> Für $p = p' = 2$ ist das die Cauchy-Schwarz-Ungleichung. Beweisidee: Jensen mit der konvexen Funktion $\\varphi(t) = |t|^{p'}$ und den Gewichten $\\lambda_k = |x_k|^p / \\sum_j |x_j|^p$."
+    },
+    {
+      "id": "ana1-s-integralkriterium",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-integralkriterium",
+      "titel": "Integralkriterium",
+      "md": "Satz 14.30: Für fallendes $f \\ge 0$ konvergieren Reihe und Integral gemeinsam. Der Beweis schließt das Integral zwischen zwei Treppen ein.",
+      "haben": [
+        "$c \\in \\N$",
+        "$f\\colon [c, \\infty) \\to [0, \\infty)$ monoton fallend"
+      ],
+      "wollen": {
+        "md": "$\\sum_{k=c}^\\infty f(k)$ konvergiert $\\iff$ $\\int_c^\\infty f(t)\\,dt$ existiert",
+        "entpackt": "$\\bigl(\\sum_{k=c}^N f(k)\\bigr)_N$ konvergiert $\\iff$ $\\lim_{y \\to \\infty} \\int_c^y f(t)\\,dt$ existiert in $\\R$"
+      },
+      "zuege": [
+        {
+          "frage": "Was liefert die Monotonie von $f$ auf einem Intervall $[k-1, k]$?",
+          "wahl": [
+            {
+              "md": "$f(k) \\le f(t) \\le f(k-1)$ für $t \\in [k-1, k]$",
+              "richtig": true
+            },
+            {
+              "md": "$f(k-1) \\le f(t) \\le f(k)$ für $t \\in [k-1, k]$",
+              "warum": "Die Richtung ist vertauscht: $f$ fällt, also ist der linke Randwert der größte. Für $f(t) = \\tfrac1t$ und $k = 2$ ist $f(1) = 1 > \\tfrac12 = f(2)$."
+            },
+            {
+              "md": "$f(t) = f(k)$ für alle $t \\in [k-1, k]$",
+              "warum": "$f$ ist keine Treppenfunktion: Für $f(t) = \\tfrac1t$ ist $f(\\tfrac32) = \\tfrac23 \\ne \\tfrac12 = f(2)$."
+            }
+          ],
+          "zeile": "Für $k \\ge c + 1$ und $t \\in [k-1, k]$ gilt $f(k) \\le f(t) \\le f(k-1)$.",
+          "grund": "$f$ ist monoton fallend und $k - 1 \\le t \\le k$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Wie wird daraus eine Aussage über $\\int_{k-1}^k f(t)\\,dt$?",
+          "wahl": [
+            {
+              "md": "Integrieren: $f(k) \\le \\int_{k-1}^k f \\le f(k-1)$",
+              "richtig": true
+            },
+            {
+              "md": "Mittelwertsatz: $\\int_{k-1}^k f = f(\\xi)$ für ein $\\xi$",
+              "warum": "Der Mittelwertsatz der Integralrechnung braucht stetiges $f$. Die fallende Treppe mit Wert $1$ auf $[k-1, k-\\tfrac12]$ und $0$ danach hat das Integral $\\tfrac12$, nimmt den Wert $\\tfrac12$ aber nicht an."
+            },
+            {
+              "md": "Ableiten: Aus $f' \\le 0$ folgt die Abschätzung",
+              "warum": "$f$ ist nur monoton, nicht differenzierbar: Eine fallende Treppe hat an ihren Sprüngen keine Ableitung."
+            }
+          ],
+          "zeile": "$f$ ist auf $[k-1, k]$ monoton, also integrierbar, und die Monotonie des Integrals gibt $f(k) = \\int_{k-1}^k f(k)\\,dt \\le \\int_{k-1}^k f(t)\\,dt \\le f(k-1)$.",
+          "grund": "Monotone Funktionen sind integrierbar (Beispiel 14.10); das Intervall hat die Länge $1$.",
+          "stuetzt": [
+            "s-monoton-integrierbar",
+            "s-integral-linear"
+          ]
+        },
+        {
+          "frage": "Wie fasst du die Abschätzungen für $k = c + 1, \\dots, N$ zusammen?",
+          "wahl": [
+            {
+              "md": "$\\sum_{k=c+1}^N f(k) \\le \\int_c^N f \\le \\sum_{k=c}^{N-1} f(k)$",
+              "richtig": true
+            },
+            {
+              "md": "$\\sum_{k=c}^N f(k) \\le \\int_c^N f \\le \\sum_{k=c}^{N} f(k)$",
+              "warum": "Links ist ein Summand zu viel: Für $f \\equiv 1$ und $c = 1$ steht links $N$, in der Mitte $N - 1$."
+            },
+            {
+              "md": "$\\int_c^N f \\le \\sum_{k=c+1}^N f(k)$",
+              "warum": "Die Treppe aus den rechten Randwerten liegt unter dem Graphen, nicht darüber: Für $f(t) = \\tfrac{1}{t^2}$, $c = 1$, $N = 2$ ist $\\int_1^2 f = \\tfrac12 > \\tfrac14 = f(2)$."
+            }
+          ],
+          "zeile": "Summation über $k = c + 1, \\dots, N$ mit $\\int_c^N f = \\sum_{k=c+1}^N \\int_{k-1}^k f$ gibt $\\sum_{k=c+1}^N f(k) \\le \\int_c^N f(t)\\,dt \\le \\sum_{k=c}^{N-1} f(k)$ für alle $N \\ge c + 1$.",
+          "grund": "Intervalladditivität; rechts läuft der Index $k - 1$ von $c$ bis $N - 1$.",
+          "stuetzt": [
+            "s-additivitaet"
+          ]
+        },
+        {
+          "frage": "Warum genügt es jetzt, Beschränktheit zu vergleichen?",
+          "wahl": [
+            {
+              "md": "Partialsummen und $\\int_c^y f$ wachsen, wegen $f \\ge 0$",
+              "richtig": true
+            },
+            {
+              "md": "Beschränkte Folgen konvergieren immer",
+              "warum": "$(-1)^n$ ist beschränkt und divergent. Erst Beschränktheit zusammen mit Monotonie gibt Konvergenz."
+            },
+            {
+              "md": "Aus $f(k) \\to 0$ folgt schon die Konvergenz",
+              "warum": "Für $f(t) = \\tfrac1t$ gilt $f(k) \\to 0$, und die harmonische Reihe divergiert."
+            }
+          ],
+          "zeile": "Wegen $f \\ge 0$ wachsen $S_N := \\sum_{k=c}^N f(k)$ in $N$ und $I(y) := \\int_c^y f(t)\\,dt$ in $y$. Also konvergiert die Reihe genau dann, wenn $(S_N)$ beschränkt ist, und $\\lim_{y \\to \\infty} I(y)$ existiert genau dann, wenn $I$ beschränkt ist.",
+          "grund": "Satz 10.5 für die Reihe. Für $I$: Ist $s = \\sup_y I(y) < \\infty$ und $\\varepsilon > 0$, so gibt es $y_0$ mit $I(y_0) > s - \\varepsilon$, und für $y \\ge y_0$ ist $s - \\varepsilon < I(y) \\le s$.",
+          "stuetzt": [
+            "s-reihe-beschraenkt",
+            "s-monotonie",
+            "def-uneigentliches-integral"
+          ]
+        },
+        {
+          "frage": "Die Reihe konvergiere. Wie schätzt du $\\int_c^y f$ für reelles $y \\ge c$ ab?",
+          "wahl": [
+            {
+              "md": "Mit ganzem $N \\ge y$: $\\int_c^y f \\le \\int_c^N f \\le \\sum_{k=c}^{N-1} f(k)$",
+              "richtig": true
+            },
+            {
+              "md": "Mit ganzem $N \\ge y$: $\\int_c^y f \\le \\sum_{k=c+1}^{N} f(k)$",
+              "warum": "Die Summe ab $c + 1$ ist eine untere Schranke des Integrals, keine obere: Für $f(t) = \\tfrac{1}{t^2}$, $c = 1$ und $y = N = 2$ ist $\\int_1^2 f = \\tfrac12 > \\tfrac14$."
+            },
+            {
+              "md": "$\\int_c^y f \\le f(c)\\,(y - c)$, also ist $\\int_c^y f$ beschränkt",
+              "warum": "Die Ungleichung stimmt, der Schluss nicht: $f(c)\\,(y - c)$ wächst mit $y$ über alle Grenzen und beschränkt nichts."
+            }
+          ],
+          "zeile": "Sei $y \\ge c$ und $N \\in \\N$ mit $N \\ge \\max(y, c + 1)$. Dann ist $I(y) \\le I(N) \\le \\sum_{k=c}^{N-1} f(k) \\le \\sum_{k=c}^\\infty f(k)$. Also ist $I$ beschränkt, und $\\int_c^\\infty f$ existiert.",
+          "grund": "$I$ wächst (Zeile 4), dann die rechte Ungleichung aus Zeile 3; die Partialsummen sind durch den Reihenwert beschränkt.",
+          "stuetzt": [
+            "s-integral-linear"
+          ]
+        },
+        {
+          "frage": "Das Integral existiere. Wie schätzt du die Partialsummen $S_N$ ab?",
+          "wahl": [
+            {
+              "md": "$S_N \\le f(c) + \\int_c^N f \\le f(c) + \\int_c^\\infty f$",
+              "richtig": true
+            },
+            {
+              "md": "$S_N \\le \\int_c^N f \\le \\int_c^\\infty f$",
+              "warum": "Das Glied $f(c)$ fehlt: Für $f(t) = \\tfrac{1}{t^2}$, $c = 1$ und $N = 2$ ist $S_2 = \\tfrac54 > \\tfrac12 = \\int_1^2 f$."
+            },
+            {
+              "md": "Aus $\\int_c^\\infty f < \\infty$ folgt $f(k) \\to 0$, das reicht",
+              "warum": "$f(k) \\to 0$ ist nur notwendig: Bei $f(t) = \\tfrac1t$ gilt es, und die Reihe divergiert."
+            }
+          ],
+          "zeile": "Für $N \\ge c + 1$ ist $S_N = f(c) + \\sum_{k=c+1}^N f(k) \\le f(c) + \\int_c^N f(t)\\,dt \\le f(c) + \\int_c^\\infty f(t)\\,dt$. Also ist $(S_N)$ beschränkt, und die Reihe konvergiert.",
+          "grund": "Linke Ungleichung aus Zeile 3; $I$ wächst gegen $\\int_c^\\infty f$ (Zeile 4).",
+          "stuetzt": [
+            "s-reihe-beschraenkt"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$f(k) \\le \\int_{k-1}^k f \\le f(k-1)$ ist mit der Monotonie von $f$ und des Integrals begründet, die Integrierbarkeit monotoner Funktionen genannt.",
+          "Die Kette $\\sum_{k=c+1}^N f(k) \\le \\int_c^N f \\le \\sum_{k=c}^{N-1} f(k)$ steht mit richtigen Indizes da.",
+          "Aus $f \\ge 0$ folgt, dass Partialsummen und $y \\mapsto \\int_c^y f$ wachsen; Konvergenz ist auf Beschränktheit zurückgeführt.",
+          "Die Richtung Reihe $\\Rightarrow$ Integral behandelt reelle $y$ über ein ganzes $N \\ge y$.",
+          "Die Richtung Integral $\\Rightarrow$ Reihe nimmt das Glied $f(c)$ mit."
+        ]
       }
     },
     {
       "type": "numeric",
-      "label": "Rechnen",
+      "label": "Uneigentliches Integral berechnen",
       "md": "Berechne $\\int_1^\\infty\\tfrac{dx}{x^3}$.",
       "answer": 0.5,
       "tolerance": 0.0001,
       "placeholder": "Wert",
-      "explain": "$\\bigl[-\\tfrac{1}{2x^2}\\bigr]_1^\\infty = \\tfrac12$.",
-      "id": "n1"
+      "explain": "$\\int_1^y x^{-3}\\,dx = -\\tfrac{1}{2x^2}\\Big|_1^y = \\tfrac12 - \\tfrac{1}{2y^2} \\to \\tfrac12$ für $y \\to \\infty$.",
+      "id": "n1",
+      "teil": "typen"
     },
     {
       "type": "numeric",
-      "label": "Rechnen",
       "md": "Berechne $\\int_0^1\\tfrac{dx}{\\sqrt x}$.",
       "answer": 2,
       "tolerance": 0,
       "placeholder": "Wert",
-      "explain": "$[2\\sqrt x]_0^1 = 2$: Die Polstelle ist integrierbar, weil $p = \\tfrac12 < 1$.",
-      "id": "n2"
+      "explain": "$\\int_\\varepsilon^1 x^{-1/2}\\,dx = 2\\sqrt x\\,\\Big|_\\varepsilon^1 = 2 - 2\\sqrt\\varepsilon \\to 2$ für $\\varepsilon \\to 0$. Die Polstelle schadet nicht, weil $s = -\\tfrac12 > -1$ (Beispiel 14.28).",
+      "id": "n2",
+      "teil": "typen"
+    },
+    {
+      "id": "rechenfilm",
+      "type": "anim",
+      "md": "Zwei uneigentliche Integrale Zeile für Zeile, dann der Vergleich mit einer Reihe.",
+      "widget": "derivation",
+      "params": {
+        "start": 0,
+        "lines": [
+          {
+            "tex": "\\int_1^\\infty\\frac{dx}{x^2} := \\lim_{R \\to \\infty}\\int_1^R\\frac{dx}{x^2}",
+            "why": "Definition über einen Grenzwert."
+          },
+          {
+            "tex": "= \\lim_{R \\to \\infty}\\Bigl[-\\frac1x\\Bigr]_1^R = \\lim_{R \\to \\infty}\\Bigl(1 - \\frac1R\\Bigr) = 1",
+            "why": "Endliche Fläche."
+          },
+          {
+            "tex": "\\int_1^\\infty\\frac{dx}{x} = \\lim_{R \\to \\infty}\\ln R = \\infty",
+            "why": "Bei $\\tfrac1x$ divergiert es."
+          },
+          {
+            "tex": "\\sum_{n=2}^N\\frac{1}{n^2} \\le \\int_1^N\\frac{dx}{x^2} \\le 1",
+            "why": "Integralkriterium: Die Treppe unter dem Graphen."
+          },
+          {
+            "tex": "\\sum\\frac{1}{n^p} < \\infty \\iff p > 1",
+            "why": "Reihe und Integral konvergieren gemeinsam."
+          }
+        ]
+      },
+      "int": [
+        "k"
+      ],
+      "timeline": [
+        {
+          "caption": "Ein Integral bis unendlich.",
+          "to": {
+            "k": 1
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Endlicher Wert.",
+          "to": {
+            "k": 2
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Bei $\\tfrac1x$ nicht.",
+          "to": {
+            "k": 3
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Vergleich mit einer Reihe.",
+          "to": {
+            "k": 4
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Das $p$-Kriterium.",
+          "to": {
+            "k": 5
+          },
+          "dur": 900
+        }
+      ],
+      "teil": "typen"
     },
     {
       "type": "numeric",
-      "label": "Klausur",
       "md": "Berechne $\\int_0^\\infty x^2e^{-x}\\,dx$.",
       "answer": 2,
       "tolerance": 0,
       "placeholder": "Wert",
-      "explain": "$\\Gamma(3) = 2! = 2$, durch zweimal partielle Integration.",
-      "id": "n3"
+      "explain": "Zweimal partielle Integration auf $[0, y]$: $\\int_0^y x^2 e^{-x}\\,dx = \\bigl(-x^2 - 2x - 2\\bigr)e^{-x}\\Big|_0^y = 2 - (y^2 + 2y + 2)e^{-y} \\to 2$, weil $e^{-y}$ jedes Polynom schlägt.",
+      "id": "n3",
+      "teil": "typen"
+    },
+    {
+      "type": "numeric",
+      "label": "Ausblick",
+      "md": "Berechne $\\int_{-\\infty}^\\infty e^{-x^2}\\,dx$ (vier Nachkommastellen).",
+      "answer": 1.7725,
+      "tolerance": 0.0002,
+      "placeholder": "Wert",
+      "explain": "Der Wert ist $\\sqrt\\pi \\approx 1{,}7725$. Dass das Integral existiert, zeigt schon die Majorante $e^{-|x|}$ für $|x| \\ge 1$. Den Wert liefert erst Analysis II: Man quadriert das Integral und rechnet das Doppelintegral in Polarkoordinaten; eine Stammfunktion von $e^{-x^2}$ in geschlossener Form gibt es nicht.",
+      "id": "n4",
+      "teil": "typen"
+    },
+    {
+      "id": "ana1-t-majorante",
+      "type": "gang",
+      "teil": "typen",
+      "label": "Konvergenz mit Majorante",
+      "titel": "Majorante bis unendlich",
+      "md": "Zeige, dass $\\int_0^\\infty \\dfrac{\\sin x}{1 + x^2}\\,dx$ existiert. Eine Stammfunktion des Integranden kennst du nicht.",
+      "haben": [
+        "$f(x) = \\dfrac{\\sin x}{1 + x^2}$ für $x \\in [0, \\infty)$"
+      ],
+      "wollen": {
+        "md": "$\\int_0^\\infty f(x)\\,dx$ existiert",
+        "entpackt": "$\\lim_{y \\to \\infty} \\int_0^y f(x)\\,dx$ existiert in $\\R$"
+      },
+      "zuege": [
+        {
+          "frage": "Ist $\\int_0^y f(x)\\,dx$ für jedes $y > 0$ überhaupt erklärt?",
+          "wahl": [
+            {
+              "md": "Ja, $f$ ist auf $[0, y]$ stetig, also integrierbar",
+              "richtig": true
+            },
+            {
+              "md": "Erst, wenn man eine Stammfunktion von $f$ kennt",
+              "warum": "Integrierbarkeit folgt aus der Stetigkeit (Satz 14.12). Eine Stammfunktion in geschlossener Form braucht man dafür nicht."
+            },
+            {
+              "md": "Nur für $y \\le \\pi$, solange $\\sin x \\ge 0$ ist",
+              "warum": "Das Vorzeichen spielt für die Integrierbarkeit keine Rolle; auch Funktionen mit negativen Werten sind integrierbar."
+            }
+          ],
+          "zeile": "$f$ ist stetig, also für jedes $y > 0$ auf $[0, y]$ integrierbar; zu untersuchen ist $\\lim_{y \\to \\infty} \\int_0^y f(x)\\,dx$.",
+          "grund": "Satz 14.12; das ist Fall 1 von Definition 14.27 mit $a = 0$, $b = \\infty$.",
+          "stuetzt": [
+            "s-stetig-integrierbar",
+            "def-uneigentliches-integral"
+          ]
+        },
+        {
+          "frage": "Welche Ungleichung muss eine Majorante $g$ erfüllen?",
+          "wahl": [
+            {
+              "md": "$|f| \\le g$ auf ganz $[0, \\infty)$",
+              "richtig": true
+            },
+            {
+              "md": "$f \\le g$ auf ganz $[0, \\infty)$",
+              "warum": "Ohne Betrag reicht es nicht: $-1 \\le 0$ auf $[1, \\infty)$, und $\\int_1^\\infty 0\\,dx$ existiert, $\\int_1^\\infty (-1)\\,dx$ aber nicht."
+            },
+            {
+              "md": "$g \\le |f|$ auf ganz $[0, \\infty)$",
+              "warum": "Das ist eine Minorante. Sie kann nur Divergenz von $\\int |f|$ zeigen, nie Existenz."
+            }
+          ],
+          "zeile": "Gesucht ist ein $g$ mit $|f| \\le g$ auf $[0, \\infty)$, das auf jedem $[0, y]$ integrierbar ist und für das $\\int_0^\\infty g$ existiert.",
+          "grund": "Das sind die Voraussetzungen von Bemerkung 14.29; $f$ selbst ist auf jedem $[0, y]$ integrierbar (Zeile 1).",
+          "stuetzt": [
+            "s-majorante-integral"
+          ]
+        },
+        {
+          "frage": "Welche Majorante wählst du?",
+          "wahl": [
+            {
+              "md": "$g(x) = \\dfrac{1}{1 + x^2}$",
+              "richtig": true
+            },
+            {
+              "md": "$g(x) = \\dfrac{1}{x^2}$",
+              "warum": "Für $x > 0$ gilt zwar $|f| \\le \\tfrac{1}{x^2}$, aber $\\int_0^1 \\tfrac{dx}{x^2}$ existiert nicht (Beispiel 14.28 mit $s = -2$). Außerdem ist $\\tfrac{1}{x^2}$ in $0$ nicht erklärt."
+            },
+            {
+              "md": "$g(x) = \\dfrac{1}{1 + x}$",
+              "warum": "$|f| \\le \\tfrac{1}{1+x}$ stimmt, aber $\\int_0^y \\tfrac{dx}{1+x} = \\ln(1 + y) \\to \\infty$. Eine Majorante ohne Integral beweist nichts."
+            }
+          ],
+          "zeile": "Für $x \\ge 0$ gilt $|f(x)| = \\dfrac{|\\sin x|}{1 + x^2} \\le \\dfrac{1}{1 + x^2} =: g(x)$, und $g$ ist stetig.",
+          "grund": "$|\\sin x| \\le 1$; als stetige Funktion ist $g$ auf jedem $[0, y]$ integrierbar.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Existiert $\\int_0^\\infty g(x)\\,dx$?",
+          "wahl": [
+            {
+              "md": "Ja: $\\int_0^y g = \\arctan y \\to \\tfrac{\\pi}{2}$",
+              "richtig": true
+            },
+            {
+              "md": "Ja, weil $g(x) \\to 0$ für $x \\to \\infty$",
+              "warum": "Das reicht nicht: Auch $\\tfrac{1}{1+x} \\to 0$, und $\\int_0^\\infty \\tfrac{dx}{1+x}$ existiert nicht."
+            },
+            {
+              "md": "Ja: $\\int_0^\\infty g = \\arctan(\\infty) - \\arctan 0$",
+              "warum": "$\\infty$ ist keine Stelle zum Einsetzen. Der Hauptsatz gilt auf $[0, y]$; danach muss der Grenzwert $y \\to \\infty$ gebildet werden."
+            }
+          ],
+          "zeile": "Nach dem Hauptsatz ist $\\int_0^y g(x)\\,dx = \\arctan y - \\arctan 0 = \\arctan y \\to \\tfrac{\\pi}{2}$ für $y \\to \\infty$; also existiert $\\int_0^\\infty g = \\tfrac{\\pi}{2}$.",
+          "grund": "$\\arctan' = \\tfrac{1}{1 + x^2}$ (Beispiel 14.22.2) und Definition 14.27.",
+          "stuetzt": [
+            "s-hauptsatz",
+            "def-uneigentliches-integral"
+          ]
+        },
+        {
+          "frage": "Was folgt mit dem Majorantenkriterium?",
+          "wahl": [
+            {
+              "md": "$\\int_0^\\infty f$ existiert, und $\\left|\\int_0^\\infty f\\right| \\le \\tfrac{\\pi}{2}$",
+              "richtig": true
+            },
+            {
+              "md": "$\\int_0^\\infty f$ existiert und ist gleich $\\tfrac{\\pi}{2}$",
+              "warum": "Die Majorante liefert Existenz und eine Schranke, keinen Wert. $f$ wechselt das Vorzeichen, also ist $\\int_0^\\infty f$ sogar echt kleiner als $\\int_0^\\infty g$."
+            },
+            {
+              "md": "Nur $\\int_0^\\infty |f|$ existiert, $\\int_0^\\infty f$ bleibt offen",
+              "warum": "Bemerkung 14.29 liefert gerade die Existenz von $\\int f$ selbst; sie gilt für $f$, nicht nur für $|f|$."
+            }
+          ],
+          "zeile": "Nach Bemerkung 14.29 existiert $\\int_0^\\infty f(x)\\,dx$. Wegen $\\left|\\int_0^y f\\right| \\le \\int_0^y |f| \\le \\int_0^y g \\le \\tfrac{\\pi}{2}$ für alle $y$ ist zudem $\\left|\\int_0^\\infty f\\right| \\le \\tfrac{\\pi}{2}$.",
+          "grund": "Majorantenkriterium; $\\left|\\int f\\right| \\le \\int |f|$ nach Satz 14.14.4, dann Monotonie des Integrals und $y \\to \\infty$.",
+          "stuetzt": [
+            "s-majorante-integral",
+            "s-betrag-produkt",
+            "s-integral-linear"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Integrierbarkeit von $f$ auf jedem $[0, y]$ ist mit der Stetigkeit begründet.",
+          "Die Majorante steht mit Betrag da: $|f(x)| \\le \\tfrac{1}{1 + x^2}$ wegen $|\\sin x| \\le 1$.",
+          "$\\int_0^\\infty g$ ist als Grenzwert $\\lim_{y \\to \\infty} \\arctan y = \\tfrac{\\pi}{2}$ berechnet, nicht durch Einsetzen von $\\infty$.",
+          "Das Majorantenkriterium (Bemerkung 14.29) ist genannt; die Schranke $\\left|\\int_0^\\infty f\\right| \\le \\tfrac{\\pi}{2}$ ist begründet."
+        ]
+      }
+    },
+    {
+      "id": "maj1",
+      "type": "choice",
+      "teil": "typen",
+      "md": "Mit welcher Majorante zeigt man, dass $\\displaystyle\\int_1^\\infty \\frac{\\cos x}{x^2}\\,dx$ existiert?",
+      "options": [
+        {
+          "md": "$g(x) = \\dfrac{1}{x^2}$",
+          "correct": true
+        },
+        {
+          "md": "$g(x) = \\dfrac1x$",
+          "why": "Zwar ist $\\left|\\tfrac{\\cos x}{x^2}\\right| \\le \\tfrac1x$, aber $\\int_1^\\infty \\tfrac{dx}{x}$ existiert nicht. Eine Majorante ohne Integral beweist nichts."
+        },
+        {
+          "md": "$g(x) = \\cos x$",
+          "why": "$\\cos x$ wird negativ und ist damit keine obere Schranke für den Betrag; $\\int_1^\\infty \\cos x\\,dx$ existiert auch nicht."
+        },
+        {
+          "md": "Keine nötig, denn $\\tfrac{\\cos x}{x^2} \\to 0$",
+          "why": "Dass der Integrand gegen $0$ geht, reicht nicht: $\\tfrac1x \\to 0$, und $\\int_1^\\infty \\tfrac{dx}{x}$ existiert nicht."
+        }
+      ],
+      "explain": "$\\left|\\tfrac{\\cos x}{x^2}\\right| \\le \\tfrac{1}{x^2}$ und $\\int_1^\\infty \\tfrac{dx}{x^2} = 1$ (Beispiel 14.28). Bemerkung 14.29 liefert die Existenz."
+    },
+    {
+      "id": "ana1-t-integralkriterium",
+      "type": "gang",
+      "teil": "typen",
+      "label": "Reihe mit dem Integralkriterium prüfen",
+      "titel": "Eine Reihe mit Logarithmus",
+      "md": "Zeige, dass $\\displaystyle\\sum_{k=2}^\\infty \\frac{1}{k(\\ln k)^2}$ konvergiert (Beispiel 14.31.2 mit $s = 2$).",
+      "haben": [
+        "Die Reihe $\\sum_{k=2}^\\infty \\dfrac{1}{k(\\ln k)^2}$"
+      ],
+      "wollen": {
+        "md": "Die Reihe konvergiert"
+      },
+      "zuege": [
+        {
+          "frage": "Welches Werkzeug entscheidet hier?",
+          "wahl": [
+            {
+              "md": "Integralkriterium mit $f(t) = \\dfrac{1}{t(\\ln t)^2}$ auf $[2, \\infty)$",
+              "richtig": true
+            },
+            {
+              "md": "Quotientenkriterium für $a_k = \\dfrac{1}{k(\\ln k)^2}$",
+              "warum": "$\\tfrac{a_{k+1}}{a_k} \\to 1$, und bei Grenzwert $1$ entscheidet das Quotientenkriterium nichts."
+            },
+            {
+              "md": "Majorantenkriterium mit $\\dfrac{1}{k(\\ln k)^2} \\le \\dfrac1k$",
+              "warum": "$\\sum \\tfrac1k$ divergiert. Kleiner als eine divergente Reihe zu sein, beweist nichts."
+            }
+          ],
+          "zeile": "Setze $f(t) := \\dfrac{1}{t(\\ln t)^2}$ für $t \\ge 2$; dann ist $f(k)$ das $k$-te Glied.",
+          "grund": "Der Logarithmus lässt sich im Integral durch Substitution behandeln; Satz 14.30 mit $c = 2$.",
+          "stuetzt": [
+            "s-integralkriterium"
+          ]
+        },
+        {
+          "frage": "Was musst du an $f$ prüfen, bevor Satz 14.30 greift?",
+          "wahl": [
+            {
+              "md": "$f \\ge 0$ und $f$ monoton fallend auf $[2, \\infty)$",
+              "richtig": true
+            },
+            {
+              "md": "Nur $f(k) \\to 0$ für $k \\to \\infty$",
+              "warum": "Das ist nur notwendig für Konvergenz. Satz 14.30 verlangt eine fallende Funktion; ohne sie bricht er (etwa $|\\sin(\\pi t)|$)."
+            },
+            {
+              "md": "Nur, dass $f$ stetig und positiv ist",
+              "warum": "Monotonie fehlt: $f(t) = |\\sin(\\pi t)| + \\tfrac{1}{t^2}$ ist stetig und positiv, $\\sum f(k) = \\sum \\tfrac{1}{k^2}$ konvergiert, das Integral wächst aber mit jedem Bogen um mindestens $\\tfrac{2}{\\pi}$."
+            }
+          ],
+          "zeile": "Für $t \\ge 2$ ist $h(t) := t(\\ln t)^2 > 0$ mit $h'(t) = (\\ln t)^2 + 2\\ln t > 0$. Also wächst $h$, und $f = \\tfrac1h > 0$ fällt.",
+          "grund": "Produkt- und Kettenregel für $h'$; Monotonie über das Vorzeichen der Ableitung (Korollar 13.16); $\\ln t > 0$ für $t > 1$.",
+          "stuetzt": [
+            "s-ableitungsregeln",
+            "s-monotonie-ableitung"
+          ]
+        },
+        {
+          "frage": "Wie berechnest du $\\int_2^y f(t)\\,dt$?",
+          "wahl": [
+            {
+              "md": "Substitution $u = \\ln t$, Grenzen $\\ln 2$ und $\\ln y$",
+              "richtig": true
+            },
+            {
+              "md": "Substitution $u = \\ln t$, Grenzen $2$ und $y$",
+              "warum": "Die Grenzen müssen mit umgerechnet werden. Mit $2$ und $y$ käme $\\tfrac12 - \\tfrac1y$ heraus statt $\\tfrac{1}{\\ln 2} - \\tfrac{1}{\\ln y}$."
+            },
+            {
+              "md": "$f(t) \\le \\tfrac1t$, also bleibt $\\int_2^y f \\le \\ln y - \\ln 2$ beschränkt",
+              "warum": "$\\ln y - \\ln 2$ wächst über alle Grenzen; eine solche Schranke zeigt keine Beschränktheit und entscheidet nichts."
+            }
+          ],
+          "zeile": "Mit $\\varphi(t) = \\ln t$, $\\varphi'(t) = \\tfrac1t$: $\\int_2^y \\dfrac{dt}{t(\\ln t)^2} = \\int_2^y \\varphi(t)^{-2}\\varphi'(t)\\,dt = \\int_{\\ln 2}^{\\ln y} u^{-2}\\,du = \\dfrac{1}{\\ln 2} - \\dfrac{1}{\\ln y}$.",
+          "grund": "Substitutionsregel (Satz 14.25), dann die Stammfunktion $-u^{-1}$ von $u^{-2}$.",
+          "stuetzt": [
+            "s-substitution",
+            "s-hauptsatz"
+          ]
+        },
+        {
+          "frage": "Was ergibt sich für $y \\to \\infty$?",
+          "wahl": [
+            {
+              "md": "$\\int_2^\\infty f = \\dfrac{1}{\\ln 2}$, das Integral existiert",
+              "richtig": true
+            },
+            {
+              "md": "Es divergiert, da $\\ln y \\to \\infty$",
+              "warum": "$\\ln y$ steht im Nenner: $\\tfrac{1}{\\ln y} \\to 0$, der Ausdruck konvergiert."
+            },
+            {
+              "md": "$\\int_2^\\infty f = -\\dfrac{1}{\\ln 2}$",
+              "warum": "Vorzeichenfehler: Die Stammfunktion $-u^{-1}$ gibt oben $-\\tfrac{1}{\\ln y}$, unten abgezogen $+\\tfrac{1}{\\ln 2}$. Für $f > 0$ kann nichts Negatives herauskommen."
+            }
+          ],
+          "zeile": "Wegen $\\tfrac{1}{\\ln y} \\to 0$ ist $\\int_2^\\infty f(t)\\,dt = \\lim_{y \\to \\infty}\\Bigl(\\dfrac{1}{\\ln 2} - \\dfrac{1}{\\ln y}\\Bigr) = \\dfrac{1}{\\ln 2}$.",
+          "grund": "Definition 14.27, Fall 1.",
+          "stuetzt": [
+            "def-uneigentliches-integral"
+          ]
+        },
+        {
+          "frage": "Was sagt das Integralkriterium jetzt über die Reihe?",
+          "wahl": [
+            {
+              "md": "Sie konvergiert; ihr Wert bleibt offen",
+              "richtig": true
+            },
+            {
+              "md": "Sie konvergiert gegen $\\dfrac{1}{\\ln 2}$",
+              "warum": "Das Kriterium liefert keinen Reihenwert. Schon $f(2) + f(3) + f(4) \\approx 1{,}447$ ist größer als $\\tfrac{1}{\\ln 2} \\approx 1{,}443$."
+            },
+            {
+              "md": "Nichts, der Satz verlangt den Start bei $c = 1$",
+              "warum": "Satz 14.30 erlaubt jedes $c \\in \\N$; hier ist $c = 2$. Bei $1$ wäre $f$ wegen $\\ln 1 = 0$ gar nicht erklärt."
+            }
+          ],
+          "zeile": "Nach Satz 14.30 mit $c = 2$ konvergiert $\\sum_{k=2}^\\infty \\dfrac{1}{k(\\ln k)^2}$. Die Kette aus dem Beweis gibt nur $\\sum_{k=3}^N f(k) \\le \\int_2^N f < \\tfrac{1}{\\ln 2}$, keinen Wert.",
+          "grund": "Integralkriterium; $f \\ge 0$ fällt (Zeile 2), und das Integral existiert (Zeile 4).",
+          "stuetzt": [
+            "s-integralkriterium"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$f(t) = \\tfrac{1}{t(\\ln t)^2}$ ist genannt, und die Monotonie ist über die Ableitung von $t(\\ln t)^2$ nachgewiesen.",
+          "Die Substitution $u = \\ln t$ rechnet die Grenzen mit um: $\\int_{\\ln 2}^{\\ln y} u^{-2}\\,du$.",
+          "Der Grenzwert $y \\to \\infty$ ist gebildet und ergibt $\\tfrac{1}{\\ln 2}$.",
+          "Satz 14.30 mit $c = 2$ ist zitiert, ohne den Reihenwert mit dem Integral gleichzusetzen."
+        ]
+      }
+    },
+    {
+      "id": "ik1",
+      "type": "choice",
+      "teil": "typen",
+      "md": "Für welche $s \\in \\R$ konvergiert $\\displaystyle\\sum_{k=2}^\\infty \\frac{1}{k(\\ln k)^s}$?",
+      "options": [
+        {
+          "md": "Genau für $s > 1$",
+          "correct": true
+        },
+        {
+          "md": "Genau für $s \\ge 1$",
+          "why": "Bei $s = 1$ ist $\\int_2^y \\tfrac{dt}{t\\ln t} = \\ln\\ln y - \\ln\\ln 2 \\to \\infty$; die Reihe divergiert."
+        },
+        {
+          "md": "Genau für $s > 0$",
+          "why": "Für $0 < s < 1$ gibt die Substitution $\\tfrac{(\\ln y)^{1-s} - (\\ln 2)^{1-s}}{1 - s} \\to \\infty$."
+        },
+        {
+          "md": "Für alle $s$",
+          "why": "Für $s \\le 0$ ist $(\\ln k)^{-s} \\ge 1$ für $k \\ge 3$, die Glieder sind also mindestens $\\tfrac1k$; die Reihe divergiert wie die harmonische."
+        }
+      ],
+      "explain": "Mit $u = \\ln t$ wird $\\int_2^y \\tfrac{dt}{t(\\ln t)^s} = \\int_{\\ln 2}^{\\ln y} u^{-s}\\,du$, und das hat für $y \\to \\infty$ genau für $s > 1$ einen Grenzwert (Beispiel 14.28). Für $s > 0$ fällt $\\tfrac{1}{t(\\ln t)^s}$, also greift Satz 14.30 (Beispiel 14.31.2)."
+    },
+    {
+      "id": "jensen1",
+      "type": "choice",
+      "teil": "typen",
+      "label": "Jensen und Hölder anwenden",
+      "md": "Was liefert Satz 14.32.2 mit $\\varphi = \\exp$ und $\\rho \\equiv 1$ auf $(0, 1)$ für eine Riemann-integrierbare Funktion $f\\colon [0, 1] \\to \\R$?",
+      "options": [
+        {
+          "md": "$\\exp\\Bigl(\\int_0^1 f\\Bigr) \\le \\int_0^1 e^{f(x)}\\,dx$",
+          "correct": true
+        },
+        {
+          "md": "$\\exp\\Bigl(\\int_0^1 f\\Bigr) \\ge \\int_0^1 e^{f(x)}\\,dx$",
+          "why": "Die Richtung ist vertauscht. Für $f(x) = 2x$ ist links $e \\approx 2{,}718$, rechts $\\tfrac{e^2 - 1}{2} \\approx 3{,}195$."
+        },
+        {
+          "md": "$\\exp\\Bigl(\\int_0^1 f\\Bigr) = \\int_0^1 e^{f(x)}\\,dx$",
+          "why": "Gleichheit gilt nur in Sonderfällen wie konstantem $f$; für $f(x) = 2x$ nicht."
+        },
+        {
+          "md": "$\\exp\\Bigl(\\int_0^1 f\\Bigr) \\le \\int_0^1 f(x)\\,dx$",
+          "why": "Auf der rechten Seite fehlt $\\varphi$. Für $f = 0$ stünde $1 \\le 0$ da."
+        }
+      ],
+      "explain": "$\\exp$ ist konvex, $\\rho \\equiv 1$ hat auf $(0, 1)$ das Integral $1$. Jensen: $\\varphi$ des Mittelwerts ist höchstens der Mittelwert von $\\varphi$."
+    },
+    {
+      "id": "hoel1",
+      "type": "truefalse",
+      "teil": "typen",
+      "md": "Für Riemann-integrierbare $f, g\\colon [0, 1] \\to \\R$ gilt $\\Bigl(\\int_0^1 f g\\Bigr)^2 \\le \\int_0^1 f^2 \\cdot \\int_0^1 g^2$.",
+      "answer": true,
+      "explain": "Hölder mit $p = p' = 2$: $\\left|\\int_0^1 fg\\right| \\le \\int_0^1 |fg| \\le \\bigl(\\int_0^1 f^2\\bigr)^{1/2}\\bigl(\\int_0^1 g^2\\bigr)^{1/2}$; quadrieren. Das ist die Cauchy-Schwarz-Ungleichung für Integrale."
     },
     {
       "type": "truefalse",
       "md": "$\\int_0^\\infty\\tfrac{\\sin x}{x}\\,dx$ konvergiert, aber nicht absolut.",
       "answer": true,
-      "explain": "Partielle Integration zeigt Konvergenz (Wert $\\tfrac\\pi2$). Die Beträge liefern auf jeder Halbwelle mindestens $\\tfrac{2}{(k + 1)\\pi}$, eine harmonische Summe.",
-      "label": "Klausur",
-      "id": "tf1"
+      "explain": "Konvergenz zeigt man ähnlich wie im Integralkriterium über die Halbwellen, deren Beiträge im Vorzeichen wechseln und gegen $0$ fallen (Beispiel 14.31.3; der Wert ist $\\tfrac{\\pi}{2}$). Die Beträge liefern auf $[k\\pi, (k+1)\\pi]$ mindestens $\\tfrac{2}{(k+1)\\pi}$, eine harmonische Summe. Eine Majorante gibt es also nicht: Hier versagt das Majorantenkriterium.",
+      "label": "Aussage prüfen",
+      "id": "tf1",
+      "teil": "typen"
     },
     {
       "type": "truefalse",
       "md": "Konvergiert $\\int_1^\\infty f(x)\\,dx$ für stetiges $f \\ge 0$, so gilt $f(x) \\to 0$.",
       "answer": false,
       "explain": "Schmale Zacken der Höhe $1$ um jede ganze Zahl $n$ mit Breite $2^{-n}$: endliche Fläche, aber $f$ geht nicht gegen $0$. Anders als bei Reihen.",
-      "label": "Extrem",
-      "id": "tf2"
-    },
-    {
-      "type": "numeric",
-      "label": "Extrem",
-      "md": "Berechne $\\int_{-\\infty}^\\infty e^{-x^2}\\,dx$ (vier Nachkommastellen).",
-      "answer": 1.7725,
-      "tolerance": 0.0002,
-      "placeholder": "Wert",
-      "explain": "$\\sqrt\\pi$, über das Quadrat in Polarkoordinaten.",
-      "id": "n4"
+      "id": "tf2",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-uneigentlich",
       "level": 1,
-      "label": "Leicht",
-      "id": "g1"
+      "id": "g1",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-uneigentlich",
       "level": 2,
-      "label": "Mittel",
-      "id": "g2"
+      "id": "g2",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-uneigentlich",
       "level": 3,
-      "label": "Schwer",
-      "id": "g3"
+      "id": "g3",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-uneigentlich",
       "level": 4,
-      "id": "g4"
+      "id": "g4",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-uneigentlich",
       "level": 4,
-      "id": "g5"
+      "id": "g5",
+      "teil": "typen"
     },
     {
       "type": "summary",
       "md": "Das Wichtigste:",
       "points": [
-        "Uneigentliche Integrale sind Grenzwerte eigentlicher Integrale.",
-        "$\\int_1^\\infty x^{-p} < \\infty \\iff p > 1$; $\\int_0^1 x^{-p} < \\infty \\iff p < 1$.",
-        "Integralkriterium: Reihe und Integral konvergieren gemeinsam (für fallende $f \\ge 0$).",
-        "Konvergenz des Integrals erzwingt nicht $f \\to 0$."
+        "Uneigentliche Integrale sind Grenzwerte eigentlicher; fehlen beide Ränder, muss jede Hälfte für sich existieren.",
+        "$\\int_1^\\infty x^{-p}\\,dx < \\infty \\iff p > 1$, dagegen $\\int_0^1 x^{-p}\\,dx < \\infty \\iff p < 1$.",
+        "Majorantenkriterium: Aus $|f| \\le g$ und der Existenz von $\\int g$ folgt die von $\\int f$.",
+        "Für fallendes $f \\ge 0$ konvergieren $\\sum_k f(k)$ und $\\int_c^\\infty f$ gemeinsam; den Reihenwert liefert das nicht.",
+        "Anders als bei Reihen erzwingt ein konvergentes Integral nicht $f(x) \\to 0$.",
+        "Jensen: Für konvexes $\\varphi$ liegt $\\varphi$ des Mittels unter dem Mittel von $\\varphi$; daraus folgt Hölder, für $p = 2$ Cauchy-Schwarz."
       ],
-      "id": "summary"
+      "id": "summary",
+      "teil": "typen"
     }
   ]
 }

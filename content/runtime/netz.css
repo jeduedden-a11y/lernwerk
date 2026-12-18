@@ -1,0 +1,233 @@
+/* Satz-Netz (runtime/netz.js): the course map of theorems and proofs. Content layer only, no glass.
+   Status colours as text, measured on --card-solid: sicher --green-text (light #207936 5.5:1, dark #30d158 8.4:1),
+   wackelt --nz-amber (light #946200 5.2:1, dark #ff9f0a 8.3:1), offen --nz-text-2 (label at 70 %: 8.4:1 and 8.9:1).
+   The status is always written as a word as well; colour and dashes only repeat it. */
+
+:root {
+  --nz-amber: #946200;
+  --nz-text-2: color-mix(in srgb, var(--label) 70%, transparent);
+  --nz-blatt: color-mix(in srgb, var(--accent) 11%, var(--card-solid));
+}
+@media (prefers-color-scheme: dark) {
+  :root { --nz-amber: #ff9f0a; --nz-blatt: color-mix(in srgb, var(--accent) 22%, var(--card-solid)); }
+}
+
+.nz .lw-head { margin-bottom: 6px; }
+
+/* ---------------------------------------------------------------- legend */
+.nz-legend {
+  display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 16px;
+  font-size: calc(13px * var(--fs)); color: var(--nz-text-2);
+}
+.nz-key { display: inline-flex; align-items: center; gap: 6px; }
+.nz-key i { display: inline-block; width: 16px; height: 11px; border-radius: 4px; border: 1.5px solid var(--label-3); background: var(--card-solid); }
+.nz-key.offen i { border-style: dashed; }
+.nz-key.wackelt i { border-color: var(--nz-amber); }
+.nz-key.sicher i { border-color: var(--green-text); }
+.nz-key.blatt i { border-radius: 2px; background: var(--nz-blatt); border-color: var(--separator); }
+.nz-key.line i { width: 18px; height: 0; border: 0; border-top: 1.5px solid color-mix(in srgb, var(--label) 45%, transparent); border-radius: 0; background: none; }
+.nz-key.line.open i { border-top-style: dashed; }
+.nz-key.import i { background: color-mix(in srgb, var(--label) 7%, var(--card-solid)); border-color: var(--separator); }
+
+/* ---------------------------------------------------------------- chapters: a tab bar that scrolls sideways */
+.nz-kapitel {
+  display: flex; gap: 8px; margin: 2px -16px 14px; padding: 2px 16px 4px; overflow-x: auto; scroll-snap-type: x proximity;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.nz-kapitel::-webkit-scrollbar { display: none; }
+.nz-tab {
+  appearance: none; font: inherit; flex: none; scroll-snap-align: start; display: flex; flex-direction: column; align-items: flex-start;
+  justify-content: center; gap: 1px; min-height: 48px; max-width: 220px; padding: 6px 14px; border: 0; border-radius: 14px;
+  background: var(--fill); color: var(--label); text-align: left; cursor: pointer;
+}
+.nz-tab-ref { font-size: calc(12px * var(--fs)); font-weight: 650; color: var(--nz-text-2); }
+.nz-tab-title { font-size: calc(14px * var(--fs)); font-weight: 650; line-height: 1.2; }
+.nz-tab[aria-selected="true"] { background: var(--accent); color: #fff; }
+.nz-tab[aria-selected="true"] .nz-tab-ref { color: rgba(255, 255, 255, 0.88); }
+.nz-tab:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; }
+
+.nz-ahead {
+  appearance: none; font: inherit; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px;
+  margin: 0 0 16px; padding: 8px 14px; border: 0; border-radius: 14px; background: var(--accent-soft); color: var(--label);
+  text-align: left; cursor: pointer;
+}
+.nz-ahead-label { flex: none; font-size: calc(12px * var(--fs)); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent-text); }
+.nz-ahead-title { flex: 1; min-width: 0; font-weight: 650; }
+.nz-ahead-status { flex: none; font-size: calc(12px * var(--fs)); font-weight: 650; color: var(--nz-text-2); }
+.nz-ahead-status.wackelt { color: var(--nz-amber); }
+.nz-ahead:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; }
+
+/* ---------------------------------------------------------------- graph */
+.nz-graph { position: relative; min-height: 120px; }
+.nz-edges { position: absolute; top: 0; left: 0; overflow: visible; pointer-events: none; z-index: 0; }
+.nz-edge { fill: none; stroke: var(--label); stroke-opacity: 0.2; stroke-width: 1.3; stroke-linecap: round; }
+.nz-edge.open { stroke-dasharray: 4 4; }
+.nz-edge.implied { visibility: hidden; }
+.nz-graph.focused .nz-edge { stroke-opacity: 0.07; }
+.nz-graph.focused .nz-edge.chain, .nz-graph.focused .nz-edge.next { visibility: visible; }
+.nz-graph.focused .nz-edge.next { stroke-opacity: 0.5; stroke-width: 1.5; }
+.nz-graph.focused .nz-edge.chain { stroke: var(--accent-text); stroke-opacity: 1; stroke-width: 2.2; }
+.nz-graph.focused .nz-edge.chain.draw { animation: nz-light 460ms ease-out both; animation-delay: var(--d, 0ms); }
+@keyframes nz-light { from { stroke-opacity: 0; stroke-width: 0.6; } to { stroke-opacity: 1; stroke-width: 2.2; } }
+
+.nz-row-label {
+  position: absolute; left: 2px; top: 0; z-index: 1;
+  font-size: calc(12px * var(--fs)); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--nz-text-2);
+}
+
+.nz-node {
+  appearance: none; position: absolute; top: 0; left: 0; z-index: 1; margin: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 46px; padding: 7px 9px;
+  border-radius: 14px; border: 1.5px solid var(--separator); background: var(--card-solid); color: var(--label);
+  font: inherit; font-size: calc(14px * var(--fs)); line-height: 1.22; text-align: center; cursor: pointer;
+  transition: opacity 200ms ease, box-shadow 200ms ease;
+}
+.nz-node-title { font-weight: 600; }
+.nz-node-status { font-size: calc(12px * var(--fs)); font-weight: 650; color: var(--nz-text-2); }
+.nz-node.grundlage { border-radius: 999px; padding-left: 12px; padding-right: 12px; background: color-mix(in srgb, var(--label) 4%, var(--card-solid)); }
+.nz-node.begriff { border-color: color-mix(in srgb, var(--label) 22%, transparent); }
+.nz-node.blatt { border-radius: 5px; background: var(--nz-blatt); }
+/* a node of an earlier chapter: quieter, no status, its chapter in place of the status */
+.nz-node.import { background: color-mix(in srgb, var(--label) 7%, var(--card-solid)); border-style: solid; border-color: var(--separator); }
+.nz-node.import .nz-node-title { font-weight: 550; }
+.nz-node.offen { border-style: dashed; border-color: color-mix(in srgb, var(--label) 40%, transparent); }
+.nz-node.wackelt { border-color: var(--nz-amber); }
+.nz-node.wackelt .nz-node-status { color: var(--nz-amber); }
+.nz-node.sicher { border-color: var(--green-text); }
+.nz-node.sicher .nz-node-status { color: var(--green-text); }
+.nz-node:active { transform-origin: center; filter: brightness(0.96); }
+.nz-node:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; }
+
+.nz-graph.focused .nz-node { opacity: 0.36; }
+.nz-graph.focused .nz-node.chain, .nz-graph.focused .nz-node.next, .nz-graph.focused .nz-node.focus { opacity: 1; }
+.nz-graph.focused .nz-node.chain { box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--accent-text) 55%, transparent); }
+.nz-graph.focused .nz-node.focus { box-shadow: 0 0 0 3px var(--accent-text), 0 8px 22px rgba(0, 0, 0, 0.18); }
+
+@media (prefers-contrast: more) {
+  .nz-edge { stroke-opacity: 0.5; }
+  .nz-graph.focused .nz-node { opacity: 0.62; }
+  .nz-graph.focused .nz-edge { stroke-opacity: 0.22; }
+}
+.lw-reduce-motion .nz-node, .lw-reduce-motion .nz-sheet { transition: none; }
+.lw-reduce-motion .nz-graph.focused .nz-edge.chain.draw { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .nz-node, .nz-sheet { transition: none; }
+  .nz-graph.focused .nz-edge.chain.draw { animation: none; }
+}
+
+/* ---------------------------------------------------------------- card: beside the graph when wide, a sheet when narrow */
+.nz-sheet {
+  position: fixed; left: 10px; right: 10px; bottom: calc(var(--inset-bottom, 0px) + 10px); z-index: 20;
+  max-width: 560px; margin: 0 auto; max-height: 64vh; overflow-y: auto;
+  padding: 16px 16px 14px; border-radius: 24px; background: var(--card-solid); border: 0.5px solid var(--separator);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
+  transform: translateY(130%); visibility: hidden;
+  transition: transform 320ms cubic-bezier(0.2, 0.9, 0.3, 1), visibility 0s linear 320ms;
+}
+.nz-sheet.open { transform: none; visibility: visible; transition: transform 320ms cubic-bezier(0.2, 0.9, 0.3, 1), visibility 0s; }
+
+@media (min-width: 1000px) {
+  .nz-body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
+  .nz-ahead { display: none; }
+  .nz-sheet {
+    position: sticky; top: calc(var(--inset-top, 16px) + 4px); left: auto; right: auto; bottom: auto; margin: 0; max-width: none;
+    max-height: calc(100vh - var(--inset-top, 16px) - var(--inset-bottom, 16px) - 12px);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
+    transform: none; visibility: visible; transition: none;
+  }
+}
+
+.nz-close {
+  position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; border-radius: 50%; border: 0;
+  background: none; color: var(--nz-text-2); font: inherit; font-size: 24px; line-height: 1; cursor: pointer;
+}
+.nz-close::before { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: var(--fill); z-index: -1; }
+.nz-close { isolation: isolate; }
+.nz-card-kicker {
+  font-size: calc(12px * var(--fs)); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--accent-text); padding-right: 44px;
+}
+.nz-card-title { font-size: 1.22em; font-weight: 750; line-height: 1.2; margin: 3px 0 6px; padding-right: 40px; outline: none; }
+.nz-card-status { display: flex; align-items: baseline; gap: 7px; font-size: 0.86em; color: var(--nz-text-2); }
+.nz-card-status .nz-dot { flex: none; width: 9px; height: 9px; border-radius: 50%; border: 1.5px dashed var(--nz-text-2); transform: translateY(1px); }
+.nz-card-status.wackelt { color: var(--nz-amber); }
+.nz-card-status.wackelt .nz-dot { border: 0; background: var(--nz-amber); }
+.nz-card-status.sicher { color: var(--green-text); }
+.nz-card-status.sicher .nz-dot { border: 0; background: var(--green-text); }
+.nz-card-md { margin-top: 10px; font-size: 0.94em; }
+.nz-card-md p { margin: 0 0 0.4em; }
+.nz-card-label {
+  display: block; margin: 14px 0 6px; font-size: calc(12px * var(--fs)); font-weight: 700; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--nz-text-2);
+}
+.nz-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.nz-chip {
+  appearance: none; font: inherit; font-size: 0.84em; font-weight: 600; min-height: 44px; padding: 6px 12px;
+  border-radius: 12px; border: 1.5px solid var(--separator); background: var(--card-solid); color: var(--label); cursor: pointer; text-align: left;
+}
+.nz-chip.grundlage { border-radius: 999px; }
+.nz-chip.blatt { border-radius: 5px; background: var(--nz-blatt); }
+.nz-chip { display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; }
+.nz-chip-from { font-size: calc(11px * var(--fs)); font-weight: 600; color: var(--nz-text-2); }
+.nz-card-from { margin: 4px 0 0; font-size: 0.86em; color: var(--nz-text-2); }
+.nz-chip.offen { border-style: dashed; border-color: color-mix(in srgb, var(--label) 40%, transparent); }
+.nz-chip.wackelt { border-color: var(--nz-amber); }
+.nz-chip.sicher { border-color: var(--green-text); }
+
+.nz-parts { display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; border: 0.5px solid var(--separator); }
+.nz-part {
+  appearance: none; font: inherit; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 12px;
+  border: 0; border-top: 0.5px solid var(--separator); background: var(--card-solid); color: var(--label); text-align: left; cursor: pointer;
+}
+.nz-part:first-child { border-top: 0; }
+.nz-part:active { background: var(--fill); }
+.nz-part-text { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.nz-part-label { font-size: calc(12px * var(--fs)); font-weight: 650; color: var(--nz-text-2); }
+.nz-part-title { font-size: 0.9em; font-weight: 600; }
+.nz-part-status { flex: none; font-size: calc(12px * var(--fs)); font-weight: 650; color: var(--nz-text-2); }
+.nz-part.wackelt .nz-part-status { color: var(--nz-amber); }
+.nz-part.sicher .nz-part-status { color: var(--green-text); }
+
+.nz-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+.nz-btn {
+  appearance: none; font: inherit; font-weight: 650; min-height: 48px; padding: 10px 16px; border-radius: 999px; border: 0;
+  background: var(--fill); color: var(--label); cursor: pointer;
+}
+.nz-btn.primary { background: var(--accent); color: #fff; }
+.nz-btn:active { transform: scale(0.98); }
+.nz-btn:focus-visible, .nz-chip:focus-visible, .nz-part:focus-visible, .nz-next:focus-visible, .nz-close:focus-visible {
+  outline: 3px solid var(--accent-text); outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- task types of the chapter, below the graph */
+.nz-main { min-width: 0; }
+.nz-typen { margin: 28px 0 8px; }
+.nz-typen[hidden] { display: none; }
+.nz-typen-title { margin: 0; font-size: calc(20px * var(--fs)); font-weight: 750; line-height: 1.2; }
+.nz-typen-sub { margin: 4px 0 10px; font-size: 0.9em; color: var(--nz-text-2); }
+.nz-typen-list { display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; border: 0.5px solid var(--separator); background: var(--card-solid); }
+.nz-typ {
+  appearance: none; font: inherit; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 14px;
+  border: 0; border-top: 0.5px solid var(--separator); background: var(--card-solid); color: var(--label); text-align: left; cursor: pointer;
+}
+.nz-typ:first-child { border-top: 0; }
+.nz-typ:active { background: var(--fill); }
+.nz-typ:focus-visible { outline: 3px solid var(--accent-text); outline-offset: -3px; }
+.nz-typ-text { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.nz-typ-title { font-weight: 600; line-height: 1.25; }
+.nz-typ-src { font-size: calc(13px * var(--fs)); color: var(--nz-text-2); }
+.nz-typ-status { flex: none; font-size: calc(13px * var(--fs)); font-weight: 650; color: var(--nz-text-2); }
+.nz-typ.wackelt .nz-typ-status { color: var(--nz-amber); }
+.nz-typ.sicher .nz-typ-status { color: var(--green-text); }
+.nz-typ.ueben .nz-typ-status { color: var(--accent-text); }
+
+.nz-intro { margin: 8px 0 0; font-size: 0.9em; color: var(--nz-text-2); }
+.nz-next {
+  appearance: none; font: inherit; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%;
+  margin-top: 16px; padding: 4px 14px 12px; border-radius: 16px; border: 0; background: var(--accent-soft); color: var(--label);
+  text-align: left; cursor: pointer;
+}
+.nz-next .nz-card-label { margin-top: 8px; color: var(--accent-text); }
+.nz-next-title { font-weight: 700; }
+.nz-next-sub { font-size: 0.84em; color: var(--nz-text-2); }

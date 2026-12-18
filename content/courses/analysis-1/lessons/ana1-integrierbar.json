@@ -2,94 +2,147 @@
   "id": "ana1-integrierbar",
   "title": "Welche Funktionen sind integrierbar?",
   "subtitle": "Das Riemann-Kriterium und seine Grenzen",
-  "source": "Lehrbuchstandard Analysis I, ergänzend zum Skript Jarohs",
+  "source": "Skript Jarohs, Kapitel 14 (Beispiel 14.10, Satz 14.11, Satz 14.12)",
   "vault": [
     {
       "path": "02 Wiki/Mathematik/11 Analysis I/Riemann-Integral.md",
       "title": "Riemann-Integral"
     }
   ],
+  "teile": {
+    "film": "Eine gute Zerlegung genügt",
+    "begriff": "Die Lücke O − U",
+    "satz": "Kriterium, stetige und monotone Funktionen",
+    "beweis": "Beide Richtungen und die Ränder",
+    "typen": "Monotonie und Aussagen"
+  },
+  "moved": {
+    "g1": "ana1-hauptsatz",
+    "g3": "ana1-hauptsatz"
+  },
   "steps": [
     {
       "id": "film",
       "type": "anim",
-      "md": "Eine Funktion ist integrierbar, wenn sich Ober- und Untersumme beliebig nahe kommen. Bei monotonen Funktionen sieht man das sofort.",
-      "widget": "derivation",
+      "teil": "film",
+      "md": "Integrierbar heißt: Die orange Lücke zwischen Ober- und Untersumme lässt sich so klein machen, wie man will. Dafür genügt es, zu jeder Toleranz eine einzige passende Zerlegung zu finden.",
+      "widget": "plot",
       "params": {
-        "start": 0,
-        "lines": [
+        "x": [
+          -0.05,
+          2.1
+        ],
+        "y": [
+          -0.1,
+          1.5
+        ],
+        "vars": [
           {
-            "tex": "U(Z) - L(Z) = \\sum_k (M_k - m_k)\\,\\Delta x_k",
-            "why": "Differenz von Ober- und Untersumme: Schwankung mal Breite."
+            "name": "n",
+            "min": 1,
+            "max": 60,
+            "step": 1,
+            "value": 2,
+            "hidden": true
           },
           {
-            "tex": "f \\text{ wachsend}:\\ M_k = f(x_k),\\ m_k = f(x_{k-1})",
-            "why": "Auf jedem Teilintervall liegen Maximum und Minimum an den Rändern."
-          },
-          {
-            "tex": "U - L = \\frac{b - a}{n}\\sum_k\\bigl(f(x_k) - f(x_{k-1})\\bigr)",
-            "why": "Gleich breite Teile."
-          },
-          {
-            "tex": "= \\frac{b - a}{n}\\bigl(f(b) - f(a)\\bigr) \\to 0",
-            "why": "Die Summe teleskopiert."
-          },
-          {
-            "tex": "\\text{monoton} \\Rightarrow \\text{integrierbar}",
-            "why": "Auch mit unendlich vielen Sprüngen."
+            "name": "q",
+            "min": 0,
+            "max": 1,
+            "step": 1,
+            "value": 0,
+            "hidden": true
           }
-        ]
+        ],
+        "functions": [
+          {
+            "expr": "0.5 + 0.4*sin(6*x) + 0.3*x",
+            "domain": [
+              0,
+              2.05
+            ],
+            "name": "f",
+            "label": "f",
+            "labelAt": 1.85
+          }
+        ],
+        "riemann": [
+          {
+            "f": "f",
+            "from": 0,
+            "to": 2,
+            "n": "n",
+            "kind": "upper",
+            "name": "O",
+            "color": "orange"
+          },
+          {
+            "f": "f",
+            "from": 0,
+            "to": 2,
+            "n": "n",
+            "kind": "lower",
+            "name": "U",
+            "color": "accent"
+          }
+        ],
+        "vbands": [
+          {
+            "x": "0.05 - 9*(1 - q)",
+            "d": 0.05,
+            "color": "orange"
+          }
+        ],
+        "readout": "$n = {n|0}$: Lücke $O - U = {O - U|3}$",
+        "aria": "Ober- und Untersumme einer schwingenden Funktion auf dem Intervall von 0 bis 2"
       },
       "int": [
-        "k"
+        "n"
       ],
       "timeline": [
         {
-          "caption": "Die Lücke zwischen Ober- und Untersumme.",
-          "to": {
-            "k": 1
-          },
-          "dur": 900
+          "caption": "Zwei Streifen. Die orangen Stufen zwischen Obersumme und Untersumme (weinrot) sind die Lücke $O - U$. Sie ist noch groß."
         },
         {
-          "caption": "Bei Monotonie: Ränder.",
+          "caption": "Sechs Streifen: Die Lücke schrumpft.",
           "to": {
-            "k": 2
+            "n": 6
           },
-          "dur": 900
+          "dur": 1200
         },
         {
-          "caption": "Gleiche Breiten.",
+          "caption": "Zwanzig Streifen: Die Stufen werden flach.",
           "to": {
-            "k": 3
+            "n": 20
           },
-          "dur": 900
+          "dur": 1400
         },
         {
-          "caption": "Teleskop.",
+          "caption": "Sechzig Streifen: Die Lücke ist fast verschwunden. Zu jeder Toleranz $\\varepsilon$ eine Zerlegung mit $O - U \\le \\varepsilon$: Mehr verlangt das Riemann-Kriterium nicht.",
           "to": {
-            "k": 4
+            "n": 60
           },
-          "dur": 900
+          "dur": 1800
         },
         {
-          "caption": "Monotone Funktionen sind integrierbar.",
-          "to": {
-            "k": 5
-          },
-          "dur": 900
+          "caption": "Ein schmaler Randstreifen trägt zur Lücke höchstens $2\\|f\\|_\\infty$ mal seine Breite bei, gleich was $f$ dort tut. Deshalb darf $f$ am Rand sogar unstetig sein (Satz 14.12).",
+          "set": {
+            "q": 1
+          }
         }
       ]
     },
     {
+      "id": "intuition",
       "type": "text",
-      "md": "> [!theorem] Riemann-Kriterium\n> Eine beschränkte Funktion ist genau dann integrierbar, wenn es zu jedem $\\varepsilon > 0$ eine Zerlegung mit $U - L < \\varepsilon$ gibt.\n\nIntegrierbar sind: stetige Funktionen (über gleichmäßige Stetigkeit), monotone, stückweise stetige. Nicht integrierbar ist die Dirichlet-Funktion ($1$ auf $\\mathbb{Q}$, $0$ sonst): jede Obersumme $1$, jede Untersumme $0$.",
-      "id": "t1"
+      "teil": "begriff",
+      "md": "Nach der Definition müsste man das Supremum aller Untersummen mit dem Infimum aller Obersummen vergleichen, also mit allen Zerlegungen auf einmal hantieren. Das Riemann-Kriterium macht daraus eine Suche: Gibt es zu jeder Toleranz $\\varepsilon > 0$ **eine** Zerlegung, deren Lücke $O - U$ höchstens $\\varepsilon$ ist? Wer diese Zerlegung angeben kann, hat die Integrierbarkeit gezeigt."
     },
     {
+      "id": "begriff",
       "type": "text",
-      "md": "> [!info] Ausblick: Lebesgue\n> Genau dann integrierbar, wenn beschränkt und die Unstetigkeitsstellen eine Nullmenge bilden. Abzählbar viele Unstetigkeiten schaden also nie.",
-      "id": "t2"
+      "teil": "begriff",
+      "md": "> [!definition] Die Lücke $O - U$ (Bemerkung 14.6)\n> Für beschränktes $f$ und eine Zerlegung $Z$ ist $O(f, Z) - U(f, Z) = \\sum_{k=1}^n (x_k - x_{k-1}) \\operatorname{osc}_{I_k} f$: Breite mal Schwankung, aufsummiert.\n\n> [!beispiel] Beispiel\n> Für wachsendes $f$ ist $\\operatorname{osc}_{I_k} f = f(x_k) - f(x_{k-1})$. Bei gleich breiten Teilintervallen fällt die Summe als Teleskopsumme zusammen und wird mit der Breite klein.\n\n> [!beispiel] Nichtbeispiel\n> Für die Dirichlet-Funktion ist $\\operatorname{osc}_{I_k} f = 1$ auf jedem Teilintervall, also $O - U = 1$ für jede Zerlegung.\n\n> [!definition] Gleichmäßig stetig (Erinnerung an Definition 12.9)\n> $f\\colon D \\to \\mathbb R$ heißt gleichmäßig stetig, wenn es zu jedem $\\varepsilon > 0$ ein $\\delta > 0$ gibt mit $|f(x) - f(y)| < \\varepsilon$ für **alle** $x, y \\in D$ mit $|x - y| < \\delta$. Das $\\delta$ hängt nur von $\\varepsilon$ ab, nicht von der Stelle.\n\n> [!beispiel] Beispiel und Nichtbeispiel\n> $x^2$ auf $[0, 1]$: $|x^2 - y^2| = |x + y|\\,|x - y| \\le 2|x - y|$, also passt $\\delta = \\tfrac{\\varepsilon}{2}$. Dagegen $\\tfrac1x$ auf $(0, 1]$: $x = \\tfrac1n$ und $y = \\tfrac{1}{2n}$ liegen $\\tfrac{1}{2n}$ auseinander, ihre Werte $n$."
     },
     {
       "id": "notiz",
@@ -168,93 +221,680 @@
           }
         ],
         "explain": "Bei der Dirichlet-Funktion ist jede Untersumme $0$ und jede Obersumme $1$, weil jedes Teilintervall rationale und irrationale Zahlen enthält."
-      }
-    },
-    {
-      "type": "numeric",
-      "label": "Rechnen",
-      "md": "$f$ ist auf $[0, 1]$ monoton wachsend mit $f(0) = 0$ und $f(1) = 1$. Wie viele gleiche Teile braucht man, damit sicher $U - L \\le \\tfrac{1}{100}$ ist?",
-      "answer": 100,
-      "tolerance": 0,
-      "placeholder": "n",
-      "explain": "$U - L = \\tfrac{1}{n}(f(1) - f(0)) = \\tfrac1n \\le \\tfrac{1}{100}$ für $n \\ge 100$.",
-      "id": "n1"
-    },
-    {
-      "type": "truefalse",
-      "md": "Die Dirichlet-Funktion ist auf $[0, 1]$ Riemann-integrierbar.",
-      "answer": false,
-      "explain": "Ober- und Untersummen bleiben bei $1$ und $0$.",
-      "label": "Verständnis",
-      "id": "tf1"
+      },
+      "teil": "begriff"
     },
     {
       "type": "truefalse",
       "md": "$\\tfrac{1}{\\sqrt x}$ ist auf $(0, 1]$ (mit beliebigem Wert in $0$) Riemann-integrierbar.",
       "answer": false,
       "explain": "Riemann-integrierbar setzt Beschränktheit voraus. Als **uneigentliches** Integral existiert $\\int_0^1\\tfrac{dx}{\\sqrt x} = 2$ trotzdem.",
-      "label": "Klausur",
-      "id": "tf2"
+      "id": "tf2",
+      "teil": "begriff"
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 14.11 (Riemannsches Integrabilitätskriterium)\n> Sei $f\\colon I \\to \\mathbb R$ beschränkt. $f \\in R(I)$ gilt genau dann, wenn es zu jedem $\\varepsilon > 0$ eine Zerlegung $Z$ von $I$ mit $O(f, Z) - U(f, Z) \\le \\varepsilon$ gibt.\n> Die Beschränktheit ist nötig, sonst sind Ober- und Untersummen gar nicht erklärt.\n\n> [!satz] Satz 14.12 (Stetig im Innern)\n> Ist $f\\colon [a, b] \\to \\mathbb R$ beschränkt und auf $(a, b)$ stetig, so ist $f \\in R([a, b])$. Insbesondere ist jede stetige Funktion auf $[a, b]$ integrierbar. Beispiel: $f(x) = \\sin\\tfrac1x$ für $x \\in (0, 1]$, $f(0) = 0$.\n> - Ohne Beschränktheit falsch: $\\tfrac{1}{\\sqrt x}$ auf $(0, 1]$, $f(0) = 0$, ist stetig auf $(0, 1)$, aber nicht integrierbar.\n> - Ohne Stetigkeit falsch: Die Dirichlet-Funktion ist beschränkt, aber nirgends stetig und nicht integrierbar."
+    },
+    {
+      "id": "satz2",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Monotone Funktionen (Beispiel 14.10)\n> Jede monotone Funktion $f\\colon [a, b] \\to \\mathbb R$ ist integrierbar. Stetigkeit wird nicht gebraucht, $f$ darf springen, sogar unendlich oft. Den Beweis führt der Aufgabentyp »Integrierbarkeit monotoner Funktionen« unten."
+    },
+    {
+      "type": "text",
+      "md": "> [!info] Ausblick: Lebesgue\n> Genau dann integrierbar, wenn beschränkt und die Unstetigkeitsstellen eine Nullmenge bilden. Abzählbar viele Unstetigkeiten schaden also nie.",
+      "id": "t2",
+      "teil": "satz"
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-riemann-kriterium-hin",
+      "teil": "beweis",
+      "knoten": "s-riemann-kriterium",
+      "titel": "Integrierbar ergibt ε-Zerlegung",
+      "md": "Sei $f \\in R(I)$. Zeige: Zu jedem $\\varepsilon > 0$ gibt es eine Zerlegung $Z$ von $I$ mit $O(f, Z) - U(f, Z) \\le \\varepsilon$ (Satz 14.11, Richtung $\\Rightarrow$).",
+      "haben": [
+        "$f \\in R(I)$, also $\\int_* f = \\int^* f = \\int f$"
+      ],
+      "wollen": {
+        "md": "$\\forall \\varepsilon > 0\\ \\exists Z:\\ O(f, Z) - U(f, Z) \\le \\varepsilon$"
+      },
+      "zuege": [
+        {
+          "frage": "Womit beginnt der Beweis?",
+          "wahl": [
+            {
+              "md": "Ein beliebiges $\\varepsilon > 0$ festhalten",
+              "richtig": true
+            },
+            {
+              "md": "Eine Zerlegung $Z$ wählen",
+              "warum": "Die Zerlegung darf von $\\varepsilon$ abhängen; also muss $\\varepsilon$ zuerst feststehen."
+            },
+            {
+              "md": "Annehmen, dass $f$ stetig ist",
+              "warum": "Vorausgesetzt ist nur $f \\in R(I)$. Eine Treppenfunktion mit einem Sprung ist integrierbar, aber nicht stetig."
+            }
+          ],
+          "zeile": "Sei $\\varepsilon > 0$.",
+          "grund": "Die Behauptung beginnt mit »für alle $\\varepsilon > 0$«.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Was liefert $\\int f = \\int_* f = \\sup_Z U(f, Z)$?",
+          "wahl": [
+            {
+              "md": "Ein $Z_1$ mit $U(f, Z_1) > \\int f - \\tfrac{\\varepsilon}{2}$",
+              "richtig": true
+            },
+            {
+              "md": "Ein $Z_1$ mit $U(f, Z_1) = \\int f$",
+              "warum": "Ein Supremum muss nicht angenommen werden. Für $f(x) = x$ auf $[0, 1]$ ist jede Untersumme kleiner als $\\tfrac12$."
+            },
+            {
+              "md": "Ein $Z_1$ mit $U(f, Z_1) > \\int f + \\tfrac{\\varepsilon}{2}$",
+              "warum": "Keine Untersumme liegt über $\\int f$, denn $\\int f$ ist eine obere Schranke aller Untersummen. Gesucht ist eine knapp darunter."
+            }
+          ],
+          "zeile": "Da $\\int f$ das Supremum aller Untersummen ist, gibt es eine Zerlegung $Z_1$ mit $U(f, Z_1) > \\int f - \\tfrac{\\varepsilon}{2}$.",
+          "grund": "Unterhalb eines Supremums liegt keine obere Schranke; $\\int f - \\tfrac{\\varepsilon}{2}$ wird also von einer Untersumme übertroffen.",
+          "stuetzt": [
+            "def-supremum",
+            "def-riemann-integral"
+          ]
+        },
+        {
+          "frage": "Was liefert $\\int f = \\int^* f = \\inf_Z O(f, Z)$?",
+          "wahl": [
+            {
+              "md": "Ein $Z_2$ mit $O(f, Z_2) < \\int f + \\tfrac{\\varepsilon}{2}$",
+              "richtig": true
+            },
+            {
+              "md": "Dasselbe $Z_1$ mit $O(f, Z_1) < \\int f + \\tfrac{\\varepsilon}{2}$",
+              "warum": "$Z_1$ wurde nur für die Untersumme gewählt. Für $f(x) = x^2$ auf $[0, 1]$ und $\\varepsilon = 1$ ist $Z_1 = \\{0, 1\\}$ zulässig ($U = 0 > \\tfrac13 - \\tfrac12$), aber $O(f, Z_1) = 1 > \\tfrac13 + \\tfrac12$."
+            },
+            {
+              "md": "Ein $Z_2$ mit $O(f, Z_2) < \\int f - \\tfrac{\\varepsilon}{2}$",
+              "warum": "Keine Obersumme liegt unter $\\int f$, denn $\\int f$ ist eine untere Schranke aller Obersummen. Gesucht ist eine knapp darüber."
+            }
+          ],
+          "zeile": "Ebenso gibt es, weil $\\int f$ das Infimum aller Obersummen ist, eine Zerlegung $Z_2$ mit $O(f, Z_2) < \\int f + \\tfrac{\\varepsilon}{2}$.",
+          "grund": "Infimum mit Toleranz $\\tfrac{\\varepsilon}{2}$; $Z_2$ darf von $Z_1$ verschieden sein.",
+          "stuetzt": [
+            "def-supremum",
+            "def-riemann-integral"
+          ]
+        },
+        {
+          "frage": "Wie machst du aus $Z_1$ und $Z_2$ eine einzige Zerlegung?",
+          "wahl": [
+            {
+              "md": "$Z := Z_1 \\cup Z_2$, die gemeinsame Verfeinerung",
+              "richtig": true
+            },
+            {
+              "md": "$Z := Z_1 \\cap Z_2$, die gemeinsamen Punkte",
+              "warum": "Der Schnitt ist gröber als beide. Beim Vergröbern kann die Untersumme fallen und die Obersumme steigen, die Schranken aus Zug 2 und 3 gehen verloren."
+            },
+            {
+              "md": "Die feinere der beiden Zerlegungen",
+              "warum": "Zwei Zerlegungen sind im Allgemeinen nicht vergleichbar: $\\{0, \\tfrac13, 1\\}$ und $\\{0, \\tfrac12, 1\\}$ enthalten einander nicht."
+            }
+          ],
+          "zeile": "Sei $Z := Z_1 \\cup Z_2$. Nach Lemma 14.8 ist $U(f, Z) \\ge U(f, Z_1)$ und $O(f, Z) \\le O(f, Z_2)$.",
+          "grund": "$Z$ verfeinert $Z_1$ und $Z_2$; Verfeinern hebt die Untersumme und senkt die Obersumme.",
+          "stuetzt": [
+            "s-verfeinerung"
+          ]
+        },
+        {
+          "frage": "Wie groß ist die Lücke von $Z$?",
+          "wahl": [
+            {
+              "md": "$O(f, Z) - U(f, Z) \\le O(f, Z_2) - U(f, Z_1) < \\varepsilon$",
+              "richtig": true
+            },
+            {
+              "md": "$O(f, Z) - U(f, Z) \\ge O(f, Z_2) - U(f, Z_1)$",
+              "warum": "Richtung vertauscht: Beim Verfeinern sinkt die Obersumme und steigt die Untersumme, die Lücke von $Z$ ist also höchstens $O(f, Z_2) - U(f, Z_1)$."
+            },
+            {
+              "md": "$O(f, Z) - U(f, Z) < \\tfrac{\\varepsilon}{2}$",
+              "warum": "Jede der beiden Schranken trägt $\\tfrac{\\varepsilon}{2}$ bei, zusammen ergibt sich nur $< \\varepsilon$."
+            }
+          ],
+          "zeile": "Also $O(f, Z) - U(f, Z) \\le O(f, Z_2) - U(f, Z_1) < \\bigl(\\int f + \\tfrac{\\varepsilon}{2}\\bigr) - \\bigl(\\int f - \\tfrac{\\varepsilon}{2}\\bigr) = \\varepsilon$.",
+          "grund": "Zug 4, dann die Schranken aus Zug 2 und 3.",
+          "stuetzt": []
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$\\varepsilon > 0$ steht fest, bevor Zerlegungen gewählt werden.",
+          "$Z_1$ kommt aus dem Supremum der Untersummen, $Z_2$ aus dem Infimum der Obersummen, je mit $\\tfrac{\\varepsilon}{2}$.",
+          "Die gemeinsame Verfeinerung $Z_1 \\cup Z_2$ ist mit Lemma 14.8 begründet.",
+          "Die Kette endet bei $O(f, Z) - U(f, Z) < \\varepsilon$."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-riemann-kriterium-rueck",
+      "teil": "beweis",
+      "knoten": "s-riemann-kriterium",
+      "titel": "ε-Zerlegungen erzwingen Gleichheit",
+      "md": "Sei $f$ auf $I$ beschränkt, und zu jedem $\\varepsilon > 0$ gebe es eine Zerlegung $Z$ mit $O(f, Z) - U(f, Z) \\le \\varepsilon$. Zeige $f \\in R(I)$ (Satz 14.11, Richtung $\\Leftarrow$).",
+      "haben": [
+        "$f$ beschränkt auf $I$",
+        "$\\forall \\varepsilon > 0\\ \\exists Z:\\ O(f, Z) - U(f, Z) \\le \\varepsilon$"
+      ],
+      "wollen": {
+        "md": "$f \\in R(I)$",
+        "entpackt": "$\\int_* f = \\int^* f$"
+      },
+      "zuege": [
+        {
+          "frage": "Welche Ungleichung zwischen Unter- und Oberintegral ist noch zu zeigen?",
+          "wahl": [
+            {
+              "md": "$\\int^* f \\le \\int_* f$; die andere gilt immer",
+              "richtig": true
+            },
+            {
+              "md": "$\\int_* f \\le \\int^* f$",
+              "warum": "Das gilt für jede beschränkte Funktion (Lemma 14.8) und beweist nichts; die Dirichlet-Funktion erfüllt es mit $0 \\le 1$."
+            },
+            {
+              "md": "$U(f, Z) = O(f, Z)$ für eine Zerlegung $Z$",
+              "warum": "Das gilt nur für konstante Funktionen. Schon $f(x) = x$ hat für jede Zerlegung $O - U > 0$ und ist doch integrierbar."
+            }
+          ],
+          "zeile": "Nach Lemma 14.8 ist $\\int_* f \\le \\int^* f$; zu zeigen bleibt $\\int^* f \\le \\int_* f$.",
+          "grund": "Jede Untersumme ist höchstens jede Obersumme, also auch ihr Supremum höchstens das Infimum.",
+          "stuetzt": [
+            "s-verfeinerung",
+            "def-riemann-integral"
+          ]
+        },
+        {
+          "frage": "Mit welcher Zerlegung arbeitest du?",
+          "wahl": [
+            {
+              "md": "Zu festem $\\varepsilon > 0$ eine mit $O(f, Z) - U(f, Z) \\le \\varepsilon$",
+              "richtig": true
+            },
+            {
+              "md": "Mit einer beliebigen Zerlegung $Z$",
+              "warum": "Für eine beliebige Zerlegung kann die Lücke groß sein. Die Voraussetzung liefert zu jedem $\\varepsilon$ nur irgendeine gute Zerlegung."
+            },
+            {
+              "md": "Mit einer Zerlegung, deren Lücke $0$ ist",
+              "warum": "Die Voraussetzung gibt $\\le \\varepsilon$ für jedes $\\varepsilon > 0$, aber keine Zerlegung mit Lücke $0$; für $f(x) = x$ gibt es keine."
+            }
+          ],
+          "zeile": "Sei $\\varepsilon > 0$ und $Z$ nach Voraussetzung eine Zerlegung mit $O(f, Z) - U(f, Z) \\le \\varepsilon$.",
+          "grund": "Die Voraussetzung, angewandt auf dieses $\\varepsilon$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Wie hängen Ober- und Unterintegral mit $O(f, Z)$ und $U(f, Z)$ zusammen?",
+          "wahl": [
+            {
+              "md": "$\\int^* f \\le O(f, Z)$ und $\\int_* f \\ge U(f, Z)$",
+              "richtig": true
+            },
+            {
+              "md": "$\\int^* f \\ge O(f, Z)$ und $\\int_* f \\le U(f, Z)$",
+              "warum": "Richtungen vertauscht: Das Oberintegral ist das Infimum aller Obersummen, also höchstens $O(f, Z)$; das Unterintegral ist mindestens $U(f, Z)$."
+            },
+            {
+              "md": "$\\int^* f = O(f, Z)$ und $\\int_* f = U(f, Z)$",
+              "warum": "Infimum und Supremum laufen über alle Zerlegungen; eine einzelne trifft sie meist nicht. Für $f(x) = x$ auf $[0, 1]$ ist $\\int^* f = \\tfrac12$, jede Obersumme aber größer."
+            }
+          ],
+          "zeile": "Also $0 \\le \\int^* f - \\int_* f \\le O(f, Z) - U(f, Z) \\le \\varepsilon$.",
+          "grund": "Oberintegral als Infimum, Unterintegral als Supremum (Definition 14.9); links steht Zug 1.",
+          "stuetzt": [
+            "def-riemann-integral"
+          ]
+        },
+        {
+          "frage": "Was folgt daraus, dass $\\varepsilon > 0$ beliebig war?",
+          "wahl": [
+            {
+              "md": "$\\int^* f - \\int_* f = 0$: unter jedem $\\varepsilon > 0$ und $\\ge 0$",
+              "richtig": true
+            },
+            {
+              "md": "$\\int^* f - \\int_* f < \\varepsilon$, also nur ungefähr gleich",
+              "warum": "Die Differenz hängt nicht von $\\varepsilon$ ab. Wäre sie $d > 0$, so widerspräche $\\varepsilon = \\tfrac d2$ der Abschätzung."
+            },
+            {
+              "md": "Erst $\\varepsilon \\to 0$ in den Zerlegungen, dann Grenzwerte bilden",
+              "warum": "Keine Folge von Zerlegungen nötig: $\\int^* f - \\int_* f \\le \\varepsilon$ enthält $Z$ nicht mehr und gilt für jedes $\\varepsilon$."
+            }
+          ],
+          "zeile": "Da $\\varepsilon > 0$ beliebig war, ist $\\int^* f - \\int_* f = 0$: Für $d := \\int^* f - \\int_* f > 0$ ergäbe $\\varepsilon = \\tfrac d2$ den Widerspruch $d \\le \\tfrac d2$. Also $\\int_* f = \\int^* f$ und $f \\in R(I)$.",
+          "grund": "Eine Zahl $d \\ge 0$ mit $d \\le \\varepsilon$ für alle $\\varepsilon > 0$ ist $0$.",
+          "stuetzt": [
+            "def-riemann-integral"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Lemma 14.8 liefert $\\int_* f \\le \\int^* f$; nur die andere Richtung wird gezeigt.",
+          "Die Zerlegung $Z$ kommt aus der Voraussetzung zu festem $\\varepsilon$.",
+          "$\\int^* f \\le O(f, Z)$ und $U(f, Z) \\le \\int_* f$ sind mit Infimum und Supremum begründet.",
+          "Der Schluss von $0 \\le d \\le \\varepsilon$ für alle $\\varepsilon$ auf $d = 0$ ist ausgesprochen."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-stetig-integrierbar",
+      "teil": "beweis",
+      "knoten": "s-stetig-integrierbar",
+      "titel": "Stetige Funktionen sind integrierbar",
+      "md": "Sei $f\\colon [a, b] \\to \\mathbb R$ beschränkt und auf $(a, b)$ stetig. Zeige $f \\in R([a, b])$ (Satz 14.12).",
+      "haben": [
+        "$f$ beschränkt auf $[a, b]$, also $\\|f\\|_\\infty < \\infty$",
+        "$f$ stetig auf $(a, b)$"
+      ],
+      "wollen": {
+        "md": "$f \\in R([a, b])$"
+      },
+      "zuege": [
+        {
+          "frage": "Auf welchem Weg zeigst du die Integrierbarkeit?",
+          "wahl": [
+            {
+              "md": "Riemann-Kriterium: zu jedem $\\varepsilon$ eine Zerlegung mit kleiner Lücke",
+              "richtig": true
+            },
+            {
+              "md": "Unter- und Oberintegral direkt ausrechnen und vergleichen",
+              "warum": "Für ein allgemeines stetiges $f$ gibt es keine Formel für die Summen; man kann sie nur abschätzen."
+            },
+            {
+              "md": "Gleichmäßige Stetigkeit auf ganz $[a, b]$ benutzen",
+              "warum": "$f$ ist nur auf $(a, b)$ stetig; am Rand darf es springen oder wie $\\sin\\tfrac1x$ schwingen. Gleichmäßige Stetigkeit gibt es nur auf einem kompakten Intervall, auf dem $f$ stetig ist."
+            }
+          ],
+          "zeile": "Nach Satz 14.11 genügt: Zu jedem $\\varepsilon > 0$ gibt es eine Zerlegung $Z$ mit $O(f, Z) - U(f, Z) \\le \\varepsilon$. Sei $\\varepsilon > 0$. Ist $\\|f\\|_\\infty = 0$, so ist $f = 0$ und nichts zu tun; sei also $\\|f\\|_\\infty > 0$.",
+          "grund": "Das Kriterium verlangt nur eine gute Zerlegung; den Fall $f = 0$ trennt man ab, weil gleich durch $\\|f\\|_\\infty$ geteilt wird.",
+          "stuetzt": [
+            "s-riemann-kriterium"
+          ]
+        },
+        {
+          "frage": "Wie gehst du mit den Rändern um, an denen $f$ nicht stetig sein muss?",
+          "wahl": [
+            {
+              "md": "Randstücke abtrennen, je kürzer als $\\tfrac{\\varepsilon}{6\\|f\\|_\\infty}$",
+              "richtig": true
+            },
+            {
+              "md": "$f$ in $a$ und $b$ stetig fortsetzen",
+              "warum": "Das geht nicht immer: $\\sin\\tfrac1x$ hat in $0$ keinen Grenzwert, eine stetige Fortsetzung gibt es nicht."
+            },
+            {
+              "md": "Randstücke abtrennen, je kürzer als $\\tfrac{\\varepsilon}{3}$",
+              "warum": "Ein Randstück der Breite $h$ trägt bis zu $2\\|f\\|_\\infty h$ zur Lücke bei. Ohne $\\|f\\|_\\infty$ in der Schranke wird das für großes $\\|f\\|_\\infty$ zu viel."
+            }
+          ],
+          "zeile": "Wähle $a < a' < b' < b$ mit $a' - a < \\tfrac{\\varepsilon}{6\\|f\\|_\\infty}$ und $b - b' < \\tfrac{\\varepsilon}{6\\|f\\|_\\infty}$.",
+          "grund": "Auf den Randstücken wird nichts über $f$ verlangt; dort zählen nur die Schranke $\\|f\\|_\\infty$ und die kleine Breite.",
+          "stuetzt": [
+            "def-supnorm"
+          ]
+        },
+        {
+          "frage": "Was weißt du über $f$ auf dem Mittelstück $[a', b']$?",
+          "wahl": [
+            {
+              "md": "$f$ ist dort gleichmäßig stetig",
+              "richtig": true
+            },
+            {
+              "md": "$f$ ist dort monoton",
+              "warum": "Stetig heißt nicht monoton: $\\sin\\tfrac1x$ wechselt auf $[a', 1]$ bei kleinem $a'$ sehr oft die Richtung."
+            },
+            {
+              "md": "$f$ ist dort Lipschitz-stetig",
+              "warum": "Stetige Funktionen auf kompakten Intervallen müssen nicht Lipschitz-stetig sein: $\\sqrt{|x - \\tfrac12|}$ auf $[\\tfrac14, \\tfrac34]$ ist es nicht."
+            }
+          ],
+          "zeile": "$[a', b'] \\subset (a, b)$ ist kompakt und $f$ dort stetig, also gleichmäßig stetig: Es gibt $\\delta > 0$ mit $|f(x) - f(y)| < \\tfrac{\\varepsilon}{3(b' - a')}$ für alle $x, y \\in [a', b']$ mit $|x - y| < \\delta$.",
+          "grund": "Satz 12.27: Stetig auf einem kompakten Intervall heißt gleichmäßig stetig; angewandt mit der Toleranz $\\tfrac{\\varepsilon}{3(b' - a')}$.",
+          "stuetzt": [
+            "s-heine"
+          ]
+        },
+        {
+          "frage": "Welche Zerlegung von $[a, b]$ nimmst du?",
+          "wahl": [
+            {
+              "md": "Eine Zerlegung $Z'$ von $[a', b']$ mit $\\delta(Z') < \\delta$, dazu $a$ und $b$",
+              "richtig": true
+            },
+            {
+              "md": "Eine beliebige Zerlegung von $[a, b]$ mit Feinheit unter $\\delta$",
+              "warum": "Dann reichen Teilintervalle über $a'$ oder $b'$ hinaus in die Randstücke, wo die gleichmäßige Stetigkeit nicht gilt."
+            },
+            {
+              "md": "Nur die vier Punkte $a$, $a'$, $b'$, $b$",
+              "warum": "Auf $[a', b']$ als einem Stück kann die Oszillation groß sein; erst kurze Teilintervalle machen sie mit der gleichmäßigen Stetigkeit klein."
+            }
+          ],
+          "zeile": "Sei $Z' = \\{x_0, \\dots, x_n\\}$ eine Zerlegung von $[a', b']$ mit $\\delta(Z') < \\delta$ (etwa äquidistant) und $Z := Z' \\cup \\{a, b\\}$, dazu $I_0 := [a, a']$ und $I_{n+1} := [b', b]$.",
+          "grund": "Äquidistante Zerlegungen haben beliebig kleine Feinheit (Beispiel 14.4).",
+          "stuetzt": [
+            "def-zerlegung"
+          ]
+        },
+        {
+          "frage": "Wie schätzt du die Oszillation auf den Teilintervallen ab?",
+          "wahl": [
+            {
+              "md": "Innen durch $\\tfrac{\\varepsilon}{3(b' - a')}$, auf den Randstücken durch $2\\|f\\|_\\infty$",
+              "richtig": true
+            },
+            {
+              "md": "Überall durch $\\tfrac{\\varepsilon}{3(b' - a')}$",
+              "warum": "Auf $[a, a']$ und $[b', b]$ gilt die gleichmäßige Stetigkeit nicht; bei $\\sin\\tfrac1x$ ist die Oszillation auf $[0, a']$ gleich $2$."
+            },
+            {
+              "md": "Innen durch $\\tfrac{\\varepsilon}{3(b' - a')}$, auf den Randstücken durch $\\|f\\|_\\infty$",
+              "warum": "Die Oszillation ist ein Abstand zweier Werte; zwischen $-\\|f\\|_\\infty$ und $\\|f\\|_\\infty$ liegen bis zu $2\\|f\\|_\\infty$."
+            }
+          ],
+          "zeile": "Nach Bemerkung 14.6 ist $O(f, Z) - U(f, Z) = \\sum_{k=1}^{n} (x_k - x_{k-1}) \\operatorname{osc}_{I_k} f + (a' - a) \\operatorname{osc}_{I_0} f + (b - b') \\operatorname{osc}_{I_{n+1}} f$, mit $\\operatorname{osc}_{I_k} f \\le \\tfrac{\\varepsilon}{3(b' - a')}$ für $1 \\le k \\le n$ und $\\operatorname{osc} f \\le 2\\|f\\|_\\infty$ auf $I_0$ und $I_{n+1}$.",
+          "grund": "Auf $I_k \\subset [a', b']$ ist $|x - y| < \\delta$; jede Oszillation ist höchstens $2\\|f\\|_\\infty$ (Bemerkung 14.2).",
+          "stuetzt": [
+            "def-oszillation",
+            "def-supnorm"
+          ]
+        },
+        {
+          "frage": "Was ergibt die Summe?",
+          "wahl": [
+            {
+              "md": "Weniger als $\\tfrac{\\varepsilon}{3} + \\tfrac{\\varepsilon}{3} + \\tfrac{\\varepsilon}{3} = \\varepsilon$",
+              "richtig": true
+            },
+            {
+              "md": "Höchstens $\\tfrac{\\varepsilon}{3}\\, n + \\tfrac{2\\varepsilon}{3}$, wächst mit $n$",
+              "warum": "Die Oszillationen innen sind mit den Breiten gewichtet: $\\sum_k (x_k - x_{k-1}) = b' - a'$, nicht $n$. Deshalb steht $b' - a'$ im Nenner der Toleranz."
+            },
+            {
+              "md": "Weniger als $\\varepsilon$, aber erst im Grenzwert $\\delta \\to 0$",
+              "warum": "$\\delta$ ist fest gewählt. Die Abschätzung gilt schon für diese eine Zerlegung, ein Grenzübergang ist nicht nötig."
+            }
+          ],
+          "zeile": "Also $O(f, Z) - U(f, Z) \\le \\tfrac{\\varepsilon}{3(b' - a')} \\sum_{k=1}^{n} (x_k - x_{k-1}) + 2\\|f\\|_\\infty (a' - a) + 2\\|f\\|_\\infty (b - b') < \\tfrac{\\varepsilon}{3} + \\tfrac{\\varepsilon}{3} + \\tfrac{\\varepsilon}{3} = \\varepsilon$. Nach Satz 14.11 ist $f \\in R([a, b])$.",
+          "grund": "Die Breiten innen summieren sich zu $b' - a'$; die Randbreiten sind nach Zug 2 klein.",
+          "stuetzt": [
+            "s-riemann-kriterium"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Der Fall $\\|f\\|_\\infty = 0$ ist abgetrennt, die Randstücke sind kürzer als $\\tfrac{\\varepsilon}{6\\|f\\|_\\infty}$.",
+          "Gleichmäßige Stetigkeit wird nur auf dem kompakten $[a', b'] \\subset (a, b)$ benutzt.",
+          "Die Zerlegung ist $Z' \\cup \\{a, b\\}$ mit $\\delta(Z') < \\delta$.",
+          "Die drei Beiträge sind je höchstens $\\tfrac{\\varepsilon}{3}$, zwei davon echt kleiner; am Ende steht das Riemann-Kriterium."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-t-monoton-integrierbar",
+      "teil": "typen",
+      "label": "Integrierbarkeit monotoner Funktionen",
+      "titel": "Monotone Funktionen integrieren",
+      "md": "Zeige: Jede monoton wachsende Funktion $f\\colon [a, b] \\to \\mathbb R$ ist Riemann-integrierbar (Beispiel 14.10). Stetigkeit ist nicht vorausgesetzt.",
+      "haben": [
+        "$f\\colon [a, b] \\to \\mathbb R$ monoton wachsend"
+      ],
+      "wollen": {
+        "md": "$f \\in R([a, b])$"
+      },
+      "zuege": [
+        {
+          "frage": "Woher kommt die Beschränktheit, die das Riemann-Kriterium voraussetzt?",
+          "wahl": [
+            {
+              "md": "Aus $f(a) \\le f(x) \\le f(b)$ für alle $x \\in [a, b]$",
+              "richtig": true
+            },
+            {
+              "md": "Aus der Stetigkeit von $f$ auf $[a, b]$",
+              "warum": "Stetigkeit ist nicht vorausgesetzt. Eine monotone Funktion darf springen, etwa $f = 0$ auf $[0, \\tfrac12)$ und $f = 1$ auf $[\\tfrac12, 1]$."
+            },
+            {
+              "md": "Sie wird nicht gebraucht, das Kriterium gilt für alle $f$",
+              "warum": "Ober- und Untersummen brauchen endliche Suprema und Infima; Satz 14.11 setzt eine beschränkte Funktion voraus."
+            }
+          ],
+          "zeile": "Für $x \\in [a, b]$ gilt $f(a) \\le f(x) \\le f(b)$; also ist $f$ beschränkt.",
+          "grund": "Monotonie, angewandt auf $a \\le x \\le b$.",
+          "stuetzt": [
+            "def-monoton-funktion"
+          ]
+        },
+        {
+          "frage": "Welche Zerlegung bietet sich an?",
+          "wahl": [
+            {
+              "md": "Die äquidistante $Z_n$ mit Breite $h = \\tfrac{b - a}{n}$",
+              "richtig": true
+            },
+            {
+              "md": "Eine Zerlegung aus den Sprungstellen von $f$",
+              "warum": "Eine monotone Funktion kann unendlich viele Sprungstellen haben, etwa in allen $\\tfrac1k$; eine Zerlegung ist endlich."
+            },
+            {
+              "md": "Die gröbste Zerlegung $\\{a, b\\}$",
+              "warum": "Sie gibt nur $O - U = (b - a)\\bigl(f(b) - f(a)\\bigr)$, und das ist nicht beliebig klein."
+            }
+          ],
+          "zeile": "Sei $n \\in \\mathbb N$, $h := \\tfrac{b - a}{n}$ und $Z_n = \\{x_k = a + kh : k = 0, \\dots, n\\}$.",
+          "grund": "Gleich breite Teilintervalle lassen die Lücke zu einer Teleskopsumme zusammenfallen.",
+          "stuetzt": [
+            "def-zerlegung"
+          ]
+        },
+        {
+          "frage": "Wo liegen Infimum und Supremum von $f$ auf $I_k = [x_{k-1}, x_k]$?",
+          "wahl": [
+            {
+              "md": "Infimum $f(x_{k-1})$ links, Supremum $f(x_k)$ rechts",
+              "richtig": true
+            },
+            {
+              "md": "Sie sind unklar, wenn $f$ in $I_k$ springt",
+              "warum": "Auch mit Sprüngen gilt $f(x_{k-1}) \\le f(x) \\le f(x_k)$ auf $I_k$, und beide Randwerte werden angenommen."
+            },
+            {
+              "md": "Infimum $f(x_k)$ rechts, Supremum $f(x_{k-1})$ links",
+              "warum": "Das wäre der fallende Fall. Wachsend heißt: Der linke Randwert ist der kleinste."
+            }
+          ],
+          "zeile": "Für $x \\in I_k$ ist $f(x_{k-1}) \\le f(x) \\le f(x_k)$, also $\\inf_{I_k} f = f(x_{k-1})$ und $\\sup_{I_k} f = f(x_k)$.",
+          "grund": "Monotonie; die Randwerte werden angenommen.",
+          "stuetzt": [
+            "def-monoton-funktion",
+            "def-obersumme"
+          ]
+        },
+        {
+          "frage": "Was ergibt $O(f, Z_n) - U(f, Z_n)$?",
+          "wahl": [
+            {
+              "md": "$h\\bigl(f(b) - f(a)\\bigr)$",
+              "richtig": true
+            },
+            {
+              "md": "$f(b) - f(a)$",
+              "warum": "Jeder Summand ist Breite mal Höhendifferenz; die Breite $h$ fehlt. Ohne $h$ hinge die Lücke nicht von $n$ ab."
+            },
+            {
+              "md": "$nh\\bigl(f(b) - f(a)\\bigr)$",
+              "warum": "Die Höhendifferenzen teleskopieren zu $f(b) - f(a)$, die Breite $h$ steht nur einmal davor; $nh = b - a$ gäbe die Lücke von $\\{a, b\\}$."
+            }
+          ],
+          "zeile": "$O(f, Z_n) - U(f, Z_n) = \\sum_{k=1}^{n} h\\bigl(f(x_k) - f(x_{k-1})\\bigr) = h\\bigl(f(b) - f(a)\\bigr) = \\tfrac{(b - a)(f(b) - f(a))}{n}$.",
+          "grund": "Teleskopsumme: Alle inneren Werte heben sich weg.",
+          "stuetzt": [
+            "def-obersumme"
+          ]
+        },
+        {
+          "frage": "Wie wählst du $n$ zu gegebenem $\\varepsilon > 0$?",
+          "wahl": [
+            {
+              "md": "$n \\in \\mathbb N$ mit $n > \\tfrac{(b - a)(f(b) - f(a))}{\\varepsilon}$",
+              "richtig": true
+            },
+            {
+              "md": "$n \\in \\mathbb N$ mit $n > \\tfrac{\\varepsilon}{(b - a)(f(b) - f(a))}$",
+              "warum": "Kehrwert vertauscht: Für kleines $\\varepsilon$ wäre schon $n = 1$ erlaubt. Die Lücke $\\tfrac Cn$ fällt erst für $n > \\tfrac C\\varepsilon$ unter $\\varepsilon$."
+            },
+            {
+              "md": "$n := \\tfrac{(b - a)(f(b) - f(a))}{\\varepsilon}$ genau",
+              "warum": "Das ist meist keine natürliche Zahl, und für $f(b) = f(a)$ wäre es $0$."
+            }
+          ],
+          "zeile": "Sei $\\varepsilon > 0$. Nach dem Archimedischen Prinzip gibt es $n \\in \\mathbb N$ mit $n > \\tfrac{(b - a)(f(b) - f(a))}{\\varepsilon}$; dann ist $O(f, Z_n) - U(f, Z_n) < \\varepsilon$. Nach Satz 14.11 ist $f \\in R([a, b])$.",
+          "grund": "Die Lücke $\\tfrac{(b - a)(f(b) - f(a))}{n}$ fällt unter $\\varepsilon$, sobald $n$ groß genug ist.",
+          "stuetzt": [
+            "s-archimedes",
+            "s-riemann-kriterium"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Beschränktheit aus $f(a) \\le f \\le f(b)$.",
+          "Infimum und Supremum auf $I_k$ liegen an den Rändern, mit Monotonie begründet.",
+          "Die Teleskopsumme ergibt $O - U = \\tfrac{(b - a)(f(b) - f(a))}{n}$.",
+          "$n$ ist mit Archimedes zu $\\varepsilon$ gewählt, der Schluss läuft über das Riemann-Kriterium."
+        ]
+      }
+    },
+    {
+      "id": "monoton-beweis",
+      "type": "choice",
+      "md": "Warum ist eine monoton **fallende** Funktion auf $[a, b]$ integrierbar? Was ergibt $O - U$ bei $n$ gleich breiten Streifen der Breite $h$?",
+      "options": [
+        {
+          "md": "$h\\,\\bigl(f(a) - f(b)\\bigr)$",
+          "correct": true,
+          "why": "Bei fallendem $f$ liegt das Supremum links, das Infimum rechts; die Differenzen teleskopieren zu $f(a) - f(b) \\ge 0$."
+        },
+        {
+          "md": "$h\\,\\bigl(f(b) - f(a)\\bigr)$",
+          "why": "Vorzeichen: Bei fallendem $f$ ist $f(b) - f(a) \\le 0$, eine Lücke $O - U$ ist aber nie negativ."
+        },
+        {
+          "md": "$f(a) - f(b)$",
+          "why": "Die Breite $h$ fehlt; jeder Summand ist Breite mal Höhendifferenz. So hinge die Lücke gar nicht von $n$ ab."
+        },
+        {
+          "md": "$0$",
+          "why": "Nur bei konstantem $f$; sonst hat mindestens ein Streifen eine echte Stufe, für jedes $n$."
+        },
+        {
+          "md": "$(b - a)\\,f(a)$",
+          "why": "Das ist die Obersumme der groben Zerlegung $\\{a, b\\}$, keine Lücke."
+        }
+      ],
+      "explain": "Weil $f$ fällt, liegt auf jedem Streifen das Supremum am linken, das Infimum am rechten Rand. Also\n\n$$O - U = h\\sum_{k=1}^n \\bigl(f(x_{k-1}) - f(x_k)\\bigr) = h\\,\\bigl(f(a) - f(b)\\bigr).$$\n\nDie Summe teleskopiert. Für $n \\to \\infty$ geht $h \\to 0$, also $O - U \\to 0$, und nach dem Riemann-Kriterium ist $f$ integrierbar. Stetigkeit wird nicht gebraucht.",
+      "teil": "typen"
+    },
+    {
+      "type": "numeric",
+      "md": "$f$ ist auf $[0, 1]$ monoton wachsend mit $f(0) = 0$ und $f(1) = 1$. Wie viele gleich breite Teile braucht man mindestens, damit sicher $O - U \\le \\tfrac{1}{100}$ ist?",
+      "answer": 100,
+      "tolerance": 0,
+      "placeholder": "n",
+      "explain": "$O - U = \\tfrac1n\\bigl(f(1) - f(0)\\bigr) = \\tfrac1n \\le \\tfrac{1}{100}$ genau für $n \\ge 100$. Infimum und Supremum liegen auf jedem Teil an den Rändern, die Lücke ist also für jede solche Funktion genau $\\tfrac1n$: $n = 100$ reicht, weniger nicht.",
+      "id": "n1",
+      "teil": "typen"
+    },
+    {
+      "type": "truefalse",
+      "md": "Eine monoton wachsende Funktion auf $[0, 1]$ kann unendlich viele Sprungstellen haben und trotzdem integrierbar sein.",
+      "answer": true,
+      "explain": "Beispiel: $f(0) = 0$ und $f(x) = \\tfrac1m$ für $x \\in (\\tfrac{1}{m+1}, \\tfrac1m]$, $m \\in \\mathbb N$. $f$ wächst und springt in jedem $\\tfrac1m$ mit $m \\ge 2$. Als monotone Funktion ist $f$ integrierbar: Bei $n$ gleichen Teilen ist $O - U = \\tfrac1n\\bigl(f(1) - f(0)\\bigr) = \\tfrac1n$.",
+      "id": "v2",
+      "teil": "typen"
+    },
+    {
+      "type": "truefalse",
+      "md": "Die Funktion mit $f(x) = x$ für rationale und $f(x) = 0$ für irrationale $x$ ist auf $[0, 1]$ Riemann-integrierbar.",
+      "answer": false,
+      "explain": "Jedes Teilintervall enthält irrationale Zahlen, also ist jede Untersumme $0$. Rationale Zahlen liegen beliebig nah am rechten Rand, also $\\sup_{I_k} f = x_k$, und jede Obersumme ist die Obersumme von $x$, größer als $\\tfrac12$. Unterintegral $0$, Oberintegral $\\tfrac12$: nicht integrierbar.",
+      "label": "Aussage prüfen",
+      "id": "tf1",
+      "teil": "typen"
     },
     {
       "type": "truefalse",
       "md": "Die Thomae-Funktion ist integrierbar mit Integral $0$, obwohl sie in allen rationalen Zahlen unstetig ist.",
       "answer": true,
-      "explain": "Die Unstetigkeitsstellen bilden eine Nullmenge; Riemann-Kriterium direkt: nur endlich viele Werte über $\\varepsilon$.",
-      "label": "Extrem",
-      "id": "tf3"
+      "explain": "Riemann-Kriterium direkt: Die Thomae-Funktion ($f(\\tfrac pq) = \\tfrac1q$ gekürzt, $0$ auf irrationalen Zahlen) hat nur endlich viele Stellen mit Wert über $\\varepsilon$. Packt man sie in kurze Teilintervalle, ist $O - U$ klein; jede Untersumme ist $0$. Nach Lebesgue passt das: Die Unstetigkeitsstellen, die rationalen Zahlen, bilden eine Nullmenge.",
+      "id": "tf3",
+      "teil": "typen"
     },
     {
       "type": "truefalse",
       "md": "Ist $f$ integrierbar und $g$ stetig, so ist $g \\circ f$ integrierbar.",
       "answer": true,
-      "explain": "$g$ ist auf dem kompakten Wertebereich gleichmäßig stetig. Die andere Reihenfolge $f \\circ g$ kann scheitern.",
-      "label": "Extrem",
-      "id": "tf4"
-    },
-    {
-      "type": "gen",
-      "gen": "ana-integral",
-      "level": 1,
-      "label": "Leicht",
-      "id": "g1"
+      "explain": "$g$ ist auf dem kompakten Wertebereich gleichmäßig stetig. Die andere Reihenfolge $f \\circ g$ kann scheitern. Das gilt, steht aber nicht im Skript.",
+      "id": "tf4",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-integral",
       "level": 2,
-      "label": "Mittel",
-      "id": "g2"
-    },
-    {
-      "type": "gen",
-      "gen": "ana-integral",
-      "level": 3,
-      "label": "Schwer",
-      "id": "g3"
+      "id": "g2",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-integral",
       "level": 4,
-      "id": "g4"
+      "id": "g4",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-integral",
       "level": 4,
-      "id": "g5"
+      "id": "g5",
+      "teil": "typen"
     },
     {
       "type": "summary",
       "md": "Das Wichtigste:",
       "points": [
-        "Riemann-Kriterium: $U - L$ beliebig klein.",
-        "Stetig, monoton, stückweise stetig: integrierbar; Dirichlet-Funktion nicht.",
-        "Riemann-integrierbar setzt Beschränktheit voraus; sonst uneigentlich.",
-        "Lebesgue: Unstetigkeitsstellen eine Nullmenge."
+        "Riemann-Kriterium: Zu jedem $\\varepsilon > 0$ genügt eine einzige Zerlegung mit $O - U \\le \\varepsilon$.",
+        "Beschränkt und stetig im Innern reicht für Integrierbarkeit; die Randstücke hält man schmal.",
+        "Monoton: $O - U = h\\,|f(b) - f(a)|$ bei Streifenbreite $h$, Sprünge stören nicht.",
+        "Ohne Beschränktheit gibt es kein Riemann-Integral, höchstens ein uneigentliches.",
+        "Ausblick Lebesgue: integrierbar genau dann, wenn beschränkt und die Unstetigkeitsstellen eine Nullmenge bilden."
       ],
-      "id": "summary"
+      "id": "summary",
+      "teil": "typen"
     }
   ]
 }

@@ -200,6 +200,66 @@ public enum CourseAliases {
     public static let map: [String: String] = ["stochastik": "mathe-oberstufe"]
 }
 
+/// Questions that moved into another lesson when a lesson was split, as "lesson#step": their cards move along.
+/// The lesson they left names them under "moved", so the runtime finds them there for an older app as well.
+public enum StepMoves {
+    public static let map: [String: String] = [
+        "ana1-cauchy#bw-beweis": "ana1-bolzano#bw-beweis",
+        "ana1-cauchy#v2": "ana1-cauchyfolgen#v2",
+        "ana1-abbildungen#v3": "ana1-bild-urbild#v3",
+        "ana1-ableitung#v3": "ana1-umkehr#v3",
+        "ana1-absolut#tf3": "ana1-cauchyprodukt#tf3",
+        "ana1-abzaehlbar#beweis": "ana1-ueberabzaehlbar#beweis",
+        "ana1-abzaehlbar#diagonale": "ana1-ueberabzaehlbar#diagonale",
+        "ana1-abzaehlbar#scheinbeweis": "ana1-ueberabzaehlbar#scheinbeweis",
+        "ana1-abzaehlbar#v2": "ana1-ueberabzaehlbar#v2",
+        "ana1-abzaehlbar#v4": "ana1-ueberabzaehlbar#v4",
+        "ana1-abzaehlbar#x41": "ana1-ueberabzaehlbar#x41",
+        "ana1-binom#neu3": "ana1-ungleichungen#neu3",
+        "ana1-exp#v2": "ana1-winkelfunktionen#v2",
+        "ana1-exp#v3": "ana1-winkelfunktionen#v3",
+        "ana1-gleichmaessig#v4": "ana1-funktionenreihen#v4",
+        "ana1-induktion#bernoulli-schritt": "ana1-ungleichungen#bernoulli-schritt",
+        "ana1-induktion#potenz": "ana1-potenzen#potenz",
+        "ana1-integrierbar#g1": "ana1-hauptsatz#g1",
+        "ana1-integrierbar#g3": "ana1-hauptsatz#g3",
+        "ana1-kompakt#tf1": "ana1-stetigkeit#tf1",
+        "ana1-kriterien#leibniz": "ana1-absolut#leibniz",
+        "ana1-kriterien#v3": "ana1-absolut#v3",
+        "ana1-kriterien#v4": "ana1-winkelfunktionen#v4",
+        "ana1-logik#beispielsatz": "ana1-beweise#beispielsatz",
+        "ana1-logik#strategien": "ana1-beweise#strategien",
+        "ana1-mengen#aequivalenz": "ana1-relationen#aequivalenz",
+        "ana1-mengen#klassen": "ana1-relationen#klassen",
+        "ana1-mengen#neu4": "ana1-relationen#neu4",
+        "ana1-mengen#v4": "ana1-relationen#v4",
+        "ana1-mengen#x41": "ana1-relationen#x41",
+        "ana1-metrik#v4": "ana1-abschluss#v4",
+        "ana1-riemann#integral": "ana1-hauptsatz#integral",
+        "ana1-riemann#monoton-beweis": "ana1-integrierbar#monoton-beweis",
+        "ana1-riemann#v2": "ana1-integrierbar#v2",
+        "ana1-riemann#v3": "ana1-integraleigenschaften#v3",
+        "ana1-stetigkeit#neu1": "ana1-funktionsgrenzwerte#neu1",
+        "ana1-stetigkeit#neu2": "ana1-funktionsgrenzwerte#neu2",
+        "ana1-stetigkeit#v2": "ana1-funktionsgrenzwerte#v2",
+        "ana1-supremum#beweis-inf": "ana1-vollstaendigkeit#beweis-inf",
+        "ana1-supremum#q-luecke": "ana1-vollstaendigkeit#q-luecke",
+        "ana1-supremum#v1": "ana1-vollstaendigkeit#v1",
+        "ana1-supremum#v4": "ana1-vollstaendigkeit#v4",
+        "ana1-supremum#v5": "ana1-vollstaendigkeit#v5",
+        "ana1-supremum#x41": "ana1-vollstaendigkeit#x41",
+        "ana1-wurzel#dicht-beweis": "ana1-dichtheit#dicht-beweis",
+        "ana1-wurzel#irrational": "ana1-dichtheit#irrational",
+        "ana1-wurzel#irrational-welche": "ana1-dichtheit#irrational-welche",
+        "ana1-wurzel#neu3": "ana1-dichtheit#neu3",
+        "ana1-wurzel#v1": "ana1-dichtheit#v1",
+        "ana1-wurzel#v2": "ana1-dichtheit#v2",
+        "ana1-wurzel#v4": "ana1-dichtheit#v4",
+        "ana1-zws#maximum": "ana1-kompakt#maximum",
+        "ana1-zws#v3": "ana1-kompakt#v3",
+    ]
+}
+
 /// A short round at test pace for an admission test: a few tasks from the course's training topics, weak ones first,
 /// with a clock and the solutions at the end.
 public struct Drill: Codable, Hashable, Sendable {
@@ -283,6 +343,8 @@ public struct Course: Codable, Hashable, Identifiable, Sendable {
     public var testDate: String?
     /// Labs (free playground plus build tasks), shown in the Üben tab.
     public var labs: [LabRef]?
+    /// The course map of theorems and proofs (Satz-Netz), a file in the course folder: "netz.json".
+    public var netz: String?
 
     public var lessons: [LessonRef] { chapters.flatMap(\.lessons) }
     public var examFiles: [ExamRef] { exams ?? [] }
@@ -360,7 +422,7 @@ public struct LessonMeta: Codable, Hashable, Sendable {
     /// Question types the runtime knows; mirrors QUESTION_TYPES in lw.js.
     public static let questionTypes: Set<String> = [
         "choice", "multi", "truefalse", "numeric", "cloze", "order", "match", "sort", "reveal", "gen",
-        "spot", "proof", "estimate", "timeline", "quadrant",
+        "spot", "proof", "estimate", "timeline", "quadrant", "gang",
     ]
 
     /// Question steps worth repeating, mirroring LW.reviewable in the runtime.
@@ -401,6 +463,10 @@ public enum RuntimeMessage: Sendable, Equatable {
     case puzzle(PuzzleInfo)
     /// A widget asks to open a vault note (only sent when LW.start got vaultLinks: true).
     case vault(path: String, title: String?)
+    /// From the course map (Satz-Netz): open one guided proof on its own.
+    case proof(courseId: String, lessonId: String, stepId: String)
+    /// A guided proof was led to its end (not sent from exams).
+    case gang(GangOutcome)
     case unknown
 
     /// A body from the page made safe for JSONSerialization: NaN and Infinity become null, dates ISO text, and what
@@ -448,6 +514,12 @@ public enum RuntimeMessage: Sendable, Equatable {
         case "vault":
             guard let path = dict["path"] as? String, !path.isEmpty else { return .unknown }
             return .vault(path: path, title: dict["title"] as? String)
+        case "proof":
+            guard let course = dict["courseId"] as? String, let lesson = dict["lessonId"] as? String,
+                  let step = dict["stepId"] as? String else { return .unknown }
+            return .proof(courseId: course, lessonId: lesson, stepId: step)
+        case "gang":
+            return GangOutcome.parse(dict).map { .gang($0) } ?? .unknown
         case "puzzle":
             guard JSONSerialization.isValidJSONObject(dict), let data = try? JSONSerialization.data(withJSONObject: dict),
                   let info = try? JSONDecoder().decode(PuzzleInfo.self, from: data) else { return .unknown }

@@ -1,0 +1,947 @@
+{
+  "id": "ana1-funktionenreihen",
+  "title": "Funktionenreihen und Taylorreihen",
+  "subtitle": "Wann eine Reihe von Funktionen gleichmäßig konvergiert und wann die Taylorreihe ihre Funktion trifft",
+  "source": "Skript Jarohs, Kapitel 16 (Definition 16.7, Satz 16.8, Definition 16.11, Korollar 16.16 bis Bemerkung 16.22)",
+  "vault": [
+    {
+      "path": "02 Wiki/Mathematik/04 Folgen und Reihen/Taylor- und Maclaurin-Reihen.md",
+      "title": "Taylor- und Maclaurin-Reihen"
+    }
+  ],
+  "teile": {
+    "film": "Polynome, die sich anschmiegen",
+    "begriff": "Funktionenreihe und Taylorreihe",
+    "satz": "Weierstraß, Potenzreihen, Bernstein, Approximation",
+    "beweis": "Majorante, gliedweise Ableitung, Restglied",
+    "typen": "Kriterium anwenden, Reihen aufstellen"
+  },
+  "steps": [
+    {
+      "id": "film",
+      "type": "anim",
+      "teil": "film",
+      "md": "Durchgezogen ist $\\ln(1 + x)$, gestrichelt sind seine Taylorpolynome um $0$ vom Grad $1$, $3$, $5$ und $9$.",
+      "widget": "plot",
+      "params": {
+        "x": [
+          -1,
+          2
+        ],
+        "y": [
+          -2.5,
+          1.8
+        ],
+        "vars": [
+          {
+            "name": "s",
+            "min": 1,
+            "max": 5,
+            "value": 1,
+            "hidden": true
+          }
+        ],
+        "functions": [
+          {
+            "expr": "s < 5 ? ln(1 + x) : 0/0",
+            "samples": 400
+          },
+          {
+            "expr": "s >= 1 && s < 5 ? x : 0/0",
+            "dashed": true,
+            "color": "orange",
+            "width": 2
+          },
+          {
+            "expr": "s >= 2 && s < 5 ? x - x^2/2 + x^3/3 : 0/0",
+            "dashed": true,
+            "color": "green",
+            "width": 2
+          },
+          {
+            "expr": "s >= 3 && s < 5 ? x - x^2/2 + x^3/3 - x^4/4 + x^5/5 : 0/0",
+            "dashed": true,
+            "color": "teal",
+            "width": 2
+          },
+          {
+            "expr": "s >= 4 && s < 5 ? x - x^2/2 + x^3/3 - x^4/4 + x^5/5 - x^6/6 + x^7/7 - x^8/8 + x^9/9 : 0/0",
+            "dashed": true,
+            "color": "red",
+            "width": 2
+          },
+          {
+            "expr": "s >= 5 ? exp(-1/x^2) : 0/0",
+            "samples": 400
+          },
+          {
+            "expr": "s >= 5 ? 0 : 0/0",
+            "dashed": true,
+            "color": "orange",
+            "width": 2
+          }
+        ]
+      },
+      "timeline": [
+        {
+          "caption": "Zuerst Grad $1$: die Tangente $T_1(x) = x$. Nur nahe $0$ liegt sie an $\\ln(1 + x)$."
+        },
+        {
+          "caption": "Dazu Grad $3$: Zwischen $-1$ und $1$ liegt das Polynom schon dichter an der Kurve.",
+          "set": {
+            "s": 2
+          }
+        },
+        {
+          "caption": "Grad $5$: Innen schmiegt es sich weiter an, rechts von $1$ biegt es weg.",
+          "set": {
+            "s": 3
+          }
+        },
+        {
+          "caption": "Grad $9$: In $(-1, 1]$ werden die Polynome immer besser, rechts von $1$ schlagen sie immer weiter aus. Die Taylorreihe hat den Radius $1$, obwohl $\\ln(1 + x)$ dort harmlos ist.",
+          "set": {
+            "s": 4
+          },
+          "hold": 7000
+        },
+        {
+          "caption": "Ein zweites Bild: $f(x) = e^{-1/x^2}$ mit $f(0) = 0$ und gestrichelt die Nullfunktion, ihre Taylorreihe in $0$. Die Reihe konvergiert überall, trifft $f$ aber nur in $0$.",
+          "set": {
+            "s": 5
+          },
+          "hold": 7000
+        }
+      ]
+    },
+    {
+      "id": "intuition",
+      "type": "text",
+      "teil": "begriff",
+      "md": "Eine Reihe von Funktionen $\\sum f_k$ ist die Folge ihrer Partialsummen $g_n = f_0 + \\dots + f_n$. Gleichmäßig konvergent heißt dann: Der Rest $\\sum_{k > n} f_k$ wird **überall zugleich** klein. Das wichtigste Beispiel sind Potenzreihen. Die Taylorreihe ist die Potenzreihe, die man aus den Ableitungen einer Funktion in einem Punkt baut; ob sie die Funktion auch trifft, ist eine eigene Frage."
+    },
+    {
+      "id": "definition",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Funktionenreihe (Definition 16.7)\n> Seien $f_k\\colon D \\to \\C$ für $k \\in \\N_0$ und $g_n = \\sum_{k=0}^n f_k$. Die Reihe $\\sum_{k=0}^\\infty f_k$ heißt **punktweise** beziehungsweise **gleichmäßig konvergent**, wenn $(g_n)$ punktweise beziehungsweise gleichmäßig gegen eine Funktion $f\\colon D \\to \\C$ konvergiert. Man schreibt dann $f = \\sum_{k=0}^\\infty f_k$.\n\nGleichmäßig heißt also: $\\sup_{z \\in D} \\bigl|\\sum_{k > n} f_k(z)\\bigr| \\to 0$ für $n \\to \\infty$.\n\n> [!beispiel] Beispiel\n> $\\sum_{k \\ge 0} \\tfrac{x^k}{k!}$ auf $[-R, R]$: Der Rest erfüllt $\\bigl|\\sum_{k > n} \\tfrac{x^k}{k!}\\bigr| \\le \\sum_{k > n} \\tfrac{R^k}{k!}$, eine Schranke ohne $x$, und sie geht gegen $0$, weil $\\sum_k \\tfrac{R^k}{k!}$ konvergiert. Also gleichmäßig.\n\n> [!beispiel] Nichtbeispiel\n> Die geometrische Reihe $\\sum_{k \\ge 0} x^k$ auf $(-1, 1)$ konvergiert punktweise gegen $\\tfrac{1}{1 - x}$, aber der Rest $\\tfrac{x^{n+1}}{1 - x}$ ist für jedes $n$ unbeschränkt, wenn $x \\to 1$. Also nicht gleichmäßig."
+    },
+    {
+      "id": "definition2",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Taylorreihe (Definition 16.11)\n> Sei $f \\in C^\\infty(D)$ und $a \\in D$. Die Potenzreihe $\\sum_{n=0}^\\infty \\tfrac{f^{(n)}(a)}{n!}(z - a)^n$ heißt **Taylorreihe** von $f$ in $a$.\n\nIhre Partialsummen sind die Taylorpolynome. Ob die Reihe konvergiert und ob sie dann $f$ darstellt, sagt die Definition nicht.\n\n> [!beispiel] Beispiel\n> $f(x) = e^x$ und $a = 0$: Alle Ableitungen sind in $0$ gleich $1$, die Taylorreihe ist $\\sum_n \\tfrac{x^n}{n!}$ (Beispiel 16.12), und sie stellt $e^x$ auf ganz $\\R$ dar.\n\n> [!beispiel] Nichtbeispiel\n> $f(x) = e^{-1/x^2}$ für $x \\ne 0$ und $f(0) = 0$ ist beliebig oft differenzierbar mit $f^{(n)}(0) = 0$ für alle $n$ (Bemerkung 16.17). Die Taylorreihe in $0$ ist die Nullreihe: Sie konvergiert überall, stellt $f$ aber nur in $0$ dar, denn $f(x) > 0$ für $x \\ne 0$."
+    },
+    {
+      "id": "notiz",
+      "type": "note",
+      "title": "Taylor- und Maclaurin-Reihen",
+      "path": "02 Wiki/Mathematik/04 Folgen und Reihen/Taylor- und Maclaurin-Reihen.md",
+      "review": false,
+      "sections": [
+        {
+          "title": "Definition",
+          "blocks": [
+            {
+              "md": "Eine **Taylor-Reihe** stellt $f(x)$ als Potenzreihe um $x=a$ dar:\n$$f(x) = \\sum_{n=0}^\\infty \\frac{f^{(n)}(a)}{n!}(x-a)^n$$\nFür $a=0$ heißt sie **Maclaurin-Reihe**."
+            }
+          ]
+        },
+        {
+          "title": "Herleitung der Koeffizienten",
+          "blocks": [
+            {
+              "md": "Ausgehend von $f(x)=\\sum c_n(x-a)^n$ liefert $n$-faches Differenzieren und Auswerten bei $x=a$:\n$$f^{(n)}(a) = n!\\,c_n \\;\\Longrightarrow\\; c_n = \\frac{f^{(n)}(a)}{n!}$$"
+            }
+          ]
+        },
+        {
+          "title": "Die essentiellen Maclaurin-Reihen (auswendig lernen!)",
+          "blocks": [
+            {
+              "md": "$$e^x = \\sum_{n=0}^\\infty \\frac{x^n}{n!} \\qquad R=\\infty$$\n$$\\sin x = \\sum_{n=0}^\\infty \\frac{(-1)^nx^{2n+1}}{(2n+1)!} \\qquad R=\\infty$$\n$$\\cos x = \\sum_{n=0}^\\infty \\frac{(-1)^nx^{2n}}{(2n)!} \\qquad R=\\infty$$\n$$\\frac{1}{1-x} = \\sum_{n=0}^\\infty x^n \\qquad R=1$$\n$$\\ln(1+x) = \\sum_{n=1}^\\infty \\frac{(-1)^{n-1}x^n}{n} \\qquad R=1$$\n$$\\arctan x = \\sum_{n=0}^\\infty \\frac{(-1)^nx^{2n+1}}{2n+1} \\qquad R=1$$"
+            }
+          ]
+        },
+        {
+          "title": "Taylor-Restglied (Fehlerabschätzung)",
+          "blocks": [
+            {
+              "md": "Ist $|f^{(n+1)}(t)|\\leq M$ für alle $t$ zwischen $a$ und $x$:\n$$|R_n(x)| \\leq \\frac{M}{(n+1)!}|x-a|^{n+1}$$"
+            }
+          ]
+        },
+        {
+          "title": "Anschauung",
+          "blocks": [
+            {
+              "md": "*(siehe Notiz »taylor_series_buildup.html«)*\nJedes höhere Taylor-Polynom schmiegt sich enger an die Funktion um $a$ — bis die Approximation im Grenzwert exakt wird."
+            }
+          ]
+        },
+        {
+          "title": "Beispiel: $e^{-x^2}$ aus bekannter Reihe",
+          "blocks": [
+            {
+              "md": "Substitution $x\\to-x^2$ in der $e^x$-Reihe:\n$$e^{-x^2} = \\sum_{n=0}^\\infty \\frac{(-1)^nx^{2n}}{n!} = 1-x^2+\\frac{x^4}{2!}-\\cdots$$\nZentral für die Gaußsche Normalverteilung."
+            }
+          ]
+        },
+        {
+          "title": "Häufige Fehler",
+          "blocks": [
+            {
+              "md": "- Das $n!$ im Nenner vergessen — häufigster Fehler überhaupt.\n- Annehmen, die Reihe konvergiere überall, obwohl $R$ endlich sein kann.\n- Ableitungen mühsam neu berechnen statt bekannte Reihen zu substituieren (siehe Beispiel oben).\n\nNutzt direkt die **Kettenregel** (für Substitutionen) und das **Leibniz-Restglied** für alternierende Fälle."
+            }
+          ]
+        },
+        {
+          "title": "Die Entwicklung",
+          "blocks": [
+            {
+              "md": "$$f(x) = \\sum_{n=0}^{\\infty}\\frac{f^{(n)}(x_0)}{n!}(x-x_0)^n$$\n\n> [!important] Die Koeffizienten sind durch die Ableitungen erzwungen\n> Die Formel ist keine Erfindung, sondern die einzige Möglichkeit. Fordert man, dass eine Potenzreihe an der Stelle $x_0$ in **allen** Ableitungen mit $f$ übereinstimmt, so ergibt sich durch wiederholtes Ableiten und Einsetzen zwangsläufig $c_n = \\frac{f^{(n)}(x_0)}{n!}$.\n>\n> Die Fakultät im Nenner kommt aus dem Ableiten der Potenz: $(x^n)^{(n)} = n!$. Sie neutralisiert genau diesen Faktor.\n>\n> Für $x_0=0$ heißt die Entwicklung **Maclaurin-Reihe**. Sie ist der Regelfall, weil sich die Rechnung dort am einfachsten gestaltet.\n>\n> Die abgebrochene Reihe -- das **Taylorpolynom** vom Grad $n$ -- ist die beste polynomiale Näherung dieses Grades in der Nähe von $x_0$. Für $n=1$ ist es die Tangente, für $n=2$ die Schmiegeparabel. Die Linearisierung, die in der Physik allgegenwärtig ist, ist damit nur der erste Schritt einer allgemeinen Systematik."
+            }
+          ]
+        },
+        {
+          "title": "Die wichtigsten Reihen",
+          "blocks": [
+            {
+              "md": "| Funktion | Reihe | Konvergenz |\n|---|---|---|\n| $e^x$ | $\\sum \\frac{x^n}{n!}$ | für alle $x$ |\n| $\\sin x$ | $x - \\frac{x^3}{3!} + \\frac{x^5}{5!} - \\dots$ | für alle $x$ |\n| $\\cos x$ | $1 - \\frac{x^2}{2!} + \\frac{x^4}{4!} - \\dots$ | für alle $x$ |\n| $\\frac{1}{1-x}$ | $\\sum x^n$ | $|x|<1$ |\n| $\\ln(1+x)$ | $x - \\frac{x^2}{2} + \\frac{x^3}{3} - \\dots$ | $-1 < x \\le 1$ |\n\n> [!tip] Die Symmetrie zeigt sich in den Exponenten\n> $\\sin$ ist ungerade und hat nur ungerade Potenzen, $\\cos$ ist gerade und hat nur gerade. Das ist eine brauchbare Kontrolle beim Aufschreiben aus dem Gedächtnis.\n>\n> Bemerkenswert ist der Zusammenhang zwischen den ersten drei Reihen. Setzt man in die Exponentialreihe $ix$ ein und ordnet nach Real- und Imaginärteil, entstehen genau die Reihen von Kosinus und Sinus -- das ist die eulersche Formel $e^{ix} = \\cos x + i\\sin x$. Für $x=\\pi$ folgt daraus $e^{i\\pi}+1=0$, die berühmteste Gleichung der Mathematik, die fünf Grundkonstanten verbindet."
+            }
+          ]
+        },
+        {
+          "title": "Das Restglied",
+          "blocks": [
+            {
+              "md": "$$R_n(x) = \\frac{f^{(n+1)}(\\xi)}{(n+1)!}(x-x_0)^{n+1} \\quad \\text{für ein } \\xi \\text{ zwischen } x_0 \\text{ und } x$$\n\n> [!warning] Die Reihe muss nicht gegen die Funktion konvergieren\n> Das ist der subtilste Punkt des Themas. Selbst wenn die Taylorreihe konvergiert, kann ihr Wert von $f(x)$ abweichen. Gleichheit gilt genau dann, wenn das Restglied gegen null geht.\n>\n> Das klassische Gegenbeispiel ist $f(x)=e^{-1/x^2}$ mit $f(0)=0$: Alle Ableitungen im Nullpunkt verschwinden, die Taylorreihe ist die Nullreihe -- die Funktion aber ist außerhalb von null von null verschieden.\n>\n> Praktisch dient das Restglied der **Fehlerabschätzung**. Man schätzt $|f^{(n+1)}|$ auf dem betrachteten Intervall nach oben ab und erhält eine Schranke für den Näherungsfehler. Bei $\\sin$ und $\\cos$ ist das besonders bequem, weil alle Ableitungen betragsmäßig durch 1 beschränkt sind.\n>\n> Der Fehler wächst mit dem Abstand vom Entwicklungspunkt in der $(n+1)$-ten Potenz. Taylorpolynome sind daher **lokale** Näherungen -- weit entfernt vom Entwicklungspunkt taugen sie nichts."
+            }
+          ]
+        },
+        {
+          "title": "Bezug im Vault",
+          "blocks": [
+            {
+              "md": "Taylorreihen sind der wichtigste Fall der **Potenzreihen**. Sie verallgemeinern die Tangentennäherung aus dem **Ableitungsbegriff** und liefern die Grundlage der Näherungsformeln in der Physik."
+            }
+          ]
+        }
+      ],
+      "teil": "begriff",
+      "check": {
+        "type": "numeric",
+        "md": "Welchen Koeffizienten hat $x^4$ in der Maclaurin-Reihe von $e^{-x^2}$?",
+        "answer": 0.5,
+        "tolerance": 0.001,
+        "explain": "Setzt man $-x^2$ in $e^u = \\sum u^n/n!$ ein, entsteht $x^4$ aus dem Glied $n = 2$: $\\tfrac{(-x^2)^2}{2!} = \\tfrac{x^4}{2}$. Ableiten ist nicht nötig; die Einsetzung ist erlaubt, weil die Exponentialreihe für alle $u$ konvergiert."
+      }
+    },
+    {
+      "id": "tr1",
+      "type": "choice",
+      "teil": "begriff",
+      "md": "Welche Reihe ist die Taylorreihe von $f(x) = \\tfrac{1}{1 - x}$ in $0$?",
+      "options": [
+        {
+          "md": "$\\sum_{k \\ge 0} x^k$",
+          "correct": true
+        },
+        {
+          "md": "$\\sum_{k \\ge 0} \\tfrac{x^k}{k!}$",
+          "why": "Das ist die Taylorreihe von $e^x$. Hier ist $f^{(k)}(0) = k!$, und der Koeffizient $\\tfrac{f^{(k)}(0)}{k!}$ ist $1$."
+        },
+        {
+          "md": "$\\sum_{k \\ge 0} k\\, x^k$",
+          "why": "Der Koeffizient ist $\\tfrac{f^{(k)}(0)}{k!} = \\tfrac{k!}{k!} = 1$, nicht $k$."
+        },
+        {
+          "md": "$\\sum_{k \\ge 0} (-1)^k x^k$",
+          "why": "Das ist die Taylorreihe von $\\tfrac{1}{1 + x}$."
+        }
+      ],
+      "explain": "$f^{(k)}(x) = \\tfrac{k!}{(1 - x)^{k+1}}$, also $f^{(k)}(0) = k!$ und $\\tfrac{f^{(k)}(0)}{k!} = 1$. Die Taylorreihe ist die geometrische Reihe $\\sum_k x^k$; sie stellt $f$ auf $(-1, 1)$ dar."
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 16.8 (Weierstraß-Kriterium)\n> Seien $f_n\\colon D \\to \\C$ mit $\\sum_{n=0}^\\infty \\|f_n\\|_\\infty < \\infty$. Dann konvergiert $\\sum_n f_n$ gleichmäßig gegen eine Funktion $f\\colon D \\to \\C$. Sind alle $f_n$ stetig, so ist auch $f$ stetig.\n>\n> Vorausgesetzt ist die Summe der **Suprema**, nicht nur Konvergenz an jeder Stelle: Für $\\sum x^n$ auf $(-1, 1)$ ist $\\|x^n\\|_\\infty = 1$, die Normreihe divergiert, und die Reihe konvergiert dort tatsächlich nicht gleichmäßig.\n\n> [!satz] Potenzreihen im Konvergenzkreis (Satz 16.14, Teile 2 und 3, und Korollar 16.16)\n> Hat $\\sum_n a_n (z - a)^n$ den Konvergenzradius $r > 0$ und die Summe $f$ auf $B_r(a)$, so gilt:\n> - Auf jeder Kugel $B_s(a)$ mit $0 < s < r$ konvergiert die Reihe gleichmäßig; $f$ ist auf $B_r(a)$ stetig.\n> - $f$ ist auf $B_r(a)$ beliebig oft differenzierbar, und man darf gliedweise ableiten: $f'(z) = \\sum_{n \\ge 1} n a_n (z - a)^{n-1}$, wieder mit Radius $r$.\n> - $a_n = \\tfrac{f^{(n)}(a)}{n!}$: Jede Potenzreihe ist die Taylorreihe ihrer Summe.\n>\n> $s < r$ ist nötig: $\\sum_n z^n$ konvergiert auf $B_1(0)$ nicht gleichmäßig.\n\nDie Aussagen kennst du aus der Lektion über Potenzreihen; bewiesen werden sie hier, mit dem Weierstraß-Kriterium und Satz 16.6."
+    },
+    {
+      "id": "satz2",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 16.18 (Bernstein)\n> Sei $f \\in C^\\infty((a - r, a + r))$, und es gebe ein $n_0$ mit\n> 1. $f^{(n)}(x) \\ge 0$ für alle $n \\ge n_0$ und alle $x \\in (a - r, a + r)$, oder\n> 2. $(-1)^n f^{(n)}(x) \\ge 0$ für alle $n \\ge n_0$ und alle $x \\in (a - r, a + r)$.\n>\n> Dann konvergiert die Taylorreihe von $f$ in $a$ auf ganz $(a - r, a + r)$ gegen $f$. Teil 2 folgt (für $a = 0$) aus Teil 1, angewandt auf $g(x) = f(-x)$.\n>\n> Ohne Vorzeichenbedingung geht es nicht: Für $e^{-1/x^2}$ kann sie auf keinem Intervall um $0$ gelten, sonst wäre die Nullreihe gleich $f$.\n\nWas damit folgt (Beispiel 16.19 und 16.20):\n- $e^x = \\sum_{k \\ge 0} \\tfrac{x^k}{k!}$ auf ganz $\\R$: Alle Ableitungen sind $e^x > 0$ (Teil 1, $r$ beliebig).\n- $-\\ln$ erfüllt Teil 2 um $a = 1$ mit $r = 1$, also $\\ln x = \\sum_{k \\ge 1} \\tfrac{(-1)^{k-1}}{k}(x - 1)^k$ für $x \\in (0, 2)$. Am Rand $x \\to 2$ folgt mit einem zusätzlichen Argument zum Vertauschen von Grenzwert und Summe $\\ln 2 = \\sum_{k \\ge 1} \\tfrac{(-1)^{k-1}}{k}$.\n- Binomische Reihe: $(1 + x)^\\alpha = \\sum_{k \\ge 0} \\binom{\\alpha}{k} x^k$ für $x \\in (-1, 1)$; hier erfüllt $g(x) = (1 + x)^\\alpha$ oder $-g$ Teil 2 mit $n_0 > \\alpha$.\n- $\\arctan$: Für $|x| < 1$ ist $\\arctan'(x) = \\tfrac{1}{1 + x^2} = \\sum_{n \\ge 0} (-1)^n x^{2n}$. Die Reihe $g(x) = \\sum_{n \\ge 0} \\tfrac{(-1)^n}{2n + 1} x^{2n+1}$ hat Radius $1$ und nach Korollar 16.16 die Ableitung $\\arctan'$; mit $g(0) = 0 = \\arctan 0$ folgt $\\arctan = g$ auf $(-1, 1)$, denn Funktionen mit gleicher Ableitung unterscheiden sich um eine Konstante. Für $|x| > 1$ divergiert die Reihe, obwohl $\\arctan$ dort definiert ist."
+    },
+    {
+      "id": "satz3",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 16.21 (Weierstraßscher Approximationssatz)\n> Ist $f\\colon [a, b] \\to \\R$ stetig, so gibt es zu jedem $\\varepsilon > 0$ ein Polynom $p$ mit $\\|f - p\\|_\\infty = \\sup_{x \\in [a, b]} |f(x) - p(x)| < \\varepsilon$.\n>\n> Kompakt muss das Intervall sein: Auf $(0, 1]$ ist $\\tfrac1x$ stetig, aber unbeschränkt, jedes Polynom dort beschränkt, also $\\bigl\\|\\tfrac1x - p\\bigr\\|_\\infty = \\infty$.\n\nDas Skript skizziert den Beweis nur: Für $[a, b] = [0, 1]$ leisten es die Bernstein-Polynome $B_n(x) = \\sum_{k=0}^n f\\bigl(\\tfrac kn\\bigr)\\binom nk x^k (1 - x)^{n-k}$.\n\nZwei Arten der Annäherung (Bemerkung 16.22): Der Approximationssatz nähert **jede stetige** Funktion auf einem kompakten Intervall **gleichmäßig** an, ohne Ableitungen zu benutzen. Die Taylorreihe nähert eine $C^\\infty$-Funktion **nahe dem Entwicklungspunkt** punktweise an, mit übereinstimmenden Ableitungen, und auch das nur unter Zusatzbedingungen wie bei Bernstein."
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-weierstrass-kriterium",
+      "teil": "beweis",
+      "knoten": "s-weierstrass-kriterium",
+      "titel": "Weierstraß-Kriterium",
+      "md": "Beweise Satz 16.8: Ist die Reihe der Supremumsnormen endlich, so konvergiert die Funktionenreihe gleichmäßig, und mit stetigen Gliedern ist die Summe stetig.",
+      "haben": [
+        "$f_n\\colon D \\to \\C$ für $n \\in \\N_0$",
+        "$\\sum_{n=0}^\\infty \\|f_n\\|_\\infty < \\infty$"
+      ],
+      "wollen": {
+        "md": "$\\sum_n f_n$ konvergiert gleichmäßig gegen ein $f\\colon D \\to \\C$; sind alle $f_n$ stetig, so ist $f$ stetig",
+        "entpackt": "Es gibt $f$ mit $\\bigl\\|f - \\sum_{n=0}^m f_n\\bigr\\|_\\infty \\to 0$ für $m \\to \\infty$."
+      },
+      "zuege": [
+        {
+          "frage": "Woher kommt die Grenzfunktion $f$?",
+          "wahl": [
+            {
+              "md": "Punktweise: $|f_n(z)| \\le \\|f_n\\|_\\infty$, Majorantenkriterium",
+              "richtig": true
+            },
+            {
+              "md": "Als die konstante Funktion $f := \\sum_n \\|f_n\\|_\\infty$",
+              "warum": "Das ist eine Schranke, nicht die Summe. Für $f_0 = -1$ und $f_n = 0$ sonst ist $\\sum \\|f_n\\|_\\infty = 1$, die Reihe hat aber den Wert $-1$."
+            },
+            {
+              "md": "Punktweise mit dem Leibnizkriterium für jedes $z$",
+              "warum": "Leibniz verlangt reelle, alternierende Glieder mit fallendem Betrag. Die $f_n(z)$ sind beliebige komplexe Zahlen."
+            }
+          ],
+          "zeile": "Für $z \\in D$ ist $|f_n(z)| \\le \\|f_n\\|_\\infty$; nach dem Majorantenkriterium konvergiert $\\sum_n f_n(z)$ absolut. Setze $f(z) := \\sum_{n=0}^\\infty f_n(z)$.",
+          "grund": "Majorantenkriterium (Satz 10.10) mit der konvergenten Majorante $\\sum \\|f_n\\|_\\infty$.",
+          "stuetzt": [
+            "s-majorante",
+            "def-funktionenreihe"
+          ]
+        },
+        {
+          "frage": "Welche Schranke für den Rest $f(z) - \\sum_{n=0}^m f_n(z)$ gilt für alle $z$ zugleich?",
+          "wahl": [
+            {
+              "md": "$d_m := \\sum_{n > m} \\|f_n\\|_\\infty$, die Summe der restlichen Normen",
+              "richtig": true
+            },
+            {
+              "md": "$\\|f_{m+1}\\|_\\infty$, die Norm des ersten Glieds im Rest",
+              "warum": "Ein Rest ist nicht durch sein erstes Glied beschränkt: Bei $\\|f_n\\|_\\infty = 2^{-n}$ ist $\\sum_{n > m} 2^{-n} = 2^{-m}$, doppelt so groß wie $2^{-(m+1)}$."
+            },
+            {
+              "md": "$\\sum_{n > m} |f_n(z)|$, die an jeder Stelle gegen $0$ geht",
+              "warum": "Als Abschätzung stimmt das, aber die Schranke hängt noch von $z$ ab; gefragt ist eine Zahl für alle $z$ zugleich. Dass der Rest gleichmäßig klein wird, sieht man erst, wenn man $|f_n(z)|$ durch $\\|f_n\\|_\\infty$ ersetzt."
+            }
+          ],
+          "zeile": "Für $m \\in \\N_0$ und $z \\in D$ gilt $\\bigl|f(z) - \\sum_{n=0}^m f_n(z)\\bigr| = \\bigl|\\sum_{n > m} f_n(z)\\bigr| \\le \\sum_{n > m} \\|f_n\\|_\\infty =: d_m$, also $\\bigl\\|f - \\sum_{n=0}^m f_n\\bigr\\|_\\infty \\le d_m$.",
+          "grund": "Dreiecksungleichung für die Partialsummen des Rests und Grenzübergang; $|f_n(z)| \\le \\|f_n\\|_\\infty$ an jeder Stelle.",
+          "stuetzt": [
+            "def-supnorm"
+          ]
+        },
+        {
+          "frage": "Warum geht $d_m$ gegen $0$?",
+          "wahl": [
+            {
+              "md": "$d_m$ ist der Rest der konvergenten Reihe $\\sum_n \\|f_n\\|_\\infty$",
+              "richtig": true
+            },
+            {
+              "md": "Weil $\\|f_n\\|_\\infty \\to 0$ gilt",
+              "warum": "Glieder, die gegen $0$ gehen, machen den Rest nicht klein: Bei $\\tfrac1n$ ist jeder Rest unendlich. Gebraucht wird die Konvergenz der Reihe."
+            },
+            {
+              "md": "Weil $d_m$ fällt und durch $0$ nach unten beschränkt ist",
+              "warum": "Das gibt nur, dass $d_m$ konvergiert, nicht gegen welchen Wert. Der Grenzwert könnte positiv sein."
+            }
+          ],
+          "zeile": "Da $\\sum_n \\|f_n\\|_\\infty$ konvergiert, gilt $d_m \\to 0$ (Cauchy-Kriterium). Also $\\bigl\\|f - \\sum_{n=0}^m f_n\\bigr\\|_\\infty \\to 0$: Die Reihe konvergiert gleichmäßig gegen $f$.",
+          "grund": "Cauchy-Kriterium für Reihen (Satz 10.9): Die Reste einer konvergenten Reihe gehen gegen $0$.",
+          "stuetzt": [
+            "s-cauchy-reihe",
+            "def-glm-konvergenz"
+          ]
+        },
+        {
+          "frage": "Sind alle $f_n$ stetig: Warum ist dann $f$ stetig?",
+          "wahl": [
+            {
+              "md": "Die Partialsummen sind stetig, und Satz 16.3 greift",
+              "richtig": true
+            },
+            {
+              "md": "Jede Summe stetiger Funktionen ist stetig",
+              "warum": "Das gilt für endliche Summen. Unendliche können springen: Die Glieder $x^n(x - 1)$ auf $[0, 1]$ summieren sich zu $-1$ für $x < 1$ und $0$ bei $x = 1$."
+            },
+            {
+              "md": "$f$ ist beschränkt durch $\\sum_n \\|f_n\\|_\\infty$",
+              "warum": "Beschränkt heißt nicht stetig, etwa die Vorzeichenfunktion."
+            }
+          ],
+          "zeile": "Jede Partialsumme $\\sum_{n=0}^m f_n$ ist als endliche Summe stetiger Funktionen stetig, und sie konvergieren gleichmäßig gegen $f$. Nach Satz 16.3 ist $f$ stetig.",
+          "grund": "Stetigkeit vererbt sich auf gleichmäßige Grenzwerte.",
+          "stuetzt": [
+            "s-glm-stetig"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$f$ ist punktweise über das Majorantenkriterium definiert.",
+          "Der Rest ist für alle $z$ zugleich durch $d_m = \\sum_{n > m} \\|f_n\\|_\\infty$ beschränkt.",
+          "$d_m \\to 0$ ist mit der Konvergenz der Normreihe begründet (Cauchy-Kriterium), nicht mit $\\|f_n\\|_\\infty \\to 0$.",
+          "Stetigkeit über die stetigen Partialsummen und Satz 16.3."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-potenzreihe-ableitung",
+      "teil": "beweis",
+      "knoten": "s-potenzreihe-ableitung",
+      "titel": "Potenzreihen gliedweise ableiten",
+      "md": "Beweise Satz 16.14 (Teile 2 und 3) und Korollar 16.16: Eine Potenzreihe konvergiert auf kleineren Kugeln gleichmäßig, ihre Summe ist beliebig oft differenzierbar, und die Koeffizienten sind die Taylorkoeffizienten.",
+      "haben": [
+        "$\\sum_n a_n (z - a)^n$ mit Konvergenzradius $r > 0$ und Summe $f$ auf $B_r(a)$",
+        "$r = \\tfrac1\\rho$ mit $\\rho = \\limsup_{n\\to\\infty} \\sqrt[n]{|a_n|}$, dabei $r = \\infty$ für $\\rho = 0$ (Bemerkung 16.13)"
+      ],
+      "wollen": {
+        "md": "Gleichmäßig auf jedem $B_s(a)$ mit $s < r$; $f$ stetig und beliebig oft differenzierbar auf $B_r(a)$ mit $f' = \\sum_{n \\ge 1} n a_n (z - a)^{n-1}$; $a_n = \\tfrac{f^{(n)}(a)}{n!}$"
+      },
+      "zuege": [
+        {
+          "frage": "Wie greifst du einen Punkt $z_0 \\in B_r(a)$ an?",
+          "wahl": [
+            {
+              "md": "$s$ mit $|z_0 - a| < s < r$ wählen, auf $B_s(a)$ arbeiten",
+              "richtig": true
+            },
+            {
+              "md": "Direkt auf der ganzen Kugel $B_r(a)$ arbeiten",
+              "warum": "Auf $B_r(a)$ ist die Konvergenz im Allgemeinen nicht gleichmäßig: Für $\\sum z^n$ auf $B_1(0)$ ist $\\|z^n\\|_\\infty = 1$, und die Reste sind unbeschränkt."
+            },
+            {
+              "md": "$s = |z_0 - a|$ wählen und auf $B_s(a)$ arbeiten",
+              "warum": "$B_s(a)$ ist offen, $z_0$ liegt dann auf dem Rand und nicht in $B_s(a)$. Über $z_0$ wäre nichts gesagt."
+            }
+          ],
+          "zeile": "Sei $z_0 \\in B_r(a)$ und $s$ mit $|z_0 - a| < s < r$; insbesondere $s > 0$ und $z_0 \\in B_s(a)$.",
+          "grund": "Zwischen $|z_0 - a|$ und $r$ ist Platz, weil $z_0$ im offenen Kreis liegt.",
+          "stuetzt": [
+            "def-potenzreihe"
+          ]
+        },
+        {
+          "frage": "Wie zeigst du, dass die Normreihen auf $B_s(a)$ endlich sind?",
+          "wahl": [
+            {
+              "md": "Wurzelkriterium, beide mit $\\limsup = \\rho s < 1$",
+              "richtig": true
+            },
+            {
+              "md": "Quotientenkriterium mit $\\tfrac{|a_{n+1}|}{|a_n|}$",
+              "warum": "Die Quotienten müssen nicht existieren oder konvergieren: $\\sum z^{2n}$ hat $a_n = 0$ für ungerades $n$. Das Wurzelkriterium braucht nichts davon."
+            },
+            {
+              "md": "Es genügt, dass $|a_n| s^n \\to 0$ für $n \\to \\infty$",
+              "warum": "Glieder, die gegen $0$ gehen, machen eine Reihe nicht konvergent: $\\sum \\tfrac1n$ divergiert."
+            }
+          ],
+          "zeile": "Auf $B_s(a)$ ist $\\|a_n (z - a)^n\\|_\\infty \\le |a_n| s^n$ und $\\|n a_n (z - a)^{n-1}\\|_\\infty \\le n |a_n| s^{n-1}$. Wegen $\\sqrt[n]{n} \\to 1$ und $s^{(n-1)/n} \\to s$ haben beide Schranken als $\\limsup$ der $n$-ten Wurzel den Wert $\\rho s < 1$; nach dem Wurzelkriterium sind beide Normreihen endlich.",
+          "grund": "$\\rho s < 1$, weil $s < r = \\tfrac1\\rho$ (bei $\\rho = 0$ ist $\\rho s = 0$); konvergente Faktoren ziehen aus dem $\\limsup$ heraus.",
+          "stuetzt": [
+            "s-wurzelkriterium",
+            "s-cauchy-hadamard"
+          ]
+        },
+        {
+          "frage": "Was liefert das Weierstraß-Kriterium auf $B_s(a)$?",
+          "wahl": [
+            {
+              "md": "$p_N \\to f$, $p_N' \\to h$ gleichmäßig; $f$ stetig",
+              "richtig": true
+            },
+            {
+              "md": "Schon die Ableitung: $f' = h$ auf ganz $B_s(a)$",
+              "warum": "Weierstraß liefert gleichmäßige Konvergenz und Stetigkeit, nichts über Ableitungen. $\\tfrac{\\sin(nx)}{n} \\to 0$ gleichmäßig, aber $\\cos(nx)$ konvergiert nicht."
+            },
+            {
+              "md": "$p_N \\to f$ gleichmäßig auf ganz $B_r(a)$",
+              "warum": "Die Normreihe ist nur für $s < r$ endlich. Für $\\sum z^n$ auf $B_1(0)$ ist sie $\\sum 1 = \\infty$."
+            }
+          ],
+          "zeile": "Mit $p_N(z) = \\sum_{n=0}^N a_n (z - a)^n$ und $h(z) = \\sum_{n \\ge 1} n a_n (z - a)^{n-1}$: Nach Satz 16.8 gilt $p_N \\to f$ und $p_N' \\to h$ gleichmäßig auf $B_s(a)$, und $f$ ist dort stetig. Das gilt für jedes $s \\in (0, r)$, nicht nur für das zu $z_0$ gewählte: Die Konvergenz ist auf jedem $B_s(a)$ mit $s < r$ gleichmäßig. Da $z_0$ beliebig war, ist $f$ auf $B_r(a)$ stetig (Satz 16.14, Teile 2 und 3).",
+          "grund": "Weierstraß-Kriterium für die beiden Reihen aus dem vorigen Zug.",
+          "stuetzt": [
+            "s-weierstrass-kriterium",
+            "s-potenzreihe"
+          ]
+        },
+        {
+          "frage": "Wie folgt $f'(z_0) = h(z_0)$?",
+          "wahl": [
+            {
+              "md": "Satz 16.6 auf der konvexen Kugel $B_s(a)$",
+              "richtig": true
+            },
+            {
+              "md": "Satz 16.6 direkt auf ganz $B_r(a)$",
+              "warum": "Auf $B_r(a)$ konvergieren die Ableitungen im Allgemeinen nicht gleichmäßig: Für $\\sum z^n$ ist $p_N'(z) = \\sum_{n=1}^N n z^{n-1}$, und die Reste sind auf $B_1(0)$ unbeschränkt."
+            },
+            {
+              "md": "$f'(z_0) = \\lim_N p_N'(z_0)$, ohne weiteren Satz",
+              "warum": "Genau dieses Vertauschen ist zu begründen. Für $f_n(x) = \\tfrac{\\sin(nx)}{n} \\to 0$ ist $f_n'(0) = 1$ für alle $n$, aber die Grenzfunktion hat Ableitung $0$."
+            }
+          ],
+          "zeile": "Die $p_N$ sind Polynome, also stetig differenzierbar, $p_N \\to f$ punktweise und $p_N' \\to h$ gleichmäßig auf der konvexen Menge $B_s(a)$. Nach Satz 16.6 ist $f$ dort stetig differenzierbar mit $f' = h$, insbesondere $f'(z_0) = h(z_0)$. Also $f' = h$ auf $B_r(a)$.",
+          "grund": "Satz 16.6 verlangt Konvexität und gleichmäßige Konvergenz der Ableitungen; beides gilt auf $B_s(a)$.",
+          "stuetzt": [
+            "s-glm-ableitung"
+          ]
+        },
+        {
+          "frage": "Wie kommst du zu allen Ableitungen und zu $a_n = \\tfrac{f^{(n)}(a)}{n!}$?",
+          "wahl": [
+            {
+              "md": "$h$ hat Radius $\\ge r$; Induktion, dann $z = a$ einsetzen",
+              "richtig": true
+            },
+            {
+              "md": "$f' = h$ gibt schon $f \\in C^\\infty$; und $f^{(n)}(a) = a_n$",
+              "warum": "Für $f''$ muss man dasselbe Argument auf $h$ anwenden, und dafür muss $h$ auf ganz $B_r(a)$ konvergieren. Außerdem fehlt $n!$: $f(z) = z^2$ hat $f''(0) = 2$, aber $a_2 = 1$."
+            },
+            {
+              "md": "Induktion, dann $z = a$ einsetzen: $f^{(n)}(a) = a_n$",
+              "warum": "Beim $n$-fachen Ableiten von $a_n (z - a)^n$ entsteht $n!\\,a_n$. Für $f(z) = z^2$ ist $f''(0) = 2 = 2!\\,a_2$."
+            }
+          ],
+          "zeile": "Nach Zug 2 konvergiert $h$ auf jedem $B_s(a)$ mit $s < r$; $h$ ist also eine Potenzreihe mit Radius mindestens $r$, und dasselbe Argument gilt für $h$. Induktiv ist $f$ beliebig oft differenzierbar mit $f^{(n)}(z) = \\sum_{k \\ge n} \\tfrac{k!}{(k - n)!} a_k (z - a)^{k-n}$; bei $z = a$ bleibt nur $k = n$, also $f^{(n)}(a) = n!\\,a_n$.",
+          "grund": "Gliedweises Ableiten, $n$-mal angewandt; alle Glieder mit $k > n$ enthalten den Faktor $(z - a)$.",
+          "stuetzt": [
+            "s-wurzelkriterium",
+            "s-radius-ableitung"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$s$ ist mit $|z_0 - a| < s < r$ gewählt, gearbeitet wird auf $B_s(a)$.",
+          "Beide Normreihen ($|a_n| s^n$ und $n|a_n| s^{n-1}$) sind über das Wurzelkriterium mit $\\rho s < 1$ endlich, inklusive $\\sqrt[n]{n} \\to 1$.",
+          "Weierstraß gibt gleichmäßige Konvergenz von $p_N$ und $p_N'$ auf $B_s(a)$ und die Stetigkeit von $f$.",
+          "Satz 16.6 auf der konvexen Kugel $B_s(a)$ gibt $f' = h$.",
+          "Induktion über den Radius von $h$ und $f^{(n)}(a) = n!\\,a_n$."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-bernstein",
+      "teil": "beweis",
+      "knoten": "s-bernstein",
+      "titel": "Satz von Bernstein",
+      "md": "Beweise Satz 16.18: Unter einer der beiden Vorzeichenbedingungen an alle hohen Ableitungen stellt die Taylorreihe die Funktion auf dem ganzen Intervall dar.",
+      "haben": [
+        "$f \\in C^\\infty((a - r, a + r))$",
+        "Es gibt $n_0$ mit $f^{(n)} \\ge 0$ auf $(a - r, a + r)$ für alle $n \\ge n_0$ (Teil 1) oder mit $(-1)^n f^{(n)} \\ge 0$ dort für alle $n \\ge n_0$ (Teil 2)"
+      ],
+      "wollen": {
+        "md": "Die Taylorreihe von $f$ in $a$ konvergiert auf $(a - r, a + r)$ gegen $f$",
+        "entpackt": "Mit dem $n$-ten Taylorpolynom $T_n$ in $a$ gilt $R_n(x) := f(x) - T_n(x) \\to 0$ für jedes $x \\in (a - r, a + r)$."
+      },
+      "zuege": [
+        {
+          "frage": "Wie vereinfachst du die Lage zuerst?",
+          "wahl": [
+            {
+              "md": "$a = 0$ durch Verschieben; zuerst Teil 1 beweisen",
+              "richtig": true
+            },
+            {
+              "md": "$a = 0$; nur $x > 0$ zeigen, $x < 0$ folgt mit $g(x) = f(-x)$",
+              "warum": "$g^{(n)}(x) = (-1)^n f^{(n)}(-x)$ erfüllt die Bedingung von Teil 1 nicht mehr: Für $f = e^x$ ist $g = e^{-x}$ und $g' < 0$."
+            },
+            {
+              "md": "$a = 0$ und ohne Einschränkung $n_0 = 0$",
+              "warum": "Das ist keine echte Vereinfachung: $f(x) = x^2 - 1$ auf $(-2, 2)$ erfüllt die Bedingung erst ab $n_0 = 2$. Um auf $n_0 = 0$ zu kommen, müsste man $f$ um ein Polynom vom Grad $< n_0$ abändern und begründen, dass sich die Reste $R_n$ für $n \\ge n_0$ dabei nicht ändern. Der Beweis braucht das nicht, er benutzt nur $n \\ge n_0$."
+            }
+          ],
+          "zeile": "Ohne Einschränkung $a = 0$; sonst betrachte $x \\mapsto f(x + a)$, deren Ableitungen dieselben Vorzeichen haben. Zuerst Teil 1: $f^{(n)} \\ge 0$ auf $(-r, r)$ für alle $n \\ge n_0$. Für $x = 0$ ist $T_n(0) = f(0)$, dort ist nichts zu zeigen.",
+          "grund": "Verschieben ändert die Ableitungen nur im Argument; die Taylorreihe in $a$ wird zur Taylorreihe in $0$.",
+          "stuetzt": [
+            "def-taylorreihe"
+          ]
+        },
+        {
+          "frage": "Welche Form des Restglieds benutzt du?",
+          "wahl": [
+            {
+              "md": "Integralform mit $t = sx$: $R_n(x) = \\tfrac{x^{n+1}}{n!}\\int_0^1 f^{(n+1)}(sx)(1 - s)^n\\,ds$",
+              "richtig": true
+            },
+            {
+              "md": "Lagrange: $R_n(x) = \\tfrac{f^{(n+1)}(\\xi)}{(n+1)!} x^{n+1}$ mit $\\xi$ zwischen $0$ und $x$",
+              "warum": "Über $f^{(n+1)}(\\xi)$ weiß man nichts Quantitatives. Für $f(x) = \\tfrac{1}{1 - x}$ ist $f^{(n+1)}(\\xi) = \\tfrac{(n+1)!}{(1 - \\xi)^{n+2}}$, und für $x \\in (\\tfrac12, 1)$ geht die Schranke nicht gegen $0$."
+            },
+            {
+              "md": "Peano: $R_n(x) = o(x^n)$ für $x \\to 0$, das reicht für jedes feste $x$",
+              "warum": "Peano spricht über $x \\to 0$ bei festem $n$. Gefragt ist $n \\to \\infty$ bei festem $x$; darüber sagt die Form nichts."
+            }
+          ],
+          "zeile": "Nach Satz 15.6 ist $R_n(x) = \\tfrac{1}{n!}\\int_0^x f^{(n+1)}(t)(x - t)^n\\,dt$; mit $t = sx$ wird daraus $R_n(x) = \\tfrac{x^{n+1}}{n!}\\int_0^1 f^{(n+1)}(sx)(1 - s)^n\\,ds$.",
+          "grund": "Integralform des Restglieds und Substitutionsregel; die neue Form hat feste Grenzen $0$ und $1$, und $x$ steht nur noch im Argument.",
+          "stuetzt": [
+            "s-taylor-integral",
+            "s-substitution"
+          ]
+        },
+        {
+          "frage": "Wie greifst du ein festes $x \\in (0, r)$ an?",
+          "wahl": [
+            {
+              "md": "Mit einem Vergleichspunkt $y$, $x < y < r$, und $R_n(y)$",
+              "richtig": true
+            },
+            {
+              "md": "Mit dem Vergleichspunkt $y = r$ und $R_n(r)$",
+              "warum": "$f$ ist nur auf dem offenen Intervall gegeben; $R_n(r)$ ist nicht erklärt, etwa bei $f(x) = \\tfrac{1}{1 - x}$ mit $r = 1$."
+            },
+            {
+              "md": "Mit einer Schranke $\\tfrac{C}{(n+1)!}$, $C$ unabhängig von $n$",
+              "warum": "Das bräuchte $|f^{(n+1)}| \\le C$ für alle $n$. Für $\\tfrac{1}{1 - x}$ wachsen die Ableitungen wie $(n+1)!$."
+            }
+          ],
+          "zeile": "Sei $0 < x < r$ fest und $y$ mit $x < y < r$.",
+          "grund": "Der Quotient $\\tfrac xy < 1$ wird die Abschätzung tragen; $y$ liegt noch im Intervall, wo $f$ erklärt ist.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Was weißt du über $R_n(y)$ für $n \\ge n_0$?",
+          "wahl": [
+            {
+              "md": "$0 \\le R_{n+1}(y) \\le R_n(y)$: Die Reste fallen in $n$",
+              "richtig": true
+            },
+            {
+              "md": "$R_n(y) \\to 0$, denn die Reste fallen und sind $\\ge 0$",
+              "warum": "Fallend und nach unten beschränkt gibt nur einen Grenzwert, nicht den Grenzwert $0$. Dass er $0$ ist, soll erst bewiesen werden."
+            },
+            {
+              "md": "$R_n(y)$ wächst in $n$, denn $T_n(y)$ wächst",
+              "warum": "$R_n = f - T_n$: Wächst $T_n(y)$, so fällt $R_n(y)$."
+            }
+          ],
+          "zeile": "Für $n \\ge n_0$ ist $f^{(n+1)} \\ge 0$, also $R_n(y) \\ge 0$ nach der Integralform. Weiter ist $R_n(y) - R_{n+1}(y) = T_{n+1}(y) - T_n(y) = \\tfrac{f^{(n+1)}(0)}{(n+1)!} y^{n+1} \\ge 0$. Also $0 \\le R_n(y) \\le R_{n_0}(y)$ für alle $n \\ge n_0$.",
+          "grund": "Monotonie des Integrals bei nichtnegativem Integranden; zwei aufeinanderfolgende Taylorpolynome unterscheiden sich um ein Glied.",
+          "stuetzt": [
+            "s-integral-linear"
+          ]
+        },
+        {
+          "frage": "Wie vergleichst du $R_n(x)$ mit $R_n(y)$?",
+          "wahl": [
+            {
+              "md": "$f^{(n+1)}$ wächst, also $R_n(x) \\le \\bigl(\\tfrac xy\\bigr)^{n+1} R_n(y)$",
+              "richtig": true
+            },
+            {
+              "md": "$f^{(n+1)}(sx) \\le f^{(n+1)}(x)$, also $R_n(x) \\le \\tfrac{f^{(n+1)}(x)}{(n+1)!} x^{n+1}$",
+              "warum": "Die Schranke stimmt, aber ob sie gegen $0$ geht, ist offen: Für $\\tfrac{1}{1 - x}$ ist sie $\\tfrac{x^{n+1}}{(1 - x)^{n+2}}$, und die geht nur für $x < \\tfrac12$ gegen $0$."
+            },
+            {
+              "md": "$R_n(x) \\le R_n(y)$ wegen $x < y$, und $R_n(y) \\to 0$",
+              "warum": "$R_n(y) \\to 0$ ist nicht bekannt, nur dass die Reste fallen. Ohne den Faktor $\\bigl(\\tfrac xy\\bigr)^{n+1}$ fehlt, was gegen $0$ drückt."
+            }
+          ],
+          "zeile": "Für $n \\ge n_0$ ist $f^{(n+2)} \\ge 0$, also $f^{(n+1)}$ monoton wachsend und $0 \\le f^{(n+1)}(sx) \\le f^{(n+1)}(sy)$ für $s \\in [0, 1]$. Damit $0 \\le R_n(x) \\le \\tfrac{x^{n+1}}{n!}\\int_0^1 f^{(n+1)}(sy)(1 - s)^n\\,ds = \\bigl(\\tfrac xy\\bigr)^{n+1} R_n(y) \\le \\bigl(\\tfrac xy\\bigr)^{n+1} R_{n_0}(y) \\to 0$.",
+          "grund": "Korollar 13.16 für $f^{(n+1)}$, Monotonie des Integrals, und $\\bigl(\\tfrac xy\\bigr)^{n+1} \\to 0$ wegen $0 < \\tfrac xy < 1$ bei festem $R_{n_0}(y)$.",
+          "stuetzt": [
+            "s-monotonie-ableitung",
+            "s-integral-linear",
+            "s-geometrische-folge"
+          ]
+        },
+        {
+          "frage": "Was ist mit $-x$ für $0 < x < r$?",
+          "wahl": [
+            {
+              "md": "Abschätzen: $|R_n(-x)| \\le R_n(x)$",
+              "richtig": true
+            },
+            {
+              "md": "$g(x) = f(-x)$ erfüllt Teil 1 ebenso",
+              "warum": "$g^{(n)}(x) = (-1)^n f^{(n)}(-x)$ wechselt das Vorzeichen: Für $f = e^x$ ist $g'(x) = -e^{-x} < 0$."
+            },
+            {
+              "md": "$R_n(-x) = R_n(x)$ aus Symmetrie",
+              "warum": "$f$ ist nicht symmetrisch: Für $f = e^x$ ist $R_0(1) = e - 1$, aber $R_0(-1) = e^{-1} - 1$."
+            }
+          ],
+          "zeile": "$|R_n(-x)| = \\tfrac{x^{n+1}}{n!}\\int_0^1 f^{(n+1)}(-sx)(1 - s)^n\\,ds \\le \\tfrac{x^{n+1}}{n!}\\int_0^1 f^{(n+1)}(sx)(1 - s)^n\\,ds = R_n(x) \\to 0$. Also $R_n \\to 0$ auf ganz $(-r, r)$, und Teil 1 ist bewiesen.",
+          "grund": "$f^{(n+1)}$ ist für $n \\ge n_0$ nichtnegativ und wachsend, und $-sx \\le sx$.",
+          "stuetzt": [
+            "s-integral-linear"
+          ]
+        },
+        {
+          "frage": "Wie folgt Teil 2?",
+          "wahl": [
+            {
+              "md": "Teil 1 für $g(x) = f(-x)$ anwenden",
+              "richtig": true
+            },
+            {
+              "md": "Teil 1 für $-f$ anwenden, das dreht die Vorzeichen",
+              "warum": "$(-f)^{(n)} = -f^{(n)}$ hat bei Teil 2 wechselnde Vorzeichen: Für $f = e^{-x}$ ist $-f'' = -e^{-x} < 0$."
+            },
+            {
+              "md": "Teil 2 ist ein Sonderfall von Teil 1",
+              "warum": "$e^{-x}$ erfüllt Teil 2, aber nicht Teil 1, denn $f' = -e^{-x} < 0$."
+            }
+          ],
+          "zeile": "Gelte $(-1)^n f^{(n)} \\ge 0$ für $n \\ge n_0$ und sei $g(x) = f(-x)$ auf $(-r, r)$. Dann $g^{(n)}(x) = (-1)^n f^{(n)}(-x) \\ge 0$, nach Teil 1 also $g(x) = \\sum_k \\tfrac{g^{(k)}(0)}{k!} x^k$, und $f(x) = g(-x) = \\sum_k \\tfrac{g^{(k)}(0)}{k!} (-x)^k = \\sum_k \\tfrac{f^{(k)}(0)}{k!} x^k$.",
+          "grund": "Kettenregel für $g$; $g^{(k)}(0)(-1)^k = f^{(k)}(0)$.",
+          "stuetzt": [
+            "s-kettenregel",
+            "def-taylorreihe"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Integralform des Restglieds mit der Substitution $t = sx$.",
+          "$R_n(y) \\ge 0$ und fallend in $n$ für $n \\ge n_0$, also $R_n(y) \\le R_{n_0}(y)$.",
+          "Die entscheidende Abschätzung $0 \\le R_n(x) \\le \\bigl(\\tfrac xy\\bigr)^{n+1} R_{n_0}(y)$ über das wachsende $f^{(n+1)}$.",
+          "Negative Stellen über $|R_n(-x)| \\le R_n(x)$.",
+          "Teil 2 über $g(x) = f(-x)$ mit $g^{(n)}(x) = (-1)^n f^{(n)}(-x)$."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-t-gliedweise",
+      "teil": "typen",
+      "label": "Funktionenreihe: gleichmäßig, stetig, differenzierbar",
+      "titel": "Eine Reihe gliedweise ableiten",
+      "md": "Zeige: $f(x) = \\sum_{n \\ge 1} \\tfrac{\\cos(nx)}{n^3}$ ist auf $\\R$ stetig differenzierbar mit $f'(x) = -\\sum_{n \\ge 1} \\tfrac{\\sin(nx)}{n^2}$.",
+      "haben": [
+        "$f_N(x) = \\sum_{n=1}^N \\tfrac{\\cos(nx)}{n^3}$ für $N \\in \\N$, $x \\in \\R$"
+      ],
+      "wollen": {
+        "md": "$f = \\lim_N f_N$ existiert, ist stetig differenzierbar, und $f'(x) = -\\sum_{n \\ge 1} \\tfrac{\\sin(nx)}{n^2}$"
+      },
+      "zuege": [
+        {
+          "frage": "Welcher Satz trägt das gliedweise Ableiten?",
+          "wahl": [
+            {
+              "md": "Satz 16.6, angewandt auf die Partialsummen $f_N$",
+              "richtig": true
+            },
+            {
+              "md": "Das Weierstraß-Kriterium für $\\sum \\tfrac{\\cos(nx)}{n^3}$ allein",
+              "warum": "Es gibt gleichmäßige Konvergenz und Stetigkeit, aber nichts über Ableitungen: $\\tfrac{\\sin(nx)}{n} \\to 0$ gleichmäßig, doch $\\cos(nx)$ konvergiert nicht."
+            },
+            {
+              "md": "Keiner: Gliedweise ableiten darf man wie bei endlichen Summen",
+              "warum": "$\\sum \\tfrac{\\sin(nx)}{n^2}$ konvergiert gleichmäßig, aber die gliedweise abgeleitete Reihe $\\sum \\tfrac{\\cos(nx)}{n}$ divergiert bei $x = 0$."
+            }
+          ],
+          "zeile": "Wir wenden Satz 16.6 auf $D = \\R$ und die Partialsummen $f_N$ an.",
+          "grund": "Satz 16.6 erlaubt das Vertauschen von Ableitung und Grenzwert unter Bedingungen, die zu prüfen sind; $\\R$ ist konvex.",
+          "stuetzt": [
+            "s-glm-ableitung"
+          ]
+        },
+        {
+          "frage": "Was ist $f_N'$?",
+          "wahl": [
+            {
+              "md": "$f_N'(x) = -\\sum_{n=1}^N \\tfrac{\\sin(nx)}{n^2}$",
+              "richtig": true
+            },
+            {
+              "md": "$f_N'(x) = \\sum_{n=1}^N \\tfrac{\\sin(nx)}{n^2}$",
+              "warum": "Vorzeichen: $(\\cos)' = -\\sin$, also $\\bigl(\\cos(nx)\\bigr)' = -n \\sin(nx)$."
+            },
+            {
+              "md": "$f_N'(x) = -\\sum_{n=1}^N \\tfrac{\\sin(nx)}{n^3}$",
+              "warum": "Die innere Ableitung $n$ fehlt: $\\bigl(\\cos(nx)\\bigr)' = -n\\sin(nx)$, und $\\tfrac{n}{n^3} = \\tfrac{1}{n^2}$."
+            }
+          ],
+          "zeile": "$f_N$ ist als endliche Summe stetig differenzierbar mit $f_N'(x) = -\\sum_{n=1}^N \\tfrac{\\sin(nx)}{n^2}$.",
+          "grund": "Kettenregel für $\\cos(nx)$ und Summenregel.",
+          "stuetzt": [
+            "s-kettenregel",
+            "s-ableitungsregeln"
+          ]
+        },
+        {
+          "frage": "Mit welcher Majorante zeigst du, dass $f_N'$ gleichmäßig konvergiert?",
+          "wahl": [
+            {
+              "md": "$\\bigl\\|\\tfrac{\\sin(n\\cdot)}{n^2}\\bigr\\|_\\infty \\le \\tfrac{1}{n^2}$, und $\\sum \\tfrac{1}{n^2} < \\infty$",
+              "richtig": true
+            },
+            {
+              "md": "$\\bigl|\\tfrac{\\sin(nx)}{n^2}\\bigr| \\le \\tfrac{|x|}{n}$, aus $|\\sin(nx)| \\le n|x|$",
+              "warum": "Die Schranke hängt von $x$ ab und ist auf $\\R$ unbeschränkt; außerdem divergiert $\\sum \\tfrac{|x|}{n}$ für $x \\ne 0$."
+            },
+            {
+              "md": "$\\bigl\\|\\tfrac{\\sin(n\\cdot)}{n^2}\\bigr\\|_\\infty \\le \\tfrac1n$, und $\\sum \\tfrac1n$ genügt",
+              "warum": "$\\sum \\tfrac1n$ divergiert, mit dieser Majorante greift das Kriterium nicht. So scheitert man bei $\\sum \\tfrac{\\cos(nx)}{n^2}$, deren Ableitungsreihe $\\sum \\tfrac{\\sin(nx)}{n}$ ist."
+            }
+          ],
+          "zeile": "Für alle $x$ ist $\\bigl|\\tfrac{\\sin(nx)}{n^2}\\bigr| \\le \\tfrac{1}{n^2}$, und $\\sum_n \\tfrac{1}{n^2} < \\infty$. Nach Satz 16.8 konvergiert $f_N'$ auf $\\R$ gleichmäßig gegen die stetige Funktion $g(x) = -\\sum_{n \\ge 1} \\tfrac{\\sin(nx)}{n^2}$.",
+          "grund": "Weierstraß-Kriterium; $\\sum \\tfrac{1}{n^s}$ konvergiert für $s > 1$.",
+          "stuetzt": [
+            "s-weierstrass-kriterium",
+            "s-reihe-ks"
+          ]
+        },
+        {
+          "frage": "Was fehlt noch für Satz 16.6?",
+          "wahl": [
+            {
+              "md": "Punktweise Konvergenz von $f_N$, über die Majorante $\\tfrac{1}{n^3}$",
+              "richtig": true
+            },
+            {
+              "md": "Nichts mehr: $f_N' \\to g$ gleichmäßig genügt",
+              "warum": "Satz 16.6 braucht auch $f_N \\to f$ punktweise. Die konstanten Funktionen $f_N = N$ haben $f_N' = 0 \\to 0$, konvergieren aber nicht."
+            },
+            {
+              "md": "Dass $f_N \\to f$ gleichmäßig auf $\\R$ gilt; punktweise reicht nicht",
+              "warum": "Satz 16.6 verlangt nur punktweise Konvergenz der $f_N$. Gleichmäßig gilt hier zwar auch, gefordert ist es nicht."
+            }
+          ],
+          "zeile": "Wegen $\\bigl|\\tfrac{\\cos(nx)}{n^3}\\bigr| \\le \\tfrac{1}{n^3}$ konvergiert $f_N$ (sogar gleichmäßig) gegen $f$. Nach Satz 16.6 mit dem konvexen $D = \\R$ ist $f$ stetig differenzierbar mit $f' = g$, also $f'(x) = -\\sum_{n \\ge 1} \\tfrac{\\sin(nx)}{n^2}$.",
+          "grund": "Alle Voraussetzungen von Satz 16.6 sind erfüllt: $f_N \\in C^1$, $f_N \\to f$ punktweise, $f_N' \\to g$ gleichmäßig, $\\R$ konvex.",
+          "stuetzt": [
+            "s-weierstrass-kriterium",
+            "s-glm-ableitung"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Partialsummen $f_N$ sind stetig differenzierbar, $f_N'$ ist ausgerechnet.",
+          "Die Ableitungsreihe hat die Majorante $\\tfrac{1}{n^2}$ mit $\\sum \\tfrac{1}{n^2} < \\infty$; daraus gleichmäßige Konvergenz von $f_N'$.",
+          "$f_N \\to f$ punktweise ist begründet (Majorante $\\tfrac{1}{n^3}$).",
+          "Satz 16.6 mit $\\R$ konvex liefert $f \\in C^1$ und $f' = g$."
+        ]
+      }
+    },
+    {
+      "id": "wk1",
+      "type": "choice",
+      "teil": "typen",
+      "md": "Welche Majorante zeigt mit dem Weierstraß-Kriterium, dass $\\sum_{k \\ge 1} \\tfrac{\\sin(kx)}{k\\sqrt k}$ auf $\\R$ gleichmäßig konvergiert?",
+      "options": [
+        {
+          "md": "$M_k = \\tfrac{1}{k^{3/2}}$",
+          "correct": true
+        },
+        {
+          "md": "$M_k = \\tfrac1k$",
+          "why": "Eine Schranke ist es, aber $\\sum \\tfrac1k$ divergiert; das Kriterium braucht eine konvergente Majorante."
+        },
+        {
+          "md": "$M_k = \\tfrac{|\\sin(kx)|}{k^{3/2}}$",
+          "why": "Eine Majorante im Weierstraß-Kriterium darf nicht von $x$ abhängen; gebraucht wird eine Schranke für $\\|f_k\\|_\\infty$."
+        },
+        {
+          "md": "$M_k = \\tfrac{|x|}{\\sqrt k}$",
+          "why": "Aus $|\\sin(kx)| \\le k|x|$ folgt diese Schranke, aber sie hängt von $x$ ab, ist auf $\\R$ unbeschränkt, und $\\sum \\tfrac{1}{\\sqrt k}$ divergiert."
+        }
+      ],
+      "explain": "$\\bigl\\|\\tfrac{\\sin(k\\cdot)}{k\\sqrt k}\\bigr\\|_\\infty \\le \\tfrac{1}{k^{3/2}}$, und $\\sum_k \\tfrac{1}{k^{3/2}}$ konvergiert, weil $\\tfrac32 > 1$. Nach Satz 16.8 konvergiert die Reihe gleichmäßig, und ihre Summe ist stetig."
+    },
+    {
+      "id": "wk2",
+      "type": "truefalse",
+      "teil": "typen",
+      "md": "Die geometrische Reihe $\\sum_{k \\ge 0} x^k$ konvergiert auf $[-0{,}9;\\ 0{,}9]$ gleichmäßig.",
+      "answer": true,
+      "explain": "Auf $[-0{,}9;\\ 0{,}9]$ ist $\\|x^k\\|_\\infty = 0{,}9^k$, und $\\sum_k 0{,}9^k = 10 < \\infty$; das Weierstraß-Kriterium greift. Auf $(-1, 1)$ dagegen ist $\\|x^k\\|_\\infty = 1$, und dort ist die Konvergenz nicht gleichmäßig."
+    },
+    {
+      "id": "tr2",
+      "type": "numeric",
+      "teil": "typen",
+      "label": "Taylorreihe aufstellen und Darstellung prüfen",
+      "md": "Welchen Koeffizienten hat $x^7$ in der Taylorreihe von $\\arctan$ in $0$?",
+      "answer": -0.142857,
+      "tolerance": 0.0001,
+      "answerText": "−1/7",
+      "placeholder": "Zahl oder Bruch",
+      "hint": "Gliedweise integrieren: $\\arctan'(x) = \\tfrac{1}{1 + x^2} = \\sum_{n \\ge 0} (-1)^n x^{2n}$ für $|x| < 1$.",
+      "explain": "$\\arctan x = \\sum_{n \\ge 0} \\tfrac{(-1)^n}{2n + 1} x^{2n+1} = x - \\tfrac{x^3}{3} + \\tfrac{x^5}{5} - \\tfrac{x^7}{7} + \\dots$ Für $x^7$ ist $n = 3$, der Koeffizient also $-\\tfrac17 \\approx -0{,}142857$. Nach Korollar 16.16 ist das zugleich $\\tfrac{\\arctan^{(7)}(0)}{7!}$, also $\\arctan^{(7)}(0) = -6! = -720$."
+    },
+    {
+      "id": "tr3",
+      "type": "choice",
+      "teil": "typen",
+      "md": "$f(x) = e^{-x}$ auf $(-r, r)$. Welche Bedingung des Satzes von Bernstein erfüllt $f$?",
+      "options": [
+        {
+          "md": "$(-1)^n f^{(n)}(x) \\ge 0$ für alle $n$ (Teil 2)",
+          "correct": true
+        },
+        {
+          "md": "$f^{(n)}(x) \\ge 0$ für alle $n$ (Teil 1)",
+          "why": "$f^{(n)}(x) = (-1)^n e^{-x}$ ist für ungerades $n$ negativ."
+        },
+        {
+          "md": "keine von beiden",
+          "why": "$(-1)^n f^{(n)}(x) = e^{-x} > 0$ für alle $n \\ge 0$: Teil 2 gilt mit $n_0 = 0$."
+        },
+        {
+          "md": "beide",
+          "why": "Teil 1 scheitert schon bei $n = 1$: $f'(x) = -e^{-x} < 0$."
+        }
+      ],
+      "explain": "$f^{(n)}(x) = (-1)^n e^{-x}$, also $(-1)^n f^{(n)}(x) = e^{-x} \\ge 0$. Nach Teil 2 stellt die Taylorreihe $\\sum_n \\tfrac{(-x)^n}{n!}$ die Funktion auf jedem $(-r, r)$ dar, also auf ganz $\\R$."
+    },
+    {
+      "type": "truefalse",
+      "md": "Jede stetige Funktion auf $[a, b]$ ist gleichmäßiger Grenzwert von Polynomen.",
+      "answer": true,
+      "explain": "Das ist der Weierstraßsche Approximationssatz (Satz 16.21): Zu jedem $\\varepsilon > 0$ gibt es ein Polynom $p$ mit $\\sup_{[a, b]} |f - p| < \\varepsilon$. Mit $\\varepsilon = \\tfrac1n$ entsteht eine Folge von Polynomen, die gleichmäßig gegen $f$ konvergiert.",
+      "label": "Aussage prüfen",
+      "id": "v4",
+      "teil": "typen"
+    },
+    {
+      "id": "tf1",
+      "type": "truefalse",
+      "teil": "typen",
+      "md": "$f(x) = \\tfrac{1}{1 + x^2}$ ist auf $\\R$ beliebig oft differenzierbar; also stellt ihre Taylorreihe in $0$ die Funktion auf ganz $\\R$ dar.",
+      "answer": false,
+      "explain": "Auf $(-1, 1)$ ist $f(x) = \\sum_{n \\ge 0} (-x^2)^n = \\sum_{n \\ge 0} (-1)^n x^{2n}$ (geometrische Reihe), und nach Korollar 16.16 ist das die Taylorreihe von $f$ in $0$. Ihr Radius ist $1$: Für $|x| \\ge 1$ gehen die Glieder nicht gegen $0$, die Reihe divergiert. Bei $x = 1$ springen die Partialsummen zwischen $1$ und $0$, während $f(1) = \\tfrac12$ ist. Glattheit auf ganz $\\R$ reicht also nicht, damit die Taylorreihe überall konvergiert."
+    },
+    {
+      "id": "tf2",
+      "type": "truefalse",
+      "teil": "typen",
+      "md": "Es gibt Polynome $p_n$ mit $\\sup_{x \\in [-1, 1]} \\bigl|\\,|x| - p_n(x)\\bigr| \\to 0$, obwohl $|x|$ in $0$ nicht differenzierbar ist.",
+      "answer": true,
+      "explain": "Satz 16.21 verlangt nur Stetigkeit auf einem kompakten Intervall. Gleichmäßige Grenzwerte differenzierbarer Funktionen müssen nicht differenzierbar sein; Satz 16.6 bräuchte dafür die gleichmäßige Konvergenz der Ableitungen $p_n'$, und die kann hier nicht gelten."
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "teil": "typen",
+      "md": "Das Wichtigste:",
+      "points": [
+        "Weierstraß-Kriterium: Aus $\\sum_n \\|f_n\\|_\\infty < \\infty$ folgt gleichmäßige Konvergenz von $\\sum f_n$, mit stetigen Gliedern auch eine stetige Summe.",
+        "Potenzreihen konvergieren auf jeder Kugel $B_s(a)$ mit $s < r$ gleichmäßig und dürfen im offenen Konvergenzkreis gliedweise abgeleitet werden.",
+        "Eine Taylorreihe muss ihre Funktion nicht darstellen: $e^{-1/x^2}$ hat in $0$ die Nullreihe.",
+        "Bernstein: Haben alle Ableitungen ab einer Ordnung $n_0$ ein festes Vorzeichen ($f^{(n)} \\ge 0$) oder eines, das mit $n$ abwechselt ($(-1)^n f^{(n)} \\ge 0$), geht das Restglied gegen $0$.",
+        "Als Reihen dargestellt: $e^x$ auf $\\R$, $\\ln x$ um $1$ auf $(0, 2)$, $(1 + x)^\\alpha$ und $\\arctan$ auf $(-1, 1)$.",
+        "Jede stetige Funktion auf $[a, b]$ ist gleichmäßiger Grenzwert von Polynomen (Satz 16.21)."
+      ]
+    }
+  ]
+}

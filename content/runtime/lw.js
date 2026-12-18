@@ -17,7 +17,7 @@
   "use strict";
 
   const LW = (window.LW = window.LW || {});
-  LW.version = "1.9.5";
+  LW.version = "1.10.0";
   LW.api = 1;
   LW.widgets = LW.widgets || {};
   LW.widget = function (name, def) { LW.widgets[name] = def; };
@@ -613,7 +613,7 @@
     numeric: "Rechnen", cloze: "Lückentext", order: "Reihenfolge", match: "Zuordnen", sort: "Einordnen", reveal: "Selbst prüfen",
     summary: "Zusammenfassung", anim: "Animation", gen: "Aufgabe", rubric: "Klausuraufgabe", grade: "Bewertung", essay: "Writing Task",
     spot: "Fehler finden", proof: "Beweis bauen", estimate: "Schätzen", timeline: "Zeitstrahl", quadrant: "Vierfeldertafel",
-    note: "Notiz durcharbeiten",
+    note: "Notiz durcharbeiten", gang: "Geführter Beweis",
   };
 
   // ------------------------------------------------------------------ difficulty levels
@@ -3518,6 +3518,676 @@
     };
   };
 
+  // ------------------------------------------------------------------ guided proof (Gedankengang)
+  //
+  // { "type": "gang", "titel": "…", "md": "the task", "knoten": "b7-1", "teil": "blatt",
+  //   "haben": ["…"], "wollen": { "md": "…", "entpackt": "…" },
+  //   "szene": { "widget": "metrik-folgen", "params": {…}, "caption": "…" },
+  //   "zuege": [ { "frage": "…", "wahl": [{ "md": "…", "richtig": true, "warum": "…" }, …], "zeile": "…", "grund": "…",
+  //                "szene": { "set": {…}, "to": {…}, "dur": 900, "do": {…}, "caption": "…" },
+  //                "tippen": { "ziel": [6, 12], "reihen": [0, 2] }, "falsch": "…", "stuetzt": ["def-konvergenz"] }, … ],
+  //   "reinschrift": { "reihenfolge": [1, 2, 4, 5, 3, 6], "hinweis": "…", "kriterien": ["…"] }, "durchgang": 1 }
+  //
+  // The proof grows between Haben and Ziel. Every move asks for the next line; the chosen move becomes that line with
+  // its reason, and the figure follows. Help decreases over three passes: Wahl (pick the move), Frage (think first,
+  // then see the moves), Papier (write the whole proof, then tick the criteria). The pass comes from the stored state
+  // of the step (localStorage lw.gang.v1) and can be changed in the card. A move with "tippen" is answered in the
+  // figure: the widget gets act("tippen", {reihen}) and check({tippen}). The native second button shows the move
+  // ("Zug zeigen"); the controller asks for it through helpLabel() and help().
+
+  const GANG_KEY = "lw.gang.v1";
+  const GANG_PASSES = [
+    { id: 1, label: "Wahl", text: "Du wählst jeden Zug aus Vorschlägen." },
+    { id: 2, label: "Frage", text: "Du überlegst jeden Zug zuerst selbst und siehst dann die Vorschläge." },
+    { id: 3, label: "Papier", text: "Du schreibst den ganzen Beweis ohne Vorlage und prüfst ihn an Kriterien." },
+  ];
+  const GANG_NEXT = { 1: "mit Vorschlägen", 2: "erst selbst überlegen", 3: "auf Papier" };
+  const GANG_RANK = { offen: 0, wackelt: 1, sicher: 2 };
+  const GANG_EASE = "cubic-bezier(0.2, 0.9, 0.25, 1)";
+  const ICON_TARGET = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>';
+  const ICON_START = '<svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="currentColor"/></svg>';
+  const ICON_STACK = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 4.5h10M3 8h10M3 11.5h6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  const ICON_PAPER = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 2.2h5l2.6 2.6v9H4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.4 8h3.6M6.4 10.6h3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+  const GANG_GLYPH = {
+    offen: '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+    wackelt: '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 2a6 6 0 0 0 0 12z" fill="currentColor"/></svg>',
+    sicher: '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.8" fill="currentColor"/><path d="M4.9 8.3l2.1 2.1 4.1-4.5" fill="none" stroke="var(--card-solid)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  };
+  const GANG_WORD = { offen: "Offen", wackelt: "Wackelt", sicher: "Sicher" };
+
+  function gangStore() {
+    try { return JSON.parse(localStorage.getItem(GANG_KEY) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function gangSave(key, rec) {
+    const all = gangStore();
+    all[key] = rec;
+    try { localStorage.setItem(GANG_KEY, JSON.stringify(all)); } catch (e) { /* private mode or full: the state is not kept */ }
+  }
+  /** Stored state of guided proofs per step id: { durchgang, fehler, hilfe, papier, kriterien, status, next, best, at }.
+   *  The id of a gang is unique in the whole app (scripts/check_content.py), so a proof keeps its state whether it is
+   *  opened in its lesson, in a review or from the course map. */
+  LW.gangState = function (id) { const all = gangStore(); return id ? all[id] || null : all; };
+  /** The shell's copy of the proofs ({stepId: {status, best, durchgang, next, at}}, also from other devices): a record
+   *  newer than this device's is taken over, so the next pass and the best status follow the learner. */
+  LW.adoptGangs = function (recs) {
+    if (!recs || typeof recs !== "object") return;
+    const all = gangStore();
+    let changed = false;
+    Object.keys(recs).forEach((id) => {
+      const r = recs[id], mine = all[id];
+      if (!r || !GANG_RANK.hasOwnProperty(r.status)) return;
+      if (mine && (+mine.at || 0) >= (+r.at || 0)) return;
+      const best = mine && GANG_RANK[mine.best] > GANG_RANK[r.best || r.status] ? mine.best : r.best || r.status;
+      all[id] = Object.assign({}, mine || {}, { status: r.status, best, durchgang: clampPass(+r.durchgang) || 1, next: clampPass(+r.next) || 1, at: +r.at || 0 });
+      changed = true;
+    });
+    if (changed) try { localStorage.setItem(GANG_KEY, JSON.stringify(all)); } catch (e) { /* not kept */ }
+  };
+  const gangKey = (step) => String(step.id);
+  const clampPass = (p) => (p >= 1 && p <= 3 ? Math.round(p) : 0);
+  const inlineMd = (src) => md(src).replace(/^<p>([\s\S]*)<\/p>$/, "$1");
+  const plainSpeech = (src) => String(src || "").replace(/\$\$?([^$]+)\$\$?/g, (m, t) => " " + texToSpeech(t) + " ")
+    .replace(/[*_`»«]/g, "").replace(/\s+/g, " ").trim();
+
+  /** The figure of a guided proof: mounted once, every move's scene runs like an anim scene (set jumps, to glides, do acts).
+   *  A figure nobody taps is one image for VoiceOver, named by its caption; one with moves in it keeps its parts. */
+  function gangFigure(spec, scenes, ctx, onTouch, interactive) {
+    const host = el("div", { class: "lw-widget lw-gang-figure", role: interactive ? null : "img" });
+    const cap = el("div", { class: "lw-gang-caption", "aria-hidden": interactive ? null : "true" });
+    const box = el("div", { class: "lw-gang-scene" }, [host, cap]);
+    const def = spec.widget ? LW.widgets[spec.widget] : null;
+    let inst = {}, raf = 0, driving = false;
+    if (spec.widget && !def) {
+      host.append(el("div", { class: "lw-unsupported", text: "Diese Abbildung braucht eine neuere Lernwerk-Version." }));
+    } else if (def) {
+      try {
+        inst = def.mount(host, spec.params || {}, {
+          theme: ctx.theme, seed: ctx.seed + "|szene", run: S.run, md, math, el, expr, anim: true,
+          changed() { if (!driving && onTouch) onTouch(); },
+          color(name) { return getComputedStyle(document.documentElement).getPropertyValue("--" + name).trim(); },
+        }) || {};
+      } catch (e) {
+        inst = {};
+        host.append(el("div", { class: "lw-unsupported", text: "Abbildung konnte nicht starten: " + e.message }));
+      }
+    }
+    // a figure with its own controls (a slider, buttons) stays a group of parts for VoiceOver
+    if (!interactive && host.querySelector("input, button, select, textarea, [role=slider], [tabindex]:not([tabindex='-1'])")) {
+      interactive = true;
+      host.removeAttribute("role");
+      cap.removeAttribute("aria-hidden");
+    }
+    const names = new Set();
+    scenes.forEach((s) => { if (!s) return; Object.keys(s.set || {}).forEach((n) => names.add(n)); Object.keys(s.to || {}).forEach((n) => names.add(n)); });
+    const initial = {};
+    names.forEach((n) => { if (inst.getVar) { const v = inst.getVar(n); initial[n] = Array.isArray(v) ? v.slice() : v; } });
+    const drive = (fn) => { driving = true; try { fn(); } finally { driving = false; } };
+    const setVar = (n, v) => drive(() => { if (inst.setVar) inst.setVar(n, v); else if (inst.solve) inst.solve({ solve: { [n]: v } }); });
+    const act = (actions) => { if (actions && inst.act) drive(() => Object.keys(actions).forEach((a) => inst.act(a, actions[a]))); };
+    function caption(src) {
+      cap.innerHTML = "";
+      if (src) { const c = mdEl(src); c.classList.add("lw-caption-in"); cap.append(c); }
+      if (!interactive) host.setAttribute("aria-label", src ? plainSpeech(src) : "Abbildung zur Aufgabe");
+    }
+    // the end values of a running "to": a tween that is cut short (a tap on the card, the next move) jumps to its end,
+    // so the figure always shows what the caption says
+    let running = null;
+    function stop() {
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+      if (running) { const to = running; running = null; Object.keys(to).forEach((n) => setVar(n, to[n])); }
+    }
+    function play(s, animate) {
+      stop();
+      if (!s) return;
+      if (s.caption) caption(s.caption);
+      if (s.set) Object.keys(s.set).forEach((n) => setVar(n, s.set[n]));
+      act(s.do);
+      const to = s.to || {}, keys = Object.keys(to);
+      if (!keys.length) return;
+      const dur = animate && !reduceMotion() ? (s.dur != null ? s.dur : 900) : 0;
+      if (!dur) { keys.forEach((n) => setVar(n, to[n])); return; }
+      const ints = new Set(s.int || []);
+      const from = {};
+      keys.forEach((n) => { from[n] = inst.getVar ? inst.getVar(n) : to[n]; if (!isFinite(from[n])) from[n] = to[n]; });
+      const t0 = performance.now();
+      const frame = (now) => {
+        const t = Math.min(1, (now - t0) / dur), e = ease(t);
+        keys.forEach((n) => { let v = from[n] + (to[n] - from[n]) * e; if (ints.has(n)) v = Math.round(v); setVar(n, v); });
+        if (t < 1) raf = requestAnimationFrame(frame);
+        else { raf = 0; running = null; keys.forEach((n) => setVar(n, to[n])); }
+      };
+      running = to;
+      raf = requestAnimationFrame(frame);
+    }
+    caption(spec.caption);
+    return {
+      el: box,
+      inst,
+      play,
+      stop,
+      /** back to the start, then the end states of the first k scenes without motion */
+      rebuild(k) {
+        stop();
+        Object.keys(initial).forEach((n) => setVar(n, Array.isArray(initial[n]) ? initial[n].slice() : initial[n]));
+        caption(spec.caption);
+        for (let i = 0; i < k; i++) play(scenes[i], false);
+      },
+      act(name, arg) { if (inst.act) drive(() => inst.act(name, arg)); },
+    };
+  }
+
+  R.gang = function (step, ctx) {
+    const card = shell(Object.assign({}, step, { md: null }), ctx);
+    card.classList.add("lw-gang");
+    const moves = (step.zuege || []).filter((z) => z && z.zeile);
+    const n = moves.length;
+    // a move answered in the figure ends with its marks set
+    const scenes = moves.map((m) => (m.tippen ? Object.assign({}, m.szene || {}, { set: Object.assign({ mark: m.tippen.ziel }, (m.szene || {}).set || {}) }) : m.szene));
+    const hasTap = moves.some((m) => m.tippen);
+    const rein = step.reinschrift || {};
+    const crits = (rein.kriterien || []).filter(Boolean).map((c) => (typeof c === "string" ? c : c.md || ""));
+    const haben = [].concat(step.haben || []).filter(Boolean);
+    const wollen = typeof step.wollen === "string" ? { md: step.wollen } : step.wollen || {};
+    const exam = ctx.mode === "exam";
+    const key = gangKey(step);
+    const saved = exam ? null : gangStore()[key] || null;
+    let pass = exam || !n ? 3 : clampPass(step.durchgang) || clampPass(saved && saved.next) || 1;
+
+    let k = 0;               // moves solved
+    let phase = pass === 3 ? "paper" : "move";   // move | end | paper | compare | done
+    let fehler = 0, hilfe = 0, locked = false;
+    let looked = false;      // pass 2: the proposals of the current move are shown
+    let expanded = false;    // the whole chain while the moves run
+    let unpacked = false;    // the goal written out
+    let touched = false;     // a move in the figure: marks changed since the last check
+    let paperUsed = false, finishing = "", outcome = null;
+    let noteEl = null;
+    const wrong = new Set();
+    const ticks = crits.map(() => false);
+    const anims = [];
+
+    const count = el("span", { class: "lw-gang-count" });
+    card.querySelector(".lw-step-label").append(count);
+    if (step.titel) card.append(el("div", { class: "lw-gang-title", role: "heading", "aria-level": "3", html: inlineMd(step.titel) }));
+    if (step.md) card.append(mdEl(step.md, "lw-gang-task"));
+    const fig = step.szene ? gangFigure(step.szene, scenes, ctx, () => { touched = true; note(null); ctx.changed(); }, hasTap) : null;
+    const lines = el("ol", { class: "lw-gang-lines", role: "list", "aria-label": "Dein Gedankengang" });
+    lines.style.scrollMarginTop = "calc(var(--inset-top) + 8px)";
+    const stage = el("div", { class: "lw-gang-stage" }, [fig ? fig.el : null, lines]);
+    card.append(stage);
+    const work = el("div", { class: "lw-gang-work" });
+    const foot = el("div", { class: "lw-gang-foot" });
+    const live = el("div", { class: "lw-gang-sr", "aria-live": "polite" });
+    card.append(work, foot, live);
+
+    function say(text) {
+      live.textContent = "";
+      setTimeout(() => { live.textContent = text; }, 40);
+    }
+    function note(text) {
+      if (!noteEl) return;
+      noteEl.className = "lw-gang-note" + (text ? " show" : "");
+      noteEl.innerHTML = "";
+      if (text) noteEl.append(mdEl(text));
+    }
+    function run(node, frames, opts) {
+      if (!node || !node.animate) return null;
+      const a = node.animate(frames, opts);
+      anims.push(a);
+      const drop = () => { const i = anims.indexOf(a); if (i >= 0) anims.splice(i, 1); };
+      a.finished.then(drop, drop);
+      return a;
+    }
+    /** Every running animation jumps to its end (a tap never waits for motion). */
+    function finishAnims() {
+      anims.slice().forEach((a) => { try { a.finish(); } catch (e) { a.cancel(); } });
+      anims.length = 0;
+      if (fig) fig.stop();
+    }
+    function enterMove() {
+      if (!fig || !hasTap) return;
+      const m = moves[k];
+      fig.act("tippen", m && m.tippen ? m.tippen : null);
+    }
+
+    // ---- the chain: Haben, the lines so far, the Ziel
+    const thread = () => el("span", { class: "lw-gang-thread", "aria-hidden": "true" });
+    function habenItem() {
+      const tag = el("div", { class: "lw-gang-tag" }, [el("span", { text: "Haben" })]);
+      if (expanded && phase === "move") {
+        tag.append(el("button", { class: "lw-gang-link", type: "button", text: "Einklappen", onclick: () => {
+          expanded = false;
+          paintChain();
+          const more = lines.querySelector(".lw-gang-more");
+          if (more) more.focus({ preventScroll: true });
+        } }));
+      }
+      const body = el("div", { class: "body" }, [tag]);
+      body.append(haben.length
+        ? el("ul", { class: "lw-gang-have" }, haben.map((h) => el("li", { class: "lw-md", html: inlineMd(h) })))
+        : el("div", { class: "lw-gang-muted", text: "Die Voraussetzungen der Aufgabe." }));
+      return el("li", { class: "lw-gang-item lw-gang-haben" }, [thread(), el("span", { class: "lw-gang-disc start", "aria-hidden": "true", html: ICON_START }), body]);
+    }
+    function lineItem(i, fresh) {
+      const m = moves[i];
+      return el("li", { class: "lw-gang-item lw-gang-line" + (fresh ? " fresh" : ""), "data-line": String(i) }, [
+        thread(),
+        el("span", { class: "lw-gang-disc", "aria-hidden": "true", text: String(i + 1) }),
+        el("div", { class: "body" }, [
+          el("span", { class: "lw-gang-sr", text: "Zeile " + (i + 1) + ": " }),
+          mdEl(m.zeile, "lw-gang-zeile"),
+          m.grund ? mdEl(m.grund, "lw-gang-why") : null,
+        ]),
+      ]);
+    }
+    function moreItem() {
+      const text = k > 1 ? "Haben und Zeile" + (k > 2 ? "n 1–" + (k - 1) : " 1") : "Haben";
+      const b = el("button", { class: "lw-gang-more", type: "button", "aria-expanded": "false", "aria-label": text.replace("–", " bis ") + " zeigen" },
+        [el("span", { text }), el("span", { class: "lw-gang-chev", "aria-hidden": "true" })]);
+      b.addEventListener("click", () => {
+        expanded = true;
+        paintChain();
+        const back = lines.querySelector(".lw-gang-haben .lw-gang-link");
+        if (back) back.focus({ preventScroll: true });
+      });
+      return el("li", { class: "lw-gang-item lw-gang-stack" }, [thread(), el("span", { class: "lw-gang-disc", "aria-hidden": "true", html: ICON_STACK }), el("div", { class: "body" }, [b])]);
+    }
+    function paperItem() {
+      const text = paperUsed ? "Die Kette ist ausgeblendet. Schreib den Beweis auf Papier." : "Dein Beweis entsteht auf Papier.";
+      return el("li", { class: "lw-gang-item lw-gang-blank" }, [thread(), el("span", { class: "lw-gang-disc", "aria-hidden": "true", html: ICON_PAPER }), el("div", { class: "body lw-gang-muted", text })]);
+    }
+    function zielItem(complete, compact) {
+      // while the moves run the goal is one quiet line; the tag and the written-out form come back with the whole chain
+      if (compact) {
+        return el("li", { class: "lw-gang-item lw-gang-ziel compact" }, [
+          thread(), el("span", { class: "lw-gang-disc target", "aria-hidden": "true", html: ICON_TARGET }),
+          el("div", { class: "body" }, [el("span", { class: "lw-gang-sr", text: "Ziel: " }), mdEl(wollen.md || "", "lw-gang-goal")]),
+        ]);
+      }
+      const body = el("div", { class: "body" }, [el("div", { class: "lw-gang-tag" }, [el("span", { text: "Ziel" })]), mdEl(wollen.md || "", "lw-gang-goal")]);
+      if (wollen.entpackt) {
+        const box = el("div", { class: "lw-gang-unpacked" }, [mdEl(wollen.entpackt)]);
+        const b = el("button", { class: "lw-gang-link", type: "button" }, [el("span", { text: "Ausgeschrieben" }), el("span", { class: "lw-gang-chev", "aria-hidden": "true" })]);
+        const sync = () => { box.hidden = !unpacked; b.setAttribute("aria-expanded", unpacked ? "true" : "false"); };
+        b.addEventListener("click", () => { unpacked = !unpacked; sync(); });
+        sync();
+        body.firstChild.append(b);
+        body.append(box);
+      }
+      if (complete) body.append(el("div", { class: "lw-gang-qed" }, [el("span", { class: "sym", "aria-hidden": "true", text: "∎" }), el("span", { text: "Beweis vollständig" })]));
+      return el("li", { class: "lw-gang-item lw-gang-ziel" + (complete ? " done" : "") }, [
+        thread(), el("span", { class: "lw-gang-disc " + (complete ? "check" : "target"), "aria-hidden": "true", html: complete ? ICON_CHECK : ICON_TARGET }), body,
+      ]);
+    }
+    function paintChain() {
+      lines.innerHTML = "";
+      const compact = phase === "move" && k >= 1 && !expanded;
+      if (compact) {
+        lines.append(moreItem(), lineItem(k - 1, true));
+      } else {
+        lines.append(habenItem());
+        const shown = phase === "move" ? k : phase === "paper" ? 0 : n;
+        for (let i = 0; i < shown; i++) lines.append(lineItem(i, phase === "move" && i === k - 1));
+        if (phase === "paper") lines.append(paperItem());
+      }
+      const complete = phase === "end" || phase === "compare" || phase === "done";
+      lines.append(zielItem(complete, compact));
+      // while the proof is open, the last stretch of the thread to the Ziel is dashed; on paper nothing is proven yet
+      const items = [...lines.children];
+      items.forEach((li, i) => { if (!complete && i < items.length - 1 && (phase === "paper" || i === items.length - 2)) li.classList.add("gap"); });
+    }
+
+    // ---- the work: the question with its moves, or the paper
+    function markWrong(b) {
+      b.classList.add("wrong");
+      b.setAttribute("aria-disabled", "true");
+      b.querySelector(".lw-gang-mark").innerHTML = ICON_CROSS;
+    }
+    function paintMove() {
+      const m = moves[k];
+      work.append(el("div", { class: "lw-gang-q", tabindex: "-1", html: inlineMd(m.frage || "Wie geht es weiter?") }));
+      if (m.tippen) {
+        work.append(el("div", { class: "lw-gang-hint", text: "Tippe die Antwort in der Abbildung an und prüfe sie dann mit der Taste unten." }));
+        noteEl = el("div", { class: "lw-gang-note", role: "status" });
+        work.append(noteEl);
+        return;
+      }
+      if (pass === 2 && !looked) {
+        const b = el("button", { class: "lw-gang-reveal", type: "button", text: "Vorschläge zeigen" });
+        b.addEventListener("click", () => {
+          if (locked) return;
+          looked = true;
+          paintWork();
+          const first = work.querySelector(".lw-gang-move");
+          if (first) first.focus({ preventScroll: true });
+        });
+        work.append(el("div", { class: "lw-gang-hint", text: "Überleg dir den nächsten Zug, bevor du die Vorschläge ansiehst." }), b);
+        return;
+      }
+      const opts = shuffled((m.wahl || []).map((w, i) => Object.assign({ i }, typeof w === "string" ? { md: w } : w)), ctx.seed + step.id + "|" + k + "|" + S.run);
+      const wrap = el("div", { class: "lw-gang-moves", role: "group", "aria-label": "Mögliche Züge" });
+      opts.forEach((o) => {
+        const b = el("button", { class: "lw-gang-move", type: "button", "data-right": o.richtig ? "1" : null }, [
+          el("span", { class: "lw-gang-mark", "aria-hidden": "true" }),
+          el("span", { class: "body" }, [mdEl(o.md), o.warum ? el("div", { class: "why lw-md", html: md(o.warum) }) : null]),
+        ]);
+        if (wrong.has(o.i)) markWrong(b);
+        b.addEventListener("click", () => pick(o, b));
+        wrap.append(b);
+      });
+      work.append(wrap);
+    }
+    function paperBlock() {
+      const box = el("div", { class: "lw-gang-paper" });
+      if (phase === "end" || phase === "compare") {
+        const order = (rein.reihenfolge || []).filter((x) => x >= 1 && x <= n);
+        if (order.length === n && order.some((x, i) => x !== i + 1)) {
+          box.append(el("div", { class: "lw-gang-tag", text: "Reihenfolge auf dem Papier" }),
+            el("div", { class: "lw-gang-order", role: "img", "aria-label": "Auf dem Papier stehen die Zeilen in der Reihenfolge " + order.join(", ") },
+              order.map((x, i) => el("span", { class: "lw-gang-chip" + (x !== i + 1 ? " moved" : ""), text: String(x) }))));
+        }
+        if (rein.hinweis) box.append(mdEl(rein.hinweis, "lw-gang-hinweis"));
+      }
+      if (phase === "end") {
+        box.append(el("p", { class: "lw-gang-lead", text: "Schreib den Beweis jetzt ohne Vorlage auf Papier. Danach vergleichst du ihn mit dieser Kette." }));
+      } else if (phase === "paper") {
+        box.append(el("p", { class: "lw-gang-lead", text: paperUsed
+          ? "Die Kette ist ausgeblendet. Haben und Ziel bleiben stehen. Wenn du fertig bist, vergleiche mit der Lösung."
+          : "Schreib den ganzen Beweis ohne Vorlage auf Papier. Haben und Ziel stehen oben. Wenn du fertig bist, vergleiche mit der Lösung." }));
+      } else if (phase === "compare") {
+        if (crits.length) {
+          const total = el("div", { class: "lw-gang-total", "aria-live": "polite" });
+          const tally = () => { total.textContent = ticks.filter(Boolean).length + " von " + crits.length + " Kriterien"; };
+          const list = el("div", { class: "lw-gang-crits", role: "group", "aria-label": "Kriterien" });
+          crits.forEach((c, i) => {
+            const b = el("button", { class: "lw-gang-crit" + (ticks[i] ? " on" : ""), type: "button", role: "checkbox", "aria-checked": ticks[i] ? "true" : "false" },
+              [el("span", { class: "box", "aria-hidden": "true", html: ICON_CHECK }), el("span", { class: "body lw-md", html: inlineMd(c) })]);
+            b.addEventListener("click", () => {
+              if (locked) return;
+              ticks[i] = !ticks[i];
+              b.classList.toggle("on", ticks[i]);
+              b.setAttribute("aria-checked", ticks[i] ? "true" : "false");
+              tally();
+              ctx.changed();
+            });
+            list.append(b);
+          });
+          tally();
+          box.append(el("div", { class: "lw-gang-tag", text: "Was steht auf deinem Papier?" }), list, total);
+        } else {
+          box.append(el("p", { class: "lw-gang-lead", text: "Vergleiche deinen Beweis Zeile für Zeile mit der Kette oben." }));
+        }
+      }
+      return box;
+    }
+    function statusLine() {
+      const st = (outcome && outcome.status) || (saved && saved.status) || "offen";
+      const next = (outcome && outcome.next) || (saved && saved.next) || pass;
+      const detail = st === "sicher" ? "Der Beweis steht auch ohne Vorlage." : "Nächstes Mal: " + GANG_NEXT[next] + ".";
+      return el("div", { class: "lw-gang-status " + st }, [
+        el("span", { class: "glyph", html: GANG_GLYPH[st] }), el("span", { class: "word", text: GANG_WORD[st] }), el("span", { class: "detail", text: detail }),
+      ]);
+    }
+    function paintWork() {
+      work.innerHTML = "";
+      noteEl = null;
+      if (phase === "move") paintMove();
+      else if (phase === "done") work.append(statusLine());
+      else work.append(paperBlock());
+    }
+    function paintFoot() {
+      foot.innerHTML = "";
+      const open = phase === "move" || (phase === "paper" && !paperUsed);
+      foot.hidden = exam || locked || !n || !open;
+      if (foot.hidden) return;
+      const seg = el("div", { class: "lw-gang-seg", role: "radiogroup", "aria-label": "Hilfe beim Beweis" });
+      GANG_PASSES.forEach((p) => {
+        const on = p.id === pass;
+        const b = el("button", { class: "lw-gang-seg-btn", type: "button", role: "radio", "aria-checked": on ? "true" : "false", text: p.label });
+        b.addEventListener("click", () => { if (!on && !locked) restart(p.id); });
+        seg.append(b);
+      });
+      foot.append(el("div", { class: "lw-gang-foot-row" }, [el("span", { class: "lw-gang-tag", text: "Hilfe" }), seg]),
+        el("div", { class: "lw-gang-foot-text", text: GANG_PASSES[pass - 1].text }));
+    }
+    function paintCount() {
+      count.textContent = phase === "move" ? "Zug " + (k + 1) + " von " + n
+        : phase === "end" ? n + " von " + n
+        : phase === "paper" || phase === "compare" ? "Auf Papier"
+        : "";
+    }
+    function paintAll() {
+      card.setAttribute("data-pass", String(pass));
+      card.setAttribute("data-phase", phase);
+      if (fig) fig.el.hidden = phase === "paper" || phase === "compare";
+      stage.classList.toggle("solo", !fig || fig.el.hidden);
+      paintCount();
+      paintChain();
+      paintWork();
+      paintFoot();
+    }
+
+    // ---- moves
+    function pick(o, b) {
+      if (locked || phase !== "move") return;
+      finishAnims();
+      if (b.classList.contains("wrong")) return;
+      if (o.richtig) { solve(b, false); return; }
+      fehler += 1;
+      wrong.add(o.i);
+      markWrong(b);
+      post({ type: "feedback", correct: false });
+      say("Nicht dieser Zug. " + plainSpeech(o.warum));
+    }
+    function ghostOf(src, r) {
+      const g = src.cloneNode(true);
+      g.classList.add("lw-gang-ghost");
+      g.setAttribute("aria-hidden", "true");
+      g.removeAttribute("data-right");
+      Object.assign(g.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
+      document.body.append(g);
+      return g;
+    }
+    /** The chosen move turns into the new line: it flies into its place in the chain, the thread reaches the new
+     *  number, then the reason and the next question appear. Without motion everything fades in. */
+    function land(ghost, from, line, ending) {
+      const ziel = lines.querySelector(".lw-gang-ziel");
+      if (!line) { if (ghost) ghost.remove(); return; }
+      if (!ghost) {
+        run(line, [{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
+        run(work, [{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
+        if (ending && ziel) run(ziel, [{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
+        return;
+      }
+      const target = line.querySelector(".lw-gang-zeile") || line;
+      const to = target.getBoundingClientRect();
+      const fly = run(ghost, [
+        { transform: "translate(0px, 0px)", opacity: 1 },
+        { opacity: 1, offset: 0.5 },
+        { transform: "translate(" + (to.left - from.left) + "px, " + (to.top - from.top) + "px)", opacity: 0 },
+      ], { duration: 380, delay: 120, easing: GANG_EASE, fill: "both" });
+      const off = () => ghost.remove();
+      if (fly) fly.finished.then(off, off); else off();
+      const prev = line.previousElementSibling;
+      run(prev && prev.querySelector(".lw-gang-thread"), [{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], { duration: 240, delay: 330, easing: GANG_EASE, fill: "backwards" });
+      run(line.querySelector(".lw-gang-disc"), [{ opacity: 0, transform: "scale(0.6)" }, { opacity: 1, transform: "none" }], { duration: 200, delay: 450, easing: GANG_EASE, fill: "backwards" });
+      run(target, [{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 310, fill: "backwards" });
+      run(line.querySelector(".lw-gang-why"), [{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 540, fill: "backwards" });
+      if (!ending) {
+        run(line.querySelector(".lw-gang-thread"), [{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 560, fill: "backwards" });
+        run(work, [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 240, delay: 380, easing: GANG_EASE, fill: "backwards" });
+        return;
+      }
+      // the last line: the thread reaches the Ziel, its mark turns into a tick, then the proof is complete
+      run(line.querySelector(".lw-gang-thread"), [{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], { duration: 260, delay: 580, easing: GANG_EASE, fill: "backwards" });
+      if (ziel) {
+        run(ziel.querySelector(".lw-gang-disc"), [{ opacity: 0, transform: "scale(0.6)" }, { opacity: 1, transform: "none" }], { duration: 220, delay: 820, easing: GANG_EASE, fill: "backwards" });
+        run(ziel.querySelector(".lw-gang-qed"), [{ opacity: 0 }, { opacity: 1 }], { duration: 240, delay: 920, fill: "backwards" });
+      }
+      run(work, [{ opacity: 0 }, { opacity: 1 }], { duration: 240, delay: 1000, fill: "backwards" });
+    }
+    function solve(src, shown) {
+      const m = moves[k];
+      if (src) {
+        src.classList.add(shown ? "shown" : "right");
+        src.querySelector(".lw-gang-mark").innerHTML = ICON_CHECK;
+      }
+      if (!shown) post({ type: "feedback", correct: true });
+      const from = src ? src.getBoundingClientRect() : null;
+      const ghost = src && !reduceMotion() ? ghostOf(src, from) : null;
+      const anchor = work.getBoundingClientRect().top;
+      if (fig) { fig.play(scenes[k], true); if (m.tippen) fig.act("tippen", null); }
+      k += 1;
+      wrong.clear();
+      looked = false;
+      touched = false;
+      const ending = k >= n;
+      if (ending) { phase = "end"; expanded = false; } else enterMove();
+      paintAll();
+      // the moves stay where the finger was; the chain above has changed
+      const shift = work.getBoundingClientRect().top - anchor;
+      if (Math.abs(shift) > 1) window.scrollBy({ top: shift, left: 0, behavior: "instant" });
+      land(ghost, from, lines.querySelector('[data-line="' + (k - 1) + '"]'), ending);
+      say((shown ? "" : "Richtig. ") + "Zeile " + k + ": " + plainSpeech(m.zeile).replace(/[\s.,;:]+$/, "") + "." + (ending ? " Beweis vollständig." : ""));
+      if (!ending) {
+        const q = work.querySelector(".lw-gang-q");
+        if (q) setTimeout(() => q.focus({ preventScroll: true }), 60);
+      }
+      ctx.changed();
+    }
+    function checkTap(m) {
+      const r = fig && fig.inst.check ? fig.inst.check({ tippen: m.tippen }) : null;
+      if (!r || r.invalid) { note("Tippe zuerst in der Abbildung an."); touched = false; return { pending: true }; }
+      if (r.correct) { solve(null, false); return { pending: true }; }
+      fehler += 1;
+      touched = false;
+      post({ type: "feedback", correct: false });
+      note(r.detail || m.falsch || "Noch nicht. Prüfe jede Markierung einzeln.");
+      return { pending: true };
+    }
+    function restart(p) {
+      finishAnims();
+      pass = p;
+      k = 0; fehler = 0; hilfe = 0;
+      looked = false; expanded = false; touched = false; paperUsed = false; finishing = "";
+      wrong.clear();
+      ticks.fill(false);
+      S.helped = false;
+      phase = pass === 3 ? "paper" : "move";
+      if (fig) { fig.rebuild(0); enterMove(); }
+      paintAll();
+      say("Hilfe: " + GANG_PASSES[p - 1].label + ". " + GANG_PASSES[p - 1].text);
+      ctx.changed();
+    }
+    function scrollTo(node) {
+      requestAnimationFrame(() => node.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" }));
+    }
+    function finishRun(paper) {
+      const got = ticks.filter(Boolean).length, max = crits.length;
+      const clean = fehler === 0 && hilfe === 0;
+      const status = paper && got === max ? "sicher" : "wackelt";
+      const next = clean ? Math.min(3, pass + 1) : pass;
+      const best = saved && saved.best && GANG_RANK[saved.best] > GANG_RANK[status] ? saved.best : status;
+      outcome = { durchgang: pass, fehler, hilfe, papier: paper, kriterien: paper ? ticks.slice() : null, status, next, best, at: Date.now() };
+      if (!exam) gangSave(key, outcome);
+      // the shell keeps it with the progress (other devices, the course map); not from an exam
+      if (!exam) post({
+        type: "gang", lessonId: step.lessonId || (S.lesson && S.lesson.id) || null, stepId: step.id, knoten: step.knoten || null,
+        durchgang: pass, fehler, hilfe, papier: paper, kriterien: outcome.kriterien, status, next, best, at: outcome.at,
+      });
+      phase = "done";
+      if (fig) fig.rebuild(n);
+      paintAll();
+      const attempts = 1 + fehler;
+      if (!paper) return { correct: true, attempts };
+      return max ? { correct: got >= max / 2, self: true, points: got, max, attempts } : { correct: true, self: true, attempts };
+    }
+
+    paintAll();
+    enterMove();
+    // a tap anywhere on the card never waits for motion
+    card.addEventListener("pointerdown", () => { if (anims.length) finishAnims(); }, true);
+
+    return {
+      el: card,
+      question: true,
+      canCheck() {
+        if (locked) return false;
+        if (phase === "move") { const m = moves[k]; return !!(m && m.tippen && touched); }
+        return phase === "end" || phase === "paper" || phase === "compare";
+      },
+      primaryLabel() {
+        if (phase === "move") return moves[k] && moves[k].tippen ? "Auswahl prüfen" : "Zug wählen";
+        if (phase === "end") return "Auf Papier schreiben";
+        if (phase === "paper") return "Mit Lösung vergleichen";
+        if (phase === "compare") return "Bewertung übernehmen";
+        return "Weiter";
+      },
+      check() {
+        finishAnims();
+        if (phase === "move") return moves[k] && moves[k].tippen ? checkTap(moves[k]) : { pending: true };
+        if (phase === "end") {
+          if (finishing === "skip") return finishRun(false);
+          paperUsed = true;
+          phase = "paper";
+          paintAll();
+          scrollTo(card);
+          say("Die Kette ist ausgeblendet. Schreib den Beweis auf Papier.");
+          return { pending: true };
+        }
+        if (phase === "paper") {
+          phase = "compare";
+          paperUsed = true;
+          paintAll();
+          scrollTo(lines);
+          say("Die Lösung steht jetzt da. Hake ab, was auf deinem Papier steht.");
+          return { pending: true };
+        }
+        if (phase === "compare") return finishRun(true);
+        return { pending: true };
+      },
+      // the native second button: show the move, or at the end finish without paper
+      helpLabel() {
+        if (locked) return null;
+        if (phase === "move") return "Zug zeigen";
+        if (phase === "end") return "Ohne Papier weiter";
+        return null;
+      },
+      help() {
+        if (locked) return;
+        if (phase === "move") {
+          finishAnims();
+          const m = moves[k];
+          hilfe += 1;
+          S.helped = true;
+          if (m.tippen) { solve(null, true); return; }
+          if (pass === 2 && !looked) { looked = true; paintWork(); }
+          solve(work.querySelector('.lw-gang-move[data-right="1"]'), true);
+        } else if (phase === "end") {
+          finishing = "skip";
+          ctx.primaryFromPage();
+        }
+      },
+      reveal() {
+        finishAnims();
+        k = n;
+        phase = "done";
+        expanded = false;
+        if (fig) fig.rebuild(n);
+        paintAll();
+      },
+      lock() {
+        locked = true;
+        card.querySelectorAll(".lw-gang-move, .lw-gang-crit, .lw-gang-seg-btn, .lw-gang-reveal").forEach((b) => b.setAttribute("disabled", ""));
+        if (fig && hasTap) fig.act("tippen", null);
+        if (fig && fig.inst.lock) fig.inst.lock();
+        paintFoot();
+      },
+      leave() { finishAnims(); },
+    };
+  };
+
   // ------------------------------------------------------------------ lesson controller
 
   const S = {
@@ -3596,6 +4266,11 @@
       const label = inst.primaryLabel ? inst.primaryLabel() : S.attempts > 0 ? "Erneut prüfen" : "Prüfen";
       // a puzzle has no limit of tries; the solution is there once the learner has tried or opened a hint
       if (S.mode === "puzzle") return { label, enabled: !!inst.canCheck() && !S.needsChange, style: "check", canGiveUp: S.attempts > 0 || (S.hints || 0) > 0, giveUpLabel: "Lösung zeigen" };
+      // a step with its own help (gang: "Zug zeigen") names the second button itself and keeps it at hand
+      if (inst.helpLabel) {
+        const help = inst.helpLabel();
+        return { label, enabled: !!inst.canCheck() && !S.needsChange, style: "check", canGiveUp: !!help, giveUpLabel: help || undefined };
+      }
       // After a wrong answer the learner has to change something before checking again.
       return { label, enabled: !!inst.canCheck() && !S.needsChange, style: "check", canGiveUp: S.attempts > 0 };
     }
@@ -4131,6 +4806,41 @@
     return box;
   }
 
+  // ------------------------------------------------------------------ parts of a lesson
+  // A step may name its part ("teil": film | begriff | satz | beweis | typen | blatt). Where the part changes, the feed
+  // gets a heading "Teil 3 von 6" on the page, outside the cards. lesson.teile adds a line per part:
+  // { "satz": "Konvergente Folgen sind beschränkt" } or { "satz": { "titel": "…", "md": "…" } }.
+
+  const TEILE = { film: "Film", begriff: "Begriff", satz: "Satz", beweis: "Beweis", typen: "Aufgabentypen", blatt: "Übungsblatt" };
+
+  /** The part each step belongs to: a step without "teil" (a note added later, the summary) stays in the part before it. */
+  function teilRuns() {
+    let cur = null;
+    return S.steps.map((s) => (cur = (s && s.teil) || cur));
+  }
+
+  function teilHead(i) {
+    if (S.mode !== "lesson") return null;
+    const parts = teilRuns();
+    const teil = parts[i];
+    if (!teil || (i > 0 && parts[i - 1] === teil)) return null;
+    // parts are counted as runs of steps, so a part that comes back counts again
+    let run = 0, runs = 0;
+    parts.forEach((p, j) => {
+      if (p && (j === 0 || parts[j - 1] !== p)) { runs += 1; if (j <= i) run = runs; }
+    });
+    const info = (S.lesson && S.lesson.teile && S.lesson.teile[teil]) || null;
+    const title = (info && typeof info === "object" && info.titel) || TEILE[teil] || teil;
+    const sub = typeof info === "string" ? info : info && info.md;
+    const head = el("div", { class: "lw-teil", "data-teil": teil }, [
+      el("div", { class: "lw-teil-kicker", text: "Teil " + run + " von " + runs }),
+      el("h2", { class: "lw-teil-title", text: title }),
+      sub ? el("div", { class: "lw-teil-sub lw-md", html: md(sub) }) : null,
+    ]);
+    head.style.scrollMarginTop = "calc(var(--inset-top) + 8px)";
+    return head;
+  }
+
   function showStep(i) {
     if (S.inst && S.inst.leave) S.inst.leave();
     S.cur = i;
@@ -4172,10 +4882,13 @@
     if (S.exam && S.exam.spec) examDecorate(i, inst);
     S.phase = inst.question ? "answering" : "done";
     if (S.mode === "exam" && inst.question) inst.el.classList.add("exam-open");
+    const head = teilHead(i);
+    if (head) S.root.append(head);
     S.root.append(inst.el);
     if (inst.shown) inst.shown();
     if (i > 0) {
-      requestAnimationFrame(() => inst.el.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" }));
+      const target = head || inst.el;
+      requestAnimationFrame(() => target.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" }));
     }
     announce();
   }
@@ -4298,6 +5011,8 @@
     if (!inst || S.phase !== "answering" || !inst.question) return;
     // in an exam the second button skips the task; it counts as not solved
     if (S.mode === "exam") { examNext(); return; }
+    // a step with its own help shows a part of the solution and stays open
+    if (inst.help) { inst.help(); announce(); return; }
     if (inst.reveal) inst.reveal();
     if (inst.lock) inst.lock();
     S.attempts = Math.max(1, S.attempts);
@@ -4573,6 +5288,25 @@
     return res.json();
   }
 
+  /** The step a review card names ({lessonUrl, stepId}), with the title of its lesson as "from". A question that
+   *  moved when its lesson was split ("moved": { stepId: newLessonId } in the lesson it left) is fetched from its new
+   *  lesson but keeps the lesson id of the card, so the answer is filed on that card until the app moves it. */
+  async function reviewStep(item, cache) {
+    const load = async (url) => {
+      if (!cache.has(url)) cache.set(url, await fetchJSON(url));
+      return cache.get(url);
+    };
+    const lesson = await load(item.lessonUrl);
+    const st = normalizeSteps(lesson).find((s) => s.id === item.stepId);
+    if (st) return Object.assign({}, st, { from: lesson.title });
+    const to = lesson && lesson.moved && lesson.moved[item.stepId];
+    if (!to || !/^[a-z0-9-]+$/.test(to)) return null;
+    let other = null;
+    try { other = await load(String(item.lessonUrl).replace(/[^/]+\.json(\?.*)?$/, to + ".json")); } catch (e) { return null; }
+    const moved = normalizeSteps(other).find((s) => s.id === item.stepId);
+    return moved ? Object.assign({}, moved, { lessonId: lesson.id, from: other.title }) : null;
+  }
+
   /**
    * options: { lesson | lessonUrl, mode: "lesson" | "review" | "practice" | "exam" | "mix" | "puzzle", items: [{lessonUrl, stepId}],
    *            puzzle: {url, id, kicker, points, hintsShown, revealedBefore, solvedBefore},
@@ -4606,6 +5340,8 @@
     S.logMistakes = !!o.logMistakes;
     // vaultLinks: the shell opens a vault note on {type: "vault", path}; widgets then offer a button for it
     LW.vaultLinks = !!o.vaultLinks;
+    // gangs: the guided proofs as the shell keeps them (shell 2 and later)
+    LW.adoptGangs(o.gangs);
     LW.setTheme(o.theme || {});
     LW.setInsets(o.insets || {});
     document.body.innerHTML = "";
@@ -4693,10 +5429,8 @@
         const review = [];
         for (const item of X.items || []) {
           try {
-            if (!cache.has(item.lessonUrl)) cache.set(item.lessonUrl, await fetchJSON(item.lessonUrl));
-            const lesson = cache.get(item.lessonUrl);
-            const st = normalizeSteps(lesson).find((s) => s.id === item.stepId);
-            if (st) review.push(Object.assign({}, st, { from: lesson.title }));
+            const st = await reviewStep(item, cache);
+            if (st) review.push(st);
           } catch (e) { /* a lesson that vanished from the content is skipped */ }
         }
         const fresh = (X.gens || []).filter((g) => g && LW.generators[g.gen]).map((g, i) => ({
@@ -4723,10 +5457,8 @@
         for (const item of o.items || []) {
           // a task from the mistake log comes complete; it is asked exactly as it was
           if (item.step) { steps.push(Object.assign({}, item.step, { id: item.stepId || item.step.id, lessonId: null, review: true, from: item.from || "Fehlerprotokoll", gen: null })); continue; }
-          if (!cache.has(item.lessonUrl)) cache.set(item.lessonUrl, await fetchJSON(item.lessonUrl));
-          const lesson = cache.get(item.lessonUrl);
-          const st = normalizeSteps(lesson).find((s) => s.id === item.stepId);
-          if (st) steps.push(Object.assign({}, st, { from: lesson.title }));
+          const st = await reviewStep(item, cache);
+          if (st) steps.push(st);
         }
         S.lesson = { id: "review", title: "Wiederholung" };
         S.steps = steps;
@@ -4789,12 +5521,12 @@
   };
 
   /** Collects question steps that are worth repeating later (used by the shell for spaced repetition). */
-  const QUESTION_TYPES = ["choice", "multi", "truefalse", "numeric", "cloze", "order", "match", "sort", "reveal", "gen", "spot", "proof", "estimate", "timeline", "quadrant", "rubric", "essay"];
+  const QUESTION_TYPES = ["choice", "multi", "truefalse", "numeric", "cloze", "order", "match", "sort", "reveal", "gen", "spot", "proof", "estimate", "timeline", "quadrant", "rubric", "essay", "gang"];
   LW.questionTypes = QUESTION_TYPES;
   LW.reviewable = function (lesson) {
     return normalizeSteps(lesson).filter((s) => s.review !== false && QUESTION_TYPES.includes(s.type) || (s.type === "widget" && s.goal && s.review === true)).map((s) => s.id);
   };
 
   // features: modes and messages beyond api 1 that this runtime understands
-  post({ type: "loaded", version: LW.version, api: LW.api, features: ["videoproof", "vaultLinks"] });
+  post({ type: "loaded", version: LW.version, api: LW.api, features: ["videoproof", "vaultLinks", "gang", "teile"] });
 })();

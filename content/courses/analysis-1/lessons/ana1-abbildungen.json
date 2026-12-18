@@ -1,14 +1,24 @@
 {
   "id": "ana1-abbildungen",
-  "title": "Injektiv, surjektiv, bijektiv",
+  "title": "Abbildungen und Umkehrabbildung",
   "subtitle": "Wann eine Abbildung umkehrbar ist",
-  "source": "Skript Jarohs, Abschnitt 1.4",
+  "source": "Skript Jarohs, Abschnitt 1.4 (Abbildung bis Umkehrabbildung, Satz 1.6, Definition und Bemerkung 1.7)",
   "vault": [
     {
       "path": "02 Wiki/Mathematik/11 Analysis I/Abbildungen.md",
       "title": "Abbildungen"
     }
   ],
+  "teile": {
+    "film": "Pfeile zwischen zwei Mengen",
+    "begriff": "Abbildung, Bild, injektiv, surjektiv",
+    "satz": "Bijektiv heißt umkehrbar",
+    "beweis": "Satz 1.6 in beiden Richtungen",
+    "typen": "Entscheiden, beweisen, zählen"
+  },
+  "moved": {
+    "v3": "ana1-bild-urbild"
+  },
   "steps": [
     {
       "id": "film",
@@ -71,13 +81,13 @@
           }
         },
         {
-          "caption": "Eine Bijektion kann man umdrehen: Dreht man alle Pfeile um, bekommt man wieder eine Abbildung, die **Umkehrabbildung** $f^{-1}: B \\to A$. Bei einer nicht injektiven Abbildung ginge das nicht, denn $a$ hätte dann zwei Pfeile.",
+          "caption": "Eine Bijektion kann man umkehren: Liest man jeden Pfeil rückwärts, etwa von $b$ nach $2$, ergibt sich wieder eine Abbildung, die **Umkehrabbildung** $f^{-1}: B \\to A$. Bei einer nicht injektiven Abbildung ginge das nicht: $a$ hätte rückwärts zwei Pfeile.",
           "do": {
             "map": [
-              1,
               0,
-              3,
-              2
+              1,
+              2,
+              3
             ]
           },
           "hold": 6500
@@ -86,26 +96,40 @@
           "caption": "Zwischen endlichen Mengen gibt es eine Bijektion nur bei **gleich vielen** Elementen. Genau so wird später »gleich groß« für unendliche Mengen definiert.",
           "do": {
             "map": [
-              1,
               0,
-              3,
-              2
+              1,
+              2,
+              3
             ]
           }
         }
-      ]
+      ],
+      "teil": "film"
     },
     {
       "id": "intuition",
       "type": "text",
       "md": "Gäste und Kinoplätze: **Injektiv** heißt, keine zwei Gäste teilen sich einen Platz. **Surjektiv** heißt, kein Platz bleibt frei. **Bijektiv** heißt beides. Die Eigenschaften hängen von Start- und Zielmenge ab, nicht von der Formel allein.",
-      "more": "Denk an Gäste ($A$) und Plätze ($B$) in einem Kino, und $f$ weist jedem Gast einen Platz zu.\n\n- **Injektiv:** Keine zwei Gäste sitzen auf demselben Platz. Verschiedene Elemente haben verschiedene Bilder.\n- **Surjektiv:** Kein Platz bleibt frei. Jedes Element von $B$ wird getroffen.\n- **Bijektiv:** beides. Gäste und Plätze sind perfekt gepaart, und man kann von jedem Platz eindeutig auf seinen Gast zurückschließen.\n\nWichtig: Diese Eigenschaften gehören nicht zur Formel allein, sondern zur Formel **mit** Start- und Zielmenge. $x \\mapsto x^2$ ist als Abbildung $\\R \\to \\R$ weder injektiv noch surjektiv, als Abbildung $[0, \\infty) \\to [0, \\infty)$ aber bijektiv mit der Umkehrung $y \\mapsto \\sqrt y$."
+      "more": "Denk an Gäste ($A$) und Plätze ($B$) in einem Kino, und $f$ weist jedem Gast einen Platz zu.\n\n- **Injektiv:** Keine zwei Gäste sitzen auf demselben Platz. Verschiedene Elemente haben verschiedene Bilder.\n- **Surjektiv:** Kein Platz bleibt frei. Jedes Element von $B$ wird getroffen.\n- **Bijektiv:** beides. Gäste und Plätze sind perfekt gepaart, und man kann von jedem Platz eindeutig auf seinen Gast zurückschließen.\n\nWichtig: Diese Eigenschaften gehören nicht zur Formel allein, sondern zur Formel **mit** Start- und Zielmenge. $x \\mapsto x^2$ ist als Abbildung $\\R \\to \\R$ weder injektiv noch surjektiv, als Abbildung $[0, \\infty) \\to [0, \\infty)$ aber bijektiv mit der Umkehrung $y \\mapsto \\sqrt y$.",
+      "teil": "begriff"
     },
     {
       "id": "definition",
       "type": "text",
-      "md": "$f: A \\to B$ ist **injektiv**, wenn aus $f(x) = f(y)$ stets $x = y$ folgt, **surjektiv**, wenn jedes $b \\in B$ getroffen wird, und **bijektiv**, wenn beides gilt. Dann gibt es die Umkehrabbildung $f^{-1}$. Bild $f(M)$ und Urbild $f^{-1}(N)$ sind Mengen.",
-      "more": "> [!definition] Injektiv, surjektiv, bijektiv\n> Sei $f: A \\to B$.\n> - $f$ ist **injektiv**, wenn aus $f(x) = f(y)$ stets $x = y$ folgt.\n> - $f$ ist **surjektiv**, wenn es zu jedem $b \\in B$ ein $a \\in A$ mit $f(a) = b$ gibt.\n> - $f$ ist **bijektiv**, wenn $f$ injektiv und surjektiv ist. Dann gibt es genau eine Abbildung $f^{-1}: B \\to A$ mit $f^{-1}(f(a)) = a$ und $f(f^{-1}(b)) = b$.\n\nFür $M \\subset A$ heißt $f(M) = \\set{f(x) : x \\in M}$ das **Bild**, für $N \\subset B$ heißt $f^{-1}(N) = \\set{x \\in A : f(x) \\in N}$ das **Urbild** von $N$. Das Urbild ist auch definiert, wenn $f$ nicht umkehrbar ist.\n\nDie **Verkettung** $g \\circ f$ bedeutet: erst $f$, dann $g$, also $(g \\circ f)(x) = g(f(x))$."
+      "teil": "begriff",
+      "md": "> [!definition] Abbildung (Skript 1.4 i bis iii)\n> Seien $L, M$ Mengen. Eine Relation $R \\subset L \\times M$ heißt **Abbildung**, wenn es zu jedem $x \\in L$ genau ein $y \\in M$ mit $(x, y) \\in R$ gibt; dieses $y$ heißt $f(x)$. Man schreibt $f\\colon L \\to M$, $x \\mapsto f(x)$. Dann ist $R = \\operatorname{graph}(f)$ der **Graph**, $L$ der **Definitionsbereich** und $M$ der **Wertebereich**.\n> - **Bild** von $A \\subset L$: $f(A) = \\set{f(x) : x \\in A}$. **Urbild** von $B \\subset M$: $f^{-1}(B) = \\set{x \\in L : f(x) \\in B}$.\n\n> [!beispiel] Beispiel\n> $f\\colon \\R \\to \\R$, $f(x) = x^2$: Es ist $f([0, 2]) = [0, 4]$ und $f^{-1}([0, 4]) = [-2, 2]$.\n\n> [!beispiel] Nichtbeispiel\n> $R = \\set{(x, y) \\in \\R \\times \\R : y^2 = x}$ ist keine Abbildung $\\R \\to \\R$: Zu $x = 1$ gehören zwei Partner, $y = 1$ und $y = -1$, zu $x = -1$ gar keiner."
+    },
+    {
+      "id": "definition2",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Identität und Verkettung (Skript 1.4 ii und iii)\n> - **Identität:** $\\mathrm{id}_M\\colon M \\to M$, $x \\mapsto x$.\n> - **Verkettung:** Für $f\\colon L \\to M$ und $g\\colon M \\to N$ ist $g \\circ f\\colon L \\to N$, $(g \\circ f)(x) = g(f(x))$, gelesen »$g$ nach $f$«: erst $f$, dann $g$.\n\n> [!beispiel] Beispiel\n> Mit $f(x) = x^2$ und $g(x) = x + 3$ auf $\\R$ ist $(g \\circ f)(x) = x^2 + 3$, aber $(f \\circ g)(x) = (x + 3)^2$. Die Reihenfolge zählt."
+    },
+    {
+      "id": "definition3",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Injektiv, surjektiv, bijektiv (Skript 1.4 iv)\n> $f\\colon L \\to M$ heißt\n> - **injektiv**, wenn für alle $x, x' \\in L$ aus $f(x) = f(x')$ folgt $x = x'$ (gleichwertig: aus $x \\ne x'$ folgt $f(x) \\ne f(x')$);\n> - **surjektiv**, wenn $f(L) = M$ ist, wenn also zu jedem $y \\in M$ ein $x \\in L$ mit $f(x) = y$ existiert;\n> - **bijektiv**, wenn $f$ injektiv und surjektiv ist.\n\n> [!beispiel] Beispiel\n> $x \\mapsto 2x$ ist als Abbildung $\\R \\to \\R$ bijektiv: Zu jedem $y$ ist $\\tfrac y2$ das einzige Urbild.\n\n> [!beispiel] Nichtbeispiel\n> Dieselbe Vorschrift als Abbildung $\\N \\to \\N$ ist nur injektiv: Ungerade Zahlen werden nicht getroffen. Und $x \\mapsto x^3 - x$ auf $\\R$ ist surjektiv, aber nicht injektiv: $-1$, $0$ und $1$ haben alle das Bild $0$."
     },
     {
       "id": "pfeile",
@@ -147,67 +171,30 @@
           ]
         }
       },
-      "explain": "Bei drei Elementen auf beiden Seiten genügt es, injektiv zu sein: Dann werden drei verschiedene Elemente getroffen, also alle. Es gibt $3! = 6$ Bijektionen."
+      "explain": "Bei drei Elementen auf beiden Seiten genügt es, injektiv zu sein: Dann werden drei verschiedene Elemente getroffen, also alle. Es gibt $3! = 6$ Bijektionen.",
+      "teil": "begriff"
     },
     {
-      "id": "ve1",
-      "type": "anim",
-      "md": "**Verkettung injektiver Abbildungen** ist injektiv: zwei Schritte rückwärts.",
-      "widget": "derivation",
-      "params": {
-        "start": 0,
-        "lines": [
-          {
-            "tex": "g(f(x)) = g(f(y))",
-            "why": "Zwei Stellen mit demselben Bild unter $g \\circ f$."
-          },
-          {
-            "tex": "\\Rightarrow f(x) = f(y)",
-            "why": "$g$ trennt verschiedene Werte."
-          },
-          {
-            "tex": "\\Rightarrow x = y",
-            "why": "$f$ trennt verschiedene Stellen."
-          },
-          {
-            "tex": "g \\circ f \\text{ ist injektiv}",
-            "why": "Genau das verlangt die Definition."
-          }
-        ]
-      },
-      "int": [
-        "k"
-      ],
-      "timeline": [
+      "id": "urbild",
+      "type": "cloze",
+      "md": "$f: \\R \\to \\R$, $f(x) = x^2$. Bestimme das Urbild $f^{-1}([4, 9])$. Das Urbild ist eine Menge und existiert auch, wenn $f$ keine Umkehrabbildung hat (Definition und Bemerkung 1.7 b). Hier besteht es aus zwei Intervallen $[-u, -v] \\cup [v, u]$.\n\n$v =$ {{0}} $\\qquad u =$ {{1}}",
+      "blanks": [
         {
-          "caption": "Annahme.",
-          "to": {
-            "k": 1
-          },
-          "dur": 900
+          "accept": [
+            2
+          ],
+          "numeric": true
         },
         {
-          "caption": "g injektiv.",
-          "to": {
-            "k": 2
-          },
-          "dur": 900
-        },
-        {
-          "caption": "f injektiv.",
-          "to": {
-            "k": 3
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Schluss.",
-          "to": {
-            "k": 4
-          },
-          "dur": 900
+          "accept": [
+            3
+          ],
+          "numeric": true
         }
-      ]
+      ],
+      "hint": "Für welche $x$ liegt $x^2$ zwischen $4$ und $9$?",
+      "explain": "$4 \\le x^2 \\le 9 \\iff 2 \\le |x| \\le 3$, also $f^{-1}([4, 9]) = [-3, -2] \\cup [2, 3]$. Das Urbild existiert, obwohl $f$ nicht umkehrbar ist.",
+      "teil": "begriff"
     },
     {
       "id": "notiz",
@@ -275,6 +262,293 @@
           }
         ],
         "explain": "$f(1) = f(-1)$, also nicht injektiv; negative Zahlen sind kein Bild, also nicht surjektiv. Als $[0, \\infty) \\to [0, \\infty)$ wäre sie bijektiv."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 1.6 (Umkehrabbildung)\n> $f\\colon L \\to M$ ist genau dann bijektiv, wenn es eine Abbildung $g\\colon M \\to L$ gibt mit\n> $$f \\circ g = \\mathrm{id}_M \\quad\\text{und}\\quad g \\circ f = \\mathrm{id}_L.$$\n> Dieses $g$ ist eindeutig (Definition und Bemerkung 1.7 a) und heißt **Umkehrabbildung** $f^{-1}$: Erfüllt auch $h$ beide Gleichungen, so ist $g = g \\circ (f \\circ h) = (g \\circ f) \\circ h = h$.\n\n> [!warning] Beide Gleichungen werden gebraucht\n> $f\\colon \\set{1} \\to \\set{1, 2}$, $f(1) = 1$, und $g\\colon \\set{1, 2} \\to \\set{1}$ erfüllen $g \\circ f = \\mathrm{id}_{\\set{1}}$, aber $(f \\circ g)(2) = 1 \\ne 2$; und $f$ ist nicht surjektiv. Allein $g \\circ f = \\mathrm{id}_L$ liefert die Injektivität von $f$, allein $f \\circ g = \\mathrm{id}_M$ die Surjektivität.\n\n> [!tip] Urbildmenge oder Umkehrabbildung\n> $f^{-1}(B)$ für eine Teilmenge $B \\subset M$ gibt es für jede Abbildung (Definition und Bemerkung 1.7 b). $f^{-1}(y)$ für einen Punkt $y$ gibt es nur, wenn $f$ bijektiv ist."
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-umkehrabb-rueck",
+      "teil": "beweis",
+      "knoten": "s-umkehrabbildung",
+      "titel": "Umkehrbar heißt bijektiv",
+      "md": "Zu $f\\colon L \\to M$ gebe es $g\\colon M \\to L$ mit $f \\circ g = \\mathrm{id}_M$ und $g \\circ f = \\mathrm{id}_L$. Zeige, dass $f$ bijektiv ist (Satz 1.6, Richtung »$\\Leftarrow$«).",
+      "haben": [
+        "$f\\colon L \\to M$ und $g\\colon M \\to L$",
+        "$f \\circ g = \\mathrm{id}_M$",
+        "$g \\circ f = \\mathrm{id}_L$"
+      ],
+      "wollen": {
+        "md": "$f$ ist bijektiv",
+        "entpackt": "$\\forall x, x' \\in L:\\ f(x) = f(x') \\Rightarrow x = x'$ und $\\forall y \\in M\\ \\exists x \\in L:\\ f(x) = y$"
+      },
+      "zuege": [
+        {
+          "frage": "Welche der beiden Gleichungen liefert die Injektivität von $f$?",
+          "wahl": [
+            {
+              "md": "$g \\circ f = \\mathrm{id}_L$",
+              "richtig": true
+            },
+            {
+              "md": "$f \\circ g = \\mathrm{id}_M$",
+              "warum": "Sie sagt, dass jedes $y = f(g(y))$ getroffen wird: Surjektivität. Allein liefert sie keine Injektivität: $f\\colon \\set{1, 2} \\to \\set{1}$ konstant, $g(1) = 1$ erfüllt $f \\circ g = \\mathrm{id}$, und $f$ ist nicht injektiv."
+            },
+            {
+              "md": "Erst beide zusammen",
+              "warum": "Jede Gleichung trägt allein ihre Hälfte: Für $f\\colon \\set{1} \\to \\set{1, 2}$ und $g\\colon \\set{1, 2} \\to \\set{1}$ gilt nur $g \\circ f = \\mathrm{id}$, und $f$ ist trotzdem injektiv."
+            }
+          ],
+          "zeile": "Zuerst die Injektivität, mit $g \\circ f = \\mathrm{id}_L$.",
+          "grund": "$g$ macht $f$ rückgängig. Was $f$ auf einen Punkt legen würde, könnte $g$ nicht mehr trennen.",
+          "stuetzt": [
+            "def-verkettung",
+            "def-injektiv"
+          ]
+        },
+        {
+          "frage": "Seien $x, x' \\in L$ mit $f(x) = f(x')$. Wie kommst du zu $x = x'$?",
+          "wahl": [
+            {
+              "md": "$g$ auf beide Seiten anwenden",
+              "richtig": true
+            },
+            {
+              "md": "$f^{-1}$ auf beide Seiten anwenden",
+              "warum": "$f^{-1}$ als Abbildung gibt es erst, wenn $f$ bijektiv ist, und das wird gerade bewiesen. Zur Verfügung steht nur $g$."
+            },
+            {
+              "md": "$f$ ist eine Abbildung, also $x = x'$",
+              "warum": "Abbildung heißt: ein Bild je Stelle, nicht eine Stelle je Bild. Bei $x^2$ ist $f(-1) = f(1)$."
+            }
+          ],
+          "zeile": "Seien $x, x' \\in L$ mit $f(x) = f(x')$. Dann ist $x = \\mathrm{id}_L(x) = g(f(x)) = g(f(x')) = \\mathrm{id}_L(x') = x'$. Also ist $f$ injektiv.",
+          "grund": "$g$ ist eine Abbildung, gleiche Argumente haben gleiche Werte; dann $g \\circ f = \\mathrm{id}_L$. Das Skript schreibt dasselbe als Kontraposition: Aus $x \\ne x'$ folgt $g(f(x)) \\ne g(f(x'))$, also $f(x) \\ne f(x')$.",
+          "stuetzt": [
+            "def-injektiv",
+            "def-verkettung"
+          ]
+        },
+        {
+          "frage": "Für die Surjektivität sei $y \\in M$. Welches $x$ nimmst du als Urbild?",
+          "wahl": [
+            {
+              "md": "$x := g(y)$",
+              "richtig": true
+            },
+            {
+              "md": "$x := f(y)$",
+              "warum": "$f$ ist auf $L$ erklärt, $y$ liegt aber in $M$; $f(y)$ ergibt im Allgemeinen keinen Sinn."
+            },
+            {
+              "md": "$x := y$",
+              "warum": "$y$ liegt in $M$, nicht unbedingt in $L$. Selbst bei $L = M$ trifft es nur die Identität: Für $f(x) = x + 1$ auf $\\R$ ist $f(y) = y + 1 \\ne y$."
+            }
+          ],
+          "zeile": "Sei $y \\in M$ und $x := g(y) \\in L$.",
+          "grund": "$g$ führt von $M$ nach $L$ zurück und liefert so einen Kandidaten.",
+          "stuetzt": [
+            "def-surjektiv"
+          ]
+        },
+        {
+          "frage": "Warum ist $x = g(y)$ wirklich ein Urbild von $y$?",
+          "wahl": [
+            {
+              "md": "$f(g(y)) = \\mathrm{id}_M(y) = y$",
+              "richtig": true
+            },
+            {
+              "md": "$g(f(y)) = \\mathrm{id}_L(y) = y$",
+              "warum": "Diese Gleichung gilt für Elemente von $L$, und $y$ liegt in $M$. Außerdem ist die Reihenfolge falsch: Gebraucht wird $f$ nach $g$."
+            },
+            {
+              "md": "$g$ ist injektiv, also hat $y$ ein Urbild",
+              "warum": "Injektivität von $g$ handelt von verschiedenen Stellen von $g$. Dass $y$ von $f$ getroffen wird, folgt daraus nicht."
+            }
+          ],
+          "zeile": "Es ist $f(x) = f(g(y)) = (f \\circ g)(y) = \\mathrm{id}_M(y) = y$, also $y \\in f(L)$. Da $f(L) \\subset M$ ohnehin gilt, ist $f(L) = M$: $f$ ist surjektiv.",
+          "grund": "Die Gleichung $f \\circ g = \\mathrm{id}_M$; surjektiv heißt $f(L) = M$.",
+          "stuetzt": [
+            "def-verkettung",
+            "def-surjektiv",
+            "def-bild-urbild"
+          ]
+        },
+        {
+          "frage": "Was schließt du aus den Zeilen 2 und 4?",
+          "wahl": [
+            {
+              "md": "$f$ ist injektiv und surjektiv, also bijektiv",
+              "richtig": true
+            },
+            {
+              "md": "Nur die Injektivität steht fest, die Surjektivität fehlt noch",
+              "warum": "Zeile 4 zeigt $f(L) = M$: Zu jedem $y \\in M$ ist $g(y)$ ein Urbild. Genau das ist die Surjektivität."
+            },
+            {
+              "md": "Bijektiv erst, wenn zusätzlich $f \\circ g = g \\circ f$ gilt",
+              "warum": "$f \\circ g$ lebt auf $M$, $g \\circ f$ auf $L$; im Allgemeinen sind die beiden gar nicht vergleichbar. Bijektiv heißt nur: injektiv und surjektiv."
+            }
+          ],
+          "zeile": "$f$ ist injektiv und surjektiv, also bijektiv.",
+          "grund": "Definition von bijektiv. Nach Definition und Bemerkung 1.7 a ist $g$ dann die Umkehrabbildung $f^{-1}$.",
+          "stuetzt": [
+            "def-bijektiv",
+            "def-verkettung"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Injektivität kommt aus $g \\circ f = \\mathrm{id}_L$: $g$ ist auf $f(x) = f(x')$ angewandt.",
+          "Für die Surjektivität ist zu $y \\in M$ das Urbild $g(y)$ angegeben.",
+          "$f(g(y)) = y$ ist mit $f \\circ g = \\mathrm{id}_M$ begründet.",
+          "Nirgends wird $f^{-1}$ benutzt, bevor die Bijektivität feststeht."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-umkehrabb-hin",
+      "teil": "beweis",
+      "knoten": "s-umkehrabbildung",
+      "titel": "Bijektiv heißt umkehrbar",
+      "md": "Sei $f\\colon L \\to M$ bijektiv. Konstruiere $g\\colon M \\to L$ mit $f \\circ g = \\mathrm{id}_M$ und $g \\circ f = \\mathrm{id}_L$ (Satz 1.6, Richtung »$\\Rightarrow$«).",
+      "haben": [
+        "$f\\colon L \\to M$ ist injektiv",
+        "$f\\colon L \\to M$ ist surjektiv"
+      ],
+      "wollen": {
+        "md": "Es gibt $g\\colon M \\to L$ mit $f \\circ g = \\mathrm{id}_M$ und $g \\circ f = \\mathrm{id}_L$",
+        "entpackt": "$\\exists g\\colon M \\to L:\\ \\bigl(\\forall y \\in M:\\ f(g(y)) = y\\bigr)$ und $\\bigl(\\forall x \\in L:\\ g(f(x)) = x\\bigr)$"
+      },
+      "zuege": [
+        {
+          "frage": "Was sichert, dass ein $y \\in M$ überhaupt ein Urbild hat?",
+          "wahl": [
+            {
+              "md": "Die Surjektivität von $f$",
+              "richtig": true
+            },
+            {
+              "md": "Die Injektivität von $f$",
+              "warum": "Injektiv heißt: höchstens ein Urbild. Bei $x \\mapsto 2x$ auf $\\N$ hat $3$ keines."
+            },
+            {
+              "md": "Dass $f$ eine Abbildung ist",
+              "warum": "Das sichert ein Bild für jedes $x$, nicht ein Urbild für jedes $y$: Bei $x^2$ auf $\\R$ hat $-1$ keines."
+            }
+          ],
+          "zeile": "Sei $y \\in M$. Da $f$ surjektiv ist, gibt es ein $x \\in L$ mit $f(x) = y$.",
+          "grund": "Surjektiv heißt $f(L) = M$.",
+          "stuetzt": [
+            "def-surjektiv"
+          ]
+        },
+        {
+          "frage": "Kann $y$ mehrere Urbilder haben?",
+          "wahl": [
+            {
+              "md": "Nein: aus $f(x) = f(x') = y$ folgt $x = x'$",
+              "richtig": true
+            },
+            {
+              "md": "Ja; man nimmt dann das kleinste",
+              "warum": "$L$ ist irgendeine Menge, ein »kleinstes« Element gibt es im Allgemeinen nicht. Außerdem schließt die Injektivität mehrere Urbilder aus."
+            },
+            {
+              "md": "Das ist egal, man nimmt irgendeines",
+              "warum": "Für $g \\circ f = \\mathrm{id}_L$ ist es nicht egal: Hätte $y$ zwei Urbilder $x \\ne x'$, so wäre $g(y)$ höchstens eines davon, und $g(f(x')) = x'$ oder $g(f(x)) = x$ bräche."
+            }
+          ],
+          "zeile": "Ist auch $f(x') = y$, so ist $f(x) = f(x')$, und die Injektivität gibt $x = x'$. Das Urbild $f^{-1}(\\set{y})$ besteht also aus genau einem Element; wir nennen es $x_y$.",
+          "grund": "Injektiv heißt: gleiche Bilder nur bei gleichen Stellen.",
+          "stuetzt": [
+            "def-injektiv",
+            "def-bild-urbild"
+          ]
+        },
+        {
+          "frage": "Wie definierst du $g\\colon M \\to L$?",
+          "wahl": [
+            {
+              "md": "$g(y) := x_y$, das eine Urbild von $y$",
+              "richtig": true
+            },
+            {
+              "md": "$g(y) := \\tfrac{1}{f(y)}$, der Kehrwert",
+              "warum": "$f^{-1}$ ist kein Kehrwert, und $f(y)$ ist für $y \\in M$ gar nicht erklärt. Für $f(x) = 2x$ auf $\\R$ ist $g(y) = \\tfrac y2$, nicht $\\tfrac{1}{2y}$."
+            },
+            {
+              "md": "$g(y) :=$ irgendein Element von $L$",
+              "warum": "Dann bricht $f(g(y)) = y$: Für $f = \\mathrm{id}$ auf $\\set{1, 2}$ und $g(1) = g(2) = 1$ ist $f(g(2)) = 1 \\ne 2$."
+            }
+          ],
+          "zeile": "Definiere $g\\colon M \\to L$ durch $g(y) := x_y$. Das ist eine Abbildung, denn jedem $y \\in M$ ist genau ein $x_y \\in L$ zugeordnet.",
+          "grund": "Existenz aus Zeile 1, Eindeutigkeit aus Zeile 2.",
+          "stuetzt": [
+            "def-abbildung"
+          ]
+        },
+        {
+          "frage": "Warum gilt $f \\circ g = \\mathrm{id}_M$?",
+          "wahl": [
+            {
+              "md": "$f(g(y)) = f(x_y) = y$ für jedes $y \\in M$",
+              "richtig": true
+            },
+            {
+              "md": "Aus $g \\circ f = \\mathrm{id}_L$, die Reihenfolge ist egal",
+              "warum": "Verkettung ist nicht vertauschbar: Für $f\\colon \\set{1} \\to \\set{1, 2}$ und $g\\colon \\set{1, 2} \\to \\set{1}$ ist $g \\circ f = \\mathrm{id}$, aber $f \\circ g \\ne \\mathrm{id}$. Und $g \\circ f = \\mathrm{id}_L$ ist noch gar nicht gezeigt."
+            },
+            {
+              "md": "$g(f(y)) = y$ für jedes $y \\in M$",
+              "warum": "$f(y)$ ist für $y \\in M$ nicht erklärt, und $f \\circ g$ heißt »erst $g$, dann $f$«."
+            }
+          ],
+          "zeile": "Für $y \\in M$ ist $(f \\circ g)(y) = f(x_y) = y = \\mathrm{id}_M(y)$, also $f \\circ g = \\mathrm{id}_M$.",
+          "grund": "$x_y$ ist ein Urbild von $y$.",
+          "stuetzt": [
+            "def-verkettung"
+          ]
+        },
+        {
+          "frage": "Warum gilt auch $g \\circ f = \\mathrm{id}_L$?",
+          "wahl": [
+            {
+              "md": "$x$ ist das einzige Urbild von $f(x)$, also $x_{f(x)} = x$",
+              "richtig": true
+            },
+            {
+              "md": "Es folgt aus $f \\circ g = \\mathrm{id}_M$ ohne weiteres Argument",
+              "warum": "Ohne Injektivität bricht es: $f\\colon \\set{1, 2} \\to \\set{1}$ konstant und $g(1) = 1$ erfüllen $f \\circ g = \\mathrm{id}$, aber $g(f(2)) = 1 \\ne 2$."
+            },
+            {
+              "md": "Es folgt aus der Surjektivität von $f$",
+              "warum": "Die Surjektivität sichert nur, dass es ein Urbild gibt (Zeile 1). Dass $g(f(x))$ genau $x$ zurückgibt, braucht die Eindeutigkeit, also die Injektivität; das Beispiel $f\\colon \\set{1, 2} \\to \\set{1}$ ist surjektiv."
+            }
+          ],
+          "zeile": "Für $x \\in L$ ist $x$ ein Urbild von $f(x)$, und nach Zeile 2 das einzige. Also ist $x_{f(x)} = x$, das heißt $(g \\circ f)(x) = x$ und $g \\circ f = \\mathrm{id}_L$.",
+          "grund": "Eindeutigkeit des Urbilds aus der Injektivität.",
+          "stuetzt": [
+            "def-injektiv",
+            "def-verkettung"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Existenz eines Urbilds kommt aus der Surjektivität.",
+          "Die Eindeutigkeit kommt aus der Injektivität, und das Urbild ist benannt ($x_y$).",
+          "$g$ ist als Abbildung definiert: $g(y) := x_y$.",
+          "Beide Gleichungen sind geprüft; für $g \\circ f = \\mathrm{id}_L$ ist die Eindeutigkeit benutzt."
+        ]
       }
     },
     {
@@ -294,12 +568,14 @@
           "why": "Negative Zahlen werden nicht getroffen."
         },
         {
-          "md": "bijektiv"
+          "md": "bijektiv",
+          "why": "Bijektiv hieße injektiv und surjektiv; hier fehlt beides."
         }
       ],
       "explain": "Auf $[0, \\infty) \\to [0, \\infty)$ wäre dieselbe Formel bijektiv.",
-      "label": "Eigenschaften",
-      "id": "vq1"
+      "label": "Injektiv, surjektiv, bijektiv entscheiden",
+      "id": "vq1",
+      "teil": "typen"
     },
     {
       "id": "quadrat",
@@ -323,12 +599,211 @@
           "why": "Weder noch."
         }
       ],
-      "explain": "Auf $[0, \\infty)$ ist $x^2$ streng monoton, also injektiv. Negative Zahlen in der Zielmenge $\\R$ werden aber nie getroffen."
+      "explain": "Auf $[0, \\infty)$ ist $x^2$ streng monoton, also injektiv. Negative Zahlen in der Zielmenge $\\R$ werden aber nie getroffen.",
+      "teil": "typen"
+    },
+    {
+      "type": "gang",
+      "id": "ana1-t-bijektiv",
+      "teil": "typen",
+      "label": "Injektivität und Surjektivität beweisen",
+      "titel": "Eine gebrochen lineare Bijektion",
+      "md": "Zeige, dass $f\\colon \\R \\setminus \\set{1} \\to \\R \\setminus \\set{1}$, $f(x) = \\dfrac{x + 1}{x - 1}$ bijektiv ist, und bestimme $f^{-1}$.",
+      "haben": [
+        "$f(x) = \\dfrac{x + 1}{x - 1}$ für $x \\in \\R \\setminus \\set{1}$"
+      ],
+      "wollen": {
+        "md": "$f\\colon \\R \\setminus \\set{1} \\to \\R \\setminus \\set{1}$ ist bijektiv, und $f^{-1}$ ist angegeben",
+        "entpackt": "$\\forall x, x' \\ne 1:\\ f(x) = f(x') \\Rightarrow x = x'$ und $\\forall y \\ne 1\\ \\exists x \\ne 1:\\ f(x) = y$"
+      },
+      "zuege": [
+        {
+          "frage": "Was prüfst du, bevor du Injektivität und Surjektivität angehst?",
+          "wahl": [
+            {
+              "md": "Dass $f$ nie den Wert $1$ annimmt",
+              "richtig": true
+            },
+            {
+              "md": "Nichts; die Zielmenge darf man frei angeben",
+              "warum": "Eine Abbildung nach $\\R \\setminus \\set{1}$ darf den Wert $1$ nicht annehmen. Für $h(x) = \\tfrac{2x}{x - 1}$ ist $h(-1) = 1$, also ist $h$ keine Abbildung nach $\\R \\setminus \\set{1}$."
+            },
+            {
+              "md": "Dass $x \\ne 1$ für alle $x$ im Definitionsbereich gilt",
+              "warum": "Das sichert nur, dass die Formel erklärt ist, und sagt nichts über die Werte. $h(x) = \\tfrac{2x}{x - 1}$ ist für $x \\ne 1$ erklärt, trifft aber bei $x = -1$ den Wert $1$."
+            }
+          ],
+          "zeile": "Für $x \\ne 1$ hieße $f(x) = 1$, dass $x + 1 = x - 1$, also $1 = -1$. Das ist unmöglich, also bildet $f$ nach $\\R \\setminus \\set{1}$ ab.",
+          "grund": "Multiplikation mit $x - 1 \\ne 0$.",
+          "stuetzt": [
+            "def-abbildung"
+          ]
+        },
+        {
+          "frage": "Seien $x, x' \\ne 1$ mit $f(x) = f(x')$. Wie gehst du weiter?",
+          "wahl": [
+            {
+              "md": "Mit $(x - 1)(x' - 1) \\ne 0$ multiplizieren und ausmultiplizieren",
+              "richtig": true
+            },
+            {
+              "md": "Zähler gleichsetzen: $x + 1 = x' + 1$",
+              "warum": "Gleiche Brüche haben nicht unbedingt gleiche Zähler: $\\tfrac24 = \\tfrac12$. Man muss erst auf einen gemeinsamen Nenner bringen."
+            },
+            {
+              "md": "Gleiche Bilder nur bei gleichen Stellen, das ist klar",
+              "warum": "Genau das ist die Behauptung. Bei $x^2$ ist sie falsch; man muss sie für diese Formel ausrechnen."
+            }
+          ],
+          "zeile": "Aus $\\frac{x + 1}{x - 1} = \\frac{x' + 1}{x' - 1}$ folgt $(x + 1)(x' - 1) = (x' + 1)(x - 1)$, also $xx' - x + x' - 1 = xx' - x' + x - 1$. Das gibt $2x' = 2x$, also $x = x'$: $f$ ist injektiv.",
+          "grund": "Die Multiplikation ist erlaubt, weil $x - 1 \\ne 0$ und $x' - 1 \\ne 0$.",
+          "stuetzt": [
+            "def-injektiv"
+          ]
+        },
+        {
+          "frage": "Zu $y \\ne 1$ suchst du $x$ mit $f(x) = y$. Welcher Kandidat stimmt?",
+          "wahl": [
+            {
+              "md": "$x = \\dfrac{y + 1}{y - 1}$",
+              "richtig": true
+            },
+            {
+              "md": "$x = \\dfrac{y - 1}{y + 1}$",
+              "warum": "Zähler und Nenner sind vertauscht. Für $y = 3$ ergibt sich $x = \\tfrac12$, aber $f(\\tfrac12) = \\tfrac{1{,}5}{-0{,}5} = -3 \\ne 3$."
+            },
+            {
+              "md": "$x = \\dfrac{y + 1}{1 - y}$",
+              "warum": "Vorzeichenfehler beim Umstellen. Für $y = 0$ ergibt sich $x = 1$, und das liegt nicht im Definitionsbereich; richtig ist $x = -1$ mit $f(-1) = 0$."
+            }
+          ],
+          "zeile": "Für $y \\ne 1$ ergibt $\\frac{x + 1}{x - 1} = y$ umgestellt $x + 1 = yx - y$, also $x(y - 1) = y + 1$ und $x = \\frac{y + 1}{y - 1}$.",
+          "grund": "Division durch $y - 1 \\ne 0$; die Rechnung zeigt, welcher Kandidat allein in Frage kommt.",
+          "stuetzt": [
+            "def-surjektiv"
+          ]
+        },
+        {
+          "frage": "Was fehlt noch, damit dieser Kandidat ein Urbild ist?",
+          "wahl": [
+            {
+              "md": "$x \\ne 1$ prüfen und die Probe $f(x) = y$ rechnen",
+              "richtig": true
+            },
+            {
+              "md": "Nichts; die Umformung beweist $f(x) = y$ schon",
+              "warum": "Die Umformung hat $f(x) = y$ für ein $x \\ne 1$ vorausgesetzt und nur gezeigt, wie $x$ dann aussehen muss. Dass der Kandidat im Definitionsbereich liegt und $y$ trifft, ist eigens zu zeigen."
+            },
+            {
+              "md": "Nur noch die Injektivität an dieser Stelle",
+              "warum": "Die Injektivität ist in Zeile 2 erledigt und sagt nichts über die Existenz eines Urbilds."
+            }
+          ],
+          "zeile": "Es ist $x = \\frac{y + 1}{y - 1} \\ne 1$, sonst wäre $y + 1 = y - 1$. Probe: $x + 1 = \\frac{2y}{y - 1}$ und $x - 1 = \\frac{2}{y - 1}$, also $f(x) = \\frac{2y}{2} = y$. $f$ ist surjektiv.",
+          "grund": "Der Kandidat liegt im Definitionsbereich und trifft $y$.",
+          "stuetzt": [
+            "def-surjektiv",
+            "def-abbildung"
+          ]
+        },
+        {
+          "frage": "$f$ ist bijektiv, und Zeile 3 sieht aus wie $f$ selbst. Wie sicherst du $f^{-1} = f$ ab?",
+          "wahl": [
+            {
+              "md": "$f \\circ f = \\mathrm{id}$ nachrechnen, dann Satz 1.6",
+              "richtig": true
+            },
+            {
+              "md": "$f$ ist ungerade, also ihre eigene Umkehrung",
+              "warum": "$f$ ist nicht ungerade: $f(2) = 3$, aber $f(-2) = \\tfrac13$. Und ungerade heißt nicht selbstinvers: $x^3$ ist ungerade, doch $(x^3)^3 = x^9$."
+            },
+            {
+              "md": "$f(x) \\cdot f(x) = 1$ nachrechnen",
+              "warum": "Das Produkt ist nicht die Verkettung, und $f^{-1}$ ist kein Kehrwert. Es stimmt auch nicht: $f(2)^2 = 9$."
+            }
+          ],
+          "zeile": "$f$ ist injektiv und surjektiv, also bijektiv. Es ist $f(f(x)) = \\frac{(x + 1) + (x - 1)}{(x + 1) - (x - 1)} = \\frac{2x}{2} = x$ für alle $x \\ne 1$, also $f \\circ f = \\mathrm{id}$. Nach Satz 1.6 und der Eindeutigkeit der Umkehrung ist $f^{-1} = f$.",
+          "grund": "Zähler und Nenner von $f(f(x))$ mit $x - 1$ erweitert; $g = f$ erfüllt beide Gleichungen aus Satz 1.6.",
+          "stuetzt": [
+            "def-bijektiv",
+            "s-umkehrabbildung"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Geprüft, dass $f$ den Wert $1$ nie annimmt.",
+          "Injektivität: Multiplikation mit $(x - 1)(x' - 1) \\ne 0$ begründet und bis $x = x'$ gerechnet.",
+          "Surjektivität: Kandidat $x = \\frac{y + 1}{y - 1}$ mit $y \\ne 1$ hergeleitet.",
+          "Kandidat liegt in $\\R \\setminus \\set{1}$, und die Probe $f(x) = y$ ist gerechnet."
+        ]
+      }
+    },
+    {
+      "id": "ve1",
+      "type": "anim",
+      "md": "**Verkettung injektiver Abbildungen** ist injektiv: zwei Schritte rückwärts.",
+      "widget": "derivation",
+      "params": {
+        "start": 0,
+        "lines": [
+          {
+            "tex": "g(f(x)) = g(f(y))",
+            "why": "Zwei Stellen mit demselben Bild unter $g \\circ f$."
+          },
+          {
+            "tex": "\\Rightarrow f(x) = f(y)",
+            "why": "$g$ trennt verschiedene Werte."
+          },
+          {
+            "tex": "\\Rightarrow x = y",
+            "why": "$f$ trennt verschiedene Stellen."
+          },
+          {
+            "tex": "g \\circ f \\text{ ist injektiv}",
+            "why": "Genau das verlangt die Definition."
+          }
+        ]
+      },
+      "int": [
+        "k"
+      ],
+      "timeline": [
+        {
+          "caption": "Annahme.",
+          "to": {
+            "k": 1
+          },
+          "dur": 900
+        },
+        {
+          "caption": "g injektiv.",
+          "to": {
+            "k": 2
+          },
+          "dur": 900
+        },
+        {
+          "caption": "f injektiv.",
+          "to": {
+            "k": 3
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Schluss.",
+          "to": {
+            "k": 4
+          },
+          "dur": 900
+        }
+      ],
+      "teil": "typen"
     },
     {
       "id": "verkettung",
       "type": "choice",
-      "label": "Beweis",
+      "label": "Aufbau des Beweises",
       "md": "Zeige: Sind $f: A \\to B$ und $g: B \\to C$ injektiv, dann ist auch $g \\circ f$ injektiv. Womit beginnt der Beweis, und in welcher Reihenfolge wird die Injektivität benutzt?",
       "options": [
         {
@@ -336,19 +811,40 @@
           "correct": true
         },
         {
-          "md": "Man nimmt $x = y$ an und folgert $g(f(x)) = g(f(y))$."
+          "md": "Man nimmt $x = y$ an und folgert $g(f(x)) = g(f(y))$.",
+          "why": "Das gilt für jede Abbildung und ist nicht die Injektivität. Die Richtung ist umgekehrt: Aus gleichen Bildern soll Gleichheit der Stellen folgen."
         },
         {
-          "md": "Man nimmt $g(f(x)) = g(f(y))$ an und benutzt zuerst die Injektivität von $f$."
+          "md": "Man nimmt $g(f(x)) = g(f(y))$ an und benutzt zuerst die Injektivität von $f$.",
+          "why": "Die Gleichung handelt von Werten von $g$; mit $f$ lässt sich dort noch nichts anfangen. Erst die Injektivität von $g$ gibt $f(x) = f(y)$."
         },
         {
-          "md": "Man zeigt, dass $g \\circ f$ surjektiv ist."
+          "md": "Man zeigt, dass $g \\circ f$ surjektiv ist.",
+          "why": "Surjektivität ist eine andere Eigenschaft und folgt aus der Voraussetzung auch nicht."
         },
         {
-          "md": "Man wählt ein $z \\in C$ und sucht ein Urbild."
+          "md": "Man wählt ein $z \\in C$ und sucht ein Urbild.",
+          "why": "So beginnt ein Nachweis der Surjektivität, nicht der Injektivität."
         }
       ],
-      "explain": "Seien $x, y \\in A$ mit $(g \\circ f)(x) = (g \\circ f)(y)$, also $g(f(x)) = g(f(y))$.\n\nWeil $g$ injektiv ist, folgt $f(x) = f(y)$. Weil $f$ injektiv ist, folgt $x = y$.\n\nInjektivität beweist man immer so: Gleichheit der Bilder annehmen und Gleichheit der Urbilder folgern."
+      "explain": "Seien $x, y \\in A$ mit $(g \\circ f)(x) = (g \\circ f)(y)$, also $g(f(x)) = g(f(y))$.\n\nWeil $g$ injektiv ist, folgt $f(x) = f(y)$. Weil $f$ injektiv ist, folgt $x = y$.\n\nInjektivität beweist man immer so: Gleichheit der Bilder annehmen und Gleichheit der Urbilder folgern.",
+      "teil": "typen"
+    },
+    {
+      "type": "truefalse",
+      "md": "Ist $g \\circ f$ injektiv, so ist $f$ injektiv.",
+      "answer": true,
+      "explain": "Aus $f(x) = f(y)$ folgt $g(f(x)) = g(f(y))$, also $x = y$.",
+      "id": "v1",
+      "teil": "typen"
+    },
+    {
+      "type": "truefalse",
+      "md": "Ist $g \\circ f$ surjektiv, so ist $f$ surjektiv.",
+      "answer": false,
+      "explain": "$f: \\{1\\} \\to \\{1, 2\\}$, $g: \\{1, 2\\} \\to \\{1\\}$: $g \\circ f$ ist surjektiv, $f$ nicht. Surjektiv muss $g$ sein.",
+      "id": "v2",
+      "teil": "typen"
     },
     {
       "id": "schubfach",
@@ -356,116 +852,86 @@
       "md": "Es gibt eine injektive Abbildung von einer $5$-elementigen in eine $4$-elementige Menge.",
       "answer": false,
       "whyNot": "Fünf Gäste, vier Plätze: Mindestens zwei müssen sich einen Platz teilen.",
-      "explain": "Das ist das **Schubfachprinzip**. Umgekehrt gibt es keine surjektive Abbildung von einer kleineren auf eine größere endliche Menge."
-    },
-    {
-      "id": "urbild",
-      "type": "cloze",
-      "md": "$f: \\R \\to \\R$, $f(x) = x^2$. Bestimme das Urbild $f^{-1}([4, 9])$. Es besteht aus zwei Intervallen $[-u, -v] \\cup [v, u]$.\n\n$v =$ {{0}} $\\qquad u =$ {{1}}",
-      "blanks": [
-        {
-          "accept": [
-            2
-          ],
-          "numeric": true
-        },
-        {
-          "accept": [
-            3
-          ],
-          "numeric": true
-        }
-      ],
-      "hint": "Für welche $x$ liegt $x^2$ zwischen $4$ und $9$?",
-      "explain": "$4 \\le x^2 \\le 9 \\iff 2 \\le |x| \\le 3$, also $f^{-1}([4, 9]) = [-3, -2] \\cup [2, 3]$. Das Urbild existiert, obwohl $f$ nicht umkehrbar ist."
-    },
-    {
-      "type": "truefalse",
-      "md": "Ist $g \\circ f$ injektiv, so ist $f$ injektiv.",
-      "answer": true,
-      "explain": "Aus $f(x) = f(y)$ folgt $g(f(x)) = g(f(y))$, also $x = y$.",
-      "label": "Verständnis",
-      "id": "v1"
-    },
-    {
-      "type": "truefalse",
-      "md": "Ist $g \\circ f$ surjektiv, so ist $f$ surjektiv.",
-      "answer": false,
-      "explain": "$f: \\{1\\} \\to \\{1, 2\\}$, $g: \\{1, 2\\} \\to \\{1\\}$: $g \\circ f$ ist surjektiv, $f$ nicht. Surjektiv muss $g$ sein.",
-      "label": "Verständnis",
-      "id": "v2"
-    },
-    {
-      "type": "truefalse",
-      "md": "Für jede Abbildung gilt $f(A \\cap B) = f(A) \\cap f(B)$.",
-      "answer": false,
-      "explain": "Nur $\\subseteq$. $f(x) = x^2$ mit $A = \\{-1\\}$, $B = \\{1\\}$: links $\\emptyset$, rechts $\\{1\\}$. Gleichheit für alle $A, B$ genau bei injektivem $f$.",
-      "label": "Klausur",
-      "id": "v3"
+      "explain": "Das ist das **Schubfachprinzip**. Umgekehrt gibt es keine surjektive Abbildung von einer kleineren auf eine größere endliche Menge.",
+      "label": "Abbildungen zählen",
+      "teil": "typen"
     },
     {
       "type": "numeric",
-      "label": "Klausur",
       "md": "Wie viele surjektive Abbildungen $\\{1, 2, 3, 4\\} \\to \\{1, 2\\}$ gibt es?",
       "answer": 14,
       "tolerance": 0,
       "placeholder": "Anzahl",
       "explain": "Alle $2^4 = 16$ Abbildungen außer den zwei konstanten.",
-      "id": "v4"
+      "id": "v4",
+      "teil": "typen"
     },
     {
       "type": "truefalse",
       "md": "Es gibt für keine Menge $M$ eine surjektive Abbildung $M \\to \\mathcal{P}(M)$.",
       "answer": true,
       "explain": "Cantor: Zu $f$ liegt $D = \\{x \\in M : x \\notin f(x)\\}$ nicht im Bild. Deshalb gibt es unendlich viele Stufen der Unendlichkeit.",
-      "label": "Extrem",
-      "id": "v5"
+      "label": "Über das Skript hinaus",
+      "id": "v5",
+      "teil": "typen"
     },
     {
       "id": "neu1",
       "type": "gen",
       "gen": "ana-abb",
       "level": 1,
-      "label": "Neue Abbildung"
+      "label": "Neue Abbildung",
+      "teil": "typen"
     },
     {
       "id": "neu2",
       "type": "gen",
       "gen": "ana-abb",
       "level": 2,
-      "label": "Neue Abbildung"
+      "label": "Neue Abbildung",
+      "teil": "typen"
     },
     {
       "id": "neu3",
       "type": "gen",
       "gen": "ana-abb",
       "level": 3,
-      "label": "Verkettung"
+      "label": "Verkettung",
+      "teil": "typen"
     },
     {
       "id": "neu4",
       "type": "gen",
       "gen": "ana-abb",
-      "level": 4
+      "level": 4,
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-abb",
       "level": 4,
-      "id": "x41"
+      "id": "x41",
+      "teil": "typen"
+    },
+    {
+      "id": "beweis1",
+      "type": "gen",
+      "teil": "typen",
+      "gen": "beweis-mengen",
+      "level": 3,
+      "label": "Mengen- und Abbildungsbeweise"
     },
     {
       "id": "summary",
       "type": "summary",
+      "teil": "typen",
       "md": "Das Wichtigste:",
       "points": [
-        "Injektiv: verschiedene Elemente, verschiedene Bilder. Surjektiv: alles wird getroffen.",
-        "Bijektiv heißt umkehrbar. Die Umkehrabbildung entsteht durch Umdrehen aller Pfeile.",
-        "Die Eigenschaften hängen von Start- und Zielmenge ab, nicht nur von der Formel.",
-        "Urbilder $f^{-1}(N)$ gibt es immer, auch ohne Umkehrabbildung.",
-        "$g \\circ f$ injektiv $\\Rightarrow f$ injektiv; $g \\circ f$ surjektiv $\\Rightarrow g$ surjektiv.",
-        "Bilder vertragen sich nicht mit Durchschnitten, Urbilder schon.",
-        "Verkettungen injektiver Abbildungen sind injektiv."
+        "Eine Abbildung ist eine Relation, die jedem $x \\in L$ genau ein $f(x) \\in M$ zuordnet.",
+        "Injektiv: gleiche Bilder nur bei gleichen Stellen. Surjektiv: $f(L) = M$. Beides hängt von Definitions- und Wertebereich ab, nicht von der Formel allein.",
+        "Satz 1.6: $f$ ist genau dann bijektiv, wenn es $g$ mit $f \\circ g = \\mathrm{id}_M$ und $g \\circ f = \\mathrm{id}_L$ gibt; dieses $g$ ist eindeutig und heißt $f^{-1}$.",
+        "Die Urbildmenge $f^{-1}(B)$ gibt es für jede Abbildung, den Punkt $f^{-1}(y)$ nur bei Bijektionen.",
+        "Verkettung: Mit $f$ und $g$ ist $g \\circ f$ injektiv. Umgekehrt folgt aus $g \\circ f$ injektiv nur, dass $f$ injektiv ist, und aus $g \\circ f$ surjektiv nur, dass $g$ surjektiv ist."
       ]
     }
   ]

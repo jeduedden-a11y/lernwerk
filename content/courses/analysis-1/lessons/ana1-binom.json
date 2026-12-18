@@ -1,8 +1,8 @@
 {
   "id": "ana1-binom",
-  "title": "Bernoulli-Ungleichung und binomischer Lehrsatz",
+  "title": "Binomialkoeffizienten und binomischer Lehrsatz",
   "subtitle": "Potenzen ausmultiplizieren, ohne sich zu verzählen",
-  "source": "Skript Jarohs, Abschnitt 3.22 bis 3.31",
+  "source": "Skript Jarohs, Kapitel 3 (Definition 3.25 bis Korollar 3.31)",
   "vault": [
     {
       "path": "02 Wiki/Mathematik/11 Analysis I/Binomischer Lehrsatz.md",
@@ -13,96 +13,166 @@
       "title": "Vollständige Induktion"
     }
   ],
+  "teile": {
+    "film": "Aus jeder Klammer a oder b",
+    "begriff": "Auswählen ohne Reihenfolge",
+    "satz": "Pascal, Teilmengen, Lehrsatz",
+    "beweis": "Induktion mit Indexverschiebung",
+    "typen": "Abzählen, Koeffizienten, Summen"
+  },
+  "moved": {
+    "neu3": "ana1-ungleichungen"
+  },
   "steps": [
     {
       "id": "film",
       "type": "anim",
-      "md": "Blau ist $(1 + x)^n$, orange die Gerade $1 + nx$. Beobachte, was passiert, wenn $n$ wächst.",
-      "widget": "plot",
+      "teil": "film",
+      "md": "$(a + b)^4 = (a + b)(a + b)(a + b)(a + b)$. Jede Spalte ist eine Klammer; markiert heißt: Aus dieser Klammer kommt $b$, sonst $a$.",
+      "widget": "index-raster",
       "params": {
-        "x": [
-          -1.2,
-          1.6
-        ],
-        "y": [
-          -1,
-          6
-        ],
-        "vars": [
+        "bis": 4,
+        "reihen": [
           {
-            "name": "n",
-            "min": 1,
-            "max": 8,
-            "step": 1,
-            "value": 1,
-            "hidden": true
+            "titel": "Klammern",
+            "art": "alle"
           }
         ],
-        "functions": [
-          {
-            "expr": "(1 + x)^n",
-            "domain": [
-              -1,
-              1.6
-            ],
-            "label": "(1 + x)ⁿ",
-            "labelAt": 0.55
-          },
-          {
-            "expr": "1 + n*x",
-            "color": "orange",
-            "label": "1 + nx",
-            "labelAt": 1.2
-          }
-        ],
-        "areas": [
-          {
-            "f": "f",
-            "base": "f2",
-            "from": -1,
-            "to": 1.6,
-            "color": "accent",
-            "opacity": 0.16
-          }
-        ],
-        "points": [
-          {
-            "x": 0,
-            "y": 1,
-            "label": "(0 | 1)"
-          }
-        ],
-        "readout": "$n = {n|0}$"
+        "mark": []
       },
-      "int": [
-        "n"
-      ],
       "timeline": [
         {
-          "caption": "Für $n = 1$ sind beide gleich: $(1 + x)^1 = 1 + 1 \\cdot x$."
+          "caption": "Nichts markiert: Aus jeder Klammer kommt $a$. Das gibt $a^4$, und zwar auf genau eine Art.",
+          "set": {
+            "mark": []
+          }
         },
         {
-          "caption": "$n = 2$: $(1 + x)^2 = 1 + 2x + x^2$. Das ist die Gerade plus $x^2$, und $x^2 \\ge 0$. Die Kurve liegt also über der Geraden.",
-          "to": {
-            "n": 2
-          },
-          "dur": 600,
-          "hold": 6000
+          "caption": "Nur Klammer 3 liefert $b$: ein Summand $a^3 b$. Jede der vier Klammern könnte die eine sein, also $4a^3 b$.",
+          "set": {
+            "mark": [
+              3
+            ]
+          }
         },
         {
-          "caption": "$n = 3$ und $n = 5$: Die Gerade $1 + nx$ ist die **Tangente** der Kurve im Punkt $(0 \\mid 1)$, und die Kurve bleibt rechts und links darüber.",
-          "to": {
-            "n": 5
-          },
-          "dur": 1600,
-          "hold": 6000
+          "caption": "Zweimal $b$, aus den Klammern 1 und 2: ein Summand $a^2 b^2$.",
+          "set": {
+            "mark": [
+              1,
+              2
+            ]
+          }
         },
         {
-          "caption": "Das ist die **Bernoulli-Ungleichung**: $(1 + x)^n \\ge 1 + nx$ für alle $x \\ge -1$ und $n \\in \\N$. Sie ist grob, aber sehr nützlich: Sie zeigt zum Beispiel, dass $q^n$ für $q > 1$ über jede Schranke wächst.",
-          "to": {
-            "n": 8
-          },
-          "dur": 1200
+          "caption": "Klammern 1 und 3: noch ein $a^2 b^2$.",
+          "set": {
+            "mark": [
+              1,
+              3
+            ]
+          }
+        },
+        {
+          "caption": "Klammern 1 und 4.",
+          "set": {
+            "mark": [
+              1,
+              4
+            ]
+          }
+        },
+        {
+          "caption": "Klammern 2 und 3.",
+          "set": {
+            "mark": [
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "caption": "Klammern 2 und 4.",
+          "set": {
+            "mark": [
+              2,
+              4
+            ]
+          }
+        },
+        {
+          "caption": "Klammern 3 und 4. Das sind alle sechs zweielementigen Teilmengen von $\\set{1, 2, 3, 4}$: $6a^2 b^2$, und $6 = \\binom42$.",
+          "set": {
+            "mark": [
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "caption": "Alle vier markiert: $b^4$, wieder genau einmal. Zusammen $(a + b)^4 = a^4 + 4a^3 b + 6a^2 b^2 + 4ab^3 + b^4$.",
+          "set": {
+            "mark": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "caption": "Pascal: Teile die Zweiermengen danach, ob Klammer 4 dabei ist. Mit Klammer 4: $\\set{1, 4}$ ...",
+          "set": {
+            "mark": [
+              1,
+              4
+            ]
+          }
+        },
+        {
+          "caption": "... $\\set{2, 4}$ ...",
+          "set": {
+            "mark": [
+              2,
+              4
+            ]
+          }
+        },
+        {
+          "caption": "... und $\\set{3, 4}$, je ein Partner aus den ersten drei: $\\binom31 = 3$.",
+          "set": {
+            "mark": [
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "caption": "Ohne Klammer 4: $\\set{1, 2}$ ...",
+          "set": {
+            "mark": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "caption": "... $\\set{1, 3}$ ...",
+          "set": {
+            "mark": [
+              1,
+              3
+            ]
+          }
+        },
+        {
+          "caption": "... und $\\set{2, 3}$, zwei aus den ersten drei: $\\binom32 = 3$. Zusammen $\\binom31 + \\binom32 = 3 + 3 = 6 = \\binom42$.",
+          "set": {
+            "mark": [
+              2,
+              3
+            ]
+          }
         }
       ]
     },
@@ -110,12 +180,12 @@
       "id": "intuition",
       "type": "text",
       "md": "Beim Ausmultiplizieren von $(a + b)^n$ wählt man aus jeder Klammer $a$ oder $b$. Der Koeffizient vor $a^{n-k} b^k$ zählt, auf wie viele Arten man genau $k$-mal $b$ wählen kann: $\\binom nk$.",
-      "more": "Woher kommen die Zahlen beim Ausmultiplizieren? Schreibe $(a + b)^3 = (a + b)(a + b)(a + b)$. Jeder Summand des Ergebnisses entsteht, indem man aus **jeder** der drei Klammern entweder $a$ oder $b$ wählt.\n\nDer Summand $a^2 b$ entsteht, wenn man genau **einmal** $b$ wählt. Dafür gibt es drei Möglichkeiten: aus der ersten, zweiten oder dritten Klammer. Darum steht vor $a^2 b$ eine $3$.\n\nAllgemein: Der Koeffizient vor $a^{n-k} b^k$ ist die Anzahl der Möglichkeiten, aus $n$ Klammern $k$ auszuwählen. Diese Zahl heißt **Binomialkoeffizient** $\\binom nk$, gelesen »$n$ über $k$«. Damit ist der binomische Lehrsatz eigentlich ein Abzählargument."
+      "more": "Woher kommen die Zahlen beim Ausmultiplizieren? Schreibe $(a + b)^3 = (a + b)(a + b)(a + b)$. Jeder Summand des Ergebnisses entsteht, indem man aus **jeder** der drei Klammern entweder $a$ oder $b$ wählt.\n\nDer Summand $a^2 b$ entsteht, wenn man genau **einmal** $b$ wählt. Dafür gibt es drei Möglichkeiten: aus der ersten, zweiten oder dritten Klammer. Darum steht vor $a^2 b$ eine $3$.\n\nAllgemein: Der Koeffizient vor $a^{n-k} b^k$ ist die Anzahl der Möglichkeiten, aus $n$ Klammern $k$ auszuwählen. Diese Zahl heißt **Binomialkoeffizient** $\\binom nk$, gelesen »$n$ über $k$«. Damit ist der binomische Lehrsatz eigentlich ein Abzählargument.",
+      "teil": "begriff"
     },
     {
       "id": "pascal",
       "type": "widget",
-      "label": "Schritt für Schritt",
       "md": "Die Koeffizienten wachsen zum **Pascalschen Dreieck**. Jede Zahl ist die Summe der beiden darüber. Gehe die Zeilen durch.",
       "widget": "derivation",
       "params": {
@@ -139,16 +209,17 @@
           },
           {
             "tex": "(a + b)^n = \\sum_{k=0}^{n} \\binom nk a^{n-k} b^k",
-            "why": "Der binomische Lehrsatz. Die Summenregel des Dreiecks heißt $\\binom nk + \\binom{n}{k+1} = \\binom{n+1}{k+1}$."
+            "why": "Der binomische Lehrsatz. Die Summenregel des Dreiecks heißt $\\binom{n}{k-1} + \\binom nk = \\binom{n+1}{k}$ (Lemma 3.27)."
           }
         ]
-      }
+      },
+      "teil": "begriff"
     },
     {
       "id": "definition",
       "type": "text",
-      "md": "$\\binom nk = \\dfrac{n!}{k!\\,(n-k)!}$. **Binomischer Lehrsatz:** $(a + b)^n = \\sum_{k=0}^n \\binom nk a^{n-k} b^k$. **Bernoulli:** $(1 + x)^n \\ge 1 + nx$ für $x \\ge -1$. Beide zeigt man mit Induktion.",
-      "more": "> [!definition] Fakultät und Binomialkoeffizient\n> $n! = 1 \\cdot 2 \\cdots n$ mit $0! = 1$, und für $0 \\le k \\le n$\n> $$\\binom nk = \\frac{n!}{k!\\,(n-k)!}.$$\n\n> [!satz] Binomischer Lehrsatz\n> Für alle $a, b \\in \\R$ und $n \\in \\N$ gilt $(a + b)^n = \\sum_{k=0}^{n} \\binom nk a^{n-k} b^k$.\n\n> [!satz] Bernoulli-Ungleichung\n> Für $x \\ge -1$ und $n \\in \\N$ gilt $(1 + x)^n \\ge 1 + nx$.\n\nBeide beweist man mit Induktion. Für $x \\ge 0$ folgt Bernoulli auch direkt aus dem Lehrsatz: $(1 + x)^n = 1 + nx + \\binom n2 x^2 + \\dots$, und alle weiteren Summanden sind nicht negativ."
+      "teil": "begriff",
+      "md": "> [!definition] Fakultät und Binomialkoeffizient (Definition 3.6, Definition 3.25)\n> $0! = 1$ und $n! = 1 \\cdot 2 \\cdots n$ für $n \\in \\N$. Für $n \\in \\N_0$ und $k \\in \\set{0, \\dots, n}$ ist\n> $$\\binom nk = \\frac{n!}{k!\\,(n-k)!}.$$\n> Dazu (Bemerkung 3.26):\n> - gekürzt $\\binom nk = \\frac{(n-k+1) \\cdots n}{k!}$ für $k = 1, \\dots, n$, also $k$ Faktoren oben und unten;\n> - für ganze $k < 0$ oder $k > n$ setzt man $\\binom nk = 0$;\n> - damit gilt die Symmetrie $\\binom nk = \\binom{n}{n-k}$ für alle $k \\in \\Z$.\n\n> [!beispiel] Beispiel\n> $\\binom52 = \\frac{5!}{2!\\,3!} = \\frac{120}{2 \\cdot 6} = 10$, gekürzt $\\frac{4 \\cdot 5}{1 \\cdot 2} = 10$.\n\n> [!beispiel] Nichtbeispiel\n> Für $k > n$ ergibt $\\frac{n!}{k!\\,(n-k)!}$ keinen Sinn: $\\binom25$ verlangte $(-3)!$, und Fakultäten negativer Zahlen gibt es nicht. Deshalb die Setzung $\\binom25 = 0$; sie passt dazu, dass eine Menge mit $2$ Elementen keine Teilmenge mit $5$ Elementen hat."
     },
     {
       "id": "notiz",
@@ -210,7 +281,8 @@
         "md": "Wie viele dreielementige Teilmengen hat eine siebenelementige Menge?",
         "answer": 35,
         "explain": "$\\binom73 = \\tfrac{7 \\cdot 6 \\cdot 5}{3 \\cdot 2 \\cdot 1} = 35$."
-      }
+      },
+      "teil": "begriff"
     },
     {
       "id": "notiz2",
@@ -289,22 +361,616 @@
           }
         ],
         "explain": "Der Schritt geht von $n$ nach $n + 1$: $\\tfrac{n(n+1)}{2} + (n + 1) = \\tfrac{(n+1)(n+2)}{2}$. Zusammen mit dem Anfang folgt die Aussage für alle $n$."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Lemma 3.27 (Pascalsche Regel)\n> Für $n \\in \\N_0$ und $k \\in \\Z$ gilt $\\binom{n}{k-1} + \\binom nk = \\binom{n+1}{k}$.\n>\n> Für alle $k \\in \\Z$ gilt die Regel nur dank der Setzung $\\binom nk = 0$ außerhalb von $0 \\le k \\le n$; sonst wären die Randfälle nicht erklärt.\n\n> [!satz] Satz 3.28 (Teilmengen zählen)\n> Hat $M$ genau $n \\in \\N_0$ Elemente und ist $0 \\le k \\le n$, so hat $M$ genau $\\binom nk$ Teilmengen mit $k$ Elementen. Insbesondere ist $\\binom nk \\in \\N$.\n\n> [!satz] Satz 3.29 (Binomischer Lehrsatz)\n> Für $a, b \\in \\R$ und $n \\in \\N$ gilt $(a + b)^n = \\sum_{k=0}^{n} \\binom nk a^{n-k} b^k$.\n>\n> Der Beweis benutzt $ab = ba$. Ohne Kommutativität scheitert schon $n = 2$: Für Matrizen ist $(A + B)^2 = A^2 + AB + BA + B^2$, im Allgemeinen nicht $A^2 + 2AB + B^2$.\n\n> [!satz] Korollar 3.30 und 3.31\n> Für $n \\in \\N$ ist $\\sum_{k=0}^{n} \\binom nk = 2^n$ und $\\sum_{k=0}^{n} (-1)^k \\binom nk = 0$: Im Lehrsatz $a = 1$ und $b = 1$ bzw. $b = -1$ einsetzen. Eine Menge mit $n \\in \\N_0$ Elementen hat genau $2^n$ Teilmengen.\n>\n> Für $n = 0$ ist die Wechselsumme $\\binom00 = 1$, nicht $0$; deshalb $n \\in \\N$."
+    },
+    {
+      "id": "ana1-s-teilmengen",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-teilmengen",
+      "titel": "Teilmengen zählen",
+      "md": "Satz 3.28: Eine Menge mit $n$ Elementen hat für jedes $k$ mit $0 \\le k \\le n$ genau $\\binom nk$ Teilmengen mit $k$ Elementen. Beweise das per Induktion nach $n$.",
+      "haben": [
+        "$a_1, a_2, \\dots$ paarweise verschieden, $M_0 = \\emptyset$ und $M_n = \\set{a_1, \\dots, a_n}$ für $n \\in \\N$"
+      ],
+      "wollen": {
+        "md": "Für alle $n \\in \\N_0$ und $k = 0, \\dots, n$ hat $M_n$ genau $\\binom nk$ Teilmengen mit $k$ Elementen"
+      },
+      "zuege": [
+        {
+          "frage": "Der Schritt wird wie im Skript für $n \\ge 1$ geführt. Welche Fälle muss der Anfang dann abdecken?",
+          "wahl": [
+            {
+              "md": "$n = 0$: nur $\\emptyset$, $\\binom00 = 1$; $n = 1$: $\\emptyset$ und $\\set{a_1}$, $\\binom10 = \\binom11 = 1$",
+              "richtig": true
+            },
+            {
+              "md": "Nur $n = 1$ mit $k = 1$: $M_1$ hat genau eine Teilmenge mit einem Element",
+              "warum": "Die Aussage gilt für jedes $k$ von $0$ bis $n$; für $n = 1$ gehört auch $k = 0$ dazu, die leere Menge. Und $n = 0$ ist ebenfalls Teil der Behauptung."
+            },
+            {
+              "md": "$n = 0$: $\\emptyset$ hat keine Teilmenge, und $\\binom00 = 0$",
+              "warum": "$\\emptyset \\subset \\emptyset$: Die leere Menge hat genau eine Teilmenge, sich selbst. Und $\\binom00 = \\frac{0!}{0!\\,0!} = 1$ wegen $0! = 1$."
+            }
+          ],
+          "zeile": "Anfang: $M_0 = \\emptyset$ hat genau eine Teilmenge mit $0$ Elementen, und $\\binom00 = 1$. $M_1 = \\set{a_1}$ hat die Teilmengen $\\emptyset$ und $\\set{a_1}$, und $\\binom10 = \\binom11 = 1$.",
+          "grund": "$0! = 1$ und $\\mathcal P(M_1) = \\set{\\emptyset, M_1}$. $n = 0$ ist Teil der Behauptung, $n = 1$ der Start des Schritts. Streng genommen trüge der Schritt schon von $n = 0$ aus, denn für $n = 0$ bleiben nur die Randfälle; der Fall $n = 1$ ist dann nur eine Probe.",
+          "stuetzt": [
+            "ax-induktion",
+            "def-binomial"
+          ]
+        },
+        {
+          "frage": "Sei $n \\ge 1$, und die Aussage gelte für $M_n$. Wie behandelst du $k = 0$ und $k = n + 1$ in $M_{n+1}$?",
+          "wahl": [
+            {
+              "md": "Direkt: nur $\\emptyset$ bzw. nur $M_{n+1}$, und $\\binom{n+1}{0} = \\binom{n+1}{n+1} = 1$",
+              "richtig": true
+            },
+            {
+              "md": "Mit derselben Zerlegung und der IV wie für die übrigen $k$",
+              "warum": "Für $k = 0$ bräuchte man Teilmengen von $M_n$ mit $-1$ Elementen, für $k = n + 1$ solche mit $n + 1$ Elementen; die IV spricht nur über $0 \\le k \\le n$. Die Randfälle zählt man direkt."
+            },
+            {
+              "md": "Gar nicht, im Schritt geht es nur um $1 \\le k \\le n$",
+              "warum": "Die Behauptung für $M_{n+1}$ umfasst $k = 0$ bis $k = n + 1$. Die leere Menge und $M_{n+1}$ selbst müssen mitgezählt werden."
+            }
+          ],
+          "zeile": "Schritt: Sei $n \\ge 1$, und $M_n$ habe für $k = 0, \\dots, n$ genau $\\binom nk$ Teilmengen mit $k$ Elementen. In $M_{n+1}$ hat nur $\\emptyset$ null und nur $M_{n+1}$ selbst $n + 1$ Elemente, und $\\binom{n+1}{0} = \\binom{n+1}{n+1} = 1$.",
+          "grund": "Direktes Zählen und Definition 3.25.",
+          "stuetzt": [
+            "def-binomial"
+          ]
+        },
+        {
+          "frage": "Sei $1 \\le k \\le n$. Wonach zerlegst du die $k$-elementigen Teilmengen $T$ von $M_{n+1}$?",
+          "wahl": [
+            {
+              "md": "Danach, ob $a_{n+1} \\in T$ (Menge $B$) oder $a_{n+1} \\notin T$ (Menge $A$)",
+              "richtig": true
+            },
+            {
+              "md": "Danach, ob $a_1 \\in T$ oder ob $a_{n+1} \\in T$",
+              "warum": "Diese Klassen überlappen ($T$ kann $a_1$ und $a_{n+1}$ enthalten) und lassen etwas aus ($T$ ohne beide). Nur das neue Element $a_{n+1}$ trennt sauber in zwei disjunkte Teile."
+            },
+            {
+              "md": "Danach, ob $T$ aus $k$ oder aus $k + 1$ Elementen besteht",
+              "warum": "Alle betrachteten $T$ haben genau $k$ Elemente. Zu unterscheiden ist, ob das neue Element $a_{n+1}$ dabei ist."
+            }
+          ],
+          "zeile": "Sei $1 \\le k \\le n$. Jede $k$-elementige Teilmenge $T \\subset M_{n+1}$ liegt in genau einer der Mengen $A = \\set{T : a_{n+1} \\notin T}$ und $B = \\set{T : a_{n+1} \\in T}$; gesucht ist $\\#A + \\#B$.",
+          "grund": "Entweder $a_{n+1} \\in T$ oder nicht, also $A \\cap B = \\emptyset$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Wie viele Elemente hat $A$?",
+          "wahl": [
+            {
+              "md": "$\\binom nk$: Die $T \\in A$ sind genau die $k$-Teilmengen von $M_n$",
+              "richtig": true
+            },
+            {
+              "md": "$\\binom{n+1}{k}$: Die $T \\in A$ sind $k$-Teilmengen von $M_{n+1}$",
+              "warum": "$\\binom{n+1}{k}$ ist die gesuchte Gesamtzahl. In $A$ fehlt $a_{n+1}$, also liegt $T$ schon in $M_n$, und die IV gibt $\\binom nk$."
+            },
+            {
+              "md": "$\\binom{n}{k-1}$: Ein Element von $T$ ist schon festgelegt",
+              "warum": "Das gilt für $B$, wo $a_{n+1}$ festliegt. In $A$ kommen alle $k$ Elemente frei aus $M_n$."
+            }
+          ],
+          "zeile": "Die $T \\in A$ sind genau die $k$-elementigen Teilmengen von $M_n$; nach IV ist $\\#A = \\binom nk$.",
+          "grund": "Aus $a_{n+1} \\notin T$ folgt $T \\subset M_n$; die IV gilt für $k \\le n$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Wie zählst du $B$?",
+          "wahl": [
+            {
+              "md": "$T \\mapsto T \\setminus \\set{a_{n+1}}$ trifft die $(k-1)$-Teilmengen von $M_n$ bijektiv",
+              "richtig": true
+            },
+            {
+              "md": "Auch $\\binom nk$, denn jedes $T \\in B$ hat $k$ Elemente",
+              "warum": "Ohne $a_{n+1}$ hat $T$ nur noch $k - 1$ Elemente aus $M_n$. Für $n = 2$, $k = 1$ ist $B = \\set{\\set{a_3}}$ mit einem Element, aber $\\binom21 = 2$."
+            },
+            {
+              "md": "$\\binom{n+1}{k-1}$: zu $a_{n+1}$ noch $k - 1$ Elemente aus $M_{n+1}$",
+              "warum": "$a_{n+1}$ liegt schon in $T$ und darf nicht noch einmal gewählt werden; die übrigen $k - 1$ kommen aus $M_n$. Für $n = 2$, $k = 2$ ist $\\#B = 2$, aber $\\binom31 = 3$."
+            }
+          ],
+          "zeile": "$T \\mapsto T \\setminus \\set{a_{n+1}}$ ist eine Bijektion von $B$ auf die $(k-1)$-elementigen Teilmengen von $M_n$, mit Umkehrung $S \\mapsto S \\cup \\set{a_{n+1}}$. Nach IV ist $\\#B = \\binom{n}{k-1}$.",
+          "grund": "Wegen $0 \\le k - 1 \\le n - 1$ ist die IV anwendbar; eine Bijektion erhält die Anzahl.",
+          "stuetzt": [
+            "def-bijektiv"
+          ]
+        },
+        {
+          "frage": "Wie fasst du $\\#A + \\#B$ zusammen?",
+          "wahl": [
+            {
+              "md": "$\\binom nk + \\binom{n}{k-1} = \\binom{n+1}{k}$ nach Lemma 3.27",
+              "richtig": true
+            },
+            {
+              "md": "$\\binom nk + \\binom{n}{k-1} = \\binom{n+1}{k-1}$ nach Lemma 3.27",
+              "warum": "Falsch indiziert: Der untere Index der Summe ist der größere der beiden, hier $k$. Probe $n = 3$, $k = 1$: $3 + 1 = 4 = \\binom41$, aber $\\binom40 = 1$."
+            },
+            {
+              "md": "$\\binom nk + \\binom{n}{k-1} = 2\\binom nk$ nach der Symmetrie",
+              "warum": "Die Symmetrie sagt $\\binom nk = \\binom{n}{n-k}$, nicht $\\binom nk = \\binom{n}{k-1}$. Probe $n = 3$, $k = 1$: $3 + 1 = 4$, aber $2 \\cdot 3 = 6$."
+            }
+          ],
+          "zeile": "Also hat $M_{n+1}$ genau $\\binom nk + \\binom{n}{k-1} = \\binom{n+1}{k}$ Teilmengen mit $k$ Elementen. Mit den Randfällen gilt die Aussage für $M_{n+1}$ und alle $k = 0, \\dots, n + 1$, nach dem Induktionsprinzip also für alle $n$.",
+          "grund": "Pascalsche Regel (Lemma 3.27).",
+          "stuetzt": [
+            "s-pascal",
+            "ax-induktion"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Der Anfang prüft $n = 0$ und $n = 1$, mit $0! = 1$.",
+          "Die Randfälle $k = 0$ und $k = n + 1$ sind direkt gezählt, nicht mit der IV.",
+          "Die Zerlegung nach $a_{n+1} \\in T$ oder $a_{n+1} \\notin T$ ist disjunkt.",
+          "$\\#B = \\binom{n}{k-1}$ kommt aus der Bijektion $T \\mapsto T \\setminus \\set{a_{n+1}}$.",
+          "Lemma 3.27 fasst $\\binom nk + \\binom{n}{k-1}$ zu $\\binom{n+1}{k}$ zusammen."
+        ]
       }
+    },
+    {
+      "id": "ana1-s-binom",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-binom",
+      "titel": "Binomischer Lehrsatz",
+      "md": "Satz 3.29: Für $a, b \\in \\R$ und $n \\in \\N$ gilt $(a + b)^n = \\sum_{k=0}^{n} \\binom nk a^{n-k} b^k$. Beweise das per Induktion nach $n$.",
+      "haben": [
+        "$a, b \\in \\R$"
+      ],
+      "wollen": {
+        "md": "$(a + b)^n = \\sum_{k=0}^{n} \\binom nk a^{n-k} b^k$ für alle $n \\in \\N$"
+      },
+      "zuege": [
+        {
+          "frage": "Wie sieht der Anfang $n = 1$ aus?",
+          "wahl": [
+            {
+              "md": "$\\binom10 a^1 b^0 + \\binom11 a^0 b^1 = a + b$",
+              "richtig": true
+            },
+            {
+              "md": "$\\binom10 a + \\binom11 b = 2(a + b)$",
+              "warum": "$\\binom10 = \\binom11 = \\frac{1!}{0!\\,1!} = 1$, nicht $2$."
+            },
+            {
+              "md": "$\\binom10 a^1 b^1 + \\binom11 a^0 b^0 = ab + 1$",
+              "warum": "Exponenten falsch zugeordnet: Der Summand zu $k$ ist $\\binom1k a^{1-k} b^k$, also $a^1 b^0$ für $k = 0$ und $a^0 b^1$ für $k = 1$."
+            }
+          ],
+          "zeile": "Anfang $n = 1$: $\\sum_{k=0}^{1} \\binom1k a^{1-k} b^k = \\binom10 a + \\binom11 b = a + b$.",
+          "grund": "$\\binom10 = \\binom11 = 1$ und $x^0 = 1$.",
+          "stuetzt": [
+            "ax-induktion",
+            "def-binomial",
+            "def-potenz"
+          ]
+        },
+        {
+          "frage": "Die Formel gelte für $n$. Wie bringst du $(a + b)^{n+1}$ auf Summen?",
+          "wahl": [
+            {
+              "md": "$(a + b)^n (a + b)$, die IV einsetzen, mit $a$ und $b$ ausmultiplizieren",
+              "richtig": true
+            },
+            {
+              "md": "$(a + b)^n + (a + b)$, dann die IV für $(a + b)^n$ einsetzen",
+              "warum": "Potenzen multiplizieren sich: $(a + b)^{n+1} = (a + b)^n (a + b)$. Für $a = b = 1$, $n = 2$ ist $2^3 = 8$, aber $4 + 2 = 6$."
+            },
+            {
+              "md": "$a^{n+1} + b^{n+1}$, dann die IV für die Potenzen einsetzen",
+              "warum": "$(a + b)^{n+1} \\ne a^{n+1} + b^{n+1}$: Für $a = b = 1$, $n = 1$ steht links $4$, rechts $2$."
+            }
+          ],
+          "zeile": "Schritt: $(a + b)^{n+1} = (a + b)^n (a + b) = \\sum_{k=0}^{n} \\binom nk a^{n+1-k} b^k + \\sum_{k=0}^{n} \\binom nk a^{n-k} b^{k+1}$.",
+          "grund": "Definition der Potenz, IV und das Distributivgesetz für endliche Summen (Blatt 2, Aufgabe 3.1).",
+          "stuetzt": [
+            "def-potenz",
+            "b2-3a",
+            "def-summe"
+          ]
+        },
+        {
+          "frage": "Wie bringst du die Summanden beider Summen auf dieselbe Gestalt $a^{n+1-k} b^k$?",
+          "wahl": [
+            {
+              "md": "Nur in der zweiten Summe $j = k + 1$ setzen, Grenzen $1$ bis $n + 1$",
+              "richtig": true
+            },
+            {
+              "md": "In beiden Summen $j = k + 1$ setzen, Grenzen $1$ bis $n + 1$",
+              "warum": "Verschiebt man beide, bleibt der Unterschied der Exponenten bestehen: Die erste Summe hätte dann $a^{n+2-j} b^{j-1}$, die zweite $a^{n+1-j} b^j$."
+            },
+            {
+              "md": "Nur in der zweiten Summe $j = k + 1$ setzen, Grenzen $0$ bis $n$ behalten",
+              "warum": "Mit $j = k + 1$ läuft $j$ von $1$ bis $n + 1$. Mit den alten Grenzen fehlt der Summand $b^{n+1}$, und ein Summand mit $\\binom{n}{-1}$ käme hinzu."
+            }
+          ],
+          "zeile": "Mit $j = k + 1$ ist die zweite Summe $\\sum_{j=1}^{n+1} \\binom{n}{j-1} a^{n+1-j} b^j$; den Index nennen wir wieder $k$.",
+          "grund": "Indexverschiebung: dieselben Summanden, nur anders nummeriert.",
+          "stuetzt": [
+            "def-summe"
+          ]
+        },
+        {
+          "frage": "Die Summen laufen jetzt über $k = 0, \\dots, n$ und $k = 1, \\dots, n + 1$. Was tust du mit den Indizes, die nur einmal vorkommen?",
+          "wahl": [
+            {
+              "md": "$k = 0$ aus der ersten und $k = n + 1$ aus der zweiten Summe abspalten",
+              "richtig": true
+            },
+            {
+              "md": "Den Summanden $k = n + 1$ weglassen, er ist $0$",
+              "warum": "$\\binom nn a^0 b^{n+1} = b^{n+1}$ ist nicht $0$. Er wird zum Summanden $\\binom{n+1}{n+1} b^{n+1}$ der neuen Formel."
+            },
+            {
+              "md": "Nur $k = 0$ abspalten, $k = n + 1$ gehört zur ersten Summe",
+              "warum": "Die erste Summe endet bei $k = n$; einen Summanden $k = n + 1$ hat nur die zweite. Abzuspalten sind beide Ränder."
+            }
+          ],
+          "zeile": "$(a + b)^{n+1} = \\binom n0 a^{n+1} + \\sum_{k=1}^{n} \\Big[\\binom nk + \\binom{n}{k-1}\\Big] a^{n+1-k} b^k + \\binom nn b^{n+1}$.",
+          "grund": "Die übrigen Summanden haben gleiche Potenzen und werden paarweise addiert.",
+          "stuetzt": [
+            "def-summe"
+          ]
+        },
+        {
+          "frage": "Wie fasst du $\\binom nk + \\binom{n}{k-1}$ zusammen?",
+          "wahl": [
+            {
+              "md": "Zu $\\binom{n+1}{k}$, nach Lemma 3.27",
+              "richtig": true
+            },
+            {
+              "md": "Zu $\\binom{n+1}{k+1}$, nach Lemma 3.27",
+              "warum": "Falsch indiziert: $\\binom{n}{k+1}$ kommt hier nicht vor, sondern $\\binom{n}{k-1}$. Probe $n = 3$, $k = 1$: $3 + 1 = 4 = \\binom41$, aber $\\binom42 = 6$."
+            },
+            {
+              "md": "Zu $\\binom{n+1}{k-1}$, nach Lemma 3.27",
+              "warum": "Der untere Index der Summe ist der größere der beiden, hier $k$. Probe $n = 3$, $k = 1$: $3 + 1 = 4$, aber $\\binom40 = 1$."
+            }
+          ],
+          "zeile": "Nach Lemma 3.27 ist $\\binom nk + \\binom{n}{k-1} = \\binom{n+1}{k}$ für $1 \\le k \\le n$, also steht in der Mitte $\\sum_{k=1}^{n} \\binom{n+1}{k} a^{n+1-k} b^k$.",
+          "grund": "Pascalsche Regel.",
+          "stuetzt": [
+            "s-pascal"
+          ]
+        },
+        {
+          "frage": "Was wird aus den abgespaltenen Randtermen?",
+          "wahl": [
+            {
+              "md": "Mit $\\binom n0 = \\binom{n+1}{0}$ und $\\binom nn = \\binom{n+1}{n+1}$ die Summanden $k = 0$, $n + 1$",
+              "richtig": true
+            },
+            {
+              "md": "Sie bleiben draußen; die Formel für $n + 1$ läuft nur über $k = 1, \\dots, n$",
+              "warum": "Die Formel für $n + 1$ läuft von $k = 0$ bis $n + 1$. Ohne $a^{n+1}$ und $b^{n+1}$ stimmt schon $(a + b)^2 = 2ab$ nicht."
+            },
+            {
+              "md": "$\\binom n0 a^{n+1}$ wird zum Summanden $\\binom{n+1}{1} a^{n+1}$",
+              "warum": "Der Koeffizient von $a^{n+1}$ ist $1 = \\binom{n+1}{0}$. $\\binom{n+1}{1} = n + 1$ gehört zu $a^n b$."
+            }
+          ],
+          "zeile": "Mit $\\binom n0 = 1 = \\binom{n+1}{0}$ und $\\binom nn = 1 = \\binom{n+1}{n+1}$ folgt $(a + b)^{n+1} = \\sum_{k=0}^{n+1} \\binom{n+1}{k} a^{n+1-k} b^k$. Nach dem Induktionsprinzip gilt der Lehrsatz für alle $n \\in \\N$.",
+          "grund": "Definition 3.25; die Randterme sind genau die Summanden $k = 0$ und $k = n + 1$ der neuen Formel.",
+          "stuetzt": [
+            "def-binomial",
+            "ax-induktion"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die IV ist eingesetzt und mit $a$ und $b$ ausmultipliziert (Distributivgesetz für Summen).",
+          "Nur die zweite Summe ist verschoben, mit den neuen Grenzen $1$ bis $n + 1$.",
+          "Die Randterme $k = 0$ und $k = n + 1$ sind abgespalten.",
+          "Lemma 3.27 ist richtig indiziert: $\\binom nk + \\binom{n}{k-1} = \\binom{n+1}{k}$.",
+          "Die Randkoeffizienten sind als $\\binom{n+1}{0}$ und $\\binom{n+1}{n+1}$ erkannt."
+        ]
+      }
+    },
+    {
+      "id": "pascal-rechnung",
+      "type": "anim",
+      "teil": "beweis",
+      "md": "Lemma 3.27 nachgerechnet: erst die Randfälle, dann die Bruchrechnung.",
+      "widget": "derivation",
+      "params": {
+        "start": 0,
+        "lines": [
+          {
+            "tex": "k < 0 \\text{ oder } k > n + 1:\\quad \\binom{n}{k-1} + \\binom nk = 0 + 0 = 0 = \\binom{n+1}{k}",
+            "why": "Alle drei unteren Indizes liegen außerhalb des erlaubten Bereichs, also sind alle drei Koeffizienten $0$ (Bemerkung 3.26)."
+          },
+          {
+            "tex": "k = 0:\\quad \\binom{n}{-1} + \\binom n0 = 0 + 1 = 1 = \\binom{n+1}{0}",
+            "why": "Nur der Summand $\\binom n0$ zählt."
+          },
+          {
+            "tex": "k = n + 1:\\quad \\binom nn + \\binom{n}{n+1} = 1 + 0 = 1 = \\binom{n+1}{n+1}",
+            "why": "Nur der Summand $\\binom nn$ zählt."
+          },
+          {
+            "tex": "1 \\le k \\le n:\\quad \\binom{n}{k-1} + \\binom nk = \\frac{n!}{(k-1)!\\,(n-k+1)!} + \\frac{n!}{k!\\,(n-k)!}",
+            "why": "Beide unteren Indizes liegen zwischen $0$ und $n$, also gilt die Bruchformel."
+          },
+          {
+            "tex": "= \\frac{n! \\cdot k + n! \\cdot (n-k+1)}{k!\\,(n-k+1)!}",
+            "why": "Hauptnenner $k!\\,(n-k+1)!$: den ersten Bruch mit $k$, den zweiten mit $n - k + 1$ erweitern."
+          },
+          {
+            "tex": "= \\frac{n!\\,(n+1)}{k!\\,(n+1-k)!} = \\frac{(n+1)!}{k!\\,(n+1-k)!} = \\binom{n+1}{k}",
+            "why": "Im Zähler ist $k + (n - k + 1) = n + 1$, und $n!\\,(n + 1) = (n + 1)!$."
+          }
+        ]
+      },
+      "int": [
+        "k"
+      ],
+      "timeline": [
+        {
+          "caption": "Weit draußen sind alle drei Koeffizienten $0$.",
+          "to": {
+            "k": 1
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Linker Rand $k = 0$.",
+          "to": {
+            "k": 2
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Rechter Rand $k = n + 1$.",
+          "to": {
+            "k": 3
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Dazwischen gilt die Bruchformel für beide Summanden.",
+          "to": {
+            "k": 4
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Auf den Hauptnenner bringen.",
+          "to": {
+            "k": 5
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Der Zähler ist $(n + 1)!$, und das Ergebnis ist $\\binom{n+1}{k}$.",
+          "to": {
+            "k": 6
+          },
+          "dur": 900
+        }
+      ]
     },
     {
       "id": "teilmengen",
       "type": "numeric",
-      "label": "Abzählen",
-      "md": "Wie viele $3$-elementige Teilmengen hat $\\set{1, 2, \\dots, 7}$?",
-      "answer": 35,
+      "label": "Teilmengen abzählen",
+      "md": "Wie viele $4$-elementige Teilmengen von $\\set{1, 2, \\dots, 9}$ enthalten die $9$?",
+      "answer": 56,
       "tolerance": 0,
-      "hint": "$\\binom73 = \\dfrac{7 \\cdot 6 \\cdot 5}{3 \\cdot 2 \\cdot 1}$.",
-      "explain": "$\\binom73 = 35$. Die $3 \\cdot 2 \\cdot 1$ im Nenner kommen daher, dass die Reihenfolge der drei gewählten Elemente keine Rolle spielt."
+      "hint": "Die $9$ steht fest. Woher kommen die übrigen drei Elemente?",
+      "explain": "Die übrigen drei Elemente kommen aus $\\set{1, \\dots, 8}$: $\\binom83 = \\frac{8 \\cdot 7 \\cdot 6}{3 \\cdot 2 \\cdot 1} = 56$. Das ist die Menge $B$ aus dem Beweis von Satz 3.28: Teilmengen mit dem festen Element entsprechen den $3$-elementigen Teilmengen der übrigen acht.",
+      "teil": "typen"
+    },
+    {
+      "type": "numeric",
+      "label": "Lehrsatz anwenden",
+      "md": "Welcher Koeffizient steht vor $x^3$ in $(2 - x)^6$?",
+      "answer": -160,
+      "tolerance": 0,
+      "placeholder": "Zahl",
+      "explain": "Der Summand mit $x^3$ ist $\\binom63 \\cdot 2^3 \\cdot (-x)^3$, also ist der Koeffizient $\\binom63 \\cdot 2^3 \\cdot (-1)^3 = 20 \\cdot 8 \\cdot (-1) = -160$. Das Vorzeichen von $-x$ geht mit der Potenz mit.",
+      "id": "v1",
+      "teil": "typen"
+    },
+    {
+      "id": "bernoulli-schritt",
+      "type": "choice",
+      "md": "Für $x \\ge 0$ folgt $(1 + x)^n \\ge 1 + nx$ direkt aus dem Lehrsatz. Welche Begründung trägt?",
+      "options": [
+        {
+          "md": "Die Summanden $k = 0$ und $k = 1$ ergeben $1 + nx$, alle weiteren $\\binom nk x^k$ sind $\\ge 0$.",
+          "correct": true
+        },
+        {
+          "md": "Jeder Summand $\\binom nk x^k$ ist mindestens $1$.",
+          "why": "Für $0 < x < 1$ ist $x^k < 1$, etwa $\\binom22 \\cdot 0{,}5^2 = 0{,}25$, und für $x = 0$ sind alle Summanden mit $k \\ge 1$ null."
+        },
+        {
+          "md": "Dasselbe Argument trägt für alle $x \\ge -1$.",
+          "why": "Für $-1 \\le x < 0$ sind die Summanden mit ungeradem $k$ negativ und dürfen nicht weggelassen werden. Dort beweist man Bernoulli per Induktion."
+        },
+        {
+          "md": "Der erste Summand reicht: $\\binom n0 x^0 = 1$.",
+          "why": "Er liefert nur $(1 + x)^n \\ge 1$. Für $1 + nx$ braucht man auch den Summanden $k = 1$, $\\binom n1 x = nx$."
+        }
+      ],
+      "explain": "$(1 + x)^n = \\sum_{k=0}^{n} \\binom nk x^k = 1 + nx + \\sum_{k=2}^{n} \\binom nk x^k$, und für $x \\ge 0$ ist jeder Summand der letzten Summe $\\ge 0$ (für $n = 1$ ist sie leer). Für negative $x$ geht das nicht; den allgemeinen Fall beweist die Lektion »Ungleichungen per Induktion«.",
+      "teil": "typen"
+    },
+    {
+      "type": "numeric",
+      "label": "Summen mit Binomialkoeffizienten",
+      "md": "Berechne $\\sum_{k=0}^{6} k\\binom6k$.",
+      "answer": 192,
+      "tolerance": 0,
+      "placeholder": "Zahl",
+      "explain": "$k\\binom nk = n\\binom{n-1}{k-1}$ für $k \\ge 1$, also $\\sum_{k=0}^{6} k\\binom6k = 6\\sum_{j=0}^{5} \\binom5j = 6 \\cdot 2^5 = 192$.",
+      "id": "v3",
+      "teil": "typen"
+    },
+    {
+      "id": "ana1-t-binomsumme",
+      "type": "gang",
+      "teil": "typen",
+      "label": "Summen mit Binomialkoeffizienten",
+      "titel": "Gewichtete Binomialsumme",
+      "md": "Zeige $\\sum_{k=0}^{n} k\\binom nk = n \\cdot 2^{n-1}$ für alle $n \\in \\N$.",
+      "haben": [
+        "$n \\in \\N$"
+      ],
+      "wollen": {
+        "md": "$\\sum_{k=0}^{n} k\\binom nk = n \\cdot 2^{n-1}$"
+      },
+      "zuege": [
+        {
+          "frage": "Was machst du mit dem Summanden $k = 0$?",
+          "wahl": [
+            {
+              "md": "Er ist $0 \\cdot \\binom n0 = 0$; die Summe beginnt bei $k = 1$",
+              "richtig": true
+            },
+            {
+              "md": "Er ist $\\binom n0 = 1$ und bleibt stehen",
+              "warum": "Der Summand ist $k\\binom nk$, für $k = 0$ also $0 \\cdot 1 = 0$."
+            },
+            {
+              "md": "Er bleibt stehen, sonst stimmt die Zahl der Summanden nicht",
+              "warum": "Ein Summand $0$ ändert die Summe nicht. Ihn abzuspalten ist erlaubt und nötig, weil die nächste Umformung $(k - 1)!$ braucht."
+            }
+          ],
+          "zeile": "Der Summand $k = 0$ ist $0$, also $\\sum_{k=0}^{n} k\\binom nk = \\sum_{k=1}^{n} k\\binom nk$.",
+          "grund": "$0 \\cdot \\binom n0 = 0$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Wie vereinfachst du $k\\binom nk$ für $1 \\le k \\le n$?",
+          "wahl": [
+            {
+              "md": "$k\\binom nk = n\\binom{n-1}{k-1}$",
+              "richtig": true
+            },
+            {
+              "md": "$k\\binom nk = k\\binom{n-1}{k-1}$",
+              "warum": "Kürzen nimmt $k$ aus $k!$ und $n$ aus $n!$, der Faktor vorne wird also $n$. Probe $n = 4$, $k = 2$: $2 \\cdot 6 = 12$, aber $2 \\cdot \\binom31 = 6$."
+            },
+            {
+              "md": "$k\\binom nk = \\binom{n}{k-1}$",
+              "warum": "Probe $n = 4$, $k = 2$: links $2 \\cdot 6 = 12$, rechts $\\binom41 = 4$."
+            }
+          ],
+          "zeile": "Für $1 \\le k \\le n$ ist $k\\binom nk = \\frac{n!}{(k-1)!\\,(n-k)!} = n \\cdot \\frac{(n-1)!}{(k-1)!\\,(n-k)!} = n\\binom{n-1}{k-1}$.",
+          "grund": "$\\frac{k}{k!} = \\frac{1}{(k-1)!}$ und $n! = n \\cdot (n-1)!$; dabei ist $(n - 1) - (k - 1) = n - k$.",
+          "stuetzt": [
+            "def-binomial"
+          ]
+        },
+        {
+          "frage": "Wie gehst du mit dem Faktor $n$ und dem Index $k - 1$ um?",
+          "wahl": [
+            {
+              "md": "$n$ vor die Summe ziehen, dann $j = k - 1$ von $0$ bis $n - 1$",
+              "richtig": true
+            },
+            {
+              "md": "$n$ vor die Summe ziehen, dann $j = k - 1$ mit den Grenzen $1$ bis $n$",
+              "warum": "Mit $j = k - 1$ läuft $j$ von $0$ bis $n - 1$. Mit den alten Grenzen fehlt $\\binom{n-1}{0}$: Für $n = 2$ käme $2 \\cdot (1 + 0) = 2$ statt $4$ heraus."
+            },
+            {
+              "md": "$n$ in der Summe lassen, weil $n$ die obere Grenze ist",
+              "warum": "$n$ hängt nicht vom Summationsindex $k$ ab. Nach dem Distributivgesetz für Summen (Blatt 2, Aufgabe 3.1) darf es vor die Summe."
+            }
+          ],
+          "zeile": "$\\sum_{k=1}^{n} n\\binom{n-1}{k-1} = n \\sum_{k=1}^{n} \\binom{n-1}{k-1} = n \\sum_{j=0}^{n-1} \\binom{n-1}{j}$.",
+          "grund": "Distributivgesetz für endliche Summen, dann Indexverschiebung $j = k - 1$ mit neuen Grenzen.",
+          "stuetzt": [
+            "b2-3a",
+            "def-summe"
+          ]
+        },
+        {
+          "frage": "Wie wertest du $\\sum_{j=0}^{n-1} \\binom{n-1}{j}$ aus?",
+          "wahl": [
+            {
+              "md": "Lehrsatz mit $a = b = 1$: $(1 + 1)^{n-1} = 2^{n-1}$",
+              "richtig": true
+            },
+            {
+              "md": "Als $2^n$, die Summe einer Zeile des Dreiecks",
+              "warum": "Summiert wird über Zeile $n - 1$: $\\sum_j \\binom{n-1}{j} = 2^{n-1}$. Mit $2^n$ käme für $n = 6$ das Doppelte heraus, $384$ statt $192$."
+            },
+            {
+              "md": "Als $n$, denn es sind $n$ Summanden",
+              "warum": "Die Summanden sind nicht alle $1$: Für $n = 3$ ist $\\binom20 + \\binom21 + \\binom22 = 4$, nicht $3$."
+            }
+          ],
+          "zeile": "Nach Korollar 3.30 (Lehrsatz mit $a = b = 1$) ist $\\sum_{j=0}^{n-1} \\binom{n-1}{j} = 2^{n-1}$ für $n \\ge 2$; für $n = 1$ steht $\\binom00 = 1 = 2^0$ direkt da.",
+          "grund": "Korollar 3.30 gilt für $n - 1 \\in \\N$; den Fall $n - 1 = 0$ prüft man von Hand.",
+          "stuetzt": [
+            "s-binom"
+          ]
+        },
+        {
+          "frage": "Was steht am Ende, und wie prüfst du es?",
+          "wahl": [
+            {
+              "md": "$n \\cdot 2^{n-1}$; Probe $n = 6$: $6 \\cdot 32 = 192$",
+              "richtig": true
+            },
+            {
+              "md": "$2^{n-1}$; der Faktor $n$ fällt beim Verschieben weg",
+              "warum": "Der Faktor $n$ steht vor der Summe und bleibt. Probe $n = 2$: $1 \\cdot \\binom21 + 2 \\cdot \\binom22 = 4$, aber $2^1 = 2$."
+            },
+            {
+              "md": "$n \\cdot 2^n$; Probe $n = 1$: $1 \\cdot 2 = 2$",
+              "warum": "Für $n = 1$ ist die Summe $0 \\cdot 1 + 1 \\cdot 1 = 1$, nicht $2$. Eine Probe muss an der Summe selbst geführt werden."
+            }
+          ],
+          "zeile": "Also $\\sum_{k=0}^{n} k\\binom nk = n \\cdot 2^{n-1}$ für alle $n \\in \\N$. Probe $n = 6$: $6 \\cdot 2^5 = 192$.",
+          "grund": "Die Zeilen zusammengesetzt; die Probe stimmt mit dem direkten Nachrechnen überein.",
+          "stuetzt": []
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Der Summand $k = 0$ ist abgespalten (er ist $0$).",
+          "$k\\binom nk = n\\binom{n-1}{k-1}$ ist für $1 \\le k \\le n$ mit Fakultäten nachgerechnet.",
+          "Bei $j = k - 1$ laufen die Grenzen von $0$ bis $n - 1$.",
+          "Korollar 3.30 ist für $n - 1$ angewandt und der Fall $n = 1$ beachtet."
+        ]
+      }
+    },
+    {
+      "type": "truefalse",
+      "md": "$\\sum_{k=0}^n (-1)^k\\binom nk = 0$ für $n \\ge 1$.",
+      "answer": true,
+      "explain": "Lehrsatz mit $a = 1$, $b = -1$ (Korollar 3.30): $\\sum_{k=0}^{n} (-1)^k \\binom nk = (1 - 1)^n = 0$ für $n \\ge 1$. Es gibt also gleich viele Teilmengen gerader wie ungerader Größe.",
+      "id": "v2",
+      "teil": "typen"
     },
     {
       "id": "pascal-beweis",
       "type": "choice",
-      "label": "Beweis",
+      "label": "Abzählargumente",
       "md": "Begründe $\\binom nk + \\binom{n}{k+1} = \\binom{n+1}{k+1}$ durch Abzählen der $(k+1)$-elementigen Teilmengen einer Menge mit $n + 1$ Elementen, darunter $\\star$. Wofür steht $\\binom nk$?",
       "options": [
         {
@@ -312,133 +978,220 @@
           "correct": true
         },
         {
-          "md": "für die Teilmengen ohne $\\star$"
+          "md": "für die Teilmengen ohne $\\star$",
+          "why": "Ohne $\\star$ kommen alle $k + 1$ Elemente aus den anderen $n$; das sind $\\binom{n}{k+1}$ Teilmengen, der zweite Summand."
         },
         {
-          "md": "für alle Teilmengen mit $k$ Elementen der ganzen Menge"
+          "md": "für alle Teilmengen mit $k$ Elementen der ganzen Menge",
+          "why": "$\\binom nk$ zählt zwar $k$-elementige Teilmengen, aber von den $n$ anderen Elementen, nicht von der ganzen Menge mit $n + 1$ Elementen."
         },
         {
-          "md": "für die Teilmengen, die nur $\\star$ enthalten"
+          "md": "für die Teilmengen, die nur $\\star$ enthalten",
+          "why": "Die Menge $\\set{\\star}$ hat ein Element; gezählt werden Teilmengen mit $k + 1$ Elementen."
         },
         {
-          "md": "für die Anordnungen von $k$ Elementen"
+          "md": "für die Anordnungen von $k$ Elementen",
+          "why": "Binomialkoeffizienten zählen Auswahlen ohne Reihenfolge; Anordnungen von $k$ Elementen gibt es $k!$."
         }
       ],
-      "explain": "$\\binom{n+1}{k+1}$ zählt die $(k+1)$-elementigen Teilmengen. Teile sie in zwei Sorten:\n\n- **Mit $\\star$:** Die übrigen $k$ Elemente wählt man aus den anderen $n$. Das geht auf $\\binom nk$ Arten.\n- **Ohne $\\star$:** Alle $k + 1$ Elemente kommen aus den anderen $n$, also $\\binom{n}{k+1}$ Arten.\n\nZusammen ergibt das genau die Summe. Ein Abzählbeweis ersetzt hier eine lange Bruchrechnung."
+      "explain": "$\\binom{n+1}{k+1}$ zählt die $(k+1)$-elementigen Teilmengen. Teile sie in zwei Sorten:\n\n- **Mit $\\star$:** Die übrigen $k$ Elemente wählt man aus den anderen $n$, das geht auf $\\binom nk$ Arten.\n- **Ohne $\\star$:** Alle $k + 1$ Elemente kommen aus den anderen $n$, also $\\binom{n}{k+1}$ Arten.\n\nZusammen ergibt das die Summe. Es ist Lemma 3.27, $\\binom{n}{k-1} + \\binom nk = \\binom{n+1}{k}$, mit $k + 1$ statt $k$. Im Aufbau des Skripts ist das Zählargument kein Beweis des Lemmas, denn es setzt Satz 3.28 voraus, und dessen Beweis benutzt Lemma 3.27.",
+      "teil": "typen"
     },
     {
-      "id": "bernoulli-schritt",
-      "type": "choice",
-      "label": "Induktion",
-      "md": "Im Induktionsschritt der Bernoulli-Ungleichung multipliziert man $(1 + x)^n \\ge 1 + nx$ mit $(1 + x)$. Warum braucht man dafür $x \\ge -1$?",
-      "options": [
+      "id": "ana1-t-abzaehlen",
+      "type": "gang",
+      "teil": "typen",
+      "label": "Abzählargumente",
+      "titel": "Potenzmenge per Induktion zählen",
+      "md": "Korollar 3.31 auf einem zweiten Weg: Zeige per Induktion, dass eine Menge mit $n \\in \\N_0$ Elementen genau $2^n$ Teilmengen hat.",
+      "haben": [
+        "$a_1, a_2, \\dots$ paarweise verschieden, $M_0 = \\emptyset$ und $M_n = \\set{a_1, \\dots, a_n}$ für $n \\in \\N$"
+      ],
+      "wollen": {
+        "md": "$\\#\\mathcal P(M_n) = 2^n$ für alle $n \\in \\N_0$"
+      },
+      "zuege": [
         {
-          "md": "Damit $1 + x \\ge 0$ ist und die Ungleichung beim Multiplizieren erhalten bleibt.",
-          "correct": true
+          "frage": "Wie lautet der Anfang bei $n = 0$?",
+          "wahl": [
+            {
+              "md": "$\\mathcal P(\\emptyset) = \\set{\\emptyset}$ hat ein Element, und $2^0 = 1$",
+              "richtig": true
+            },
+            {
+              "md": "$\\mathcal P(\\emptyset) = \\emptyset$ hat kein Element",
+              "warum": "$\\emptyset \\subset \\emptyset$: Die leere Menge hat genau eine Teilmenge, sich selbst. Also ist $\\mathcal P(\\emptyset) = \\set{\\emptyset} \\ne \\emptyset$."
+            },
+            {
+              "md": "Der Anfang muss bei $n = 1$ liegen, $\\emptyset$ zählt nicht",
+              "warum": "Die Behauptung gilt für $n \\in \\N_0$, also auch für $M_0 = \\emptyset$; Satz 3.20 erlaubt den Startwert $0$."
+            }
+          ],
+          "zeile": "Anfang $n = 0$: $\\mathcal P(M_0) = \\set{\\emptyset}$ hat genau $1 = 2^0$ Element.",
+          "grund": "Die leere Menge ist Teilmenge jeder Menge, auch ihrer selbst.",
+          "stuetzt": [
+            "s-induktion-n0",
+            "def-potenzmenge",
+            "def-potenz"
+          ]
         },
         {
-          "md": "Damit $nx^2$ positiv ist."
+          "frage": "Es gelte $\\#\\mathcal P(M_n) = 2^n$. Wie zerlegst du $\\mathcal P(M_{n+1})$?",
+          "wahl": [
+            {
+              "md": "In $A = \\set{T : a_{n+1} \\notin T}$ und $B = \\set{T : a_{n+1} \\in T}$",
+              "richtig": true
+            },
+            {
+              "md": "In $\\mathcal P(M_n)$ und die Menge $\\set{M_{n+1}}$",
+              "warum": "Dabei fehlen alle Teilmengen, die $a_{n+1}$ und noch etwas anderes, aber nicht alles enthalten, etwa $\\set{a_1, a_{n+1}}$ für $n \\ge 2$."
+            },
+            {
+              "md": "In $\\mathcal P(M_n)$ und $\\mathcal P(\\set{a_{n+1}})$",
+              "warum": "$\\mathcal P(\\set{a_{n+1}}) = \\set{\\emptyset, \\set{a_{n+1}}}$: Mengen wie $\\set{a_1, a_{n+1}}$ fehlen, und $\\emptyset$ wird doppelt gezählt."
+            }
+          ],
+          "zeile": "Schritt: Gelte $\\#\\mathcal P(M_n) = 2^n$. Jedes $T \\subset M_{n+1}$ liegt in genau einer der Mengen $A = \\set{T : a_{n+1} \\notin T}$ und $B = \\set{T : a_{n+1} \\in T}$, also $\\#\\mathcal P(M_{n+1}) = \\#A + \\#B$.",
+          "grund": "Entweder $a_{n+1} \\in T$ oder nicht; $A \\cap B = \\emptyset$.",
+          "stuetzt": [
+            "def-potenzmenge"
+          ]
         },
         {
-          "md": "Damit $(1 + x)^n$ definiert ist."
+          "frage": "Wie viele Elemente hat $A$?",
+          "wahl": [
+            {
+              "md": "$2^n$, denn $A$ ist genau $\\mathcal P(M_n)$",
+              "richtig": true
+            },
+            {
+              "md": "$2^n - 1$, denn die leere Menge gehört zu $B$",
+              "warum": "$a_{n+1} \\notin \\emptyset$, also liegt $\\emptyset$ in $A$. $A$ ist ganz $\\mathcal P(M_n)$."
+            },
+            {
+              "md": "$2^{n+1}$, denn es sind Teilmengen von $M_{n+1}$",
+              "warum": "$2^{n+1}$ ist die behauptete Gesamtzahl. Ohne $a_{n+1}$ liegt $T$ schon in $M_n$."
+            }
+          ],
+          "zeile": "$A = \\mathcal P(M_n)$, nach IV also $\\#A = 2^n$.",
+          "grund": "$T \\subset M_{n+1}$ mit $a_{n+1} \\notin T$ heißt $T \\subset M_n$.",
+          "stuetzt": []
         },
         {
-          "md": "Damit der Induktionsanfang stimmt."
+          "frage": "Wie zählst du $B$?",
+          "wahl": [
+            {
+              "md": "$T \\mapsto T \\setminus \\set{a_{n+1}}$ ist bijektiv von $B$ auf $\\mathcal P(M_n)$",
+              "richtig": true
+            },
+            {
+              "md": "$B$ ist $\\mathcal P(M_{n+1})$ ohne $A$, hat also $2^{n+1} - 2^n$ Elemente",
+              "warum": "Das setzt $\\#\\mathcal P(M_{n+1}) = 2^{n+1}$ voraus, und genau das ist zu zeigen. Der Schluss wäre ein Zirkel."
+            },
+            {
+              "md": "$T \\mapsto T \\setminus \\set{a_{n+1}}$ ist injektiv, also $\\#B = 2^n$",
+              "warum": "Injektiv gibt nur $\\#B \\le 2^n$. Für Gleichheit braucht man auch surjektiv: Zu $S \\subset M_n$ ist $S \\cup \\set{a_{n+1}} \\in B$ ein Urbild."
+            }
+          ],
+          "zeile": "$T \\mapsto T \\setminus \\set{a_{n+1}}$ bildet $B$ bijektiv auf $\\mathcal P(M_n)$ ab, mit Umkehrung $S \\mapsto S \\cup \\set{a_{n+1}}$; also $\\#B = 2^n$.",
+          "grund": "Beide Abbildungen sind zueinander invers, denn $a_{n+1} \\notin S$ für $S \\subset M_n$; eine Bijektion erhält die Anzahl.",
+          "stuetzt": [
+            "def-bijektiv"
+          ]
         },
         {
-          "md": "Damit $x$ ganzzahlig ist."
+          "frage": "Wie schließt du den Schritt ab?",
+          "wahl": [
+            {
+              "md": "$\\#A + \\#B = 2^n + 2^n = 2^{n+1}$, Induktion ab $0$",
+              "richtig": true
+            },
+            {
+              "md": "$\\#A + \\#B = 2^n + 2^n = 2^{2n}$, Induktion ab $0$",
+              "warum": "$2^n + 2^n = 2 \\cdot 2^n = 2^{n+1}$. Mit $2^{2n}$ hätte $M_3$ schon $16$ Teilmengen statt $8$."
+            },
+            {
+              "md": "$\\#A \\cdot \\#B = 2^n \\cdot 2^n = 2^{2n}$, Induktion ab $0$",
+              "warum": "$A$ und $B$ sind disjunkt; Anzahlen disjunkter Mengen addiert man. $M_3$ hat $8$ Teilmengen, nicht $4 \\cdot 4 = 16$."
+            }
+          ],
+          "zeile": "$\\#\\mathcal P(M_{n+1}) = \\#A + \\#B = 2^n + 2^n = 2^{n+1}$. Nach Satz 3.20 mit $n_0 = 0$ hat $M_n$ für alle $n \\in \\N_0$ genau $2^n$ Teilmengen.",
+          "grund": "Disjunkte Zerlegung und $2 \\cdot 2^n = 2^{n+1}$.",
+          "stuetzt": [
+            "s-induktion-n0",
+            "def-potenz"
+          ]
         }
       ],
-      "explain": "Weil $x \\ge -1$, ist $1 + x \\ge 0$. Multipliziert man die Induktionsannahme damit, bleibt die Ungleichung erhalten:\n\n$$(1 + x)^{n+1} \\ge (1 + nx)(1 + x) = 1 + (n+1)x + nx^2 \\ge 1 + (n+1)x.$$\n\nIm letzten Schritt wird $nx^2 \\ge 0$ weggelassen. Ohne $x \\ge -1$ wäre $1 + x$ negativ, und das Multiplizieren würde die Ungleichung umdrehen."
-    },
-    {
-      "type": "numeric",
-      "label": "Klausur",
-      "md": "Welcher Koeffizient steht vor $x^3$ in $(2 - x)^6$?",
-      "answer": -160,
-      "tolerance": 0,
-      "placeholder": "Zahl",
-      "explain": "$\\binom63 \\cdot 2^3 \\cdot (-1)^3 = 20 \\cdot 8 \\cdot (-1) = -160$.",
-      "id": "v1"
-    },
-    {
-      "type": "truefalse",
-      "md": "$\\sum_{k=0}^n (-1)^k\\binom nk = 0$ für $n \\ge 1$.",
-      "answer": true,
-      "explain": "$(1 - 1)^n = 0$: Es gibt gleich viele Teilmengen gerader und ungerader Größe.",
-      "label": "Verständnis",
-      "id": "v2"
-    },
-    {
-      "type": "numeric",
-      "label": "Klausur",
-      "md": "Berechne $\\sum_{k=0}^{6} k\\binom6k$.",
-      "answer": 192,
-      "tolerance": 0,
-      "placeholder": "Zahl",
-      "explain": "$k\\binom nk = n\\binom{n-1}{k-1}$, also $6 \\cdot 2^5 = 192$.",
-      "id": "v3"
+      "reinschrift": {
+        "kriterien": [
+          "Der Anfang benutzt $\\mathcal P(\\emptyset) = \\set{\\emptyset}$.",
+          "Die Zerlegung nach $a_{n+1} \\in T$ oder $a_{n+1} \\notin T$ ist disjunkt.",
+          "$A = \\mathcal P(M_n)$ ist erkannt.",
+          "Für $B$ steht eine Bijektion mit Umkehrabbildung da, nicht nur Injektivität.",
+          "Die Summe $2^n + 2^n = 2^{n+1}$ und der Schluss mit Induktion ab $0$ stehen da."
+        ]
+      }
     },
     {
       "type": "truefalse",
       "md": "$\\binom{2n}{n}$ ist für $n \\ge 1$ gerade.",
       "answer": true,
-      "explain": "$\\binom{2n}{n} = 2\\binom{2n-1}{n-1}$, die beiden Summanden der Pascal-Rekursion sind gleich.",
-      "label": "Extrem",
-      "id": "v4"
+      "explain": "Pascal: $\\binom{2n}{n} = \\binom{2n-1}{n-1} + \\binom{2n-1}{n}$, und nach der Symmetrie sind beide Summanden gleich, denn $(2n - 1) - (n - 1) = n$. Also $\\binom{2n}{n} = 2\\binom{2n-1}{n-1}$.",
+      "label": "Aussage prüfen",
+      "id": "v4",
+      "teil": "typen"
     },
     {
       "type": "truefalse",
       "md": "Ist $p$ prim, so teilt $p$ jedes $\\binom pk$ mit $0 < k < p$.",
       "answer": true,
-      "explain": "$p$ steht im Zähler von $\\tfrac{p!}{k!(p - k)!}$, nicht im Nenner.",
-      "label": "Extrem",
-      "id": "v5"
+      "explain": "$p! = \\binom pk \\cdot k!\\,(p-k)!$, und $p$ teilt die linke Seite. Für $0 < k < p$ ist jeder Faktor von $k!$ und $(p-k)!$ eine Zahl zwischen $1$ und $p - 1$, also nicht durch $p$ teilbar; weil $p$ prim ist, teilt $p$ dann auch das Produkt $k!\\,(p-k)!$ nicht. Folglich teilt $p$ den Faktor $\\binom pk$.",
+      "id": "v5",
+      "teil": "typen"
     },
     {
       "id": "neu1",
       "type": "gen",
       "gen": "ana-binom",
       "level": 1,
-      "label": "Neuer Koeffizient"
+      "label": "Neuer Koeffizient",
+      "teil": "typen"
     },
     {
       "id": "neu2",
       "type": "gen",
       "gen": "ana-binom",
       "level": 2,
-      "label": "Ausmultiplizieren"
-    },
-    {
-      "id": "neu3",
-      "type": "gen",
-      "gen": "ana-binom",
-      "level": 3,
-      "label": "Bernoulli"
+      "label": "Ausmultiplizieren",
+      "teil": "typen"
     },
     {
       "id": "neu4",
       "type": "gen",
       "gen": "ana-binom",
-      "level": 4
+      "level": 4,
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-binom",
       "level": 4,
-      "id": "x41"
+      "id": "x41",
+      "teil": "typen"
     },
     {
       "id": "summary",
       "type": "summary",
+      "teil": "typen",
       "md": "Das Wichtigste:",
       "points": [
-        "$\\binom nk$ zählt die $k$-elementigen Teilmengen einer $n$-elementigen Menge.",
-        "Binomischer Lehrsatz: $(a + b)^n = \\sum_k \\binom nk a^{n-k} b^k$, ein Abzählargument.",
-        "Pascal: $\\binom nk + \\binom{n}{k+1} = \\binom{n+1}{k+1}$.",
-        "Bernoulli: $(1 + x)^n \\ge 1 + nx$ für $x \\ge -1$. Die Gerade ist die Tangente in $x = 0$.",
-        "Koeffizienten: $\\binom nk a^{n-k}b^k$, Vorzeichen nicht vergessen.",
-        "Identitäten über Zählen oder Einsetzen in den Lehrsatz beweisen."
+        "$\\binom nk = \\frac{n!}{k!\\,(n-k)!}$ zählt die $k$-elementigen Teilmengen einer $n$-elementigen Menge (Satz 3.28).",
+        "Pascal: $\\binom{n}{k-1} + \\binom nk = \\binom{n+1}{k}$ für alle $k \\in \\Z$, wenn $\\binom nk = 0$ außerhalb von $0 \\le k \\le n$.",
+        "Lehrsatz $(a + b)^n = \\sum_{k=0}^{n} \\binom nk a^{n-k} b^k$; im Beweis Indexverschiebung, Randterme abspalten, Pascal.",
+        "$a = b = 1$ und $a = 1$, $b = -1$ eingesetzt: $\\sum_k \\binom nk = 2^n$ und $\\sum_k (-1)^k \\binom nk = 0$.",
+        "Der Koeffizient von $x^k$ in $(a + bx)^n$ ist $\\binom nk a^{n-k} b^k$; das Vorzeichen von $b$ geht mit.",
+        "Eine $n$-elementige Menge hat $2^n$ Teilmengen (Korollar 3.31); gezählt wird danach, ob ein festes Element dabei ist."
       ]
     }
   ]

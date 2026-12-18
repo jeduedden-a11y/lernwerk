@@ -2,13 +2,24 @@
   "id": "ana1-exp",
   "title": "Die Exponentialfunktion",
   "subtitle": "Eine unendliche Summe, die überall konvergiert",
-  "source": "Skript Jarohs, Kapitel 11",
+  "source": "Skript Jarohs, Kapitel 11 (Definition und Satz 11.1 bis Definition 11.6)",
   "vault": [
     {
       "path": "02 Wiki/Mathematik/11 Analysis I/Exponentialfunktion.md",
       "title": "Exponentialfunktion"
     }
   ],
+  "teile": {
+    "film": "Teilsummen nähern e^x an",
+    "begriff": "exp als Reihe",
+    "satz": "Konvergenz, Funktionalgleichung, Eigenschaften",
+    "beweis": "Quotient, Cauchy-Produkt, Funktionalgleichung",
+    "typen": "Abschätzen und anwenden"
+  },
+  "moved": {
+    "v2": "ana1-winkelfunktionen",
+    "v3": "ana1-winkelfunktionen"
+  },
   "steps": [
     {
       "id": "film",
@@ -44,7 +55,8 @@
           },
           {
             "name": "T",
-            "expr": "1 + (n >= 1 ? x : 0) + (n >= 2 ? x^2/2 : 0) + (n >= 3 ? x^3/6 : 0) + (n >= 4 ? x^4/24 : 0) + (n >= 5 ? x^5/120 : 0) + (n >= 6 ? x^6/720 : 0) + (n >= 7 ? x^7/5040 : 0) + (n >= 8 ? x^8/40320 : 0) + (n >= 9 ? x^9/362880 : 0) + (n >= 10 ? x^10/3628800 : 0)"
+            "expr": "1 + (n >= 1 ? x : 0) + (n >= 2 ? x^2/2 : 0) + (n >= 3 ? x^3/6 : 0) + (n >= 4 ? x^4/24 : 0) + (n >= 5 ? x^5/120 : 0) + (n >= 6 ? x^6/720 : 0) + (n >= 7 ? x^7/5040 : 0) + (n >= 8 ? x^8/40320 : 0) + (n >= 9 ? x^9/362880 : 0) + (n >= 10 ? x^10/3628800 : 0)",
+            "color": "blue"
           }
         ],
         "readout": "Teilsumme bis $x^{{n|0}}$"
@@ -57,7 +69,7 @@
           "caption": "Nur der erste Summand: die Konstante $1$. Bei $x = 0$ stimmt sie schon, sonst nirgends."
         },
         {
-          "caption": "$1 + x$: eine Gerade, die Tangente an $e^x$ bei $0$.",
+          "caption": "$1 + x$: eine Gerade durch $(0, 1)$; sie liegt überall unter $e^x$ (Aufgabe unten).",
           "to": {
             "n": 1
           },
@@ -85,150 +97,21 @@
           },
           "dur": 2400
         }
-      ]
+      ],
+      "teil": "film"
     },
     {
       "id": "intuition",
       "type": "text",
-      "md": "Leitet man $\\sum \\tfrac{x^k}{k!}$ gliedweise ab, entsteht dieselbe Reihe: $\\exp$ ist ihre eigene Ableitung mit $\\exp(0) = 1$. Die wichtigste Eigenschaft ist $\\exp(x + y) = \\exp(x)\\exp(y)$; man beweist sie mit dem Cauchy-Produkt.",
-      "more": "Warum gerade diese Reihe? Leite sie summandenweise ab: Aus $\\tfrac{x^k}{k!}$ wird $\\tfrac{x^{k-1}}{(k-1)!}$, also genau der vorige Summand. Die Reihe reproduziert sich beim Ableiten selbst. Sie ist die Funktion, die ihre eigene Ableitung ist und bei $0$ den Wert $1$ hat. Das macht sie zum Modell für jedes Wachstum, das proportional zum Bestand ist.\n\nDie wichtigste Eigenschaft ist die **Funktionalgleichung** $\\exp(x + y) = \\exp(x)\\exp(y)$. Man beweist sie, indem man die beiden Reihen ausmultipliziert und die Summanden geschickt ordnet, und dabei taucht genau der binomische Lehrsatz auf.\n\nAus der Funktionalgleichung folgt fast alles andere: $\\exp(-x) = \\tfrac{1}{\\exp(x)}$, also ist $\\exp$ nie $0$; $\\exp(x) = \\exp(\\tfrac x2)^2 > 0$; und mit $e = \\exp(1)$ ist $\\exp(n) = e^n$. Deshalb schreibt man $e^x$."
+      "teil": "begriff",
+      "md": "Die Exponentialreihe $\\sum \\tfrac{z^k}{k!}$ sieht aus wie die geometrische Reihe, nur steht im Nenner $k!$. Die Fakultät wächst schneller als jede Potenz $|z|^k$, deshalb konvergiert die Reihe für **jede** komplexe Zahl $z$, und ihr Wert $\\exp(z)$ ist eine Funktion auf ganz $\\C$. Die Eigenschaft, aus der fast alles andere folgt, ist die **Funktionalgleichung** $\\exp(x + y) = \\exp(x)\\exp(y)$: Summen im Argument werden zu Produkten im Wert.",
+      "more": "Woher kommt die Funktionalgleichung? Multipliziert man die Reihen von $\\exp(x)$ und $\\exp(y)$ nach Cauchy, so sammelt das $k$-te Glied alle Produkte $\\tfrac{x^j}{j!}\\cdot\\tfrac{y^{k-j}}{(k-j)!}$. Der binomische Lehrsatz fasst sie zu $\\tfrac{(x+y)^k}{k!}$ zusammen, und das ist das $k$-te Glied der Reihe von $\\exp(x + y)$.\n\nAus der Funktionalgleichung folgt: $\\exp(z)\\exp(-z) = \\exp(0) = 1$, also wird $\\exp$ nie $0$; auf $\\R$ ist $\\exp$ positiv und streng wachsend; und $\\exp(n) = e^n$ mit $e = \\exp(1)$. Deshalb schreibt man $e^z$.\n\nAusblick auf Kapitel 13: Leitet man die Reihe gliedweise ab, wird aus $\\tfrac{x^k}{k!}$ der vorige Summand $\\tfrac{x^{k-1}}{(k-1)!}$. Die Exponentialfunktion ist ihre eigene Ableitung; dass man gliedweise ableiten darf, zeigen erst Satz 16.6 und Korollar 16.16 (Kapitel 16)."
     },
     {
       "id": "definition",
       "type": "text",
-      "md": "$\\exp(x) = \\sum_{k=0}^\\infty \\tfrac{x^k}{k!}$ konvergiert für jedes $x$ absolut, denn der Quotient $\\tfrac{|x|}{k+1}$ geht gegen $0$. Es gilt $\\exp(x + y) = \\exp(x)\\exp(y)$, $\\exp(x) > 0$, $\\exp(x) \\ge 1 + x$ und $e = \\exp(1)$. Die Umkehrfunktion ist $\\ln$.",
-      "more": "> [!definition] Exponentialfunktion\n> $$\\exp(x) = \\sum_{k=0}^\\infty \\frac{x^k}{k!} \\quad\\text{für alle } x \\in \\R \\text{ (sogar } x \\in \\C).$$\n> Die Reihe konvergiert für jedes $x$ absolut, nach dem Quotientenkriterium: $\\left|\\tfrac{x^{k+1}/(k+1)!}{x^k/k!}\\right| = \\tfrac{|x|}{k+1} \\to 0$.\n\n> [!satz] Eigenschaften\n> - $\\exp(x + y) = \\exp(x)\\exp(y)$ und $\\exp(0) = 1$,\n> - $\\exp(x) > 0$, $\\exp(-x) = \\tfrac{1}{\\exp(x)}$,\n> - $\\exp$ ist streng monoton wachsend, $\\exp(x) \\ge 1 + x$,\n> - $e = \\exp(1) = \\sum \\tfrac{1}{k!} = \\lim (1 + \\tfrac1n)^n$.\n\nDie Umkehrfunktion von $\\exp: \\R \\to (0, \\infty)$ ist der **natürliche Logarithmus** $\\ln$, mit $\\ln(xy) = \\ln x + \\ln y$."
-    },
-    {
-      "id": "genau",
-      "type": "widget",
-      "label": "Einstellen",
-      "md": "Wie viele Summanden braucht man für $e^2 \\approx 7{,}389$? **Stelle den Grad $n$ so ein, dass die Teilsumme bei $x = 2$ weniger als $0{,}01$ von $e^2$ abweicht.**",
-      "widget": "plot",
-      "params": {
-        "x": [
-          -1,
-          3
-        ],
-        "y": [
-          0,
-          12
-        ],
-        "vars": [
-          {
-            "name": "n",
-            "label": "Grad $n$",
-            "min": 0,
-            "max": 10,
-            "step": 1,
-            "value": 2,
-            "digits": 0
-          }
-        ],
-        "functions": [
-          {
-            "expr": "exp(x)",
-            "color": "gray",
-            "width": 4
-          },
-          {
-            "name": "T",
-            "expr": "1 + (n >= 1 ? x : 0) + (n >= 2 ? x^2/2 : 0) + (n >= 3 ? x^3/6 : 0) + (n >= 4 ? x^4/24 : 0) + (n >= 5 ? x^5/120 : 0) + (n >= 6 ? x^6/720 : 0) + (n >= 7 ? x^7/5040 : 0) + (n >= 8 ? x^8/40320 : 0) + (n >= 9 ? x^9/362880 : 0) + (n >= 10 ? x^10/3628800 : 0)"
-          }
-        ],
-        "points": [
-          {
-            "x": 2,
-            "on": "T",
-            "label": "Tₙ(2)"
-          }
-        ],
-        "readout": "$T_n(2) = {T(2)|4}$, $e^2 = {exp(2)|4}$, Abweichung ${exp(2) - T(2)|4}$"
-      },
-      "goal": {
-        "when": "abs(T(2) - exp(2)) < 0.01",
-        "hints": [
-          {
-            "when": "abs(T(2) - exp(2)) >= 0.01",
-            "text": "Die Abweichung ist noch {exp(2) - T(2)|4}."
-          }
-        ],
-        "solve": {
-          "n": 7
-        }
-      },
-      "explain": "Ab $n = 7$: $T_7(2) \\approx 7{,}3810$, Abweichung $0{,}008$. Für größere $x$ braucht man mehr Summanden, weil $\\tfrac{x^k}{k!}$ erst klein wird, wenn $k$ deutlich größer als $x$ ist."
-    },
-    {
-      "id": "ve1",
-      "type": "anim",
-      "md": "**Funktionalgleichung** $\\exp(x + y) = \\exp(x)\\exp(y)$ aus dem Cauchy-Produkt.",
-      "widget": "derivation",
-      "params": {
-        "start": 0,
-        "lines": [
-          {
-            "tex": "\\exp(x)\\exp(y) = \\sum_{n=0}^\\infty c_n",
-            "why": "Cauchy-Produkt, erlaubt wegen absoluter Konvergenz."
-          },
-          {
-            "tex": "c_n = \\sum_{k=0}^n \\frac{x^k}{k!} \\cdot \\frac{y^{n-k}}{(n-k)!}",
-            "why": "Alle Produkte mit Gesamtgrad $n$."
-          },
-          {
-            "tex": "= \\frac{1}{n!} \\sum_{k=0}^n \\binom nk x^k y^{n-k}",
-            "why": "$\\tfrac{n!}{k!\\,(n-k)!} = \\binom nk$."
-          },
-          {
-            "tex": "= \\frac{(x + y)^n}{n!}",
-            "why": "Binomischer Lehrsatz."
-          },
-          {
-            "tex": "\\textstyle\\sum_n c_n = \\exp(x + y)",
-            "why": "Die Funktionalgleichung."
-          }
-        ]
-      },
-      "int": [
-        "k"
-      ],
-      "timeline": [
-        {
-          "caption": "Produkt.",
-          "to": {
-            "k": 1
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Glieder.",
-          "to": {
-            "k": 2
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Erweitern.",
-          "to": {
-            "k": 3
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Binom.",
-          "to": {
-            "k": 4
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Ergebnis.",
-          "to": {
-            "k": 5
-          },
-          "dur": 900
-        }
-      ]
+      "teil": "begriff",
+      "md": "> [!definition] Exponentialfunktion (Definition und Satz 11.1, Definition 11.6)\n> Für $z \\in \\C$ ist $\\exp(z) := \\sum_{k=0}^\\infty \\tfrac{z^k}{k!}$; die Reihe konvergiert für jedes $z$ absolut. Die Zahl $e := \\exp(1)$ ist die Eulersche Zahl, dieselbe wie in Satz 9.24, und man schreibt $e^z := \\exp(z)$. Für rationales $x$ stimmt das mit der schon bekannten Potenz $e^x$ überein (Korollar 11.5.3).\n\n> [!beispiel] Beispiel\n> $\\exp(0) = 1$, denn nur der Summand $k = 0$ bleibt ($0^0 = 1$). Und $e = \\sum_{k\\ge0} \\tfrac{1}{k!} = 1 + 1 + \\tfrac12 + \\tfrac16 + \\dots \\approx 2{,}718$.\n\n> [!beispiel] Nichtbeispiel\n> Die geometrische Reihe $\\sum z^k$ hat dieselbe Bauart ohne Fakultät; sie konvergiert nur für $|z| < 1$. Erst der Nenner $k!$ macht die Reihe überall konvergent."
     },
     {
       "id": "notiz",
@@ -307,35 +190,508 @@
           }
         ],
         "explain": "Beide Reihen konvergieren absolut, also darf man sie nach Cauchy multiplizieren. Die Glieder $\\sum_{k} \\tfrac{x^k y^{n-k}}{k!(n-k)!}$ fasst der binomische Lehrsatz zu $\\tfrac{(x + y)^n}{n!}$ zusammen."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 11.1\n> Für jedes $z \\in \\C$ konvergiert $\\sum_{k\\ge0} \\tfrac{z^k}{k!}$ absolut.\n\n> [!satz] Satz 11.3 (Funktionalgleichung)\n> Für alle $x, y \\in \\C$ gilt $\\exp(x + y) = \\exp(x)\\exp(y)$.\n>\n> Der Beweis multipliziert die beiden Reihen nach Cauchy. Das ist nur erlaubt, weil beide **absolut** konvergieren; ohne absolute Konvergenz kann ein Cauchy-Produkt divergieren (Bemerkung 10.26).\n\n> [!satz] Korollar 11.4\n> Für $z \\in \\C$ und $n \\in \\N_0$ ist $\\exp(nz) = \\exp(z)^n$, insbesondere $\\exp(0) = 1$. Induktion: $\\exp((n+1)z) = \\exp(nz)\\exp(z)$ nach der Funktionalgleichung."
+    },
+    {
+      "id": "satz2",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Korollar 11.5 (Eigenschaften der Exponentialfunktion)\n> 1. Für $z \\in \\C$: $\\exp(z) \\ne 0$, $\\exp(-z) = \\tfrac{1}{\\exp(z)}$ und $\\overline{\\exp(z)} = \\exp(\\bar z)$.\n> 2. Für $x \\in \\R$: $|\\exp(ix)| = 1$, $\\exp(x) > 0$ (insbesondere reell), und $\\exp(x) < \\exp(y)$ für $y > x$.\n> 3. Für $x \\in \\Q$, $y \\in \\R$: $\\exp(xy) = \\exp(y)^x$, insbesondere $\\exp(x) = e^x$.\n>\n> In 2. ist $x \\in \\R$ nötig: $|\\exp(ix)| = 1$ bricht schon bei $x = i$, denn $|\\exp(i \\cdot i)| = \\exp(-1) = \\tfrac1e$; und »positiv« oder »wachsend« hat für nicht reelle Werte keinen Sinn.\n\n> [!tip] Ausblick (Bemerkung 11.2.2)\n> $e$ ist irrational, und für $x \\in \\R$ gilt $\\exp(x) = \\lim_{n\\to\\infty} \\bigl(1 + \\tfrac xn\\bigr)^n$. Beides zeigt das Skript später mit der Differentialrechnung."
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-exp-konvergenz",
+      "teil": "beweis",
+      "knoten": "s-exp-konvergenz",
+      "titel": "Die Exponentialreihe konvergiert",
+      "md": "Zeige: Für jedes $z \\in \\C$ konvergiert $\\sum_{k\\ge0} \\tfrac{z^k}{k!}$ absolut.",
+      "haben": [
+        "$z \\in \\C$"
+      ],
+      "wollen": {
+        "md": "$\\sum_{k\\ge0} \\tfrac{z^k}{k!}$ konvergiert absolut",
+        "entpackt": "$\\sum_{k\\ge0} \\tfrac{|z|^k}{k!} < \\infty$"
+      },
+      "zuege": [
+        {
+          "frage": "Welcher Wert von $z$ braucht eine eigene Behandlung?",
+          "wahl": [
+            {
+              "md": "$z = 0$: Dann sind alle Glieder ab $k = 1$ null",
+              "richtig": true
+            },
+            {
+              "md": "$|z| \\ge 1$: Dann wachsen die Potenzen $|z|^k$",
+              "warum": "Für $|z| \\ge 1$ läuft dasselbe Argument, nur ab einem späteren Index. Eine eigene Behandlung braucht nur der Wert, bei dem fast alle Glieder verschwinden."
+            },
+            {
+              "md": "$z < 0$ reell: Dann wechseln die Vorzeichen",
+              "warum": "Absolute Konvergenz schaut nur auf die Beträge $\\tfrac{|z|^k}{k!}$; Vorzeichen spielen keine Rolle."
+            }
+          ],
+          "zeile": "Für $z = 0$ ist $\\tfrac{0^k}{k!} = 0$ für $k \\ge 1$; die Reihe besteht nur aus dem Summanden $1$ und konvergiert absolut. Sei ab jetzt $z \\ne 0$.",
+          "grund": "Für $z = 0$ sind die Glieder ab $k = 1$ null; mit $z \\ne 0$ ist kein Glied $0$.",
+          "stuetzt": [
+            "def-absolut"
+          ]
+        },
+        {
+          "frage": "Welches Kriterium passt zu Gliedern mit Fakultät?",
+          "wahl": [
+            {
+              "md": "Quotientenkriterium: $\\Bigl|\\tfrac{z^{k+1}/(k+1)!}{z^k/k!}\\Bigr| = \\tfrac{|z|}{k+1}$",
+              "richtig": true
+            },
+            {
+              "md": "Wurzelkriterium: $\\sqrt[k]{k!} \\to 1$ wie $\\sqrt[k]{k}$, also $\\limsup = |z|$",
+              "warum": "$\\sqrt[k]{k!}$ strebt gegen $\\infty$, nicht gegen $1$: Es ist $k! \\ge (\\tfrac k2)^{k/2}$, also $\\sqrt[k]{k!} \\ge \\sqrt{k/2}$. Mit der falschen Grenze käme nur Konvergenz für $|z| < 1$ heraus."
+            },
+            {
+              "md": "Majorantenkriterium mit $\\sum |z|^k$",
+              "warum": "Die geometrische Reihe $\\sum |z|^k$ konvergiert nur für $|z| < 1$; für $|z| \\ge 1$ ist sie keine Majorante."
+            }
+          ],
+          "zeile": "Für $k \\in \\N_0$ ist $\\Bigl|\\dfrac{z^{k+1}/(k+1)!}{z^k/k!}\\Bigr| = \\dfrac{|z|}{k+1}$.",
+          "grund": "Es ist $\\tfrac{k!}{(k+1)!} = \\tfrac{1}{k+1}$ und $\\tfrac{|z|^{k+1}}{|z|^k} = |z|$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Wie klein wird der Quotient, und ab wann?",
+          "wahl": [
+            {
+              "md": "Für $k \\ge 2|z|$ ist er höchstens $\\tfrac12$",
+              "richtig": true
+            },
+            {
+              "md": "Für alle $k \\ge 0$ ist er höchstens $\\tfrac12$",
+              "warum": "Für $z = 3$ und $k = 0$ ist der Quotient $3$. Die Schranke gilt erst ab einem Index, der von $z$ abhängt."
+            },
+            {
+              "md": "Er strebt gegen $0$, also auch die Glieder; das genügt",
+              "warum": "Glieder, die gegen $0$ streben, reichen nicht: Bei $\\sum \\tfrac1k$ ist das so, und die Reihe divergiert. Das Kriterium verlangt, dass der $\\limsup$ der Quotienten kleiner als $1$ ist."
+            }
+          ],
+          "zeile": "Für $k \\ge 2|z|$ gilt $\\tfrac{|z|}{k+1} < \\tfrac{|z|}{2|z|} = \\tfrac12$; also ist $\\limsup_{k\\to\\infty} \\tfrac{|z|}{k+1} \\le \\tfrac12 < 1$.",
+          "grund": "Für $k \\ge 2|z|$ ist $k + 1 > 2|z|$. Endlich viele Anfangsglieder ändern den Limes superior nicht.",
+          "stuetzt": [
+            "def-limsup"
+          ]
+        },
+        {
+          "frage": "Welche Art von Konvergenz liefert das Kriterium?",
+          "wahl": [
+            {
+              "md": "Absolute Konvergenz, für jedes $z \\in \\C$",
+              "richtig": true
+            },
+            {
+              "md": "Nur Konvergenz; die absolute braucht ein eigenes Argument",
+              "warum": "Satz 10.18 liefert direkt absolute Konvergenz, denn das Kriterium schaut nur auf die Beträge der Glieder."
+            },
+            {
+              "md": "Konvergenz nur für $|z| < 1$, wie bei der geometrischen Reihe",
+              "warum": "Die Schranke $\\tfrac12$ gilt für jedes $z$, nur ab einem von $z$ abhängigen Index; über die Konvergenz entscheidet allein das Ende der Reihe."
+            }
+          ],
+          "zeile": "Nach dem Quotientenkriterium (Satz 10.18) konvergiert $\\sum_{k\\ge0} \\tfrac{z^k}{k!}$ absolut, und zwar für jedes $z \\in \\C$.",
+          "grund": "Alle Glieder sind ungleich $0$ und der $\\limsup$ der Quotienten ist kleiner als $1$.",
+          "stuetzt": [
+            "s-quotientenkriterium",
+            "def-absolut"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Der Fall $z = 0$ ist eigens erledigt.",
+          "Der Quotient ist richtig zu $\\tfrac{|z|}{k+1}$ vereinfacht.",
+          "Die Schranke $\\tfrac12$ gilt ab einem Index, der von $z$ abhängt (etwa $k \\ge 2|z|$), und ergibt $\\limsup < 1$.",
+          "Das Quotientenkriterium ist genannt und liefert absolute Konvergenz."
+        ]
       }
     },
     {
-      "type": "choice",
-      "md": "Warum ist $\\exp(x) > 0$ für alle $x \\in \\R$?",
-      "options": [
+      "type": "gang",
+      "id": "ana1-s-funktionalgleichung",
+      "teil": "beweis",
+      "knoten": "s-funktionalgleichung",
+      "titel": "exp(x + y) = exp(x) exp(y)",
+      "md": "Zeige: Für alle $x, y \\in \\C$ gilt $\\exp(x + y) = \\exp(x)\\exp(y)$.",
+      "haben": [
+        "$x, y \\in \\C$",
+        "$\\exp(z) = \\sum_{k\\ge0} \\tfrac{z^k}{k!}$ für $z \\in \\C$ (Satz 11.1)"
+      ],
+      "wollen": {
+        "md": "$\\exp(x + y) = \\exp(x)\\exp(y)$"
+      },
+      "zuege": [
         {
-          "md": "$\\exp(x)\\exp(-x) = \\exp(0) = 1$, und für $x \\ge 0$ ist $\\exp(x) \\ge 1$.",
-          "correct": true
+          "frage": "Was prüfst du, bevor du die beiden Reihen multiplizierst?",
+          "wahl": [
+            {
+              "md": "Dass beide Reihen absolut konvergieren",
+              "richtig": true
+            },
+            {
+              "md": "Dass beide Reihen konvergieren",
+              "warum": "Konvergenz reicht für den Produktsatz nicht: $\\sum \\tfrac{(-1)^k}{\\sqrt{k+1}}$ konvergiert, ihr Cauchy-Produkt mit sich selbst divergiert (Bemerkung 10.26)."
+            },
+            {
+              "md": "Dass alle Glieder beider Reihen positiv sind",
+              "warum": "$x$ und $y$ sind komplex, ihre Glieder haben kein Vorzeichen. Positivität braucht der Produktsatz auch gar nicht, sondern absolute Konvergenz."
+            }
+          ],
+          "zeile": "Nach Satz 11.1 konvergieren $\\sum \\tfrac{x^k}{k!}$ und $\\sum \\tfrac{y^k}{k!}$ absolut, mit Summen $\\exp(x)$ und $\\exp(y)$.",
+          "grund": "Die Exponentialreihe konvergiert für jedes komplexe Argument absolut.",
+          "stuetzt": [
+            "s-exp-konvergenz"
+          ]
         },
         {
-          "md": "Alle Summanden $\\tfrac{x^k}{k!}$ sind positiv.",
-          "why": "Für $x < 0$ sind die ungeraden Summanden negativ."
+          "frage": "Welche Reihe stellt das Produkt dar?",
+          "wahl": [
+            {
+              "md": "Das Cauchy-Produkt, $C_k = \\sum_{j=0}^k \\tfrac{x^j y^{k-j}}{j!\\,(k-j)!}$",
+              "richtig": true
+            },
+            {
+              "md": "Die gliedweise Produktreihe $\\sum_{k\\ge0} \\tfrac{x^k}{k!}\\cdot\\tfrac{y^k}{k!}$",
+              "warum": "Bei $x = y = 1$ ergibt sie $\\sum \\tfrac{1}{(k!)^2} \\approx 2{,}28$, aber $\\exp(1)^2 = e^2 \\approx 7{,}39$."
+            },
+            {
+              "md": "Die Reihe mit $C_k = \\sum_{j=0}^k \\tfrac{x^j y^{k-j}}{k!}$",
+              "warum": "Die Nenner multiplizieren sich zu $j!\\,(k-j)!$, nicht zu $k!$. Bei $x = y = 1$ und $k = 2$ ergäbe das $\\tfrac32$ statt $C_2 = \\tfrac12 + 1 + \\tfrac12 = 2$."
+            }
+          ],
+          "zeile": "Nach Satz 10.25 ist $\\exp(x)\\exp(y) = \\sum_{k\\ge0} C_k$ mit $C_k = \\sum_{j=0}^k \\dfrac{x^j}{j!}\\cdot\\dfrac{y^{k-j}}{(k-j)!}$.",
+          "grund": "Produktsatz für absolut konvergente Reihen, Teil 2: das Cauchy-Produkt.",
+          "stuetzt": [
+            "s-cauchyprodukt"
+          ]
         },
         {
-          "md": "Weil $e > 0$ ist."
+          "frage": "Wie bringst du $C_k$ in eine bekannte Form?",
+          "wahl": [
+            {
+              "md": "Mit $k!$ erweitern: $\\tfrac{1}{j!\\,(k-j)!} = \\tfrac{1}{k!}\\binom{k}{j}$",
+              "richtig": true
+            },
+            {
+              "md": "Den Bruch $\\tfrac{1}{j!\\,(k-j)!}$ durch $\\binom{k}{j}$ ersetzen",
+              "warum": "Es ist $\\binom kj = \\tfrac{k!}{j!\\,(k-j)!}$; es fehlt der Faktor $\\tfrac{1}{k!}$. Bei $k = 2$, $j = 1$ steht links $1$, rechts $2$."
+            },
+            {
+              "md": "Den Nenner $j!\\,(k-j)!$ durch $k!$ ersetzen",
+              "warum": "Das gilt nur für $j = 0$ und $j = k$. Für $k = 2$, $j = 1$ ist $1! \\cdot 1! = 1 \\ne 2$."
+            }
+          ],
+          "zeile": "$C_k = \\dfrac{1}{k!}\\sum_{j=0}^k \\dbinom{k}{j} x^j y^{k-j}$.",
+          "grund": "$\\binom{k}{j} = \\tfrac{k!}{j!\\,(k-j)!}$.",
+          "stuetzt": [
+            "def-binomial"
+          ]
         },
         {
-          "md": "Weil die Reihe konvergiert."
+          "frage": "Was ergibt $\\sum_{j=0}^k \\binom{k}{j} x^j y^{k-j}$?",
+          "wahl": [
+            {
+              "md": "$(x + y)^k$, nach dem binomischen Lehrsatz in $\\C$",
+              "richtig": true
+            },
+            {
+              "md": "$x^k + y^k$, die Mischterme fallen weg",
+              "warum": "Für $k = 2$ ist $(x+y)^2 = x^2 + 2xy + y^2$; der Mischterm $2xy$ fällt nicht weg."
+            },
+            {
+              "md": "$(x + y)^k$, aber nur für reelle $x, y$",
+              "warum": "Der binomische Lehrsatz benutzt nur die Körperaxiome und gilt deshalb auch in $\\C$ (Bemerkung 6.4)."
+            }
+          ],
+          "zeile": "Nach dem binomischen Lehrsatz ist $C_k = \\dfrac{(x + y)^k}{k!}$.",
+          "grund": "Der Lehrsatz (Satz 3.29) gilt nach Bemerkung 6.4 auch für komplexe Zahlen.",
+          "stuetzt": [
+            "s-binom"
+          ]
+        },
+        {
+          "frage": "Welche Reihe ist $\\sum_{k\\ge0} \\tfrac{(x+y)^k}{k!}$?",
+          "wahl": [
+            {
+              "md": "Die Exponentialreihe an der Stelle $x + y$",
+              "richtig": true
+            },
+            {
+              "md": "Eine Reihe, deren Konvergenz noch zu zeigen ist",
+              "warum": "Satz 11.1 gilt für jedes $z \\in \\C$, also auch für $z = x + y$; außerdem liefert schon der Produktsatz die Konvergenz."
+            },
+            {
+              "md": "Die Reihe von $\\exp(x) + \\exp(y)$",
+              "warum": "Bei $x = y = 0$ ist $\\sum \\tfrac{0^k}{k!} = 1$, aber $\\exp(0) + \\exp(0) = 2$."
+            }
+          ],
+          "zeile": "Also ist $\\exp(x)\\exp(y) = \\sum_{k\\ge0} \\dfrac{(x + y)^k}{k!} = \\exp(x + y)$.",
+          "grund": "Definition von $\\exp$ an der Stelle $z = x + y$.",
+          "stuetzt": [
+            "def-exp"
+          ]
         }
       ],
-      "explain": "Für $x < 0$ ist $\\exp(x) = \\tfrac{1}{\\exp(-x)}$ und $\\exp(-x) \\ge 1$.",
-      "label": "Positiv",
-      "id": "vq1"
+      "reinschrift": {
+        "kriterien": [
+          "Die absolute Konvergenz beider Reihen ist vor dem Produktsatz festgestellt.",
+          "$C_k$ ist als Diagonalsumme mit den Nennern $j!\\,(k-j)!$ angesetzt.",
+          "Mit $\\tfrac{1}{k!}$ ist erweitert und $\\binom{k}{j}$ erkannt.",
+          "Der binomische Lehrsatz für komplexe Zahlen ist genannt; die Schlusszeile ist $\\exp(x + y)$."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-exp-eigenschaften",
+      "teil": "beweis",
+      "knoten": "s-exp-eigenschaften",
+      "titel": "exp ist positiv und wächst",
+      "md": "Zeige aus der Funktionalgleichung: $\\exp(z) \\ne 0$, $\\exp(-z) = \\tfrac{1}{\\exp(z)}$ und $\\overline{\\exp(z)} = \\exp(\\bar z)$ für $z \\in \\C$; für $x, y \\in \\R$ ist $\\exp(x) > 0$, aus $x < y$ folgt $\\exp(x) < \\exp(y)$, und $|\\exp(ix)| = 1$.",
+      "haben": [
+        "$\\exp(x + y) = \\exp(x)\\exp(y)$ für $x, y \\in \\C$",
+        "$\\exp(0) = 1$",
+        "$\\exp(z) = \\sum_{k\\ge0} \\tfrac{z^k}{k!}$"
+      ],
+      "wollen": {
+        "md": "$\\exp(z) \\ne 0$, $\\exp(-z) = \\tfrac{1}{\\exp(z)}$, $\\overline{\\exp(z)} = \\exp(\\bar z)$; auf $\\R$: $\\exp > 0$, streng wachsend, $|\\exp(ix)| = 1$"
+      },
+      "zuege": [
+        {
+          "frage": "Wie zeigst du $\\exp(z) \\ne 0$?",
+          "wahl": [
+            {
+              "md": "Über $\\exp(z)\\exp(-z) = \\exp(0) = 1$",
+              "richtig": true
+            },
+            {
+              "md": "Alle Summanden $\\tfrac{z^k}{k!}$ sind ungleich $0$",
+              "warum": "Für $z = 0$ stimmt das nicht, und eine Summe von Zahlen ungleich $0$ kann trotzdem $0$ sein, etwa $1 + (-1)$."
+            },
+            {
+              "md": "$\\exp(z) = e^z$, und eine Potenz von $e \\ne 0$ ist nie $0$",
+              "warum": "Zirkel: $e^z$ ist für komplexes $z$ gerade über $\\exp$ erklärt. Potenzregeln für komplexe Exponenten stehen noch nicht zur Verfügung."
+            }
+          ],
+          "zeile": "Für $z \\in \\C$ ist $\\exp(z)\\exp(-z) = \\exp(z - z) = \\exp(0) = 1$. Also $\\exp(z) \\ne 0$ und $\\exp(-z) = \\tfrac{1}{\\exp(z)}$.",
+          "grund": "Funktionalgleichung mit $x = z$, $y = -z$. Ein Produkt, das $1$ ist, hat keinen Faktor $0$.",
+          "stuetzt": [
+            "s-funktionalgleichung"
+          ]
+        },
+        {
+          "frage": "Was weißt du über $\\exp(x)$ für reelles $x > 0$?",
+          "wahl": [
+            {
+              "md": "$\\exp(x) = 1 + x + \\sum_{k\\ge2} \\tfrac{x^k}{k!} > 1$",
+              "richtig": true
+            },
+            {
+              "md": "$\\exp(x) > 1$, weil $\\exp$ wächst und $\\exp(0) = 1$ ist",
+              "warum": "Zirkel: Die Monotonie ist erst zu zeigen, und ihr Beweis braucht gerade diesen Schritt."
+            },
+            {
+              "md": "$\\exp(x) > 0$, weil alle Partialsummen positiv sind",
+              "warum": "Grenzwerte positiver Folgen sind nur $\\ge 0$: $\\tfrac1n > 0$, aber $\\tfrac1n \\to 0$. Man braucht eine feste positive untere Schranke wie $1 + x$."
+            }
+          ],
+          "zeile": "Für $x > 0$ sind alle Partialsummen $\\sum_{k=0}^n \\tfrac{x^k}{k!}$ reell und für $n \\ge 1$ mindestens $1 + x$. Also ist $\\exp(x)$ reell und $\\exp(x) \\ge 1 + x > 1$.",
+          "grund": "Die Summanden ab $k = 2$ sind $\\ge 0$. Grenzwerte erhalten $\\le$ (Satz 9.17), und der Grenzwert reeller Zahlen ist reell (Korollar 9.11).",
+          "stuetzt": [
+            "def-exp",
+            "s-ordnung",
+            "s-komplexe-folge"
+          ]
+        },
+        {
+          "frage": "Wie erhältst du das Vorzeichen für $x < 0$?",
+          "wahl": [
+            {
+              "md": "Über $\\exp(x) = \\tfrac{1}{\\exp(-x)}$ mit $-x > 0$",
+              "richtig": true
+            },
+            {
+              "md": "Aus der Reihe: Die Summanden mit geradem $k$ überwiegen",
+              "warum": "Das lässt sich so nicht ablesen: Für $x = -3$ ist schon die Partialsumme $1 + x = -2$ negativ. Die Vorzeichen der Partialsummen wechseln."
+            },
+            {
+              "md": "Über $\\exp(x) = -\\exp(-x)$, Spiegelung am Ursprung",
+              "warum": "Das wäre eine ungerade Funktion; dann wäre $\\exp(0) = -\\exp(0)$, also $0$, aber $\\exp(0) = 1$."
+            }
+          ],
+          "zeile": "Für $x < 0$ ist $-x > 0$, also $\\exp(-x) > 1$ und $\\exp(x) = \\tfrac{1}{\\exp(-x)} \\in (0, 1)$. Mit $\\exp(0) = 1$ ist $\\exp(x) > 0$ für alle $x \\in \\R$.",
+          "grund": "Zeile 1 und Zeile 2; der Kehrwert einer Zahl größer als $1$ liegt in $(0, 1)$.",
+          "stuetzt": [
+            "s-funktionalgleichung",
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Wie vergleichst du $\\exp(y)$ mit $\\exp(x)$ für reelle $y > x$?",
+          "wahl": [
+            {
+              "md": "$\\exp(y) = \\exp(y - x)\\exp(x)$ mit $\\exp(y - x) > 1$",
+              "richtig": true
+            },
+            {
+              "md": "Jeder Summand $\\tfrac{x^k}{k!}$ wächst in $x$",
+              "warum": "Für negative $x$ nicht: $\\tfrac{x^2}{2}$ fällt auf $(-\\infty, 0]$."
+            },
+            {
+              "md": "$\\exp(y) - \\exp(x) = \\exp(y - x) > 0$",
+              "warum": "Die Funktionalgleichung macht aus Summen Produkte, nicht aus Differenzen Differenzen: Für $x = 0$, $y = 1$ ist $e - 1 \\ne e$."
+            }
+          ],
+          "zeile": "Für $y > x$ ist $y - x > 0$, also $\\exp(y) = \\exp(y - x)\\exp(x) > \\exp(x)$, denn $\\exp(y - x) > 1$ und $\\exp(x) > 0$.",
+          "grund": "Funktionalgleichung mit $(y - x) + x$; dann Zeile 2 und Zeile 3.",
+          "stuetzt": [
+            "s-funktionalgleichung",
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Warum gilt $\\overline{\\exp(z)} = \\exp(\\bar z)$?",
+          "wahl": [
+            {
+              "md": "Konjugieren vertauscht mit Summe, Produkt und Grenzwert",
+              "richtig": true
+            },
+            {
+              "md": "Weil $\\overline{\\exp(z)} = \\exp(-z)$ ist",
+              "warum": "Bei $z = 1$ ist $\\exp(-1) = \\tfrac1e$, aber $\\overline{\\exp(1)} = e$."
+            },
+            {
+              "md": "Weil die Koeffizienten reell sind, ist $\\exp(z)$ reell",
+              "warum": "Reelle Koeffizienten machen nur Werte an reellen Stellen reell. $\\exp(i)$ hat den Imaginärteil $1 - \\tfrac16 + \\tfrac1{120} - \\dots \\ge \\tfrac56 > 0$."
+            }
+          ],
+          "zeile": "Für jede Partialsumme gilt $\\overline{\\sum_{k=0}^n \\tfrac{z^k}{k!}} = \\sum_{k=0}^n \\tfrac{\\bar z^k}{k!}$; im Grenzwert folgt $\\overline{\\exp(z)} = \\exp(\\bar z)$.",
+          "grund": "$\\overline{a + b} = \\bar a + \\bar b$, $\\overline{ab} = \\bar a\\,\\bar b$, und eine komplexe Folge konvergiert genau dann, wenn Real- und Imaginärteil konvergieren.",
+          "stuetzt": [
+            "s-komplexe-folge"
+          ]
+        },
+        {
+          "frage": "Was folgt für $w := \\exp(ix)$ mit $x \\in \\R$?",
+          "wahl": [
+            {
+              "md": "$\\bar w = \\exp(-ix)$, also $|w|^2 = w\\bar w = 1$",
+              "richtig": true
+            },
+            {
+              "md": "$|w| = \\exp(|ix|) = \\exp(|x|)$",
+              "warum": "Der Betrag geht nicht durch $\\exp$ hindurch: Schon für reelles Argument ist $|\\exp(-1)| = \\tfrac1e \\ne e = \\exp(|-1|)$."
+            },
+            {
+              "md": "$\\bar w = \\exp(ix)$, also ist $w$ reell",
+              "warum": "$\\overline{ix} = -ix$, nicht $ix$; konjugiert wird das Argument, und das Vorzeichen des Imaginärteils kippt."
+            }
+          ],
+          "zeile": "Für $x \\in \\R$ ist $\\overline{ix} = -ix$, also $\\overline{\\exp(ix)} = \\exp(-ix) = \\tfrac{1}{\\exp(ix)}$ und $|\\exp(ix)|^2 = \\exp(ix)\\,\\overline{\\exp(ix)} = 1$.",
+          "grund": "Zeile 5 und Zeile 1; $|w|^2 = w \\bar w$ für jede komplexe Zahl.",
+          "stuetzt": [
+            "s-funktionalgleichung",
+            "def-komplex"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$\\exp(z)\\exp(-z) = 1$ ist aus der Funktionalgleichung und $\\exp(0) = 1$ gewonnen.",
+          "Für $x > 0$ steht $\\exp(x) \\ge 1 + x > 1$, begründet über die Partialsummen und den Grenzübergang.",
+          "Für $x < 0$ ist $\\exp(x) = \\tfrac{1}{\\exp(-x)}$ benutzt, nicht die Vorzeichen der Summanden.",
+          "Die Monotonie folgt aus $\\exp(y) = \\exp(y - x)\\exp(x)$ mit $\\exp(y - x) > 1$.",
+          "$|\\exp(ix)| = 1$ folgt aus $\\overline{\\exp(ix)} = \\exp(-ix)$."
+        ]
+      }
+    },
+    {
+      "id": "ve1",
+      "type": "anim",
+      "md": "**Funktionalgleichung** $\\exp(x + y) = \\exp(x)\\exp(y)$ aus dem Cauchy-Produkt.",
+      "widget": "derivation",
+      "params": {
+        "start": 0,
+        "lines": [
+          {
+            "tex": "\\exp(x)\\exp(y) = \\sum_{n=0}^\\infty C_n",
+            "why": "Cauchy-Produkt, erlaubt wegen absoluter Konvergenz."
+          },
+          {
+            "tex": "C_n = \\sum_{k=0}^n \\frac{x^k}{k!} \\cdot \\frac{y^{n-k}}{(n-k)!}",
+            "why": "Alle Produkte mit Gesamtgrad $n$."
+          },
+          {
+            "tex": "= \\frac{1}{n!} \\sum_{k=0}^n \\binom nk x^k y^{n-k}",
+            "why": "$\\tfrac{n!}{k!\\,(n-k)!} = \\binom nk$."
+          },
+          {
+            "tex": "= \\frac{(x + y)^n}{n!}",
+            "why": "Binomischer Lehrsatz."
+          },
+          {
+            "tex": "\\textstyle\\sum_n C_n = \\exp(x + y)",
+            "why": "Die Funktionalgleichung."
+          }
+        ]
+      },
+      "int": [
+        "k"
+      ],
+      "timeline": [
+        {
+          "caption": "Das Produkt der beiden Reihen ist ihr Cauchy-Produkt, erlaubt wegen absoluter Konvergenz.",
+          "to": {
+            "k": 1
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Das $n$-te Glied sammelt alle Produkte vom Gesamtgrad $n$.",
+          "to": {
+            "k": 2
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Mit $n!$ erweitern: Es entstehen Binomialkoeffizienten.",
+          "to": {
+            "k": 3
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Der binomische Lehrsatz fasst die Summe zusammen.",
+          "to": {
+            "k": 4
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Die Summe dieser Glieder ist die Exponentialreihe an der Stelle $x + y$.",
+          "to": {
+            "k": 5
+          },
+          "dur": 900
+        }
+      ],
+      "teil": "beweis"
     },
     {
       "id": "positiv",
       "type": "choice",
-      "label": "Beweis",
+      "label": "Positivität",
       "md": "Folgere aus der Funktionalgleichung, dass $\\exp(x) > 0$ für alle $x$. Welche zwei Schritte reichen?",
       "options": [
         {
@@ -355,103 +711,315 @@
           "md": "$\\exp(x) = e^x$ und $e > 0$, ohne weitere Begründung."
         }
       ],
-      "explain": "Erstens: $\\exp(x) \\cdot \\exp(-x) = \\exp(x - x) = \\exp(0) = 1$. Also ist $\\exp(x) \\ne 0$ für alle $x$.\n\nZweitens: $\\exp(x) = \\exp\\left(\\tfrac x2 + \\tfrac x2\\right) = \\exp\\left(\\tfrac x2\\right)^2 \\ge 0$.\n\nZusammen: $\\exp(x) > 0$. Für $x \\ge 0$ sieht man das auch direkt an der Reihe, denn alle Summanden sind positiv. Für negative $x$ ist die Funktionalgleichung der elegante Weg."
+      "explain": "Erstens: $\\exp(x) \\cdot \\exp(-x) = \\exp(x - x) = \\exp(0) = 1$. Also ist $\\exp(x) \\ne 0$ für alle $x$.\n\nZweitens: $\\exp(x) = \\exp\\left(\\tfrac x2 + \\tfrac x2\\right) = \\exp\\left(\\tfrac x2\\right)^2 \\ge 0$; dabei ist $\\exp(\\tfrac x2)$ reell, weil alle Partialsummen reell sind.\n\nZusammen: $\\exp(x) > 0$. Das Skript geht anders vor (Korollar 11.5): Für $x > 0$ ist $\\exp(x) = 1 + x + \\sum_{k\\ge2} \\tfrac{x^k}{k!} > 1$ direkt aus der Reihe, für $x < 0$ ist $\\exp(x) = \\tfrac{1}{\\exp(-x)} \\in (0, 1)$.",
+      "teil": "beweis"
+    },
+    {
+      "type": "choice",
+      "md": "Warum ist $\\exp$ auf $\\R$ streng monoton wachsend?",
+      "options": [
+        {
+          "md": "Für $y > x$ ist $\\exp(y) = \\exp(y - x)\\exp(x)$ mit $\\exp(y - x) > 1$ und $\\exp(x) > 0$.",
+          "correct": true
+        },
+        {
+          "md": "Alle Summanden $\\tfrac{x^k}{k!}$ wachsen in $x$.",
+          "why": "Für $x < 0$ nicht: $\\tfrac{x^2}{2}$ fällt auf $(-\\infty, 0]$."
+        },
+        {
+          "md": "Weil $\\exp(x) > 0$ für alle $x$ gilt.",
+          "why": "Positiv heißt nicht wachsend, etwa $\\tfrac{1}{1 + x^2}$."
+        },
+        {
+          "md": "$e > 1$, also wächst $e^x$.",
+          "why": "$e^x$ ist für irrationales $x$ erst über $\\exp$ erklärt; der Schluss wäre ein Zirkel."
+        }
+      ],
+      "explain": "Die Funktionalgleichung zerlegt $\\exp(y) = \\exp\\bigl((y - x) + x\\bigr) = \\exp(y - x)\\exp(x)$. Für $y - x > 0$ ist $\\exp(y - x) > 1$ (direkt aus der Reihe), und $\\exp(x) > 0$; also $\\exp(y) > \\exp(x)$ (Korollar 11.5.2).",
+      "label": "Monotonie",
+      "id": "vq1",
+      "teil": "beweis"
+    },
+    {
+      "type": "gang",
+      "id": "ana1-t-e-schranken",
+      "teil": "typen",
+      "label": "Reihenwert abschätzen",
+      "titel": "e liegt zwischen 2,5 und 3",
+      "md": "Zeige $\\tfrac52 < e < 3$ für $e = \\exp(1)$.",
+      "haben": [
+        "$e = \\exp(1) = \\sum_{k\\ge0} \\tfrac{1}{k!}$"
+      ],
+      "wollen": {
+        "md": "$\\tfrac52 < e < 3$"
+      },
+      "zuege": [
+        {
+          "frage": "Welche Glieder rechnest du exakt aus?",
+          "wahl": [
+            {
+              "md": "$k = 0$ bis $3$: $1 + 1 + \\tfrac12 + \\tfrac16 = \\tfrac83$",
+              "richtig": true
+            },
+            {
+              "md": "$k = 0$ und $1$: $1 + 1 = 2$",
+              "warum": "Dann ist die untere Schranke nur $2$, das reicht für $\\tfrac52$ nicht; und $\\tfrac{1}{k!} \\le \\tfrac{1}{2^k}$ gilt ab $k = 2$ nicht ($\\tfrac12 > \\tfrac14$, $\\tfrac16 > \\tfrac18$)."
+            },
+            {
+              "md": "$k = 0$ bis $3$: $1 + 1 + \\tfrac12 + \\tfrac13 = \\tfrac{17}{6}$",
+              "warum": "$3! = 6$, nicht $3$; das letzte Glied ist $\\tfrac16$."
+            }
+          ],
+          "zeile": "$e = \\sum_{k=0}^3 \\tfrac{1}{k!} + \\sum_{k\\ge4} \\tfrac{1}{k!} = \\tfrac83 + \\sum_{k\\ge4} \\tfrac{1}{k!}$.",
+          "grund": "$1 + 1 + \\tfrac12 + \\tfrac16 = \\tfrac{16}{6} = \\tfrac83$; das Abspalten endlich vieler Glieder ändert die Konvergenz nicht.",
+          "stuetzt": [
+            "def-exp",
+            "s-reihe-anfang"
+          ]
+        },
+        {
+          "frage": "Was folgt sofort für die untere Schranke?",
+          "wahl": [
+            {
+              "md": "$e \\ge \\tfrac83$: Der Rest hat nur positive Glieder",
+              "richtig": true
+            },
+            {
+              "md": "$e > 3$: Der Rest hat unendlich viele positive Glieder",
+              "warum": "Unendlich viele positive Glieder können eine kleine Summe haben, etwa $\\sum_{k\\ge4} 2^{-k} = \\tfrac18$."
+            },
+            {
+              "md": "$e = \\tfrac83$: Die übrigen Glieder sind vernachlässigbar",
+              "warum": "Schon das Glied $\\tfrac{1}{4!} = \\tfrac1{24}$ ist positiv; vernachlässigbar heißt nicht null."
+            }
+          ],
+          "zeile": "Alle Glieder des Rests sind positiv, also ist $e - \\tfrac83 = \\sum_{k\\ge4} \\tfrac{1}{k!} \\ge 0$.",
+          "grund": "Die Partialsummen des Rests sind $\\ge 0$, und Grenzwerte erhalten $\\le$ (Satz 9.17).",
+          "stuetzt": [
+            "s-ordnung"
+          ]
+        },
+        {
+          "frage": "Womit vergleichst du $\\tfrac{1}{k!}$ für $k \\ge 4$?",
+          "wahl": [
+            {
+              "md": "Mit $\\tfrac{1}{2^k}$: Für $k \\ge 4$ ist $2^k \\le k!$",
+              "richtig": true
+            },
+            {
+              "md": "Mit $\\tfrac{1}{2^k}$: Für alle $k \\ge 0$ ist $2^k \\le k!$",
+              "warum": "Für $k = 1, 2, 3$ ist $2^k > k!$: $2 > 1$, $4 > 2$, $8 > 6$. Die Ungleichung gilt erst ab $k = 4$."
+            },
+            {
+              "md": "Mit $\\tfrac1k$: Für alle $k \\ge 1$ ist $k \\le k!$",
+              "warum": "Wahr, aber $\\sum \\tfrac1k$ divergiert; eine divergente Reihe ist keine Majorante, aus ihr folgt keine Schranke."
+            }
+          ],
+          "zeile": "Für $k \\ge 4$ gilt $2^k \\le k!$: Für $k = 4$ ist $16 \\le 24$, und aus $2^k \\le k!$ folgt $2^{k+1} = 2 \\cdot 2^k \\le 2 \\cdot k! \\le (k+1)\\,k! = (k+1)!$.",
+          "grund": "Induktion ab dem Startwert $4$; im Schritt ist $2 \\le k + 1$.",
+          "stuetzt": [
+            "s-induktion-n0"
+          ]
+        },
+        {
+          "frage": "Wie schätzt du den Rest $\\sum_{k\\ge4} \\tfrac{1}{k!}$ nach oben ab?",
+          "wahl": [
+            {
+              "md": "$\\le \\sum_{k\\ge4} \\tfrac{1}{2^k} = \\tfrac{1/16}{1 - 1/2} = \\tfrac18$",
+              "richtig": true
+            },
+            {
+              "md": "$\\le \\sum_{k\\ge4} \\tfrac{1}{2^k} = \\tfrac{1}{16}$",
+              "warum": "$\\tfrac1{16}$ ist nur das erste Glied. Die Summe ist $\\tfrac{1}{16}\\bigl(1 + \\tfrac12 + \\tfrac14 + \\dots\\bigr) = \\tfrac18$."
+            },
+            {
+              "md": "$\\le \\sum_{k\\ge4} \\tfrac{1}{2^k} = \\tfrac{1}{1 - 1/2} = 2$",
+              "warum": "$\\tfrac{1}{1-q}$ ist die Summe ab $k = 0$. Ab $k = 4$ kommt der Faktor $q^4 = \\tfrac1{16}$ dazu."
+            }
+          ],
+          "zeile": "Nach dem Majorantenkriterium ist $\\sum_{k\\ge4} \\tfrac{1}{k!} \\le \\sum_{k\\ge4} \\tfrac{1}{2^k} = \\tfrac{1/16}{1 - 1/2} = \\tfrac18$.",
+          "grund": "$\\tfrac{1}{k!} \\le \\tfrac{1}{2^k}$ für $k \\ge 4$ (Zeile 3); die geometrische Reihe ab $k = 4$ hat den Wert $\\tfrac{q^4}{1-q}$ mit $q = \\tfrac12$.",
+          "stuetzt": [
+            "s-majorante",
+            "s-geometrische-reihe"
+          ]
+        },
+        {
+          "frage": "Wie kommst du zu $\\tfrac52 < e < 3$?",
+          "wahl": [
+            {
+              "md": "$\\tfrac83 \\le e \\le \\tfrac{67}{24}$, dazu $\\tfrac52 < \\tfrac83$ und $\\tfrac{67}{24} < 3$",
+              "richtig": true
+            },
+            {
+              "md": "$\\tfrac83 \\le e \\le \\tfrac{131}{48}$, dazu $\\tfrac52 < \\tfrac83$ und $\\tfrac{131}{48} < 3$",
+              "warum": "Der Rest ist durch $\\tfrac18$ beschränkt, nicht durch $\\tfrac1{16}$; mit $\\tfrac1{16}$ wäre nur das erste Glied der Majorante gezählt."
+            },
+            {
+              "md": "$2 \\le e \\le \\tfrac{67}{24}$, dazu $\\tfrac{67}{24} < 3$; unten genügt $2$",
+              "warum": "Aus $e \\ge 2$ folgt nicht $e > \\tfrac52$. Die schärfere Schranke $\\tfrac83 > \\tfrac52$ aus Zeile 2 ist nötig."
+            }
+          ],
+          "zeile": "Zusammen: $\\tfrac83 \\le e \\le \\tfrac83 + \\tfrac18 = \\tfrac{67}{24} < 3$; wegen $\\tfrac83 > \\tfrac52$ liegt $e$ in $\\bigl(\\tfrac52, 3\\bigr)$.",
+          "grund": "$\\tfrac83 = \\tfrac{64}{24}$, $\\tfrac{67}{24} < \\tfrac{72}{24} = 3$ und $\\tfrac83 = \\tfrac{16}{6} > \\tfrac{15}{6} = \\tfrac52$.",
+          "stuetzt": []
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$\\tfrac83$ ist aus den Gliedern $k = 0$ bis $3$ richtig berechnet.",
+          "$2^k \\le k!$ ist per Induktion ab $k = 4$ bewiesen, mit dem Anfang $16 \\le 24$.",
+          "Der Vergleich mit $\\tfrac{1}{2^k}$ beginnt erst bei $k = 4$.",
+          "Der Rest der geometrischen Reihe ist richtig zu $\\tfrac18$ summiert."
+        ]
+      }
+    },
+    {
+      "id": "genau",
+      "type": "widget",
+      "md": "Wie viele Summanden braucht man für $e^2 \\approx 7{,}389$? **Stelle den Grad $n$ so ein, dass die Teilsumme bei $x = 2$ weniger als $0{,}01$ von $e^2$ abweicht.**",
+      "widget": "plot",
+      "params": {
+        "x": [
+          -1,
+          3
+        ],
+        "y": [
+          0,
+          12
+        ],
+        "vars": [
+          {
+            "name": "n",
+            "label": "Grad $n$",
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "value": 2,
+            "digits": 0
+          }
+        ],
+        "functions": [
+          {
+            "expr": "exp(x)",
+            "color": "gray",
+            "width": 4
+          },
+          {
+            "name": "T",
+            "expr": "1 + (n >= 1 ? x : 0) + (n >= 2 ? x^2/2 : 0) + (n >= 3 ? x^3/6 : 0) + (n >= 4 ? x^4/24 : 0) + (n >= 5 ? x^5/120 : 0) + (n >= 6 ? x^6/720 : 0) + (n >= 7 ? x^7/5040 : 0) + (n >= 8 ? x^8/40320 : 0) + (n >= 9 ? x^9/362880 : 0) + (n >= 10 ? x^10/3628800 : 0)"
+          }
+        ],
+        "points": [
+          {
+            "x": 2,
+            "on": "T",
+            "label": "Tₙ(2)"
+          }
+        ],
+        "readout": "$T_n(2) = {T(2)|4}$, $e^2 = {exp(2)|4}$, Abweichung ${exp(2) - T(2)|4}$"
+      },
+      "goal": {
+        "when": "abs(T(2) - exp(2)) < 0.01",
+        "hints": [
+          {
+            "when": "abs(T(2) - exp(2)) >= 0.01",
+            "text": "Die Abweichung ist noch {exp(2) - T(2)|4}."
+          }
+        ],
+        "solve": {
+          "n": 7
+        }
+      },
+      "explain": "Ab $n = 7$: $T_7(2) \\approx 7{,}3810$, Abweichung $0{,}008$. Für größere $x$ braucht man mehr Summanden, weil $\\tfrac{x^k}{k!}$ erst klein wird, wenn $k$ deutlich größer als $x$ ist.",
+      "teil": "typen"
     },
     {
       "id": "log",
       "type": "numeric",
-      "label": "Rechnen",
+      "label": "Funktionalgleichung anwenden",
       "md": "Berechne $e^{\\ln 5 + \\ln 2}$.",
       "answer": 10,
       "tolerance": 0.0001,
-      "explain": "$e^{\\ln 5 + \\ln 2} = e^{\\ln 5} \\cdot e^{\\ln 2} = 5 \\cdot 2 = 10$. Die Funktionalgleichung macht aus Summen im Exponenten Produkte."
+      "explain": "$e^{\\ln 5 + \\ln 2} = e^{\\ln 5} \\cdot e^{\\ln 2} = 5 \\cdot 2 = 10$. Die Funktionalgleichung macht aus Summen im Exponenten Produkte. Vorgriff: $\\ln$ wird erst in Kapitel 12 als Umkehrfunktion von $\\exp|_\\R$ eingeführt; hier zählt nur $e^{\\ln a} = a$.",
+      "teil": "typen"
     },
     {
       "id": "tangente",
       "type": "truefalse",
       "md": "Für alle $x \\in \\R$ gilt $e^x \\ge 1 + x$.",
       "answer": true,
-      "explain": "Für $x \\ge 0$ folgt das direkt aus der Reihe, weil alle weiteren Summanden nicht negativ sind. Für $x < 0$ zeigt man es mit der Konvexität oder mit $\\left(1 + \\tfrac xn\\right)^n \\to e^x$ und Bernoulli. Geometrisch: Die Tangente $1 + x$ liegt unter dem Graphen."
+      "explain": "Wahr, mit drei Fällen und nur Mitteln aus den Kapiteln 10 und 11.\n\n$x \\ge 0$: $e^x = 1 + x + \\sum_{k\\ge2} \\tfrac{x^k}{k!} \\ge 1 + x$, alle weiteren Summanden sind $\\ge 0$.\n\n$x < -1$: $1 + x < 0 < e^x$.\n\n$-1 \\le x < 0$: $e^x - 1 - x = \\sum_{k\\ge2} \\tfrac{x^k}{k!} = \\sum_{k\\ge2} (-1)^k b_k$ mit $b_k = \\tfrac{|x|^k}{k!}$. Wegen $\\tfrac{b_{k+1}}{b_k} = \\tfrac{|x|}{k+1} < 1$ ist $(b_k)$ eine monoton fallende Nullfolge, und das Leibniz-Restglied gibt $\\bigl|\\sum_{k\\ge3} (-1)^k b_k\\bigr| \\le b_3$. Also $e^x - 1 - x \\ge b_2 - b_3 = \\tfrac{x^2}{2} - \\tfrac{|x|^3}{6} = \\tfrac{x^2}{6}(3 - |x|) \\ge 0$.",
+      "teil": "typen",
+      "label": "Aussage prüfen"
     },
     {
       "type": "truefalse",
       "md": "$\\exp(z) \\ne 0$ für alle $z \\in \\mathbb{C}$.",
       "answer": true,
-      "explain": "$\\exp(z)\\exp(-z) = 1$.",
-      "label": "Verständnis",
-      "id": "v1"
-    },
-    {
-      "type": "truefalse",
-      "md": "$\\exp: \\mathbb{C} \\to \\mathbb{C}\\setminus\\{0\\}$ ist surjektiv, aber nicht injektiv.",
-      "answer": true,
-      "explain": "Polarform: $w = e^{\\ln|w| + i\\varphi}$; Periode $2\\pi i$.",
-      "label": "Klausur",
-      "id": "v2"
-    },
-    {
-      "type": "numeric",
-      "label": "Klausur",
-      "md": "Wie viele $z \\in \\mathbb{C}$ mit $|z| < 20$ erfüllen $e^z = 1$?",
-      "answer": 7,
-      "tolerance": 0,
-      "placeholder": "Anzahl",
-      "explain": "$z = 2\\pi ik$ mit $|k| \\le 3$, weil $2\\pi \\cdot 3 \\approx 18{,}8 < 20 < 25{,}1$.",
-      "id": "v3"
+      "explain": "$\\exp(z)\\exp(-z) = \\exp(0) = 1$ (Korollar 11.5.1). Ein Produkt, das $1$ ergibt, hat keinen Faktor $0$.",
+      "id": "v1",
+      "teil": "typen"
     },
     {
       "type": "truefalse",
       "md": "$e$ ist irrational.",
       "answer": true,
-      "explain": "Aus $e = \\tfrac pq$ würde $q!(e - \\sum_{k \\le q}\\tfrac{1}{k!})$ eine ganze Zahl echt zwischen $0$ und $1$.",
-      "label": "Extrem",
-      "id": "v4"
+      "explain": "Ausblick auf Bemerkung 11.2.2; das Skript zeigt es später mit der Differentialrechnung. Elementar: Aus $e = \\tfrac pq$ wäre $q!\\bigl(e - \\sum_{k=0}^q \\tfrac{1}{k!}\\bigr)$ eine ganze Zahl. Sie ist aber $\\sum_{k>q} \\tfrac{q!}{k!} < \\sum_{j\\ge1} \\tfrac{1}{(q+1)^j} = \\tfrac1q \\le 1$ und positiv, liegt also echt zwischen $0$ und $1$.",
+      "label": "Ausblick",
+      "id": "v4",
+      "teil": "typen"
     },
     {
       "id": "neu1",
       "type": "gen",
       "gen": "ana-exp",
       "level": 1,
-      "label": "Teilsumme"
-    },
-    {
-      "id": "neu2",
-      "type": "gen",
-      "gen": "ana-exp",
-      "level": 2,
-      "label": "Logarithmus"
+      "label": "Teilsumme",
+      "teil": "typen"
     },
     {
       "id": "neu3",
       "type": "gen",
       "gen": "ana-exp",
       "level": 3,
-      "label": "Fehler"
+      "label": "Fehler",
+      "teil": "typen"
+    },
+    {
+      "id": "neu2",
+      "type": "gen",
+      "gen": "ana-exp",
+      "level": 2,
+      "label": "Vorgriff: Logarithmus",
+      "teil": "typen"
     },
     {
       "id": "neu4",
       "type": "gen",
       "gen": "ana-exp",
-      "level": 4
+      "level": 4,
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-exp",
       "level": 4,
-      "id": "x41"
+      "id": "x41",
+      "teil": "typen"
     },
     {
       "id": "summary",
       "type": "summary",
       "md": "Das Wichtigste:",
       "points": [
-        "$\\exp(x) = \\sum \\tfrac{x^k}{k!}$ konvergiert für alle $x$ absolut.",
-        "Funktionalgleichung: $\\exp(x + y) = \\exp(x)\\exp(y)$. Daraus folgen Positivität und $\\exp(-x) = 1/\\exp(x)$.",
-        "$e = \\exp(1)$, und $\\ln$ ist die Umkehrfunktion von $\\exp$.",
-        "$e^x \\ge 1 + x$: Die Tangente in $0$ liegt unter dem Graphen.",
-        "$\\exp$ ist auf $\\mathbb{C}$ periodisch mit Periode $2\\pi i$ und nie null.",
-        "$\\exp(x + y) = \\exp(x)\\exp(y)$ folgt aus Cauchy-Produkt und binomischem Lehrsatz."
-      ]
+        "$\\exp(z) = \\sum \\tfrac{z^k}{k!}$ konvergiert für jedes $z \\in \\C$ absolut; der Quotient $\\tfrac{|z|}{k+1}$ fällt unter jede Schranke.",
+        "Die Funktionalgleichung $\\exp(x + y) = \\exp(x)\\exp(y)$ entsteht aus dem Cauchy-Produkt der beiden Reihen und dem binomischen Lehrsatz.",
+        "$\\exp$ wird nie $0$, und $\\exp(-z) = \\tfrac{1}{\\exp(z)}$; auf $\\R$ ist $\\exp$ positiv und streng wachsend.",
+        "$e = \\exp(1)$ liegt zwischen $\\tfrac83$ und $\\tfrac{67}{24}$, also zwischen $2{,}5$ und $3$.",
+        "Für alle reellen $x$ gilt $e^x \\ge 1 + x$."
+      ],
+      "teil": "typen"
     }
   ]
 }

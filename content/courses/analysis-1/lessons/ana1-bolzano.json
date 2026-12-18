@@ -1,0 +1,701 @@
+{
+  "id": "ana1-bolzano",
+  "title": "Der Satz von Bolzano-Weierstraß",
+  "subtitle": "Warum jede beschränkte Folge einen Häufungspunkt hat",
+  "source": "Skript Jarohs, Kapitel 9 (Satz 9.48, Beweis über Satz 9.43)",
+  "vault": [
+    {
+      "path": "02 Wiki/Mathematik/11 Analysis I/Satz von Bolzano-Weierstraß.md",
+      "title": "Satz von Bolzano-Weierstraß"
+    },
+    {
+      "path": "02 Wiki/Mathematik/11 Analysis I/Teilfolgen und Cauchy-Folgen.md",
+      "title": "Teilfolgen und Cauchy-Folgen"
+    },
+    {
+      "path": "02 Wiki/Mathematik/11 Analysis I/Intervallschachtelung.md",
+      "title": "Intervallschachtelung"
+    }
+  ],
+  "teile": {
+    "film": "Wo sich die Glieder sammeln",
+    "begriff": "Beschränkt in ℝ und ℂ",
+    "satz": "Bolzano-Weierstraß",
+    "beweis": "Erst Realteil, dann Imaginärteil",
+    "typen": "Den Satz anwenden"
+  },
+  "steps": [
+    {
+      "id": "film",
+      "type": "anim",
+      "teil": "film",
+      "md": "Die Folge $a_n = (-1)^n\\bigl(1 - \\tfrac1n\\bigr)$ bleibt in $[-1, 1]$ und springt hin und her. Wo sammeln sich ihre unendlich vielen Glieder?",
+      "widget": "nested-intervals",
+      "params": {
+        "a": "1 - 2^(2-n)",
+        "b": "1",
+        "range": [
+          -1.2,
+          1.2
+        ],
+        "steps": 7
+      },
+      "int": [
+        "n"
+      ],
+      "timeline": [
+        {
+          "caption": "Alle Glieder liegen in $I_1 = [-1, 1]$: unendlich viele Punkte in einem Intervall endlicher Länge."
+        },
+        {
+          "caption": "Halbieren. Beide Hälften enthalten unendlich viele Glieder, links die ungeraden $-(1 - \\tfrac1n)$, rechts die geraden $1 - \\tfrac1n$. Wir behalten $I_2 = [0, 1]$.",
+          "to": {
+            "n": 2
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Von $[0, 1]$ hat nur die rechte Hälfte $I_3 = [\\tfrac12, 1]$ unendlich viele Glieder; in der linken liegen bloß $a_1 = 0$ und $a_2 = \\tfrac12$.",
+          "to": {
+            "n": 3
+          },
+          "dur": 900
+        },
+        {
+          "caption": "So geht es weiter: $I_k = [1 - 2^{2-k}, 1]$ ist halb so lang wie $I_{k-1}$ und enthält alle geraden Glieder ab $n = 2^{k-2}$, also unendlich viele.",
+          "to": {
+            "n": 7
+          },
+          "dur": 2400
+        },
+        {
+          "caption": "Die Intervalle ziehen sich auf den Punkt $1$ zusammen, und die geraden Glieder laufen dorthin: $1$ ist ein Häufungspunkt. In einem beschränkten Bereich müssen sich unendlich viele Glieder irgendwo sammeln. Der Beweis des Skripts in Teil 4 nimmt einen anderen Weg, über den Limes superior."
+        }
+      ]
+    },
+    {
+      "id": "intuition",
+      "type": "text",
+      "teil": "begriff",
+      "md": "**Beschränkt** heißt: Alle Glieder liegen in einer Kugel, in $\\R$ also in einem Intervall, in $\\C$ in einer Kreisscheibe. Eine Folge hat aber unendlich viele Glieder, und unendlich viele Punkte finden in einem beschränkten Bereich nicht genug Platz, um alle einen festen Mindestabstand voneinander zu halten: Irgendwo häufen sie sich. Der Satz von Bolzano-Weierstraß macht daraus eine Aussage über **Teilfolgen**."
+    },
+    {
+      "id": "definition",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Beschränkte Folge (Definition und Bemerkung 9.1)\n> Eine Folge $(z_n)$ in $(M,d)$ ist beschränkt, wenn alle Glieder in einer Kugel $B_R(m)$ liegen. In $\\C$ heißt das: Es gibt $R > 0$ mit $|z_n| \\le R$ für alle $n$. In $\\R$ ist das dasselbe wie nach oben und nach unten beschränkt.\n\n> [!definition] Häufungspunkt (Definition 9.28)\n> $z \\in M$ heißt Häufungspunkt von $(z_n)$, wenn eine Teilfolge $(z_{n_k})_k$ gegen $z$ konvergiert.\n\n> [!beispiel] Beispiel\n> $z_n = i^n$ ist beschränkt, denn $|i^n| = 1$. Die Teilfolgen $(i^{4k})_k$, $(i^{4k+1})_k$, $(i^{4k+2})_k$, $(i^{4k+3})_k$ sind konstant gleich $1$, $i$, $-1$, $-i$. Das sind vier Häufungspunkte.\n\n> [!beispiel] Nichtbeispiel\n> $a_n = n$ ist nicht beschränkt. Jede Teilfolge erfüllt $a_{n_k} = n_k \\ge k$, ist also selbst unbeschränkt und divergent: Es gibt keinen Häufungspunkt."
+    },
+    {
+      "id": "notiz3",
+      "type": "note",
+      "title": "Satz von Bolzano-Weierstraß",
+      "path": "02 Wiki/Mathematik/11 Analysis I/Satz von Bolzano-Weierstraß.md",
+      "review": false,
+      "sections": [
+        {
+          "blocks": [
+            {
+              "md": "> [!info] Analysis I (Jarohs), Abschnitt 9.26 bis 9.50\n> Teil der Sammlung **Analysis I (Jarohs) MOC**.\n\n> [!abstract] Aussage\n> Jede beschränkte Folge reeller Zahlen besitzt eine konvergente Teilfolge.\n\n> [!info] Warum sollte das stimmen?\n> Unendlich viele Folgenglieder liegen in einem Intervall endlicher Länge. Halbiert man es immer wieder, bleibt stets eine Hälfte übrig, in der sich unendlich viele Glieder drängen. Diese Hälften ziehen sich auf einen einzigen Punkt zusammen, und eine Teilfolge läuft genau dorthin.\n\n> [!tip] Beweisidee in einem Satz\n> Intervall halbieren, immer die Hälfte mit unendlich vielen Gliedern behalten und aus jeder Hälfte ein Glied mit größerem Index nehmen."
+            }
+          ]
+        },
+        {
+          "title": "Voraussetzungen und wo sie gebraucht werden",
+          "blocks": [
+            {
+              "md": "- **V1: $(a_n)$ ist beschränkt.** Gebraucht in Schritt 1. Ohne sie: $a_n = n$; jede Teilfolge ist unbeschränkt, also divergent.\n- **V2: $\\mathbb{R}$ ist vollständig (Intervallschachtelung).** Gebraucht in Schritt 4. Ohne sie: In $\\mathbb{Q}$ ist $1;\\ 1{,}4;\\ 1{,}41;\\ 1{,}414;\\ \\dots$ beschränkt, aber jede Teilfolge strebt gegen $\\sqrt2 \\notin \\mathbb{Q}$."
+            }
+          ]
+        },
+        {
+          "title": "Beweis in Schritten",
+          "blocks": [
+            {
+              "md": "1. **Startintervall (V1).** Es gibt $A_0 < B_0$ mit $a_n \\in [A_0, B_0]$ für alle $n$.\n2. **Halbieren.** Für $[A_k, B_k]$ gelte: $a_n \\in [A_k, B_k]$ für unendlich viele $n$. Dann gilt das für mindestens eine der beiden Hälften, sonst lägen in $[A_k, B_k]$ nur endlich viele Glieder. Diese Hälfte heißt $[A_{k+1}, B_{k+1}]$; ihre Länge ist $(B_0 - A_0)/2^{k+1}$.\n3. **Teilfolge auswählen.** Wähle $n_1$ mit $a_{n_1} \\in [A_1, B_1]$ und dann jeweils $n_{k+1} > n_k$ mit $a_{n_{k+1}} \\in [A_{k+1}, B_{k+1}]$. Das geht, weil dort unendlich viele Indizes zur Wahl stehen, also auch einer jenseits von $n_k$.\n4. **Grenzpunkt (V2).** Die Intervalle sind ineinander geschachtelt, und ihre Längen gehen gegen $0$ (Archimedes: $2^k \\ge k$). Nach dem Intervallschachtelungsprinzip gibt es genau ein $h$ mit $h \\in [A_k, B_k]$ für alle $k$.\n5. **Konvergenz.** $a_{n_k}$ und $h$ liegen beide in $[A_k, B_k]$, also $|a_{n_k} - h| \\le (B_0 - A_0)/2^k \\to 0$. Damit gilt $a_{n_k} \\to h$. $\\blacksquare$\n\n> [!important] Schlüsselschritt\n> Schritt 2: Mindestens eine Hälfte enthält unendlich viele Glieder. Das ist ein Schubfachargument für unendliche Mengen. Es sichert, dass eine passende Hälfte existiert, sagt aber nicht, welche es ist. Deshalb liefert der Beweis kein Verfahren, um $h$ zu berechnen.\n\n> [!example] Grenzen und Varianten\n> - Die Teilfolge ist nicht eindeutig: $(-1)^n$ hat Teilfolgen mit Grenzwert $1$ und mit Grenzwert $-1$.\n> - Der Satz sagt nichts über die ganze Folge; $(-1)^n$ ist beschränkt und divergent.\n> - Anderer Beweis: Jede reelle Folge hat eine monotone Teilfolge („Gipfelstellen“); beschränkt und monoton heißt konvergent, siehe **Monotone Folgen**.\n> - Der Satz gilt auch in $\\mathbb{R}^n$: Ist $(x_k)_k$ eine beschränkte Folge im $\\mathbb{R}^n$, so ist jede ihrer $n$ Koordinatenfolgen beschränkt. Man wählt eine Teilfolge, auf der die erste Koordinate konvergiert, aus ihr eine weitere Teilfolge, auf der auch die zweite konvergiert, und so fort. Da jede Teilfolge einer konvergenten Folge denselben Grenzwert hat, bleibt die Konvergenz früherer Koordinaten erhalten; nach $n$ Auswahlschritten konvergieren alle Koordinaten, und das ist in $\\mathbb{R}^n$ gleichbedeutend mit Konvergenz der Teilfolge."
+            }
+          ]
+        },
+        {
+          "title": "Einordnung",
+          "blocks": [
+            {
+              "md": "- **Benutzt:** **Intervallschachtelung** (aus dem **Vollständigkeitsaxiom**), **Archimedisches Prinzip**, Teilfolgen aus **Teilfolgen und Cauchy-Folgen**.\n- **Wird benutzt von:** Cauchy-Folgen konvergieren in $\\mathbb{R}$; **Satz vom Maximum** für stetige Funktionen auf $[a, b]$ (siehe auch **Stetigkeit**); Kompaktheit abgeschlossener beschränkter Intervalle.\n\n> [!warning] Häufige Fehler\n> - Aus jedem Intervall „irgendein“ Glied wählen, ohne $n_{k+1} > n_k$ zu sichern. Dann entsteht keine Teilfolge.\n> - Folgern, die ganze Folge konvergiere.\n> - Das Intervallschachtelungsprinzip benutzen, ohne zu sagen, dass es aus der Vollständigkeit folgt."
+            }
+          ]
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "md": "In welchem Schritt des Halbierungsbeweises von Bolzano-Weierstraß geht die Vollständigkeit von $\\mathbb{R}$ ein?",
+        "options": [
+          {
+            "md": "Beim gemeinsamen Punkt $h$ der geschachtelten Intervalle",
+            "correct": true
+          },
+          {
+            "md": "Bei der Wahl des Startintervalls $[A_0, B_0]$"
+          },
+          {
+            "md": "Beim Argument, dass eine Hälfte unendlich viele Glieder enthält"
+          },
+          {
+            "md": "Bei der Wahl eines Index $n_{k+1} > n_k$"
+          }
+        ],
+        "explain": "Das Startintervall liefert die Beschränktheit, das Halbieren ein Schubfachargument, die Indexwahl die unendlich vielen Glieder. Erst die Intervallschachtelung braucht die Vollständigkeit: In $\\mathbb{Q}$ schrumpfen die Intervalle der Dezimalnäherungen von $\\sqrt2$ auf keinen rationalen Punkt."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "notiz1",
+      "type": "note",
+      "title": "Teilfolgen und Cauchy-Folgen",
+      "path": "02 Wiki/Mathematik/11 Analysis I/Teilfolgen und Cauchy-Folgen.md",
+      "review": false,
+      "sections": [
+        {
+          "blocks": [
+            {
+              "md": "> [!info] Analysis I (Jarohs), Abschnitt 9.26 bis 9.50\n> Teil der Sammlung **Analysis I (Jarohs) MOC**."
+            }
+          ]
+        },
+        {
+          "title": "Teilfolgen und Häufungspunkte",
+          "blocks": [
+            {
+              "md": "Für Indizes $n_1 < n_2 < n_3 < \\dots$ heißt $(a_{n_k})_k$ **Teilfolge** von $(a_n)$. Eine Zahl $h$ heißt **Häufungspunkt**, wenn eine Teilfolge gegen $h$ konvergiert. Konvergiert $(a_n)$ gegen $a$, so konvergiert jede Teilfolge gegen $a$. Beispiel: $(-1)^n$ hat die Häufungspunkte $1$ und $-1$, also keinen Grenzwert.\n\n**Limes superior und inferior** sind der größte und der kleinste Häufungspunkt einer beschränkten Folge. Sie existieren immer, und $(a_n)$ konvergiert genau dann, wenn beide übereinstimmen."
+            }
+          ]
+        },
+        {
+          "title": "Satz von Bolzano-Weierstraß",
+          "blocks": [
+            {
+              "md": "**Jede beschränkte Folge in $\\mathbb{R}$ (und in $\\mathbb{R}^n$) hat eine konvergente Teilfolge.** Beweis in Schritten, Voraussetzungen mit Gegenbeispielen und Varianten stehen in der eigenen Notiz **Satz von Bolzano-Weierstraß**."
+            }
+          ]
+        },
+        {
+          "title": "Cauchy-Folgen",
+          "blocks": [
+            {
+              "md": "$(a_n)$ heißt **Cauchy-Folge**, wenn\n$$\\forall \\varepsilon > 0\\ \\exists n_0\\ \\forall m, n \\ge n_0: \\ |a_n - a_m| < \\varepsilon.$$\nDie Glieder kommen sich also beliebig nahe, ohne dass ein Grenzwert genannt wird.\n\n**Cauchy-Kriterium:** In $\\mathbb{R}$ ist eine Folge genau dann konvergent, wenn sie eine Cauchy-Folge ist. In $\\mathbb{Q}$ gilt das nicht: Die Dezimalnäherungen $1;\\ 1{,}4;\\ 1{,}41;\\ \\dots$ von $\\sqrt2$ bilden eine Cauchy-Folge ohne rationalen Grenzwert."
+            }
+          ]
+        },
+        {
+          "title": "Wozu das gut ist",
+          "blocks": [
+            {
+              "md": "Das Cauchy-Kriterium beweist Konvergenz, wenn man den Grenzwert nicht kennt, etwa bei Reihen (**Konvergenzkriterien für Reihen**). **Bolzano-Weierstraß** liefert Existenzsätze wie den Satz vom Maximum stetiger Funktionen (**Zwischenwertsatz**)."
+            }
+          ]
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "md": "Welche Häufungspunkte hat $a_n = (-1)^n + \\tfrac1n$?",
+        "options": [
+          {
+            "md": "$-1$ und $1$",
+            "correct": true
+          },
+          {
+            "md": "nur $0$"
+          },
+          {
+            "md": "nur $1$"
+          },
+          {
+            "md": "$-1$, $0$ und $1$"
+          },
+          {
+            "md": "keine, die Folge ist unbeschränkt"
+          }
+        ],
+        "explain": "Die geraden Glieder $1 + \\tfrac1n$ gehen gegen $1$, die ungeraden $-1 + \\tfrac1n$ gegen $-1$. Nach Bolzano-Weierstraß hat jede beschränkte Folge mindestens einen."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "notiz2",
+      "type": "note",
+      "title": "Intervallschachtelung",
+      "path": "02 Wiki/Mathematik/11 Analysis I/Intervallschachtelung.md",
+      "review": false,
+      "sections": [
+        {
+          "blocks": [
+            {
+              "md": "> [!info] Analysis I (Jarohs), Beweis von Satz 5.13 und Übungsblatt 2\n> Teil der Sammlung **Analysis I (Jarohs) MOC**."
+            }
+          ]
+        },
+        {
+          "title": "Definition",
+          "blocks": [
+            {
+              "md": "Eine **Intervallschachtelung** ist eine Folge abgeschlossener Intervalle $I_n = [a_n, b_n]$ mit\n1. $I_{n+1} \\subseteq I_n$ für alle $n$,\n2. $b_n - a_n \\to 0$."
+            }
+          ]
+        },
+        {
+          "title": "Satz",
+          "blocks": [
+            {
+              "md": "In $\\mathbb{R}$ enthält der Durchschnitt $\\bigcap_n I_n$ genau eine Zahl.\n\nBeweis: $(a_n)$ wächst und ist durch $b_1$ beschränkt, also existiert $x = \\sup_n a_n$. Jedes $b_m$ ist obere Schranke aller $a_n$, also $a_m \\le x \\le b_m$ für alle $m$: $x$ liegt in jedem $I_m$. Läge auch $y$ im Durchschnitt, wäre $|x - y| \\le b_n - a_n$ für alle $n$, also $x = y$."
+            }
+          ]
+        },
+        {
+          "title": "Die Voraussetzungen sind nötig",
+          "blocks": [
+            {
+              "md": "- Offene Intervalle: $\\bigcap_n \\left(0, \\tfrac1n\\right) = \\emptyset$.\n- Rationale Zahlen: Die Intervalle $[1{,}4;\\ 1{,}5] \\supset [1{,}41;\\ 1{,}42] \\supset \\dots$ um $\\sqrt2$ haben in $\\mathbb{Q}$ keinen gemeinsamen Punkt."
+            }
+          ]
+        },
+        {
+          "title": "Anwendungen",
+          "blocks": [
+            {
+              "md": "- **Bisektion:** Intervall halbieren, die Hälfte mit Vorzeichenwechsel behalten. So beweist man den **Zwischenwertsatz** und berechnet Nullstellen.\n- Konstruktion von Wurzeln und Dezimaldarstellungen (**Wurzeln und Dichtheit**).\n- Beweis, dass $\\mathbb{R}$ überabzählbar ist (**Abzählbarkeit**)."
+            }
+          ]
+        }
+      ],
+      "check": {
+        "type": "truefalse",
+        "md": "Eine Intervallschachtelung abgeschlossener Intervalle, deren Längen gegen $0$ gehen, enthält in ihrem Durchschnitt genau einen Punkt.",
+        "answer": true,
+        "explain": "Die linken Ränder steigen, die rechten fallen, beide sind beschränkt: Sie konvergieren, und wegen $b_n - a_n \\to 0$ gegen denselben Punkt. Mehr als ein Punkt hätte positiven Abstand."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 9.48 (Bolzano-Weierstraß)\n> Jede beschränkte Folge $(z_n)$ in $\\C$ hat einen Häufungspunkt, also eine konvergente Teilfolge. Für reelle Folgen steckt das schon in Satz 9.43, Teil 3: Der Limes superior einer beschränkten Folge ist ein Häufungspunkt.\n>\n> - **Beschränkt** ist nötig: $a_n = n$ hat keine konvergente Teilfolge.\n> - **$\\R$ oder $\\C$** ist nötig, $\\Q$ reicht nicht: Die Dezimalnäherungen $1;\\ 1{,}4;\\ 1{,}41;\\ \\dots$ von $\\sqrt2$ liegen in $[1, 2]$, aber jede Teilfolge strebt gegen $\\sqrt2 \\notin \\Q$, hat also in $\\Q$ keinen Grenzwert.\n\n> [!warning] Grenze\n> Der Satz liefert eine konvergente Teilfolge, nicht die Konvergenz der Folge: $(-1)^n$ ist beschränkt und divergent. Er sagt auch nicht, welche Teilfolge. Konvergenz folgt erst, wenn eine beschränkte Folge genau einen Häufungspunkt hat (Aufgabentyp in Teil 5; in $\\R$ auch Korollar 9.44)."
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-bolzano",
+      "teil": "beweis",
+      "knoten": "s-bolzano",
+      "titel": "Erst Realteil, dann Imaginärteil",
+      "md": "Beweise Satz 9.48 wie das Skript: Eine beschränkte Folge in $\\C$ hat eine konvergente Teilfolge. Für reelle Folgen darfst du Satz 9.43 benutzen.",
+      "haben": [
+        "$(z_n)$ ist eine Folge in $\\C$",
+        "$|z_n| \\le R$ für alle $n$"
+      ],
+      "wollen": {
+        "md": "$(z_n)$ hat eine konvergente Teilfolge",
+        "entpackt": "Es gibt Indizes $m_1 < m_2 < \\dots$ und ein $z \\in \\C$ mit $z_{m_j} \\to z$ für $j \\to \\infty$."
+      },
+      "zuege": [
+        {
+          "frage": "Für reelle Folgen hilft Satz 9.43. Wie führst du die komplexe Folge auf reelle Folgen zurück?",
+          "wahl": [
+            {
+              "md": "Real- und Imaginärteil trennen: $a_n = \\operatorname{Re} z_n$, $b_n = \\operatorname{Im} z_n$",
+              "richtig": true
+            },
+            {
+              "md": "Die Beträge $|z_n|$ nehmen; sie sind reell und beschränkt",
+              "warum": "Eine konvergente Betragsfolge sagt nichts über die Punkte selbst: $z_n = i^n$ hat $|z_n| = 1$ für alle $n$, und doch konvergiert $(i^n)$ nicht."
+            },
+            {
+              "md": "Das Supremum $\\sup_n z_n$ der Glieder bilden, wie beim Limes superior",
+              "warum": "$\\C$ ist kein angeordneter Körper, ein Supremum komplexer Zahlen ist nicht erklärt. Satz 9.43 gilt nur für reelle Folgen."
+            }
+          ],
+          "zeile": "Setze $a_n := \\operatorname{Re} z_n$ und $b_n := \\operatorname{Im} z_n$. Das sind reelle Folgen mit $z_n = a_n + i\\,b_n$.",
+          "grund": "Jede komplexe Zahl zerfällt in Real- und Imaginärteil, und für reelle Folgen steht Satz 9.43 bereit.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Warum darfst du Satz 9.43, Teil 3, auf $(a_n)$ anwenden?",
+          "wahl": [
+            {
+              "md": "$|a_n| \\le |z_n| \\le R$, also ist $(a_n)$ beschränkt",
+              "richtig": true
+            },
+            {
+              "md": "$a_n \\le |z_n| \\le R$, also ist $(a_n)$ nach oben beschränkt; das reicht",
+              "warum": "Für einen Häufungspunkt verlangt Teil 3 Schranken nach beiden Seiten: $a_n = -n$ ist nach oben beschränkt und hat keinen. Hier gilt sogar $|a_n| \\le R$, und das muss man sagen."
+            },
+            {
+              "md": "$(a_n)$ konvergiert, da $(z_n)$ beschränkt ist",
+              "warum": "Beschränkt heißt nicht konvergent: Für $z_n = (-1)^n$ ist $a_n = (-1)^n$ beschränkt und divergent."
+            }
+          ],
+          "zeile": "Wegen $|a_n| = |\\operatorname{Re} z_n| \\le |z_n| \\le R$ ist $(a_n)$ beschränkt. Nach Satz 9.43, Teil 3, hat $(a_n)$ einen Häufungspunkt $a$, also eine Teilfolge $(a_{n_k})_k$ mit $a_{n_k} \\to a$.",
+          "grund": "$|\\operatorname{Re} w| \\le |w|$ für jedes $w \\in \\C$; der Limes superior einer beschränkten reellen Folge ist ein Häufungspunkt.",
+          "stuetzt": [
+            "def-beschraenkt",
+            "s-limsup-grenzwert"
+          ]
+        },
+        {
+          "frage": "Wie verfährst du mit dem Imaginärteil?",
+          "wahl": [
+            {
+              "md": "Satz 9.43 auf die Teilfolge $(b_{n_k})_k$ anwenden",
+              "richtig": true
+            },
+            {
+              "md": "Satz 9.43 auf $(b_n)$ anwenden: $b_{m_k} \\to b$",
+              "warum": "Die Indizes $m_k$ haben mit den $n_k$ nichts zu tun. Für $z_n = (-1)^n(1 - i)$ gilt $a_{2k} = 1$ und $b_{2k-1} = 1$, aber jedes $z_n$ ist $1 - i$ oder $-1 + i$, also weit weg von $1 + i$."
+            },
+            {
+              "md": "Nichts mehr tun: $(b_{n_k})_k$ konvergiert mit $(a_{n_k})_k$",
+              "warum": "Real- und Imaginärteil sind unabhängig: Für $z_n = 1 + i\\,(-1)^n$ und $n_k = k$ konvergiert $a_{n_k} = 1$, aber $b_{n_k} = (-1)^k$ nicht."
+            }
+          ],
+          "zeile": "$(b_{n_k})_k$ ist beschränkt, denn $|b_{n_k}| \\le |z_{n_k}| \\le R$. Nach Satz 9.43, Teil 3, hat sie eine Teilfolge $(b_{n_{k_j}})_j$ mit $b_{n_{k_j}} \\to b$ für ein $b \\in \\R$.",
+          "grund": "Satz 9.43 gilt für jede beschränkte reelle Folge, also auch für $(b_{n_k})_k$. Ihre Teilfolge wählt nur unter den Indizes $n_k$ aus.",
+          "stuetzt": [
+            "def-beschraenkt",
+            "s-limsup-grenzwert"
+          ]
+        },
+        {
+          "frage": "Was weißt du jetzt über die Realteile $(a_{n_{k_j}})_j$?",
+          "wahl": [
+            {
+              "md": "Sie konvergieren gegen $a$, als Teilfolge von $(a_{n_k})_k$",
+              "richtig": true
+            },
+            {
+              "md": "Sie konvergieren gegen einen vielleicht anderen Häufungspunkt $a'$",
+              "warum": "$(a_{n_{k_j}})_j$ wählt nur aus der konvergenten Folge $(a_{n_k})_k$ aus, und jede Teilfolge einer konvergenten Folge hat deren Grenzwert $a$ (Satz 9.32)."
+            },
+            {
+              "md": "Sie konvergieren gegen $a$, aber nur, falls $k_j = j$ gilt",
+              "warum": "Eine Teilfolge darf Indizes auslassen. Satz 9.32 verlangt nur $k_1 < k_2 < \\dots$, dann ist $(a_{n_{k_j}})_j$ eine Teilfolge von $(a_{n_k})_k$."
+            }
+          ],
+          "zeile": "Wegen $k_1 < k_2 < \\dots$ ist $(a_{n_{k_j}})_j$ eine Teilfolge der konvergenten Folge $(a_{n_k})_k$, also gilt $a_{n_{k_j}} \\to a$ für $j \\to \\infty$.",
+          "grund": "Satz 9.32: Jede Teilfolge einer konvergenten Folge konvergiert gegen denselben Grenzwert.",
+          "stuetzt": [
+            "s-teilfolge-grenzwert"
+          ]
+        },
+        {
+          "frage": "Wie folgt die Konvergenz der komplexen Glieder $z_{n_{k_j}}$?",
+          "wahl": [
+            {
+              "md": "Real- und Imaginärteil konvergieren, also $z_{n_{k_j}} \\to a + ib$",
+              "richtig": true
+            },
+            {
+              "md": "Die Beträge konvergieren, also $z_{n_{k_j}} \\to a + ib$",
+              "warum": "Konvergente Beträge erzwingen keine Konvergenz: $|i^n| = 1$ für alle $n$, aber $(i^n)$ divergiert. Der Schluss geht nur über Real- und Imaginärteil."
+            },
+            {
+              "md": "Aus $a_{n_k} \\to a$ und $b_{n_k} \\to b$ folgt $z_{n_k} \\to a + ib$",
+              "warum": "$b_{n_k} \\to b$ ist nicht gezeigt, nur die ausgedünnte Folge $(b_{n_{k_j}})_j$ konvergiert. Für $z_n = i\\,(-1)^n$ und $n_k = k$ ist $a_{n_k} = 0$, aber $b_{n_k} = (-1)^k$ divergiert."
+            }
+          ],
+          "zeile": "Mit $m_j := n_{k_j}$ gilt $m_1 < m_2 < \\dots$, und nach Korollar 9.11 folgt $z_{m_j} = a_{m_j} + i\\,b_{m_j} \\to a + ib$. Also hat $(z_n)$ die konvergente Teilfolge $(z_{m_j})_j$ und den Häufungspunkt $a + ib$.",
+          "grund": "Eine komplexe Folge konvergiert genau dann, wenn Real- und Imaginärteil konvergieren (Korollar 9.11, aus Satz 9.8). Eine Teilfolge einer Teilfolge ist wieder eine Teilfolge: Aus $k_j < k_{j+1}$ folgt $n_{k_j} < n_{k_{j+1}}$.",
+          "stuetzt": [
+            "s-komplexe-folge",
+            "def-teilfolge"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Real- und Imaginärteil sind als beschränkte reelle Folgen begründet: $|\\operatorname{Re} z_n|, |\\operatorname{Im} z_n| \\le |z_n| \\le R$.",
+          "Satz 9.43 (Teil 3) ist zuerst auf $(a_n)$ angewandt, dann auf die Teilfolge $(b_{n_k})_k$, nicht auf $(b_n)$.",
+          "$a_{n_{k_j}} \\to a$ ist mit Satz 9.32 begründet (Teilfolge einer konvergenten Folge).",
+          "Die Indizes $n_{k_j}$ wachsen streng, und $z_{n_{k_j}} \\to a + ib$ folgt mit Korollar 9.11."
+        ]
+      }
+    },
+    {
+      "id": "halbieren",
+      "type": "text",
+      "teil": "beweis",
+      "md": "**Ein zweiter Weg für $\\R$.** Ohne Limes superior geht es auch: Man halbiert ein Intervall mit unendlich vielen Gliedern immer wieder, wie im Film, und braucht dazu die Intervallschachtelung. Das Skript beweist den Satz über Satz 9.43; der Halbierungsbeweis macht das Bild aus Teil 1 zum Argument."
+    },
+    {
+      "id": "ve1",
+      "type": "anim",
+      "md": "**Bolzano-Weierstraß durch Halbieren:** eine Teilfolge in immer kleineren Intervallen.",
+      "widget": "derivation",
+      "params": {
+        "start": 0,
+        "lines": [
+          {
+            "tex": "a_n \\in [A, B] = I_0",
+            "why": "Alle Glieder liegen in einem Intervall."
+          },
+          {
+            "tex": "I_{k+1} \\subset I_k,\\ \\ |I_{k+1}| = \\tfrac12\\, |I_k|",
+            "why": "Eine Hälfte mit unendlich vielen Gliedern behalten."
+          },
+          {
+            "tex": "n_{k+1} > n_k,\\ \\ a_{n_{k+1}} \\in I_{k+1}",
+            "why": "Aus jedem Intervall ein Glied mit größerem Index."
+          },
+          {
+            "tex": "a_{n_k} \\to h,\\ \\ \\set{h} = \\textstyle\\bigcap_k I_k",
+            "why": "Intervallschachtelung."
+          }
+        ]
+      },
+      "int": [
+        "k"
+      ],
+      "timeline": [
+        {
+          "caption": "Beschränkt.",
+          "to": {
+            "k": 1
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Halbieren.",
+          "to": {
+            "k": 2
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Auswählen.",
+          "to": {
+            "k": 3
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Grenzwert.",
+          "to": {
+            "k": 4
+          },
+          "dur": 900
+        }
+      ],
+      "teil": "beweis"
+    },
+    {
+      "id": "bw-beweis",
+      "type": "order",
+      "label": "Beweis ordnen",
+      "md": "Ordne den Beweis von Bolzano-Weierstraß für eine Folge mit Gliedern in $[A, B]$.",
+      "items": [
+        "Setze $I_0 = [A, B]$. Es enthält alle Glieder, also unendlich viele.",
+        "Halbiere $I_k$. Eine Hälfte enthält unendlich viele Glieder, nenne sie $I_{k+1}$.",
+        "Wähle aus $I_{k+1}$ ein Glied $a_{n_{k+1}}$ mit $n_{k+1} > n_k$. Das geht, weil dort unendlich viele liegen.",
+        "Die $I_k$ sind geschachtelt mit Länge $\\tfrac{B - A}{2^k} \\to 0$, also gibt es genau einen Punkt $h$ in allen.",
+        "Wegen $|a_{n_k} - h| \\le \\tfrac{B - A}{2^k}$ konvergiert die Teilfolge gegen $h$."
+      ],
+      "explain": "Wichtig ist »unendlich viele« in Schritt 2: Nur so kann man in Schritt 3 immer einen noch späteren Index finden.",
+      "teil": "beweis"
+    },
+    {
+      "type": "gang",
+      "id": "ana1-t-bw-anwenden",
+      "teil": "typen",
+      "label": "Bolzano-Weierstraß anwenden",
+      "titel": "Ein Häufungspunkt erzwingt Konvergenz",
+      "md": "Sei $(z_n)$ eine beschränkte Folge in $\\C$ mit genau einem Häufungspunkt $a$. Zeige $z_n \\to a$. (Ohne Beschränktheit ist das falsch, siehe Bemerkung 9.34.)",
+      "haben": [
+        "$(z_n) \\subset \\C$ ist beschränkt",
+        "$a$ ist der einzige Häufungspunkt von $(z_n)$"
+      ],
+      "wollen": {
+        "md": "$z_n \\to a$",
+        "entpackt": "$\\forall \\varepsilon > 0\\ \\exists N\\ \\forall n \\ge N:\\ |z_n - a| < \\varepsilon$"
+      },
+      "zuege": [
+        {
+          "frage": "Die Voraussetzung spricht nur über konvergente Teilfolgen. Wie greifst du die Behauptung an?",
+          "wahl": [
+            {
+              "md": "Widerspruch: Angenommen, $(z_n)$ konvergiert nicht gegen $a$",
+              "richtig": true
+            },
+            {
+              "md": "Bolzano-Weierstraß auf $(z_n)$: Eine Teilfolge konvergiert, also gegen $a$",
+              "warum": "Das stimmt, betrifft aber nur die Glieder dieser einen Teilfolge. Über die übrigen Glieder sagt es nichts, und gerade sie könnten von $a$ fernbleiben. Gebraucht wird eine Teilfolge, die Abstand von $a$ hält."
+            },
+            {
+              "md": "Direkt: Sei $\\varepsilon > 0$; jede Teilfolge konvergiert gegen $a$, also …",
+              "warum": "Bekannt ist nur, dass konvergente Teilfolgen gegen $a$ gehen. Ob jede Teilfolge konvergiert, ist gerade die Frage."
+            }
+          ],
+          "zeile": "Angenommen, $z_n \\not\\to a$.",
+          "grund": "Im Widerspruch darf man eine passende Teilfolge erst bauen und dann die Voraussetzung über Häufungspunkte anwenden.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Was bedeutet $z_n \\not\\to a$ ausgeschrieben?",
+          "wahl": [
+            {
+              "md": "Ein $\\varepsilon > 0$, zu dem es für jedes $N$ ein $n \\ge N$ mit $|z_n - a| \\ge \\varepsilon$ gibt",
+              "richtig": true
+            },
+            {
+              "md": "Ein $\\varepsilon > 0$ und ein $n$ mit $|z_n - a| \\ge \\varepsilon$",
+              "warum": "Das gilt auch für konvergente Folgen: $z_n = a + \\tfrac1n$ hat $|z_1 - a| = 1$. Die Verneinung verlangt solche $n$ jenseits jeder Schwelle $N$."
+            },
+            {
+              "md": "Für jedes $\\varepsilon > 0$ und jedes $N$ ein $n \\ge N$ mit $|z_n - a| \\ge \\varepsilon$",
+              "warum": "Zu stark, der Quantor vor $\\varepsilon$ dreht sich bei der Verneinung um. Abwechselnd $a$ und $a + 1$ konvergiert nicht gegen $a$, aber nie ist $|z_n - a| \\ge 2$."
+            }
+          ],
+          "zeile": "Dann gibt es $\\varepsilon > 0$, so dass für jedes $N \\in \\N$ ein $n \\ge N$ mit $|z_n - a| \\ge \\varepsilon$ existiert.",
+          "grund": "Verneinung von $\\forall \\varepsilon > 0\\ \\exists N\\ \\forall n \\ge N:\\ |z_n - a| < \\varepsilon$.",
+          "stuetzt": [
+            "def-konvergenz"
+          ]
+        },
+        {
+          "frage": "Wie gewinnst du daraus eine Teilfolge, die von $a$ wegbleibt?",
+          "wahl": [
+            {
+              "md": "Rekursiv $n_{k+1} \\ge n_k + 1$ mit $|z_{n_{k+1}} - a| \\ge \\varepsilon$ wählen",
+              "richtig": true
+            },
+            {
+              "md": "Für jedes $k$ ein $n_k \\ge k$ mit $|z_{n_k} - a| \\ge \\varepsilon$ wählen",
+              "warum": "Aus $n_k \\ge k$ folgt nicht $n_k < n_{k+1}$: Die Wahl kann denselben Index zweimal treffen, etwa $n_1 = n_2 = 5$, und dann entsteht keine Teilfolge."
+            },
+            {
+              "md": "Ein $n$ mit $|z_n - a| \\ge \\varepsilon$ wählen und $n_k := n + k$ setzen",
+              "warum": "Nur für das eine $z_n$ ist der Abstand gesichert. Über $z_{n+1}, z_{n+2}, \\dots$ weißt du nichts, sie dürfen beliebig nah an $a$ liegen."
+            }
+          ],
+          "zeile": "Wähle $n_1$ mit $|z_{n_1} - a| \\ge \\varepsilon$ und, wenn $n_k$ gewählt ist, ein $n_{k+1} \\ge n_k + 1$ mit $|z_{n_{k+1}} - a| \\ge \\varepsilon$. Das ergibt eine Teilfolge mit $|z_{n_k} - a| \\ge \\varepsilon$ für alle $k$.",
+          "grund": "Zeile 2 mit $N = 1$ und dann jeweils mit $N = n_k + 1$; so gilt $n_1 < n_2 < \\dots$.",
+          "stuetzt": [
+            "def-teilfolge"
+          ]
+        },
+        {
+          "frage": "Woher kommt ein zweiter Häufungspunkt?",
+          "wahl": [
+            {
+              "md": "Bolzano-Weierstraß auf die Teilfolge $(z_{n_k})_k$ anwenden",
+              "richtig": true
+            },
+            {
+              "md": "Bolzano-Weierstraß auf die ganze Folge $(z_n)$ anwenden",
+              "warum": "Die gefundene Teilfolge kann gegen $a$ laufen, und dann entsteht kein Widerspruch. Nur die Glieder $z_{n_k}$ halten sicher Abstand $\\varepsilon$ von $a$."
+            },
+            {
+              "md": "$(z_{n_k})_k$ hat einen Häufungspunkt, auch ohne Beschränktheit",
+              "warum": "Ohne Schranke kann sie ins Unendliche laufen: $z_n = 1$ für gerade, $z_n = n$ für ungerade $n$ hat nur den Häufungspunkt $1$, und die ungeraden Glieder haben keinen (Bemerkung 9.34)."
+            }
+          ],
+          "zeile": "$(z_{n_k})_k$ ist beschränkt wie $(z_n)$. Nach Bolzano-Weierstraß hat sie eine Teilfolge $(z_{n_{k_j}})_j$ mit Grenzwert $h \\in \\C$. Da $j \\mapsto n_{k_j}$ streng wächst, ist $h$ ein Häufungspunkt von $(z_n)$.",
+          "grund": "Satz 9.48 für die beschränkte Folge $(z_{n_k})_k$; eine Teilfolge einer Teilfolge ist eine Teilfolge der ursprünglichen Folge.",
+          "stuetzt": [
+            "s-bolzano",
+            "def-haeufungspunkt",
+            "def-teilfolge"
+          ]
+        },
+        {
+          "frage": "Wie führst du $h$ zum Widerspruch?",
+          "wahl": [
+            {
+              "md": "Im Grenzwert bleibt $|h - a| \\ge \\varepsilon$, also $h \\ne a$",
+              "richtig": true
+            },
+            {
+              "md": "Im Grenzwert gilt $|h - a| > \\varepsilon$, also $h \\ne a$",
+              "warum": "Strikte Ungleichungen überstehen den Grenzübergang nicht: $\\tfrac1n > 0$, aber der Grenzwert ist $0$. Es bleibt nur $\\ge \\varepsilon$."
+            },
+            {
+              "md": "$(z_{n_{k_j}})_j$ hält Abstand $\\varepsilon$ von $a$, also divergiert sie",
+              "warum": "Abstand zu $a$ verhindert nur den Grenzwert $a$, nicht jeden: Die konstante Folge $a + \\varepsilon$ konvergiert und hält Abstand $\\varepsilon$."
+            }
+          ],
+          "zeile": "Für alle $j$ gilt $|z_{n_{k_j}} - a| \\ge \\varepsilon$. Mit $|z_{n_{k_j}} - a| \\to |h - a|$ folgt $|h - a| \\ge \\varepsilon > 0$, also $h \\ne a$. Dann hat $(z_n)$ zwei Häufungspunkte $a$ und $h$, im Widerspruch zur Voraussetzung. Also gilt $z_n \\to a$.",
+          "grund": "Aus $w_j \\to w$ folgt $|w_j| \\to |w|$ (Bemerkung 9.13), und $\\ge$ bleibt im Grenzwert erhalten (Satz 9.17).",
+          "stuetzt": [
+            "s-ordnung"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Verneinung von $z_n \\to a$ ist richtig gebildet: ein festes $\\varepsilon > 0$, Indizes jenseits jeder Schwelle.",
+          "Die Indizes $n_1 < n_2 < \\dots$ sind rekursiv gewählt, alle mit $|z_{n_k} - a| \\ge \\varepsilon$.",
+          "Bolzano-Weierstraß ist auf die Teilfolge $(z_{n_k})_k$ angewandt, ihre Beschränktheit ist genannt.",
+          "Im Grenzübergang steht $|h - a| \\ge \\varepsilon$, nicht $>$, mit Satz 9.17 begründet.",
+          "Der Widerspruch ist benannt: $h \\ne a$ ist ein zweiter Häufungspunkt."
+        ]
+      }
+    },
+    {
+      "id": "tf1",
+      "type": "truefalse",
+      "teil": "typen",
+      "md": "Jede beschränkte Folge in $\\Q$ hat eine Teilfolge, die in $\\Q$ konvergiert.",
+      "answer": false,
+      "explain": "Die Dezimalnäherungen $1;\\ 1{,}4;\\ 1{,}41;\\ \\dots$ von $\\sqrt2$ liegen in $[1, 2]$. Jede ihrer Teilfolgen konvergiert in $\\R$ gegen $\\sqrt2$; wegen der Eindeutigkeit des Grenzwerts hat sie in $\\Q$ keinen. Bolzano-Weierstraß braucht die Vollständigkeit von $\\R$."
+    },
+    {
+      "id": "tf2",
+      "type": "truefalse",
+      "teil": "typen",
+      "md": "Ist $(z_n)$ in $\\C$ beschränkt, so hat $(\\operatorname{Re} z_n)$ einen Häufungspunkt.",
+      "answer": true,
+      "explain": "Aus $|\\operatorname{Re} z_n| \\le |z_n| \\le R$ folgt, dass $(\\operatorname{Re} z_n)$ eine beschränkte reelle Folge ist; nach Satz 9.43 (oder Bolzano-Weierstraß) hat sie einen Häufungspunkt. Damit beginnt der Beweis von Satz 9.48."
+    },
+    {
+      "id": "ch1",
+      "type": "choice",
+      "teil": "typen",
+      "md": "Was liefert Bolzano-Weierstraß für $x_n = (-1)^n + \\tfrac1n$?",
+      "options": [
+        {
+          "md": "Eine konvergente Teilfolge, ohne zu sagen, welche",
+          "correct": true
+        },
+        {
+          "md": "Die Konvergenz von $(x_n)$",
+          "why": "Der Satz sagt nichts über die ganze Folge. $(x_n)$ hat die Häufungspunkte $1$ und $-1$ und konvergiert nicht."
+        },
+        {
+          "md": "Dass jede Teilfolge von $(x_n)$ konvergiert",
+          "why": "$(x_n)$ ist mit $n_k = k$ selbst eine Teilfolge und divergiert."
+        },
+        {
+          "md": "Den Grenzwert der konvergenten Teilfolge",
+          "why": "Der Satz ist eine reine Existenzaussage. Die Häufungspunkte $\\pm 1$ findet erst die Rechnung mit den geraden und ungeraden Gliedern."
+        }
+      ],
+      "explain": "$(x_n)$ ist beschränkt, $|x_n| \\le 2$. Der Satz garantiert, dass eine konvergente Teilfolge existiert. Welche und wohin, zeigt die Rechnung: $x_{2k} \\to 1$ und $x_{2k+1} \\to -1$."
+    },
+    {
+      "id": "neu1",
+      "type": "gen",
+      "teil": "typen",
+      "gen": "ana-teilfolgen",
+      "level": 4
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "teil": "typen",
+      "md": "Das Wichtigste:",
+      "points": [
+        "Beschränkt heißt in $\\C$: Es gibt ein $R$ mit $|z_n| \\le R$ für alle $n$; in $\\R$ heißt es nach oben und nach unten beschränkt.",
+        "Satz 9.48: Jede beschränkte Folge in $\\C$ besitzt einen Häufungspunkt, also eine konvergente Teilfolge.",
+        "Das Skript holt den reellen Fall aus Satz 9.43 und wählt in $\\C$ zweimal aus: erst für den Realteil, aus dieser Teilfolge dann für den Imaginärteil.",
+        "Ohne Schranke ($a_n = n$) oder in $\\Q$ (Näherungen von $\\sqrt2$) gibt es keine konvergente Teilfolge mehr.",
+        "Der Satz sichert nur die Existenz einer Teilfolge; eine beschränkte Folge mit genau einem Häufungspunkt konvergiert sogar.",
+        "Wiederholtes Halbieren eines Intervalls mit unendlich vielen Gliedern beweist den Satz in $\\R$ ein zweites Mal."
+      ]
+    }
+  ]
+}

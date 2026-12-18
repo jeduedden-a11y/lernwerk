@@ -2,7 +2,7 @@
   "id": "ana1-potenzreihen",
   "title": "Potenzreihen und Konvergenzradius",
   "subtitle": "Unendliche Polynome und wo sie gelten",
-  "source": "Gliederung nach dem Skript Analysis (Sven Jarohs, Goethe-Universität Frankfurt), Kapitel 10; Lehrbuchstandard Analysis I",
+  "source": "Skript Jarohs, Kapitel 16 (Definition 16.9 bis Korollar 16.16)",
   "vault": [
     {
       "path": "02 Wiki/Mathematik/04 Folgen und Reihen/Potenzreihen.md",
@@ -17,6 +17,13 @@
       "title": "Exponentialfunktion"
     }
   ],
+  "teile": {
+    "film": "Innen konvergent, außen nicht",
+    "begriff": "Potenzreihe und Radius",
+    "satz": "Cauchy-Hadamard und die Folgen",
+    "beweis": "Wurzelkriterium mit Parameter",
+    "typen": "Radius und Rand"
+  },
   "steps": [
     {
       "id": "film",
@@ -92,33 +99,32 @@
           "dur": 1800
         },
         {
-          "caption": "Bis $x^{30}$: Für $\\abs{x} < 1$ konvergiert die Reihe, für $\\abs{x} > 1$ nicht. Die Grenze $R = 1$ heißt **Konvergenzradius**. Jede Potenzreihe hat so eine Grenze, manche $0$, manche $\\infty$.",
+          "caption": "Bis $x^{30}$: Für $\\abs{x} < 1$ konvergiert die Reihe, für $\\abs{x} > 1$ nicht. Die Grenze $r = 1$ heißt **Konvergenzradius**. Jede Potenzreihe hat so eine Grenze, manche $0$, manche $\\infty$.",
           "to": {
             "n": 30
           },
           "dur": 2000,
           "hold": 8000
         }
-      ]
+      ],
+      "teil": "film"
     },
     {
       "id": "intuition",
       "type": "text",
-      "label": "Intuition",
-      "md": "Eine **Potenzreihe** $a_0 + a_1 x + a_2 x^2 + \\dots$ ist ein unendliches Polynom. Sie konvergiert in einem symmetrischen Bereich um den Entwicklungspunkt, wie ein Lichtkreis: innen konvergent, außen divergent, am Rand offen.",
-      "more": "Ein Polynom wie $1 + x + \\tfrac{x^2}{2}$ hört nach endlich vielen Gliedern auf. Eine **Potenzreihe** macht immer weiter: $a_0 + a_1 x + a_2 x^2 + \\dots$ Damit lassen sich Funktionen wie $e^x$, $\\sin x$ oder $\\tfrac{1}{1 - x}$ als »unendliche Polynome« schreiben, mit denen man fast so bequem rechnet wie mit gewöhnlichen.\n\nDer Haken: Eine unendliche Summe muss konvergieren. Bei Potenzreihen geschieht das in einem symmetrischen Bereich um den Entwicklungspunkt. Stell dir eine Lampe vor, die einen Lichtkreis wirft: Innen ist alles hell, die Reihe konvergiert, und zwar sogar absolut. Außen ist es dunkel, die Glieder wachsen und die Reihe divergiert. Nur am Rand des Kreises muss man jeden Punkt einzeln prüfen.\n\nDen Radius bestimmt allein, wie schnell die Koeffizienten $a_n$ wachsen oder schrumpfen. Schrumpfen sie wie $\\tfrac{1}{n!}$, also schneller als jede geometrische Folge, ist der Radius unendlich. Wachsen sie wie $n!$, bleibt nur der Entwicklungspunkt selbst."
+      "teil": "begriff",
+      "md": "Eine **Potenzreihe** $\\sum a_n (z - a)^n$ ist ein Polynom ohne letztes Glied, gebaut um den **Entwicklungspunkt** $a$. Sie konvergiert auf einer Kreisscheibe $B_r(a)$ um $a$, wie unter einem Lichtkegel: innen konvergent, sogar absolut, außen divergent, auf dem Rand offen. Auf der reellen Achse wird die Scheibe zum Intervall $(a - r, a + r)$.",
+      "more": "Ein Polynom wie $1 + z + \\tfrac{z^2}{2}$ hört nach endlich vielen Gliedern auf. Eine Potenzreihe macht immer weiter. So lassen sich $e^z$, $\\cos z$ oder $\\tfrac{1}{1 - z}$ als »unendliche Polynome« schreiben.\n\nDer Haken: Die unendliche Summe muss konvergieren. Stell dir eine Lampe über dem Entwicklungspunkt $a$ vor, die einen Lichtkreis vom Radius $r$ in die komplexe Ebene wirft. Innen, für $|z - a| < r$, konvergiert die Reihe absolut. Außen, für $|z - a| > r$, bilden die Glieder keine Nullfolge, und die Reihe divergiert. Nur auf dem Rand $|z - a| = r$ muss man jeden Punkt einzeln prüfen.\n\nDen Radius bestimmt allein, wie schnell die Koeffizienten $a_n$ wachsen oder schrumpfen, gemessen mit $\\sqrt[n]{|a_n|}$. Schrumpfen sie wie $\\tfrac{1}{n!}$, schneller als jede geometrische Folge, ist $r = \\infty$. Wachsen sie wie $n!$, bleibt nur der Entwicklungspunkt selbst: $r = 0$."
     },
     {
       "id": "definition",
       "type": "text",
-      "label": "Definition",
-      "md": "$\\sum a_n (x - x_0)^n$ hat einen **Konvergenzradius** $R$: absolut konvergent für $|x - x_0| < R$, divergent für $|x - x_0| > R$, am Rand offen. $R = 1/\\limsup \\sqrt[n]{|a_n|}$, oder $R = \\lim \\left|\\tfrac{a_n}{a_{n+1}}\\right|$, wenn dieser Grenzwert existiert.",
-      "more": "> [!definition] Potenzreihe\n> $\\displaystyle\\sum_{n=0}^{\\infty} a_n (x - x_0)^n$ mit Koeffizienten $a_n$ und **Entwicklungspunkt** $x_0$.\n\n> [!satz] Konvergenzradius\n> Zu jeder Potenzreihe gibt es ein $R \\in [0, \\infty]$: Für $\\abs{x - x_0} < R$ konvergiert sie absolut, für $\\abs{x - x_0} > R$ divergiert sie. Für $\\abs{x - x_0} = R$ ist ohne weitere Prüfung nichts bekannt.\n\n> [!satz] Berechnung\n> $R = \\dfrac{1}{\\limsup \\sqrt[n]{\\abs{a_n}}}$ (Cauchy-Hadamard). Existiert der Grenzwert, gilt auch $R = \\lim \\left\\lvert \\dfrac{a_n}{a_{n+1}} \\right\\rvert$.\n\n> [!tip] Faustregel\n> Polynomiale Faktoren wie $n$ oder $n^2$ ändern den Radius nicht. Faktoren $c^n$ teilen ihn durch $c$, Fakultäten machen ihn $0$ oder $\\infty$."
+      "teil": "begriff",
+      "md": "> [!definition] Potenzreihe und Konvergenzradius (Definition 16.9)\n> Zu einer Folge $(a_n)_{n\\ge0}$ in $\\C$ und $a \\in \\C$ heißt $\\sum_{n=0}^\\infty a_n (z - a)^n$ **Potenzreihe** mit Koeffizienten $a_n$ und Entwicklungspunkt $a$. Ihr **Konvergenzradius** ist\n> $$r := \\sup\\set{s \\ge 0 : \\textstyle\\sum a_n (z - a)^n \\text{ konvergiert für alle } z \\in B_s(a)} \\in [0, \\infty],$$\n> dabei ist $B_0(a) = \\set{a}$.\n\n> [!beispiel] Beispiel\n> Jedes Polynom ist eine Potenzreihe, deren Koeffizienten ab einer Stelle verschwinden; es hat $r = \\infty$ (Beispiel 16.10). Die geometrische Reihe $\\sum z^n$ hat $r = 1$.\n\n> [!beispiel] Nichtbeispiel\n> $\\sum_{n\\ge1} z^{-n}$ ist keine Potenzreihe: Negative Potenzen von $z - a$ kommen in einer Potenzreihe nicht vor.\n\nIst $f$ beliebig oft differenzierbar, so heißt $\\sum_{n\\ge0} \\tfrac{f^{(n)}(a)}{n!}(z - a)^n$ die **Taylorreihe** von $f$ in $a$ (Definition 16.11). Ableitungen kommen erst in Kapitel 13; ein Beispiel vorweg: Die Taylorreihe von $e^x$ in $0$ ist die Exponentialreihe $\\sum \\tfrac{x^n}{n!}$ (Beispiel 16.12)."
     },
     {
       "id": "naeher",
       "type": "widget",
-      "label": "Einstellen",
       "md": "Bei $x = 0{,}9$ liegt der Grenzwert bei $\\tfrac{1}{1 - 0{,}9} = 10$. **Stelle den Grad $n$ so ein, dass die Teilsumme bis auf weniger als $0{,}1$ an $10$ herankommt.**",
       "widget": "plot",
       "params": {
@@ -178,67 +184,8 @@
           "n": 43
         }
       },
-      "explain": "Der Abstand ist $10 \\cdot 0{,}9^{n+1}$. Er fällt erst ab $n = 43$ unter $0{,}1$. Je näher $x$ am Rand des Konvergenzbereichs liegt, desto langsamer konvergiert die Reihe."
-    },
-    {
-      "id": "ve1",
-      "type": "anim",
-      "md": "**Konvergenzradius und Rand** bei $\\sum_{n \\ge 1} \\tfrac{x^n}{n}$.",
-      "widget": "derivation",
-      "params": {
-        "start": 0,
-        "lines": [
-          {
-            "tex": "a_n = \\tfrac1n",
-            "why": "Entwicklungspunkt $0$."
-          },
-          {
-            "tex": "\\left|\\frac{a_n}{a_{n+1}}\\right| = \\frac{n + 1}{n} \\to 1",
-            "why": "Also $R = 1$."
-          },
-          {
-            "tex": "x = 1:\\ \\textstyle\\sum \\tfrac1n \\text{ divergiert}",
-            "why": "Harmonische Reihe."
-          },
-          {
-            "tex": "x = -1:\\ \\textstyle\\sum \\tfrac{(-1)^n}{n} \\text{ konvergiert}",
-            "why": "Leibniz: Am Rand ist alles möglich."
-          }
-        ]
-      },
-      "int": [
-        "k"
-      ],
-      "timeline": [
-        {
-          "caption": "Koeffizienten.",
-          "to": {
-            "k": 1
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Radius.",
-          "to": {
-            "k": 2
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Rand rechts.",
-          "to": {
-            "k": 3
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Rand links.",
-          "to": {
-            "k": 4
-          },
-          "dur": 900
-        }
-      ]
+      "explain": "Der Abstand ist $10 \\cdot 0{,}9^{n+1}$. Er fällt erst ab $n = 43$ unter $0{,}1$. Je näher $x$ am Rand des Konvergenzbereichs liegt, desto langsamer konvergiert die Reihe.",
+      "teil": "begriff"
     },
     {
       "id": "notiz",
@@ -349,7 +296,8 @@
         "md": "Bestimme den Konvergenzradius von $\\displaystyle\\sum_{n=0}^\\infty \\frac{x^n}{3^n}$.",
         "answer": 3,
         "explain": "Geometrische Reihe in $\\tfrac x3$: Konvergenz genau für $|x| < 3$. Ebenso mit $\\tfrac{1}{\\limsup \\sqrt[n]{|c_n|}} = 3$."
-      }
+      },
+      "teil": "begriff"
     },
     {
       "id": "notiz2",
@@ -420,7 +368,8 @@
           }
         ],
         "explain": "Es zählt das Verhalten für große $n$: Der Quotient geht gegen $0 < 1$. Die Reihe ist $e^2$."
-      }
+      },
+      "teil": "begriff"
     },
     {
       "id": "notiz3",
@@ -499,22 +448,314 @@
           }
         ],
         "explain": "Beide Reihen konvergieren absolut, also darf man sie nach Cauchy multiplizieren. Die Glieder $\\sum_{k} \\tfrac{x^k y^{n-k}}{k!(n-k)!}$ fasst der binomische Lehrsatz zu $\\tfrac{(x + y)^n}{n!}$ zusammen."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 16.14\n> Hat $(a_n)$ den Konvergenzradius $r > 0$ und ist $a \\in \\C$, so gilt:\n> **Teil 1:** Für $|z - a| < r$ konvergiert $\\sum a_n (z - a)^n$ absolut.\n>\n> **Teil 4:** Für $|z - a| > r$ divergiert sie.\n>\n> **Teile 2 und 3:** Auf jeder kleineren Kugel $B_s(a)$, $s < r$, konvergiert sie gleichmäßig, und $f(z) = \\sum a_n (z - a)^n$ ist auf $B_r(a)$ stetig. Das beruht auf Satz 16.8 (Lektion »Gleichmäßige Konvergenz«).\n>\n> $r > 0$ sorgt nur dafür, dass $B_r(a)$ nicht leer ist; bei $r = 0$ konvergiert die Reihe nur in $a$. Über den Rand $|z - a| = r$ sagt der Satz nichts (Bemerkung 16.15).\n\n> [!satz] Bemerkung 16.13 (Cauchy-Hadamard)\n> Mit $\\rho := \\limsup_{n\\to\\infty} \\sqrt[n]{|a_n|} \\in [0, \\infty]$ ist $r = \\tfrac1\\rho$; dabei $r = \\infty$ für $\\rho = 0$ und $r = 0$ für $\\rho = \\infty$.\n>\n> Sind alle $a_n > 0$ und existiert $\\lim \\tfrac{a_{n+1}}{a_n}$, so ist auch $r = \\lim \\tfrac{a_n}{a_{n+1}}$. Das ist Blatt 8.3 (i), mit der Ungleichungskette aus Bemerkung 10.20.2 (Blatt 8.4). Ohne den Grenzwert der Quotienten geht es nicht: Für $a_n = 2^{(-1)^n}$ springen die Quotienten zwischen $\\tfrac14$ und $4$, der Radius ist trotzdem $1$.\n\n> [!satz] Bemerkung 16.15 (Rand)\n> Alle drei Reihen haben den Radius $1$: $\\sum z^n$ divergiert in jedem Punkt mit $|z| = 1$; $\\sum_{n\\ge1} \\tfrac{z^n}{n^2}$ konvergiert in jedem Punkt mit $|z| = 1$; $\\sum_{n\\ge1} \\tfrac{z^n}{n}$ divergiert bei $z = 1$ und konvergiert in allen anderen Randpunkten (Satz 10.15)."
+    },
+    {
+      "id": "satz2",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Korollar 16.16\n> Hat $(a_k)$ den Radius $r > 0$, so hat für jedes $n \\in \\N$ die $n$-mal gliedweise abgeleitete Reihe $\\sum_{k\\ge n} \\tfrac{k!}{(k-n)!}\\,a_k (z - a)^{k-n}$ wieder den Radius $r$.\n>\n> Vorgriff: Mit Satz 16.6 (Lektion »Gleichmäßige Konvergenz«; er braucht die Ableitung aus Kapitel 13) stellt sie auf $B_r(a)$ die $n$-te Ableitung $f^{(n)}$ von $f(z) = \\sum a_k (z - a)^k$ dar, und $a_n = \\tfrac{f^{(n)}(a)}{n!}$. Eine Potenzreihe ist also die Taylorreihe ihrer Summe.\n\n> [!tip] Ausblick (Bemerkung 16.17)\n> Umgekehrt muss die Taylorreihe einer beliebig oft differenzierbaren Funktion diese nicht darstellen: $f(x) = e^{-1/x^2}$ für $x \\ne 0$, $f(0) = 0$ hat in $0$ lauter verschwindende Ableitungen, also die Nullreihe als Taylorreihe, ist aber außerhalb von $0$ positiv."
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-potenzreihe",
+      "teil": "beweis",
+      "knoten": "s-potenzreihe",
+      "titel": "Innen absolut, außen divergent",
+      "md": "Sei $\\rho := \\limsup_{k\\to\\infty} \\sqrt[k]{|a_k|} \\in [0, \\infty]$ und $R := \\tfrac1\\rho$ (mit $\\tfrac10 = \\infty$, $\\tfrac1\\infty = 0$). Zeige: $\\sum a_k (z - a)^k$ konvergiert für $|z - a| < R$ absolut und divergiert für $|z - a| > R$; der Konvergenzradius ist also $r = R$.",
+      "haben": [
+        "Potenzreihe $\\sum_{k\\ge0} a_k (z - a)^k$",
+        "$\\rho = \\limsup_{k\\to\\infty} \\sqrt[k]{|a_k|}$ und $R = \\tfrac1\\rho$",
+        "$r$ wie in Definition 16.9"
+      ],
+      "wollen": {
+        "md": "Absolute Konvergenz für $|z - a| < R$, Divergenz für $|z - a| > R$, und $r = R$"
+      },
+      "zuege": [
+        {
+          "frage": "Welches Kriterium wendest du für festes $z$ an?",
+          "wahl": [
+            {
+              "md": "Wurzelkriterium: $\\sqrt[k]{|a_k (z-a)^k|} = \\sqrt[k]{|a_k|}\\; s$ mit $s := |z - a|$",
+              "richtig": true
+            },
+            {
+              "md": "Quotientenkriterium mit $\\tfrac{a_{k+1}}{a_k}$, das ist einfacher",
+              "warum": "Die $a_k$ dürfen $0$ sein (etwa bei $\\sum z^{2k}$), und die Quotienten müssen keinen Grenzwert haben. Nur der $\\limsup$ der Wurzeln entscheidet in jedem Fall."
+            },
+            {
+              "md": "Wurzelkriterium: $\\sqrt[k]{|a_k (z-a)^k|} = \\sqrt[k]{|a_k|} + s$ mit $s := |z - a|$",
+              "warum": "Die $k$-te Wurzel eines Produkts ist das Produkt der Wurzeln: $\\sqrt[k]{|a_k|\\, s^k} = \\sqrt[k]{|a_k|}\\cdot s$."
+            }
+          ],
+          "zeile": "Sei $z \\ne a$ und $s := |z - a| > 0$ (für $z = a$ konvergiert die Reihe trivial). Dann ist $\\sqrt[k]{|a_k (z - a)^k|} = \\sqrt[k]{|a_k|}\\; s$.",
+          "grund": "$|a_k (z - a)^k| = |a_k|\\, s^k$, und $\\sqrt[k]{s^k} = s$.",
+          "stuetzt": [
+            "def-potenzreihe"
+          ]
+        },
+        {
+          "frage": "Was ist $\\limsup_{k} \\sqrt[k]{|a_k|}\\; s$?",
+          "wahl": [
+            {
+              "md": "$\\rho s$, mit $\\rho s = \\infty$ im Fall $\\rho = \\infty$",
+              "richtig": true
+            },
+            {
+              "md": "$\\rho s$ nur, falls $\\sqrt[k]{|a_k|}$ konvergiert; sonst unbekannt",
+              "warum": "Ein fester positiver Faktor geht aus dem Limes superior heraus: $\\limsup (s\\,x_k) = s \\limsup x_k$ für $s > 0$. Konvergenz braucht man dafür nicht."
+            },
+            {
+              "md": "$\\rho$, denn der feste Faktor $s$ ändert den $\\limsup$ nicht",
+              "warum": "Für $a_k = 1$ ist $\\rho = 1$, aber $\\sqrt[k]{|a_k|}\\, s = s$; ein Faktor $s \\ne 1$ verschiebt den Limes superior."
+            }
+          ],
+          "zeile": "$\\limsup_{k\\to\\infty} \\sqrt[k]{|a_k|}\\; s = \\rho s$ (mit $\\rho s = \\infty$ für $\\rho = \\infty$).",
+          "grund": "Multiplikation mit $s > 0$ erhält die Ordnung und bildet die Häufungspunkte von $\\bigl(\\sqrt[k]{|a_k|}\\bigr)$ auf die von $\\bigl(\\sqrt[k]{|a_k|}\\, s\\bigr)$ ab.",
+          "stuetzt": [
+            "def-limsup"
+          ]
+        },
+        {
+          "frage": "Was folgt für $s < R$ und für $s > R$?",
+          "wahl": [
+            {
+              "md": "$s < R$: absolut konvergent; $s > R$: Glieder keine Nullfolge, divergent",
+              "richtig": true
+            },
+            {
+              "md": "$s < R$: absolut konvergent; $s > R$: nur $\\sum |a_k (z-a)^k|$ divergiert",
+              "warum": "Bei $\\limsup > 1$ sind unendlich viele Glieder betragsmäßig größer als $1$ (Bemerkung 10.20.1); die Glieder selbst sind keine Nullfolge, also divergiert die Reihe selbst."
+            },
+            {
+              "md": "$s \\le R$: absolut konvergent; $s > R$: divergent",
+              "warum": "Für $s = R$ ist $\\rho s = 1$, und das Wurzelkriterium entscheidet nichts: $\\sum z^n$ divergiert auf $|z| = 1$, $\\sum \\tfrac{z^n}{n^2}$ konvergiert dort."
+            }
+          ],
+          "zeile": "Ist $s < R$, so ist $\\rho s < 1$, und die Reihe konvergiert nach dem Wurzelkriterium absolut. Ist $s > R$, so ist $\\rho s > 1$; dann ist $|a_k (z - a)^k| > 1$ für unendlich viele $k$, die Glieder bilden keine Nullfolge, und die Reihe divergiert.",
+          "grund": "Satz 10.18 und Bemerkung 10.20.1; die Glieder einer konvergenten Reihe bilden eine Nullfolge (Satz 10.4). Für $\\rho = 0$ ist $\\rho s = 0 < 1$ für jedes $s$, für $\\rho = \\infty$ ist $\\rho s = \\infty$.",
+          "stuetzt": [
+            "s-wurzelkriterium",
+            "s-reihe-nullfolge"
+          ]
+        },
+        {
+          "frage": "Warum ist der Konvergenzradius $r$ mindestens $R$?",
+          "wahl": [
+            {
+              "md": "Für jedes $t \\in (0, R]$ liegt $B_t(a)$ im Bereich $|z - a| < R$",
+              "richtig": true
+            },
+            {
+              "md": "Weil $r = \\tfrac1\\rho$ nach Cauchy-Hadamard gilt",
+              "warum": "Zirkel: Genau diese Gleichung wird hier bewiesen; das Skript begründet Bemerkung 16.13 mit diesem Beweis."
+            },
+            {
+              "md": "Weil die Reihe in einem Punkt mit $|z - a| = R$ konvergiert",
+              "warum": "Über den Rand ist nichts bekannt, und ein einzelner Punkt reicht nicht: Definition 16.9 verlangt Konvergenz für alle $z \\in B_t(a)$."
+            }
+          ],
+          "zeile": "Für jedes reelle $t$ mit $0 < t \\le R$ ist $|z - a| < t \\le R$ für alle $z \\in B_t(a)$; dort konvergiert die Reihe. Also gehört jedes solche $t$ zur Menge aus Definition 16.9 ($t = 0$ ohnehin, weil die Reihe in $a$ konvergiert), und $r \\ge R$.",
+          "grund": "Zeile 3 für $s < R$; das Supremum einer Menge ist mindestens jedes ihrer Elemente (für $R = \\infty$ ist die Menge unbeschränkt).",
+          "stuetzt": [
+            "def-potenzreihe",
+            "def-supremum"
+          ]
+        },
+        {
+          "frage": "Und warum ist $r \\le R$?",
+          "wahl": [
+            {
+              "md": "Für $t > R$ gibt es $z$ mit $R < |z - a| < t$; dort divergiert die Reihe",
+              "richtig": true
+            },
+            {
+              "md": "Für $t > R$ divergiert die Reihe in jedem Punkt von $B_t(a)$",
+              "warum": "Die Punkte mit $|z - a| < R$ liegen auch in $B_t(a)$, und dort konvergiert sie. Es genügt ein divergenter Punkt."
+            },
+            {
+              "md": "Für $t > R$ gibt es $z$ mit $|z - a| = R$; dort divergiert die Reihe",
+              "warum": "Auf dem Rand $|z - a| = R$ ist nichts bekannt: $\\sum \\tfrac{z^n}{n^2}$ konvergiert auf ganz $|z| = 1$."
+            }
+          ],
+          "zeile": "Ist $R < \\infty$ und $t > R$, so liegt $z := a + \\tfrac{R + t}{2}$ in $B_t(a)$ mit $|z - a| > R$; dort divergiert die Reihe. Also gehört kein $t > R$ zur Menge, und $r \\le R$. Zusammen: $r = R = \\tfrac1\\rho$.",
+          "grund": "Zeile 3 für $s > R$. Für $R = \\infty$ ist $r \\le R$ nichts zu zeigen.",
+          "stuetzt": [
+            "def-potenzreihe",
+            "def-supremum"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Der Fall $z = a$ ist abgetrennt; für $s = |z - a| > 0$ steht $\\sqrt[k]{|a_k|}\\; s$ mit $\\limsup = \\rho s$.",
+          "Die Sonderfälle $\\rho = 0$ und $\\rho = \\infty$ sind mit erfasst.",
+          "Für $s > R$ ist die Divergenz über »Glieder keine Nullfolge« begründet, nicht nur die der Betragsreihe.",
+          "$r = R$ ist aus der Definition des Supremums gezeigt ($r \\ge R$ und $r \\le R$), ohne $r = \\tfrac1\\rho$ vorauszusetzen.",
+          "Über den Rand $|z - a| = R$ wird nichts behauptet."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-radius-ableitung",
+      "teil": "beweis",
+      "knoten": "s-radius-ableitung",
+      "titel": "Ableiten ändert den Radius nicht",
+      "md": "Sei $n \\in \\N$. Zeige: Die $n$-mal gliedweise abgeleitete Reihe $\\sum_{k\\ge n} \\tfrac{k!}{(k-n)!}\\,a_k (z - a)^{k-n}$ hat denselben Konvergenzradius $r$ wie $\\sum_{k\\ge0} a_k (z - a)^k$.",
+      "haben": [
+        "$\\sum a_k (z - a)^k$ hat den Radius $r = \\tfrac1\\rho$ mit $\\rho = \\limsup_{k\\to\\infty} \\sqrt[k]{|a_k|}$ (Cauchy-Hadamard)",
+        "$n \\in \\N$ fest"
+      ],
+      "wollen": {
+        "md": "Die abgeleitete Reihe hat den Konvergenzradius $r$"
+      },
+      "zuege": [
+        {
+          "frage": "Wie bringst du die abgeleitete Reihe in die Standardform einer Potenzreihe?",
+          "wahl": [
+            {
+              "md": "$j = k - n$: $\\sum_{j\\ge0} b_j (z - a)^j$ mit $b_j = \\tfrac{(j+n)!}{j!}\\,a_{j+n}$",
+              "richtig": true
+            },
+            {
+              "md": "$\\sum_{k\\ge n} c_k (z - a)^k$ mit $c_k = \\tfrac{k!}{(k-n)!}\\,a_k$",
+              "warum": "Die Potenz ist $(z - a)^{k-n}$, nicht $(z - a)^k$. Der Koeffizient von $(z - a)^j$ muss zum Exponenten $j$ gehören."
+            },
+            {
+              "md": "$j = k - n$: $\\sum_{j\\ge0} b_j (z - a)^j$ mit $b_j = \\tfrac{j!}{(j-n)!}\\,a_j$",
+              "warum": "Zu $(z - a)^j$ gehört der alte Index $k = j + n$; der Koeffizient ist $a_{j+n}$ mit dem Faktor $\\tfrac{(j+n)!}{j!}$."
+            }
+          ],
+          "zeile": "Mit $j := k - n$ ist die abgeleitete Reihe $\\sum_{j\\ge0} b_j (z - a)^j$, $b_j := \\tfrac{(j+n)!}{j!}\\,a_{j+n}$. Nach Cauchy-Hadamard ist $\\limsup_{j\\to\\infty} \\sqrt[j]{|b_j|} = \\rho$ zu zeigen.",
+          "grund": "Indexverschiebung; der Radius einer Potenzreihe ist der Kehrwert des $\\limsup$ der Wurzeln ihrer Koeffizienten.",
+          "stuetzt": [
+            "s-cauchy-hadamard"
+          ]
+        },
+        {
+          "frage": "Welchen Radius hat die verschobene Reihe $\\sum_{j\\ge0} a_{j+n} w^j$?",
+          "wahl": [
+            {
+              "md": "Ebenfalls $r$: Sie konvergiert für dieselben $w$ wie $\\sum a_k w^k$",
+              "richtig": true
+            },
+            {
+              "md": "Einen kleineren: Die Verschiebung um $n$ Stellen verändert den $\\limsup$",
+              "warum": "Für festes $w \\ne 0$ ist $\\sum_{j=0}^m a_{j+n} w^j = w^{-n}\\sum_{k=n}^{m+n} a_k w^k$; ein fester Faktor und $n$ fehlende Anfangsglieder ändern nichts an der Konvergenz."
+            },
+            {
+              "md": "Ebenfalls $r$, weil $\\sqrt[j]{|a_{j+n}|} = \\sqrt[j]{|a_j|}$ für alle $j$",
+              "warum": "Gliedweise gleich sind sie nicht: Für $a_k = 2^k$ ist $\\sqrt[j]{2^{j+n}} = 2^{1 + n/j} \\ne 2$. Gleich ist nur ihr Limes superior, und das ist hier die Frage."
+            }
+          ],
+          "zeile": "Für $w \\ne 0$ und $m \\in \\N$ ist $\\sum_{j=0}^m a_{j+n} w^j = w^{-n}\\sum_{k=n}^{m+n} a_k w^k$. Beide Reihen konvergieren also für dieselben $w$ und haben denselben Radius $r$; nach Cauchy-Hadamard ist $\\limsup_{j\\to\\infty} \\sqrt[j]{|a_{j+n}|} = \\rho$.",
+          "grund": "Endlich viele Anfangsglieder entscheiden nichts (Bemerkung 10.2), ein fester Faktor $w^{-n}$ ebenfalls (Satz 10.7); für $w = 0$ konvergieren beide.",
+          "stuetzt": [
+            "s-reihe-anfang",
+            "s-cauchy-hadamard"
+          ]
+        },
+        {
+          "frage": "Wie verhält sich $c_j := \\sqrt[j]{\\tfrac{(j+n)!}{j!}}$ für $j \\to \\infty$?",
+          "wahl": [
+            {
+              "md": "$c_j = \\prod_{k=1}^n \\sqrt[j]{j + k} \\to 1$",
+              "richtig": true
+            },
+            {
+              "md": "$c_j \\to \\infty$, denn $\\tfrac{(j+n)!}{j!}$ wächst wie $j^n$",
+              "warum": "Polynomiales Wachstum verschwindet unter der $j$-ten Wurzel: $\\sqrt[j]{j^n} = \\bigl(\\sqrt[j]{j}\\bigr)^n \\to 1$."
+            },
+            {
+              "md": "$c_j = \\tfrac{j+n}{j} \\to 1$, ein einziger Bruch",
+              "warum": "$\\tfrac{(j+n)!}{j!} = (j+1)(j+2)\\cdots(j+n)$ ist ein Produkt aus $n$ Faktoren, nicht $\\tfrac{j+n}{j}$; und die $j$-te Wurzel fehlt."
+            }
+          ],
+          "zeile": "$c_j = \\prod_{k=1}^n \\sqrt[j]{j + k}$, und für $j \\ge n$ ist $1 \\le \\sqrt[j]{j + k} \\le \\sqrt[j]{2}\\,\\sqrt[j]{j}$ für $k = 1, \\dots, n$. Beide Schranken streben gegen $1$, also $c_j \\to 1$.",
+          "grund": "$j + k \\le 2j$ für $k \\le n \\le j$; $\\sqrt[j]{j} \\to 1$ (Blatt 6.4), $\\sqrt[j]{2} \\to 1$; Einschließung und Produktregel für $n$ Faktoren.",
+          "stuetzt": [
+            "b6-4",
+            "s-einschliessung",
+            "s-grenzwertsaetze"
+          ]
+        },
+        {
+          "frage": "Wie bestimmst du daraus $\\limsup_j c_j \\sqrt[j]{|a_{j+n}|}$?",
+          "wahl": [
+            {
+              "md": "Einschließen: $(1 - \\varepsilon)\\rho \\le \\limsup \\le (1 + \\varepsilon)\\rho$ für jedes $\\varepsilon \\in (0, 1)$",
+              "richtig": true
+            },
+            {
+              "md": "Mit $\\limsup (c_j x_j) = \\limsup c_j \\cdot \\limsup x_j$, das gilt immer",
+              "warum": "Für beliebige Folgen falsch: $c_j = 2, \\tfrac12, 2, \\tfrac12, \\dots$ und $x_j = \\tfrac12, 2, \\tfrac12, 2, \\dots$ ergeben $c_j x_j = 1$, aber $\\limsup c_j \\cdot \\limsup x_j = 4$."
+            },
+            {
+              "md": "Wegen $c_j \\ge 1$ ist der $\\limsup$ mindestens $\\rho$, das genügt",
+              "warum": "Das gibt nur $\\limsup \\ge \\rho$, also einen Radius höchstens $r$. Für Gleichheit fehlt die Schranke nach oben."
+            }
+          ],
+          "zeile": "Sei $\\varepsilon \\in (0, 1)$ und $j_0$ mit $1 - \\varepsilon \\le c_j \\le 1 + \\varepsilon$ für $j \\ge j_0$. Dann $(1 - \\varepsilon)\\sqrt[j]{|a_{j+n}|} \\le \\sqrt[j]{|b_j|} \\le (1 + \\varepsilon)\\sqrt[j]{|a_{j+n}|}$ für $j \\ge j_0$, also $(1 - \\varepsilon)\\rho \\le \\limsup_{j} \\sqrt[j]{|b_j|} \\le (1 + \\varepsilon)\\rho$.",
+          "grund": "$c_j \\to 1$ (Zeile 3); Bemerkung 9.46 auf die Folgen ab $j_0$, dazu Zeile 2 und der feste Faktor $1 \\pm \\varepsilon$.",
+          "stuetzt": [
+            "s-limsup-monoton",
+            "def-limsup"
+          ]
+        },
+        {
+          "frage": "Was folgt, und gilt das auch in den Sonderfällen?",
+          "wahl": [
+            {
+              "md": "$\\limsup_j \\sqrt[j]{|b_j|} = \\rho$ auch für $\\rho \\in \\{0, \\infty\\}$, also Radius $r$",
+              "richtig": true
+            },
+            {
+              "md": "$\\limsup_j \\sqrt[j]{|b_j|} = \\rho$, aber nur für $0 < \\rho < \\infty$",
+              "warum": "Für $\\rho = 0$ geben die Schranken $0 \\le \\limsup \\le 0$; für $\\rho = \\infty$ ist schon die untere Schranke $\\infty$. Beide Fälle sind erfasst."
+            },
+            {
+              "md": "Radius $r$, und auch auf dem Rand dasselbe Verhalten wie vorher",
+              "warum": "Gleich ist nur der Radius: $\\sum \\tfrac{z^k}{k}$ konvergiert bei $z = -1$, die abgeleitete Reihe $\\sum z^{k-1}$ dort nicht."
+            }
+          ],
+          "zeile": "Da $\\varepsilon \\in (0, 1)$ beliebig war, ist $\\limsup_{j\\to\\infty} \\sqrt[j]{|b_j|} = \\rho$, auch für $\\rho = 0$ und $\\rho = \\infty$. Nach Cauchy-Hadamard hat die abgeleitete Reihe den Radius $\\tfrac1\\rho = r$.",
+          "grund": "Eine Zahl, die für jedes $\\varepsilon \\in (0,1)$ zwischen $(1 - \\varepsilon)\\rho$ und $(1 + \\varepsilon)\\rho$ liegt, ist $\\rho$.",
+          "stuetzt": [
+            "s-cauchy-hadamard"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die abgeleitete Reihe ist durch $j = k - n$ in die Form $\\sum b_j (z - a)^j$ gebracht.",
+          "Dass $(a_{j+n})_j$ denselben Limes superior $\\rho$ der Wurzeln hat, ist begründet (gleiche Konvergenzmenge, dann Cauchy-Hadamard).",
+          "$\\sqrt[j]{(j+n)!/j!} \\to 1$ ist mit $\\sqrt[j]{j} \\to 1$ gezeigt.",
+          "Der $\\limsup$ des Produkts ist mit einer $\\varepsilon$-Einschließung und Bemerkung 9.46 bestimmt, nicht mit einer ungeprüften Produktregel."
+        ]
       }
     },
     {
       "type": "numeric",
-      "label": "Radius",
-      "md": "Wie groß ist der Konvergenzradius von $\\sum_{n \\ge 0} \\frac{x^n}{2^n}$?",
+      "label": "Konvergenzradius bestimmen",
+      "md": "Wie groß ist der Konvergenzradius von $\\sum_{n \\ge 0} \\frac{(n+1)\\,x^n}{2^n}$?",
       "answer": 2,
       "tolerance": 0,
-      "placeholder": "R",
-      "explain": "$\\left|\\tfrac{a_n}{a_{n+1}}\\right| = \\tfrac{2^{n+1}}{2^n} = 2$. Es ist die geometrische Reihe in $\\tfrac x2$.",
-      "id": "vq1"
+      "placeholder": "r",
+      "explain": "$\\sqrt[n]{|a_n|} = \\tfrac{\\sqrt[n]{n+1}}{2} \\to \\tfrac12$, denn $1 \\le \\sqrt[n]{n+1} \\le \\sqrt[n]{2n} = \\sqrt[n]{2}\\,\\sqrt[n]{n} \\to 1$ (wie Blatt 6.4). Nach Cauchy-Hadamard ist $r = 2$; der Faktor $n + 1$ ändert den Radius nicht.",
+      "id": "vq1",
+      "teil": "typen"
     },
     {
       "id": "radius",
       "type": "choice",
-      "label": "Rechnen",
       "md": "Welchen Konvergenzradius hat $\\displaystyle\\sum_{n=1}^{\\infty} \\frac{3^n}{n}\\, x^n$?",
       "options": [
         {
@@ -534,16 +775,233 @@
           "why": "Dafür müssten die Koeffizienten schneller als jede geometrische Folge fallen."
         }
       ],
-      "explain": "$\\sqrt[n]{\\tfrac{3^n}{n}} = \\tfrac{3}{\\sqrt[n]{n}} \\to 3$, also $R = \\tfrac13$."
+      "explain": "$\\sqrt[n]{\\tfrac{3^n}{n}} = \\tfrac{3}{\\sqrt[n]{n}} \\to 3$, also $R = \\tfrac13$.",
+      "teil": "typen"
+    },
+    {
+      "type": "numeric",
+      "md": "Bestimme den Konvergenzradius von $\\sum_n 4^nx^{2n}$.",
+      "answer": 0.5,
+      "tolerance": 0.001,
+      "placeholder": "Radius",
+      "explain": "Die Koeffizienten haben Lücken: $a_{2n} = 4^n$, $a_{2n+1} = 0$; das Quotientenkriterium passt nicht. Mit Cauchy-Hadamard: $\\sqrt[2n]{4^n} = 2$, also $\\limsup \\sqrt[k]{|a_k|} = 2$ und $r = \\tfrac12$. Oder mit $y = x^2$: $\\sum (4y)^n$ konvergiert für $|4y| < 1$, also $|x| < \\tfrac12$.",
+      "id": "v1",
+      "teil": "typen"
+    },
+    {
+      "type": "numeric",
+      "md": "Bestimme den Konvergenzradius von $\\sum\\tfrac{n!}{n^n}x^n$ (vier Nachkommastellen).",
+      "answer": 2.7183,
+      "tolerance": 0.0002,
+      "placeholder": "Radius",
+      "explain": "Alle $a_n = \\tfrac{n!}{n^n}$ sind positiv, und $\\tfrac{a_n}{a_{n+1}} = \\tfrac{n!}{n^n}\\cdot\\tfrac{(n+1)^{n+1}}{(n+1)!} = \\bigl(1 + \\tfrac1n\\bigr)^n \\to e$. Nach Bemerkung 16.13.2, also Blatt 8.3 (i), ist dann $r = \\lim \\tfrac{a_n}{a_{n+1}} = e \\approx 2{,}7183$.",
+      "id": "v3",
+      "teil": "typen"
+    },
+    {
+      "type": "gang",
+      "id": "ana1-t-konvergenzbereich",
+      "teil": "typen",
+      "label": "Konvergenzbereich mit Rand bestimmen",
+      "titel": "Radius, dann die Ränder",
+      "md": "Bestimme alle reellen $x$, für die $\\sum_{n\\ge1} \\dfrac{(x - 1)^n}{n\\,2^n}$ konvergiert.",
+      "haben": [
+        "Die Reihe $\\sum_{n\\ge1} \\tfrac{(x - 1)^n}{n\\,2^n}$ mit $x \\in \\R$"
+      ],
+      "wollen": {
+        "md": "Die Menge aller $x \\in \\R$, für die die Reihe konvergiert"
+      },
+      "zuege": [
+        {
+          "frage": "Was sind Entwicklungspunkt und Koeffizienten?",
+          "wahl": [
+            {
+              "md": "$a = 1$ und $a_n = \\tfrac{1}{n\\,2^n}$",
+              "richtig": true
+            },
+            {
+              "md": "$a = 0$ und $a_n = \\tfrac{1}{n\\,2^n}$",
+              "warum": "Die Potenzen sind $(x - 1)^n$; der Konvergenzbereich liegt symmetrisch um $1$, nicht um $0$."
+            },
+            {
+              "md": "$a = -1$ und $a_n = \\tfrac{1}{n\\,2^n}$",
+              "warum": "In $(x - a)^n$ steht $a$ mit Minus; aus $(x - 1)^n$ liest man $a = 1$ ab."
+            }
+          ],
+          "zeile": "Potenzreihe mit Entwicklungspunkt $a = 1$ und Koeffizienten $a_n = \\tfrac{1}{n\\,2^n}$ für $n \\ge 1$, $a_0 = 0$.",
+          "grund": "Form $\\sum a_n (x - a)^n$ aus Definition 16.9.",
+          "stuetzt": [
+            "def-potenzreihe"
+          ]
+        },
+        {
+          "frage": "Welchen Radius hat sie?",
+          "wahl": [
+            {
+              "md": "$\\sqrt[n]{|a_n|} = \\tfrac{1}{2\\sqrt[n]{n}} \\to \\tfrac12$, also $r = 2$",
+              "richtig": true
+            },
+            {
+              "md": "$\\sqrt[n]{|a_n|} = \\tfrac{1}{2\\sqrt[n]{n}} \\to \\tfrac12$, also $r = \\tfrac12$",
+              "warum": "Der Radius ist der Kehrwert: $r = \\tfrac1\\rho = 2$."
+            },
+            {
+              "md": "$\\sqrt[n]{|a_n|} = \\tfrac{1}{2\\sqrt[n]{n}} \\to 0$, also $r = \\infty$",
+              "warum": "$\\sqrt[n]{n} \\to 1$, nicht $\\infty$ (Blatt 6.4); der Nenner strebt gegen $2$."
+            }
+          ],
+          "zeile": "$\\sqrt[n]{|a_n|} = \\dfrac{1}{2\\sqrt[n]{n}} \\to \\tfrac12$, also $r = 2$.",
+          "grund": "Cauchy-Hadamard mit $\\sqrt[n]{n} \\to 1$ (Blatt 6.4).",
+          "stuetzt": [
+            "s-cauchy-hadamard",
+            "b6-4"
+          ]
+        },
+        {
+          "frage": "Was weißt du damit schon, und was noch nicht?",
+          "wahl": [
+            {
+              "md": "Konvergenz auf $(-1, 3)$, Divergenz außerhalb $[-1, 3]$",
+              "richtig": true
+            },
+            {
+              "md": "Konvergenz für $-2 < x < 2$, Divergenz sonst",
+              "warum": "Der Bereich liegt um den Entwicklungspunkt $1$: $|x - 1| < 2$ heißt $-1 < x < 3$."
+            },
+            {
+              "md": "Konvergenz genau für $-1 \\le x \\le 3$",
+              "warum": "Über die Ränder $x = -1$ und $x = 3$ sagt der Radius nichts; sie müssen einzeln geprüft werden."
+            }
+          ],
+          "zeile": "Nach Satz 16.14 konvergiert die Reihe für $|x - 1| < 2$, also $-1 < x < 3$, absolut und divergiert für $x < -1$ und für $x > 3$.",
+          "grund": "Satz 16.14, Teile 1 und 4; die Ränder bleiben offen.",
+          "stuetzt": [
+            "s-potenzreihe"
+          ]
+        },
+        {
+          "frage": "Was passiert bei $x = 3$?",
+          "wahl": [
+            {
+              "md": "Es entsteht $\\sum \\tfrac1n$, die harmonische Reihe: Divergenz",
+              "richtig": true
+            },
+            {
+              "md": "Es entsteht $\\sum \\tfrac1n$; sie konvergiert, da $\\tfrac1n \\to 0$",
+              "warum": "Glieder gegen $0$ reichen nicht: Die harmonische Reihe divergiert."
+            },
+            {
+              "md": "Es entsteht $\\sum \\tfrac{1}{n\\,2^n}$: Konvergenz",
+              "warum": "Bei $x = 3$ ist $(x - 1)^n = 2^n$, und das kürzt sich gegen $2^n$ im Nenner."
+            }
+          ],
+          "zeile": "$x = 3$: Die Reihe ist $\\sum_{n\\ge1} \\tfrac{2^n}{n\\,2^n} = \\sum_{n\\ge1} \\tfrac1n$; sie divergiert.",
+          "grund": "Harmonische Reihe (Beispiel 10.6).",
+          "stuetzt": [
+            "s-harmonische-reihe"
+          ]
+        },
+        {
+          "frage": "Und bei $x = -1$?",
+          "wahl": [
+            {
+              "md": "Es entsteht $\\sum \\tfrac{(-1)^n}{n}$: Konvergenz nach Leibniz",
+              "richtig": true
+            },
+            {
+              "md": "Es entsteht $\\sum \\tfrac{(-1)^n}{n}$: Divergenz, da $\\sum \\tfrac1n$ divergiert",
+              "warum": "Das zeigt nur, dass die Reihe nicht absolut konvergiert. $\\bigl(\\tfrac1n\\bigr)$ ist eine monoton fallende Nullfolge, Leibniz gibt Konvergenz."
+            },
+            {
+              "md": "Es entsteht $\\sum \\tfrac{-1}{n}$: Divergenz",
+              "warum": "$(-2)^n = (-1)^n 2^n$; das Vorzeichen wechselt mit $n$ und ist nicht immer $-1$."
+            }
+          ],
+          "zeile": "$x = -1$: Die Reihe ist $\\sum_{n\\ge1} \\tfrac{(-2)^n}{n\\,2^n} = \\sum_{n\\ge1} \\tfrac{(-1)^n}{n}$; da $\\bigl(\\tfrac1n\\bigr)$ eine monoton fallende Nullfolge ist, konvergiert sie. Konvergenzbereich: $[-1, 3)$.",
+          "grund": "Leibniz-Kriterium (Bemerkung 10.16).",
+          "stuetzt": [
+            "s-leibniz"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Entwicklungspunkt $1$ und Radius $2$ sind bestimmt, mit dem Kehrwert.",
+          "Inneres $(-1, 3)$ und Äußeres sind über Satz 16.14 erledigt.",
+          "Beide Ränder sind einzeln untersucht: $x = 3$ harmonische Reihe, $x = -1$ Leibniz.",
+          "Das Ergebnis $[-1, 3)$ steht mit den richtigen Klammern da."
+        ]
+      }
+    },
+    {
+      "id": "ve1",
+      "type": "anim",
+      "md": "**Radius und Rand** bei $\\sum_{n \\ge 1} \\tfrac{x^n}{n}$, Schritt für Schritt.",
+      "widget": "derivation",
+      "params": {
+        "start": 0,
+        "lines": [
+          {
+            "tex": "a_n = \\tfrac1n",
+            "why": "Entwicklungspunkt $0$."
+          },
+          {
+            "tex": "\\left|\\frac{a_n}{a_{n+1}}\\right| = \\frac{n + 1}{n} \\to 1",
+            "why": "Also $r = 1$."
+          },
+          {
+            "tex": "x = 1:\\ \\textstyle\\sum \\tfrac1n \\text{ divergiert}",
+            "why": "Harmonische Reihe."
+          },
+          {
+            "tex": "x = -1:\\ \\textstyle\\sum \\tfrac{(-1)^n}{n} \\text{ konvergiert}",
+            "why": "Leibniz: Am Rand ist alles möglich."
+          }
+        ]
+      },
+      "int": [
+        "k"
+      ],
+      "timeline": [
+        {
+          "caption": "Die Koeffizienten, Entwicklungspunkt $0$.",
+          "to": {
+            "k": 1
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Die Quotienten streben gegen $1$, also ist der Radius $1$.",
+          "to": {
+            "k": 2
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Rechter Rand: die harmonische Reihe, sie divergiert.",
+          "to": {
+            "k": 3
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Linker Rand: Leibniz, sie konvergiert. Am Rand ist beides möglich.",
+          "to": {
+            "k": 4
+          },
+          "dur": 900
+        }
+      ],
+      "teil": "typen"
     },
     {
       "id": "intervall",
       "type": "cloze",
-      "md": "Die Reihe $\\displaystyle\\sum_{n=0}^{\\infty} \\frac{(x - 2)^n}{4^n}$ konvergiert genau für $x$ zwischen {{0}} und {{1}} (Ränder ausgeschlossen).",
+      "md": "Die Reihe $\\displaystyle\\sum_{n=0}^{\\infty} \\frac{(x - 4)^n}{5^n}$ konvergiert genau für $x$ zwischen {{0}} und {{1}} (Ränder ausgeschlossen).",
       "blanks": [
         {
           "accept": [
-            -2
+            -1
           ],
           "numeric": true,
           "tolerance": 1e-06,
@@ -551,14 +1009,15 @@
         },
         {
           "accept": [
-            6
+            9
           ],
           "numeric": true,
           "tolerance": 1e-06,
           "placeholder": "rechts"
         }
       ],
-      "explain": "Entwicklungspunkt $2$, Radius $4$: Konvergenz für $\\abs{x - 2} < 4$, also $-2 < x < 6$. An beiden Rändern haben die Glieder den Betrag $1$, dort divergiert sie."
+      "explain": "Entwicklungspunkt $4$, Radius $5$: Konvergenz für $|x - 4| < 5$, also $-1 < x < 9$. An beiden Rändern haben die Glieder den Betrag $1$, dort divergiert sie.",
+      "teil": "typen"
     },
     {
       "id": "rand",
@@ -566,12 +1025,38 @@
       "md": "$\\displaystyle\\sum_{n=1}^{\\infty} \\frac{x^n}{n}$ konvergiert bei $x = -1$.",
       "answer": true,
       "whyNot": "Bei $x = -1$ entsteht die alternierende harmonische Reihe, und die konvergiert nach dem Leibniz-Kriterium.",
-      "explain": "Bei $x = 1$ entsteht dagegen die harmonische Reihe, die divergiert. Am Rand entscheidet jede Reihe für sich."
+      "explain": "Bei $x = 1$ entsteht dagegen die harmonische Reihe, die divergiert. Am Rand entscheidet jede Reihe für sich.",
+      "teil": "typen"
+    },
+    {
+      "type": "choice",
+      "md": "$\\sum_{n \\ge 1}\\tfrac{x^n}{n^2}$ hat den Radius $1$. Was gilt am Rand?",
+      "options": [
+        {
+          "md": "Sie konvergiert absolut bei $x = 1$ und bei $x = -1$",
+          "correct": true
+        },
+        {
+          "md": "Sie divergiert an beiden Rändern",
+          "why": "Bei $x = \\pm 1$ sind die Beträge der Glieder $\\tfrac{1}{n^2}$, und $\\sum \\tfrac{1}{n^2}$ konvergiert."
+        },
+        {
+          "md": "Sie konvergiert nur bei $x = -1$",
+          "why": "Das gilt für $\\sum \\tfrac{x^n}{n}$; hier ist auch $\\sum \\tfrac{1}{n^2}$ bei $x = 1$ konvergent."
+        },
+        {
+          "md": "Am Rand wie im Innern; das folgt aus dem Radius",
+          "why": "Der Radius sagt über den Rand nichts; es kommt auf die Reihe an."
+        }
+      ],
+      "explain": "Auf $|x| = 1$ ist $\\bigl|\\tfrac{x^n}{n^2}\\bigr| = \\tfrac{1}{n^2}$, und $\\sum \\tfrac{1}{n^2}$ ist eine konvergente Majorante (Bemerkung 16.15.2). Also absolute Konvergenz an beiden Rändern.",
+      "id": "v2",
+      "teil": "typen"
     },
     {
       "id": "eigenschaften",
       "type": "multi",
-      "md": "Eine Potenzreihe um $x_0 = 0$ hat den Konvergenzradius $R = 2$. Was folgt daraus?",
+      "md": "Eine Potenzreihe um $a = 0$ hat den Konvergenzradius $r = 2$. Was folgt daraus?",
       "options": [
         {
           "md": "Bei $x = 1{,}9$ konvergiert sie absolut.",
@@ -590,107 +1075,69 @@
           "why": "Gliedweises Ableiten ändert den Radius nicht."
         }
       ],
-      "explain": "Innen absolute Konvergenz, außen Divergenz, am Rand offen. Ableiten und Integrieren gliedweise erhalten den Radius."
-    },
-    {
-      "type": "numeric",
-      "label": "Klausur",
-      "md": "Bestimme den Konvergenzradius von $\\sum_n 4^nx^{2n}$.",
-      "answer": 0.5,
-      "tolerance": 0.001,
-      "placeholder": "Radius",
-      "explain": "Mit $y = x^2$: $|4y| < 1$, also $|x| < \\tfrac12$.",
-      "id": "v1"
-    },
-    {
-      "type": "choice",
-      "md": "$\\sum_{n \\ge 1}\\tfrac{x^n}{n}$ hat Radius $1$. Was gilt am Rand?",
-      "options": [
-        {
-          "md": "Konvergent bei $x = -1$, divergent bei $x = 1$",
-          "correct": true
-        },
-        {
-          "md": "Konvergent an beiden Rändern",
-          "why": "Bei $x = 1$: harmonische Reihe."
-        },
-        {
-          "md": "Divergent an beiden Rändern",
-          "why": "Bei $x = -1$: Leibniz."
-        },
-        {
-          "md": "Wie im Innern",
-          "why": "Am Rand ist alles möglich."
-        }
-      ],
-      "explain": "Der Radius sagt über den Rand nichts.",
-      "label": "Verständnis",
-      "id": "v2"
-    },
-    {
-      "type": "numeric",
-      "label": "Extrem",
-      "md": "Bestimme den Konvergenzradius von $\\sum\\tfrac{n!}{n^n}x^n$ (vier Nachkommastellen).",
-      "answer": 2.7183,
-      "tolerance": 0.0002,
-      "placeholder": "Radius",
-      "explain": "$\\tfrac{a_n}{a_{n+1}} = (1 + \\tfrac1n)^n \\to e$.",
-      "id": "v3"
+      "explain": "Innen absolute Konvergenz, außen Divergenz, am Rand offen (Satz 16.14, Bemerkung 16.15). Gliedweises Ableiten erhält den Radius (Korollar 16.16).",
+      "teil": "typen",
+      "label": "Aussage prüfen"
     },
     {
       "type": "truefalse",
       "md": "Die Taylorreihe von $e^{-1/x^2}$ (mit Wert $0$ in $0$) um $0$ ist die Nullreihe.",
       "answer": true,
-      "explain": "Alle Ableitungen verschwinden in $0$: Die Reihe konvergiert überall, stellt die Funktion aber nur in $0$ dar.",
-      "label": "Extrem",
-      "id": "v4"
+      "explain": "Bemerkung 16.17: Alle Ableitungen von $f$ verschwinden in $0$, also ist die Taylorreihe die Nullreihe. Sie konvergiert überall, stellt $f$ aber nur in $0$ dar, denn $f(x) > 0$ für $x \\ne 0$.",
+      "label": "Ausblick",
+      "id": "v4",
+      "teil": "typen"
     },
     {
       "id": "neu1",
       "type": "gen",
       "gen": "ana-potenzreihen",
       "level": 1,
-      "label": "Radius"
+      "label": "Radius",
+      "teil": "typen"
     },
     {
       "id": "neu2",
       "type": "gen",
       "gen": "ana-potenzreihen",
       "level": 2,
-      "label": "Intervall"
+      "label": "Intervall",
+      "teil": "typen"
     },
     {
       "id": "neu3",
       "type": "gen",
       "gen": "ana-potenzreihen",
       "level": 3,
-      "label": "Radius erkennen"
+      "label": "Radius erkennen",
+      "teil": "typen"
     },
     {
       "id": "neu4",
       "type": "gen",
       "gen": "ana-potenzreihen",
-      "level": 4
+      "level": 4,
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-potenzreihen",
       "level": 4,
-      "id": "x41"
+      "id": "x41",
+      "teil": "typen"
     },
     {
       "id": "summary",
       "type": "summary",
       "md": "Das Wichtigste:",
       "points": [
-        "Eine Potenzreihe $\\sum a_n (x - x_0)^n$ ist ein Polynom ohne Ende.",
-        "Sie konvergiert absolut für $\\abs{x - x_0} < R$ und divergiert für $\\abs{x - x_0} > R$. Am Rand muss man einzeln prüfen.",
-        "$R$ berechnet man mit Wurzel- oder Quotientenkriterium aus den Koeffizienten.",
-        "Nahe am Rand konvergiert eine Reihe langsam, im Inneren darf man gliedweise ableiten.",
-        "Radius über $\\limsup\\sqrt[n]{|a_n|}$; Lücken in den Koeffizienten beachten.",
-        "Am Rand einzeln prüfen.",
-        "Innen konvergent, außen divergent, am Rand einzeln prüfen."
-      ]
+        "Eine Potenzreihe $\\sum a_n (z - a)^n$ hat einen Entwicklungspunkt $a$ und einen Konvergenzradius $r \\in [0, \\infty]$.",
+        "$r = \\tfrac{1}{\\limsup \\sqrt[n]{|a_n|}}$; bei positiven Koeffizienten mit konvergenten Quotienten auch $r = \\lim \\tfrac{a_n}{a_{n+1}}$.",
+        "Für $|z - a| < r$ konvergiert sie absolut, für $|z - a| > r$ divergiert sie; jeder Randpunkt wird einzeln geprüft.",
+        "Gliedweises Ableiten ändert den Konvergenzradius nicht.",
+        "Vorgriff: Die Koeffizienten sind $a_n = \\tfrac{f^{(n)}(a)}{n!}$; die Potenzreihe ist die Taylorreihe ihrer Summe."
+      ],
+      "teil": "typen"
     }
   ]
 }

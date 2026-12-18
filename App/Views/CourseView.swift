@@ -13,6 +13,16 @@ struct CourseView: View {
             VStack(alignment: .leading, spacing: 18) {
                 header
                     .appearOnce(0)
+                if course.netz != nil {
+                    NavigationLink {
+                        NetzView(course: course)
+                    } label: {
+                        NetzEntryRow(course: course)
+                    }
+                    .buttonStyle(.plain)
+                    .card()
+                    .appearOnce(1)
+                }
                 if let week = model.currentChapter(course) {
                     WeekBanner(course: course, chapter: week)
                         .appearOnce(1)

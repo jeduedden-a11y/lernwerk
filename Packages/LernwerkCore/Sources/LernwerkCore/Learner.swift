@@ -288,6 +288,8 @@ public struct LearnerState: Codable, Sendable {
     public var progressSync = ProgressSyncMeta()
     /// Puzzles worked on, by puzzle id (see Puzzles.swift). Merged across devices like the lessons.
     public var puzzles: [String: PuzzleRecord] = [:]
+    /// Guided proofs by step id (see Gang.swift). Merged across devices: the newer run, the best status.
+    public var gangs: [String: GangRecord] = [:]
 
     public init() {}
 
@@ -318,6 +320,7 @@ public struct LearnerState: Codable, Sendable {
         resolvedMistakes = (try? c.decode([String].self, forKey: .resolvedMistakes)) ?? []
         progressSync = (try? c.decode(ProgressSyncMeta.self, forKey: .progressSync)) ?? ProgressSyncMeta()
         puzzles = (try? c.decode([String: PuzzleRecord].self, forKey: .puzzles)) ?? [:]
+        gangs = (try? c.decode([String: GangRecord].self, forKey: .gangs)) ?? [:]
     }
 
     // MARK: derived values
@@ -437,6 +440,23 @@ public struct LearnerState: Codable, Sendable {
         }
         for i in notes.indices {
             if let to = map[notes[i].courseId] { notes[i].courseId = to; changed = true }
+        }
+        return changed
+    }
+
+    /// Moves the cards of questions that went into another lesson (StepMoves). A card that already waits there
+    /// is merged with the moved one. Returns true when something changed.
+    @discardableResult
+    public mutating func moveSteps(_ map: [String: String]) -> Bool {
+        var changed = false
+        for (from, to) in map {
+            let parts = to.split(separator: "#", maxSplits: 1).map(String.init)
+            guard parts.count == 2, let card = cards.removeValue(forKey: from) else { continue }
+            var moved = card
+            moved.lessonId = parts[0]
+            moved.stepId = parts[1]
+            cards[to] = cards[to].map { ReviewCard.merged($0, moved) } ?? moved
+            changed = true
         }
         return changed
     }

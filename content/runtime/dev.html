@@ -71,6 +71,7 @@
     <button id="gens">Generatoren prüfen</button>
     <button id="formulas">Formeln</button>
     <button id="path">Lernpfad</button>
+    <button id="netz">Satz-Netz</button>
   </header>
   <div class="stage">
     <div class="phone" id="phone">
@@ -103,6 +104,10 @@
     if (m.type === "primary") {
       const b = $("primary");
       b.textContent = m.label; b.disabled = !m.enabled; b.className = "primary";
+      // like the app: the second button only while a question is open and the step allows it, with the step's label
+      const g = $("giveup");
+      g.hidden = !(m.canGiveUp && m.style === "check");
+      g.textContent = m.giveUpLabel || "Lösung";
     }
     if (m.type === "progress") {
       const bars = $("bars"); bars.innerHTML = "";
@@ -185,7 +190,8 @@
   };
 
   // ---------------------------------------------------------------- validation of every lesson
-  const TYPES = ["text", "widget", "choice", "multi", "truefalse", "numeric", "cloze", "order", "match", "sort", "reveal", "summary", "anim", "gen", "spot", "proof", "estimate", "timeline", "quadrant", "rubric", "grade", "note", "essay"];
+  const TYPES = ["text", "widget", "choice", "multi", "truefalse", "numeric", "cloze", "order", "match", "sort", "reveal", "summary", "anim", "gen", "spot", "proof", "estimate", "timeline", "quadrant", "rubric", "grade", "note", "essay", "gang"];
+  const TEILE = ["film", "begriff", "satz", "beweis", "typen", "blatt"];
   function mdFields(step) {
     const out = [];
     ["md", "more", "explain", "hint", "wrong", "solution", "after"].forEach((k) => { if (step[k]) out.push([k, step[k]]); });
@@ -208,6 +214,22 @@
       if (sec.title) out.push(["Abschnitt " + (i + 1) + " Titel", sec.title]);
       (sec.blocks || []).forEach((b, k) => { if (b.md) out.push(["Abschnitt " + (i + 1) + " Block " + (k + 1), b.md]); if (b.caption) out.push(["Abschnitt " + (i + 1) + " Bild " + (k + 1), b.caption]); });
     });
+    // a guided proof: title, premises, goal, moves with their choices, scene captions, paper criteria
+    if (step.type === "gang") {
+      if (step.titel) out.push(["titel", step.titel]);
+      (step.haben || []).forEach((h, i) => out.push(["haben " + (i + 1), h]));
+      const wo = typeof step.wollen === "string" ? { md: step.wollen } : step.wollen || {};
+      ["md", "entpackt"].forEach((k) => { if (wo[k]) out.push(["wollen " + k, wo[k]]); });
+      if (step.szene && step.szene.caption) out.push(["szene", step.szene.caption]);
+      (step.zuege || []).forEach((z, i) => {
+        ["frage", "zeile", "grund", "falsch"].forEach((k) => { if (z[k]) out.push(["Zug " + (i + 1) + " " + k, z[k]]); });
+        (z.wahl || []).forEach((w, k) => { if (w.md) out.push(["Zug " + (i + 1) + " Wahl " + (k + 1), w.md]); if (w.warum) out.push(["Zug " + (i + 1) + " Wahl " + (k + 1) + " warum", w.warum]); });
+        if (z.szene && z.szene.caption) out.push(["Zug " + (i + 1) + " szene", z.szene.caption]);
+      });
+      const r = step.reinschrift || {};
+      if (r.hinweis) out.push(["reinschrift hinweis", r.hinweis]);
+      (r.kriterien || []).forEach((c, i) => out.push(["Kriterium " + (i + 1), c]));
+    }
     return out;
   }
   // question types that can be asked about a vault note (key "check" of a note step)
@@ -280,6 +302,28 @@
         if (![].concat(s.answer).every((a) => Number.isInteger(a) && a >= 0 && a < n)) errs.push(at + ": answer zeigt auf keine Zeile");
       }
       if (s.type === "proof" && (s.steps || []).length < 2) errs.push(at + ": zu wenige steps");
+      if (s.teil != null && !TEILE.includes(s.teil)) errs.push(at + ": teil " + s.teil + " gibt es nicht");
+      if (s.type === "gang") {
+        const zs = s.zuege || [];
+        if (!zs.length) errs.push(at + ": zuege fehlen");
+        if (!(s.haben || []).length) errs.push(at + ": haben fehlt");
+        if (!(typeof s.wollen === "string" ? s.wollen : s.wollen && s.wollen.md)) errs.push(at + ": wollen fehlt");
+        if (s.szene && !LW.widgets[s.szene.widget]) errs.push(at + ": Widget " + s.szene.widget + " fehlt");
+        zs.forEach((z, i) => {
+          const zat = at + " Zug " + (i + 1);
+          if (!z.frage || !z.zeile) errs.push(zat + ": frage oder zeile fehlt");
+          if (z.tippen) {
+            if (!s.szene) errs.push(zat + ": tippen braucht eine szene mit Widget");
+            if (!(z.tippen.ziel || []).length) errs.push(zat + ": tippen braucht ziel");
+          } else {
+            const n = (z.wahl || []).filter((w) => w.richtig).length;
+            if ((z.wahl || []).length < 2 || n !== 1) errs.push(zat + ": braucht mindestens zwei Züge, genau einer richtig (hat " + n + ")");
+            (z.wahl || []).forEach((w, k) => { if (!w.richtig && !w.warum) errs.push(zat + " Wahl " + (k + 1) + ": falscher Zug ohne warum"); });
+          }
+        });
+        const order = (s.reinschrift || {}).reihenfolge;
+        if (order && order.slice().sort((a, b) => a - b).join() !== zs.map((_, i) => i + 1).join()) errs.push(at + ": reinschrift.reihenfolge passt nicht zu den Zügen");
+      }
       if (s.type === "estimate") {
         if (!(s.min < s.max)) errs.push(at + ": min/max fehlen");
         else if (!(s.answer >= s.min && s.answer <= s.max)) errs.push(at + ": answer außerhalb von min bis max");
@@ -551,6 +595,23 @@
       (c.practice || []).forEach((t) => { if (settled(t.after)) practice[id + "/" + t.id] = Math.floor(Math.random() * 5); });
     }
     frame.contentWindow.LW.start({ mode: "overview", progress: { done, skipped, started, practice, streak: 4 }, insets: { top: 112, bottom: 40 } });
+  };
+
+  // course map of the chosen course (one with "netz" in course.json) with made-up progress: some proofs safe, some shaky
+  $("netz").onclick = async () => {
+    const cid = courses[$("course").value] && courses[$("course").value].netz ? $("course").value
+      : (index.courses.find((id) => courses[id] && courses[id].netz) || "");
+    if (!cid) { $("report").textContent = "Kein Kurs mit Satz-Netz."; return; }
+    const netz = await (await fetch("../courses/" + cid + "/netz.json", { cache: "no-store" })).json();
+    const gangs = {}, done = [];
+    let k = 0;
+    (netz.knoten || []).forEach((n) => (n.gaenge || []).forEach((g) => {
+      const r = k++ % 5;
+      if (r === 0) gangs[g.id] = { status: "sicher", best: "sicher", durchgang: 3, next: 3, at: Date.now() };
+      if (r === 2) gangs[g.id] = { status: "wackelt", best: "wackelt", durchgang: 1, next: 2, at: Date.now() };
+      if (r !== 4 && !done.includes(g.lektion)) done.push(g.lektion);
+    }));
+    frame.contentWindow.LW.start({ mode: "netz", course: cid, theme: { accent: courses[cid].color }, progress: { gangs, done }, insets: { top: 112, bottom: 40 } });
   };
 
   const boot = () => { if (!index) loadIndex().catch((e) => { $("report").textContent = String(e); }); };

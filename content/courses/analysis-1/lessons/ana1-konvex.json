@@ -1,8 +1,8 @@
 {
   "id": "ana1-konvex",
-  "title": "Konvexität",
+  "title": "Konvexe Funktionen und Wendepunkte",
   "subtitle": "Sekanten über dem Graphen, und was daraus folgt",
-  "source": "Lehrbuchstandard Analysis I, ergänzend zum Skript Jarohs",
+  "source": "Skript Jarohs, Kapitel 15 (Bemerkung 15.3, Beispiel 15.4); Ausblick auf Satz 14.32",
   "vault": [
     {
       "path": "02 Wiki/Mathematik/02 Analysis Grundlagen/Kurvendiskussion.md",
@@ -13,87 +13,174 @@
       "title": "Mittelwertsatz"
     }
   ],
+  "teile": {
+    "film": "Sehnen und Tangenten",
+    "begriff": "Konvex, konkav, Wendepunkt",
+    "satz": "Konvexität über die Ableitungen",
+    "beweis": "Zweimal Mittelwertsatz",
+    "typen": "Konvexität erkennen und nutzen"
+  },
   "steps": [
     {
       "id": "film",
       "type": "anim",
-      "md": "Konvex heißt: Jede Sekante liegt über dem Graphen. Für zweimal differenzierbare Funktionen ist das dasselbe wie $f'' \\ge 0$.",
-      "widget": "derivation",
+      "teil": "film",
+      "md": "Der Graph von $f(x) = x^4 - 2x^2 + 1$ hat Stellen, an denen er sich nach oben biegt, und eine, an der er sich nach unten wölbt. Sehnen und Tangenten zeigen den Unterschied.",
+      "widget": "plot",
       "params": {
-        "start": 0,
+        "x": [
+          -1.7,
+          1.7
+        ],
+        "y": [
+          -0.5,
+          4
+        ],
+        "vars": [
+          {
+            "name": "p",
+            "min": -3,
+            "max": 3,
+            "step": 0.01,
+            "value": 0.8,
+            "hidden": true
+          },
+          {
+            "name": "q",
+            "min": -3,
+            "max": 3,
+            "step": 0.01,
+            "value": 1.6,
+            "hidden": true
+          },
+          {
+            "name": "t",
+            "min": -9,
+            "max": 3,
+            "step": 0.01,
+            "value": -9,
+            "hidden": true
+          },
+          {
+            "name": "w",
+            "min": 0,
+            "max": 1,
+            "step": 1,
+            "value": 0,
+            "hidden": true
+          }
+        ],
+        "functions": [
+          {
+            "expr": "x^4 - 2*x^2 + 1",
+            "name": "f",
+            "label": "f",
+            "labelAt": -1.55
+          }
+        ],
         "lines": [
           {
-            "tex": "f\\bigl((1 - t)x + ty\\bigr) \\le (1 - t)f(x) + tf(y),\\quad t \\in [0, 1]",
-            "why": "Definition: Der Graph liegt unter der Sehne."
-          },
-          {
-            "tex": "\\frac{f(z) - f(x)}{z - x} \\le \\frac{f(y) - f(z)}{y - z}\\quad (x < z < y)",
-            "why": "Gleichwertig: Die Steigungen der Sekanten wachsen."
-          },
-          {
-            "tex": "f' \\text{ monoton wachsend}",
-            "why": "Für differenzierbares $f$: Die Ableitung wächst."
-          },
-          {
-            "tex": "f'' \\ge 0",
-            "why": "Für zweimal differenzierbares $f$."
-          },
-          {
-            "tex": "f(y) \\ge f(x) + f'(x)(y - x)",
-            "why": "Und der Graph liegt **über** jeder Tangente, etwa $e^y \\ge 1 + y$."
+            "from": [
+              "p",
+              "f(p)"
+            ],
+            "to": [
+              "q",
+              "f(q)"
+            ],
+            "color": "green"
           }
-        ]
+        ],
+        "points": [
+          {
+            "x": "p",
+            "on": "f",
+            "color": "green"
+          },
+          {
+            "x": "q",
+            "on": "f",
+            "color": "green"
+          }
+        ],
+        "tangents": [
+          {
+            "f": "f",
+            "at": "t",
+            "length": 0.6,
+            "color": "orange"
+          }
+        ],
+        "vlines": [
+          {
+            "x": "w > 0.5 ? -0.57735 : -9"
+          },
+          {
+            "x": "w > 0.5 ? 0.57735 : -9"
+          }
+        ],
+        "aria": "Graph von x hoch 4 minus 2 x Quadrat plus 1 mit Sehne und Tangente"
       },
-      "int": [
-        "k"
-      ],
       "timeline": [
         {
-          "caption": "Die Definition über Sehnen.",
-          "to": {
-            "k": 1
-          },
-          "dur": 900
+          "caption": "Die grüne Sehne verbindet zwei Punkte des Graphen über $[0{,}8;\\ 1{,}6]$. Sie liegt ganz über dem Graphen: Dort biegt sich $f$ nach oben, $f$ ist konvex."
         },
         {
-          "caption": "Sekantensteigungen wachsen.",
+          "caption": "Jetzt die Sehne über $[-1, 1]$: Es ist $f(-1) = f(1) = 0$, aber $f(0) = 1$. Der Graph wölbt sich über die Sehne, also ist $f$ auf ganz $\\mathbb R$ nicht konvex.",
           "to": {
-            "k": 2
+            "p": -1,
+            "q": 1
           },
-          "dur": 900
+          "dur": 1600
         },
         {
-          "caption": "Ableitung wächst.",
-          "to": {
-            "k": 3
+          "caption": "Nun eine Tangente, die von links nach rechts wandert. Links außen dreht sie sich beim Wandern gegen den Uhrzeigersinn, von steil fallend über waagrecht zu steigend: Ihre Steigung $f'$ wächst.",
+          "set": {
+            "p": 3,
+            "q": 3,
+            "t": -1.45
           },
-          "dur": 900
+          "to": {
+            "t": -0.6
+          },
+          "dur": 2200
         },
         {
-          "caption": "Zweite Ableitung nicht negativ.",
-          "to": {
-            "k": 4
+          "caption": "Zwischen den beiden gestrichelten Linien kippt sie zurück: Hier fällt die Steigung, der Graph wölbt sich nach unten.",
+          "set": {
+            "w": 1
           },
-          "dur": 900
+          "to": {
+            "t": 0.55
+          },
+          "dur": 2600
         },
         {
-          "caption": "Tangenten liegen unter dem Graphen.",
+          "caption": "Rechts wächst die Steigung wieder. Die gestrichelten Linien bei $\\pm\\tfrac{1}{\\sqrt3}$ sind die Wendepunkte: Dort wechselt $f''(x) = 12x^2 - 4$ das Vorzeichen.",
           "to": {
-            "k": 5
+            "t": 1.45
           },
-          "dur": 900
+          "dur": 2200
         }
       ]
     },
     {
+      "id": "intuition",
       "type": "text",
-      "md": "$f$ heißt **konvex** auf einem Intervall, wenn $f((1 - t)x + ty) \\le (1 - t)f(x) + tf(y)$ für alle $x, y$ und $t \\in [0, 1]$; **konkav**, wenn $-f$ konvex ist. An einem **Wendepunkt** wechselt $f$ von konvex zu konkav.",
-      "id": "t1"
+      "teil": "begriff",
+      "md": "Eine konvexe Funktion biegt sich nach oben, wie eine Schale. Drei Bilder sagen dasselbe: Jede **Sehne** zwischen zwei Punkten des Graphen liegt über dem Graphen, jede **Tangente** liegt darunter, und die **Steigung** wächst von links nach rechts. Konkav ist das Spiegelbild, eine Kuppel. Ein **Wendepunkt** ist eine Stelle, an der die Schale in die Kuppel übergeht."
     },
     {
+      "id": "definition",
       "type": "text",
-      "md": "> [!theorem] Jensen\n> Für konvexes $f$ und Gewichte $\\lambda_i \\ge 0$ mit $\\sum\\lambda_i = 1$ gilt $f\\bigl(\\sum\\lambda_ix_i\\bigr) \\le \\sum\\lambda_if(x_i)$.\n>\n> Mit dem konkaven $\\ln$ folgt die Ungleichung vom arithmetischen und geometrischen Mittel.",
-      "id": "t2"
+      "teil": "begriff",
+      "md": "> [!definition] Konvex und konkav (Bemerkung 15.3.1)\n> Sei $I \\subset \\mathbb R$ ein Intervall. $f\\colon I \\to \\mathbb R$ heißt **konvex**, wenn\n> $$f(\\lambda x + (1 - \\lambda)y) \\le \\lambda f(x) + (1 - \\lambda) f(y) \\quad \\text{für alle } x, y \\in I,\\ \\lambda \\in [0, 1].$$\n> $f$ heißt **konkav**, wenn $-f$ konvex ist. Links steht der Funktionswert an der Zwischenstelle, rechts der Punkt auf der Sehne darüber.\n\n> [!beispiel] Beispiel\n> $e^x$ ist auf $\\mathbb R$ konvex. Auch $|x|$ ist konvex: $|\\lambda x + (1-\\lambda)y| \\le \\lambda|x| + (1-\\lambda)|y|$ ist die Dreiecksungleichung. Konvexität braucht also keine Ableitung, $|x|$ hat in $0$ keine.\n\n> [!beispiel] Nichtbeispiel\n> $x^3$ ist auf $\\mathbb R$ weder konvex noch konkav: Mit $x = -1$, $y = 0$, $\\lambda = \\tfrac12$ ist $f(-\\tfrac12) = -\\tfrac18 > -\\tfrac12 = \\tfrac12 f(-1) + \\tfrac12 f(0)$, und mit $x = 0$, $y = 1$ ist $f(\\tfrac12) = \\tfrac18 < \\tfrac12$."
+    },
+    {
+      "id": "definition2",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Höhere Ableitungen (Definition 15.1)\n> $f$ heißt **$n$-mal differenzierbar**, wenn $f$ differenzierbar und $f'$ $(n-1)$-mal differenzierbar ist; dann ist $f^{(0)} = f$ und $f^{(n)} = (f^{(n-1)})'$, also $f'' = (f')'$. $C^n(D)$ enthält die $n$-mal differenzierbaren $f$ mit stetigem $f^{(n)}$, und $C^\\infty(D) = \\bigcap_n C^n(D)$.\n\n> [!beispiel] Beispiel und Nichtbeispiel\n> Polynome, $\\exp$ und $\\ln$ liegen in $C^\\infty$ ihres Definitionsbereichs. Dagegen ist $f(x) = x|x|$ differenzierbar mit $f'(x) = 2|x|$, aber $f'$ ist in $0$ nicht differenzierbar: $f \\in C^1(\\mathbb R)$, nicht zweimal differenzierbar.\n\n> [!definition] Wendepunkt (Bemerkung 15.3.4)\n> Eine Stelle, an der $f''$ das **Vorzeichen wechselt**, heißt Wendepunkt von $f$. Dort geht $f$ von konvex zu konkav über oder umgekehrt.\n\n> [!beispiel] Beispiel und Nichtbeispiel\n> $x^3$ hat in $0$ einen Wendepunkt: $f''(x) = 6x$ wechselt dort das Vorzeichen. $x^4$ hat in $0$ keinen, obwohl $f''(0) = 0$: $f''(x) = 12x^2 \\ge 0$ wechselt das Vorzeichen nicht, $x^4$ ist auf ganz $\\mathbb R$ konvex."
     },
     {
       "id": "notiz",
@@ -212,7 +299,8 @@
         "md": "An welcher Stelle hat $f(x) = x^3 - 3x^2$ ihren Wendepunkt?",
         "answer": 1,
         "explain": "$f''(x) = 6x - 6 = 0$ bei $x = 1$, und $f''$ wechselt dort das Vorzeichen ($f'''(1) = 6 \\ne 0$)."
-      }
+      },
+      "teil": "begriff"
     },
     {
       "id": "notiz2",
@@ -274,11 +362,519 @@
         "md": "Für $f(x) = x^2$ auf $[1, 3]$: An welcher Stelle $\\xi$ gilt $f'(\\xi) = \\tfrac{f(3) - f(1)}{3 - 1}$?",
         "answer": 2,
         "explain": "Mittlere Steigung $\\tfrac{9 - 1}{2} = 4 = 2\\xi$, also $\\xi = 2$."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Bemerkung 15.3 (Konvexität über die Ableitungen)\n> Sei $I$ ein Intervall und $f\\colon I \\to \\mathbb R$. Teil 1 ist die Definition von konvex und konkav oben; die übrigen Teile:\n> - **Teil 2.** Ist $f$ konvex (oder konkav) und $[a, b] \\subset I$, wobei $a, b$ keine Randpunkte von $I$ sind, so ist $f$ auf $[a, b]$ Lipschitz-stetig.\n> - **Teil 3.** Ist $f$ differenzierbar, so gilt: $f$ konvex $\\iff$ $f'$ monoton wachsend.\n> - **Teil 4.** Ist $f$ zweimal differenzierbar, so gilt: $f$ konvex $\\iff$ $f'' \\ge 0$ auf $I$, und $f$ konkav $\\iff$ $f'' \\le 0$ auf $I$. (Das ist Teil 3 zusammen mit Korollar 13.16, angewandt auf $f'$.)\n>\n> **Warum ein Intervall?** Sonst liegt $\\lambda x + (1 - \\lambda)y$ nicht unbedingt im Definitionsbereich, und die Kriterien brechen: $\\operatorname{sgn}$ auf $\\mathbb R \\setminus \\{0\\}$ hat $f'' = 0$, aber mit $x = -1$, $y = 2$, $\\lambda = \\tfrac12$ ist $f(\\tfrac12) = 1 > 0 = \\tfrac12 f(-1) + \\tfrac12 f(2)$.\n>\n> **Warum nicht bis zum Rand in Teil 2?** Am Rand darf eine konvexe Funktion springen: $f = 0$ auf $[0, 1)$ und $f(1) = 1$ ist auf $[0, 1]$ konvex, aber in $1$ unstetig."
+    },
+    {
+      "id": "satz2",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Ausblick: Jensensche Ungleichung (Satz 14.32)\n> Ist $\\varphi$ konvex und sind $\\lambda_1, \\dots, \\lambda_n \\in [0, 1]$ mit $\\sum_k \\lambda_k = 1$, so gilt\n> $$\\varphi\\Bigl(\\sum_{k=1}^n \\lambda_k x_k\\Bigr) \\le \\sum_{k=1}^n \\lambda_k\\, \\varphi(x_k).$$\n> Für $n = 2$ ist das die Definition; der allgemeine Fall folgt per Induktion über $n$. Das Skript beweist ihn in Kapitel 14 zusammen mit einer Fassung für Integrale.\n>\n> Mit dem konkaven $\\ln$ dreht sich die Ungleichung, und mit $\\lambda_k = \\tfrac1n$ folgt die Ungleichung vom geometrischen und arithmetischen Mittel: $\\sqrt[n]{x_1 \\cdots x_n} \\le \\tfrac1n (x_1 + \\dots + x_n)$ für $x_k > 0$."
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-konvex-ableitung",
+      "teil": "beweis",
+      "knoten": "s-konvex-ableitung",
+      "titel": "Wachsende Ableitung heißt konvex",
+      "md": "Sei $I$ ein Intervall und $f\\colon I \\to \\mathbb R$ differenzierbar mit monoton wachsender Ableitung $f'$. Zeige, dass $f$ konvex ist (Bemerkung 15.3.3, Richtung $\\Leftarrow$).",
+      "haben": [
+        "$f\\colon I \\to \\mathbb R$ differenzierbar, $I$ ein Intervall",
+        "$f'$ monoton wachsend auf $I$"
+      ],
+      "wollen": {
+        "md": "$f$ ist konvex auf $I$",
+        "entpackt": "$\\forall x, y \\in I\\ \\forall \\lambda \\in [0, 1]:\\ f(\\lambda x + (1 - \\lambda)y) \\le \\lambda f(x) + (1 - \\lambda) f(y)$"
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "x": [
+            -0.2,
+            3.4
+          ],
+          "y": [
+            -0.2,
+            3.0
+          ],
+          "vars": [
+            {
+              "name": "s",
+              "min": 0,
+              "max": 3,
+              "step": 1,
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "expr": "0.25*x^2 + 0.3",
+              "name": "f",
+              "label": "f",
+              "labelAt": 3.05
+            }
+          ],
+          "lines": [
+            {
+              "from": [
+                0.5,
+                "f(0.5)"
+              ],
+              "to": [
+                3,
+                "f(3)"
+              ],
+              "color": "green",
+              "dashed": true
+            },
+            {
+              "from": [
+                0.5,
+                "s >= 1 ? f(0.5) : -9"
+              ],
+              "to": [
+                2,
+                "s >= 1 ? f(2) : -9"
+              ],
+              "color": "orange"
+            },
+            {
+              "from": [
+                2,
+                "s >= 1 ? f(2) : -9"
+              ],
+              "to": [
+                3,
+                "s >= 1 ? f(3) : -9"
+              ],
+              "color": "accent"
+            }
+          ],
+          "tangents": [
+            {
+              "f": "f",
+              "at": "s >= 2 ? 1.25 : -20",
+              "length": 0.55,
+              "color": "orange",
+              "dashed": true
+            },
+            {
+              "f": "f",
+              "at": "s >= 2 ? 2.5 : -20",
+              "length": 0.55,
+              "color": "accent",
+              "dashed": true
+            }
+          ],
+          "points": [
+            {
+              "x": 0.5,
+              "on": "f",
+              "label": "x"
+            },
+            {
+              "x": 2,
+              "on": "f",
+              "label": "z"
+            },
+            {
+              "x": 3,
+              "on": "f",
+              "label": "y"
+            }
+          ],
+          "aria": "Konvexe Funktion mit Sehne, zwei Sekanten und zwei Tangenten"
+        },
+        "caption": "Gestrichelt die Sehne von $x$ nach $y$. Zu zeigen: Über der Zwischenstelle $z$ liegt der Graph unter ihr."
+      },
+      "zuege": [
+        {
+          "frage": "Welche Fälle erledigst du vorab, und was darfst du danach annehmen?",
+          "wahl": [
+            {
+              "md": "Ohne Einschränkung $x < y$ und $0 < \\lambda < 1$",
+              "richtig": true
+            },
+            {
+              "md": "Ohne Einschränkung $f' \\ge 0$, also $f$ wachsend",
+              "warum": "Wachsendes $f'$ heißt nicht $f' \\ge 0$: Für $f(x) = x^2$ wächst $f'(x) = 2x$, ist aber für $x < 0$ negativ."
+            },
+            {
+              "md": "Ohne Einschränkung $\\lambda = \\tfrac12$",
+              "warum": "Das zeigt nur die Ungleichung am Mittelpunkt. Konvexität verlangt sie für jedes $\\lambda \\in [0, 1]$; der Schluss vom Mittelpunkt auf alle $\\lambda$ wäre ein eigener Beweis."
+            }
+          ],
+          "zeile": "Für $\\lambda \\in \\{0, 1\\}$ oder $x = y$ steht auf beiden Seiten dasselbe. Vertauscht man $x$ mit $y$ und $\\lambda$ mit $1 - \\lambda$, bleibt die Ungleichung gleich. Also seien $x < y$ in $I$ und $0 < \\lambda < 1$.",
+          "grund": "Die Ausnahmen sind Gleichungen, und die Ungleichung ist unter dem Tausch symmetrisch.",
+          "stuetzt": [
+            "def-konvex-funktion"
+          ]
+        },
+        {
+          "frage": "Wie setzt du den Mittelwertsatz ein, um $f(z)$ mit $z := \\lambda x + (1-\\lambda)y$ zu fassen?",
+          "wahl": [
+            {
+              "md": "Je einmal auf $[x, z]$ und auf $[z, y]$",
+              "richtig": true
+            },
+            {
+              "md": "Einmal auf $[x, y]$",
+              "warum": "Das gibt nur ein $\\xi$ mit $f'(\\xi) = \\tfrac{f(y) - f(x)}{y - x}$, die Steigung der Sehne. Über $f(z)$ sagt das nichts."
+            },
+            {
+              "md": "Auf $[x, z]$ und auf $[x, y]$",
+              "warum": "Die Stellen $\\xi_1 \\in (x, z)$ und $\\xi_2 \\in (x, y)$ lassen sich nicht ordnen, $\\xi_2$ kann links von $\\xi_1$ liegen. Dann gibt die Monotonie von $f'$ keinen Vergleich."
+            }
+          ],
+          "zeile": "Sei $z := \\lambda x + (1 - \\lambda) y$; wegen $0 < \\lambda < 1$ ist $x < z < y$. Nach dem Mittelwertsatz gibt es $\\xi_1 \\in (x, z)$ und $\\xi_2 \\in (z, y)$ mit $f'(\\xi_1) = \\frac{f(z) - f(x)}{z - x}$ und $f'(\\xi_2) = \\frac{f(y) - f(z)}{y - z}$.",
+          "grund": "$f$ ist auf $[x, z]$ und $[z, y]$ differenzierbar, also stetig; beide Intervalle liegen in $I$, weil $I$ ein Intervall ist.",
+          "szene": {
+            "set": {
+              "s": 1
+            },
+            "caption": "Zwei Sekanten: von $x$ nach $z$ (orange) und von $z$ nach $y$ (weinrot)."
+          },
+          "stuetzt": [
+            "s-mws"
+          ]
+        },
+        {
+          "frage": "Was sagt die Monotonie von $f'$ über die beiden Steigungen?",
+          "wahl": [
+            {
+              "md": "$\\xi_1 < \\xi_2$, also $f'(\\xi_1) \\le f'(\\xi_2)$",
+              "richtig": true
+            },
+            {
+              "md": "$\\xi_1 < \\xi_2$, also $f'(\\xi_1) < f'(\\xi_2)$",
+              "warum": "Monoton wachsend heißt nur $\\le$. Für $f(x) = x$ ist $f'$ konstant, beide Steigungen sind gleich."
+            },
+            {
+              "md": "$\\xi_1 < \\xi_2$, also $f'(\\xi_1) \\ge f'(\\xi_2)$",
+              "warum": "Falsche Richtung: Wachsendes $f'$ hat am kleineren Argument den kleineren Wert. Mit $\\ge$ käme man zu konkaven Funktionen."
+            }
+          ],
+          "zeile": "Wegen $\\xi_1 < z < \\xi_2$ und weil $f'$ wächst, ist $\\frac{f(z) - f(x)}{z - x} = f'(\\xi_1) \\le f'(\\xi_2) = \\frac{f(y) - f(z)}{y - z}$.",
+          "grund": "Monotonie von $f'$, angewandt auf $\\xi_1 < \\xi_2$.",
+          "szene": {
+            "set": {
+              "s": 2
+            },
+            "caption": "Die Tangenten in $\\xi_1$ und $\\xi_2$ sind parallel zu den Sekanten. Die rechte ist steiler, weil $f'$ wächst."
+          },
+          "stuetzt": [
+            "def-monoton-funktion"
+          ]
+        },
+        {
+          "frage": "Wie drückst du die Nenner $z - x$ und $y - z$ durch $\\lambda$ aus?",
+          "wahl": [
+            {
+              "md": "$z - x = (1 - \\lambda)(y - x)$ und $y - z = \\lambda(y - x)$",
+              "richtig": true
+            },
+            {
+              "md": "$z - x = \\lambda(y - x)$ und $y - z = (1 - \\lambda)(y - x)$",
+              "warum": "Vertauscht: Für $\\lambda = 1$ ist $z = x$, also muss $z - x$ den Faktor $1 - \\lambda$ tragen."
+            },
+            {
+              "md": "$z - x = y - z = \\tfrac12 (y - x)$",
+              "warum": "Das gilt nur für $\\lambda = \\tfrac12$. Für $\\lambda = \\tfrac14$ ist $z - x = \\tfrac34 (y - x)$."
+            }
+          ],
+          "zeile": "Es ist $z - x = (1 - \\lambda)(y - x) > 0$ und $y - z = \\lambda(y - x) > 0$.",
+          "grund": "Einsetzen von $z = \\lambda x + (1 - \\lambda) y$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Womit multiplizierst du die Ungleichung der Steigungen, damit die Nenner verschwinden?",
+          "wahl": [
+            {
+              "md": "Mit $\\lambda(1 - \\lambda)(y - x)$",
+              "richtig": true
+            },
+            {
+              "md": "Mit $\\lambda(1 - \\lambda)(x - y)$",
+              "warum": "Wegen $x < y$ ist dieser Faktor negativ. Die Ungleichung dreht sich, und am Ende stünde die Ungleichung für konkave Funktionen."
+            },
+            {
+              "md": "Mit $f'(\\xi_1)\\, f'(\\xi_2)$",
+              "warum": "Das Vorzeichen ist offen: Für $f(x) = x^2$ auf $[-1, 1]$ kann $f'(\\xi_1) < 0 < f'(\\xi_2)$ sein. Außerdem stehen die Nenner $z - x$, $y - z$ danach immer noch da."
+            }
+          ],
+          "zeile": "Multiplikation mit $\\lambda(1 - \\lambda)(y - x) > 0$ ergibt $\\lambda\\bigl(f(z) - f(x)\\bigr) \\le (1 - \\lambda)\\bigl(f(y) - f(z)\\bigr)$.",
+          "grund": "Ein positiver Faktor erhält die Ungleichung; nach Zug 4 kürzen sich die Nenner.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Welche Ungleichung entsteht, wenn du $f(z)$ auf eine Seite bringst?",
+          "wahl": [
+            {
+              "md": "$f(z) \\le \\lambda f(x) + (1 - \\lambda) f(y)$",
+              "richtig": true
+            },
+            {
+              "md": "$f(z) \\le (1 - \\lambda) f(x) + \\lambda f(y)$",
+              "warum": "Gewichte vertauscht: Aus $\\lambda f(z) + (1 - \\lambda) f(z) \\le \\lambda f(x) + (1 - \\lambda) f(y)$ trägt $f(x)$ das Gewicht $\\lambda$, wie $x$ in $z$."
+            },
+            {
+              "md": "$f(z) \\le \\tfrac12\\bigl(f(x) + f(y)\\bigr)$",
+              "warum": "Das wäre die Aussage nur für den Mittelpunkt. Für $\\lambda \\ne \\tfrac12$ stehen die Gewichte $\\lambda$ und $1 - \\lambda$."
+            }
+          ],
+          "zeile": "Umstellen gibt $\\lambda f(z) + (1 - \\lambda) f(z) \\le \\lambda f(x) + (1 - \\lambda) f(y)$, also $f(\\lambda x + (1 - \\lambda) y) \\le \\lambda f(x) + (1 - \\lambda) f(y)$. Da $x$, $y$ und $\\lambda$ beliebig waren, ist $f$ konvex.",
+          "grund": "$\\lambda + (1 - \\lambda) = 1$.",
+          "szene": {
+            "set": {
+              "s": 2
+            },
+            "caption": "Die linke Sekante ist flacher als die rechte. Deshalb liegt $f(z)$ unter der gestrichelten Sehne."
+          },
+          "stuetzt": [
+            "def-konvex-funktion"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Sonderfälle $\\lambda \\in \\{0, 1\\}$ und $x = y$ sind erledigt, $x < y$ ist durch Vertauschen begründet.",
+          "Der Mittelwertsatz ist zweimal angewandt, auf $[x, z]$ und $[z, y]$, mit $\\xi_1 < z < \\xi_2$.",
+          "Die Monotonie von $f'$ liefert $f'(\\xi_1) \\le f'(\\xi_2)$.",
+          "Der Faktor $\\lambda(1 - \\lambda)(y - x)$ ist als positiv ausgewiesen, bevor multipliziert wird.",
+          "Am Ende steht $f(\\lambda x + (1 - \\lambda) y) \\le \\lambda f(x) + (1 - \\lambda) f(y)$."
+        ]
       }
     },
     {
+      "id": "kette-film",
+      "type": "anim",
+      "md": "Die ganze Kette auf einen Blick: Für differenzierbares $f$ auf einem Intervall sind die Aussagen gleichwertig, für die vierte braucht man $f$ zweimal differenzierbar. Der geführte Beweis oben zeigt den Schritt von der dritten zur ersten.",
+      "widget": "derivation",
+      "params": {
+        "start": 0,
+        "lines": [
+          {
+            "tex": "f\\bigl((1 - t)x + ty\\bigr) \\le (1 - t)f(x) + tf(y),\\quad t \\in [0, 1]",
+            "why": "Definition: Der Graph liegt unter der Sehne."
+          },
+          {
+            "tex": "\\frac{f(z) - f(x)}{z - x} \\le \\frac{f(y) - f(z)}{y - z}\\quad (x < z < y)",
+            "why": "Gleichwertig: Die Steigungen der Sekanten wachsen."
+          },
+          {
+            "tex": "f' \\text{ monoton wachsend}",
+            "why": "Für differenzierbares $f$: Die Ableitung wächst."
+          },
+          {
+            "tex": "f'' \\ge 0",
+            "why": "Für zweimal differenzierbares $f$."
+          },
+          {
+            "tex": "f(y) \\ge f(x) + f'(x)(y - x)",
+            "why": "Und der Graph liegt **über** jeder Tangente, etwa $e^y \\ge 1 + y$."
+          }
+        ]
+      },
+      "int": [
+        "k"
+      ],
+      "timeline": [
+        {
+          "caption": "Die Definition über Sehnen.",
+          "to": {
+            "k": 1
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Sekantensteigungen wachsen.",
+          "to": {
+            "k": 2
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Ableitung wächst.",
+          "to": {
+            "k": 3
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Zweite Ableitung nicht negativ.",
+          "to": {
+            "k": 4
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Tangenten liegen unter dem Graphen.",
+          "to": {
+            "k": 5
+          },
+          "dur": 900
+        }
+      ],
+      "teil": "beweis"
+    },
+    {
+      "type": "gang",
+      "id": "ana1-t-konkav-ungleichung",
+      "teil": "typen",
+      "label": "Ungleichung aus Konvexität",
+      "titel": "Gewichtete AM-GM-Ungleichung",
+      "md": "Zeige: Für $a, b > 0$ und $\\lambda \\in [0, 1]$ gilt $a^\\lambda b^{1-\\lambda} \\le \\lambda a + (1 - \\lambda) b$. Mit $a^p$, $b^q$ statt $a$, $b$ und $\\lambda = \\tfrac1p$ wird daraus später die Youngsche Ungleichung.",
+      "haben": [
+        "$a, b > 0$",
+        "$\\lambda \\in [0, 1]$"
+      ],
+      "wollen": {
+        "md": "$a^\\lambda b^{1-\\lambda} \\le \\lambda a + (1 - \\lambda) b$"
+      },
+      "zuege": [
+        {
+          "frage": "Auf welche Funktion wendest du die Definition von Konvexität beziehungsweise Konkavität an?",
+          "wahl": [
+            {
+              "md": "Auf $\\ln$, an den Stellen $a$ und $b$",
+              "richtig": true
+            },
+            {
+              "md": "Auf $x \\mapsto x^2$, an den Stellen $a$ und $b$",
+              "warum": "Ihre Konvexität gibt $(\\lambda a + (1-\\lambda) b)^2 \\le \\lambda a^2 + (1-\\lambda) b^2$, eine Aussage über Quadrate. Das Produkt $a^\\lambda b^{1-\\lambda}$ kommt darin nicht vor."
+            },
+            {
+              "md": "Auf $x \\mapsto \\sqrt x$, an den Stellen $a$ und $b$",
+              "warum": "Ihre Konkavität gibt $\\sqrt{\\lambda a + (1-\\lambda) b} \\ge \\lambda\\sqrt a + (1-\\lambda)\\sqrt b$. Auch hier taucht das Produkt $a^\\lambda b^{1-\\lambda}$ nicht auf."
+            }
+          ],
+          "zeile": "Wir vergleichen die Logarithmen: $\\ln\\bigl(a^\\lambda b^{1-\\lambda}\\bigr)$ und $\\ln\\bigl(\\lambda a + (1 - \\lambda) b\\bigr)$.",
+          "grund": "$\\ln$ verwandelt Produkte und Potenzen in Summen und Vielfache; beide Seiten sind positiv.",
+          "stuetzt": [
+            "s-logarithmus"
+          ]
+        },
+        {
+          "frage": "Ist $\\ln$ auf $(0, \\infty)$ konvex oder konkav, und woran erkennst du es?",
+          "wahl": [
+            {
+              "md": "Konkav: $\\ln''(x) = -\\tfrac{1}{x^2} < 0$",
+              "richtig": true
+            },
+            {
+              "md": "Konvex: $\\ln'(x) = \\tfrac1x > 0$",
+              "warum": "$\\ln' > 0$ sagt nur, dass $\\ln$ wächst. Über Konvexität entscheidet, ob $\\ln'$ wächst, und $\\tfrac1x$ fällt."
+            },
+            {
+              "md": "Weder noch: $\\ln$ wechselt in $1$ das Vorzeichen",
+              "warum": "Ein Vorzeichenwechsel von $f$ selbst ist eine Nullstelle, kein Wendepunkt. Entscheidend ist $f''$, und $\\ln''$ ist überall negativ."
+            }
+          ],
+          "zeile": "Es ist $\\ln''(x) = -\\tfrac{1}{x^2} < 0$ auf $(0, \\infty)$, also $(-\\ln)'' > 0$. Nach Bemerkung 15.3 ist $-\\ln$ konvex, das heißt $\\ln$ ist konkav.",
+          "grund": "Konvexitätskriterium über die zweite Ableitung, angewandt auf $-\\ln$ auf dem Intervall $(0, \\infty)$; $\\ln'(x) = \\tfrac1x$ aus der Ableitung der Umkehrfunktion.",
+          "stuetzt": [
+            "s-konvex-ableitung",
+            "s-umkehr-ableitung"
+          ]
+        },
+        {
+          "frage": "Welche Ungleichung liefert die Konkavität von $\\ln$ in den Punkten $a$ und $b$?",
+          "wahl": [
+            {
+              "md": "$\\ln(\\lambda a + (1 - \\lambda) b) \\ge \\lambda \\ln a + (1 - \\lambda)\\ln b$",
+              "richtig": true
+            },
+            {
+              "md": "$\\ln(\\lambda a + (1 - \\lambda) b) \\le \\lambda \\ln a + (1 - \\lambda)\\ln b$",
+              "warum": "Das ist die Ungleichung für konvexe Funktionen. Für $a = 1$, $b = e^2$, $\\lambda = \\tfrac12$ steht links $\\ln\\tfrac{1 + e^2}{2} \\approx 1{,}43$, rechts $1$."
+            },
+            {
+              "md": "$\\ln(\\lambda a + (1 - \\lambda) b) = \\lambda \\ln a + (1 - \\lambda)\\ln b$",
+              "warum": "$\\ln$ ist nicht linear. Für $a = 1$, $b = e^2$, $\\lambda = \\tfrac12$ steht links etwa $1{,}43$, rechts $1$."
+            }
+          ],
+          "zeile": "Die Konkavität von $\\ln$ in $a, b > 0$ gibt $\\ln(\\lambda a + (1 - \\lambda) b) \\ge \\lambda \\ln a + (1 - \\lambda)\\ln b$.",
+          "grund": "Die Konvexitätsungleichung für $-\\ln$, mit $-1$ multipliziert.",
+          "stuetzt": [
+            "def-konvex-funktion"
+          ]
+        },
+        {
+          "frage": "Wie wird die rechte Seite wieder zum Produkt?",
+          "wahl": [
+            {
+              "md": "$\\lambda \\ln a + (1 - \\lambda)\\ln b = \\ln\\bigl(a^\\lambda b^{1-\\lambda}\\bigr)$",
+              "richtig": true
+            },
+            {
+              "md": "$\\lambda \\ln a + (1 - \\lambda)\\ln b = \\ln\\bigl(\\lambda a \\cdot (1 - \\lambda) b\\bigr)$",
+              "warum": "Ein Faktor vor dem Logarithmus wird zum Exponenten, nicht zum Faktor im Argument. Für $a = b = 1$, $\\lambda = \\tfrac12$ ist links $0$, rechts $\\ln\\tfrac14 < 0$."
+            },
+            {
+              "md": "$\\lambda \\ln a + (1 - \\lambda)\\ln b = \\ln\\bigl(\\lambda a + (1 - \\lambda) b\\bigr)$",
+              "warum": "Das wäre Linearität von $\\ln$, und genau die gilt nicht; sonst gäbe es in Zug 3 keine echte Ungleichung."
+            }
+          ],
+          "zeile": "Mit $\\lambda \\ln a = \\ln(a^\\lambda)$ und $\\ln(uv) = \\ln u + \\ln v$ ist $\\lambda \\ln a + (1 - \\lambda)\\ln b = \\ln\\bigl(a^\\lambda b^{1-\\lambda}\\bigr)$, also $\\ln\\bigl(a^\\lambda b^{1-\\lambda}\\bigr) \\le \\ln\\bigl(\\lambda a + (1 - \\lambda) b\\bigr)$.",
+          "grund": "$a^\\lambda = \\exp(\\lambda \\ln a)$ nach Definition der allgemeinen Potenz; Funktionalgleichung des Logarithmus.",
+          "stuetzt": [
+            "def-potenz-reell",
+            "s-logarithmus"
+          ]
+        },
+        {
+          "frage": "Wie wirst du den Logarithmus auf beiden Seiten los?",
+          "wahl": [
+            {
+              "md": "$\\exp$ anwenden; $\\exp$ wächst streng",
+              "richtig": true
+            },
+            {
+              "md": "$\\exp$ anwenden; das dreht die Ungleichung",
+              "warum": "$\\exp$ wächst streng und erhält deshalb $\\le$. Drehen würde nur eine fallende Funktion."
+            },
+            {
+              "md": "Nur $a, b \\ge 1$ betrachten, dort ist $\\ln \\ge 0$",
+              "warum": "Das Vorzeichen von $\\ln$ spielt keine Rolle: $\\exp$ erhält jede Ungleichung reeller Zahlen. Mit $a, b \\ge 1$ ginge der Fall $0 < a < 1$ verloren."
+            }
+          ],
+          "zeile": "Da $\\exp$ streng wachsend ist und $\\exp(\\ln u) = u$ für $u > 0$, folgt $a^\\lambda b^{1-\\lambda} \\le \\lambda a + (1 - \\lambda) b$.",
+          "grund": "Monotonie der Exponentialfunktion; beide Seiten sind positiv, liegen also im Definitionsbereich von $\\ln$.",
+          "stuetzt": [
+            "def-exp",
+            "s-logarithmus"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$\\ln$ ist als konkav nachgewiesen, über $\\ln'' < 0$ (nicht über $\\ln' > 0$).",
+          "Die Ungleichung der Konkavität steht mit $\\ge$ da.",
+          "$\\lambda \\ln a + (1 - \\lambda)\\ln b = \\ln\\bigl(a^\\lambda b^{1-\\lambda}\\bigr)$ ist mit den Rechenregeln des Logarithmus begründet.",
+          "Der Schluss mit $\\exp$ nennt die strenge Monotonie."
+        ]
+      }
+    },
+    {
+      "type": "numeric",
+      "md": "Welchen größten Wert hat $xyz$ für $x, y, z \\ge 0$ mit $x + y + z = 12$?",
+      "answer": 64,
+      "tolerance": 0,
+      "placeholder": "Wert",
+      "explain": "Jensen für das konkave $\\ln$ mit drei Gewichten $\\tfrac13$ gibt die Ungleichung der Mittel: $\\sqrt[3]{xyz} \\le \\tfrac{x + y + z}{3} = 4$, also $xyz \\le 64$ (für $x, y, z > 0$; ist ein Faktor $0$, ist das Produkt $0$). Gleichheit bei $x = y = z = 4$: $64$.",
+      "id": "n1",
+      "teil": "typen"
+    },
+    {
       "type": "sort",
-      "label": "Einordnen",
+      "label": "Konvexität prüfen",
       "md": "Konvex, konkav oder weder noch (auf dem angegebenen Bereich)?",
       "categories": [
         "konvex",
@@ -307,96 +903,94 @@
           "cat": "konkav"
         }
       ],
-      "explain": "$f''$ entscheidet, wo es existiert; $|x|$ ist konvex, obwohl bei $0$ nicht differenzierbar.",
-      "id": "s1"
+      "explain": "$f''$ entscheidet, wo es existiert: $(e^x)'' = e^x > 0$, $(\\ln x)'' = -\\tfrac1{x^2} < 0$, $(\\sqrt x)'' = -\\tfrac14 x^{-3/2} < 0$, und $(x^3)'' = 6x$ wechselt das Vorzeichen. $|x|$ ist konvex, obwohl in $0$ nicht differenzierbar: Dort hilft die Definition (Dreiecksungleichung).",
+      "id": "s1",
+      "teil": "typen"
     },
     {
       "type": "numeric",
-      "label": "Rechnen",
-      "md": "Welchen größten Wert hat $xyz$ für $x, y, z \\ge 0$ mit $x + y + z = 12$?",
-      "answer": 64,
+      "label": "Wendepunkte bestimmen",
+      "md": "Wie viele Wendepunkte hat $f(x) = x^4 - 4x^3 + 6x^2$?",
+      "answer": 0,
       "tolerance": 0,
-      "placeholder": "Wert",
-      "explain": "AM-GM: $\\sqrt[3]{xyz} \\le 4$, Gleichheit bei $x = y = z = 4$: $64$.",
-      "id": "n1"
-    },
-    {
-      "type": "numeric",
-      "label": "Rechnen",
-      "md": "Wo hat $f(x) = x^3 - 6x^2 + 5x$ ihren Wendepunkt?",
-      "answer": 2,
-      "tolerance": 0,
-      "placeholder": "x",
-      "explain": "$f''(x) = 6x - 12$ wechselt bei $2$ das Vorzeichen.",
-      "id": "n2"
+      "placeholder": "Anzahl",
+      "explain": "$f'(x) = 4x^3 - 12x^2 + 12x$ und $f''(x) = 12x^2 - 24x + 12 = 12(x - 1)^2 \\ge 0$. $f''$ hat in $1$ eine Nullstelle, wechselt dort aber nicht das Vorzeichen. Also hat $f$ keinen Wendepunkt und ist auf ganz $\\mathbb R$ konvex.",
+      "id": "n2",
+      "teil": "typen"
     },
     {
       "type": "truefalse",
       "md": "Ein lokales Minimum einer konvexen Funktion ist ein globales.",
       "answer": true,
-      "explain": "Läge irgendwo ein kleinerer Wert, so lägen Punkte auf der Sekante dorthin beliebig nah am lokalen Minimum mit kleinerem Wert.",
-      "label": "Verständnis",
-      "id": "tf1"
+      "explain": "Sei $x_0$ ein lokales Minimum und angenommen $f(y) < f(x_0)$ für ein $y$. Für $z = \\lambda x_0 + (1 - \\lambda) y$ mit $\\lambda < 1$ nahe $1$ liegt $z$ beliebig nah an $x_0$, und nach der Konvexität ist $f(z) \\le \\lambda f(x_0) + (1 - \\lambda) f(y) < f(x_0)$: Widerspruch zum lokalen Minimum.",
+      "label": "Aussage prüfen",
+      "id": "tf1",
+      "teil": "typen"
     },
     {
       "type": "truefalse",
       "md": "Eine konvexe Funktion auf einem offenen Intervall ist stetig.",
       "answer": true,
-      "explain": "Wachsende Sekantensteigungen beschränken die Differenzenquotienten. Auf $[a, b]$ darf sie am Rand springen.",
-      "label": "Klausur",
-      "id": "tf2"
+      "explain": "Nach Bemerkung 15.3 ist $f$ auf jedem $[a, b]$ im Innern des Intervalls Lipschitz-stetig, also in jedem inneren Punkt stetig. Ein offenes Intervall besteht nur aus inneren Punkten. Auf einem abgeschlossenen Intervall darf $f$ am Rand springen: $f = 0$ auf $[0, 1)$, $f(1) = 1$ ist konvex.",
+      "id": "tf2",
+      "teil": "typen"
     },
     {
       "type": "truefalse",
       "md": "Eine beschränkte konvexe Funktion auf $\\mathbb{R}$ ist konstant.",
       "answer": true,
-      "explain": "Hat sie irgendwo eine Steigung $\\ne 0$, liegt der Graph über einer nicht waagrechten Tangente und ist unbeschränkt.",
-      "label": "Extrem",
-      "id": "tf3"
+      "explain": "Ist $f$ nicht konstant, gibt es $x < y$ mit $f(x) \\ne f(y)$. Die Sekantensteigungen einer konvexen Funktion wachsen. Bei $f(y) > f(x)$ mit Steigung $s > 0$ ist daher $f(t) \\ge f(y) + s(t - y)$ für $t > y$, bei $f(x) > f(y)$ ebenso nach links. Beides ist unbeschränkt.",
+      "label": "Über das Skript hinaus",
+      "id": "tf3",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-konvex",
       "level": 1,
-      "label": "Leicht",
-      "id": "g1"
+      "id": "g1",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-konvex",
       "level": 2,
-      "label": "Mittel",
-      "id": "g2"
+      "id": "g2",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-konvex",
       "level": 3,
-      "label": "Schwer",
-      "id": "g3"
+      "id": "g3",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-konvex",
       "level": 4,
-      "id": "g4"
+      "id": "g4",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-konvex",
       "level": 4,
-      "id": "g5"
+      "id": "g5",
+      "teil": "typen"
     },
     {
       "type": "summary",
       "md": "Das Wichtigste:",
       "points": [
-        "Konvex: Sehnen über dem Graphen, Tangenten darunter; bei $C^2$-Funktionen $f'' \\ge 0$.",
+        "Konvex auf einem Intervall: Jede Sehne liegt über dem Graphen; konkav heißt, $-f$ ist konvex.",
+        "Differenzierbar: konvex genau dann, wenn $f'$ wächst; der Beweis braucht zwei Mittelwertsätze.",
+        "Zweimal differenzierbar: konvex genau dann, wenn $f'' \\ge 0$. Wendepunkte sind Vorzeichenwechsel von $f''$, nicht bloß Nullstellen.",
         "Lokale Minima konvexer Funktionen sind global.",
-        "Jensen: $f(\\sum\\lambda_ix_i) \\le \\sum\\lambda_if(x_i)$; daraus AM-GM.",
-        "Wendepunkt: Vorzeichenwechsel von $f''$."
+        "Ausblick auf Satz 14.32 (Jensen): $\\varphi(\\sum\\lambda_k x_k) \\le \\sum\\lambda_k \\varphi(x_k)$; mit dem konkaven $\\ln$ folgt die Ungleichung der Mittel."
       ],
-      "id": "summary"
+      "id": "summary",
+      "teil": "typen"
     }
   ]
 }

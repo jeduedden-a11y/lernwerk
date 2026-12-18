@@ -1,8 +1,8 @@
 {
   "id": "ana1-zws",
-  "title": "Zwischenwertsatz und Extrema",
+  "title": "Zwischenwertsatz und stetige Umkehrfunktionen",
   "subtitle": "Was stetige Funktionen auf Intervallen garantieren",
-  "source": "Skript Jarohs, Abschnitt 12.26 bis 12.34",
+  "source": "Skript Jarohs, Kapitel 12 (Satz 12.28, Bemerkung 12.30 bis Bemerkung 12.34)",
   "vault": [
     {
       "path": "02 Wiki/Mathematik/11 Analysis I/Zwischenwertsatz.md",
@@ -13,6 +13,13 @@
       "title": "Stetigkeit"
     }
   ],
+  "teile": {
+    "film": "Halbieren fängt die Nullstelle",
+    "begriff": "Intervalle und Monotonie",
+    "satz": "Zwischenwerte und Umkehrfunktionen",
+    "beweis": "Supremum und Umkehrung",
+    "typen": "Existenz, Eindeutigkeit, Umkehrung"
+  },
   "steps": [
     {
       "id": "film",
@@ -100,156 +107,28 @@
           "hold": 6000
         },
         {
-          "caption": "Die Intervalle sind geschachtelt und ihre Länge halbiert sich. Sie schrumpfen auf einen Punkt $\\xi \\approx 1{,}3247$ zusammen, und wegen der Stetigkeit ist dort $f(\\xi) = 0$. Das ist der **Zwischenwertsatz**, und sein Beweis zugleich ein Rechenverfahren.",
+          "caption": "Die Intervalle sind geschachtelt und ihre Länge halbiert sich. Sie schrumpfen auf einen Punkt $\\xi \\approx 1{,}3247$ zusammen, und wegen der Stetigkeit ist dort $f(\\xi) = 0$. Das ist die Idee des **Zwischenwertsatzes**. Das Skript beweist ihn über ein Supremum; die Halbierung ist ein zweiter Beweisweg und zugleich ein Rechenverfahren.",
           "to": {
             "a": 1.3242,
             "b": 1.3252
           },
           "dur": 1600
         }
-      ]
+      ],
+      "teil": "film"
     },
     {
       "id": "intuition",
       "type": "text",
-      "md": "Wer ohne Sprung von unterhalb einer Linie nach oberhalb will, muss sie treffen. Der Satz braucht **Stetigkeit** und **Vollständigkeit**: Auf $\\Q$ wechselt $x^2 - 2$ auf $[1, 2]$ das Vorzeichen ohne Nullstelle. Dazu: Stetige Funktionen auf $[a, b]$ nehmen Maximum und Minimum an.",
-      "more": "Der Zwischenwertsatz sagt etwas scheinbar Banales: Wer von unterhalb einer Linie nach oberhalb will, ohne zu springen, muss die Linie irgendwo treffen. Aber der Satz braucht **zwei** Zutaten, und ohne eine von beiden ist er falsch:\n\n- **Stetigkeit:** Eine Funktion mit Sprung kann über die Null hinwegspringen.\n- **Vollständigkeit:** Auf $\\Q$ ist $f(x) = x^2 - 2$ stetig, wechselt auf $[1, 2]$ das Vorzeichen und hat trotzdem keine Nullstelle, weil $\\sqrt2$ fehlt.\n\nDer zweite große Satz dieser Lektion handelt von **Extrema**: Eine stetige Funktion auf einem **abgeschlossenen und beschränkten** Intervall $[a, b]$ nimmt dort ein Maximum und ein Minimum an. Auch hier ist jede Voraussetzung nötig. Auf $(0, 1]$ ist $\\tfrac1x$ stetig, aber unbeschränkt; auf $[0, 1)$ hat $f(x) = x$ kein Maximum, weil der Rand fehlt."
+      "md": "Wer ohne Sprung von unterhalb einer Linie nach oberhalb will, muss sie treffen. Der **Zwischenwertsatz** braucht dafür **Stetigkeit** und **Vollständigkeit**: Auf $\\Q$ wechselt $x^2 - 2$ auf $[1, 2]$ das Vorzeichen ohne Nullstelle. Dazu: Stetige, streng monotone Funktionen auf Intervallen sind umkehrbar, und die Umkehrfunktion ist wieder stetig.",
+      "more": "Der Zwischenwertsatz sagt etwas scheinbar Banales: Wer von unterhalb einer Linie nach oberhalb will, ohne zu springen, muss die Linie irgendwo treffen. Aber der Satz braucht **zwei** Zutaten, und ohne eine von beiden ist er falsch:\n\n- **Stetigkeit:** Eine Funktion mit Sprung kann über die Null hinwegspringen.\n- **Vollständigkeit:** Auf $\\Q$ ist $f(x) = x^2 - 2$ stetig, wechselt auf $[1, 2]$ das Vorzeichen und hat trotzdem keine Nullstelle, weil $\\sqrt2$ fehlt.\n\nDie zweite Hälfte der Lektion handelt von **Umkehrfunktionen**. Eine streng monotone Funktion ist injektiv. Ist sie zudem stetig auf einem Intervall, so ist ihr Bild wieder ein Intervall und die Umkehrfunktion stetig. So ist etwa $x \\mapsto \\sqrt[n]{x}$ als Umkehrfunktion von $x^n$ auf $[0, \\infty)$ stetig, und in der Lektion zum Logarithmus entsteht $\\ln$ auf demselben Weg aus $\\exp$.",
+      "teil": "begriff"
     },
     {
       "id": "definition",
       "type": "text",
-      "md": "**Zwischenwertsatz:** Ist $f: [a, b] \\to \\R$ stetig und $c$ zwischen $f(a)$ und $f(b)$, dann gibt es $\\xi$ mit $f(\\xi) = c$. **Extremwertsatz:** Stetige Funktionen auf $[a, b]$ sind beschränkt und nehmen Maximum und Minimum an. Das Bild von $[a, b]$ ist ein abgeschlossenes Intervall.",
-      "more": "> [!satz] Zwischenwertsatz\n> Ist $f: [a, b] \\to \\R$ stetig und liegt $c$ zwischen $f(a)$ und $f(b)$, dann gibt es ein $\\xi \\in [a, b]$ mit $f(\\xi) = c$.\n\nSonderfall **Nullstellensatz**: Haben $f(a)$ und $f(b)$ verschiedene Vorzeichen, dann hat $f$ in $[a, b]$ eine Nullstelle.\n\n> [!satz] Satz vom Maximum und Minimum\n> Ist $f: [a, b] \\to \\R$ stetig, dann ist $f$ beschränkt, und es gibt $x_{\\min}, x_{\\max} \\in [a, b]$ mit $f(x_{\\min}) \\le f(x) \\le f(x_{\\max})$ für alle $x \\in [a, b]$.\n\nFolgerung: Das Bild eines abgeschlossenen Intervalls unter einer stetigen Funktion ist wieder ein abgeschlossenes Intervall $[\\min f, \\max f]$."
-    },
-    {
-      "id": "kosinus",
-      "type": "widget",
-      "label": "Einkreisen",
-      "md": "Die Gleichung $\\cos x = x$ hat eine Lösung. Der Graph zeigt $g(x) = \\cos x - x$. **Schiebe das Intervall der Länge $0{,}25$ so, dass der Zwischenwertsatz eine Lösung darin garantiert.**",
-      "widget": "plot",
-      "params": {
-        "x": [
-          0,
-          1.8
-        ],
-        "y": [
-          -2,
-          1.2
-        ],
-        "vars": [
-          {
-            "name": "a",
-            "label": "linker Rand $a$",
-            "min": 0,
-            "max": 1.5,
-            "step": 0.05,
-            "value": 1.2,
-            "digits": 2
-          }
-        ],
-        "functions": [
-          {
-            "expr": "cos(x) - x",
-            "label": "g",
-            "labelAt": 1.5
-          }
-        ],
-        "vbands": [
-          {
-            "x": "a + 0.125",
-            "d": 0.125,
-            "color": "accent"
-          }
-        ],
-        "points": [
-          {
-            "x": "a",
-            "on": "f"
-          },
-          {
-            "x": "a + 0.25",
-            "on": "f"
-          }
-        ],
-        "readout": "$g(a) = {f(a)|3}$, $g(a + 0{,}25) = {f(a + 0.25)|3}$"
-      },
-      "goal": {
-        "when": "f(a) * f(a + 0.25) <= 0",
-        "hints": [
-          {
-            "when": "f(a) < 0",
-            "text": "Beide Randwerte sind negativ. Weiter nach links."
-          },
-          {
-            "when": "f(a + 0.25) > 0",
-            "text": "Beide Randwerte sind positiv. Weiter nach rechts."
-          }
-        ],
-        "solve": {
-          "a": 0.6
-        }
-      },
-      "explain": "Die Lösung ist $x \\approx 0{,}7391$. Jedes Intervall $[a, a + 0{,}25]$ mit $0{,}49 \\le a \\le 0{,}73$ enthält sie, und dort haben die Randwerte verschiedene Vorzeichen. Der Satz garantiert die Lösung, ohne sie zu berechnen."
-    },
-    {
-      "id": "ve1",
-      "type": "anim",
-      "md": "**Nullstellensatz durch Halbieren:** Der Vorzeichenwechsel wird eingekreist.",
-      "widget": "derivation",
-      "params": {
-        "start": 0,
-        "lines": [
-          {
-            "tex": "f(a) < 0 < f(b)",
-            "why": "Vorzeichenwechsel auf $[a, b]$."
-          },
-          {
-            "tex": "m = \\tfrac{a + b}{2}",
-            "why": "Ist $f(m) \\ge 0$, geht es mit $[a, m]$ weiter, sonst mit $[m, b]$: Der Vorzeichenwechsel bleibt."
-          },
-          {
-            "tex": "a_n \\uparrow \\xi,\\ \\ b_n \\downarrow \\xi",
-            "why": "Die Längen $\\tfrac{b - a}{2^n}$ gehen gegen $0$."
-          },
-          {
-            "tex": "\\lim f(a_n) \\le 0 \\le \\lim f(b_n)",
-            "why": "Beide Grenzwerte sind $f(\\xi)$, weil $f$ stetig ist. Also $f(\\xi) = 0$."
-          }
-        ]
-      },
-      "int": [
-        "k"
-      ],
-      "timeline": [
-        {
-          "caption": "Start.",
-          "to": {
-            "k": 1
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Halbieren.",
-          "to": {
-            "k": 2
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Schachtelung.",
-          "to": {
-            "k": 3
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Stetigkeit.",
-          "to": {
-            "k": 4
-          },
-          "dur": 900
-        }
-      ]
+      "teil": "begriff",
+      "md": "> [!definition] Monotone Funktion (Definition 12.31)\n> Sei $D \\subset \\R$ und $f\\colon D \\to \\R$. $f$ heißt **monoton wachsend**, wenn aus $x \\le y$ stets $f(x) \\le f(y)$ folgt, und **streng monoton wachsend**, wenn aus $x < y$ stets $f(x) < f(y)$ folgt. **(Streng) monoton fallend** entsprechend mit $f(x) \\ge f(y)$ bzw. $f(x) > f(y)$. **(Streng) monoton** heißt (streng) monoton wachsend oder fallend.\n\n> [!beispiel] Beispiel\n> $x \\mapsto x^3$ ist auf $\\R$ streng monoton wachsend: Für $x < y$ ist $y^3 - x^3 = (y - x)\\bigl((x + \\tfrac y2)^2 + \\tfrac34 y^2\\bigr) > 0$, denn $x$ und $y$ sind nicht beide $0$.\n\n> [!beispiel] Nichtbeispiel\n> Die Gaußklammer ist monoton wachsend, aber nicht streng: $\\lfloor 0{,}2 \\rfloor = \\lfloor 0{,}7 \\rfloor$. Und $x \\mapsto x^2$ ist auf $\\R$ gar nicht monoton: $(-1)^2 > 0^2$, aber $0^2 < 1^2$."
     },
     {
       "id": "notiz",
@@ -320,7 +199,8 @@
           }
         ],
         "explain": "Nullstellensatz: Eine stetige Funktion mit Vorzeichenwechsel zwischen den Rändern hat dazwischen eine Nullstelle."
-      }
+      },
+      "teil": "begriff"
     },
     {
       "id": "notiz2",
@@ -396,7 +276,712 @@
           }
         ],
         "explain": "$|f(x)| \\le |x| \\to 0$, also stetig. Der Differenzenquotient $\\tfrac{f(h)}{h} = \\sin\\tfrac1h$ hat keinen Grenzwert. Differenzierbar ohne stetig gibt es nicht."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 12.28 (Zwischenwertsatz)\n> Sei $a < b$, $f\\colon [a, b] \\to \\R$ stetig und $s$ eine Zahl echt zwischen $f(a)$ und $f(b)$. Dann gibt es ein $c \\in (a, b)$ mit $f(c) = s$.\n>\n> Ohne Stetigkeit falsch: Die Vorzeichenfunktion springt auf $[-1, 1]$ von $-1$ nach $1$ und nimmt $\\tfrac12$ nie an. Ohne Vollständigkeit falsch: $x^2 - 2$ hat auf $[1, 2] \\cap \\Q$ keine Nullstelle.\n\n> [!satz] Bemerkung 12.30 (surjektiv über die Ränder)\n> Seien $a < b$ und $c < d$ in $\\R \\cup \\set{\\pm\\infty}$ und $f\\colon (a, b) \\to (c, d)$ stetig mit $\\lim_{x \\to a} f(x) = c$ und $\\lim_{x \\to b} f(x) = d$ (oder umgekehrt). Dann ist $f$ surjektiv.\n>\n> Grund: Zu $y \\in (c, d)$ gibt es wegen der beiden Grenzwerte Stellen $u, v \\in (a, b)$ mit $f(u) < y < f(v)$, und der Zwischenwertsatz auf dem Intervall zwischen $u$ und $v$ liefert $y$ als Wert. (Das Skript schließt über Korollar 12.29; der direkte Weg kommt ohne den Satz vom Maximum aus.)\n>\n> Speziell ist jedes reelle Polynom ungeraden Grades surjektiv auf $\\R$: Es strebt für $x \\to -\\infty$ und $x \\to \\infty$ gegen verschiedene unendliche Grenzwerte (Lektion zu Funktionsgrenzwerten)."
+    },
+    {
+      "id": "satz2",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Bemerkung 12.32 (streng monoton und injektiv)\n> 1. Ist $f\\colon D \\to \\R$ streng monoton, so ist $f$ injektiv, und $f^{-1}\\colon f(D) \\to D$ ist im selben Sinn streng monoton.\n> 2. Ist $J$ ein Intervall und $f\\colon J \\to \\R$ stetig, so ist $f$ genau dann injektiv, wenn $f$ streng monoton ist.\n>\n> Ohne Stetigkeit gilt 2. nicht: $f(x) = x$ auf $[0, 1)$ und $f(x) = 3 - x$ auf $[1, 2]$ ist injektiv, steigt aber erst und fällt dann.\n\n> [!satz] Satz 12.33 (stetige Umkehrfunktion)\n> Sei $J$ ein Intervall und $f\\colon J \\to \\R$ stetig und streng monoton. Dann ist $L := f(J)$ ein Intervall, und $f^{-1}\\colon L \\to J$ ist stetig.\n>\n> Dass $L$ ein Intervall ist: Liegt $z$ zwischen zwei Werten $x = f(u) < z < y = f(v)$, so liefert der Zwischenwertsatz auf dem Intervall zwischen $u$ und $v$ eine Stelle mit Wert $z$. Mit zwei Punkten enthält $L$ also alles dazwischen.\n>\n> Ohne »$J$ Intervall« falsch: $J = [0, 1) \\cup [2, 3]$, $f(x) = x$ auf $[0, 1)$ und $f(x) = x - 1$ auf $[2, 3]$. $f$ ist stetig und streng wachsend mit $f(J) = [0, 2]$, aber $f^{-1}$ springt in $1$: $f^{-1}(1) = 2$, während $f^{-1}(y) = y \\to 1$ für $y \\nearrow 1$.\n\n> [!satz] Bemerkung 12.34\n> Die Stetigkeit von $f^{-1}$ braucht die Stetigkeit von $f$ gar nicht: Für jedes streng monotone $f$ auf einem Intervall $J$ ist $f^{-1}\\colon f(J) \\to J$ stetig. Nur ist $f(J)$ dann im Allgemeinen kein Intervall."
+    },
+    {
+      "id": "ana1-s-zws",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-zws",
+      "titel": "Zwischenwertsatz über das Supremum",
+      "md": "Satz 12.28: Ist $f\\colon [a, b] \\to \\R$ stetig ($a < b$) und liegt $s$ echt zwischen $f(a)$ und $f(b)$, so gibt es $c \\in (a, b)$ mit $f(c) = s$. Der Beweis folgt dem Skript.",
+      "haben": [
+        "$f\\colon [a, b] \\to \\R$ stetig, $a < b$",
+        "$s$ liegt echt zwischen $f(a)$ und $f(b)$"
+      ],
+      "wollen": {
+        "md": "Es gibt $c \\in (a, b)$ mit $f(c) = s$"
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "x": [
+            0.8,
+            2.1
+          ],
+          "y": [
+            -1.5,
+            5.5
+          ],
+          "vars": [
+            {
+              "name": "k",
+              "min": 0,
+              "max": 1,
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "p",
+              "min": 0,
+              "max": 1,
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "expr": "x^3 - x - 1",
+              "domain": [
+                1,
+                2
+              ],
+              "label": "f",
+              "labelAt": 1.85
+            }
+          ],
+          "hlines": [
+            {
+              "y": 2,
+              "color": "orange",
+              "dashed": true
+            }
+          ],
+          "vbands": [
+            {
+              "x": "1 + k*0.33585",
+              "d": "k*0.33585",
+              "color": "accent"
+            }
+          ],
+          "points": [
+            {
+              "x": 1,
+              "on": "f",
+              "label": "f(a)"
+            },
+            {
+              "x": 2,
+              "on": "f",
+              "label": "f(b)"
+            },
+            {
+              "x": "p > 0.5 ? 1.6717 : 5",
+              "on": "f",
+              "color": "orange",
+              "label": "c"
+            }
+          ]
+        },
+        "caption": "$f(x) = x^3 - x - 1$ auf $[1, 2]$ und der Wert $s = 2$ (gestrichelt) zwischen $f(1) = -1$ und $f(2) = 5$."
+      },
+      "zuege": [
+        {
+          "frage": "$s$ liegt zwischen $f(a)$ und $f(b)$, in welcher Richtung auch immer. Wie vereinfachst du?",
+          "wahl": [
+            {
+              "md": "O. E. $f(a) < s < f(b)$; sonst $-f$ und $-s$ betrachten",
+              "richtig": true
+            },
+            {
+              "md": "O. E. $f(a) < s < f(b)$; sonst $a$ und $b$ vertauschen",
+              "warum": "Für $a < b$ ist $[b, a]$ leer, und der Beweis benutzt $a < b$ (etwa $\\sup K \\le b$). Wer spiegeln will, muss $x \\mapsto f(a + b - x)$ einführen und dessen Stetigkeit begründen."
+            },
+            {
+              "md": "O. E. $f(a) < s < f(b)$; der andere Fall kommt nie vor",
+              "warum": "$f(a) > f(b)$ ist möglich, etwa $f(x) = -x$. Der Fall muss auf den ersten zurückgeführt werden."
+            }
+          ],
+          "zeile": "Ohne Einschränkung sei $f(a) < s < f(b)$. Im anderen Fall betrachte $-f$ und $-s$: $-f$ ist stetig, und $-f(a) < -s < -f(b)$.",
+          "grund": "Mit $f$ ist $-f$ stetig (Satz 12.3), und $-f(c) = -s$ heißt $f(c) = s$.",
+          "stuetzt": [
+            "s-stetig-rechenregeln"
+          ]
+        },
+        {
+          "frage": "Welche Menge untersuchst du?",
+          "wahl": [
+            {
+              "md": "$K := \\set{t \\in [a, b] : f(t) < s}$ und ihr Supremum",
+              "richtig": true
+            },
+            {
+              "md": "$K := \\set{t \\in [a, b] : f(t) = s}$ und ihr Supremum",
+              "warum": "Dass diese Menge nicht leer ist, soll gerade bewiesen werden. Ein Supremum der leeren Menge gibt es in $\\R$ nicht."
+            },
+            {
+              "md": "$K := \\set{t \\in [a, b] : f(t) > s}$ und ihr Supremum",
+              "warum": "Wegen $f(b) > s$ liegt $b$ in dieser Menge, ihr Supremum ist also $b$ selbst, und über $b$ weißt du schon alles."
+            }
+          ],
+          "zeile": "Sei $K := \\set{t \\in [a, b] : f(t) < s}$. Es ist $a \\in K$, also $K \\ne \\emptyset$, und $b$ ist eine obere Schranke. Nach der Vollständigkeit von $\\R$ existiert $c := \\sup K$, und $a \\le c \\le b$.",
+          "grund": "Vollständigkeitsaxiom: Jede nichtleere, nach oben beschränkte Teilmenge von $\\R$ hat ein Supremum.",
+          "szene": {
+            "to": {
+              "k": 1
+            },
+            "dur": 1200,
+            "caption": "$K$: alle Stellen mit $f(t) < 2$, hier $[1;\\ 1{,}6717)$."
+          },
+          "stuetzt": [
+            "ax-vollstaendigkeit",
+            "def-supremum"
+          ]
+        },
+        {
+          "frage": "Was weißt du über $f(c)$ aus einer Folge in $K$?",
+          "wahl": [
+            {
+              "md": "Mit $t_n \\in K$, $t_n \\to c$: $f(c) = \\lim f(t_n) \\le s$",
+              "richtig": true
+            },
+            {
+              "md": "Mit $t_n \\in K$, $t_n \\to c$: $f(c) = \\lim f(t_n) < s$",
+              "warum": "Strikte Ungleichungen überleben den Grenzübergang nicht: $\\tfrac1n > 0$ für alle $n$, aber $\\lim \\tfrac1n = 0$. Grenzwerte erhalten nur $\\le$."
+            },
+            {
+              "md": "$c$ liegt in $K$, also $f(c) < s$",
+              "warum": "Ein Supremum muss nicht zur Menge gehören. Hier gehört es gerade nicht dazu: Am Ende ist $f(c) = s$."
+            }
+          ],
+          "zeile": "Es gibt $t_n \\in K$ mit $t_n \\to c$. Da $f$ stetig ist und $f(t_n) < s$ gilt, folgt $f(c) = \\lim_{n \\to \\infty} f(t_n) \\le s$. Wegen $f(b) > s$ ist insbesondere $c \\ne b$, also $c < b$.",
+          "grund": "Zu jedem $n$ ist $c - \\tfrac1n$ keine obere Schranke, es gibt also $t_n \\in K$ mit $c - \\tfrac1n < t_n \\le c$; dann Folgenstetigkeit und »Grenzwerte erhalten $\\le$«.",
+          "szene": {
+            "set": {
+              "p": 1
+            },
+            "caption": "$c = \\sup K$. Von links nähern sich Stellen aus $K$, deshalb ist $f(c) \\le s$."
+          },
+          "stuetzt": [
+            "s-sup-eps",
+            "def-stetig",
+            "s-ordnung"
+          ]
+        },
+        {
+          "frage": "Wie schließt du $f(c) < s$ aus?",
+          "wahl": [
+            {
+              "md": "Mit Satz 12.6 zu $\\varepsilon := s - f(c)$: dann ist $f < s$ auch rechts von $c$",
+              "richtig": true
+            },
+            {
+              "md": "Mit der Anschauung: $f$ hat keine Sprünge, also kann $f(c) < s$ nicht sein",
+              "warum": "Das ist kein Argument. Gebraucht wird ein konkreter Punkt aus $K$ rechts von $c$, und den liefert erst ein $\\delta$ aus Satz 12.6."
+            },
+            {
+              "md": "Mit $f(b) > s$: der Wert am rechten Rand erzwingt $f(c) \\ge s$",
+              "warum": "$f(b) > s$ sagt nichts über $f(c)$; zwischen $c$ und $b$ kann $f$ beliebig oft unter $s$ fallen. Es kommt auf die Nähe von $c$ an."
+            }
+          ],
+          "zeile": "Angenommen, $f(c) < s$. Zu $\\varepsilon := s - f(c) > 0$ gibt es nach Satz 12.6 ein $\\delta > 0$ mit $f(t) < f(c) + \\varepsilon = s$ für alle $t \\in [a, b]$ mit $|t - c| < \\delta$.",
+          "grund": "$\\varepsilon$-$\\delta$-Charakterisierung der Stetigkeit in $c$.",
+          "stuetzt": [
+            "s-eps-delta"
+          ]
+        },
+        {
+          "frage": "Welcher Punkt von $K$ liefert den Widerspruch?",
+          "wahl": [
+            {
+              "md": "$t := c + \\min\\bigl(\\tfrac\\delta2, b - c\\bigr)$",
+              "richtig": true
+            },
+            {
+              "md": "$t := c + \\tfrac\\delta2$",
+              "warum": "Dieser Punkt kann rechts von $b$ liegen, etwa wenn $c = b - \\tfrac\\delta4$; dann ist $f(t)$ gar nicht definiert und $t \\notin K$."
+            },
+            {
+              "md": "$t := c - \\tfrac\\delta2$",
+              "warum": "Er liegt links von $c$. Dass Punkte links vom Supremum in $K$ liegen, widerspricht nichts."
+            }
+          ],
+          "zeile": "Für $t := c + \\min(\\tfrac\\delta2, b - c)$ gilt $c < t \\le b$ (wegen $c < b$) und $|t - c| < \\delta$, also $f(t) < s$ und $t \\in K$. Aber $t > c = \\sup K$: Widerspruch. Also ist $f(c) = s$.",
+          "grund": "Ein Element von $K$ größer als $\\sup K$ widerspricht der Schrankeneigenschaft.",
+          "stuetzt": [
+            "def-supremum"
+          ]
+        },
+        {
+          "frage": "Liegt $c$ im offenen Intervall $(a, b)$?",
+          "wahl": [
+            {
+              "md": "Ja: $c \\ne a$ wegen $f(a) < s$, und $c < b$ steht schon fest",
+              "richtig": true
+            },
+            {
+              "md": "Ja: Ein Supremum liegt nie am Rand des Intervalls",
+              "warum": "Falsch: $\\sup [0, 1] = 1$ ist der Randpunkt. Hier schließen erst die Werte $f(a) < s < f(b)$ die Ränder aus."
+            },
+            {
+              "md": "Nicht unbedingt: $c = a$ bleibt möglich",
+              "warum": "Wäre $c = a$, so wäre $f(a) = f(c) = s$, im Widerspruch zu $f(a) < s$."
+            }
+          ],
+          "zeile": "Wegen $f(c) = s > f(a)$ ist $c \\ne a$, und $c < b$ war schon gezeigt. Also gibt es $c \\in (a, b)$ mit $f(c) = s$.",
+          "grund": "Die strikten Ungleichungen an den Rändern.",
+          "stuetzt": []
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Reduktion auf $f(a) < s < f(b)$ ist begründet.",
+          "$K$ ist nicht leer und beschränkt, $c = \\sup K$ existiert nach der Vollständigkeit.",
+          "$f(c) \\le s$ folgt aus einer Folge in $K$ und der Stetigkeit, nicht strikt.",
+          "$f(c) < s$ ist mit Satz 12.6 und $t = c + \\min(\\tfrac\\delta2, b - c) \\in [a, b]$ ausgeschlossen.",
+          "$c \\in (a, b)$ ist begründet."
+        ]
       }
+    },
+    {
+      "id": "ana1-s-umkehr-stetig",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-umkehr-stetig",
+      "titel": "Die Umkehrfunktion ist stetig",
+      "md": "Satz 12.33: Ist $J$ ein Intervall und $f\\colon J \\to \\R$ stetig und streng monoton, so ist $L := f(J)$ ein Intervall und $f^{-1}\\colon L \\to J$ stetig.",
+      "haben": [
+        "$J \\subset \\R$ ein Intervall",
+        "$f\\colon J \\to \\R$ stetig und streng monoton"
+      ],
+      "wollen": {
+        "md": "$L = f(J)$ ist ein Intervall, und $f^{-1}\\colon L \\to J$ ist stetig",
+        "entpackt": "Für $x \\in L$ und jede Folge $(x_n)$ in $L$ mit $x_n \\to x$ gilt $f^{-1}(x_n) \\to f^{-1}(x)$."
+      },
+      "zuege": [
+        {
+          "frage": "Zuerst: Warum ist $L = f(J)$ ein Intervall?",
+          "wahl": [
+            {
+              "md": "Zu $x < z < y$ in $L$: Zwischenwertsatz zwischen Urbildern von $x$ und $y$",
+              "richtig": true
+            },
+            {
+              "md": "Bilder von Intervallen unter beliebigen Abbildungen sind wieder Intervalle",
+              "warum": "Falsch: $f(x) = x$ für $x \\le 1$ und $f(x) = x + 1$ für $x > 1$ bildet $[0, 2]$ auf $[0, 1] \\cup (2, 3]$ ab."
+            },
+            {
+              "md": "Streng monotone Funktionen bilden Intervalle stets auf Intervalle ab",
+              "warum": "Das Beispiel $f(x) = x$ für $x \\le 1$, $f(x) = x + 1$ für $x > 1$ ist streng wachsend und hat trotzdem kein Intervall als Bild. Es braucht die Stetigkeit."
+            }
+          ],
+          "zeile": "Seien $x < z < y$ mit $x, y \\in L$, also $x = f(u)$ und $y = f(v)$. Der Zwischenwertsatz auf dem Intervall zwischen $u$ und $v$ (es liegt in $J$) liefert $t$ mit $f(t) = z$. Also $z \\in L$, und $L$ ist ein Intervall.",
+          "grund": "Eine Teilmenge von $\\R$, die mit zwei Punkten alles dazwischen enthält, ist ein Intervall; der Zwischenwertsatz braucht $f$ stetig auf einem Intervall in $J$.",
+          "stuetzt": [
+            "s-zws"
+          ]
+        },
+        {
+          "frage": "$f$ ist wachsend oder fallend. Wie vereinfachst du?",
+          "wahl": [
+            {
+              "md": "O. E. $f$ streng wachsend; sonst $-f$ betrachten",
+              "richtig": true
+            },
+            {
+              "md": "O. E. $f$ streng wachsend; sonst $f$ durch $\\tfrac1f$ ersetzen",
+              "warum": "$\\tfrac1f$ ist an Nullstellen von $f$ nicht erklärt (etwa $f(x) = -x$ auf $[-1, 1]$), und seine Umkehrfunktion hat mit $f^{-1}$ wenig zu tun."
+            },
+            {
+              "md": "O. E. $f$ streng wachsend; streng fallend kann ein stetiges $f$ nicht sein",
+              "warum": "Doch: $f(x) = -x$ ist stetig und streng fallend. Der fallende Fall kommt vor und muss auf den wachsenden zurückgeführt werden."
+            }
+          ],
+          "zeile": "Ohne Einschränkung sei $f$ streng monoton wachsend; sonst betrachte $-f$, denn $(-f)^{-1}(y) = f^{-1}(-y)$ ist genau dann stetig, wenn $f^{-1}$ es ist.",
+          "grund": "$-f$ ist streng wachsend, wenn $f$ streng fällt, und $y \\mapsto -y$ ist stetig.",
+          "stuetzt": [
+            "def-monoton-funktion"
+          ]
+        },
+        {
+          "frage": "Wie setzt du die Stetigkeit von $f^{-1}$ in $x \\in L$ an?",
+          "wahl": [
+            {
+              "md": "Folge $x_n \\to x$ in $L$; zeige $t_n := f^{-1}(x_n) \\to t := f^{-1}(x)$",
+              "richtig": true
+            },
+            {
+              "md": "Mit der Stetigkeit von $f$: aus $t_n \\to t$ folgt $f(t_n) \\to f(t)$",
+              "warum": "Das ist die falsche Richtung. Bekannt ist $x_n \\to x$, gesucht ist $t_n \\to t$; die Stetigkeit von $f$ setzt $t_n \\to t$ schon voraus."
+            },
+            {
+              "md": "Mit Satz 12.6 für $f$ und dann $\\varepsilon$ und $\\delta$ vertauschen",
+              "warum": "Satz 12.6 für $f$ liefert zu einer Toleranz in $L$ ein $\\delta$ in $J$. Vertauschen ergibt keine gültige Implikation für $f^{-1}$."
+            }
+          ],
+          "zeile": "Sei $x \\in L$, $(x_n)$ eine Folge in $L$ mit $x_n \\to x$, $t_n := f^{-1}(x_n)$ und $t := f^{-1}(x)$. Zu zeigen ist $t_n \\to t$. Sei dazu $\\varepsilon > 0$.",
+          "grund": "Definition 12.1 der Stetigkeit von $f^{-1}$ in $x$, dann die Definition der Konvergenz.",
+          "stuetzt": [
+            "def-stetig",
+            "def-konvergenz"
+          ]
+        },
+        {
+          "frage": "Wie erzwingst du $t_n > t - \\varepsilon$, falls $t - \\varepsilon \\in J$?",
+          "wahl": [
+            {
+              "md": "$x_n > f(t - \\varepsilon)$ ab einem $N_1$; dann $f^{-1}$ anwenden",
+              "richtig": true
+            },
+            {
+              "md": "$t_n > t - \\varepsilon$ folgt aus der Stetigkeit von $f$ in $t$",
+              "warum": "Die Stetigkeit von $f$ sagt, was mit $f(t_n)$ geschieht, wenn $t_n \\to t$ schon feststeht. Sie wird hier gar nicht gebraucht (Bemerkung 12.34)."
+            },
+            {
+              "md": "$x_n > f(t - \\varepsilon)$ für alle $n$; dann $f^{-1}$ anwenden",
+              "warum": "$x_n \\to x$ liefert die Ungleichung erst ab einem Index; die ersten Glieder dürfen weit unter $f(t - \\varepsilon)$ liegen."
+            }
+          ],
+          "zeile": "Ist $t - \\varepsilon \\in J$, so ist $f(t - \\varepsilon) < f(t) = x$. Wegen $x_n \\to x$ gibt es $N_1$ mit $x_n > f(t - \\varepsilon)$ für $n \\ge N_1$, und weil $f^{-1}$ streng wächst, folgt $t_n > t - \\varepsilon$.",
+          "grund": "Konvergenz mit der Toleranz $x - f(t - \\varepsilon) > 0$; $f^{-1}$ ist streng wachsend (Bemerkung 12.32.1).",
+          "stuetzt": [
+            "def-monoton-funktion",
+            "def-konvergenz"
+          ]
+        },
+        {
+          "frage": "Und wenn $t - \\varepsilon \\notin J$?",
+          "wahl": [
+            {
+              "md": "Dann liegt ganz $J$ rechts von $t - \\varepsilon$, also $t_n > t - \\varepsilon$ für alle $n$",
+              "richtig": true
+            },
+            {
+              "md": "Dann ist keine Aussage möglich, der Fall wird übergangen",
+              "warum": "Der Fall tritt wirklich ein, etwa bei $J = [0, 1]$ und $t = 0$. Ohne ihn ist der Beweis lückenhaft."
+            },
+            {
+              "md": "Dann ist $t - \\varepsilon$ ein Randpunkt, und man setzt $f(t - \\varepsilon)$ als Grenzwert ein",
+              "warum": "$f$ ist in $t - \\varepsilon$ nicht definiert, und ein Grenzwert von $f$ dort muss nicht existieren."
+            }
+          ],
+          "zeile": "Ist $t - \\varepsilon \\notin J$, so liegt ganz $J$ rechts von $t - \\varepsilon$: Ein $u \\in J$ mit $u < t - \\varepsilon$ ergäbe $t - \\varepsilon \\in [u, t] \\subset J$. Also gilt $t_n > t - \\varepsilon$ für alle $n$; setze $N_1 := 1$.",
+          "grund": "$J$ ist ein Intervall und enthält $t$ und $u$, also alles dazwischen.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Wie bekommst du die obere Schranke und ein gemeinsames $N$?",
+          "wahl": [
+            {
+              "md": "Ebenso $t_n < t + \\varepsilon$ ab $N_2$; dann $N := \\max(N_1, N_2)$",
+              "richtig": true
+            },
+            {
+              "md": "$N := N_1$ reicht: die obere Schranke folgt aus der unteren",
+              "warum": "Die untere Schranke sagt nichts über die obere; $t_n$ könnte etwa gegen $t + 1$ laufen. Die Seite $t + \\varepsilon$ braucht dasselbe Argument noch einmal."
+            },
+            {
+              "md": "Ebenso $t_n < t + \\varepsilon$ ab $N_2$; dann $N := \\min(N_1, N_2)$",
+              "warum": "Zwischen dem kleineren und dem größeren Index ist nur eine der beiden Schranken gesichert."
+            }
+          ],
+          "zeile": "Genauso gibt es $N_2$ mit $t_n < t + \\varepsilon$ für $n \\ge N_2$ (über $f(t + \\varepsilon) > x$, falls $t + \\varepsilon \\in J$). Für $n \\ge N := \\max(N_1, N_2)$ ist $|t_n - t| < \\varepsilon$. Also $t_n \\to t$, und $f^{-1}$ ist stetig in $x$.",
+          "grund": "Ab $N$ gelten beide Schranken; $\\varepsilon$ und $x$ waren beliebig.",
+          "stuetzt": [
+            "def-konvergenz",
+            "def-stetig"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$L$ ist mit dem Zwischenwertsatz als Intervall nachgewiesen.",
+          "Die Reduktion auf streng wachsendes $f$ ist begründet.",
+          "$t_n > t - \\varepsilon$ für große $n$ folgt aus $x_n > f(t - \\varepsilon)$ und der Monotonie von $f^{-1}$; der Fall $t - \\varepsilon \\notin J$ ist erledigt.",
+          "Die obere Schranke ist ebenso gezeigt, und $N = \\max(N_1, N_2)$.",
+          "Für die Stetigkeit von $f^{-1}$ wird die Stetigkeit von $f$ nicht benutzt."
+        ]
+      }
+    },
+    {
+      "id": "beweis",
+      "type": "choice",
+      "label": "Schritt im Supremumsbeweis",
+      "md": "Im Supremumsbeweis des Zwischenwertsatzes sei $f(a) < s < f(b)$, $K = \\set{t \\in [a, b] : f(t) < s}$ und $c = \\sup K$. Warum ist $f(c) > s$ unmöglich?",
+      "options": [
+        {
+          "md": "Dann wäre $f > s$ wegen der Stetigkeit auf $(c - \\delta, c]$, und $c - \\delta$ wäre schon eine obere Schranke von $K$.",
+          "correct": true
+        },
+        {
+          "md": "Weil $f(b) > s$ ist.",
+          "why": "Der Wert am rechten Rand sagt nichts über $f(c)$; zwischen $c$ und $b$ kann $f$ beliebig verlaufen."
+        },
+        {
+          "md": "Weil $c$ in $K$ liegt.",
+          "why": "Ein Supremum muss nicht zur Menge gehören, und hier gehört es nicht dazu: Am Ende ist $f(c) = s$."
+        },
+        {
+          "md": "Weil $f$ monoton ist.",
+          "why": "Monotonie ist nicht vorausgesetzt; der Satz gilt für jede stetige Funktion."
+        },
+        {
+          "md": "Weil $c = b$ sein muss.",
+          "why": "Im Gegenteil: Am Ende ist $c < b$, denn $f(c) = s < f(b)$."
+        }
+      ],
+      "explain": "$K$ ist nicht leer ($a \\in K$) und durch $b$ beschränkt; $c = \\sup K$ existiert nach der Vollständigkeit.\n\n**$f(c) > s$ ist unmöglich:** Zu $\\varepsilon = f(c) - s$ gibt Satz 12.6 ein $\\delta > 0$ mit $f(t) > s$ für alle $t \\in [a, b]$ mit $|t - c| < \\delta$. Kein Punkt aus $(c - \\delta, c]$ liegt dann in $K$, rechts von $c$ ohnehin keiner. Also wäre $c - \\delta$ eine kleinere obere Schranke.\n\n**$f(c) < s$ ist unmöglich:** Dann wäre $c < b$, und $f < s$ auch auf $[c, c + \\delta)$; diese Punkte lägen in $K$ rechts vom Supremum.\n\nAlso ist $f(c) = s$. Der geführte Beweis oben schließt $f(c) > s$ anders aus, wie das Skript: über eine Folge in $K$ und $f(c) = \\lim f(t_n) \\le s$.",
+      "teil": "beweis"
+    },
+    {
+      "id": "ve1",
+      "type": "anim",
+      "md": "Ein zweiter Beweisweg: **Nullstellensatz durch Halbieren.** Der Vorzeichenwechsel wird eingekreist.",
+      "widget": "derivation",
+      "params": {
+        "start": 0,
+        "lines": [
+          {
+            "tex": "f(a) < 0 < f(b)",
+            "why": "Vorzeichenwechsel auf $[a, b]$."
+          },
+          {
+            "tex": "m = \\tfrac{a + b}{2}",
+            "why": "Ist $f(m) \\ge 0$, geht es mit $[a, m]$ weiter, sonst mit $[m, b]$: Der Vorzeichenwechsel bleibt."
+          },
+          {
+            "tex": "a_n \\uparrow \\xi,\\ \\ b_n \\downarrow \\xi",
+            "why": "Die Längen $\\tfrac{b - a}{2^n}$ gehen gegen $0$."
+          },
+          {
+            "tex": "\\lim f(a_n) \\le 0 \\le \\lim f(b_n)",
+            "why": "Beide Grenzwerte sind $f(\\xi)$, weil $f$ stetig ist. Also $f(\\xi) = 0$."
+          }
+        ]
+      },
+      "int": [
+        "k"
+      ],
+      "timeline": [
+        {
+          "caption": "Start.",
+          "to": {
+            "k": 1
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Halbieren.",
+          "to": {
+            "k": 2
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Schachtelung.",
+          "to": {
+            "k": 3
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Stetigkeit.",
+          "to": {
+            "k": 4
+          },
+          "dur": 900
+        }
+      ],
+      "teil": "beweis"
+    },
+    {
+      "id": "ana1-t-fixpunkt",
+      "type": "gang",
+      "teil": "typen",
+      "label": "Existenz einer Lösung mit dem Zwischenwertsatz",
+      "titel": "Fixpunkt per Hilfsfunktion",
+      "md": "Zeige: Jede stetige Funktion $f\\colon [a, b] \\to [a, b]$ ($a < b$) hat einen Fixpunkt, also ein $c$ mit $f(c) = c$.",
+      "haben": [
+        "$f\\colon [a, b] \\to [a, b]$ stetig, $a < b$"
+      ],
+      "wollen": {
+        "md": "Es gibt $c \\in [a, b]$ mit $f(c) = c$"
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "x": [
+            -0.1,
+            1.1
+          ],
+          "y": [
+            -1.1,
+            1.1
+          ],
+          "vars": [
+            {
+              "name": "k",
+              "min": 0,
+              "max": 1,
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "p",
+              "min": 0,
+              "max": 1,
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "expr": "0.9 - 0.8*x^2",
+              "domain": [
+                0,
+                1
+              ],
+              "label": "f",
+              "labelAt": 0.15
+            },
+            {
+              "expr": "x",
+              "domain": [
+                0,
+                1
+              ],
+              "color": "gray",
+              "dashed": true
+            },
+            {
+              "expr": "k > 0.5 ? 0.9 - 0.8*x^2 - x : 100",
+              "domain": [
+                0,
+                1
+              ],
+              "color": "orange",
+              "label": "g",
+              "labelAt": 0.85
+            }
+          ],
+          "points": [
+            {
+              "x": "p > 0.5 ? 0.6061 : -5",
+              "on": "f",
+              "color": "green",
+              "label": "c"
+            }
+          ]
+        },
+        "caption": "Ein Beispiel auf $[0, 1]$: $f(x) = 0{,}9 - 0{,}8x^2$ und die Diagonale $y = x$. Ein Fixpunkt ist ein Schnittpunkt beider."
+      },
+      "zuege": [
+        {
+          "frage": "Worauf wendest du den Zwischenwertsatz an?",
+          "wahl": [
+            {
+              "md": "Auf $g(x) := f(x) - x$, stetig nach Satz 12.3",
+              "richtig": true
+            },
+            {
+              "md": "Direkt auf $f$, mit dem Zielwert $s = c$",
+              "warum": "Der Zielwert wäre die gesuchte Stelle selbst und steht nicht vorher fest. Der Zwischenwertsatz braucht einen festen Wert $s$."
+            },
+            {
+              "md": "Auf $g(x) := f(x) \\cdot x$, stetig nach Satz 12.3",
+              "warum": "Nullstellen von $f(x) \\cdot x$ sind Nullstellen von $f$ oder $x = 0$; mit $f(x) = x$ haben sie nichts zu tun."
+            }
+          ],
+          "zeile": "Setze $g(x) := f(x) - x$ auf $[a, b]$. $g$ ist als Differenz stetiger Funktionen stetig, und $f(c) = c$ gilt genau dann, wenn $g(c) = 0$.",
+          "grund": "Satz 12.3: Differenzen stetiger Funktionen sind stetig.",
+          "szene": {
+            "set": {
+              "k": 1
+            },
+            "caption": "Die Hilfsfunktion $g(x) = f(x) - x$: Fixpunkte von $f$ sind Nullstellen von $g$."
+          },
+          "stuetzt": [
+            "s-stetig-rechenregeln"
+          ]
+        },
+        {
+          "frage": "Was weißt du über $g(a)$ und $g(b)$?",
+          "wahl": [
+            {
+              "md": "$g(a) \\ge 0$ und $g(b) \\le 0$",
+              "richtig": true
+            },
+            {
+              "md": "$g(a) > 0$ und $g(b) < 0$",
+              "warum": "Gleichheit kann eintreten: Ist $f(a) = a$, so ist $g(a) = 0$. Die Ungleichungen sind nur schwach."
+            },
+            {
+              "md": "$g(a) \\le 0$ und $g(b) \\ge 0$",
+              "warum": "Falsche Richtung: Wegen $f(a) \\in [a, b]$ ist $f(a) \\ge a$, also $g(a) \\ge 0$."
+            }
+          ],
+          "zeile": "Wegen $f(a), f(b) \\in [a, b]$ ist $g(a) = f(a) - a \\ge 0$ und $g(b) = f(b) - b \\le 0$.",
+          "grund": "Hier wird benutzt, dass $f$ nach $[a, b]$ abbildet; ohne das hat etwa $x + 1$ auf $[0, 1]$ keinen Fixpunkt.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Darfst du jetzt den Zwischenwertsatz mit $s = 0$ anwenden?",
+          "wahl": [
+            {
+              "md": "Erst die Randfälle $g(a) = 0$ oder $g(b) = 0$ abtrennen",
+              "richtig": true
+            },
+            {
+              "md": "Ja, direkt: $0$ liegt zwischen $g(a)$ und $g(b)$",
+              "warum": "Satz 12.28 verlangt $s$ echt zwischen den Randwerten. Bei $g(a) = 0$ ist das verletzt (dann ist allerdings $a$ schon ein Fixpunkt)."
+            },
+            {
+              "md": "Nein, $g$ muss erst als streng monoton nachgewiesen werden",
+              "warum": "Monotonie liefert Eindeutigkeit, nicht Existenz; für die Existenz braucht der Zwischenwertsatz sie nicht."
+            }
+          ],
+          "zeile": "Ist $g(a) = 0$ oder $g(b) = 0$, so ist $a$ bzw. $b$ ein Fixpunkt.",
+          "grund": "$g(a) = 0$ heißt $f(a) = a$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Was folgt im übrigen Fall?",
+          "wahl": [
+            {
+              "md": "$g(a) > 0 > g(b)$, und der Zwischenwertsatz liefert $c \\in (a, b)$ mit $g(c) = 0$",
+              "richtig": true
+            },
+            {
+              "md": "$g(a) > 0 > g(b)$, also ist $g$ in der Mitte $\\tfrac{a + b}{2}$ gleich $0$",
+              "warum": "Die Nullstelle muss nicht in der Mitte liegen: Für $f(x) = \\tfrac{1 - x}{2}$ auf $[0, 1]$ ist $g(x) = \\tfrac12 - \\tfrac32 x$ mit Nullstelle $\\tfrac13$."
+            },
+            {
+              "md": "$g(a) > 0 > g(b)$, also hat $g$ genau eine Nullstelle in $(a, b)$",
+              "warum": "Der Zwischenwertsatz liefert nur mindestens eine. Eindeutigkeit bräuchte zusätzlich strenge Monotonie von $g$."
+            }
+          ],
+          "zeile": "Sonst ist $g(a) > 0 > g(b)$. Nach dem Zwischenwertsatz mit $s = 0$ gibt es $c \\in (a, b)$ mit $g(c) = 0$, also $f(c) = c$.",
+          "grund": "Satz 12.28 für die stetige Funktion $g$ auf $[a, b]$.",
+          "szene": {
+            "set": {
+              "p": 1
+            },
+            "caption": "Hier liegt der Fixpunkt bei $c \\approx 0{,}606$: Dort schneidet $f$ die Diagonale, und $g$ hat eine Nullstelle."
+          },
+          "stuetzt": [
+            "s-zws"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Hilfsfunktion $g(x) = f(x) - x$ ist eingeführt und ihre Stetigkeit begründet.",
+          "$g(a) \\ge 0 \\ge g(b)$ folgt aus $f([a, b]) \\subset [a, b]$.",
+          "Die Randfälle $g(a) = 0$ und $g(b) = 0$ sind getrennt behandelt.",
+          "Im übrigen Fall ist der Zwischenwertsatz mit $s = 0$ angewandt."
+        ]
+      }
+    },
+    {
+      "type": "truefalse",
+      "md": "Jede stetige Funktion $f: [0, 1] \\to [0, 1]$ hat einen Fixpunkt.",
+      "answer": true,
+      "explain": "Hilfsfunktion $g(x) = f(x) - x$, stetig. Wegen $f(0), f(1) \\in [0, 1]$ ist $g(0) = f(0) \\ge 0$ und $g(1) = f(1) - 1 \\le 0$. Ist $g(0) = 0$ oder $g(1) = 0$, so ist $0$ bzw. $1$ ein Fixpunkt; sonst liefert der Zwischenwertsatz eine Nullstelle von $g$ in $(0, 1)$. Das ist der Spezialfall $[a, b] = [0, 1]$ des geführten Beweises.",
+      "id": "v1",
+      "teil": "typen"
     },
     {
       "type": "choice",
@@ -415,151 +1000,312 @@
           "why": "Monotonie gibt Eindeutigkeit, keine Existenz."
         },
         {
-          "md": "weil $f(0) < 0$ ist"
+          "md": "weil $f(0) < 0$ ist",
+          "why": "Ein Vorzeichen allein reicht nicht; es braucht einen Wert unter und einen über $0$."
         }
       ],
-      "explain": "Zwischenwertsatz mit $c = 0$.",
-      "label": "Nullstelle",
-      "id": "vq1"
+      "explain": "Zwischenwertsatz mit $s = 0$: $f$ ist als Polynom stetig, und $f(0) = -1 < 0 < 1 = f(1)$.",
+      "id": "vq1",
+      "teil": "typen"
     },
     {
-      "id": "beweis",
-      "type": "choice",
-      "label": "Beweis",
-      "md": "Beweis des Nullstellensatzes mit $\\xi = \\sup\\{x : f(x) < 0\\}$: Warum ist $f(\\xi) > 0$ unmöglich?",
-      "options": [
-        {
-          "md": "Dann wäre $f$ wegen der Stetigkeit auf $(\\xi - \\delta, \\xi]$ positiv, und $\\xi - \\delta$ wäre schon eine obere Schranke.",
-          "correct": true
-        },
-        {
-          "md": "Weil $f(b) > 0$ ist."
-        },
-        {
-          "md": "Weil $\\xi$ in der Menge liegt."
-        },
-        {
-          "md": "Weil $f$ monoton ist."
-        },
-        {
-          "md": "Weil $\\xi = b$ sein muss."
+      "id": "kosinus",
+      "type": "widget",
+      "label": "Einkreisen",
+      "md": "Die Gleichung $\\cos x = x$ hat eine Lösung. Der Graph zeigt $g(x) = \\cos x - x$ (dass $\\cos$ stetig ist, zeigt das Skript erst in Bemerkung 12.36.4; hier ein Vorgriff). **Schiebe das Intervall der Länge $0{,}25$ so, dass der Zwischenwertsatz eine Lösung darin garantiert.**",
+      "widget": "plot",
+      "params": {
+        "x": [
+          0,
+          1.8
+        ],
+        "y": [
+          -2,
+          1.2
+        ],
+        "vars": [
+          {
+            "name": "a",
+            "label": "linker Rand $a$",
+            "min": 0,
+            "max": 1.5,
+            "step": 0.05,
+            "value": 1.2,
+            "digits": 2
+          }
+        ],
+        "functions": [
+          {
+            "expr": "cos(x) - x",
+            "label": "g",
+            "labelAt": 1.5
+          }
+        ],
+        "vbands": [
+          {
+            "x": "a + 0.125",
+            "d": 0.125,
+            "color": "accent"
+          }
+        ],
+        "points": [
+          {
+            "x": "a",
+            "on": "f"
+          },
+          {
+            "x": "a + 0.25",
+            "on": "f"
+          }
+        ],
+        "readout": "$g(a) = {f(a)|3}$, $g(a + 0{,}25) = {f(a + 0.25)|3}$"
+      },
+      "goal": {
+        "when": "f(a) * f(a + 0.25) <= 0",
+        "hints": [
+          {
+            "when": "f(a) < 0",
+            "text": "Beide Randwerte sind negativ. Weiter nach links."
+          },
+          {
+            "when": "f(a + 0.25) > 0",
+            "text": "Beide Randwerte sind positiv. Weiter nach rechts."
+          }
+        ],
+        "solve": {
+          "a": 0.6
         }
-      ],
-      "explain": "$M$ ist nicht leer ($a \\in M$) und durch $b$ beschränkt. Sei $\\xi = \\sup M$.\n\n**$f(\\xi) > 0$ ist unmöglich:** Wegen der Stetigkeit wäre $f$ auf einem kleinen Intervall $(\\xi - \\delta, \\xi]$ positiv. Dann wäre $\\xi - \\delta$ schon eine obere Schranke von $M$, kleiner als das Supremum.\n\n**$f(\\xi) < 0$ ist unmöglich:** Dann wäre $\\xi < b$, und $f$ wäre auch auf $[\\xi, \\xi + \\delta)$ negativ. Diese Punkte lägen in $M$ und rechts vom Supremum.\n\nAlso ist $f(\\xi) = 0$. Die Existenz von $\\sup M$ ist die Vollständigkeit."
+      },
+      "explain": "Die Lösung ist $x \\approx 0{,}7391$. Jedes Intervall $[a, a + 0{,}25]$ mit $0{,}49 \\le a \\le 0{,}73$ enthält sie, und dort haben die Randwerte verschiedene Vorzeichen. Der Satz garantiert die Lösung, ohne sie zu berechnen.",
+      "teil": "typen"
     },
     {
-      "id": "maximum",
-      "type": "multi",
-      "md": "Welche Funktionen nehmen auf der angegebenen Menge ein Maximum an?",
-      "options": [
-        {
-          "md": "$x^2$ auf $[-1, 2]$",
-          "correct": true,
-          "why": "Stetig auf abgeschlossenem Intervall, Maximum $4$ bei $x = 2$."
-        },
-        {
-          "md": "$\\tfrac1x$ auf $(0, 1]$",
-          "why": "Unbeschränkt, wenn $x \\to 0$. Das Intervall ist nicht abgeschlossen."
-        },
-        {
-          "md": "$x$ auf $[0, 1)$",
-          "why": "Das Supremum $1$ wird nicht angenommen, weil der Rand fehlt."
-        },
-        {
-          "md": "$\\sin x$ auf $\\R$",
-          "correct": true,
-          "why": "Kein Satz garantiert das hier, aber $\\sin(\\tfrac\\pi2) = 1$ ist trotzdem das Maximum."
-        }
-      ],
-      "explain": "Der Satz vom Maximum gibt eine **hinreichende** Bedingung: stetig auf $[a, b]$. Fehlt sie, kann es trotzdem ein Maximum geben, wie bei $\\sin$, aber garantiert ist es nicht mehr."
+      "type": "numeric",
+      "md": "Wie viele reelle Nullstellen hat $x^3 - 3x + 1$?",
+      "answer": 3,
+      "tolerance": 0,
+      "placeholder": "Anzahl",
+      "explain": "$f(-2) = -1$, $f(0) = 1$, $f(1) = -1$, $f(2) = 3$: drei Vorzeichenwechsel. Nach dem Zwischenwertsatz liegt je eine Nullstelle in $(-2, 0)$, $(0, 1)$ und $(1, 2)$, also mindestens drei. Ein Polynom vom Grad $3$ hat höchstens drei Nullstellen, also genau drei.",
+      "id": "v2",
+      "teil": "typen"
     },
     {
       "id": "polynom",
       "type": "truefalse",
       "md": "Jedes Polynom ungeraden Grades hat mindestens eine reelle Nullstelle.",
       "answer": true,
-      "explain": "Für den Leitkoeffizienten $a > 0$ geht $p(x) \\to +\\infty$ für $x \\to \\infty$ und $p(x) \\to -\\infty$ für $x \\to -\\infty$. Es gibt also ein $x$ mit $p(x) < 0$ und eines mit $p(x) > 0$. Dazwischen liefert der Zwischenwertsatz eine Nullstelle. Bei geradem Grad gilt das nicht, siehe $x^2 + 1$."
-    },
-    {
-      "type": "truefalse",
-      "md": "Jede stetige Funktion $f: [0, 1] \\to [0, 1]$ hat einen Fixpunkt.",
-      "answer": true,
-      "explain": "$f(x) - x$ wechselt das Vorzeichen.",
-      "label": "Verständnis",
-      "id": "v1"
-    },
-    {
-      "type": "numeric",
-      "label": "Klausur",
-      "md": "Wie viele reelle Nullstellen hat $x^3 - 3x + 1$?",
-      "answer": 3,
-      "tolerance": 0,
-      "placeholder": "Anzahl",
-      "explain": "$f(-2) = -1$, $f(0) = 1$, $f(1) = -1$, $f(2) = 3$: drei Vorzeichenwechsel.",
-      "id": "v2"
-    },
-    {
-      "type": "truefalse",
-      "md": "Jede stetige Funktion auf $(0, 1)$ nimmt ein Maximum an.",
-      "answer": false,
-      "explain": "$f(x) = x$. Man braucht ein abgeschlossenes, beschränktes Intervall.",
-      "label": "Verständnis",
-      "id": "v3"
+      "explain": "Ein Polynom $p$ ungeraden Grades strebt für $x \\to \\infty$ und $x \\to -\\infty$ gegen verschiedene unendliche Grenzwerte, denn $a_n$ und $a_n(-1)^n = -a_n$ haben verschiedene Vorzeichen. Nach Bemerkung 12.30 ist $p$ surjektiv auf $\\R$ und nimmt insbesondere den Wert $0$ an. Direkt: Es gibt $u$ mit $p(u) < 0$ und $v$ mit $p(v) > 0$, und dazwischen liefert der Zwischenwertsatz eine Nullstelle. Bei geradem Grad gilt das nicht, siehe $x^2 + 1$.",
+      "teil": "typen"
     },
     {
       "type": "truefalse",
       "md": "Jede stetige Funktion $f: [0, 1] \\to \\mathbb{R}$ mit $f(0) = f(1)$ hat eine waagrechte Sehne der Länge $\\tfrac12$.",
       "answer": true,
-      "explain": "$g(x) = f(x + \\tfrac12) - f(x)$ auf $[0, \\tfrac12]$ erfüllt $g(0) + g(\\tfrac12) = 0$.",
-      "label": "Extrem",
-      "id": "v4"
+      "explain": "$g(x) = f(x + \\tfrac12) - f(x)$ ist auf $[0, \\tfrac12]$ stetig, und $g(0) + g(\\tfrac12) = f(\\tfrac12) - f(0) + f(1) - f(\\tfrac12) = f(1) - f(0) = 0$. Also ist $g(0) = -g(\\tfrac12)$: Ist eines der beiden $0$, so sind es beide, und $x = 0$ ist eine Lösung. Sonst haben sie verschiedene Vorzeichen, und der Zwischenwertsatz liefert $x \\in (0, \\tfrac12)$ mit $g(x) = 0$, also $f(x) = f(x + \\tfrac12)$.",
+      "id": "v4",
+      "teil": "typen"
+    },
+    {
+      "id": "ana1-t-genau-eine",
+      "type": "gang",
+      "teil": "typen",
+      "label": "Genau eine Lösung: Zwischenwertsatz und Monotonie",
+      "titel": "Genau eine Nullstelle",
+      "md": "Zeige: $f(x) = x^3 + 3x - 1$ hat genau eine reelle Nullstelle, und sie liegt in $(0, 1)$.",
+      "haben": [
+        "$f\\colon \\R \\to \\R$, $f(x) = x^3 + 3x - 1$"
+      ],
+      "wollen": {
+        "md": "$f$ hat genau eine Nullstelle in $\\R$, und sie liegt in $(0, 1)$"
+      },
+      "zuege": [
+        {
+          "frage": "Wie teilst du die Aufgabe auf?",
+          "wahl": [
+            {
+              "md": "Existenz mit dem Zwischenwertsatz, Eindeutigkeit über strenge Monotonie",
+              "richtig": true
+            },
+            {
+              "md": "Existenz und Eindeutigkeit beide mit dem Zwischenwertsatz",
+              "warum": "Der Zwischenwertsatz liefert nur »mindestens eine«. $x^3 - x$ wechselt auf $[-2, 2]$ das Vorzeichen und hat drei Nullstellen."
+            },
+            {
+              "md": "Existenz und Eindeutigkeit beide über strenge Monotonie",
+              "warum": "Monotonie gibt nur »höchstens eine«: $x \\mapsto -\\tfrac1x$ ist auf $(0, \\infty)$ streng wachsend und hat keine Nullstelle."
+            }
+          ],
+          "zeile": "Zu zeigen sind zwei Dinge: Es gibt eine Nullstelle in $(0, 1)$ (Existenz), und es gibt höchstens eine in $\\R$ (Eindeutigkeit).",
+          "grund": "»Genau eine« heißt »mindestens eine« und »höchstens eine«.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Welche Stellen setzt du für den Zwischenwertsatz ein?",
+          "wahl": [
+            {
+              "md": "$f(0) = -1 < 0 < 3 = f(1)$",
+              "richtig": true
+            },
+            {
+              "md": "$f(-1) = -5 < 0 < 3 = f(1)$",
+              "warum": "Das liefert eine Nullstelle in $(-1, 1)$, nicht unbedingt in $(0, 1)$. Die Lage der Nullstelle gehört zur Aufgabe."
+            },
+            {
+              "md": "$f(1) = 3 > 0$ und $f(x) \\to -\\infty$ für $x \\to -\\infty$",
+              "warum": "Das liefert eine Nullstelle irgendwo links von $1$, nicht in $(0, 1)$."
+            }
+          ],
+          "zeile": "$f$ ist als Polynom stetig, und $f(0) = -1 < 0 < 3 = f(1)$. Nach dem Zwischenwertsatz mit $s = 0$ gibt es $c \\in (0, 1)$ mit $f(c) = 0$.",
+          "grund": "Beispiel 12.4 und Satz 12.28.",
+          "stuetzt": [
+            "s-zws",
+            "s-stetig-rechenregeln"
+          ]
+        },
+        {
+          "frage": "Wie zeigst du $x^3 < y^3$ für $x < y$?",
+          "wahl": [
+            {
+              "md": "$y^3 - x^3 = (y - x)(x^2 + xy + y^2)$ und $x^2 + xy + y^2 > 0$",
+              "richtig": true
+            },
+            {
+              "md": "Potenzen sind streng monoton, also $x^3 < y^3$",
+              "warum": "Für gerade Exponenten ist das falsch: $-2 < 1$, aber $(-2)^2 > 1^2$. Für ungerade Exponenten muss man es gerade beweisen."
+            },
+            {
+              "md": "Aus $x^2 \\le y^2$ und $x < y$ folgt $x^3 < y^3$",
+              "warum": "$x^2 \\le y^2$ gilt nicht für alle $x < y$: $x = -2$, $y = 1$. Und Ungleichungen darf man nur mit nichtnegativen Faktoren multiplizieren."
+            }
+          ],
+          "zeile": "Für $x < y$ ist $y^3 - x^3 = (y - x)(x^2 + xy + y^2)$, und $x^2 + xy + y^2 = \\bigl(x + \\tfrac y2\\bigr)^2 + \\tfrac34 y^2 > 0$, da $x$ und $y$ nicht beide $0$ sind. Also $x^3 < y^3$.",
+          "grund": "Quadratische Ergänzung; eine Summe von Quadraten ist nur $0$, wenn jedes Quadrat $0$ ist (dann wären $y = 0$ und $x = 0$).",
+          "stuetzt": [
+            "s-quadrat-positiv"
+          ]
+        },
+        {
+          "frage": "Was folgt daraus für die Nullstellen?",
+          "wahl": [
+            {
+              "md": "$f$ ist auf ganz $\\R$ streng wachsend, also injektiv: höchstens eine Nullstelle",
+              "richtig": true
+            },
+            {
+              "md": "$f$ ist auf $[0, 1]$ streng wachsend; das genügt",
+              "warum": "Dann bliebe eine zweite Nullstelle außerhalb von $[0, 1]$ möglich. Behauptet ist »genau eine in $\\R$«."
+            },
+            {
+              "md": "$f$ ist streng wachsend und hat damit genau eine Nullstelle, ohne den Zwischenwertsatz",
+              "warum": "Strenge Monotonie gibt nur »höchstens eine«; die Existenz kommt aus dem Zwischenwertsatz (Zug 2)."
+            }
+          ],
+          "zeile": "Für $x < y$ gilt $x^3 < y^3$ und $3x < 3y$, also $f(x) < f(y)$: $f$ ist auf $\\R$ streng monoton wachsend, damit injektiv (Bemerkung 12.32.1) und hat höchstens eine Nullstelle. Zusammen mit der Existenz: genau eine, und sie liegt in $(0, 1)$.",
+          "grund": "Summe zweier streng wachsender Ausdrücke; eine injektive Funktion nimmt den Wert $0$ höchstens einmal an.",
+          "stuetzt": [
+            "def-monoton-funktion"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Existenz und Eindeutigkeit sind getrennt gezeigt.",
+          "Zwischenwertsatz mit $f(0) = -1 < 0 < 3 = f(1)$, Stetigkeit genannt.",
+          "$x^3 < y^3$ für $x < y$ ist über die Faktorisierung und $x^2 + xy + y^2 > 0$ begründet.",
+          "Strenge Monotonie gilt auf ganz $\\R$, daraus folgt »höchstens eine Nullstelle«."
+        ]
+      }
+    },
+    {
+      "id": "injektiv",
+      "type": "truefalse",
+      "teil": "typen",
+      "label": "Umkehrfunktion: Bild und Stetigkeit",
+      "md": "Jede injektive Funktion $f\\colon \\R \\to \\R$ ist streng monoton.",
+      "answer": false,
+      "explain": "Falsch: $f(x) = x$ für $x \\notin \\set{0, 1}$, $f(0) = 1$ und $f(1) = 0$ vertauscht nur zwei Werte und ist injektiv. Monoton ist sie nicht: $0 < 1$ mit $f(0) > f(1)$, aber $1 < 2$ mit $f(1) < f(2)$. Mit Stetigkeit auf einem Intervall stimmt die Aussage (Bemerkung 12.32.2)."
+    },
+    {
+      "id": "umkehr-sprung",
+      "type": "choice",
+      "teil": "typen",
+      "md": "$f\\colon [0, 2] \\to \\R$ mit $f(x) = x$ für $x \\le 1$ und $f(x) = x + 1$ für $x > 1$. Was gilt?",
+      "options": [
+        {
+          "md": "$f^{-1}\\colon [0, 1] \\cup (2, 3] \\to [0, 2]$ ist stetig, aber das Bild ist kein Intervall.",
+          "correct": true
+        },
+        {
+          "md": "$f^{-1}$ ist unstetig, weil $f$ unstetig ist.",
+          "why": "$f^{-1}(y) = y$ auf $[0, 1]$ und $f^{-1}(y) = y - 1$ auf $(2, 3]$. Die beiden Stücke haben den Abstand $1$; eine konvergente Folge im Bild bleibt schließlich in einem Stück, und dort ist $f^{-1}$ stetig."
+        },
+        {
+          "md": "Das Bild ist $[0, 3]$.",
+          "why": "Die Werte in $(1, 2]$ werden ausgelassen: Links von $1$ ist $f \\le 1$, rechts davon $f > 2$."
+        },
+        {
+          "md": "$f$ ist nicht injektiv.",
+          "why": "$f$ ist streng wachsend: auf beiden Stücken, und jeder Wert links ($\\le 1$) ist kleiner als jeder rechts ($> 2$). Streng monotone Funktionen sind injektiv."
+        }
+      ],
+      "explain": "Bemerkung 12.34: Für eine streng monotone Funktion auf einem Intervall ist $f^{-1}$ immer stetig, auch wenn $f$ springt. Der Preis ist das Bild: Ohne Stetigkeit von $f$ ist $f(J)$ im Allgemeinen kein Intervall, hier $[0, 1] \\cup (2, 3]$."
     },
     {
       "id": "neu1",
       "type": "gen",
       "gen": "ana-zws",
       "level": 1,
-      "label": "Vorzeichen"
+      "label": "Vorzeichen",
+      "teil": "typen"
     },
     {
       "id": "neu2",
       "type": "gen",
       "gen": "ana-zws",
       "level": 2,
-      "label": "Bisektion"
+      "label": "Bisektion",
+      "teil": "typen"
     },
     {
       "id": "neu3",
       "type": "gen",
       "gen": "ana-zws",
       "level": 3,
-      "label": "Schritte zählen"
+      "label": "Schritte zählen",
+      "teil": "typen"
     },
     {
       "id": "neu4",
       "type": "gen",
       "gen": "ana-zws",
-      "level": 4
+      "level": 4,
+      "teil": "typen",
+      "label": "Genau eine Lösung"
     },
     {
       "type": "gen",
       "gen": "ana-zws",
       "level": 4,
-      "id": "x41"
+      "id": "x41",
+      "teil": "typen"
     },
     {
       "id": "summary",
       "type": "summary",
       "md": "Das Wichtigste:",
       "points": [
-        "Zwischenwertsatz: Eine stetige Funktion auf $[a, b]$ nimmt jeden Wert zwischen $f(a)$ und $f(b)$ an.",
-        "Er braucht Stetigkeit und Vollständigkeit. Die Bisektion ist zugleich Beweis und Rechenverfahren.",
-        "Stetige Funktionen auf $[a, b]$ sind beschränkt und nehmen Maximum und Minimum an.",
-        "Offene oder unbeschränkte Intervalle reichen dafür nicht.",
-        "Zwischenwertsatz zählt Nullstellen über Vorzeichenwechsel.",
-        "Fixpunkte über Hilfsfunktionen $f(x) - x$.",
-        "Nullstellensatz: Halbieren, Intervallschachtelung, Stetigkeit."
-      ]
+        "Zwischenwertsatz (Satz 12.28): Eine stetige Funktion auf $[a, b]$ nimmt jeden Wert echt zwischen $f(a)$ und $f(b)$ an einer Stelle in $(a, b)$ an.",
+        "Er braucht Stetigkeit und Vollständigkeit. Das Skript beweist ihn über $\\sup\\set{t : f(t) < s}$; die Bisektion ist ein zweiter Beweis und zugleich ein Rechenverfahren.",
+        "Vorzeichenwechsel liefern Nullstellen, aber nur »mindestens eine«.",
+        "Fixpunkte findet man als Nullstellen der Hilfsfunktion $f(x) - x$.",
+        "Genau eine Lösung: Existenz mit dem Zwischenwertsatz, Eindeutigkeit mit strenger Monotonie.",
+        "Ist $f$ stetig und streng monoton auf einem Intervall, so ist das Bild ein Intervall und $f^{-1}$ stetig (Satz 12.33)."
+      ],
+      "teil": "typen"
     }
-  ]
+  ],
+  "moved": {
+    "maximum": "ana1-kompakt",
+    "v3": "ana1-kompakt"
+  }
 }

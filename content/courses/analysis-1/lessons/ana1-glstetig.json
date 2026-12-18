@@ -1,95 +1,143 @@
 {
   "id": "ana1-glstetig",
-  "title": "Gleichmäßige Stetigkeit",
-  "subtitle": "Ein Delta für alle Stellen",
-  "source": "Lehrbuchstandard Analysis I, ergänzend zum Skript Jarohs",
+  "title": "Gleichmäßige Stetigkeit und Kontraktionen",
+  "subtitle": "Ein δ für alle Stellen und ein Fixpunkt durch Iteration",
+  "source": "Skript Jarohs, Kapitel 12 (Definition 12.9 bis Bemerkung 12.16)",
   "vault": [
     {
       "path": "02 Wiki/Mathematik/11 Analysis I/Stetigkeit.md",
       "title": "Stetigkeit"
     }
   ],
+  "teile": {
+    "film": "Ein δ für alle Stellen?",
+    "begriff": "Gleichmäßig, Lipschitz, Kontraktion",
+    "satz": "Rangfolge und Banachscher Fixpunktsatz",
+    "beweis": "Iterieren bis zum Fixpunkt",
+    "typen": "Nachweisen, widerlegen, Fixpunkte finden"
+  },
   "steps": [
     {
       "id": "film",
       "type": "anim",
-      "md": "$x^2$ ist überall stetig, aber nicht gleichmäßig: Je weiter außen, desto kleiner muss $\\delta$ sein.",
-      "widget": "derivation",
+      "teil": "film",
+      "md": "Weinrot ist eine Toleranz $\\varepsilon$ um den Funktionswert $f(x_0)$, orange ein Bereich $(x_0 - \\delta, x_0 + \\delta)$, über dem der Graph im weinroten Streifen bleibt. Passt ein $\\delta$ für alle Stellen?",
+      "widget": "plot",
       "params": {
-        "start": 0,
-        "lines": [
+        "x": [
+          -0.4,
+          4.6
+        ],
+        "y": [
+          -0.6,
+          10.6
+        ],
+        "vars": [
           {
-            "tex": "f(x) = x^2,\\quad \\varepsilon = 1",
-            "why": "Wir suchen ein $\\delta$, das für **alle** Stellen funktioniert."
+            "name": "x0",
+            "min": 0,
+            "max": 4,
+            "value": 0.5,
+            "hidden": true
           },
           {
-            "tex": "x \\text{ und } y = x + \\tfrac1x\\quad (x > 0)",
-            "why": "Zwei Punkte im Abstand $\\tfrac1x$."
+            "name": "eps",
+            "min": 0,
+            "max": 2,
+            "value": 1,
+            "hidden": true
           },
           {
-            "tex": "f(y) - f(x) = 2 + \\tfrac{1}{x^2} > 2",
-            "why": "Ihre Bilder liegen immer mehr als $2$ auseinander."
-          },
-          {
-            "tex": "\\tfrac1x < \\delta \\text{ für großes } x",
-            "why": "Für jedes $\\delta$ findet man so ein Paar mit Abstand $< \\delta$."
-          },
-          {
-            "tex": "\\text{kein gemeinsames } \\delta",
-            "why": "$x^2$ ist auf $\\mathbb{R}$ nicht gleichmäßig stetig. Auf $[0, 5]$ dagegen schon."
+            "name": "j",
+            "min": 0,
+            "max": 1,
+            "value": 0,
+            "hidden": true
           }
-        ]
+        ],
+        "functions": [
+          {
+            "expr": "j > 0.5 ? sqrt(x) : x^2",
+            "samples": 400,
+            "label": "f",
+            "labelAt": 2.9
+          }
+        ],
+        "hbands": [
+          {
+            "y": "f(x0)",
+            "eps": "eps",
+            "color": "accent"
+          }
+        ],
+        "vbands": [
+          {
+            "x": "x0",
+            "d": "j > 0.5 ? eps^2 : sqrt(x0^2 + eps) - x0",
+            "color": "orange"
+          }
+        ],
+        "points": [
+          {
+            "x": "x0",
+            "on": "f",
+            "label": "f(x₀)"
+          }
+        ],
+        "readout": "$x_0 = {x0|2}$, $\\delta = {j > 0.5 ? eps^2 : sqrt(x0^2 + eps) - x0|3}$"
       },
-      "int": [
-        "k"
-      ],
       "timeline": [
         {
-          "caption": "Eine Fehlerschranke wird vorgegeben.",
-          "to": {
-            "k": 1
-          },
-          "dur": 900
+          "caption": "$f(x) = x^2$ bei $x_0 = 0{,}5$ mit $\\varepsilon = 1$. Das breiteste $\\delta$, das die Toleranz einhält, ist etwa $0{,}618$."
         },
         {
-          "caption": "Zwei nahe Punkte.",
+          "caption": "Bei $x_0 = 1{,}5$ ist der Graph steiler; das passende $\\delta$ schrumpft auf etwa $0{,}303$.",
           "to": {
-            "k": 2
+            "x0": 1.5
           },
-          "dur": 900
+          "dur": 2000
         },
         {
-          "caption": "Ihre Bilder liegen weit auseinander.",
+          "caption": "Bei $x_0 = 3$ bleibt nur noch $\\delta \\approx 0{,}162$. Je weiter rechts, desto kleiner: Für $x^2$ auf $\\mathbb R$ gibt es kein $\\delta$, das an allen Stellen passt.",
           "to": {
-            "k": 3
+            "x0": 3
           },
-          "dur": 900
+          "dur": 2000,
+          "hold": 7000
         },
         {
-          "caption": "Das gelingt mit beliebig nahen Punkten.",
-          "to": {
-            "k": 4
-          },
-          "dur": 900
+          "caption": "Jetzt $\\sqrt x$ auf $[0, \\infty)$, wieder mit $\\varepsilon = 1$. Hier reicht $\\delta = \\varepsilon^2 = 1$, auch an der steilsten Stelle $x_0 = 0$.",
+          "set": {
+            "j": 1,
+            "x0": 0
+          }
         },
         {
-          "caption": "Kein $\\delta$ passt überall.",
+          "caption": "Wandert $x_0$ nach rechts, bleibt der Graph über dem orangen Bereich immer im weinroten Streifen, denn $|\\sqrt x - \\sqrt y| \\le \\sqrt{|x - y|} < \\sqrt\\delta = \\varepsilon$. Ein $\\delta$ für alle Stellen: $\\sqrt x$ ist **gleichmäßig stetig**.",
           "to": {
-            "k": 5
+            "x0": 4
           },
-          "dur": 900
+          "dur": 3000
         }
       ]
     },
     {
+      "id": "intuition",
       "type": "text",
-      "md": "$f$ heißt **gleichmäßig stetig** auf $D$, wenn $\\forall\\varepsilon > 0\\ \\exists\\delta > 0\\ \\forall x, y \\in D: |x - y| < \\delta \\Rightarrow |f(x) - f(y)| < \\varepsilon$. Bei gewöhnlicher Stetigkeit darf $\\delta$ von der Stelle abhängen, hier nicht.\n\n**Lipschitz-stetig** ($|f(x) - f(y)| \\le L|x - y|$) $\\Rightarrow$ gleichmäßig stetig $\\Rightarrow$ stetig.",
-      "id": "t1"
+      "teil": "begriff",
+      "md": "Stetigkeit erlaubt an jeder Stelle ein eigenes $\\delta$; **gleichmäßige** Stetigkeit verlangt eines für alle Stellen. Noch strenger ist **Lipschitz-Stetigkeit**: Alle Sekantensteigungen sind durch eine feste Zahl $L$ beschränkt.\n\nEine **Kontraktion** zieht jeden Abstand mindestens um einen festen Faktor $q < 1$ zusammen. Wendet man sie immer wieder an, schrumpft alles auf einen Punkt: den Fixpunkt."
     },
     {
+      "id": "definition",
       "type": "text",
-      "md": "> [!theorem] Satz von Heine\n> Jede stetige Funktion auf einem kompakten Intervall $[a, b]$ ist gleichmäßig stetig. Das braucht man etwa, um zu zeigen, dass stetige Funktionen integrierbar sind.",
-      "id": "t2"
+      "teil": "begriff",
+      "md": "> [!definition] Lipschitz-stetig (Definition 12.9)\n> $f\\colon (M, d_M) \\to (W, d_W)$ heißt **Lipschitz-stetig**, wenn es $L > 0$ gibt mit $d_W(f(x), f(y)) \\le L\\, d_M(x, y)$ für alle $x, y \\in M$; $L$ heißt Lipschitz-Konstante.\n>\n> Zur Erinnerung aus derselben Definition: **gleichmäßig stetig** heißt, zu jedem $\\varepsilon > 0$ gibt es ein $\\delta > 0$, das an allen Stellen zugleich passt.\n\n> [!beispiel] Beispiel\n> $x \\mapsto \\operatorname{dist}(x, A)$ in $(M, d)$ und $x \\mapsto \\|x\\|$ in einem normierten Raum sind Lipschitz-stetig mit $L = 1$ (Bemerkung 12.10). $x^2$ auf $[-R, R]$ hat $L = 2R$, denn $|x^2 - y^2| = |x + y|\\,|x - y| \\le 2R\\,|x - y|$ (Beispiel 12.11).\n\n> [!beispiel] Nichtbeispiel\n> $x^2$ auf $\\mathbb R$ ist nicht einmal gleichmäßig stetig (Beispiel 12.11, geführt im Teil Aufgabentypen), also erst recht nicht Lipschitz-stetig."
+    },
+    {
+      "id": "definition2",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Fixpunkt und Kontraktion (Definition 12.13, Satz 12.14)\n> Eine Abbildung $f\\colon M \\to M$ heißt **Selbstabbildung**, ein $x \\in M$ mit $f(x) = x$ **Fixpunkt**. Eine Lipschitz-stetige Selbstabbildung eines metrischen Raums mit Konstante $q < 1$ heißt **Kontraktion**.\n\n> [!beispiel] Beispiel\n> $f(x) = \\frac x2 + 1$ auf $\\mathbb R$: $|f(x) - f(y)| = \\frac12 |x - y|$, eine Kontraktion mit $q = \\frac12$ und dem Fixpunkt $2$.\n\n> [!beispiel] Nichtbeispiel\n> $f(x) = x + \\frac1x$ auf $[1, \\infty)$ ist eine Selbstabbildung mit $|f(x) - f(y)| = |x - y|\\bigl(1 - \\frac{1}{xy}\\bigr) < |x - y|$ für $x \\ne y$. Jeder Abstand schrumpft, aber kein fester Faktor $q < 1$ reicht, weil $1 - \\frac{1}{xy}$ für große $x, y$ gegen $1$ geht. Einen Fixpunkt hat $f$ nicht: $x + \\frac1x = x$ ist unmöglich."
     },
     {
       "id": "notiz",
@@ -165,11 +213,539 @@
           }
         ],
         "explain": "$|f(x)| \\le |x| \\to 0$, also stetig. Der Differenzenquotient $\\tfrac{f(h)}{h} = \\sin\\tfrac1h$ hat keinen Grenzwert. Differenzierbar ohne stetig gibt es nicht."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Bemerkung 12.10\n> Lipschitz-stetig $\\Rightarrow$ gleichmäßig stetig $\\Rightarrow$ stetig. Für den ersten Pfeil nimmt man $\\delta := \\frac\\varepsilon L$: Aus $d_M(x, y) < \\delta$ folgt $d_W(f(x), f(y)) \\le L\\, d_M(x, y) < \\varepsilon$. Für reelle Funktionen heißt Lipschitz mit $L$: Alle Differenzenquotienten $\\frac{|f(x) - f(y)|}{|x - y|}$ sind höchstens $L$.\n>\n> Keine Umkehrung gilt: $\\sqrt x$ auf $[0, \\infty)$ ist gleichmäßig, aber nicht Lipschitz-stetig (Beispiel 12.11); $x^2$ auf $\\mathbb R$ ist stetig, aber nicht gleichmäßig stetig.\n\n> [!satz] Satz 12.14 (Banachscher Fixpunktsatz)\n> Sei $(M, d)$ ein nichtleerer **vollständiger** metrischer Raum und $f\\colon M \\to M$ eine Kontraktion mit Konstante $q < 1$. Dann hat $f$ genau einen Fixpunkt $x$, und für jeden Startwert $y \\in M$ gilt $f^k(y) := (f \\circ \\dots \\circ f)(y) \\to x$ für $k \\to \\infty$.\n>\n> Jede Voraussetzung ist nötig:\n> - **vollständig:** $\\frac x2$ auf $(0, 1]$ ist eine Kontraktion ohne Fixpunkt; der Kandidat $0$ fehlt.\n> - **fester Faktor $q < 1$:** $x + \\frac1x$ auf $[1, \\infty)$ verkürzt jeden Abstand und hat doch keinen Fixpunkt.\n> - **Selbstabbildung:** $\\frac x2 + 1$ auf $[0, 1]$ zieht Abstände zusammen, verlässt aber das Intervall; ihr Fixpunkt $2$ liegt draußen.\n\n> [!tip] Folgerung aus dem Beweis (nicht Teil der Satzaussage)\n> Der Beweis zeigt $d(y_l, y_k) \\le \\frac{q^k}{1 - q}\\, d(y_1, y_0)$ für $l > k$ mit $y_k = f^k(y)$. Für $l \\to \\infty$ folgt (Satz 9.17) die Fehlerschranke $d(f^k(y), x) \\le \\frac{q^k}{1 - q}\\, d(f(y), y)$, die man schon vor der Rechnung kennt.\n\nAusblick (Korollar 12.15, Bemerkung 12.16): Hängt eine Kontraktion stetig von einem Parameter ab, so auch ihr Fixpunkt. Gleichungen als Fixpunktprobleme zu lösen, ist ein Hauptwerkzeug in Analysis II."
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-banach",
+      "teil": "beweis",
+      "knoten": "s-banach",
+      "titel": "Banachscher Fixpunktsatz",
+      "md": "Zeige: Eine Kontraktion $f$ eines nichtleeren vollständigen metrischen Raums $(M, d)$ hat genau einen Fixpunkt $x$, und $f^k(y) \\to x$ für jeden Startwert $y \\in M$.",
+      "haben": [
+        "$(M, d)$ nichtleer und vollständig",
+        "$f\\colon M \\to M$ mit $d(f(z), f(w)) \\le q\\, d(z, w)$ für alle $z, w \\in M$, wobei $0 \\le q < 1$"
+      ],
+      "wollen": {
+        "md": "$f$ hat genau einen Fixpunkt $x$, und $f^k(y) \\to x$ für jedes $y \\in M$"
+      },
+      "zuege": [
+        {
+          "frage": "Wie zeigst du, dass es höchstens einen Fixpunkt gibt?",
+          "wahl": [
+            {
+              "md": "Für Fixpunkte $x_1, x_2$: $d(x_1, x_2) = d(f(x_1), f(x_2)) \\le q\\, d(x_1, x_2)$",
+              "richtig": true
+            },
+            {
+              "md": "Die Iteration konvergiert, und Grenzwerte sind eindeutig",
+              "warum": "Das betrifft eine einzelne Folge. Ein zweiter Fixpunkt wäre Grenzwert einer anderen Folge (der konstanten); dass beide übereinstimmen, muss man zeigen."
+            },
+            {
+              "md": "Fixpunkte sind Nullstellen von $f(x) - x$, und die sind eindeutig",
+              "warum": "In einem metrischen Raum gibt es keine Subtraktion, und Nullstellen müssen ohnehin nicht eindeutig sein: $x^3 - x$ hat drei."
+            }
+          ],
+          "zeile": "Seien $x_1, x_2 \\in M$ Fixpunkte. Dann ist $d(x_1, x_2) = d(f(x_1), f(x_2)) \\le q\\, d(x_1, x_2)$, also $(1 - q)\\, d(x_1, x_2) \\le 0$. Wegen $q < 1$ folgt $d(x_1, x_2) = 0$, also $x_1 = x_2$.",
+          "grund": "Fixpunkteigenschaft und Kontraktionsungleichung; $1 - q > 0$ darf man kürzen.",
+          "stuetzt": [
+            "def-fixpunkt",
+            "def-lipschitz"
+          ]
+        },
+        {
+          "frage": "Woher nimmst du einen Kandidaten für einen Fixpunkt?",
+          "wahl": [
+            {
+              "md": "Iterieren: $y_0 := y$ beliebig, $y_{k+1} := f(y_k)$",
+              "richtig": true
+            },
+            {
+              "md": "$x := \\inf\\{d(z, f(z)) : z \\in M\\}$ setzen",
+              "warum": "Das ist eine Zahl, kein Punkt von $M$. Und eine Stelle, an der das Infimum angenommen wird, muss es ohne Kompaktheit nicht geben."
+            },
+            {
+              "md": "Den Zwischenwertsatz auf $f(z) - z$ anwenden",
+              "warum": "$M$ ist ein metrischer Raum: Es gibt weder Anordnung noch Subtraktion noch Intervalle."
+            }
+          ],
+          "zeile": "Sei $y \\in M$ beliebig (es gibt eins, weil $M \\ne \\emptyset$), $y_0 := y$ und $y_{k+1} := f(y_k)$, also $y_k = f^k(y)$.",
+          "grund": "Eine Selbstabbildung kann man beliebig oft hintereinander ausführen.",
+          "stuetzt": [
+            "def-fixpunkt"
+          ]
+        },
+        {
+          "frage": "Wie schnell schrumpfen die Schritte $d(y_{k+1}, y_k)$?",
+          "wahl": [
+            {
+              "md": "$d(y_{k+1}, y_k) \\le q^k\\, d(y_1, y_0)$, per Induktion",
+              "richtig": true
+            },
+            {
+              "md": "$d(y_{k+1}, y_k) \\le q\\, d(y_1, y_0)$ für alle $k \\ge 1$",
+              "warum": "Stimmt für $k \\ge 1$, ist aber zu schwach: Die Schranke geht nicht gegen $0$. Der Faktor $q$ muss sich mit jedem Schritt aufmultiplizieren."
+            },
+            {
+              "md": "$d(y_{k+1}, y_k) \\le q^k$, per Induktion",
+              "warum": "Der Maßstab $d(y_1, y_0)$ fehlt: Für $f(z) = \\frac z2 + 10$ auf $\\mathbb R$ und $y = 0$ ist schon $d(y_1, y_0) = 10 > q^0 = 1$."
+            }
+          ],
+          "zeile": "Für alle $k \\in \\mathbb N_0$ gilt $d(y_{k+1}, y_k) \\le q^k d(y_1, y_0)$: Für $k = 0$ ist das klar, und $d(y_{k+2}, y_{k+1}) = d(f(y_{k+1}), f(y_k)) \\le q\\, d(y_{k+1}, y_k) \\le q^{k+1} d(y_1, y_0)$.",
+          "grund": "Induktion über $k$ mit der Kontraktionsungleichung im Induktionsschritt.",
+          "stuetzt": [
+            "ax-induktion",
+            "def-lipschitz"
+          ]
+        },
+        {
+          "frage": "Reicht das schon für die Konvergenz?",
+          "wahl": [
+            {
+              "md": "Nein; für $l > k$ ist $d(y_l, y_k) \\le \\frac{q^k}{1 - q}\\, d(y_1, y_0)$ zu zeigen",
+              "richtig": true
+            },
+            {
+              "md": "Ja: $d(y_{k+1}, y_k) \\to 0$ macht $(y_k)$ zur Cauchy-Folge",
+              "warum": "Kleine Nachbarabstände reichen nicht: Die Partialsummen $s_k$ der harmonischen Reihe haben $s_{k+1} - s_k = \\frac{1}{k+1} \\to 0$ und divergieren."
+            },
+            {
+              "md": "Ja: $(y_k)$ ist beschränkt und hat eine konvergente Teilfolge",
+              "warum": "Bolzano-Weierstraß gilt in $\\mathbb R$, nicht in jedem vollständigen metrischen Raum. Und eine konvergente Teilfolge macht die ganze Folge noch nicht konvergent."
+            }
+          ],
+          "zeile": "Für $l > k$ ist $d(y_l, y_k) \\le \\sum_{j=k}^{l-1} d(y_{j+1}, y_j) \\le d(y_1, y_0) \\sum_{j=k}^{\\infty} q^j = \\frac{q^k}{1 - q}\\, d(y_1, y_0)$.",
+          "grund": "Dreiecksungleichung entlang der Kette $y_k, y_{k+1}, \\dots, y_l$, dann die geometrische Reihe mit $0 \\le q < 1$.",
+          "stuetzt": [
+            "def-metrik",
+            "s-geometrische-reihe"
+          ]
+        },
+        {
+          "frage": "Was folgt aus dieser Schranke?",
+          "wahl": [
+            {
+              "md": "$(y_k)$ ist Cauchy-Folge und hat einen Grenzwert $x \\in M$, da $M$ vollständig ist",
+              "richtig": true
+            },
+            {
+              "md": "$(y_k)$ ist Cauchy-Folge und konvergiert, da das in jedem metrischen Raum so ist",
+              "warum": "In unvollständigen Räumen nicht: $\\frac1n$ ist in $(0, 1]$ eine Cauchy-Folge ohne Grenzwert. Deshalb hat $\\frac x2$ auf $(0, 1]$ keinen Fixpunkt."
+            },
+            {
+              "md": "$(y_k)$ ist monoton und beschränkt, also konvergent in $M$",
+              "warum": "In $M$ gibt es keine Anordnung, und selbst in $\\mathbb R$ kann die Iteration springen: $f(z) = -\\frac z2$ liefert $1, -\\frac12, \\frac14, \\dots$"
+            }
+          ],
+          "zeile": "Sei $\\varepsilon > 0$. Wegen $q^N \\to 0$ gibt es $N$ mit $\\frac{q^N}{1 - q}\\, d(y_1, y_0) < \\varepsilon$. Für $l > k \\ge N$ ist dann $d(y_l, y_k) \\le \\frac{q^k}{1 - q}\\, d(y_1, y_0) \\le \\frac{q^N}{1 - q}\\, d(y_1, y_0) < \\varepsilon$: $(y_k)$ ist eine Cauchy-Folge. Weil $M$ vollständig ist, existiert $x := \\lim_{k \\to \\infty} y_k \\in M$.",
+          "grund": "Definition der Cauchy-Folge und der Vollständigkeit.",
+          "stuetzt": [
+            "def-cauchy",
+            "def-vollstaendig"
+          ]
+        },
+        {
+          "frage": "Warum ist $x$ ein Fixpunkt?",
+          "wahl": [
+            {
+              "md": "$f$ ist als Lipschitz-Abbildung stetig: $f(x) = \\lim f(y_k) = \\lim y_{k+1} = x$",
+              "richtig": true
+            },
+            {
+              "md": "$f(\\lim y_k) = \\lim f(y_k)$ gilt für jede Abbildung, also $f(x) = x$",
+              "warum": "Nur für stetige Abbildungen: Für $g = 0$ auf $(-\\infty, 0]$ und $g = 1$ auf $(0, \\infty)$ ist $g(\\frac1k) = 1$, aber $g(0) = 0$."
+            },
+            {
+              "md": "$d(f(x), x) \\le q\\, d(x, x) = 0$, also $f(x) = x$",
+              "warum": "Die Kontraktionsungleichung vergleicht $f(z)$ mit $f(w)$, nicht $f(x)$ mit $x$. Dass $d(f(x), x)$ klein ist, muss man erst zeigen."
+            }
+          ],
+          "zeile": "$f$ ist Lipschitz-stetig, also stetig, und $(y_{k+1})$ konvergiert ebenfalls gegen $x$. Damit $f(x) = \\lim_{k} f(y_k) = \\lim_{k} y_{k+1} = x$. Nach dem ersten Zug ist $x$ der einzige Fixpunkt, unabhängig vom Startwert $y$, und $f^k(y) = y_k \\to x$.",
+          "grund": "Bemerkung 12.10 für die Stetigkeit; Eindeutigkeit aus dem ersten Zug.",
+          "stuetzt": [
+            "s-lipschitz-glm",
+            "s-eindeutig"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Eindeutigkeit über $(1 - q)\\, d(x_1, x_2) \\le 0$ mit $q < 1$.",
+          "Induktion für $d(y_{k+1}, y_k) \\le q^k d(y_1, y_0)$.",
+          "Für $l > k$ die Abschätzung $d(y_l, y_k) \\le \\frac{q^k}{1 - q} d(y_1, y_0)$ über Dreiecksungleichung und geometrische Reihe.",
+          "Vollständigkeit für die Existenz des Grenzwerts genannt.",
+          "$f(x) = x$ über die Stetigkeit von $f$ begründet."
+        ]
       }
     },
     {
+      "type": "gang",
+      "id": "ana1-t-nicht-glm",
+      "teil": "typen",
+      "label": "Gleichmäßige Stetigkeit widerlegen",
+      "titel": "x² ist nicht gleichmäßig stetig",
+      "md": "Zeige: $f\\colon \\mathbb R \\to \\mathbb R$, $f(x) = x^2$ ist nicht gleichmäßig stetig (Beispiel 12.11).",
+      "haben": [
+        "$f(x) = x^2$ auf $\\mathbb R$"
+      ],
+      "wollen": {
+        "md": "$f$ ist nicht gleichmäßig stetig"
+      },
+      "zuege": [
+        {
+          "frage": "Was genau ist zu zeigen?",
+          "wahl": [
+            {
+              "md": "Ein $\\varepsilon > 0$, zu dem es für jedes $\\delta > 0$ Punkte mit $|x - y| < \\delta$ und $|x^2 - y^2| \\ge \\varepsilon$ gibt",
+              "richtig": true
+            },
+            {
+              "md": "Es gibt $\\varepsilon > 0$ und ein Paar $x, y$ mit $|x - y| < \\delta$ für jedes $\\delta > 0$ und $|x^2 - y^2| \\ge \\varepsilon$",
+              "warum": "Ein festes Paar mit $|x - y| < \\delta$ für alle $\\delta$ erzwingt $x = y$ und damit $x^2 - y^2 = 0$. Zu jedem $\\delta$ gehört ein eigenes Paar."
+            },
+            {
+              "md": "Es gibt eine Stelle $x_0$, an der zu $\\varepsilon = 1$ kein $\\delta$ passt",
+              "warum": "Das wäre die Verneinung der Stetigkeit in $x_0$, und $x^2$ ist stetig. Nicht gleichmäßig heißt: Kein $\\delta$ passt an allen Stellen zugleich."
+            }
+          ],
+          "zeile": "Zu zeigen: Es gibt $\\varepsilon > 0$, so dass es zu jedem $\\delta > 0$ Punkte $x, y \\in \\mathbb R$ gibt mit $|x - y| < \\delta$ und $|x^2 - y^2| \\ge \\varepsilon$.",
+          "grund": "Verneinung der Definition 12.9: aus $\\forall \\varepsilon\\ \\exists \\delta\\ \\forall x, y$ wird $\\exists \\varepsilon\\ \\forall \\delta\\ \\exists x, y$.",
+          "stuetzt": [
+            "def-glm-stetig"
+          ]
+        },
+        {
+          "frage": "Wie gehst du mit $\\varepsilon$ um?",
+          "wahl": [
+            {
+              "md": "$\\varepsilon = 1$ fest wählen",
+              "richtig": true
+            },
+            {
+              "md": "$\\varepsilon := \\delta$ wählen",
+              "warum": "$\\varepsilon$ steht vor $\\delta$ und darf nicht davon abhängen; das gegebene $\\delta$ ist zu dem Zeitpunkt noch unbekannt."
+            },
+            {
+              "md": "$\\varepsilon$ offen lassen, am Ende klein machen",
+              "warum": "In der Verneinung ist $\\varepsilon$ existenzquantifiziert: Man wählt eines. »Für alle $\\varepsilon$« gehört zur Definition, nicht zu ihrer Verneinung."
+            }
+          ],
+          "zeile": "Wähle $\\varepsilon := 1$. Sei $\\delta > 0$ beliebig.",
+          "grund": "Das Ziel beginnt mit »es gibt $\\varepsilon$«, dann »für alle $\\delta$«.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Wo suchst du die beiden Punkte?",
+          "wahl": [
+            {
+              "md": "Weit draußen: $y = n$, $x = n + \\frac\\delta2$, $n$ groß",
+              "richtig": true
+            },
+            {
+              "md": "Nahe bei $0$: $y = 0$, $x = \\frac\\delta2$, für jedes $\\delta$",
+              "warum": "Dann ist $|x^2 - y^2| = \\frac{\\delta^2}{4} < 1$ für kleine $\\delta$. Auf beschränkten Bereichen ist $x^2$ sogar Lipschitz-stetig mit $L = 2R$."
+            },
+            {
+              "md": "Fest bei $y = 10$, $x = 10 + \\frac\\delta2$, für jedes $\\delta$",
+              "warum": "$|x^2 - y^2| = \\bigl(20 + \\frac\\delta2\\bigr)\\frac\\delta2$ geht mit $\\delta$ gegen $0$; für $\\delta = 0{,}05$ sind es etwa $0{,}5 < 1$. Die Stelle muss mit $\\frac1\\delta$ wachsen."
+            }
+          ],
+          "zeile": "Setze $y := n$ und $x := n + \\frac\\delta2$ mit einem $n \\in \\mathbb N$, das gleich festgelegt wird. Dann ist $|x - y| = \\frac\\delta2 < \\delta$.",
+          "grund": "Je kleiner $\\delta$, desto weiter draußen muss das Paar liegen, wo der Graph steil ist.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Wie schätzt du $|x^2 - y^2|$ ab?",
+          "wahl": [
+            {
+              "md": "$|x^2 - y^2| = |x + y|\\,|x - y| \\ge 2n \\cdot \\frac\\delta2$",
+              "richtig": true
+            },
+            {
+              "md": "$|x^2 - y^2| = |x - y|^2 = \\frac{\\delta^2}{4}$, also klein",
+              "warum": "$x^2 - y^2 = (x + y)(x - y)$, nicht $(x - y)^2$. Probe: $x = 2$, $y = 1$ gibt $3$, nicht $1$."
+            },
+            {
+              "md": "$|x^2 - y^2| \\le 2|x|\\,|x - y| = (2n + \\delta)\\frac\\delta2$",
+              "warum": "Eine obere Schranke zeigt nie $|x^2 - y^2| \\ge \\varepsilon$. Gebraucht wird eine Abschätzung nach unten."
+            }
+          ],
+          "zeile": "$|x^2 - y^2| = |x + y|\\,|x - y| = \\bigl(2n + \\tfrac\\delta2\\bigr)\\tfrac\\delta2 \\ge n\\delta$.",
+          "grund": "Dritte binomische Formel; $\\frac{\\delta^2}{4} \\ge 0$ fällt beim Abschätzen weg.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Wie groß muss $n$ sein?",
+          "wahl": [
+            {
+              "md": "$n \\ge \\frac1\\delta$ (archimedisches Prinzip)",
+              "richtig": true
+            },
+            {
+              "md": "$n \\ge \\delta$; dann ist $n\\delta \\ge \\delta^2$",
+              "warum": "Dann ist nur $n\\delta \\ge \\delta^2$, und das kann kleiner als $1$ sein: $\\delta = \\frac12$, $n = 1$ gibt $n\\delta = \\frac12$."
+            },
+            {
+              "md": "$n = 1$ genügt für jedes $\\delta > 0$",
+              "warum": "Für $\\delta = \\frac1{10}$ ist $\\bigl(2 + \\frac1{20}\\bigr)\\frac1{20} \\approx 0{,}10 < 1$."
+            }
+          ],
+          "zeile": "Nach dem archimedischen Prinzip gibt es $n \\in \\mathbb N$ mit $n \\ge \\frac1\\delta$. Dann ist $|x^2 - y^2| \\ge n\\delta \\ge 1 = \\varepsilon$ bei $|x - y| < \\delta$. Da $\\delta > 0$ beliebig war, ist $f$ nicht gleichmäßig stetig.",
+          "grund": "$\\mathbb N$ ist nach oben unbeschränkt (Satz 3.13).",
+          "stuetzt": [
+            "s-archimedes"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Verneinung richtig: ein festes $\\varepsilon$, dann zu jedem $\\delta$ ein eigenes Paar.",
+          "Paar $y = n$, $x = n + \\frac\\delta2$ mit $n$ abhängig von $\\delta$.",
+          "Abschätzung $|x^2 - y^2| = \\bigl(2n + \\frac\\delta2\\bigr)\\frac\\delta2 \\ge n\\delta$.",
+          "$n \\ge \\frac1\\delta$ über das archimedische Prinzip."
+        ]
+      }
+    },
+    {
+      "id": "beweisfilm",
+      "type": "anim",
+      "md": "Dieselbe Idee mit den Punkten $x$ und $x + \\frac1x$: Ihr Abstand wird beliebig klein, ihre Bilder bleiben mehr als $2$ auseinander.",
+      "widget": "derivation",
+      "params": {
+        "start": 0,
+        "lines": [
+          {
+            "tex": "f(x) = x^2,\\quad \\varepsilon = 1",
+            "why": "Wir suchen ein $\\delta$, das für **alle** Stellen funktioniert."
+          },
+          {
+            "tex": "x \\text{ und } y = x + \\tfrac1x\\quad (x > 0)",
+            "why": "Zwei Punkte im Abstand $\\tfrac1x$."
+          },
+          {
+            "tex": "f(y) - f(x) = 2 + \\tfrac{1}{x^2} > 2",
+            "why": "Ihre Bilder liegen immer mehr als $2$ auseinander."
+          },
+          {
+            "tex": "\\tfrac1x < \\delta \\text{ für großes } x",
+            "why": "Für jedes $\\delta$ findet man so ein Paar mit Abstand $< \\delta$."
+          },
+          {
+            "tex": "\\text{kein gemeinsames } \\delta",
+            "why": "$x^2$ ist auf $\\mathbb{R}$ nicht gleichmäßig stetig. Auf $[0, 5]$ dagegen schon."
+          }
+        ]
+      },
+      "int": [
+        "k"
+      ],
+      "timeline": [
+        {
+          "caption": "Eine Fehlerschranke wird vorgegeben.",
+          "to": {
+            "k": 1
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Zwei nahe Punkte.",
+          "to": {
+            "k": 2
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Ihre Bilder liegen weit auseinander.",
+          "to": {
+            "k": 3
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Das gelingt mit beliebig nahen Punkten.",
+          "to": {
+            "k": 4
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Kein $\\delta$ passt überall.",
+          "to": {
+            "k": 5
+          },
+          "dur": 900
+        }
+      ],
+      "teil": "typen"
+    },
+    {
+      "type": "truefalse",
+      "md": "Ist $f\\colon (0, 1] \\to \\mathbb R$ gleichmäßig stetig, so ist $f$ beschränkt.",
+      "answer": true,
+      "explain": "Wähle $\\delta$ zu $\\varepsilon = 1$ und $N \\in \\mathbb N$ mit $N \\ge \\frac1\\delta$. Von $x \\in (0, 1]$ nach $1$ kommt man in $N$ gleichen Schritten der Länge $\\frac{1 - x}{N} < \\frac1N \\le \\delta$, und jeder Schritt ändert $f$ um weniger als $1$. Also $|f(x)| < |f(1)| + N$ für alle $x$. Daran sieht man sofort: $\\frac1x$ ist auf $(0, 1]$ unbeschränkt, also nicht gleichmäßig stetig.",
+      "id": "tf3",
+      "teil": "typen"
+    },
+    {
+      "type": "gang",
+      "id": "ana1-t-wurzel",
+      "teil": "typen",
+      "label": "Gleichmäßige Stetigkeit nachweisen",
+      "titel": "Die Wurzel ist gleichmäßig stetig",
+      "md": "Zeige: $g\\colon [0, \\infty) \\to \\mathbb R$, $g(x) = \\sqrt x$ ist gleichmäßig stetig, aber nicht Lipschitz-stetig (Beispiel 12.11).",
+      "haben": [
+        "$g(x) = \\sqrt x$ auf $[0, \\infty)$"
+      ],
+      "wollen": {
+        "md": "$g$ ist gleichmäßig stetig, aber nicht Lipschitz-stetig",
+        "entpackt": "$\\forall \\varepsilon > 0\\ \\exists \\delta > 0\\ \\forall x, y \\ge 0:\\ |x - y| < \\delta \\Rightarrow |\\sqrt x - \\sqrt y| < \\varepsilon$; und kein $L > 0$ erfüllt $|\\sqrt x - \\sqrt y| \\le L\\,|x - y|$ für alle $x, y \\ge 0$."
+      },
+      "zuege": [
+        {
+          "frage": "Welche Abschätzung soll den Nachweis tragen?",
+          "wahl": [
+            {
+              "md": "$|\\sqrt x - \\sqrt y| \\le \\sqrt{|x - y|}$ für alle $x, y \\ge 0$",
+              "richtig": true
+            },
+            {
+              "md": "$|\\sqrt x - \\sqrt y| \\le |x - y|$ für alle $x, y \\ge 0$",
+              "warum": "Falsch für $x = \\frac14$, $y = 0$: links $\\frac12$, rechts $\\frac14$."
+            },
+            {
+              "md": "$|\\sqrt x - \\sqrt y| = \\frac{|x - y|}{\\sqrt x + \\sqrt y}$ für $x + y > 0$",
+              "warum": "Die Gleichung stimmt, aber der Nenner wird nahe $0$ beliebig klein. Das liefert ein $\\delta$, das von der Stelle abhängt, also nur Stetigkeit."
+            }
+          ],
+          "zeile": "Behauptung: $|\\sqrt x - \\sqrt y| \\le \\sqrt{|x - y|}$ für alle $x, y \\ge 0$.",
+          "grund": "Die rechte Seite hängt nur vom Abstand $|x - y|$ ab, nicht von der Lage; genau das braucht ein gemeinsames $\\delta$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Wie beweist du $\\sqrt x \\le \\sqrt y + \\sqrt{x - y}$ für $x \\ge y \\ge 0$?",
+          "wahl": [
+            {
+              "md": "Die rechte Seite quadrieren: $x + 2\\sqrt{y(x - y)} \\ge x$",
+              "richtig": true
+            },
+            {
+              "md": "Gliedweise: $\\sqrt{y + (x - y)} = \\sqrt y + \\sqrt{x - y}$",
+              "warum": "Die Wurzel ist nicht additiv: $\\sqrt{1 + 1} = \\sqrt2 \\ne 2$."
+            },
+            {
+              "md": "Dreiecksungleichung für $\\sqrt y$ und $\\sqrt{x - y}$",
+              "warum": "Sie gibt nur $|\\sqrt y + \\sqrt{x - y}| \\le \\sqrt y + \\sqrt{x - y}$ und sagt nichts über $\\sqrt x$."
+            }
+          ],
+          "zeile": "Für $x \\ge y \\ge 0$ ist $\\bigl(\\sqrt y + \\sqrt{x - y}\\bigr)^2 = x + 2\\sqrt{y(x - y)} \\ge x$, also $\\sqrt x \\le \\sqrt y + \\sqrt{x - y}$ und $0 \\le \\sqrt x - \\sqrt y \\le \\sqrt{x - y}$. Mit vertauschten Rollen folgt $|\\sqrt x - \\sqrt y| \\le \\sqrt{|x - y|}$ für alle $x, y \\ge 0$.",
+          "grund": "Für $a, b \\ge 0$ folgt aus $a^2 \\le b^2$, dass $a \\le b$ ist; die Wurzel wächst monoton.",
+          "stuetzt": [
+            "s-potenzen"
+          ]
+        },
+        {
+          "frage": "Welches $\\delta$ wählst du zu $\\varepsilon > 0$?",
+          "wahl": [
+            {
+              "md": "$\\delta := \\varepsilon^2$",
+              "richtig": true
+            },
+            {
+              "md": "$\\delta := \\varepsilon$",
+              "warum": "Für $\\varepsilon < \\frac12$ zu groß: $x = \\frac\\varepsilon2$, $y = 0$ hat Abstand $< \\varepsilon$, aber $\\sqrt{\\varepsilon / 2} > \\varepsilon$."
+            },
+            {
+              "md": "$\\delta := \\varepsilon^2 \\sqrt x$",
+              "warum": "Hängt von der Stelle ab und ist bei $x = 0$ sogar $0$. Gleichmäßig heißt: $\\delta$ nur aus $\\varepsilon$."
+            }
+          ],
+          "zeile": "Sei $\\varepsilon > 0$ und $\\delta := \\varepsilon^2$. Für $x, y \\ge 0$ mit $|x - y| < \\delta$ ist $|\\sqrt x - \\sqrt y| \\le \\sqrt{|x - y|} < \\sqrt\\delta = \\varepsilon$. $\\delta$ hängt nicht von $x, y$ ab: $g$ ist gleichmäßig stetig.",
+          "grund": "Die Wurzel wächst streng, also $\\sqrt{|x - y|} < \\sqrt\\delta$.",
+          "stuetzt": [
+            "def-glm-stetig",
+            "s-potenzen"
+          ]
+        },
+        {
+          "frage": "Wie widerlegst du die Lipschitz-Stetigkeit?",
+          "wahl": [
+            {
+              "md": "Zu beliebigem $L > 0$ ein Paar abhängig von $L$ wählen",
+              "richtig": true
+            },
+            {
+              "md": "Ein Paar mit $\\frac{|\\sqrt x - \\sqrt y|}{|x - y|} > 1$ angeben",
+              "warum": "Das schließt nur $L = 1$ aus. Bei $x = \\frac14$, $y = 0$ ist der Quotient $2$, und $L = 3$ wäre damit nicht widerlegt."
+            },
+            {
+              "md": "Zeigen, dass $g$ nicht einmal gleichmäßig stetig ist",
+              "warum": "$g$ ist gleichmäßig stetig, das ist gerade gezeigt. Das Beispiel trennt die beiden Begriffe."
+            }
+          ],
+          "zeile": "Angenommen, es gibt $L > 0$ mit $|\\sqrt x - \\sqrt y| \\le L\\,|x - y|$ für alle $x, y \\ge 0$.",
+          "grund": "Widerlegt werden muss jede mögliche Konstante, also ein beliebiges $L$.",
+          "stuetzt": [
+            "def-lipschitz"
+          ]
+        },
+        {
+          "frage": "Welches Paar widerlegt die Annahme?",
+          "wahl": [
+            {
+              "md": "$y = 0$ und $x = \\frac{1}{4L^2}$",
+              "richtig": true
+            },
+            {
+              "md": "$y = 0$ und $x = \\frac1L$",
+              "warum": "$\\sqrt{1/L} \\le L \\cdot \\frac1L = 1$ gilt für jedes $L \\ge 1$; für $L = 4$ etwa $\\frac12 \\le 1$. Kein Widerspruch."
+            },
+            {
+              "md": "$y = 0$ und $x = L^2$",
+              "warum": "$\\sqrt{L^2} = L \\le L \\cdot L^2$ gilt für $L \\ge 1$. Die Stelle muss nahe $0$ liegen, wo der Graph steil ist."
+            }
+          ],
+          "zeile": "Mit $y = 0$ und $x = \\frac{1}{4L^2}$ ist $\\sqrt x = \\frac{1}{2L} > \\frac{1}{4L} = L x$, ein Widerspruch. Also ist $g$ nicht Lipschitz-stetig.",
+          "grund": "Der Differenzenquotient $\\frac{\\sqrt x}{x} = \\frac{1}{\\sqrt x}$ wird für $x \\to 0$ beliebig groß.",
+          "stuetzt": []
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$|\\sqrt x - \\sqrt y| \\le \\sqrt{|x - y|}$ bewiesen (Quadrieren von $\\sqrt y + \\sqrt{x - y}$, dann Symmetrie).",
+          "$\\delta = \\varepsilon^2$, unabhängig von $x$ und $y$.",
+          "Für »nicht Lipschitz« jede Konstante $L$ widerlegt, mit einer Stelle, die von $L$ abhängt.",
+          "Rechnung $\\frac{1}{2L} > \\frac{1}{4L}$ bei $x = \\frac{1}{4L^2}$."
+        ]
+      }
+    },
+    {
+      "type": "truefalse",
+      "md": "Jede gleichmäßig stetige Funktion ist Lipschitz-stetig.",
+      "answer": false,
+      "explain": "$\\sqrt x$ auf $[0, 1]$ ist gleichmäßig stetig, weil $|\\sqrt x - \\sqrt y| \\le \\sqrt{|x - y|}$ gilt ($\\delta = \\varepsilon^2$). Lipschitz-stetig ist sie nicht: Der Differenzenquotient $\\frac{\\sqrt x - 0}{x - 0} = \\frac{1}{\\sqrt x}$ wächst für $x \\to 0$ über jede Schranke. Der geführte Beweis »Die Wurzel ist gleichmäßig stetig« zeigt beides.",
+      "id": "tf1",
+      "teil": "typen"
+    },
+    {
+      "type": "numeric",
+      "md": "Bestimme die kleinste Lipschitz-Konstante von $f(x) = x^2 - 3x$ auf $[0, 4]$.",
+      "answer": 5,
+      "tolerance": 0,
+      "placeholder": "L",
+      "explain": "$f(x) - f(y) = x^2 - y^2 - 3(x - y) = (x + y - 3)(x - y)$. Auf $[0, 4]$ liegt $x + y - 3$ in $[-3, 5]$, also ist $|x + y - 3| \\le 5$ und $L = 5$ eine Lipschitz-Konstante. Kleiner geht es nicht: Für $x = 4$, $y = 4 - h$ ist der Faktor $5 - h$, und das strebt für $h \\to 0$ gegen $5$. Typische Fehler: $2 \\cdot 4 = 8$ wie bei $x^2$, oder nur den linken Rand ansehen und $3$ erhalten.",
+      "id": "n1",
+      "teil": "typen"
+    },
+    {
       "type": "sort",
-      "label": "Einordnen",
+      "label": "Gleichmäßig stetig oder nicht: einordnen",
       "md": "Gleichmäßig stetig oder nicht?",
       "categories": [
         "gleichmäßig stetig",
@@ -197,90 +773,253 @@
           "cat": "nicht gleichmäßig stetig"
         },
         {
-          "md": "$\\arctan x$ auf $\\mathbb{R}$",
+          "md": "$|x|$ auf $\\mathbb{R}$",
           "cat": "gleichmäßig stetig"
         }
       ],
-      "explain": "Gleichmäßig stetig: beschränkte Steigung ($\\sin$, $\\arctan$) oder wie $\\sqrt x$ mit $|\\sqrt x - \\sqrt y| \\le \\sqrt{|x - y|}$. Nicht: wachsende Steigung ($x^2$), Explosion am offenen Rand ($\\tfrac1x$), immer schnellere Schwingungen ($\\sin x^2$).",
-      "id": "s1"
+      "explain": "Gleichmäßig stetig: $|x|$ ist Lipschitz mit $L = 1$, weil $\\bigl||x| - |y|\\bigr| \\le |x - y|$; ebenso $\\sin$, denn $|\\sin x - \\sin y| = 2\\bigl|\\cos\\frac{x+y}{2}\\bigr|\\,\\bigl|\\sin\\frac{x-y}{2}\\bigr| \\le |x - y|$. $\\sqrt x$ über $|\\sqrt x - \\sqrt y| \\le \\sqrt{|x - y|}$. Nicht: $x^2$ (die Steigung wächst), $\\frac1x$ (explodiert am offenen Rand), $\\sin(x^2)$ (immer schnellere Schwingungen: $x_n = \\sqrt{2\\pi n + \\frac\\pi2}$ und $y_n = \\sqrt{2\\pi n}$ rücken zusammen, die Werte bleiben $1$ und $0$).",
+      "id": "s1",
+      "teil": "typen"
     },
     {
+      "type": "truefalse",
+      "md": "Ist $f\\colon \\mathbb R \\to \\mathbb R$ gleichmäßig stetig und $g\\colon \\mathbb R \\to \\mathbb R$ stetig, so ist $g \\circ f$ gleichmäßig stetig.",
+      "answer": false,
+      "explain": "$f = \\mathrm{id}$ ist gleichmäßig stetig, $g(x) = x^2$ stetig, aber $g \\circ f = x^2$ ist auf $\\mathbb R$ nicht gleichmäßig stetig. Ist auch $g$ gleichmäßig stetig, stimmt es: Zu $\\varepsilon$ wähle erst $\\delta_g$ für $g$, dann zur Toleranz $\\delta_g$ ein $\\delta_f$ für $f$. Aus $|x - y| < \\delta_f$ folgt $|f(x) - f(y)| < \\delta_g$ und damit $|g(f(x)) - g(f(y))| < \\varepsilon$.",
+      "id": "tf2",
+      "teil": "typen"
+    },
+    {
+      "type": "gang",
+      "id": "ana1-t-kontraktion",
+      "teil": "typen",
+      "label": "Fixpunkt mit dem Banachschen Fixpunktsatz",
+      "titel": "Fixpunkt von 1/(2 + x)",
+      "md": "Zeige: $f\\colon [0, \\infty) \\to [0, \\infty)$, $f(x) = \\frac{1}{2 + x}$ hat genau einen Fixpunkt. Bestimme ihn.",
+      "haben": [
+        "$f(x) = \\frac{1}{2 + x}$ für $x \\ge 0$",
+        "$\\mathbb R$ ist vollständig"
+      ],
+      "wollen": {
+        "md": "$f$ hat genau einen Fixpunkt in $[0, \\infty)$, und sein Wert"
+      },
+      "szene": {
+        "widget": "rekursion",
+        "params": {
+          "f": "1/(2 + x)",
+          "x0": 0,
+          "xmin": 0,
+          "xmax": 0.6,
+          "ymin": 0,
+          "ymax": 0.6,
+          "name": "a",
+          "fixText": "x*"
+        },
+        "caption": "Der Graph von $f(x) = \\frac{1}{2 + x}$ und die Diagonale $y = x$; Fixpunkte sind ihre Schnittpunkte."
+      },
+      "zuege": [
+        {
+          "frage": "Was musst du über die Werte von $f$ zeigen, bevor du überhaupt iterieren darfst?",
+          "wahl": [
+            {
+              "md": "$f(x) \\in [0, \\infty)$ für jedes $x \\ge 0$",
+              "richtig": true
+            },
+            {
+              "md": "$f(x) \\le x$ für jedes $x \\ge 0$",
+              "warum": "Falsch schon bei $x = 0$: $f(0) = \\frac12 > 0$. Gebraucht wird es auch nicht; die Iterierten müssen nur im Definitionsbereich $[0, \\infty)$ bleiben."
+            },
+            {
+              "md": "$f(x) \\ne x$ für jedes $x \\ge 0$",
+              "warum": "Das widerspräche dem Ziel: Gesucht ist gerade ein $x$ mit $f(x) = x$, und es gibt eines, nämlich $\\sqrt2 - 1$."
+            }
+          ],
+          "zeile": "Für $x \\ge 0$ ist $2 + x \\ge 2$, also $0 < f(x) \\le \\frac12$. Damit ist $f([0, \\infty)) \\subset [0, \\infty)$.",
+          "grund": "Ohne Selbstabbildung lässt sich nicht iterieren.",
+          "stuetzt": [
+            "def-fixpunkt"
+          ]
+        },
+        {
+          "frage": "Wie zeigst du, dass $f$ eine Kontraktion ist?",
+          "wahl": [
+            {
+              "md": "$|f(x) - f(y)| = \\frac{|x - y|}{(2 + x)(2 + y)} \\le \\frac14 |x - y|$ für $x, y \\ge 0$",
+              "richtig": true
+            },
+            {
+              "md": "Auf $(-2, \\infty)$ rechnen; dort ist $f$ ebenfalls definiert",
+              "warum": "Nahe $-2$ wird $\\frac{1}{(2 + x)(2 + y)}$ beliebig groß, etwa $50$ bei $x = -1{,}9$, $y = -1{,}8$. Dort ist $f$ keine Kontraktion."
+            },
+            {
+              "md": "$|f(x) - f(y)| < |x - y|$ für $x \\ne y$; das genügt",
+              "warum": "Verkürzen reicht nicht, es braucht einen festen Faktor $q < 1$: $x + \\frac1x$ auf $[1, \\infty)$ verkürzt jeden Abstand und hat keinen Fixpunkt."
+            }
+          ],
+          "zeile": "Für $x, y \\ge 0$ ist $|f(x) - f(y)| = \\Bigl|\\frac{(2 + y) - (2 + x)}{(2 + x)(2 + y)}\\Bigr| = \\frac{|x - y|}{(2 + x)(2 + y)} \\le \\frac14\\, |x - y|$. Also ist $f$ eine Kontraktion mit $q = \\frac14$.",
+          "grund": "Brüche gleichnamig machen; $(2 + x)(2 + y) \\ge 4$ für $x, y \\ge 0$.",
+          "stuetzt": [
+            "def-lipschitz",
+            "def-fixpunkt"
+          ]
+        },
+        {
+          "frage": "Ist $[0, \\infty)$ vollständig?",
+          "wahl": [
+            {
+              "md": "Ja: abgeschlossen im vollständigen Raum $\\mathbb R$",
+              "richtig": true
+            },
+            {
+              "md": "Nein: Unbeschränkte Mengen sind nie vollständig",
+              "warum": "$\\mathbb R$ selbst ist unbeschränkt und vollständig. Cauchy-Folgen sind ohnehin beschränkt."
+            },
+            {
+              "md": "Ja: Jede Teilmenge von $\\mathbb R$ ist vollständig",
+              "warum": "$(0, 1]$ ist es nicht: $\\frac1n$ ist dort eine Cauchy-Folge, ihr Grenzwert $0$ fehlt."
+            }
+          ],
+          "zeile": "$[0, \\infty)$ ist abgeschlossen in $\\mathbb R$ und damit vollständig (Proposition 9.40); dass es unbeschränkt ist, stört nicht.",
+          "grund": "Eine Cauchy-Folge in $[0, \\infty)$ konvergiert in $\\mathbb R$, und wegen $\\ge 0$ liegt der Grenzwert in $[0, \\infty)$.",
+          "stuetzt": [
+            "def-vollstaendig",
+            "s-abgeschlossen-vollstaendig"
+          ]
+        },
+        {
+          "frage": "Was liefert jetzt der Banachsche Fixpunktsatz?",
+          "wahl": [
+            {
+              "md": "Genau einen Fixpunkt $x^*$, gegen den die Iteration von jedem Start läuft",
+              "richtig": true
+            },
+            {
+              "md": "Mindestens einen Fixpunkt; die Eindeutigkeit ist getrennt zu zeigen",
+              "warum": "Der Satz liefert beides: Existenz und Eindeutigkeit."
+            },
+            {
+              "md": "Einen Fixpunkt, aber die Iteration nur vom Startwert $0$ aus",
+              "warum": "Der Grenzwert der Iteration ist für jeden Startwert derselbe, eben der einzige Fixpunkt."
+            }
+          ],
+          "zeile": "Nach dem Banachschen Fixpunktsatz hat $f$ genau einen Fixpunkt $x^* \\in [0, \\infty)$, und $x_{k+1} = f(x_k)$ konvergiert von jedem Startwert gegen ihn.",
+          "grund": "Alle drei Voraussetzungen sind geprüft: Selbstabbildung, Kontraktion, vollständiger nichtleerer Raum.",
+          "szene": {
+            "to": {
+              "k": 6
+            },
+            "dur": 1800,
+            "caption": "Die Figur zählt ab $1$: $a_1 = x_0 = 0$, $a_2 = x_1 = \\frac12$, $a_3 = x_2 = \\frac25$, … Die Treppe läuft in den Schnittpunkt von Graph und Diagonale."
+          },
+          "stuetzt": [
+            "s-banach"
+          ]
+        },
+        {
+          "frage": "Wie bestimmst du $x^*$?",
+          "wahl": [
+            {
+              "md": "Aus $x = \\frac{1}{2 + x}$ die Lösung in $[0, \\infty)$ nehmen",
+              "richtig": true
+            },
+            {
+              "md": "Beide Lösungen $-1 \\pm \\sqrt2$ sind Fixpunkte",
+              "warum": "$-1 - \\sqrt2$ löst zwar die Gleichung, liegt aber nicht in $[0, \\infty)$, wo $f$ betrachtet wird. Dort gibt es genau einen Fixpunkt."
+            },
+            {
+              "md": "Die Iteration abbrechen: $x_3 = \\frac{5}{12}$ ist der Fixpunkt",
+              "warum": "$x_3$ ist nur eine Näherung: $f\\bigl(\\frac{5}{12}\\bigr) = \\frac{12}{29} \\ne \\frac{5}{12}$, der Fehler beträgt etwa $0{,}0025$."
+            }
+          ],
+          "zeile": "$x = \\frac{1}{2 + x}$ heißt $x^2 + 2x - 1 = 0$, also $x = -1 \\pm \\sqrt2$. Nur $\\sqrt2 - 1 \\approx 0{,}414$ liegt in $[0, \\infty)$; das ist der Fixpunkt.",
+          "grund": "Fixpunktgleichung mit $2 + x$ multiplizieren, dann quadratisch ergänzen.",
+          "szene": {
+            "set": {
+              "fix": 1
+            },
+            "caption": "Der Fixpunkt $x^* = \\sqrt2 - 1$."
+          },
+          "stuetzt": []
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Selbstabbildung gezeigt: $0 < f(x) \\le \\frac12$ für $x \\ge 0$.",
+          "Kontraktion mit $q = \\frac14$ über $(2 + x)(2 + y) \\ge 4$.",
+          "Vollständigkeit von $[0, \\infty)$ begründet (abgeschlossen in $\\mathbb R$).",
+          "Fixpunkt aus $x^2 + 2x - 1 = 0$, nur die Lösung $\\sqrt2 - 1 \\ge 0$."
+        ]
+      }
+    },
+    {
+      "id": "iteration",
       "type": "numeric",
-      "label": "Rechnen",
-      "md": "Bestimme die kleinste Lipschitz-Konstante von $x^2$ auf $[0, 5]$.",
-      "answer": 10,
-      "tolerance": 0,
-      "placeholder": "L",
-      "explain": "$\\sup|f'| = 10$.",
-      "id": "n1"
+      "teil": "typen",
+      "md": "Iteriere $x_{k+1} = \\frac{1}{2 + x_k}$ mit $x_0 = 0$. Bestimme $x_3$.",
+      "answer": 0.4166666666666667,
+      "tolerance": 0.0005,
+      "answerText": "5/12 ≈ 0,4167",
+      "placeholder": "x₃",
+      "explain": "$x_1 = \\frac12$, $x_2 = \\frac{1}{5/2} = \\frac25$, $x_3 = \\frac{1}{12/5} = \\frac{5}{12} \\approx 0{,}4167$. Der Fixpunkt $\\sqrt2 - 1 \\approx 0{,}4142$ ist damit schon auf etwa $0{,}0025$ getroffen."
     },
     {
-      "type": "truefalse",
-      "md": "Jede gleichmäßig stetige Funktion ist Lipschitz-stetig.",
-      "answer": false,
-      "explain": "$\\sqrt x$ auf $[0, 1]$: gleichmäßig stetig (Heine), aber die Steigung bei $0$ ist unbeschränkt.",
-      "label": "Verständnis",
-      "id": "tf1"
-    },
-    {
-      "type": "truefalse",
-      "md": "Das Produkt zweier gleichmäßig stetiger Funktionen ist gleichmäßig stetig.",
-      "answer": false,
-      "explain": "$x \\cdot x$ auf $\\mathbb{R}$. Für beschränkte Faktoren stimmt es.",
-      "label": "Klausur",
-      "id": "tf2"
-    },
-    {
-      "type": "truefalse",
-      "md": "Eine gleichmäßig stetige Funktion auf $(0, 1)$ lässt sich stetig auf $[0, 1]$ fortsetzen.",
-      "answer": true,
-      "explain": "Sie bildet Cauchy-Folgen auf Cauchy-Folgen ab, also existieren die Randgrenzwerte. Daran sieht man sofort, dass $\\tfrac1x$ und $\\sin\\tfrac1x$ auf $(0, 1)$ nicht gleichmäßig stetig sind.",
-      "label": "Extrem",
-      "id": "tf3"
+      "id": "apriori",
+      "type": "numeric",
+      "teil": "typen",
+      "md": "Für dieselbe Iteration ($x_0 = 0$, $x_{k+1} = \\frac{1}{2 + x_k}$) ist $q = \\frac14$ eine Kontraktionskonstante. Welche Fehlerschranke $\\frac{q^k}{1 - q}\\,|x_1 - x_0|$ liefert der Beweis von Satz 12.14 für $k = 3$?",
+      "answer": 0.010416666666666666,
+      "tolerance": 0.0002,
+      "answerText": "1/96 ≈ 0,0104",
+      "placeholder": "Schranke",
+      "explain": "$\\frac{q^3}{1 - q}\\,|x_1 - x_0| = \\frac{1}{64} \\cdot \\frac43 \\cdot \\frac12 = \\frac{1}{96} \\approx 0{,}0104$. Der wahre Fehler $|x_3 - (\\sqrt2 - 1)| \\approx 0{,}0025$ liegt darunter. Die Schranke braucht den Fixpunkt nicht, nur den ersten Schritt."
     },
     {
       "type": "gen",
       "gen": "ana-glstetig",
       "level": 1,
-      "label": "Leicht",
-      "id": "g1"
+      "id": "g1",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-glstetig",
       "level": 2,
-      "label": "Mittel",
-      "id": "g2"
+      "id": "g2",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-glstetig",
       "level": 3,
-      "label": "Schwer",
-      "id": "g3"
+      "id": "g3",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-glstetig",
       "level": 4,
-      "id": "g4"
+      "id": "g4",
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-glstetig",
       "level": 4,
-      "id": "g5"
+      "id": "g5",
+      "teil": "typen"
     },
     {
+      "id": "summary",
       "type": "summary",
+      "teil": "typen",
       "md": "Das Wichtigste:",
       "points": [
-        "Gleichmäßig: ein $\\delta$ für alle Stellen.",
-        "Lipschitz $\\Rightarrow$ gleichmäßig stetig $\\Rightarrow$ stetig; die Umkehrungen gelten nicht.",
-        "Heine: stetig auf $[a, b]$ heißt gleichmäßig stetig.",
-        "Typische Hindernisse: wachsende Steigung, Explosion am Rand, immer schnellere Schwingung."
-      ],
-      "id": "summary"
+        "Gleichmäßig stetig: Zu jedem $\\varepsilon$ gibt es ein $\\delta$, das nur von $\\varepsilon$ abhängt und an allen Stellen zugleich passt.",
+        "Lipschitz $\\Rightarrow$ gleichmäßig stetig $\\Rightarrow$ stetig; $\\sqrt x$ auf $[0, \\infty)$ und $x^2$ auf $\\mathbb R$ zeigen, dass keine Umkehrung gilt.",
+        "Widerlegen heißt: ein festes $\\varepsilon$ und zu jedem $\\delta$ ein eigenes Punktepaar mit Abstand unter $\\delta$ und Bildabstand mindestens $\\varepsilon$.",
+        "Banach: Eine Kontraktion eines nichtleeren vollständigen metrischen Raums hat genau einen Fixpunkt, und die Iteration findet ihn von jedem Startwert aus.",
+        "Fehlerschranke aus dem Beweis: $d(f^k(y), x) \\le \\frac{q^k}{1 - q}\\, d(f(y), y)$, ohne den Fixpunkt zu kennen."
+      ]
     }
   ]
 }

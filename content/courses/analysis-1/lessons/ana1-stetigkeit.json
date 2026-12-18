@@ -2,18 +2,25 @@
   "id": "ana1-stetigkeit",
   "title": "Stetigkeit mit Folgen und mit ε-δ",
   "subtitle": "Kleine Ursache, kleine Wirkung",
-  "source": "Skript Jarohs, Abschnitt 12.1 bis 12.12",
+  "source": "Skript Jarohs, Kapitel 12 (Definition 12.1 bis Bemerkung 12.8, Bemerkung 12.12)",
   "vault": [
     {
       "path": "02 Wiki/Mathematik/11 Analysis I/Stetigkeit.md",
       "title": "Stetigkeit"
     }
   ],
+  "teile": {
+    "film": "Toleranz gegen Spielraum",
+    "begriff": "Stetigkeit über Folgen",
+    "satz": "Rechenregeln, ε-δ und Urbilder",
+    "beweis": "Folgen gegen ε und δ",
+    "typen": "Stetigkeit nachweisen und widerlegen"
+  },
   "steps": [
     {
       "id": "film",
       "type": "anim",
-      "md": "Die Funktion $f(x) = x^2$ an der Stelle $x_0 = 1$. Der blaue Streifen ist eine Toleranz $\\varepsilon$ um den Funktionswert $f(x_0) = 1$, der orange Streifen ein Bereich $(x_0 - \\delta, x_0 + \\delta)$ um $x_0$.",
+      "md": "Die Funktion $f(x) = x^2$ an der Stelle $x_0 = 1$. Der weinrote Streifen ist eine Toleranz $\\varepsilon$ um den Funktionswert $f(x_0) = 1$, der orange Streifen ein Bereich $(x_0 - \\delta, x_0 + \\delta)$ um $x_0$.",
       "widget": "plot",
       "params": {
         "x": [
@@ -87,7 +94,7 @@
       },
       "timeline": [
         {
-          "caption": "Der Wunsch: Alle $x$ im orangen Bereich sollen Funktionswerte im blauen Streifen haben. Bei $\\varepsilon = 1$ klappt das mit $\\delta = 0{,}4$: Der Graph über dem orangen Bereich bleibt im blauen Streifen."
+          "caption": "Der Wunsch: Alle $x$ im orangen Bereich sollen Funktionswerte im weinroten Streifen haben. Bei $\\varepsilon = 1$ klappt das mit $\\delta = 0{,}4$: Der Graph über dem orangen Bereich bleibt im weinroten Streifen."
         },
         {
           "caption": "Strengere Toleranz, $\\varepsilon = 0{,}5$: Dann muss der orange Bereich schmaler werden. $\\delta = 0{,}22$ reicht.",
@@ -98,7 +105,7 @@
           "dur": 1800
         },
         {
-          "caption": "$\\varepsilon = 0{,}2$ verlangt $\\delta = 0{,}09$. Zu **jeder** Toleranz $\\varepsilon$ gibt es ein passendes $\\delta$. Genau das heißt **stetig in $x_0$**: Kleine Änderungen von $x$ ändern $f(x)$ nur wenig.",
+          "caption": "$\\varepsilon = 0{,}2$ verlangt $\\delta = 0{,}09$. Zu **jeder** Toleranz $\\varepsilon$ gibt es ein passendes $\\delta$. Das ist die $\\varepsilon$-$\\delta$-Form der Stetigkeit in $x_0$ (Satz 12.6): Kleine Änderungen von $x$ ändern $f(x)$ nur wenig.",
           "to": {
             "eps": 0.2,
             "d": 0.09
@@ -122,151 +129,21 @@
         {
           "caption": "Diese Funktion ist in $x_0$ **unstetig**. Mit Folgen gesagt: Für $x_n = 1 + \\tfrac1n \\to 1$ gilt $f(x_n) \\to 2$, aber $f(1) = 1$. Der Grenzwert der Funktionswerte ist nicht der Funktionswert."
         }
-      ]
+      ],
+      "teil": "film"
     },
     {
       "id": "intuition",
       "type": "text",
       "md": "**Stetig** heißt präzise: Aus $x_n \\to x_0$ folgt $f(x_n) \\to f(x_0)$; man darf den Grenzwert hineinziehen. Gleichwertig ist das **$\\varepsilon$-$\\delta$-Spiel**: Zu jeder Toleranz $\\varepsilon$ für die Werte gibt es ein $\\delta$ für die Stellen.",
-      "more": "Anschaulich heißt stetig: Man kann den Graphen zeichnen, ohne den Stift abzusetzen. Für Beweise braucht man es genauer, und es gibt zwei gleichwertige Formulierungen.\n\n**Mit Folgen:** Wann immer $x_n \\to x_0$, gilt auch $f(x_n) \\to f(x_0)$. Man darf also den Grenzwert in die Funktion hineinziehen: $\\lim f(x_n) = f(\\lim x_n)$. Das ist praktisch, weil man alle Rechenregeln für Folgengrenzwerte benutzen kann.\n\n**Mit $\\varepsilon$ und $\\delta$:** Ein Spiel wie bei der Konvergenz. Der Gegner gibt eine Toleranz $\\varepsilon$ für die Funktionswerte vor, du antwortest mit einem $\\delta$ für die Argumente. Gewinnst du für jedes $\\varepsilon$, ist $f$ stetig.\n\nAus beiden folgt: Summen, Produkte, Quotienten (mit Nenner ungleich $0$) und Verkettungen stetiger Funktionen sind stetig. Polynome, $\\exp$, $\\sin$ und $\\cos$ sind überall stetig."
+      "more": "Anschaulich heißt stetig: Man kann den Graphen zeichnen, ohne den Stift abzusetzen. Für Beweise braucht man es genauer, und es gibt zwei gleichwertige Formulierungen.\n\n**Mit Folgen:** Wann immer $x_n \\to x_0$, gilt auch $f(x_n) \\to f(x_0)$. Man darf also den Grenzwert in die Funktion hineinziehen: $\\lim f(x_n) = f(\\lim x_n)$. Das ist praktisch, weil man alle Rechenregeln für Folgengrenzwerte benutzen kann. Im Skript ist das die Definition (Definition 12.1).\n\n**Mit $\\varepsilon$ und $\\delta$:** Ein Spiel wie bei der Konvergenz. Der Gegner gibt eine Toleranz $\\varepsilon$ für die Funktionswerte vor, du antwortest mit einem $\\delta$ für die Argumente. Gewinnst du für jedes $\\varepsilon$, ist $f$ stetig. Dass beide Formulierungen dasselbe meinen, ist Satz 12.6.\n\nVorgriff: Dass auch $\\exp$, $\\sin$ und $\\cos$ stetig sind, zeigt das Skript erst in Bemerkung 12.36.4 (Lektion zum Logarithmus). Bis dahin benutzt diese Lektion nur Polynome, rationale Funktionen, Beträge und Gaußklammer.",
+      "teil": "begriff"
     },
     {
       "id": "definition",
       "type": "text",
-      "md": "$f$ ist **stetig in $x_0$**, wenn für jede Folge $x_n \\to x_0$ auch $f(x_n) \\to f(x_0)$ gilt. Gleichwertig: $\\forall \\varepsilon\\ \\exists \\delta: |x - x_0| < \\delta \\Rightarrow |f(x) - f(x_0)| < \\varepsilon$. Für **Unstetigkeit** genügt eine einzige Folge mit $f(x_n) \\not\\to f(x_0)$.",
-      "more": "> [!definition] Stetigkeit (Folgen)\n> $f: D \\to \\R$ heißt **stetig in $x_0 \\in D$**, wenn für jede Folge $(x_n)$ in $D$ mit $x_n \\to x_0$ auch $f(x_n) \\to f(x_0)$ gilt.\n\n> [!satz] $\\varepsilon$-$\\delta$-Kriterium\n> $f$ ist genau dann stetig in $x_0$, wenn gilt:\n> $$\\forall \\varepsilon > 0\\ \\exists \\delta > 0\\ \\forall x \\in D:\\ |x - x_0| < \\delta \\Rightarrow |f(x) - f(x_0)| < \\varepsilon.$$\n\n$f$ heißt **stetig**, wenn $f$ in jedem Punkt von $D$ stetig ist.\n\n**Unstetigkeit zeigen:** Eine einzige Folge $x_n \\to x_0$ mit $f(x_n) \\not\\to f(x_0)$ genügt. Das ist meist leichter als das Verneinen des $\\varepsilon$-$\\delta$-Satzes."
-    },
-    {
-      "id": "delta",
-      "type": "widget",
-      "label": "Einstellen",
-      "md": "$f(x) = x^2$, $x_0 = 1$, $\\varepsilon = 0{,}5$ ist fest. **Wähle $\\delta$ so, dass der Graph über dem orangen Bereich ganz im blauen Streifen bleibt.**",
-      "widget": "plot",
-      "params": {
-        "x": [
-          -0.2,
-          2.2
-        ],
-        "y": [
-          -0.2,
-          3.2
-        ],
-        "vars": [
-          {
-            "name": "d",
-            "label": "$\\delta$",
-            "min": 0.02,
-            "max": 0.6,
-            "step": 0.01,
-            "value": 0.5,
-            "digits": 2
-          }
-        ],
-        "functions": [
-          {
-            "expr": "x^2"
-          }
-        ],
-        "hbands": [
-          {
-            "y": 1,
-            "eps": 0.5,
-            "color": "accent"
-          }
-        ],
-        "vbands": [
-          {
-            "x": 1,
-            "d": "d",
-            "color": "orange"
-          }
-        ],
-        "points": [
-          {
-            "x": 1,
-            "y": 1
-          },
-          {
-            "x": "1 + d",
-            "on": "f",
-            "color": "orange"
-          }
-        ],
-        "readout": "Rechter Rand: $f(1 + \\delta) = {(1 + d)^2|3}$, erlaubt ist höchstens $1{,}5$."
-      },
-      "goal": {
-        "when": "(1 + d)^2 <= 1.5",
-        "hints": [
-          {
-            "when": "(1 + d)^2 > 1.5",
-            "text": "Am rechten Rand ist f = {(1 + d)^2|3}, das liegt über 1,5."
-          }
-        ],
-        "solve": {
-          "d": 0.2
-        }
-      },
-      "explain": "Rechts wird es zuerst eng: $(1 + \\delta)^2 \\le 1{,}5 \\iff \\delta \\le \\sqrt{1{,}5} - 1 \\approx 0{,}2247$. Links wäre bis $1 - \\sqrt{0{,}5} \\approx 0{,}29$ Platz. Jedes kleinere $\\delta$ funktioniert auch; man muss nicht das größte finden."
-    },
-    {
-      "id": "ve1",
-      "type": "anim",
-      "md": "**Ein $\\varepsilon$-$\\delta$-Beweis:** $f(x) = x^2$ ist stetig in $x_0 = 2$.",
-      "widget": "derivation",
-      "params": {
-        "start": 0,
-        "lines": [
-          {
-            "tex": "|x^2 - 4| = |x - 2|\\, |x + 2|",
-            "why": "Der Abstand der Werte."
-          },
-          {
-            "tex": "|x - 2| < 1 \\Rightarrow |x + 2| < 5",
-            "why": "Erst $\\delta \\le 1$ verlangen: Dann ist $1 < x < 3$."
-          },
-          {
-            "tex": "|x^2 - 4| < 5\\, |x - 2|",
-            "why": "Nur noch ein Faktor hängt an $x$."
-          },
-          {
-            "tex": "\\delta = \\min\\left(1, \\tfrac\\varepsilon5\\right)",
-            "why": "Dann ist $|x^2 - 4| < 5\\delta \\le \\varepsilon$."
-          }
-        ]
-      },
-      "int": [
-        "k"
-      ],
-      "timeline": [
-        {
-          "caption": "Faktorisieren.",
-          "to": {
-            "k": 1
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Vorab.",
-          "to": {
-            "k": 2
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Abschätzen.",
-          "to": {
-            "k": 3
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Wahl.",
-          "to": {
-            "k": 4
-          },
-          "dur": 900
-        }
-      ]
+      "teil": "begriff",
+      "md": "> [!definition] Stetigkeit (Definition 12.1)\n> Seien $(M, d_M)$ und $(W, d_W)$ metrische Räume, $f\\colon M \\to W$ und $a \\in M$. Dann heißt $f$ **stetig in $a$**, wenn für jede Folge $(z_n)$ in $M$ gilt: Aus $z_n \\to a$ in $M$ folgt $f(z_n) \\to f(a)$ in $W$.\n> $f$ heißt **stetig**, wenn $f$ in jedem Punkt von $M$ stetig ist. $C(M, W)$ ist die Menge der stetigen Abbildungen $M \\to W$, und $C(M) := C(M, \\R)$.\n\n> [!beispiel] Beispiel\n> Konstante Abbildungen und $\\mathrm{id}_{\\C}$ sind stetig, ebenso $\\operatorname{Re}$, $\\operatorname{Im}$, $|\\cdot|\\colon \\C \\to \\R$ und die Konjugation $z \\mapsto \\bar z$ (Beispiel 12.2). Für den Realteil etwa: Aus $z_n \\to z$ folgt $|\\operatorname{Re} z_n - \\operatorname{Re} z| \\le |z_n - z| \\to 0$.\n\n> [!beispiel] Nichtbeispiel\n> Die Gaußklammer $x \\mapsto \\lfloor x \\rfloor$ ist in jedem $k \\in \\Z$ unstetig und zwischen zwei ganzen Zahlen stetig (Beispiel 12.2.4). Den Nachweis führt der Aufgabentyp »Unstetigkeit mit einer Folge zeigen«."
     },
     {
       "id": "notiz",
@@ -342,56 +219,8 @@
           }
         ],
         "explain": "$|f(x)| \\le |x| \\to 0$, also stetig. Der Differenzenquotient $\\tfrac{f(h)}{h} = \\sin\\tfrac1h$ hat keinen Grenzwert. Differenzierbar ohne stetig gibt es nicht."
-      }
-    },
-    {
-      "type": "choice",
-      "md": "$f(x) = 0$ für $x \\le 0$ und $f(x) = 1$ für $x > 0$. Welche Folge zeigt, dass $f$ in $0$ unstetig ist?",
-      "options": [
-        {
-          "md": "$x_n = \\tfrac1n$",
-          "correct": true
-        },
-        {
-          "md": "$x_n = -\\tfrac1n$",
-          "why": "Hier ist $f(x_n) = 0 = f(0)$."
-        },
-        {
-          "md": "$x_n = n$",
-          "why": "Die Folge muss gegen $0$ gehen."
-        },
-        {
-          "md": "$x_n = 0$"
-        }
-      ],
-      "explain": "$\\tfrac1n \\to 0$, aber $f(\\tfrac1n) = 1 \\not\\to 0 = f(0)$.",
-      "label": "Unstetig",
-      "id": "vq1"
-    },
-    {
-      "id": "beweis",
-      "type": "choice",
-      "label": "Beweis",
-      "md": "Beweise mit $\\varepsilon$ und $\\delta$, dass $x^2$ in $x_0$ stetig ist. Welches $\\delta$ funktioniert?",
-      "options": [
-        {
-          "md": "$\\delta = \\min\\left(1, \\dfrac{\\varepsilon}{2|x_0| + 1}\\right)$",
-          "correct": true
-        },
-        {
-          "md": "$\\delta = \\varepsilon$"
-        },
-        {
-          "md": "$\\delta = \\dfrac{\\varepsilon}{2}$"
-        },
-        {
-          "md": "$\\delta = \\sqrt\\varepsilon$"
-        },
-        {
-          "md": "$\\delta = \\dfrac{\\varepsilon}{|x_0|}$"
-        }
-      ],
-      "explain": "Sei $\\varepsilon > 0$. Wähle $\\delta = \\min\\left(1, \\dfrac{\\varepsilon}{2|x_0| + 1}\\right)$.\n\nFür $|x - x_0| < \\delta \\le 1$ gilt $|x| < |x_0| + 1$, also $|x + x_0| \\le |x| + |x_0| < 2|x_0| + 1$. Damit\n\n$$|x^2 - x_0^2| = |x - x_0| \\cdot |x + x_0| < \\frac{\\varepsilon}{2|x_0| + 1} \\cdot (2|x_0| + 1) = \\varepsilon.$$\n\nDas »$\\min(1, \\dots)$« ist ein Standardtrick: Erst sorgt man dafür, dass $x$ in der Nähe von $x_0$ bleibt, dann kann man die störenden Faktoren abschätzen."
+      },
+      "teil": "begriff"
     },
     {
       "id": "dirichlet",
@@ -415,95 +244,1224 @@
           "why": "Bei $x_0 \\ne 0$ führen rationale und irrationale Folgen zu verschiedenen Grenzwerten."
         }
       ],
-      "explain": "Bei $x_0 \\ne 0$ wähle Folgen beider Sorten, die gegen $x_0$ gehen: Die Funktionswerte streben gegen $x_0$ bzw. $0$. Bei $x_0 = 0$ gilt immer $|f(x)| \\le |x| \\to 0$. Stetigkeit ist also eine Eigenschaft in einem Punkt, nicht nur des ganzen Graphen."
+      "explain": "Bei $x_0 \\ne 0$ wähle Folgen beider Sorten, die gegen $x_0$ gehen: Die Funktionswerte streben gegen $x_0$ bzw. $0$, und das sind verschiedene Grenzwerte. Bei $x_0 = 0$ gilt immer $|f(x)| \\le |x| \\to 0$. Stetigkeit ist eine Eigenschaft **in einem Punkt**: Diese Funktion ist in $0$ stetig, obwohl sie in keinem anderen Punkt stetig ist.",
+      "teil": "begriff"
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 12.3 (Rechenregeln)\n> Sei $(V, \\|\\cdot\\|)$ ein normierter Raum über $\\K$, und seien $f, g\\colon M \\to V$ stetig in $a$. Dann sind $f + g$ und $\\lambda f$ ($\\lambda \\in \\K$) stetig in $a$; insbesondere ist $C(M, V)$ ein Vektorraum. Für $V = \\C$ ist auch $fg$ stetig in $a$, und $\\tfrac fg$ ist es, falls $g(a) \\ne 0$. Ist $h$ stetig in $f(a)$, so ist $h \\circ f$ stetig in $a$.\n>\n> Beweis in einem Satz: Für $z_n \\to a$ gilt $f(z_n) \\to f(a)$ und $g(z_n) \\to g(a)$, und die Grenzwertsätze (Satz 9.8) übertragen das gliedweise auf Summe, Vielfaches, Produkt und Quotient; für $h \\circ f$ setzt man die Folge $f(z_n) \\to f(a)$ in $h$ ein.\n>\n> Ohne $g(a) \\ne 0$ ist $\\tfrac fg$ in $a$ gar nicht erklärt. Ohne Stetigkeit von $h$ in $f(a)$ bricht die Verkettung: $f(x) = x$ ist stetig, $h$ die Vorzeichenfunktion, und $h \\circ f = h$ ist in $0$ unstetig.\n\n> [!satz] Beispiel 12.4 und Korollar 12.5\n> Aus Konstanten und $z \\mapsto z$ entstehen mit Satz 12.3 alle Polynome; sie sind stetig. Eine rationale Funktion $\\tfrac PQ$ ist stetig außerhalb der Nullstellen von $Q$. Ist $f\\colon M \\to \\C$ stetig in $a$, so auch $\\operatorname{Re} f$, $\\operatorname{Im} f$, $|f|$ und $\\overline f$.\n\n> [!satz] Satz 12.6 ($\\varepsilon$-$\\delta$-Charakterisierung)\n> $f\\colon M \\to W$ ist genau dann stetig in $a$, wenn es zu jedem $\\varepsilon > 0$ ein $\\delta > 0$ gibt mit $f(B_\\delta(a)) \\subset B_\\varepsilon(f(a))$.\n> Ausgeschrieben: Für alle $y \\in M$ mit $d_M(y, a) < \\delta$ gilt $d_W(f(y), f(a)) < \\varepsilon$. Das $\\delta$ darf von $\\varepsilon$ und $a$ abhängen, nicht von $y$."
+    },
+    {
+      "id": "delta",
+      "type": "widget",
+      "label": "Einstellen",
+      "md": "$f(x) = x^2$, $x_0 = 1$, $\\varepsilon = 0{,}5$ ist fest. **Wähle $\\delta$ so, dass der Graph über dem orangen Bereich ganz im weinroten Streifen bleibt.**",
+      "widget": "plot",
+      "params": {
+        "x": [
+          -0.2,
+          2.2
+        ],
+        "y": [
+          -0.2,
+          3.2
+        ],
+        "vars": [
+          {
+            "name": "d",
+            "label": "$\\delta$",
+            "min": 0.02,
+            "max": 0.6,
+            "step": 0.01,
+            "value": 0.5,
+            "digits": 2
+          }
+        ],
+        "functions": [
+          {
+            "expr": "x^2"
+          }
+        ],
+        "hbands": [
+          {
+            "y": 1,
+            "eps": 0.5,
+            "color": "accent"
+          }
+        ],
+        "vbands": [
+          {
+            "x": 1,
+            "d": "d",
+            "color": "orange"
+          }
+        ],
+        "points": [
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": "1 + d",
+            "on": "f",
+            "color": "orange"
+          }
+        ],
+        "readout": "Rechter Rand: $f(1 + \\delta) = {(1 + d)^2|3}$, erlaubt ist höchstens $1{,}5$."
+      },
+      "goal": {
+        "when": "(1 + d)^2 <= 1.5",
+        "hints": [
+          {
+            "when": "(1 + d)^2 > 1.5",
+            "text": "Am rechten Rand ist f = {(1 + d)^2|3}, das liegt über 1,5."
+          }
+        ],
+        "solve": {
+          "d": 0.2
+        }
+      },
+      "explain": "Rechts wird es zuerst eng: $(1 + \\delta)^2 \\le 1{,}5 \\iff \\delta \\le \\sqrt{1{,}5} - 1 \\approx 0{,}2247$. Links wäre bis $1 - \\sqrt{0{,}5} \\approx 0{,}29$ Platz. Jedes kleinere $\\delta$ funktioniert auch; man muss nicht das größte finden.",
+      "teil": "satz"
+    },
+    {
+      "id": "satz2",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 12.7 (stetig über Urbilder)\n> Für $f\\colon M \\to W$ sind gleichwertig: (1) $f$ ist stetig. (2) Für jede offene Menge $V \\subset W$ ist $f^{-1}(V)$ offen in $M$. (3) Für jede abgeschlossene Menge $V \\subset W$ ist $f^{-1}(V)$ abgeschlossen in $M$.\n>\n> Beweisidee: (1) $\\Leftrightarrow$ (2) ist Satz 12.6 in anderer Sprache, denn $f(B_\\delta(a)) \\subset B_\\varepsilon(f(a))$ heißt $B_\\delta(a) \\subset f^{-1}(B_\\varepsilon(f(a)))$. (2) $\\Leftrightarrow$ (3) über Komplemente: $f^{-1}(W \\setminus V) = M \\setminus f^{-1}(V)$.\n\n> [!warning] Bemerkung 12.8: nur für Urbilder\n> Für Bilder ist die Aussage falsch. $f\\colon [1, \\infty) \\to \\R$, $f(x) = \\tfrac1x$, ist stetig und $[1, \\infty)$ abgeschlossen, aber $f([1, \\infty)) = (0, 1]$ ist weder offen noch abgeschlossen.\n\n> [!satz] Bemerkung 12.12 (vektorwertig)\n> Eine Abbildung $u = (u_1, \\dots, u_n)\\colon I \\to \\R^n$ ist genau dann stetig, wenn jede Komponente $u_i\\colon I \\to \\R$ stetig ist; alle Aussagen dieser Lektion übertragen sich so komponentenweise. Ist $I$ ein Intervall und $u$ stetig, heißt $u$ eine **Kurve** oder ein **Weg**."
+    },
+    {
+      "id": "ana1-s-eps-delta-folge",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-eps-delta",
+      "titel": "ε-δ liefert Folgenstetigkeit",
+      "md": "Richtung »$\\Leftarrow$« von Satz 12.6: Erfüllt $f\\colon M \\to W$ im Punkt $a$ die $\\varepsilon$-$\\delta$-Bedingung, so ist $f$ stetig in $a$ im Sinne der Folgen.",
+      "haben": [
+        "$f\\colon (M, d_M) \\to (W, d_W)$ und $a \\in M$",
+        "(∗) Zu jedem $\\varepsilon > 0$ gibt es $\\delta > 0$ mit $f(B_\\delta(a)) \\subset B_\\varepsilon(f(a))$"
+      ],
+      "wollen": {
+        "md": "$f$ ist stetig in $a$",
+        "entpackt": "Für jede Folge $(z_n)$ in $M$ mit $z_n \\to a$ gilt $\\forall \\varepsilon > 0\\ \\exists N\\ \\forall n \\ge N:\\ d_W(f(z_n), f(a)) < \\varepsilon$."
+      },
+      "zuege": [
+        {
+          "frage": "Die Behauptung spricht über alle Folgen gegen $a$. Womit beginnt der Beweis?",
+          "wahl": [
+            {
+              "md": "Eine beliebige Folge $(z_n)$ in $M$ mit $z_n \\to a$ festhalten",
+              "richtig": true
+            },
+            {
+              "md": "Eine passende Folge mit $z_n \\to a$ konstruieren, etwa $z_n = a$",
+              "warum": "Eine selbst gewählte Folge belegt nur einen Fall. Stetigkeit verlangt $f(z_n) \\to f(a)$ für jede Folge gegen $a$, und die konstante Folge $z_n = a$ ist gerade der uninteressante Fall."
+            },
+            {
+              "md": "Erst $\\varepsilon$ und $\\delta$ wählen, dann eine Folge in $B_\\delta(a)$",
+              "warum": "Dann erfasst du nur Folgen, die ganz in $B_\\delta(a)$ liegen und nach $\\delta$ ausgesucht sind. Die Folge ist aber vorgegeben, bevor irgendeine Toleranz feststeht; ihre ersten Glieder dürfen weit von $a$ liegen."
+            }
+          ],
+          "zeile": "Sei $(z_n)$ eine Folge in $M$ mit $z_n \\to a$.",
+          "grund": "Folgenstetigkeit ist eine Aussage über jede solche Folge; eine beliebige festzuhalten deckt alle ab.",
+          "szene": {
+            "set": {
+              "q": 0
+            },
+            "caption": "Eine beliebige Folge $z_n \\to a$, hier $a = 1$."
+          },
+          "stuetzt": [
+            "def-stetig"
+          ]
+        },
+        {
+          "frage": "Zu zeigen ist $f(z_n) \\to f(a)$. Was legst du dafür zuerst fest?",
+          "wahl": [
+            {
+              "md": "Ein beliebiges $\\varepsilon > 0$ als Toleranz für die Werte",
+              "richtig": true
+            },
+            {
+              "md": "Ein $\\delta > 0$ aus (∗) als Toleranz für die Stellen",
+              "warum": "Das $\\delta$ aus (∗) gehört zu einem bestimmten $\\varepsilon$. Solange kein $\\varepsilon$ feststeht, gibt es kein $\\delta$, auf das man sich berufen kann."
+            },
+            {
+              "md": "Ein $N$, ab dem die Glieder $z_n$ nahe bei $a$ liegen",
+              "warum": "»Nahe« braucht eine Toleranz, und welche Toleranz das $N$ bestimmt, ergibt sich erst aus $\\varepsilon$ und $\\delta$. $N$ steht am Ende der Kette."
+            }
+          ],
+          "zeile": "Sei $\\varepsilon > 0$.",
+          "grund": "Das Ziel $f(z_n) \\to f(a)$ beginnt mit »für alle $\\varepsilon > 0$«.",
+          "szene": {
+            "set": {
+              "eps": 0.6
+            },
+            "caption": "Die Toleranz $\\varepsilon$ um $f(a)$."
+          },
+          "stuetzt": [
+            "def-konvergenz"
+          ]
+        },
+        {
+          "frage": "Was liefert (∗) zu diesem $\\varepsilon$?",
+          "wahl": [
+            {
+              "md": "Ein $\\delta > 0$ mit $f(B_\\delta(a)) \\subset B_\\varepsilon(f(a))$",
+              "richtig": true
+            },
+            {
+              "md": "Zu jedem $n$ ein $\\delta_n > d_M(z_n, a)$ mit derselben Inklusion",
+              "warum": "(∗) gibt zu $\\varepsilon$ ein $\\delta$ her, keinen Wert nach Wunsch. Ein $\\delta_n$, das nach $z_n$ ausgesucht ist, kann größer sein als jedes zulässige $\\delta$, und dann sagt (∗) über $f(z_n)$ nichts."
+            },
+            {
+              "md": "Die Abschätzung $d_M(z_n, a) < \\varepsilon$ für große $n$",
+              "warum": "(∗) spricht über Stellen im Abstand $\\delta$, nicht $\\varepsilon$; $\\varepsilon$ misst in $W$. Bei $f(x) = 4x$ und $\\varepsilon = 1$ liegt $z = 0{,}5$ in $B_\\varepsilon(0)$, aber $f(z) = 2 \\notin B_1(0)$."
+            }
+          ],
+          "zeile": "Nach (∗) gibt es $\\delta > 0$ mit $f(B_\\delta(a)) \\subset B_\\varepsilon(f(a))$.",
+          "grund": "Voraussetzung (∗), angewandt auf das feste $\\varepsilon$.",
+          "szene": {
+            "to": {
+              "d": 0.25
+            },
+            "dur": 900,
+            "caption": "Das $\\delta$ aus (∗): Stellen im orangen Streifen haben Werte im weinroten."
+          },
+          "stuetzt": [
+            "def-kugel"
+          ]
+        },
+        {
+          "frage": "Mit welcher Toleranz wendest du $z_n \\to a$ an?",
+          "wahl": [
+            {
+              "md": "Mit $\\delta$: ein $N$ mit $d_M(z_n, a) < \\delta$ für $n \\ge N$",
+              "richtig": true
+            },
+            {
+              "md": "Mit $\\varepsilon$: ein $N$ mit $d_M(z_n, a) < \\varepsilon$ für $n \\ge N$",
+              "warum": "Dann liegt $z_n$ nur in $B_\\varepsilon(a)$, und über diese Kugel sagt (∗) nichts, wenn $\\delta < \\varepsilon$ ist. Bei $f(x) = 4x$, $a = 0$, $\\varepsilon = 1$ ist $\\delta = \\tfrac14$, und $z_n = 0{,}9$ hat $f(z_n) = 3{,}6$."
+            },
+            {
+              "md": "Mit $\\tfrac\\varepsilon2$: ein $N$ mit $d_M(z_n, a) < \\tfrac\\varepsilon2$ für $n \\ge N$",
+              "warum": "$\\tfrac\\varepsilon2$ ist wieder eine Toleranz aus $W$. Das $\\delta$ aus (∗) kann kleiner sein: bei $f(x) = 4x$ und $\\varepsilon = 1$ ist $\\delta = \\tfrac14 < \\tfrac12$."
+            }
+          ],
+          "zeile": "Wegen $z_n \\to a$ gibt es $N \\in \\N$ mit $d_M(z_n, a) < \\delta$, also $z_n \\in B_\\delta(a)$, für alle $n \\ge N$.",
+          "grund": "Definition der Konvergenz mit der Toleranz $\\delta > 0$; welche Toleranz man einsetzt, darf man frei wählen.",
+          "szene": {
+            "to": {
+              "n": 9
+            },
+            "dur": 1200,
+            "int": [
+              "n"
+            ],
+            "caption": "Ab $N$ liegen alle $z_n$ im orangen Streifen."
+          },
+          "stuetzt": [
+            "def-konvergenz",
+            "def-kugel"
+          ]
+        },
+        {
+          "frage": "Was folgt für die Bilder $f(z_n)$ mit $n \\ge N$?",
+          "wahl": [
+            {
+              "md": "$f(z_n) \\in B_\\varepsilon(f(a))$, also $d_W(f(z_n), f(a)) < \\varepsilon$",
+              "richtig": true
+            },
+            {
+              "md": "$f(z_n) \\in B_\\delta(f(a))$, also $d_W(f(z_n), f(a)) < \\delta$",
+              "warum": "(∗) bildet $B_\\delta(a)$ in $B_\\varepsilon(f(a))$ ab, nicht in $B_\\delta(f(a))$; $\\delta$ misst in $M$. Bei $f(x) = 4x$ ist $f(\\tfrac18) = \\tfrac12 > \\tfrac14 = \\delta$."
+            },
+            {
+              "md": "$d_W(f(z_n), f(a)) \\le d_M(z_n, a)$, also klein",
+              "warum": "So eine Lipschitz-Schranke steht nicht in (∗). Schon $f(x) = 4x$ vervierfacht Abstände; (∗) liefert nur die Inklusion der Kugeln."
+            }
+          ],
+          "zeile": "Für $n \\ge N$ ist $f(z_n) \\in f(B_\\delta(a)) \\subset B_\\varepsilon(f(a))$, d. h. $d_W(f(z_n), f(a)) < \\varepsilon$. Da $\\varepsilon > 0$ beliebig war, gilt $f(z_n) \\to f(a)$; da $(z_n)$ beliebig war, ist $f$ stetig in $a$.",
+          "grund": "Die Inklusion aus (∗) für die Glieder ab $N$, dann die Definition der Konvergenz.",
+          "szene": {
+            "caption": "Alle Bilder ab $N$ liegen im weinroten Streifen: $f(z_n) \\to f(a)$."
+          },
+          "stuetzt": [
+            "def-konvergenz",
+            "def-stetig",
+            "def-kugel"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Folge $(z_n)$ mit $z_n \\to a$ ist beliebig und steht vor $\\varepsilon$.",
+          "$\\delta$ kommt aus (∗) zum festen $\\varepsilon$, nicht aus der Folge.",
+          "$N$ kommt aus $z_n \\to a$ mit der Toleranz $\\delta$.",
+          "Für $n \\ge N$ steht $d_W(f(z_n), f(a)) < \\varepsilon$ mit Verweis auf $f(B_\\delta(a)) \\subset B_\\varepsilon(f(a))$."
+        ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "x": [
+            -0.2,
+            2.2
+          ],
+          "y": [
+            -0.4,
+            3.6
+          ],
+          "vars": [
+            {
+              "name": "eps",
+              "min": 0,
+              "max": 2,
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "d",
+              "min": 0,
+              "max": 1,
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "n",
+              "min": 1,
+              "max": 30,
+              "value": 1,
+              "hidden": true
+            },
+            {
+              "name": "q",
+              "min": 0,
+              "max": 10,
+              "value": 10,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "expr": "x^2",
+              "label": "f",
+              "labelAt": 1.75
+            }
+          ],
+          "hbands": [
+            {
+              "y": 1,
+              "eps": "eps",
+              "color": "accent"
+            }
+          ],
+          "vbands": [
+            {
+              "x": 1,
+              "d": "d",
+              "color": "orange"
+            }
+          ],
+          "points": [
+            {
+              "x": 1,
+              "y": 1,
+              "label": "f(a)"
+            },
+            {
+              "x": "1 + (-1)^round(n) * 0.8/round(n) + q",
+              "on": "f",
+              "color": "orange"
+            }
+          ]
+        },
+        "caption": "$f(x) = x^2$ bei $a = 1$: Erfüllt $f$ dort die Bedingung (∗), dann auch die Folgenbedingung?"
+      }
+    },
+    {
+      "id": "ana1-s-folge-eps-delta",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-eps-delta",
+      "titel": "Folgenstetigkeit liefert ε-δ",
+      "md": "Richtung »$\\Rightarrow$« von Satz 12.6: Ist $f\\colon M \\to W$ stetig in $a$ im Sinne der Folgen, so gibt es zu jedem $\\varepsilon > 0$ ein $\\delta > 0$ mit $f(B_\\delta(a)) \\subset B_\\varepsilon(f(a))$.",
+      "haben": [
+        "$f\\colon (M, d_M) \\to (W, d_W)$ und $a \\in M$",
+        "Für jede Folge $(z_n)$ in $M$ mit $z_n \\to a$ gilt $f(z_n) \\to f(a)$"
+      ],
+      "wollen": {
+        "md": "(∗) Zu jedem $\\varepsilon > 0$ gibt es $\\delta > 0$ mit $f(B_\\delta(a)) \\subset B_\\varepsilon(f(a))$",
+        "entpackt": "$\\forall \\varepsilon > 0\\ \\exists \\delta > 0\\ \\forall y \\in M:\\ d_M(y, a) < \\delta \\Rightarrow d_W(f(y), f(a)) < \\varepsilon$"
+      },
+      "zuege": [
+        {
+          "frage": "Die Folgenbedingung liefert keine Formel für $\\delta$. Welcher Beweisaufbau trägt?",
+          "wahl": [
+            {
+              "md": "Kontraposition: aus der Verneinung von (∗) eine Folge bauen",
+              "richtig": true
+            },
+            {
+              "md": "Direkt: zu $\\varepsilon$ ein $\\delta$ angeben, etwa $\\delta = \\varepsilon$",
+              "warum": "Über $f$ ist nur die Folgenbedingung bekannt, keine Rechenvorschrift. $\\delta = \\varepsilon$ scheitert schon bei $f(x) = 4x$, $a = 0$, $\\varepsilon = 1$: $y = 0{,}5$ hat $f(y) = 2$."
+            },
+            {
+              "md": "Die andere Richtung zeigen: aus (∗) folgt die Folgenbedingung",
+              "warum": "Das ist die Umkehrung, Richtung »$\\Leftarrow$«. Sie beweist nichts über diese Richtung; eine Implikation und ihre Umkehrung sind verschiedene Aussagen."
+            }
+          ],
+          "zeile": "Wir zeigen die Kontraposition: Gilt (∗) nicht, so ist $f$ nicht stetig in $a$.",
+          "grund": "Eine Implikation ist gleichwertig zu ihrer Kontraposition.",
+          "stuetzt": [
+            "s-kontraposition"
+          ]
+        },
+        {
+          "frage": "Wie lautet die Verneinung von (∗)?",
+          "wahl": [
+            {
+              "md": "Es gibt $\\varepsilon > 0$, so dass zu jedem $\\delta > 0$ ein $y$ mit $d_M(y, a) < \\delta$ und $d_W(f(y), f(a)) \\ge \\varepsilon$ existiert",
+              "richtig": true
+            },
+            {
+              "md": "Zu jedem $\\varepsilon > 0$ gibt es $\\delta > 0$ und ein $y$ mit $d_M(y, a) < \\delta$ und $d_W(f(y), f(a)) \\ge \\varepsilon$",
+              "warum": "Die Quantoren sind nicht umgedreht. Diese Aussage gilt sogar für das stetige $f(x) = x$: zu $\\varepsilon$ nimm $\\delta = 2\\varepsilon$ und $y = a + \\varepsilon$."
+            },
+            {
+              "md": "Es gibt $\\varepsilon > 0$ und $\\delta > 0$, so dass für alle $y$ mit $d_M(y, a) < \\delta$ gilt $d_W(f(y), f(a)) \\ge \\varepsilon$",
+              "warum": "Aus »für alle $\\delta$ gibt es $y$« ist »es gibt $\\delta$, für alle $y$« geworden. Diese Aussage ist nie wahr: $y = a$ hat den Abstand $0 < \\varepsilon$."
+            }
+          ],
+          "zeile": "Es gibt also ein $\\varepsilon > 0$, so dass zu jedem $\\delta > 0$ ein $y \\in M$ mit $d_M(y, a) < \\delta$ und $d_W(f(y), f(a)) \\ge \\varepsilon$ existiert.",
+          "grund": "Beim Verneinen wird $\\forall \\varepsilon\\ \\exists \\delta$ zu $\\exists \\varepsilon\\ \\forall \\delta$, und die Inklusion $f(B_\\delta(a)) \\subset B_\\varepsilon(f(a))$ scheitert an einem Punkt $y$.",
+          "stuetzt": [
+            "def-quantoren",
+            "def-kugel"
+          ]
+        },
+        {
+          "frage": "Welche $\\delta$ setzt du ein, um daraus eine Folge zu gewinnen?",
+          "wahl": [
+            {
+              "md": "$\\delta = \\tfrac1n$ für jedes $n \\in \\N$, mit je einem Punkt $z_n$",
+              "richtig": true
+            },
+            {
+              "md": "Ein einziges kleines $\\delta$, etwa $\\delta = \\tfrac\\varepsilon2$",
+              "warum": "Ein $\\delta$ liefert einen Punkt $y$, keine Folge. Für einen Widerspruch zur Folgenstetigkeit brauchst du Punkte, die beliebig nahe an $a$ heranrücken."
+            },
+            {
+              "md": "$\\delta = n$ für jedes $n \\in \\N$, mit je einem Punkt $z_n$",
+              "warum": "Die Abstände $d_M(z_n, a) < n$ werden nicht klein; die Verneinung darf dir immer denselben fernen Punkt geben, und dann gilt $z_n \\not\\to a$."
+            }
+          ],
+          "zeile": "Für jedes $n \\in \\N$ wähle (mit $\\delta = \\tfrac1n$) ein $z_n \\in M$ mit $d_M(z_n, a) < \\tfrac1n$ und $d_W(f(z_n), f(a)) \\ge \\varepsilon$.",
+          "grund": "Die Verneinung gilt für jedes $\\delta > 0$, insbesondere für $\\delta = \\tfrac1n$; das $\\varepsilon$ bleibt für alle $n$ dasselbe.",
+          "stuetzt": [
+            "def-kugel"
+          ]
+        },
+        {
+          "frage": "Mit welcher Schwelle $N$ zeigst du $z_n \\to a$ zu einer Toleranz $\\eta > 0$?",
+          "wahl": [
+            {
+              "md": "Ein $N \\in \\N$ mit $N > \\tfrac1\\eta$",
+              "richtig": true
+            },
+            {
+              "md": "$N := \\tfrac1\\eta$ als Schwelle",
+              "warum": "$\\tfrac1\\eta$ ist im Allgemeinen keine natürliche Zahl, etwa $\\tfrac{1}{0{,}3} = \\tfrac{10}{3}$, und eine Schwelle muss ein Index sein. Dass es eine natürliche Zahl oberhalb von $\\tfrac1\\eta$ gibt, ist genau das archimedische Prinzip."
+            },
+            {
+              "md": "Ein $N$, das von $f$ abhängt",
+              "warum": "Die Stetigkeit sagt, was mit $f(z_n)$ geschieht, wenn $z_n \\to a$ schon feststeht. Dass $z_n \\to a$ gilt, folgt allein aus der Konstruktion $d_M(z_n, a) < \\tfrac1n$."
+            }
+          ],
+          "zeile": "Zu $\\eta > 0$ gibt es nach Archimedes $N \\in \\N$ mit $N > \\tfrac1\\eta$. Für $n \\ge N$ ist $d_M(z_n, a) < \\tfrac1n \\le \\tfrac1N < \\eta$. Also gilt $z_n \\to a$.",
+          "grund": "Archimedisches Prinzip, dann die Definition der Konvergenz in $(M, d_M)$.",
+          "stuetzt": [
+            "s-archimedes",
+            "def-konvergenz"
+          ]
+        },
+        {
+          "frage": "Was zeigt diese Folge über $f$?",
+          "wahl": [
+            {
+              "md": "Alle $f(z_n)$ haben Abstand $\\ge \\varepsilon$ von $f(a)$, also $f(z_n) \\not\\to f(a)$",
+              "richtig": true
+            },
+            {
+              "md": "Die Folge $(f(z_n))$ divergiert, also ist $f$ in $a$ unstetig",
+              "warum": "$(f(z_n))$ kann durchaus konvergieren, nur nicht gegen $f(a)$. Bei der Sprungfunktion ($0$ für $x \\le 0$, $1$ für $x > 0$) in $a = 0$ erfüllen etwa $z_n = \\tfrac{1}{2n}$ die Konstruktion, und $f(z_n) = 1$ ist konstant."
+            },
+            {
+              "md": "Schon $d_W(f(z_1), f(a)) \\ge \\varepsilon$ zeigt $f(z_n) \\not\\to f(a)$",
+              "warum": "Ein einzelnes Glied sagt nichts über Konvergenz; endlich viele Glieder darf eine konvergente Folge beliebig setzen. Entscheidend ist, dass alle Glieder den Abstand $\\ge \\varepsilon$ haben."
+            }
+          ],
+          "zeile": "Für alle $n$ ist $d_W(f(z_n), f(a)) \\ge \\varepsilon$. Kein Glied liegt in $B_\\varepsilon(f(a))$, also $f(z_n) \\not\\to f(a)$, obwohl $z_n \\to a$. Damit ist $f$ nicht stetig in $a$, und die Kontraposition ist bewiesen.",
+          "grund": "Konvergenz gegen $f(a)$ verlangte, dass die Glieder ab einem $N$ in $B_\\varepsilon(f(a))$ liegen.",
+          "stuetzt": [
+            "def-konvergenz",
+            "def-stetig"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Kontraposition ist angekündigt.",
+          "Die Verneinung von (∗) ist richtig: $\\exists \\varepsilon\\ \\forall \\delta\\ \\exists y$.",
+          "$z_n$ ist mit $\\delta = \\tfrac1n$ gewählt, mit beiden Eigenschaften $d_M(z_n, a) < \\tfrac1n$ und $d_W(f(z_n), f(a)) \\ge \\varepsilon$.",
+          "$z_n \\to a$ ist mit dem archimedischen Prinzip begründet.",
+          "$f(z_n) \\not\\to f(a)$ folgt aus dem Abstand $\\ge \\varepsilon$ für alle $n$."
+        ]
+      }
+    },
+    {
+      "id": "ana1-t-eps-delta",
+      "type": "gang",
+      "teil": "typen",
+      "label": "Stetigkeit mit ε und δ nachweisen",
+      "titel": "1/x ist stetig",
+      "md": "Zeige mit $\\varepsilon$ und $\\delta$: $f\\colon (0, \\infty) \\to \\R$, $f(x) = \\tfrac1x$, ist in jedem Punkt $a > 0$ stetig.",
+      "haben": [
+        "$f(x) = \\tfrac1x$ auf $(0, \\infty)$",
+        "$a > 0$ fest"
+      ],
+      "wollen": {
+        "md": "$f$ ist stetig in $a$",
+        "entpackt": "$\\forall \\varepsilon > 0\\ \\exists \\delta > 0\\ \\forall x > 0:\\ |x - a| < \\delta \\Rightarrow \\bigl|\\tfrac1x - \\tfrac1a\\bigr| < \\varepsilon$ (Satz 12.6)"
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "x": [
+            0,
+            2.6
+          ],
+          "y": [
+            0,
+            3.2
+          ],
+          "vars": [
+            {
+              "name": "eps",
+              "min": 0,
+              "max": 2,
+              "value": 0.5,
+              "hidden": true
+            },
+            {
+              "name": "d",
+              "min": 0,
+              "max": 1,
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "expr": "1/x",
+              "domain": [
+                0.3,
+                2.6
+              ],
+              "samples": 400,
+              "label": "f",
+              "labelAt": 2.2
+            }
+          ],
+          "hbands": [
+            {
+              "y": 1,
+              "eps": "eps",
+              "color": "accent"
+            }
+          ],
+          "vbands": [
+            {
+              "x": 1,
+              "d": "d",
+              "color": "orange"
+            }
+          ],
+          "points": [
+            {
+              "x": 1,
+              "y": 1,
+              "label": "(a, 1/a)"
+            }
+          ],
+          "readout": "$\\varepsilon = {eps|2}$, $\\delta = {d|2}$"
+        },
+        "caption": "$f(x) = \\tfrac1x$ bei $a = 1$ mit der Toleranz $\\varepsilon = 0{,}5$. Links von $a$ wird der Graph immer steiler."
+      },
+      "zuege": [
+        {
+          "frage": "Womit beginnt der Nachweis?",
+          "wahl": [
+            {
+              "md": "Ein beliebiges $\\varepsilon > 0$ festhalten",
+              "richtig": true
+            },
+            {
+              "md": "Ein $\\delta$ wählen, das von $x$ abhängt",
+              "warum": "$\\delta$ muss für alle $x$ mit $|x - a| < \\delta$ zugleich passen. Es darf von $\\varepsilon$ und $a$ abhängen, aber nicht von $x$: $x$ kommt in der Quantorenkette erst nach $\\delta$."
+            },
+            {
+              "md": "Ein festes $\\varepsilon$ wählen, etwa $\\varepsilon = 1$",
+              "warum": "Die Aussage beginnt mit »für alle $\\varepsilon > 0$«. Ein Nachweis für $\\varepsilon = 1$ lässt jede kleinere Toleranz offen."
+            }
+          ],
+          "zeile": "Sei $\\varepsilon > 0$.",
+          "grund": "Satz 12.6 verlangt ein $\\delta$ zu jedem $\\varepsilon$.",
+          "stuetzt": [
+            "s-eps-delta"
+          ]
+        },
+        {
+          "frage": "Wie schreibst du $|f(x) - f(a)|$ um, damit $|x - a|$ sichtbar wird?",
+          "wahl": [
+            {
+              "md": "$\\bigl|\\tfrac1x - \\tfrac1a\\bigr| = \\tfrac{|x - a|}{x\\,a}$",
+              "richtig": true
+            },
+            {
+              "md": "$\\bigl|\\tfrac1x - \\tfrac1a\\bigr| \\le \\tfrac{1}{|x - a|}$",
+              "warum": "Das ist falsch und zielt in die falsche Richtung: für $a = 1$, $x = 0{,}1$ ist die linke Seite $9$, die rechte $\\tfrac{1}{0{,}9}$. Und eine Schranke, die für $x \\to a$ wächst, hilft nie."
+            },
+            {
+              "md": "$\\bigl|\\tfrac1x - \\tfrac1a\\bigr| = \\tfrac{|x - a|}{a^2}$",
+              "warum": "Der Hauptnenner ist $x a$, nicht $a^2$. Für $a = 1$ und $x = \\tfrac12$ steht links $1$, rechts $\\tfrac12$."
+            }
+          ],
+          "zeile": "Für $x > 0$ gilt $\\bigl|\\tfrac1x - \\tfrac1a\\bigr| = \\tfrac{|a - x|}{x a} = \\tfrac{|x - a|}{x\\,a}$.",
+          "grund": "Hauptnenner $x a > 0$; der Betrag eines positiven Nenners ist er selbst.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Der Faktor $\\tfrac1x$ ist nahe $0$ unbeschränkt. Wie hältst du ihn in Schach?",
+          "wahl": [
+            {
+              "md": "Vorab $\\delta \\le \\tfrac a2$ verlangen: dann ist $x > \\tfrac a2$",
+              "richtig": true
+            },
+            {
+              "md": "$x \\ge a$ benutzen: dann ist $\\tfrac1x \\le \\tfrac1a$",
+              "warum": "Im Intervall $(a - \\delta, a + \\delta)$ liegen auch Stellen $x < a$, und für sie ist $\\tfrac1x > \\tfrac1a$. Die Abschätzung zeigt in die falsche Richtung."
+            },
+            {
+              "md": "Vorab $\\delta \\le a$ verlangen: dann ist $x > 0$",
+              "warum": "$x > 0$ wusstest du schon; das beschränkt $\\tfrac1x$ nicht. Im Intervall $(0, 2a)$ kommt $x$ beliebig nahe an $0$, und $\\tfrac1x$ wird beliebig groß."
+            }
+          ],
+          "zeile": "Wir verlangen vorab $\\delta \\le \\tfrac a2$. Für $|x - a| < \\delta$ ist dann $x > a - \\tfrac a2 = \\tfrac a2$, also $\\tfrac{1}{x a} < \\tfrac{2}{a^2}$ und $\\bigl|\\tfrac1x - \\tfrac1a\\bigr| \\le \\tfrac{2}{a^2}\\,|x - a|$ (Gleichheit nur bei $x = a$).",
+          "grund": "Ein Abstand zur Polstelle $0$ von mindestens $\\tfrac a2$ macht den störenden Faktor zu einer Konstanten, die nur von $a$ abhängt.",
+          "szene": {
+            "to": {
+              "d": 0.5
+            },
+            "dur": 900,
+            "caption": "Vorab $\\delta \\le \\tfrac a2$: Das Intervall hält Abstand zur Polstelle. Allein reicht das aber nicht, links ragt der Graph noch aus dem Streifen."
+          },
+          "stuetzt": []
+        },
+        {
+          "frage": "Welches $\\delta$ wählst du?",
+          "wahl": [
+            {
+              "md": "$\\delta := \\min\\bigl(\\tfrac a2, \\tfrac{\\varepsilon a^2}{2}\\bigr)$",
+              "richtig": true
+            },
+            {
+              "md": "$\\delta := \\min\\bigl(a, \\varepsilon a^2\\bigr)$",
+              "warum": "Die Vorab-Schranke $\\delta \\le a$ hält $x$ nicht von $0$ fern, und die Schranke $\\tfrac{2}{a^2}$ gilt nicht. Für $a = 1$, $\\varepsilon = \\tfrac12$ ist $\\delta = \\tfrac12$, und $x = 0{,}55$ liefert $\\bigl|\\tfrac{1}{0{,}55} - 1\\bigr| \\approx 0{,}82 > \\varepsilon$."
+            },
+            {
+              "md": "$\\delta := \\min\\bigl(\\tfrac a2, \\varepsilon\\bigr)$",
+              "warum": "Der zweite Eintrag muss die Steigung $\\tfrac{2}{a^2}$ ausgleichen. Für $a = \\varepsilon = 0{,}1$ ist $\\delta = 0{,}05$, und $x = 0{,}06$ liefert $\\bigl|\\tfrac{1}{0{,}06} - 10\\bigr| \\approx 6{,}7 > \\varepsilon$."
+            }
+          ],
+          "zeile": "Setze $\\delta := \\min\\bigl(\\tfrac a2, \\tfrac{\\varepsilon a^2}{2}\\bigr) > 0$.",
+          "grund": "Der erste Eintrag sichert die Schranke aus dem vorigen Zug, der zweite macht $\\tfrac{2}{a^2}\\,\\delta \\le \\varepsilon$.",
+          "szene": {
+            "to": {
+              "d": 0.25
+            },
+            "dur": 900,
+            "caption": "$\\delta = \\min(0{,}5;\\ 0{,}25) = 0{,}25$: Über dem orangen Intervall bleibt der Graph im weinroten Streifen."
+          },
+          "stuetzt": []
+        },
+        {
+          "frage": "Wie schließt du ab?",
+          "wahl": [
+            {
+              "md": "Für $|x - a| < \\delta$: $\\bigl|\\tfrac1x - \\tfrac1a\\bigr| < \\tfrac{2}{a^2}\\,\\delta \\le \\varepsilon$",
+              "richtig": true
+            },
+            {
+              "md": "Für $|x - a| < \\tfrac a2$: $\\bigl|\\tfrac1x - \\tfrac1a\\bigr| < \\varepsilon$",
+              "warum": "Das ist nur die erste Schranke. Für $x$ knapp über $\\tfrac a2$ ist $\\bigl|\\tfrac1x - \\tfrac1a\\bigr|$ fast $\\tfrac1a$, und das kann größer als $\\varepsilon$ sein."
+            },
+            {
+              "md": "Für $x$ nahe $a$ ist $\\tfrac1x \\approx \\tfrac1a$, also $\\bigl|\\tfrac1x - \\tfrac1a\\bigr| < \\varepsilon$",
+              "warum": "»Nahe« ohne ein angegebenes $\\delta$ ist kein Nachweis. Satz 12.6 verlangt ein konkretes $\\delta$, für das die Ungleichung für alle $x$ im Intervall gilt."
+            }
+          ],
+          "zeile": "Für alle $x > 0$ mit $|x - a| < \\delta$ gilt $x > \\tfrac a2$ und damit $\\bigl|\\tfrac1x - \\tfrac1a\\bigr| = \\tfrac{|x - a|}{x a} \\le \\tfrac{2}{a^2}\\,|x - a| < \\tfrac{2}{a^2}\\,\\delta \\le \\tfrac{2}{a^2} \\cdot \\tfrac{\\varepsilon a^2}{2} = \\varepsilon$. Nach Satz 12.6 ist $f$ stetig in $a$.",
+          "grund": "Die Abschätzung aus dem dritten Zug, dann $\\delta \\le \\tfrac{\\varepsilon a^2}{2}$.",
+          "stuetzt": [
+            "s-eps-delta"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "reihenfolge": [
+          1,
+          4,
+          2,
+          3,
+          5
+        ],
+        "hinweis": "Auf dem Papier steht $\\delta$ direkt nach $\\varepsilon$; die Umformung und die Vorab-Schranke folgen dann als Nachweis, dass dieses $\\delta$ passt.",
+        "kriterien": [
+          "$\\delta$ hängt nur von $\\varepsilon$ und $a$ ab, nicht von $x$.",
+          "Die Vorab-Schranke $\\delta \\le \\tfrac a2$ ist gesetzt und liefert $x > \\tfrac a2$.",
+          "Die entscheidende Abschätzung $\\bigl|\\tfrac1x - \\tfrac1a\\bigr| \\le \\tfrac{2}{a^2}\\,|x - a|$ steht da.",
+          "Die Kette endet strikt mit $< \\varepsilon$."
+        ]
+      }
+    },
+    {
+      "id": "ve1",
+      "type": "anim",
+      "md": "**Ein $\\varepsilon$-$\\delta$-Beweis:** $f(x) = x^2$ ist stetig in $x_0 = 2$.",
+      "widget": "derivation",
+      "params": {
+        "start": 0,
+        "lines": [
+          {
+            "tex": "|x^2 - 4| = |x - 2|\\, |x + 2|",
+            "why": "Der Abstand der Werte."
+          },
+          {
+            "tex": "|x - 2| < 1 \\Rightarrow |x + 2| < 5",
+            "why": "Erst $\\delta \\le 1$ verlangen: Dann ist $1 < x < 3$."
+          },
+          {
+            "tex": "|x^2 - 4| < 5\\, |x - 2|",
+            "why": "Nur noch ein Faktor hängt an $x$."
+          },
+          {
+            "tex": "\\delta = \\min\\left(1, \\tfrac\\varepsilon5\\right)",
+            "why": "Dann ist $|x^2 - 4| < 5\\delta \\le \\varepsilon$."
+          }
+        ]
+      },
+      "int": [
+        "k"
+      ],
+      "timeline": [
+        {
+          "caption": "Faktorisieren.",
+          "to": {
+            "k": 1
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Vorab.",
+          "to": {
+            "k": 2
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Abschätzen.",
+          "to": {
+            "k": 3
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Wahl.",
+          "to": {
+            "k": 4
+          },
+          "dur": 900
+        }
+      ],
+      "teil": "typen"
+    },
+    {
+      "id": "beweis",
+      "type": "choice",
+      "md": "Beweise mit $\\varepsilon$ und $\\delta$, dass $f(x) = x^2 + x$ in $x_0 = 1$ stetig ist. Welches $\\delta$ funktioniert?",
+      "options": [
+        {
+          "md": "$\\delta = \\min\\left(1, \\dfrac{\\varepsilon}{4}\\right)$",
+          "correct": true
+        },
+        {
+          "md": "$\\delta = \\min\\left(1, \\dfrac{\\varepsilon}{3}\\right)$",
+          "why": "Knapp daneben: Für $x = 1 + t$ ist $|f(x) - 2| = t(3 + t)$, und für $t$ nahe $\\tfrac\\varepsilon3$ ist das etwa $\\varepsilon + \\tfrac{\\varepsilon^2}{9} > \\varepsilon$."
+        },
+        {
+          "md": "$\\delta = \\dfrac{\\varepsilon}{4}$",
+          "why": "Ohne die Vorab-Schranke $\\delta \\le 1$ gilt $|x + 2| < 4$ nicht. Für $\\varepsilon = 40$ ist $\\delta = 10$, und $x = 10$ liefert $|110 - 2| = 108 > 40$."
+        },
+        {
+          "md": "$\\delta = \\varepsilon$",
+          "why": "Zu groß: Für $\\varepsilon = 1$ ist $x = 1{,}9$ erlaubt, und $|1{,}9^2 + 1{,}9 - 2| = 3{,}51 > 1$."
+        },
+        {
+          "md": "$\\delta = \\sqrt\\varepsilon$",
+          "why": "Für kleine $\\varepsilon$ ist $\\sqrt\\varepsilon$ viel größer als $\\varepsilon$: Bei $\\varepsilon = 0{,}01$ ist $x = 1{,}09$ erlaubt, und $|f(x) - 2| \\approx 0{,}28$."
+        }
+      ],
+      "explain": "Sei $\\varepsilon > 0$ und $\\delta = \\min\\left(1, \\dfrac{\\varepsilon}{4}\\right)$.\n\nZuerst faktorisieren: $|x^2 + x - 2| = |x - 1| \\cdot |x + 2|$. Wegen $|x - 1| < \\delta \\le 1$ liegt $x$ in $(0, 2)$, also $|x + 2| < 4$. Damit\n\n$$|f(x) - f(1)| = |x - 1| \\cdot |x + 2| < 4\\delta \\le \\varepsilon.$$\n\nDas $\\min(1, \\dots)$ ist der Standardtrick: Erst hält man $x$ in der Nähe von $x_0$, dann ist der störende Faktor durch eine Konstante beschränkt.",
+      "teil": "typen"
+    },
+    {
+      "id": "ana1-t-gauss",
+      "type": "gang",
+      "teil": "typen",
+      "label": "Unstetigkeit mit einer Folge zeigen",
+      "titel": "Wo die Gaußklammer springt",
+      "md": "Die Gaußklammer $g\\colon \\R \\to \\R$, $g(x) = \\lfloor x \\rfloor$ (die größte ganze Zahl $\\le x$), ist in jedem $k \\in \\Z$ unstetig und in jedem $a \\in \\R \\setminus \\Z$ stetig (Beispiel 12.2.4).",
+      "haben": [
+        "$g(x) = \\lfloor x \\rfloor$, also $g(x) = m$ für $m \\le x < m + 1$, $m \\in \\Z$",
+        "$k \\in \\Z$ und $a \\in \\R \\setminus \\Z$"
+      ],
+      "wollen": {
+        "md": "$g$ ist unstetig in $k$ und stetig in $a$"
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "x": [
+            0.4,
+            3.6
+          ],
+          "y": [
+            -0.4,
+            3.6
+          ],
+          "vars": [
+            {
+              "name": "n",
+              "min": 1,
+              "max": 40,
+              "value": 1,
+              "hidden": true
+            },
+            {
+              "name": "q",
+              "min": 0,
+              "max": 10,
+              "value": 10,
+              "hidden": true
+            },
+            {
+              "name": "va",
+              "min": -10,
+              "max": 4,
+              "value": -10,
+              "hidden": true
+            },
+            {
+              "name": "d",
+              "min": 0,
+              "max": 1,
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "expr": "0",
+              "domain": [
+                0.4,
+                0.999
+              ]
+            },
+            {
+              "expr": "1",
+              "domain": [
+                1,
+                1.999
+              ]
+            },
+            {
+              "expr": "2",
+              "domain": [
+                2,
+                2.999
+              ]
+            },
+            {
+              "expr": "3",
+              "domain": [
+                3,
+                3.6
+              ]
+            }
+          ],
+          "vbands": [
+            {
+              "x": "va",
+              "d": "d",
+              "color": "accent"
+            }
+          ],
+          "points": [
+            {
+              "x": 2,
+              "y": 2,
+              "label": "g(2) = 2"
+            },
+            {
+              "x": "2 - 1/n - q",
+              "y": "floor(2 - 1/n - q)",
+              "color": "orange"
+            },
+            {
+              "x": "va",
+              "y": "floor(va)",
+              "color": "accent"
+            }
+          ]
+        },
+        "caption": "Die Gaußklammer: auf jedem Stück $[m, m + 1)$ konstant $m$. Hier der Sprung bei $k = 2$."
+      },
+      "zuege": [
+        {
+          "frage": "Was genügt, um die Unstetigkeit in $k$ zu zeigen?",
+          "wahl": [
+            {
+              "md": "Eine einzige Folge $x_n \\to k$ mit $g(x_n) \\not\\to g(k)$",
+              "richtig": true
+            },
+            {
+              "md": "Für jede Folge $x_n \\to k$ zeigen, dass $g(x_n) \\not\\to g(k)$",
+              "warum": "Das ist zu viel verlangt und hier sogar falsch: $x_n = k + \\tfrac{1}{2n}$ liefert $g(x_n) = k = g(k)$. Stetigkeit verlangt »für jede Folge«, ihre Verneinung braucht nur eine."
+            },
+            {
+              "md": "Zeigen, dass der Graph von $g$ in $k$ einen Sprung hat",
+              "warum": "Ein Bild ist kein Beweis. Unstetigkeit heißt, dass Definition 12.1 verletzt ist; dafür braucht es eine konkrete Folge (oder ein $\\varepsilon$, zu dem kein $\\delta$ passt)."
+            }
+          ],
+          "zeile": "Für die Unstetigkeit in $k$ genügt eine Folge $(x_n)$ mit $x_n \\to k$ und $g(x_n) \\not\\to g(k)$.",
+          "grund": "Verneinung von Definition 12.1: aus »für jede Folge« wird »für eine Folge nicht«.",
+          "stuetzt": [
+            "def-stetig"
+          ]
+        },
+        {
+          "frage": "Welche Folge wählst du?",
+          "wahl": [
+            {
+              "md": "$x_n = k - \\tfrac1n$",
+              "richtig": true
+            },
+            {
+              "md": "$x_n = k + \\tfrac1n$",
+              "warum": "Für $n \\ge 2$ ist $k < x_n < k + 1$, also $g(x_n) = k = g(k)$. Von rechts sieht man den Sprung nicht."
+            },
+            {
+              "md": "$x_n = k - 1 + \\tfrac1n$",
+              "warum": "Diese Folge läuft gegen $k - 1$, nicht gegen $k$. Getestet werden muss mit einer Folge, die gegen die Stelle $k$ konvergiert."
+            }
+          ],
+          "zeile": "Sei $x_n := k - \\tfrac1n$. Wegen $\\tfrac1n \\to 0$ gilt $x_n \\to k$.",
+          "grund": "$\\tfrac1n \\to 0$ nach dem archimedischen Prinzip.",
+          "szene": {
+            "set": {
+              "q": 0
+            },
+            "to": {
+              "n": 30
+            },
+            "dur": 1600,
+            "caption": "Die Folge $2 - \\tfrac1n$ läuft von links auf $2$ zu."
+          },
+          "stuetzt": [
+            "s-archimedes"
+          ]
+        },
+        {
+          "frage": "Welchen Wert hat $g(x_n)$?",
+          "wahl": [
+            {
+              "md": "$g(x_n) = k - 1$ für alle $n \\in \\N$",
+              "richtig": true
+            },
+            {
+              "md": "$g(x_n) = k$ für fast alle $n$",
+              "warum": "Es ist $x_n < k$ für jedes $n$. Die größte ganze Zahl $\\le x_n$ ist also höchstens $k - 1$; $g(x_n) = k$ hieße $x_n \\ge k$."
+            },
+            {
+              "md": "$g(x_n) = k - 1$ nur für $n = 1$",
+              "warum": "Für jedes $n \\ge 1$ ist $\\tfrac1n \\in (0, 1]$, also $k - 1 \\le k - \\tfrac1n < k$. Der Wert ist für alle $n$ derselbe."
+            }
+          ],
+          "zeile": "Wegen $k - 1 \\le k - \\tfrac1n < k$ ist $g(x_n) = k - 1$ für alle $n \\in \\N$.",
+          "grund": "Definition der Gaußklammer mit $m = k - 1$.",
+          "szene": {
+            "caption": "Alle Werte $g(2 - \\tfrac1n)$ sind $1$; der Funktionswert in $2$ ist $2$."
+          },
+          "stuetzt": [
+            "def-gaussklammer"
+          ]
+        },
+        {
+          "frage": "Was folgt daraus?",
+          "wahl": [
+            {
+              "md": "$g(x_n) \\to k - 1 \\ne g(k)$: $g$ ist in $k$ unstetig",
+              "richtig": true
+            },
+            {
+              "md": "$g(x_n) \\to k - 1$: $g$ ist auch in jedem Punkt nahe $k$ unstetig",
+              "warum": "Unstetigkeit in $k$ sagt nichts über die Nachbarpunkte. Auf $(k - 1, k)$ und $(k, k + 1)$ ist $g$ konstant und dort stetig, wie der zweite Teil zeigt."
+            },
+            {
+              "md": "Es fehlt noch eine zweite Folge mit anderem Grenzwert",
+              "warum": "Zwei Folgen braucht man, um zu zeigen, dass ein Funktionsgrenzwert nicht existiert. Für Unstetigkeit genügt eine Folge, deren Bildfolge nicht gegen $g(k)$ geht."
+            }
+          ],
+          "zeile": "Also $g(x_n) \\to k - 1 \\ne k = g(k)$, obwohl $x_n \\to k$: $g$ ist in $k$ nicht stetig.",
+          "grund": "Die konstante Folge $k - 1$ konvergiert gegen $k - 1$, und Grenzwerte sind eindeutig.",
+          "stuetzt": [
+            "def-stetig",
+            "s-eindeutig"
+          ]
+        },
+        {
+          "frage": "Wie zeigst du die Stetigkeit in $a \\notin \\Z$?",
+          "wahl": [
+            {
+              "md": "Mit Satz 12.6: ein $\\delta$ finden, auf dessen Intervall $g$ konstant ist",
+              "richtig": true
+            },
+            {
+              "md": "Mit einer Folge $x_n \\to a$, für die $g(x_n) \\to g(a)$ gilt",
+              "warum": "Eine Folge beweist keine Stetigkeit; Definition 12.1 verlangt es für jede Folge. Bei $k$ hätte $x_n = k + \\tfrac{1}{2n}$ auch »funktioniert«."
+            },
+            {
+              "md": "Aus der Unstetigkeit in $k$: zwischen den Sprüngen muss $g$ stetig sein",
+              "warum": "Das ist die Behauptung selbst, nicht ihr Beweis. Unstetigkeit in einigen Punkten sagt nichts über die übrigen: Die Dirichlet-Funktion ist in jedem Punkt unstetig."
+            }
+          ],
+          "zeile": "Sei $a \\notin \\Z$ und $m := \\lfloor a \\rfloor$, also $m < a < m + 1$. Sei $\\varepsilon > 0$.",
+          "grund": "Satz 12.6; $m < a$ strikt, weil $a$ keine ganze Zahl ist.",
+          "szene": {
+            "set": {
+              "va": 2.7
+            },
+            "caption": "Eine Stelle $a = 2{,}7$ zwischen zwei ganzen Zahlen."
+          },
+          "stuetzt": [
+            "s-eps-delta",
+            "def-gaussklammer"
+          ]
+        },
+        {
+          "frage": "Welches $\\delta$ hält $(a - \\delta, a + \\delta)$ in $(m, m + 1)$?",
+          "wahl": [
+            {
+              "md": "$\\delta := \\min(a - m,\\ m + 1 - a)$",
+              "richtig": true
+            },
+            {
+              "md": "$\\delta := \\max(a - m,\\ m + 1 - a)$",
+              "warum": "Das Maximum ist der Abstand zur ferneren ganzen Zahl; über die nähere reicht das Intervall hinaus. Bei $a = 2{,}2$ ist $\\delta = 0{,}8$, und $x = 1{,}6$ hat $g(x) = 1 \\ne 2$."
+            },
+            {
+              "md": "$\\delta := a - m$",
+              "warum": "Für $a > m + \\tfrac12$ reicht das Intervall über $m + 1$ hinaus: Bei $a = 2{,}7$ ist $\\delta = 0{,}7$, und $x = 3{,}2$ hat $g(x) = 3 \\ne 2$."
+            }
+          ],
+          "zeile": "Setze $\\delta := \\min(a - m, m + 1 - a) > 0$. Dann ist $(a - \\delta, a + \\delta) \\subset (m, m + 1)$.",
+          "grund": "$a - \\delta \\ge m$ und $a + \\delta \\le m + 1$; positiv, weil $a$ echt zwischen $m$ und $m + 1$ liegt.",
+          "szene": {
+            "to": {
+              "d": 0.3
+            },
+            "dur": 900,
+            "caption": "$\\delta = \\min(0{,}7;\\ 0{,}3) = 0{,}3$: Das Intervall bleibt in $(2, 3)$."
+          },
+          "stuetzt": []
+        },
+        {
+          "frage": "Was gilt dann für $|x - a| < \\delta$?",
+          "wahl": [
+            {
+              "md": "$g(x) = m = g(a)$, also $|g(x) - g(a)| = 0 < \\varepsilon$",
+              "richtig": true
+            },
+            {
+              "md": "$|g(x) - g(a)| = |x - a| < \\delta \\le \\varepsilon$, also stetig",
+              "warum": "$g$ ist auf dem Intervall konstant, links steht also $0$ und nicht $|x - a|$. Außerdem gilt $\\delta \\le \\varepsilon$ nicht: dieses $\\delta$ hängt gar nicht von $\\varepsilon$ ab."
+            },
+            {
+              "md": "$|g(x) - g(a)| \\le 1$, also stetig",
+              "warum": "$\\le 1$ ist keine Abschätzung durch $\\varepsilon$. Genau diese Schranke gilt auch an der Sprungstelle $k$, wo $g$ unstetig ist."
+            }
+          ],
+          "zeile": "Für $|x - a| < \\delta$ liegt $x$ in $(m, m + 1)$, also $g(x) = m = g(a)$ und $|g(x) - g(a)| = 0 < \\varepsilon$. Nach Satz 12.6 ist $g$ stetig in $a$; dasselbe $\\delta$ passt sogar für jedes $\\varepsilon$.",
+          "grund": "Die Gaußklammer ist auf $(m, m + 1)$ konstant gleich $m$.",
+          "stuetzt": [
+            "s-eps-delta",
+            "def-gaussklammer"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Es ist gesagt, warum eine Folge für die Unstetigkeit genügt.",
+          "Die Folge $x_n = k - \\tfrac1n$ ist angegeben, mit $k - 1 \\le x_n < k$ und daher $g(x_n) = k - 1$.",
+          "$\\delta = \\min(a - m, m + 1 - a) > 0$ mit $(a - \\delta, a + \\delta) \\subset (m, m + 1)$.",
+          "Für $|x - a| < \\delta$ steht $|g(x) - g(a)| = 0 < \\varepsilon$."
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "md": "$f(x) = 0$ für $x \\le 0$ und $f(x) = 1$ für $x > 0$. Welche Folge zeigt, dass $f$ in $0$ unstetig ist?",
+      "options": [
+        {
+          "md": "$x_n = \\tfrac1n$",
+          "correct": true
+        },
+        {
+          "md": "$x_n = -\\tfrac1n$",
+          "why": "Hier ist $f(x_n) = 0 = f(0)$."
+        },
+        {
+          "md": "$x_n = n$",
+          "why": "Die Folge muss gegen $0$ gehen."
+        },
+        {
+          "md": "$x_n = 0$",
+          "why": "Die konstante Folge liefert $f(x_n) = f(0)$; an ihr kann man keine Unstetigkeit sehen."
+        }
+      ],
+      "explain": "$\\tfrac1n \\to 0$, aber $f(\\tfrac1n) = 1 \\not\\to 0 = f(0)$.",
+      "id": "vq1",
+      "teil": "typen"
     },
     {
       "id": "verkettung",
       "type": "truefalse",
       "md": "Sind $f$ und $g$ stetig, dann ist auch $g \\circ f$ stetig.",
       "answer": true,
-      "explain": "Mit Folgen ist es eine Zeile: Aus $x_n \\to x_0$ folgt $f(x_n) \\to f(x_0)$, und weil $g$ stetig ist, $g(f(x_n)) \\to g(f(x_0))$. Darum ist etwa $e^{\\sin(x^2)}$ stetig, ohne dass man ein $\\delta$ suchen muss."
+      "explain": "Satz 12.3.3, mit Folgen eine Zeile: Aus $x_n \\to x_0$ folgt $f(x_n) \\to f(x_0)$, und weil $g$ in $f(x_0)$ stetig ist, $g(f(x_n)) \\to g(f(x_0))$. Darum ist etwa $x \\mapsto \\bigl|x^3 - 2x\\bigr|$ stetig, ohne dass man ein $\\delta$ suchen muss.",
+      "teil": "typen",
+      "label": "Aussagen über stetige Abbildungen prüfen"
     },
     {
       "type": "truefalse",
       "md": "Ist $|f|$ stetig, so ist $f$ stetig.",
       "answer": false,
-      "explain": "$f = 1$ auf $\\mathbb{Q}$, $-1$ sonst.",
-      "label": "Verständnis",
-      "id": "v1"
+      "explain": "Gegenbeispiel: $f = 1$ auf $\\Q$ und $f = -1$ sonst. Dann ist $|f| = 1$ konstant und stetig, aber $f$ ist in keinem Punkt stetig (rationale und irrationale Folgen gegen denselben Punkt liefern $1$ und $-1$). Korollar 12.5 geht nur in eine Richtung: von $f$ nach $|f|$.",
+      "id": "v1",
+      "teil": "typen"
     },
     {
-      "type": "numeric",
-      "label": "Klausur",
-      "md": "Für welches $c$ ist $f(x) = x^2 + c$ ($x < 1$), $f(x) = 3x - 1$ ($x \\ge 1$) stetig?",
-      "answer": 1,
-      "tolerance": 0,
-      "placeholder": "c",
-      "explain": "Links bei $1$: $1 + c$, rechts: $2$. Also $c = 1$.",
-      "id": "v2"
+      "type": "truefalse",
+      "md": "Das stetige Bild einer abgeschlossenen Menge ist abgeschlossen.",
+      "answer": false,
+      "explain": "Falsch (Bemerkung 12.8): $f\\colon [1, \\infty) \\to \\R$, $f(x) = \\tfrac1x$, ist stetig, und $[1, \\infty)$ ist abgeschlossen. Das Bild $(0, 1]$ ist aber nicht abgeschlossen: $\\tfrac1n \\to 0$, und $0$ gehört nicht dazu. Satz 12.7 spricht über Urbilder, nicht über Bilder.",
+      "id": "tf1",
+      "teil": "typen"
+    },
+    {
+      "id": "urbild",
+      "type": "choice",
+      "teil": "typen",
+      "md": "Warum ist $U = \\set{x \\in \\R : x^3 - 2x > 1}$ offen?",
+      "options": [
+        {
+          "md": "Weil $U$ das Urbild der offenen Menge $(1, \\infty)$ unter dem stetigen $x \\mapsto x^3 - 2x$ ist.",
+          "correct": true
+        },
+        {
+          "md": "Weil in der Bedingung eine strikte Ungleichung steht.",
+          "why": "Strikt allein reicht nicht: Für die Gaußklammer ist $\\set{x : \\lfloor x \\rfloor > 0} = [1, \\infty)$, und das ist nicht offen. Es braucht die Stetigkeit."
+        },
+        {
+          "md": "Weil stetige Funktionen offene Mengen auf offene Mengen abbilden.",
+          "why": "Das ist falsch: $x \\mapsto x^2$ bildet $(-1, 1)$ auf $[0, 1)$ ab. Satz 12.7 spricht über Urbilder."
+        },
+        {
+          "md": "Weil $U$ ein offenes Intervall der Form $(c, \\infty)$ mit $c^3 - 2c = 1$ ist.",
+          "why": "$U$ ist gar kein Intervall: $x^3 - 2x - 1 = (x + 1)(x^2 - x - 1)$, also $U = \\bigl(-1, \\tfrac{1 - \\sqrt5}{2}\\bigr) \\cup \\bigl(\\tfrac{1 + \\sqrt5}{2}, \\infty\\bigr)$. Offen ist es trotzdem, aber das sieht man ohne Rechnung am Urbild."
+        }
+      ],
+      "explain": "Satz 12.7: Eine Abbildung ist genau dann stetig, wenn Urbilder offener Mengen offen sind. Polynome sind stetig (Beispiel 12.4), $(1, \\infty)$ ist offen, also ist $U = f^{-1}((1, \\infty))$ offen. Mengen, die durch eine strikte Ungleichung mit einer stetigen Funktion beschrieben sind, sind so immer offen."
     },
     {
       "type": "truefalse",
       "md": "Die Thomae-Funktion ($\\tfrac1q$ bei $\\tfrac pq$, $0$ sonst) ist genau in den irrationalen Zahlen stetig.",
       "answer": true,
       "explain": "Bei rationalem $x$ springt sie, bei irrationalem haben nahe Brüche große Nenner, also kleine Werte.",
-      "label": "Extrem",
-      "id": "v3"
+      "label": "Über das Skript hinaus",
+      "id": "v3",
+      "teil": "typen"
     },
     {
       "type": "truefalse",
       "md": "Es gibt eine Funktion, die genau in den rationalen Zahlen stetig ist.",
       "answer": false,
-      "explain": "Stetigkeitsmengen sind $G_\\delta$-Mengen, $\\mathbb{Q}$ ist nach Baire keine.",
-      "label": "Extrem",
-      "id": "v4"
-    },
-    {
-      "id": "neu1",
-      "type": "gen",
-      "gen": "ana-stetig",
-      "level": 1,
-      "label": "Stetig ergänzen"
-    },
-    {
-      "id": "neu2",
-      "type": "gen",
-      "gen": "ana-stetig",
-      "level": 2,
-      "label": "Lücke schließen"
+      "explain": "Die Menge der Stetigkeitsstellen einer Funktion $\\R \\to \\R$ ist immer ein abzählbarer Schnitt offener Mengen (eine $G_\\delta$-Menge), und nach dem Satz von Baire ist $\\Q$ keine solche Menge. $G_\\delta$-Mengen und der Satz von Baire stehen nicht im Skript; die Frage zeigt nur, wie weit das Thema reicht.",
+      "id": "v4",
+      "teil": "typen"
     },
     {
       "id": "neu3",
       "type": "gen",
       "gen": "ana-stetig",
       "level": 3,
-      "label": "δ finden"
+      "label": "δ finden",
+      "teil": "typen"
     },
     {
       "id": "neu4",
       "type": "gen",
       "gen": "ana-stetig",
-      "level": 4
+      "level": 4,
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-stetig",
       "level": 4,
-      "id": "x41"
+      "id": "x41",
+      "teil": "typen"
     },
     {
       "id": "summary",
       "type": "summary",
       "md": "Das Wichtigste:",
       "points": [
-        "Stetig in $x_0$: Aus $x_n \\to x_0$ folgt $f(x_n) \\to f(x_0)$.",
-        "Gleichwertig: Zu jedem $\\varepsilon > 0$ gibt es ein $\\delta > 0$ mit $|x - x_0| < \\delta \\Rightarrow |f(x) - f(x_0)| < \\varepsilon$.",
-        "Unstetigkeit zeigt man mit einer einzigen passenden Folge.",
-        "Summen, Produkte, Quotienten und Verkettungen stetiger Funktionen sind stetig.",
-        "Folgenkriterium: eine schlechte Folge widerlegt Stetigkeit.",
-        "Stückweise definiert: linker und rechter Grenzwert müssen übereinstimmen.",
-        "$\\varepsilon$-$\\delta$: $|f(x) - f(x_0)|$ durch $C\\,|x - x_0|$ abschätzen und $\\delta$ passend wählen."
-      ]
+        "In $(M, d)$ heißt $f$ stetig in $a$, wenn aus $z_n \\to a$ stets $f(z_n) \\to f(a)$ folgt.",
+        "Satz 12.6: Gleichwertig gibt es zu jedem $\\varepsilon > 0$ ein $\\delta > 0$ mit $f(B_\\delta(a)) \\subset B_\\varepsilon(f(a))$.",
+        "Für Unstetigkeit genügt eine einzige Folge $z_n \\to a$ mit $f(z_n) \\not\\to f(a)$; für Stetigkeit braucht es alle.",
+        "Summen, Vielfache, Produkte, Quotienten mit Nenner ungleich null und Verkettungen stetiger Abbildungen sind stetig.",
+        "$\\varepsilon$-$\\delta$-Nachweis: $|f(x) - f(a)|$ durch $C\\,|x - a|$ abschätzen, $C$ mit einer Vorab-Schranke an $\\delta$ sichern.",
+        "Urbilder offener Mengen unter stetigen Abbildungen sind offen; für Bilder gilt das nicht."
+      ],
+      "teil": "typen"
     }
-  ]
+  ],
+  "moved": {
+    "v2": "ana1-funktionsgrenzwerte",
+    "neu1": "ana1-funktionsgrenzwerte",
+    "neu2": "ana1-funktionsgrenzwerte"
+  }
 }

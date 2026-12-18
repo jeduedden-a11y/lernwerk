@@ -2,18 +2,25 @@
   "id": "ana1-metrik",
   "title": "Metrik, offene und abgeschlossene Mengen",
   "subtitle": "Abstände allgemein denken",
-  "source": "Skript Jarohs, Kapitel 8",
+  "source": "Skript Jarohs, Kapitel 8 (Definition 8.1 bis Beispiel 8.15 ohne 8.12 und 8.13; dazu Definition 6.11)",
   "vault": [
     {
       "path": "02 Wiki/Mathematik/11 Analysis I/Metrische Räume.md",
       "title": "Metrische Räume"
     }
   ],
+  "teile": {
+    "film": "Platz um jeden Punkt",
+    "begriff": "Metrik, Kugel, offen, abgeschlossen",
+    "satz": "Kugeln, Vereinigungen, Durchschnitte",
+    "beweis": "Den richtigen Radius wählen",
+    "typen": "Offenheit zeigen, Metrik nachweisen, Mengen einordnen"
+  },
   "steps": [
     {
       "id": "film",
       "type": "anim",
-      "md": "Blau ist die Menge $U = (0, 1)$ auf der Zahlengeraden, ohne ihre Randpunkte. Um den Punkt $x$ zeichnen wir einen grünen Streifen. Frage: Passt um **jeden** Punkt von $U$ ein Streifen ganz in $U$?",
+      "md": "Die Menge $U = (0, 1)$ ist als dicker Strich auf der Zahlengeraden markiert, ohne ihre Randpunkte. Um den Punkt $x$ zeichnen wir einen Streifen. Frage: Passt um **jeden** Punkt von $U$ ein Streifen ganz in $U$?",
       "widget": "plot",
       "params": {
         "x": [
@@ -102,19 +109,28 @@
           },
           "dur": 1600
         }
-      ]
+      ],
+      "teil": "film"
     },
     {
       "id": "intuition",
       "type": "text",
       "md": "Konvergenz, Stetigkeit und offene Mengen hängen nur davon ab, wie man **Abstände** misst. Eine **Metrik** ist $0$ nur für gleiche Punkte, symmetrisch und erfüllt die Dreiecksungleichung. Ein Satz für metrische Räume gilt dann für Zahlen, Vektoren und Funktionen zugleich.",
-      "more": "Konvergenz, Stetigkeit, offene Mengen: Alles in der Analysis hängt nur davon ab, wie man **Abstände** misst. Eine **Metrik** ist genau das: eine Abstandsfunktion $d(x, y)$ mit drei vernünftigen Eigenschaften. Abstand $0$ nur für denselben Punkt, Symmetrie, und die Dreiecksungleichung.\n\nDer Gewinn: Man beweist einen Satz einmal für metrische Räume und hat ihn dann für Zahlen, Vektoren, Funktionen und vieles mehr.\n\nBeispiele:\n\n- $d(x, y) = |x - y|$ auf $\\R$, oder $\\|x - y\\|$ für jede Norm.\n- Die **diskrete Metrik**: $d(x, y) = 1$ für $x \\ne y$. Jeder Punkt ist von allen anderen gleich weit weg. Seltsam, aber erlaubt.\n\nDie Grundidee der Animation überträgt sich wörtlich: Eine Menge heißt **offen**, wenn um jeden ihrer Punkte eine kleine Kugel ganz in ihr liegt. Offene Mengen sind Mengen »ohne Rand«."
+      "more": "Beispiele:\n\n- $d(z, w) = |z - w|$ auf $\\C$ und ebenso auf $\\R$, oder $\\|v - w\\|$ für jede Norm.\n- Die **diskrete Metrik**: $d(x, y) = 1$ für $x \\ne y$. Jeder Punkt ist von allen anderen gleich weit weg. Seltsam, aber erlaubt.\n\nDie Grundidee der Animation überträgt sich wörtlich: Eine Menge heißt **offen**, wenn um jeden ihrer Punkte eine kleine Kugel ganz in ihr liegt. Offene Mengen sind Mengen »ohne Rand«.",
+      "teil": "begriff"
+    },
+    {
+      "id": "metrik",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Metrik und metrischer Raum (Definition 8.1)\n> Eine Metrik auf einer Menge $X$ ist eine Abbildung $d\\colon X \\times X \\to [0, \\infty)$, so dass für alle $x, y, z \\in X$ gilt:\n> - $d(x, y) = 0$ genau dann, wenn $x = y$ (definit),\n> - $d(x, y) = d(y, x)$ (symmetrisch),\n> - $d(x, y) \\le d(x, z) + d(z, y)$ (Dreiecksungleichung).\n>\n> $(X, d)$ heißt dann metrischer Raum.\n\n> [!beispiel] Beispiele\n> $d(z, w) = |z - w|$ auf $\\C$ und auf $\\R$; $d(v, w) = \\|v - w\\|$ auf jedem normierten Raum; die diskrete Metrik mit $d(x, y) = 1$ für $x \\ne y$.\n\n> [!beispiel] Nichtbeispiel\n> $d(x, y) = |x| + |y|$ auf $\\R$ ist symmetrisch und erfüllt die Dreiecksungleichung, aber $d(1, 1) = 2 \\ne 0$: nicht definit.\n\nJede Teilmenge $U \\subset X$ ist mit derselben Metrik wieder ein metrischer Raum (Bemerkung 8.3), etwa $[0, 1]$ mit $|x - y|$."
     },
     {
       "id": "definition",
       "type": "text",
-      "md": "**Metrik:** $d(x, y) = 0 \\iff x = y$, Symmetrie, $d(x, z) \\le d(x, y) + d(y, z)$. $U$ ist **offen**, wenn um jeden Punkt eine Kugel $B_r(x)$ in $U$ liegt. $A$ ist **abgeschlossen**, wenn $X \\setminus A$ offen ist, gleichwertig: Grenzwerte von Folgen in $A$ liegen in $A$.",
-      "more": "> [!definition] Metrik\n> $d: X \\times X \\to [0, \\infty)$ heißt **Metrik**, wenn für alle $x, y, z$ gilt: $d(x, y) = 0 \\iff x = y$, $d(x, y) = d(y, x)$ und $d(x, z) \\le d(x, y) + d(y, z)$.\n\n> [!definition] Kugeln, offen, abgeschlossen\n> $B_r(x) = \\set{y : d(x, y) < r}$ ist die **offene Kugel** um $x$ mit Radius $r$.\n> $U \\subset X$ heißt **offen**, wenn es zu jedem $x \\in U$ ein $r > 0$ mit $B_r(x) \\subset U$ gibt.\n> $A \\subset X$ heißt **abgeschlossen**, wenn $X \\setminus A$ offen ist.\n\n> [!satz] Folgenkriterium\n> $A$ ist genau dann abgeschlossen, wenn jeder Grenzwert einer konvergenten Folge aus $A$ wieder in $A$ liegt.\n\nAchtung: »Abgeschlossen« ist nicht das Gegenteil von »offen«. $[0, 1)$ ist weder offen noch abgeschlossen, $\\R$ und $\\emptyset$ sind beides."
+      "md": "> [!definition] Kugel (Definition 8.4)\n> $B_r(x) = \\set{y \\in X : d(x, y) < r}$ für $x \\in X$ und $r > 0$. In $\\C$ ist das die Kreisscheibe aus Definition 6.11, in $\\R$ das Intervall $(x - r, x + r)$.\n\n> [!definition] Beschränkt (Definition 8.6)\n> $M \\subset X$ ist beschränkt, wenn $\\operatorname{diam} M = \\sup_{x, y \\in M} d(x, y) < \\infty$. Gleichwertig: $M$ liegt in einer Kugel $B_r(x)$ (Bemerkung 8.7).\n\n> [!definition] Offen und abgeschlossen (Definition 8.8 und 8.14)\n> $U \\subset X$ ist offen, wenn es zu jedem $x \\in U$ ein $\\varepsilon > 0$ mit $B_\\varepsilon(x) \\subset U$ gibt. $A \\subset X$ ist abgeschlossen, wenn $X \\setminus A$ offen ist.\n\n> [!beispiel] Beispiel (Beispiel 8.15)\n> In $\\R$ sind $\\set{x}$ und $[a, b]$ abgeschlossen, $(a, b]$ ist weder offen noch abgeschlossen. In jedem Raum $X$ sind $\\emptyset$ und $X$ beides.\n\n> [!beispiel] Nichtbeispiel\n> $[0, 1)$ ist nicht offen: Jede Kugel $(-\\varepsilon, \\varepsilon)$ um $0$ enthält negative Zahlen, die nicht in $[0, 1)$ liegen.",
+      "more": "> [!satz] Folgenkriterium (Vorgriff auf Satz 9.14)\n> $A$ ist genau dann abgeschlossen, wenn jeder Grenzwert einer konvergenten Folge aus $A$ wieder in $A$ liegt. Folgen in metrischen Räumen kommen erst in Kapitel 9.\n\nAchtung: »Abgeschlossen« ist nicht das Gegenteil von »offen«. $[0, 1)$ ist keines von beiden, $\\R$ und $\\emptyset$ sind beides.",
+      "teil": "begriff"
     },
     {
       "id": "kugeln",
@@ -147,67 +163,50 @@
           ]
         }
       },
-      "explain": "In den Ecken des Quadrats ist der euklidische Abstand bis zu $\\sqrt2 \\approx 1{,}41$. Trotzdem beschreiben alle drei Metriken dieselben offenen Mengen, denn jede Kugel der einen enthält eine kleinere Kugel der anderen."
+      "explain": "In den Ecken des Quadrats ist der euklidische Abstand bis zu $\\sqrt2 \\approx 1{,}41$. Trotzdem beschreiben alle drei Metriken dieselben offenen Mengen, denn jede Kugel der einen enthält eine kleinere Kugel der anderen.",
+      "teil": "begriff"
     },
     {
-      "id": "ve1",
-      "type": "anim",
-      "md": "**Offene Kugeln sind offen:** Um jeden Punkt passt eine kleinere Kugel.",
-      "widget": "derivation",
-      "params": {
-        "start": 0,
-        "lines": [
-          {
-            "tex": "y \\in B_r(x)",
-            "why": "Ein beliebiger Punkt der Kugel."
-          },
-          {
-            "tex": "\\rho = r - d(x, y) > 0",
-            "why": "So weit ist $y$ vom Rand entfernt."
-          },
-          {
-            "tex": "d(x, z) \\le d(x, y) + d(y, z)",
-            "why": "Für jedes $z \\in B_\\rho(y)$: Dreiecksungleichung."
-          },
-          {
-            "tex": "< d(x, y) + \\rho = r",
-            "why": "Also liegt $B_\\rho(y)$ in $B_r(x)$."
-          }
-        ]
-      },
-      "int": [
-        "k"
-      ],
-      "timeline": [
+      "id": "diskret",
+      "type": "truefalse",
+      "md": "In der diskreten Metrik ist jede Menge offen.",
+      "answer": true,
+      "explain": "Die Kugel mit Radius $\\tfrac12$ um $x$ enthält nur $x$ selbst. Also liegt um jeden Punkt einer Menge eine Kugel in der Menge. Da jedes Komplement auch offen ist, ist dort auch jede Menge abgeschlossen.",
+      "teil": "begriff"
+    },
+    {
+      "type": "choice",
+      "md": "Welche Menge ist in $\\R$ mit $d(x, y) = |x - y|$ offen?",
+      "options": [
         {
-          "caption": "Punkt.",
-          "to": {
-            "k": 1
-          },
-          "dur": 900
+          "md": "$(0, 1)$",
+          "correct": true
         },
         {
-          "caption": "Abstand.",
-          "to": {
-            "k": 2
-          },
-          "dur": 900
+          "md": "$[0, 1]$",
+          "why": "Um $0$ passt keine Kugel hinein."
         },
         {
-          "caption": "Dreieck.",
-          "to": {
-            "k": 3
-          },
-          "dur": 900
+          "md": "$[0, 1)$",
+          "why": "Um $0$ passt keine Kugel: $(-\\varepsilon, \\varepsilon)$ enthält negative Zahlen."
         },
         {
-          "caption": "Schluss.",
-          "to": {
-            "k": 4
-          },
-          "dur": 900
+          "md": "$\\set{0}$",
+          "why": "Jede Kugel $(-\\varepsilon, \\varepsilon)$ um $0$ enthält weitere Punkte, etwa $\\tfrac{\\varepsilon}{2}$."
         }
-      ]
+      ],
+      "explain": "Um jedes $x \\in (0, 1)$ passt die Kugel mit Radius $\\min\\set{x, 1 - x}$, dem Abstand zum näheren Randpunkt (Beispiel 8.9).",
+      "label": "Offen",
+      "id": "vq1",
+      "teil": "begriff"
+    },
+    {
+      "type": "truefalse",
+      "md": "$d(x, y) = |x^2 - y^2|$ ist eine Metrik auf $\\R$.",
+      "answer": false,
+      "explain": "Symmetrisch ist $d$, und die Dreiecksungleichung gilt, denn $|x^2 - z^2| \\le |x^2 - y^2| + |y^2 - z^2|$ ist die Dreiecksungleichung des Betrags. Aber $d$ ist nicht definit: $d(1, -1) = |1 - 1| = 0$, obwohl $1 \\ne -1$.",
+      "id": "v1",
+      "teil": "begriff"
     },
     {
       "id": "notiz",
@@ -270,35 +269,466 @@
           }
         ],
         "explain": "Die Dreiecksungleichung scheitert: $d(0, 2) = 4 > d(0, 1) + d(1, 2) = 2$. $|x^3 - y^3|$ ist eine Metrik, weil $x \\mapsto x^3$ injektiv ist."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Offene Kugeln sind offen (Beispiel 8.9)\n> In jedem metrischen Raum ist $B_r(x)$ offen. Um $y \\in B_r(x)$ passt die Kugel vom Radius $r - d(x, y)$.\n\n> [!satz] Satz 8.10\n> In einem metrischen Raum $(X, d)$ gilt:\n> - $\\emptyset$ und $X$ sind offen.\n> - Jede Vereinigung offener Mengen ist offen, auch von unendlich vielen.\n> - Der Durchschnitt **endlich** vieler offener Mengen ist offen.\n>\n> Ohne »endlich« falsch (Bemerkung 8.11): $\\bigcap_{n \\in \\N} (-\\tfrac1n, \\tfrac1n) = \\set{0}$, und $\\set{0}$ ist in $\\R$ nicht offen."
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-kugel-offen",
+      "teil": "beweis",
+      "knoten": "s-kugel-offen",
+      "titel": "Offene Kugeln sind offen",
+      "md": "Sei $(X, d)$ ein metrischer Raum, $x \\in X$ und $r > 0$. Zeige, dass die Kugel $B_r(x)$ eine offene Menge ist.",
+      "haben": [
+        "$(X, d)$ metrischer Raum, $x \\in X$, $r > 0$",
+        "$B_r(x) = \\set{y \\in X : d(x, y) < r}$"
+      ],
+      "wollen": {
+        "md": "$B_r(x)$ ist offen",
+        "entpackt": "$\\forall y \\in B_r(x)\\ \\exists s > 0:\\ B_s(y) \\subset B_r(x)$"
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "x": [
+            -1.4,
+            1.6
+          ],
+          "y": [
+            -0.5,
+            0.5
+          ],
+          "grid": false,
+          "height": 170,
+          "vars": [
+            {
+              "name": "y0",
+              "min": -1,
+              "max": 1,
+              "value": 0.6,
+              "hidden": true
+            },
+            {
+              "name": "s",
+              "min": 0,
+              "max": 1,
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "vbands": [
+            {
+              "x": 0,
+              "d": 1,
+              "color": "accent"
+            },
+            {
+              "x": "y0",
+              "d": "s",
+              "color": "green"
+            }
+          ],
+          "points": [
+            {
+              "x": 0,
+              "y": 0,
+              "label": "x"
+            },
+            {
+              "x": "y0",
+              "y": 0,
+              "color": "green",
+              "label": "y"
+            }
+          ]
+        },
+        "caption": "In $\\R$ ist $B_1(0) = (-1, 1)$, der breite Streifen. Um den Punkt $y = 0{,}6$ soll eine kleinere Kugel ganz in $B_1(0)$ passen."
+      },
+      "zuege": [
+        {
+          "frage": "Womit beginnt der Nachweis der Offenheit?",
+          "wahl": [
+            {
+              "md": "Einen beliebigen Punkt $y \\in B_r(x)$ festhalten",
+              "richtig": true
+            },
+            {
+              "md": "Einen Radius $s > 0$ für die ganze Kugel wählen",
+              "warum": "Der Radius hängt vom Punkt ab: Je näher $y$ am Rand liegt, desto kleiner muss er sein. Erst steht $y$ fest, dann wird $s$ gewählt."
+            },
+            {
+              "md": "Den Mittelpunkt $x$ betrachten, um ihn passt $B_r(x)$",
+              "warum": "Offen verlangt eine Kugel um jeden Punkt der Menge, nicht nur um den Mittelpunkt."
+            }
+          ],
+          "zeile": "Sei $y \\in B_r(x)$, also $d(x, y) < r$.",
+          "grund": "Das Ziel beginnt mit »für alle $y \\in B_r(x)$«.",
+          "stuetzt": [
+            "def-offen",
+            "def-kugel"
+          ]
+        },
+        {
+          "frage": "Welchen Radius wählst du um $y$?",
+          "wahl": [
+            {
+              "md": "$s = r - d(x, y)$",
+              "richtig": true
+            },
+            {
+              "md": "$s = \\tfrac{r}{2}$",
+              "warum": "Für $x = 0$, $r = 1$, $y = 0{,}9$ in $\\R$ ist $B_{1/2}(0{,}9) = (0{,}4;\\ 1{,}4)$, und das ragt über $1$ hinaus."
+            },
+            {
+              "md": "$s = d(x, y)$",
+              "warum": "Für $y = 0{,}9$ wie eben ist $B_{0,9}(0{,}9) = (0;\\ 1{,}8)$, viel zu groß; und für $y = x$ wäre $s = 0$, kein Radius."
+            }
+          ],
+          "zeile": "Setze $s = r - d(x, y)$. Wegen $d(x, y) < r$ ist $s > 0$.",
+          "grund": "$s$ ist der Restabstand von $y$ zum Rand der Kugel.",
+          "szene": {
+            "to": {
+              "s": 0.4
+            },
+            "dur": 900,
+            "caption": "Der Radius $s = 1 - 0{,}6 = 0{,}4$ reicht genau bis an den Rand."
+          },
+          "stuetzt": [
+            "def-kugel"
+          ]
+        },
+        {
+          "frage": "Wie schätzt du $d(x, z)$ für $z \\in B_s(y)$ ab?",
+          "wahl": [
+            {
+              "md": "$d(x, z) \\le d(x, y) + d(y, z)$",
+              "richtig": true
+            },
+            {
+              "md": "$d(y, z) \\le d(y, x) + d(x, z)$",
+              "warum": "Das ist die Dreiecksungleichung über den Zwischenpunkt $x$. Sie schätzt $d(y, z)$ ab, gebraucht wird aber eine obere Schranke für $d(x, z)$."
+            },
+            {
+              "md": "$d(x, z) \\ge d(x, y) - d(y, z)$",
+              "warum": "Eine untere Schranke sagt nichts darüber, ob $d(x, z) < r$ ist."
+            }
+          ],
+          "zeile": "Für $z \\in B_s(y)$ gilt $d(x, z) \\le d(x, y) + d(y, z) < d(x, y) + s = r$.",
+          "grund": "Dreiecksungleichung mit Zwischenpunkt $y$, dann $d(y, z) < s$.",
+          "stuetzt": [
+            "def-metrik"
+          ]
+        },
+        {
+          "frage": "Was folgt aus der Abschätzung?",
+          "wahl": [
+            {
+              "md": "$B_s(y) \\subset B_r(x)$, und da $y$ beliebig war, ist $B_r(x)$ offen",
+              "richtig": true
+            },
+            {
+              "md": "$B_s(y) = B_r(x)$, also ist $B_r(x)$ offen",
+              "warum": "Gezeigt ist nur die Inklusion, und mehr braucht man nicht. Gleichheit ist falsch: $B_{0,4}(0{,}6) = (0{,}2;\\ 1) \\ne (-1, 1)$."
+            },
+            {
+              "md": "Offen ist erst gezeigt, wenn $s$ für alle $y$ gleich ist",
+              "warum": "Die Definition erlaubt einen Radius je Punkt. Einen gemeinsamen gibt es nicht einmal für $(0, 1)$: Bei $y = \\tfrac1n$ muss $s \\le \\tfrac1n$ sein."
+            }
+          ],
+          "zeile": "Also ist $B_s(y) \\subset B_r(x)$. Da $y \\in B_r(x)$ beliebig war, ist $B_r(x)$ offen.",
+          "grund": "Jeder Punkt von $B_s(y)$ hat Abstand kleiner $r$ von $x$; das ist die Definition der Offenheit.",
+          "stuetzt": [
+            "def-offen"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Der Punkt $y \\in B_r(x)$ ist beliebig gewählt, bevor ein Radius kommt.",
+          "$s = r - d(x, y)$ ist gesetzt und $s > 0$ begründet.",
+          "Die Kette $d(x, z) \\le d(x, y) + d(y, z) < d(x, y) + s = r$ steht für jedes $z \\in B_s(y)$ da.",
+          "Der Schluss $B_s(y) \\subset B_r(x)$ für jedes $y$ ist ausgesprochen."
+        ]
       }
     },
     {
-      "type": "choice",
-      "md": "Welche Menge ist in $\\R$ mit $d(x, y) = |x - y|$ offen?",
-      "options": [
+      "type": "gang",
+      "id": "ana1-s-schnitt-offen",
+      "teil": "beweis",
+      "knoten": "s-offen-stabil",
+      "titel": "Endliche Schnitte bleiben offen",
+      "md": "Seien $U_1, \\dots, U_n$ offene Mengen in einem metrischen Raum $(X, d)$. Zeige, dass $U_1 \\cap \\dots \\cap U_n$ offen ist, und finde die Stelle, an der der Beweis für unendlich viele Mengen bricht.",
+      "haben": [
+        "$(X, d)$ metrischer Raum, $n \\in \\N$",
+        "$U_1, \\dots, U_n \\subset X$ offen",
+        "$B_r(x) \\subset B_{r'}(x)$ für $r \\le r'$ (Bemerkung 8.5)"
+      ],
+      "wollen": {
+        "md": "$U_1 \\cap \\dots \\cap U_n$ ist offen",
+        "entpackt": "$\\forall x \\in U_1 \\cap \\dots \\cap U_n\\ \\exists \\varepsilon > 0:\\ B_\\varepsilon(x) \\subset U_1 \\cap \\dots \\cap U_n$"
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "x": [
+            -1.2,
+            2.2
+          ],
+          "y": [
+            -0.5,
+            0.5
+          ],
+          "grid": false,
+          "height": 170,
+          "vars": [
+            {
+              "name": "e",
+              "min": 0,
+              "max": 1,
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "vbands": [
+            {
+              "x": -0.2,
+              "d": 0.8,
+              "color": "accent"
+            },
+            {
+              "x": 1,
+              "d": 1,
+              "color": "orange"
+            },
+            {
+              "x": 0.4,
+              "d": "e",
+              "color": "green"
+            }
+          ],
+          "points": [
+            {
+              "x": 0.4,
+              "y": 0,
+              "color": "green",
+              "label": "x"
+            }
+          ],
+          "labels": [
+            {
+              "x": -0.6,
+              "y": 0.3,
+              "text": "U₁"
+            },
+            {
+              "x": 1.6,
+              "y": 0.3,
+              "text": "U₂"
+            }
+          ]
+        },
+        "caption": "$U_1 = (-1;\\ 0{,}6)$ und $U_2 = (0, 2)$ sind offen. Ihr Durchschnitt ist $(0;\\ 0{,}6)$, darin liegt $x = 0{,}4$."
+      },
+      "zuege": [
         {
-          "md": "$(0, 1)$",
-          "correct": true
+          "frage": "Womit beginnst du?",
+          "wahl": [
+            {
+              "md": "Ein beliebiges $x \\in U_1 \\cap \\dots \\cap U_n$ festhalten",
+              "richtig": true
+            },
+            {
+              "md": "Ein beliebiges $x \\in U_1$ festhalten",
+              "warum": "Ein Punkt von $U_1$ muss nicht in den anderen Mengen liegen; um ihn braucht der Durchschnitt keine Kugel."
+            },
+            {
+              "md": "Ein $\\varepsilon > 0$ vorgeben",
+              "warum": "Bei der Offenheit wird $\\varepsilon$ nicht vorgegeben, sondern zum Punkt gefunden. Erst steht $x$ fest."
+            }
+          ],
+          "zeile": "Sei $x \\in U_1 \\cap \\dots \\cap U_n$, also $x \\in U_i$ für jedes $i$.",
+          "grund": "Ist der Durchschnitt leer, gibt es nichts zu zeigen; das Ziel beginnt mit »für alle $x$ im Durchschnitt«.",
+          "stuetzt": [
+            "def-offen"
+          ]
         },
         {
-          "md": "$[0, 1]$",
-          "why": "Um $0$ passt keine Kugel hinein."
+          "frage": "Was liefert die Offenheit der einzelnen $U_i$?",
+          "wahl": [
+            {
+              "md": "Zu jedem $i$ ein eigenes $\\varepsilon_i > 0$ mit $B_{\\varepsilon_i}(x) \\subset U_i$",
+              "richtig": true
+            },
+            {
+              "md": "Ein gemeinsames $\\varepsilon > 0$ mit $B_\\varepsilon(x) \\subset U_i$ für alle $i$",
+              "warum": "Jede Menge liefert ihren eigenen Radius. Im Bild passt um $x = 0{,}4$ in $U_2$ der Radius $0{,}4$, in $U_1$ aber nur $0{,}2$."
+            },
+            {
+              "md": "Zu jedem $i$ eine Kugel $B_{\\varepsilon_i}(x_i) \\subset U_i$ um irgendeinen Punkt $x_i$",
+              "warum": "Gebraucht werden Kugeln um denselben Punkt $x$, sonst lassen sie sich nicht vergleichen."
+            }
+          ],
+          "zeile": "Zu jedem $i \\in \\set{1, \\dots, n}$ gibt es $\\varepsilon_i > 0$ mit $B_{\\varepsilon_i}(x) \\subset U_i$.",
+          "grund": "$U_i$ ist offen und $x \\in U_i$.",
+          "stuetzt": [
+            "def-offen",
+            "def-kugel"
+          ]
         },
         {
-          "md": "$[0, 1)$"
+          "frage": "Welchen Radius nimmst du für den Durchschnitt?",
+          "wahl": [
+            {
+              "md": "$\\varepsilon = \\min\\set{\\varepsilon_1, \\dots, \\varepsilon_n}$",
+              "richtig": true
+            },
+            {
+              "md": "$\\varepsilon = \\max\\set{\\varepsilon_1, \\dots, \\varepsilon_n}$",
+              "warum": "Im Bild ist $\\varepsilon_1 = 0{,}2$, $\\varepsilon_2 = 0{,}4$. Mit $\\varepsilon = 0{,}4$ ist $B_\\varepsilon(0{,}4) = (0;\\ 0{,}8)$, und das ragt aus $U_1$ heraus."
+            },
+            {
+              "md": "$\\varepsilon = \\varepsilon_1 + \\dots + \\varepsilon_n$",
+              "warum": "Die Summe ist noch größer als jeder einzelne Radius; schon die Kugel vom Radius $\\max_i \\varepsilon_i$ passt nicht immer."
+            }
+          ],
+          "zeile": "Setze $\\varepsilon = \\min\\set{\\varepsilon_1, \\dots, \\varepsilon_n}$. Es ist $\\varepsilon > 0$, denn das Minimum endlich vieler Zahlen ist eine von ihnen.",
+          "grund": "Das Minimum ist höchstens jeder Radius und, als einer der Radien, positiv.",
+          "szene": {
+            "to": {
+              "e": 0.2
+            },
+            "dur": 900,
+            "caption": "Der kleinere Radius $0{,}2$ passt in beide Mengen."
+          },
+          "stuetzt": []
         },
         {
-          "md": "$\\set{0}$"
+          "frage": "Warum liegt $B_\\varepsilon(x)$ im Durchschnitt?",
+          "wahl": [
+            {
+              "md": "$B_\\varepsilon(x) \\subset B_{\\varepsilon_i}(x) \\subset U_i$ für jedes $i$",
+              "richtig": true
+            },
+            {
+              "md": "$B_\\varepsilon(x) \\subset B_{\\varepsilon_1}(x) \\subset U_1$, das genügt",
+              "warum": "Für den Durchschnitt muss $B_\\varepsilon(x)$ in jeder der Mengen liegen, nicht nur in $U_1$."
+            },
+            {
+              "md": "$B_\\varepsilon(x) \\subset B_{\\varepsilon_1}(x) \\cup \\dots \\cup B_{\\varepsilon_n}(x)$",
+              "warum": "Das stimmt, zeigt aber nur, dass $B_\\varepsilon(x)$ in der Vereinigung der $U_i$ liegt, nicht im Durchschnitt."
+            }
+          ],
+          "zeile": "Für jedes $i$ ist $B_\\varepsilon(x) \\subset B_{\\varepsilon_i}(x) \\subset U_i$, also $B_\\varepsilon(x) \\subset U_1 \\cap \\dots \\cap U_n$. Der Durchschnitt ist offen.",
+          "grund": "Wegen $\\varepsilon \\le \\varepsilon_i$ liegt die kleinere Kugel in der größeren (Bemerkung 8.5).",
+          "stuetzt": [
+            "def-kugel",
+            "def-offen"
+          ]
+        },
+        {
+          "frage": "Wo bricht der Beweis bei unendlich vielen Mengen?",
+          "wahl": [
+            {
+              "md": "Das Infimum der Radien $\\varepsilon_i$ kann $0$ sein",
+              "richtig": true
+            },
+            {
+              "md": "Schon bei der Wahl der einzelnen Radien $\\varepsilon_i$",
+              "warum": "Jede offene Menge liefert weiterhin ihren eigenen positiven Radius. Erst das Zusammenfassen scheitert."
+            },
+            {
+              "md": "Nirgends, der Beweis gilt für jede Familie",
+              "warum": "Gegenbeispiel: $\\bigcap_{n \\in \\N} (-\\tfrac1n, \\tfrac1n) = \\set{0}$ ist nicht offen."
+            }
+          ],
+          "zeile": "Für $U_n = (-\\tfrac1n, \\tfrac1n)$ in $\\R$ ist $\\varepsilon_n = \\tfrac1n$ der größte Radius um $0$ und $\\inf_n \\varepsilon_n = 0$. Tatsächlich ist $\\bigcap_n U_n = \\set{0}$ nicht offen.",
+          "grund": "Ein $x \\ne 0$ liegt nach dem archimedischen Prinzip nicht in jedem $U_n$; und um $0$ passt keine Kugel in $\\set{0}$.",
+          "stuetzt": [
+            "s-archimedes",
+            "def-offen"
+          ]
         }
       ],
-      "explain": "Um jedes $x \\in (0, 1)$ passt die Kugel mit Radius $\\min(x, 1 - x)$.",
-      "label": "Offen",
-      "id": "vq1"
+      "reinschrift": {
+        "kriterien": [
+          "Der Punkt $x$ ist beliebig im Durchschnitt gewählt.",
+          "Zu jedem $i$ ist ein eigenes $\\varepsilon_i > 0$ mit $B_{\\varepsilon_i}(x) \\subset U_i$ genannt.",
+          "$\\varepsilon = \\min_i \\varepsilon_i > 0$ ist mit der Endlichkeit begründet.",
+          "$B_\\varepsilon(x) \\subset B_{\\varepsilon_i}(x) \\subset U_i$ steht für jedes $i$ da."
+        ]
+      }
+    },
+    {
+      "id": "ve1",
+      "type": "anim",
+      "md": "**Offene Kugeln sind offen** als Film: Um jeden Punkt passt eine kleinere Kugel, hier mit dem Radius $\\rho$.",
+      "widget": "derivation",
+      "params": {
+        "start": 0,
+        "lines": [
+          {
+            "tex": "y \\in B_r(x)",
+            "why": "Ein beliebiger Punkt der Kugel."
+          },
+          {
+            "tex": "\\rho = r - d(x, y) > 0",
+            "why": "So weit ist $y$ vom Rand entfernt."
+          },
+          {
+            "tex": "d(x, z) \\le d(x, y) + d(y, z)",
+            "why": "Für jedes $z \\in B_\\rho(y)$: Dreiecksungleichung."
+          },
+          {
+            "tex": "< d(x, y) + \\rho = r",
+            "why": "Also liegt $B_\\rho(y)$ in $B_r(x)$."
+          }
+        ]
+      },
+      "int": [
+        "k"
+      ],
+      "timeline": [
+        {
+          "caption": "Ein beliebiger Punkt der Kugel.",
+          "to": {
+            "k": 1
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Sein Restabstand zum Rand ist positiv.",
+          "to": {
+            "k": 2
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Dreiecksungleichung über den Zwischenpunkt $y$.",
+          "to": {
+            "k": 3
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Jeder Punkt der kleinen Kugel bleibt in der großen.",
+          "to": {
+            "k": 4
+          },
+          "dur": 900
+        }
+      ],
+      "teil": "beweis"
     },
     {
       "id": "kugel-offen",
       "type": "choice",
-      "label": "Beweis",
+      "label": "Radius wählen",
       "md": "Zeige: $B_r(x)$ ist offen. Welchen Radius wählst du um $y \\in B_r(x)$?",
       "options": [
         {
@@ -306,26 +736,196 @@
           "correct": true
         },
         {
-          "md": "$s = r$"
+          "md": "$s = r$",
+          "why": "Für $x = 0$, $r = 1$, $y = 0{,}9$ in $\\R$ ist $B_1(0{,}9) = (-0{,}1;\\ 1{,}9)$, das ragt über $1$ hinaus."
         },
         {
-          "md": "$s = d(x, y)$"
+          "md": "$s = d(x, y)$",
+          "why": "Für $y = 0{,}9$ ist das $0{,}9$, viel zu groß; für $y = x$ wäre es $0$ und gar kein Radius."
         },
         {
-          "md": "$s = \\tfrac r2$"
+          "md": "$s = \\tfrac r2$",
+          "why": "Für $y = 0{,}9$ ist $B_{1/2}(0{,}9) = (0{,}4;\\ 1{,}4)$, das ragt hinaus. Der Radius muss vom Abstand zum Rand abhängen."
         },
         {
-          "md": "$s = r + d(x, y)$"
+          "md": "$s = r + d(x, y)$",
+          "why": "Das ist größer als $r$; die Kugel um $y$ wäre größer als die ganze Kugel um $x$."
         }
       ],
-      "explain": "Sei $y \\in B_r(x)$, also $d(x, y) < r$. Wähle $s = r - d(x, y) > 0$, den Abstand zum Rand.\n\nFür $z \\in B_s(y)$ gilt nach der Dreiecksungleichung\n$$d(x, z) \\le d(x, y) + d(y, z) < d(x, y) + s = r.$$\nAlso ist $B_s(y) \\subset B_r(x)$. Genau das hat die Animation gezeigt: Der Radius ist der Restabstand zum Rand."
+      "explain": "Sei $y \\in B_r(x)$, also $d(x, y) < r$. Wähle $s = r - d(x, y) > 0$, den Abstand zum Rand.\n\nFür $z \\in B_s(y)$ gilt nach der Dreiecksungleichung\n$$d(x, z) \\le d(x, y) + d(y, z) < d(x, y) + s = r.$$\nAlso ist $B_s(y) \\subset B_r(x)$. Genau das hat die Animation gezeigt: Der Radius ist der Restabstand zum Rand.",
+      "teil": "beweis"
     },
     {
-      "id": "diskret",
-      "type": "truefalse",
-      "md": "In der diskreten Metrik ist jede Menge offen.",
-      "answer": true,
-      "explain": "Die Kugel mit Radius $\\tfrac12$ um $x$ enthält nur $x$ selbst. Also liegt um jeden Punkt einer Menge eine Kugel in der Menge. Da jedes Komplement auch offen ist, ist dort auch jede Menge abgeschlossen."
+      "type": "gang",
+      "id": "ana1-t-offen-zeigen",
+      "teil": "typen",
+      "label": "Offenheit zeigen",
+      "titel": "Außenbereich einer Kugel",
+      "md": "Sei $(X, d)$ ein metrischer Raum, $a \\in X$ und $r > 0$. Zeige, dass $U = \\set{y \\in X : d(a, y) > r}$ offen ist, und folgere, dass $\\set{y \\in X : d(a, y) \\le r}$ abgeschlossen ist.",
+      "haben": [
+        "$(X, d)$ metrischer Raum, $a \\in X$, $r > 0$",
+        "$U = \\set{y \\in X : d(a, y) > r}$"
+      ],
+      "wollen": {
+        "md": "$U$ ist offen, und $\\set{y \\in X : d(a, y) \\le r}$ ist abgeschlossen",
+        "entpackt": "$\\forall y \\in U\\ \\exists \\varepsilon > 0:\\ B_\\varepsilon(y) \\subset U$"
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "x": [
+            -2.2,
+            2.6
+          ],
+          "y": [
+            -0.5,
+            0.5
+          ],
+          "grid": false,
+          "height": 170,
+          "vars": [
+            {
+              "name": "e",
+              "min": 0,
+              "max": 1,
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "vbands": [
+            {
+              "x": 0,
+              "d": 1,
+              "color": "orange"
+            },
+            {
+              "x": 1.6,
+              "d": "e",
+              "color": "green"
+            }
+          ],
+          "points": [
+            {
+              "x": 0,
+              "y": 0,
+              "label": "a"
+            },
+            {
+              "x": 1.6,
+              "y": 0,
+              "color": "green",
+              "label": "y"
+            }
+          ]
+        },
+        "caption": "In $\\R$ mit $a = 0$ und $r = 1$ ist $U = \\set{y : |y| > 1}$ alles außerhalb des orangen Streifens $[-1, 1]$."
+      },
+      "zuege": [
+        {
+          "frage": "Womit beginnt der Nachweis, dass $U$ offen ist?",
+          "wahl": [
+            {
+              "md": "Ein beliebiges $y \\in U$ festhalten, also $d(a, y) > r$",
+              "richtig": true
+            },
+            {
+              "md": "Ein $y$ mit $d(a, y) \\le r$ festhalten",
+              "warum": "Das sind die Punkte des Komplements. Für die Offenheit von $U$ braucht man Kugeln um die Punkte von $U$."
+            },
+            {
+              "md": "Einen Radius für alle Punkte von $U$ zugleich wählen",
+              "warum": "Den gibt es im Allgemeinen nicht: In $\\R$ mit $a = 0$, $r = 1$ liegen die Punkte $1 + \\tfrac1n$ in $U$ und brauchen Radien höchstens $\\tfrac1n$."
+            }
+          ],
+          "zeile": "Sei $y \\in U$, also $d(a, y) > r$.",
+          "grund": "Offenheit verlangt eine Kugel um jeden Punkt von $U$.",
+          "stuetzt": [
+            "def-offen"
+          ]
+        },
+        {
+          "frage": "Welchen Radius wählst du um $y$?",
+          "wahl": [
+            {
+              "md": "$\\varepsilon = d(a, y) - r$",
+              "richtig": true
+            },
+            {
+              "md": "$\\varepsilon = r - d(a, y)$ wie bei der Kugel",
+              "warum": "Hier ist $d(a, y) > r$, also wäre dieser Radius negativ."
+            },
+            {
+              "md": "$\\varepsilon = r$",
+              "warum": "In $\\R$ mit $a = 0$, $r = 1$, $y = 1{,}6$ ist $B_1(1{,}6) = (0{,}6;\\ 2{,}6)$, und $0{,}6$ liegt nicht in $U$."
+            }
+          ],
+          "zeile": "Setze $\\varepsilon = d(a, y) - r$; wegen $d(a, y) > r$ ist $\\varepsilon > 0$.",
+          "grund": "$\\varepsilon$ ist der Puffer zwischen $y$ und der Grenze $d(a, \\cdot) = r$.",
+          "szene": {
+            "to": {
+              "e": 0.6
+            },
+            "dur": 900,
+            "caption": "Um $y = 1{,}6$ passt der Radius $0{,}6$: Die offene Kugel $(1;\\ 2{,}2)$ reicht bis an den Streifen, enthält aber keinen seiner Punkte."
+          },
+          "stuetzt": [
+            "def-kugel"
+          ]
+        },
+        {
+          "frage": "Wie zeigst du $d(a, z) > r$ für $z \\in B_\\varepsilon(y)$?",
+          "wahl": [
+            {
+              "md": "Mit der unteren Schranke $d(a, z) \\ge d(a, y) - d(y, z)$",
+              "richtig": true
+            },
+            {
+              "md": "Mit der oberen Schranke $d(a, z) \\le d(a, y) + d(y, z)$",
+              "warum": "Eine obere Schranke für $d(a, z)$ zeigt nicht, dass $d(a, z)$ größer als $r$ ist."
+            },
+            {
+              "md": "Mit $d(a, z) \\ge d(a, y)$, da $z$ nahe bei $y$ liegt",
+              "warum": "$z$ kann näher an $a$ liegen als $y$: In $\\R$ mit $a = 0$, $y = 1{,}6$ ist $z = 1{,}5$ nahe bei $y$, aber $|z| < |y|$."
+            }
+          ],
+          "zeile": "Für $z \\in B_\\varepsilon(y)$ ist $d(a, y) \\le d(a, z) + d(z, y)$, also $d(a, z) \\ge d(a, y) - d(y, z) > d(a, y) - \\varepsilon = r$.",
+          "grund": "Dreiecksungleichung mit Zwischenpunkt $z$, Symmetrie $d(z, y) = d(y, z)$, dann $d(y, z) < \\varepsilon$.",
+          "stuetzt": [
+            "def-metrik"
+          ]
+        },
+        {
+          "frage": "Was ist damit gezeigt?",
+          "wahl": [
+            {
+              "md": "$U$ ist offen, also ist ihr Komplement $\\set{d(a, y) \\le r}$ abgeschlossen",
+              "richtig": true
+            },
+            {
+              "md": "$U$ ist offen, also ist $\\set{d(a, y) < r}$ abgeschlossen",
+              "warum": "Das Komplement von $U$ ist $\\set{d(a, y) \\le r}$, mit Gleichheit. $\\set{|y| < 1} = (-1, 1)$ ist in $\\R$ nicht abgeschlossen."
+            },
+            {
+              "md": "$U$ ist offen, also ist $U$ selbst auch abgeschlossen",
+              "warum": "Abgeschlossen bezieht sich auf das Komplement. $\\set{|y| > 1}$ ist in $\\R$ nicht abgeschlossen, denn um $1$ liegt keine Kugel im Komplement $[-1, 1]$."
+            }
+          ],
+          "zeile": "Also $B_\\varepsilon(y) \\subset U$ für jedes $y \\in U$: $U$ ist offen. Damit ist $X \\setminus U = \\set{y \\in X : d(a, y) \\le r}$ abgeschlossen.",
+          "grund": "Definition 8.14: Eine Menge ist abgeschlossen, wenn ihr Komplement offen ist.",
+          "stuetzt": [
+            "def-offen",
+            "def-abgeschlossen"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Der Punkt $y \\in U$ ist beliebig gewählt, bevor ein Radius kommt.",
+          "$\\varepsilon = d(a, y) - r > 0$ ist gesetzt.",
+          "Die Dreiecksungleichung ist nach unten umgestellt: $d(a, z) \\ge d(a, y) - d(y, z) > r$.",
+          "Das Komplement $\\set{d(a, y) \\le r}$ ist benannt und als abgeschlossen erkannt."
+        ]
+      }
     },
     {
       "id": "folgen",
@@ -345,86 +945,195 @@
           "why": "Nicht offen heißt nicht automatisch abgeschlossen."
         }
       ],
-      "explain": "Nach dem Folgenkriterium muss eine abgeschlossene Menge alle ihre Grenzwerte enthalten. Nimmt man die $0$ dazu, wird $A \\cup \\set0$ abgeschlossen."
+      "explain": "Mit Kapitel 8: $0$ liegt nicht in $A$, also im Komplement $\\R \\setminus A$. Jede Kugel $(-\\varepsilon, \\varepsilon)$ um $0$ enthält aber ein $\\tfrac1n$, nämlich für $n > \\tfrac1\\varepsilon$ (archimedisches Prinzip). Also passt um $0$ keine Kugel ins Komplement; das Komplement ist nicht offen und $A$ nicht abgeschlossen.\n\nMit Folgen (Vorgriff auf Satz 9.14): Die Folge $\\tfrac1n$ liegt in $A$, ihr Grenzwert $0$ nicht. Nimmt man die $0$ dazu, wird $A \\cup \\set0$ abgeschlossen.",
+      "teil": "typen",
+      "label": "Offen oder abgeschlossen einordnen"
     },
     {
-      "type": "truefalse",
-      "md": "$d(x, y) = (x - y)^2$ ist eine Metrik auf $\\mathbb{R}$.",
-      "answer": false,
-      "explain": "$d(0, 2) = 4 > 2 = d(0, 1) + d(1, 2)$.",
-      "label": "Verständnis",
-      "id": "v1"
+      "type": "gang",
+      "id": "ana1-t-metrik-nachweis",
+      "teil": "typen",
+      "label": "Metrik nachweisen",
+      "titel": "Jede Norm liefert eine Metrik",
+      "md": "Sei $(V, \\|\\cdot\\|)$ ein normierter $\\K$-Vektorraum. Zeige, dass $d(v, w) = \\|v - w\\|$ eine Metrik auf $V$ ist, ebenso auf jeder Teilmenge $U \\subset V$ (Beispiel 8.2, im Skript ohne Beweis).",
+      "haben": [
+        "$(V, \\|\\cdot\\|)$ normiert: definit, homogen, Dreiecksungleichung",
+        "$d(v, w) = \\|v - w\\|$"
+      ],
+      "wollen": {
+        "md": "$d$ ist eine Metrik auf $V$ und auf jeder Teilmenge $U \\subset V$",
+        "entpackt": "$d(v, w) = 0 \\iff v = w$; $d(v, w) = d(w, v)$; $d(u, w) \\le d(u, v) + d(v, w)$ für alle $u, v, w \\in V$"
+      },
+      "zuege": [
+        {
+          "frage": "Wie zeigst du $d(v, w) = 0 \\iff v = w$?",
+          "wahl": [
+            {
+              "md": "Die Definitheit der Norm auf den Vektor $v - w$ anwenden",
+              "richtig": true
+            },
+            {
+              "md": "Nur nachrechnen, dass $d(v, v) = \\|0\\| = 0$ ist",
+              "warum": "Das ist nur die Richtung »$\\Leftarrow$«. Die wichtige Richtung ist: Aus Abstand $0$ folgt $v = w$."
+            },
+            {
+              "md": "Mit $\\|v - w\\| = \\|v\\| - \\|w\\|$ rechnen",
+              "warum": "Diese Gleichung ist falsch: In $\\R^2$ mit $|\\cdot|_2$ ist $|(1, 0) - (0, 1)|_2 = \\sqrt2$, aber $1 - 1 = 0$."
+            }
+          ],
+          "zeile": "$d(v, w) = \\|v - w\\| \\ge 0$, und $\\|v - w\\| = 0$ gilt genau dann, wenn $v - w = 0$ ist, also wenn $v = w$.",
+          "grund": "Die Norm ist definit; $v - w = 0$ und $v = w$ sind dasselbe.",
+          "stuetzt": [
+            "def-norm"
+          ]
+        },
+        {
+          "frage": "Woher kommt die Symmetrie $d(w, v) = d(v, w)$?",
+          "wahl": [
+            {
+              "md": "Aus $w - v = (-1)(v - w)$ und der Homogenität",
+              "richtig": true
+            },
+            {
+              "md": "Aus dem Normaxiom der Symmetrie",
+              "warum": "Eine Norm hat nur ein Argument, ein Symmetrieaxiom gibt es nicht. Die Symmetrie von $d$ muss man aus der Homogenität gewinnen."
+            },
+            {
+              "md": "Aus $w - v = v - w$",
+              "warum": "Das gilt nur für $v = w$: Für $v = 1$, $w = 0$ in $\\R$ ist $w - v = -1 \\ne 1$."
+            }
+          ],
+          "zeile": "$d(w, v) = \\|w - v\\| = \\|(-1)(v - w)\\| = |-1|\\,\\|v - w\\| = d(v, w)$.",
+          "grund": "Homogenität der Norm mit $\\lambda = -1$.",
+          "stuetzt": [
+            "def-norm"
+          ]
+        },
+        {
+          "frage": "Wie zerlegst du $u - w$ für die Dreiecksungleichung?",
+          "wahl": [
+            {
+              "md": "$u - w = (u - v) + (v - w)$",
+              "richtig": true
+            },
+            {
+              "md": "$u - w = (u + v) - (v + w)$",
+              "warum": "Dann liefert die Dreiecksungleichung $\\|u + v\\| + \\|v + w\\|$, und das sind keine Abstände $d(u, v)$, $d(v, w)$."
+            },
+            {
+              "md": "$u - w = u + (-w)$",
+              "warum": "Das gibt $\\|u - w\\| \\le \\|u\\| + \\|w\\|$: Abstände zum Nullpunkt, nicht über den Zwischenpunkt $v$."
+            }
+          ],
+          "zeile": "$d(u, w) = \\|(u - v) + (v - w)\\| \\le \\|u - v\\| + \\|v - w\\| = d(u, v) + d(v, w)$.",
+          "grund": "Dreiecksungleichung der Norm für die Vektoren $u - v$ und $v - w$.",
+          "stuetzt": [
+            "def-norm"
+          ]
+        },
+        {
+          "frage": "Was braucht die Einschränkung von $d$ auf eine Teilmenge $U \\subset V$?",
+          "wahl": [
+            {
+              "md": "Nichts, die Axiome gelten für alle Punkte",
+              "richtig": true
+            },
+            {
+              "md": "$U$ muss ein Unterraum von $V$ sein",
+              "warum": "$d$ braucht die Differenz $v - w$ in $V$, nicht in $U$. Auch der Einheitskreis in $\\R^2$ ist mit $|v - w|_2$ ein metrischer Raum."
+            },
+            {
+              "md": "$U$ muss eine offene Teilmenge von $V$ sein",
+              "warum": "Die Metrikeigenschaften sind Gleichungen und Ungleichungen für einzelne Punkte; Offenheit spielt keine Rolle. $[0, 1]$ mit $|x - y|$ ist ein metrischer Raum."
+            }
+          ],
+          "zeile": "Damit ist $d$ eine Metrik auf $V$ und, eingeschränkt, auf jeder Teilmenge $U \\subset V$.",
+          "grund": "Jede Aussage »für alle $u, v, w \\in V$« gilt erst recht für alle $u, v, w \\in U$ (Bemerkung 8.3).",
+          "stuetzt": [
+            "def-metrik"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Definitheit ist in beiden Richtungen über die Definitheit der Norm gezeigt.",
+          "Die Symmetrie kommt aus der Homogenität mit $\\lambda = -1$, nicht aus einem eigenen Axiom.",
+          "Die Dreiecksungleichung benutzt die Zerlegung $u - w = (u - v) + (v - w)$."
+        ]
+      }
     },
     {
       "type": "truefalse",
       "md": "Ist $d$ eine Metrik, so auch $\\min(d, 1)$.",
       "answer": true,
       "explain": "Die Dreiecksungleichung bleibt: Ist einer der Summanden rechts $\\ge 1$, gilt sie sofort, sonst wie bei $d$.",
-      "label": "Klausur",
-      "id": "v2"
+      "id": "v2",
+      "teil": "typen"
     },
     {
       "type": "truefalse",
       "md": "In $\\mathbb{Q}$ ist jede abgeschlossene, beschränkte Menge kompakt.",
       "answer": false,
-      "explain": "$\\mathbb{Q} \\cap [0, 2]$ enthält Folgen gegen $\\sqrt2$ ohne konvergente Teilfolge in $\\mathbb{Q}$. Heine-Borel braucht Vollständigkeit.",
-      "label": "Klausur",
-      "id": "v3"
-    },
-    {
-      "type": "truefalse",
-      "md": "In jedem metrischen Raum ist die abgeschlossene Kugel $\\bar B(x, r)$ der Abschluss der offenen Kugel $B(x, r)$.",
-      "answer": false,
-      "explain": "Diskrete Metrik, $r = 1$: $B(x, 1) = \\{x\\}$ ist abgeschlossen, $\\bar B(x, 1)$ ist alles.",
-      "label": "Extrem",
-      "id": "v4"
+      "explain": "$\\mathbb{Q} \\cap [0, 2]$ ist in $\\mathbb Q$ abgeschlossen und beschränkt, enthält aber Folgen gegen $\\sqrt2$ ohne konvergente Teilfolge in $\\mathbb{Q}$. Heine-Borel braucht Vollständigkeit. Kompaktheit kommt erst in Kapitel 12; hier ist das ein Ausblick.",
+      "label": "Aussage prüfen",
+      "id": "v3",
+      "teil": "typen"
     },
     {
       "id": "neu1",
       "type": "gen",
       "gen": "ana-metrik",
       "level": 1,
-      "label": "Einordnen"
+      "label": "Einordnen",
+      "teil": "typen"
     },
     {
       "id": "neu2",
       "type": "gen",
       "gen": "ana-metrik",
       "level": 2,
-      "label": "Einordnen"
+      "label": "Einordnen",
+      "teil": "typen"
     },
     {
       "id": "neu3",
       "type": "gen",
       "gen": "ana-metrik",
       "level": 3,
-      "label": "Abstände"
+      "label": "Abstände",
+      "teil": "typen"
     },
     {
       "id": "neu4",
       "type": "gen",
       "gen": "ana-metrik",
-      "level": 4
+      "level": 4,
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-metrik",
       "level": 4,
-      "id": "x41"
+      "id": "x41",
+      "teil": "typen",
+      "label": "Aussage prüfen"
     },
     {
       "id": "summary",
       "type": "summary",
       "md": "Das Wichtigste:",
       "points": [
-        "Eine Metrik ist eine Abstandsfunktion: definit, symmetrisch, Dreiecksungleichung.",
-        "Offen: Um jeden Punkt passt eine kleine Kugel in die Menge. Abgeschlossen: Das Komplement ist offen.",
-        "Abgeschlossene Mengen enthalten die Grenzwerte ihrer konvergenten Folgen.",
-        "Offen und abgeschlossen sind keine Gegensätze: Es gibt Mengen, die beides oder keines sind.",
-        "Die Dreiecksungleichung ist der Knackpunkt jeder Metrik.",
-        "Heine-Borel gilt im $\\mathbb{R}^n$, nicht in $\\mathbb{Q}$.",
-        "Offene Kugeln sind offen; der Beweis braucht nur die Dreiecksungleichung."
-      ]
+        "Eine Metrik ist eine Abstandsfunktion: definit, symmetrisch, mit Dreiecksungleichung. Jede Norm liefert eine durch $d(v, w) = \\|v - w\\|$; die Symmetrie kommt aus der Homogenität mit $\\lambda = -1$.",
+        "Offen heißt: Um jeden Punkt passt eine Kugel in die Menge. Abgeschlossen heißt: Das Komplement ist offen.",
+        "Offen und abgeschlossen schließen sich nicht aus: $\\emptyset$ und $X$ sind beides, $[0, 1)$ ist in $\\R$ keines.",
+        "Offene Kugeln sind offen: Um $y \\in B_r(x)$ passt der Radius $r - d(x, y)$.",
+        "Vereinigungen offener Mengen sind offen, Durchschnitte nur bei endlich vielen Mengen.",
+        "Beschränkt heißt endlicher Durchmesser; gleichwertig liegt die Menge in einer Kugel."
+      ],
+      "teil": "typen"
     }
-  ]
+  ],
+  "moved": {
+    "v4": "ana1-abschluss"
+  }
 }

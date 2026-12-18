@@ -2,18 +2,30 @@
   "id": "ana1-archimedes",
   "title": "Archimedes und Wohlordnung",
   "subtitle": "Warum es keine unendlich kleinen Zahlen gibt",
-  "source": "Skript Jarohs, Abschnitt 3.10 bis 3.21",
+  "source": "Skript Jarohs, Kapitel 3 (Satz 3.10 bis Satz 3.16, Satz 3.21; Gaußklammer aus Definition und Satz 4.8); Übungsblatt 2, Aufgabe 3.3",
   "vault": [
     {
       "path": "02 Wiki/Mathematik/11 Analysis I/Archimedisches Prinzip.md",
       "title": "Archimedisches Prinzip"
     }
   ],
+  "teile": {
+    "film": "Unter jede positive Zahl",
+    "begriff": "Ganze Zahlen und kleinste Elemente",
+    "satz": "ℕ ist unbeschränkt, ℤ ist wohlgeordnet",
+    "beweis": "Ein Widerspruch aus (V), ein Minimum aus Induktion",
+    "typen": "Schwellen, Widersprüche, Minima",
+    "blatt": {
+      "titel": "Übungsblatt 2",
+      "md": "Aufgabe 3.3: starke Induktion auf gewöhnliche zurückführen"
+    }
+  },
   "steps": [
     {
       "id": "film",
       "type": "anim",
-      "md": "Die Punkte sind die Zahlen $1, \\tfrac12, \\tfrac13, \\tfrac14, \\dots$ Der blaue Streifen hat die Breite $\\varepsilon$. Frage: Kommt man mit $\\tfrac1n$ unter **jede** noch so kleine positive Zahl?",
+      "teil": "film",
+      "md": "Die Punkte sind die Zahlen $1, \\tfrac12, \\tfrac13, \\tfrac14, \\dots$ Der rote Streifen reicht von $-\\varepsilon$ bis $\\varepsilon$. Frage: Kommt man mit $\\tfrac1n$ unter **jede** noch so kleine positive Zahl?",
       "widget": "sequence",
       "params": {
         "term": "1/n",
@@ -83,78 +95,19 @@
     {
       "id": "intuition",
       "type": "text",
-      "md": "Dass $\\N$ unbeschränkt ist, folgt nicht aus Körper- und Anordnungsaxiomen allein, sondern aus der Vollständigkeit. Hätte $\\N$ ein Supremum $s$, gäbe es ein $n > s - 1$, also $n + 1 > s$. Widerspruch.",
-      "more": "Dass $\\N$ unbeschränkt ist, klingt selbstverständlich. Es folgt aber **nicht** aus den Körper- und Anordnungsaxiomen allein: Es gibt angeordnete Körper, in denen eine Zahl größer ist als alle natürlichen Zahlen. Dort gäbe es »unendlich kleine« positive Zahlen, und $\\tfrac1n \\to 0$ wäre falsch.\n\nIn $\\R$ rettet uns das Vollständigkeitsaxiom. Die Beweisidee: Wäre $\\N$ beschränkt, hätte es ein Supremum $s$. Dann wäre $s - 1$ keine obere Schranke mehr, es gäbe also ein $n > s - 1$. Aber dann ist $n + 1 > s$, und $n + 1$ ist auch eine natürliche Zahl. Widerspruch.\n\nDas Prinzip hat viele Gesichter, die alle dasselbe sagen:\n\n- Zu jedem $x \\in \\R$ gibt es $n \\in \\N$ mit $n > x$.\n- Zu jedem $\\varepsilon > 0$ gibt es $n$ mit $\\tfrac1n < \\varepsilon$.\n- Addiert man eine noch so kleine positive Zahl oft genug, überschreitet man jede Schranke."
+      "teil": "begriff",
+      "md": "Keine natürliche Zahl ist »unendlich groß«: Mit $n$ kommt man über jede reelle Zahl hinaus. Gleichwertig gibt es keine positive Zahl, die »unendlich klein« ist, also kleiner als alle $\\tfrac1n$. Das klingt selbstverständlich, folgt aber nicht aus den Körper- und Anordnungsaxiomen allein; erst die Vollständigkeit (V) sichert es."
     },
     {
       "id": "definition",
       "type": "text",
-      "md": "**Archimedisches Prinzip:** Zu jedem $x \\in \\R$ gibt es $n \\in \\N$ mit $n > x$, also zu jedem $\\varepsilon > 0$ ein $n$ mit $\\tfrac1n < \\varepsilon$. **Wohlordnung:** Jede nichtleere Teilmenge von $\\N$ hat ein kleinstes Element. Zusammen liefern sie die Gaußklammer $\\lfloor x \\rfloor$.",
-      "more": "> [!satz] Archimedisches Prinzip\n> Zu jedem $x \\in \\R$ gibt es ein $n \\in \\N$ mit $n > x$. Insbesondere gibt es zu jedem $\\varepsilon > 0$ ein $n$ mit $\\tfrac1n < \\varepsilon$.\n\n> [!satz] Wohlordnungsprinzip\n> Jede nichtleere Teilmenge von $\\N$ besitzt ein **kleinstes** Element.\n\nAus beiden zusammen bekommt man die **Gaußklammer**: Zu jedem $x \\in \\R$ gibt es genau eine ganze Zahl $\\lfloor x \\rfloor$ mit $\\lfloor x \\rfloor \\le x < \\lfloor x \\rfloor + 1$. Das ist die größte ganze Zahl, die nicht größer als $x$ ist.\n\n**Beispiel.** $\\lfloor 2{,}7 \\rfloor = 2$, $\\lfloor -2{,}7 \\rfloor = -3$. Bei negativen Zahlen wird also nicht einfach »abgeschnitten«."
-    },
-    {
-      "id": "ve1",
-      "type": "anim",
-      "md": "**Warum $\\N$ unbeschränkt ist:** ein Widerspruch aus der Vollständigkeit.",
-      "widget": "derivation",
-      "params": {
-        "start": 0,
-        "lines": [
-          {
-            "tex": "n \\le s \\text{ für alle } n \\in \\N",
-            "why": "$\\N$ wäre nach oben beschränkt."
-          },
-          {
-            "tex": "s^* = \\sup \\N \\text{ existiert}",
-            "why": "Vollständigkeitsaxiom."
-          },
-          {
-            "tex": "\\exists\\, n \\in \\N:\\ n > s^* - 1",
-            "why": "$s^* - 1$ ist kleiner als das Supremum."
-          },
-          {
-            "tex": "n + 1 > s^*,\\ \\ n + 1 \\in \\N",
-            "why": "$s^*$ war doch eine obere Schranke von $\\N$."
-          }
-        ]
-      },
-      "int": [
-        "k"
-      ],
-      "timeline": [
-        {
-          "caption": "Annahme.",
-          "to": {
-            "k": 1
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Supremum.",
-          "to": {
-            "k": 2
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Keine Schranke.",
-          "to": {
-            "k": 3
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Widerspruch.",
-          "to": {
-            "k": 4
-          },
-          "dur": 900
-        }
-      ]
+      "teil": "begriff",
+      "md": "Zur Erinnerung: $\\Z = \\N_0 \\cup (-\\N)$ (Definition 3.15, Lektion Vollständige Induktion). Über Teilmengen von $\\Z$ sagt diese Lektion, wann sie ein kleinstes Element haben.\n\n> [!definition] Kleinstes und größtes Element\n> $\\mu$ heißt **kleinstes Element** (Minimum) von $M \\subset \\R$, wenn $\\mu \\in M$ und $\\mu \\le m$ für alle $m \\in M$; man schreibt $\\mu = \\min M$. Entsprechend ist $\\max M$ das größte Element. Anders als das Infimum muss das Minimum **zur Menge gehören**.\n\n> [!beispiel] Beispiel\n> $\\set{k \\in \\Z : k^2 < 10} = \\set{-3, \\dots, 3}$ hat das Minimum $-3$ und das Maximum $3$.\n\n> [!beispiel] Nichtbeispiel\n> $(0, 1]$ hat das Infimum $0$, aber kein Minimum: $0$ gehört nicht dazu, und zu jedem $x \\in (0, 1]$ liegt $\\tfrac{x}{2}$ noch darin. Das Maximum ist $1$."
     },
     {
       "id": "notiz",
       "type": "note",
+      "teil": "begriff",
       "title": "Archimedisches Prinzip",
       "path": "02 Wiki/Mathematik/11 Analysis I/Archimedisches Prinzip.md",
       "review": false,
@@ -232,31 +185,370 @@
       }
     },
     {
-      "type": "choice",
-      "md": "Wofür braucht man das archimedische Prinzip beim Beweis von $\\tfrac1n \\to 0$?",
-      "options": [
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 3.13 (Archimedisches Prinzip)\n> $\\N$ ist nach oben unbeschränkt: Zu jedem $x \\in \\R$ gibt es ein $n \\in \\N$ mit $n > x$.\n\n> [!satz] Korollar 3.14\n> Zu jedem $\\varepsilon > 0$ gibt es $n_0 \\in \\N$ mit $\\tfrac1n < \\varepsilon$ für alle $n \\ge n_0$.\n\nDer Beweis benutzt die Vollständigkeit (V). Ob es auch ohne sie ginge, prüft die nächste Frage."
+    },
+    {
+      "id": "v1",
+      "type": "truefalse",
+      "teil": "satz",
+      "md": "Jeder angeordnete Körper ist archimedisch.",
+      "answer": false,
+      "explain": "Im Körper der rationalen Funktionen $\\R(x)$ sei $\\tfrac{p}{q} > 0$, wenn die Leitkoeffizienten von $p$ und $q$ dasselbe Vorzeichen haben. Das ist eine Anordnung, und $x - n$ (Leitkoeffizient $1$, Nenner $1$) ist für jedes $n$ positiv, also $x > n$. Dort ist $\\N$ beschränkt, und Satz 3.13 gilt nicht. Die Körper- und Anordnungsaxiome allein reichen also nicht; man braucht (V)."
+    },
+    {
+      "id": "satz2",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Rechenregeln (Satz 3.10, Satz 3.16)\n> Für $k, n \\in \\N$ liegen $k + n$ und $k \\cdot n$ in $\\N$, und $n - k \\in \\N$, falls $n > k$. Für $k, n \\in \\Z$ liegen $k + n$, $k - n$ und $k \\cdot n$ in $\\Z$, und $k - n \\in \\N$, falls $k > n$.\n\n> [!satz] Korollar 3.11, Satz 3.16 (3)\n> Zwischen $n$ und $n + 1$ liegt keine ganze Zahl: $\\N \\cap (n, n+1) = \\emptyset$ für $n \\in \\N$ und $\\Z \\cap (n, n+1) = \\emptyset$ für $n \\in \\Z$. Insbesondere ist $\\tfrac12 \\notin \\Z$.\n\n> [!satz] Satz 3.21 (Wohlordnungsprinzip)\n> Sei $M \\subset \\Z$ nicht leer. Ist $M$ nach unten beschränkt, so hat $M$ ein kleinstes Element; ist $M$ nach oben beschränkt, ein größtes.\n\nJede Voraussetzung ist nötig:\n- $M \\subset \\Z$: $\\set{1 + \\tfrac1n : n \\in \\N}$ ist nach unten beschränkt, hat aber kein Minimum.\n- $M \\ne \\emptyset$: Die leere Menge ist beschränkt und hat kein Element, also auch kein kleinstes.\n- Beschränktheit: $\\set{k \\in \\Z : k \\le 5}$ hat kein Minimum, weil es nach unten unbeschränkt ist."
+    },
+    {
+      "id": "ana1-s-archimedes",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-archimedes",
+      "titel": "ℕ ist unbeschränkt",
+      "md": "Satz 3.13 und Korollar 3.14: $\\N$ ist nach oben unbeschränkt, und zu jedem $\\varepsilon > 0$ liegen ab einer Stelle alle $\\tfrac1n$ unter $\\varepsilon$.",
+      "haben": [
+        "(V): Jede nichtleere, nach oben beschränkte Teilmenge von $\\R$ hat ein Supremum",
+        "$\\N$ ist induktiv: $1 \\in \\N$, und mit $n$ liegt $n + 1$ in $\\N$"
+      ],
+      "wollen": {
+        "md": "$\\N$ ist nach oben unbeschränkt, und zu jedem $\\varepsilon > 0$ gibt es $n_0$ mit $\\tfrac1n < \\varepsilon$ für alle $n \\ge n_0$",
+        "entpackt": "$\\forall x \\in \\R\\ \\exists n \\in \\N:\\ n > x$ und $\\forall \\varepsilon > 0\\ \\exists n_0 \\in \\N\\ \\forall n \\ge n_0:\\ \\tfrac1n < \\varepsilon$"
+      },
+      "zuege": [
         {
-          "md": "Zu jedem $\\varepsilon > 0$ gibt es $n_0$ mit $\\tfrac{1}{n_0} < \\varepsilon$.",
-          "correct": true
+          "frage": "Wie greifst du die Unbeschränktheit von $\\N$ an?",
+          "wahl": [
+            {
+              "md": "Widerspruch: $\\N$ sei nach oben beschränkt",
+              "richtig": true
+            },
+            {
+              "md": "Direkt: zu $x$ die Zahl $\\lfloor x \\rfloor + 1$ nehmen",
+              "warum": "Dass es $\\lfloor x \\rfloor$ gibt, beweist das Skript erst mit Satz 3.13 (Satz 4.8). Der Weg wäre zirkulär."
+            },
+            {
+              "md": "Kein $n$ ist das größte, denn $n + 1 > n$",
+              "warum": "Das zeigt nur, dass $\\N$ kein Maximum hat. Beschränkt kann eine Menge ohne Maximum trotzdem sein: $\\set{1 - \\tfrac1n : n \\in \\N}$ liegt unter $1$."
+            }
+          ],
+          "zeile": "Angenommen, $\\N$ ist nach oben beschränkt.",
+          "grund": "Aus der Annahme soll ein Widerspruch zu (V) folgen.",
+          "stuetzt": []
         },
         {
-          "md": "Es zeigt, dass $\\tfrac1n$ fällt.",
-          "why": "Das Fallen allein liefert noch keinen Grenzwert $0$."
+          "frage": "Was liefert die Annahme mit (V)?",
+          "wahl": [
+            {
+              "md": "$s := \\sup \\N$ existiert, da $1 \\in \\N$ und $\\N$ beschränkt ist",
+              "richtig": true
+            },
+            {
+              "md": "$s := \\max \\N$ existiert, da $\\N$ beschränkt ist",
+              "warum": "(V) liefert ein Supremum, kein Maximum. Dass $s$ selbst in $\\N$ liegt, ist durch nichts begründet."
+            },
+            {
+              "md": "Eine obere Schranke $s$, mit der man weiterrechnet",
+              "warum": "Mit irgendeiner Schranke gibt es keinen Widerspruch: Ist $s$ eine, so auch $s + 1$. Gebraucht wird die kleinste, das Supremum."
+            }
+          ],
+          "zeile": "Da $1 \\in \\N$ ist, ist $\\N$ nicht leer; nach (V) existiert $s := \\sup \\N \\in \\R$. Insbesondere ist $n \\le s$ für alle $n \\in \\N$.",
+          "grund": "(V) verlangt eine nichtleere, nach oben beschränkte Menge; beides ist erfüllt.",
+          "stuetzt": [
+            "ax-vollstaendigkeit",
+            "def-natuerlich"
+          ]
         },
         {
-          "md": "Es liefert den Grenzwert $1$."
+          "frage": "Was folgt daraus, dass mit $n$ auch $n + 1$ in $\\N$ liegt?",
+          "wahl": [
+            {
+              "md": "$n + 1 \\le s$, also $n \\le s - 1$ für alle $n \\in \\N$",
+              "richtig": true
+            },
+            {
+              "md": "$n - 1 \\le s - 1$ für alle $n$, also ist $s - 1$ Schranke",
+              "warum": "Das beschränkt die Zahlen $n - 1$, nicht die Zahlen $n$. Damit $s - 1$ obere Schranke von $\\N$ ist, braucht man $n \\le s - 1$ für jedes $n$, und das liefert erst $n + 1 \\le s$."
+            },
+            {
+              "md": "$n + 1 \\le s$, also liegt auch $s$ in $\\N$",
+              "warum": "Aus $n + 1 \\le s$ folgt nichts darüber, ob $s$ natürlich ist. Ein Supremum muss nicht zur Menge gehören."
+            }
+          ],
+          "zeile": "Für jedes $n \\in \\N$ ist auch $n + 1 \\in \\N$, also $n + 1 \\le s$, das heißt $n \\le s - 1$.",
+          "grund": "$s$ ist obere Schranke für alle Elemente, also auch für $n + 1$.",
+          "stuetzt": [
+            "def-induktiv",
+            "ax-koerper"
+          ]
         },
         {
-          "md": "Es wird dafür nicht gebraucht."
+          "frage": "Worin liegt der Widerspruch?",
+          "wahl": [
+            {
+              "md": "$s - 1 < s$ wäre eine obere Schranke von $\\N$",
+              "richtig": true
+            },
+            {
+              "md": "$s - 1$ ist keine natürliche Zahl",
+              "warum": "Ob $s - 1$ natürlich ist, spielt keine Rolle. Obere Schranken müssen nicht zur Menge gehören."
+            },
+            {
+              "md": "$\\N$ wäre endlich, weil es beschränkt ist",
+              "warum": "Beschränkt heißt nicht endlich: $[0, 1]$ ist beschränkt und unendlich. Ein Widerspruch entsteht so nicht."
+            }
+          ],
+          "zeile": "Also ist $s - 1$ eine obere Schranke von $\\N$, kleiner als $s = \\sup \\N$. Das widerspricht der Definition des Supremums als kleinster oberer Schranke. Somit ist $\\N$ nach oben unbeschränkt.",
+          "grund": "Das Supremum ist die kleinste obere Schranke; eine kleinere darf es nicht geben.",
+          "stuetzt": [
+            "ax-vollstaendigkeit"
+          ]
+        },
+        {
+          "frage": "Sei $\\varepsilon > 0$. Wie findest du ein $n_0$ mit $\\tfrac{1}{n_0} < \\varepsilon$?",
+          "wahl": [
+            {
+              "md": "Widerspruch: $\\varepsilon \\le \\tfrac1n$ für alle $n$ annehmen",
+              "richtig": true
+            },
+            {
+              "md": "Einfach $n_0 := \\tfrac{1}{\\varepsilon}$ als Schwelle setzen",
+              "warum": "$\\tfrac1\\varepsilon$ ist im Allgemeinen keine natürliche Zahl, etwa für $\\varepsilon = 0{,}3$. Und selbst dann wäre $\\tfrac{1}{n_0} = \\varepsilon$, nicht kleiner."
+            },
+            {
+              "md": "$n_0 := 1$ setzen, denn $\\tfrac1n \\le 1$ für alle $n$",
+              "warum": "$\\tfrac11 = 1 < \\varepsilon$ gilt nur für $\\varepsilon > 1$. Für $\\varepsilon = \\tfrac12$ scheitert die Wahl."
+            }
+          ],
+          "zeile": "Gäbe es kein solches $n_0$, so wäre $\\varepsilon \\le \\tfrac1n$, also $n \\le \\tfrac1\\varepsilon$ für alle $n \\in \\N$, im Widerspruch zur Unbeschränktheit. Also gibt es $n_0 \\in \\N$ mit $\\tfrac{1}{n_0} < \\varepsilon$.",
+          "grund": "Wäre $\\varepsilon$ unter allen $\\tfrac1n$, so wäre $\\tfrac1\\varepsilon$ eine obere Schranke von $\\N$.",
+          "stuetzt": [
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Was gilt dann für alle $n \\ge n_0$?",
+          "wahl": [
+            {
+              "md": "$\\tfrac1n \\le \\tfrac{1}{n_0} < \\varepsilon$",
+              "richtig": true
+            },
+            {
+              "md": "$\\tfrac1n \\ge \\tfrac{1}{n_0}$, also nichts Neues",
+              "warum": "Kehrwerte drehen die Ungleichung: Aus $n \\ge n_0 > 0$ folgt $\\tfrac1n \\le \\tfrac{1}{n_0}$."
+            },
+            {
+              "md": "Nur für $n = n_0$ ist $\\tfrac1n < \\varepsilon$ gesichert",
+              "warum": "Für größere $n$ werden die Kehrwerte kleiner; die Abschätzung überträgt sich auf jedes $n \\ge n_0$."
+            }
+          ],
+          "zeile": "Ist $n \\ge n_0$, so folgt $\\tfrac1n \\le \\tfrac{1}{n_0}$, und damit liegt auch $\\tfrac1n$ unter $\\varepsilon$. Das ist Korollar 3.14.",
+          "grund": "Aus $n \\ge n_0 > 0$ folgt durch Multiplikation mit $\\tfrac{1}{n n_0} > 0$, dass $\\tfrac1n \\le \\tfrac{1}{n_0}$.",
+          "stuetzt": [
+            "ax-koerper"
+          ]
         }
       ],
-      "explain": "Für $n \\ge n_0$ folgt dann $\\tfrac1n \\le \\tfrac1{n_0} < \\varepsilon$.",
-      "label": "Archimedes",
-      "id": "vq1"
+      "reinschrift": {
+        "kriterien": [
+          "Die Annahme »$\\N$ nach oben beschränkt« steht am Anfang, und $s = \\sup \\N$ kommt aus (V) mit $\\N \\ne \\emptyset$.",
+          "Aus $n + 1 \\in \\N$ folgt $n \\le s - 1$ für alle $n$.",
+          "Der Widerspruch ist benannt: $s - 1 < s$ wäre obere Schranke.",
+          "Für Korollar 3.14 ist $n_0$ aus der Unbeschränktheit gewonnen (nicht $n_0 = \\tfrac1\\varepsilon$).",
+          "Für $n \\ge n_0$ steht $\\tfrac1n \\le \\tfrac{1}{n_0} < \\varepsilon$ da."
+        ]
+      }
+    },
+    {
+      "id": "ana1-s-wohlordnung",
+      "type": "gang",
+      "teil": "beweis",
+      "knoten": "s-wohlordnung",
+      "titel": "Das kleinste Element finden",
+      "md": "Satz 3.21, Teil 1: Eine nichtleere, nach unten beschränkte Menge ganzer Zahlen hat ein kleinstes Element. Teil 2 (größtes Element) folgt durch Spiegeln an $0$.",
+      "haben": [
+        "$M \\subset \\Z$, $M \\ne \\emptyset$",
+        "$M$ ist nach unten beschränkt: $c \\le m$ für alle $m \\in M$, mit einem $c \\in \\R$"
+      ],
+      "wollen": {
+        "md": "$M$ hat ein kleinstes Element",
+        "entpackt": "$\\exists \\mu \\in M\\ \\forall m \\in M:\\ \\mu \\le m$"
+      },
+      "zuege": [
+        {
+          "frage": "Die Schranke $c$ ist reell. Wie kommst du zu einer ganzzahligen unteren Schranke?",
+          "wahl": [
+            {
+              "md": "Satz 3.13: $k \\in \\N$ mit $k \\ge -c$, dann $m_0 := -k$",
+              "richtig": true
+            },
+            {
+              "md": "$m_0 := c$ nehmen, das reicht für die Verschiebung",
+              "warum": "$c$ muss nicht ganz sein, etwa $c = -2{,}5$. Dann liegen die verschobenen Zahlen $m - c + 1$ nicht in $\\N$."
+            },
+            {
+              "md": "$m_0 := \\inf M$ nehmen, das liegt in $\\Z$",
+              "warum": "$\\inf M$ ist zunächst nur reell. Ob es ganz ist oder gar in $M$ liegt, ist gerade die Frage."
+            }
+          ],
+          "zeile": "Nach Satz 3.13 gibt es $k \\in \\N$ mit $k \\ge -c$. Dann ist $m_0 := -k \\in \\Z$ und $m_0 \\le c \\le m$ für alle $m \\in M$.",
+          "grund": "$\\N$ ist unbeschränkt, also liegt eine natürliche Zahl über $-c$; ihr Negatives liegt unter $c$.",
+          "stuetzt": [
+            "s-archimedes",
+            "def-ganze-zahlen"
+          ]
+        },
+        {
+          "frage": "Wie verschiebst du $M$, damit Aussagen über $\\N$ greifen?",
+          "wahl": [
+            {
+              "md": "$M_0 := \\set{m - m_0 + 1 : m \\in M}$",
+              "richtig": true
+            },
+            {
+              "md": "$M_0 := \\set{m - m_0 : m \\in M}$",
+              "warum": "Liegt $m_0$ selbst in $M$, so ist $0 \\in M_0$, und $0 \\notin \\N$. Die Verschiebung um $1$ mehr verhindert das."
+            },
+            {
+              "md": "$M_0 := \\set{\\abs{m} : m \\in M}$",
+              "warum": "Der Betrag zerstört die Reihenfolge: Für $M = \\set{-3, 2}$ ist $-3$ das Minimum, aber $\\abs{-3} = 3 > 2 = \\abs{2}$."
+            }
+          ],
+          "zeile": "Setze $M_0 := \\set{m - m_0 + 1 : m \\in M}$. Für $m \\in M$ ist $m - m_0 \\in \\N_0$ (Satz 3.16), also $m - m_0 + 1 \\in \\N$. Somit ist $\\emptyset \\ne M_0 \\subset \\N$.",
+          "grund": "$m \\ge m_0$; bei $m > m_0$ ist $m - m_0 \\in \\N$, bei $m = m_0$ ist es $0$. In beiden Fällen liegt $m - m_0 + 1$ in $\\N$.",
+          "stuetzt": [
+            "def-ganze-zahlen",
+            "def-natuerlich"
+          ]
+        },
+        {
+          "frage": "Welche Hilfsmenge bringt das Induktionsprinzip ins Spiel?",
+          "wahl": [
+            {
+              "md": "$L := \\set{n \\in \\N : n < m \\text{ für alle } m \\in M_0}$",
+              "richtig": true
+            },
+            {
+              "md": "$L := \\N \\setminus M_0$, die Zahlen außerhalb von $M_0$",
+              "warum": "Dann folgt aus $n \\in L$, $n + 1 \\notin L$ nur $n + 1 \\in M_0$, nicht dass es das kleinste ist: Für $M_0 = \\set{2, 4}$ passt auch $n = 3$."
+            },
+            {
+              "md": "$L := \\set{n \\in \\N : n < \\min M_0}$",
+              "warum": "Das setzt $\\min M_0$ voraus, also genau das, was bewiesen werden soll."
+            }
+          ],
+          "zeile": "Setze $L := \\set{n \\in \\N : n < m \\text{ für alle } m \\in M_0}$. Dann ist $L \\cap M_0 = \\emptyset$, denn $n \\in L \\cap M_0$ hieße $n < n$.",
+          "grund": "$L$ besteht aus den natürlichen Zahlen unterhalb von ganz $M_0$; das kleinste Element von $M_0$ sitzt direkt über $L$.",
+          "stuetzt": [
+            "def-natuerlich"
+          ]
+        },
+        {
+          "frage": "Warum kann $L$ nicht induktiv sein?",
+          "wahl": [
+            {
+              "md": "Sonst wäre $L = \\N$, also $M_0 = M_0 \\cap L = \\emptyset$",
+              "richtig": true
+            },
+            {
+              "md": "Weil $L$ leer ist, denn kein $n$ liegt unter ganz $M_0$",
+              "warum": "$L$ kann Elemente haben: Für $M_0 = \\set{3}$ ist $L = \\set{1, 2}$. Leer ist $L$ nur, wenn $1 \\in M_0$."
+            },
+            {
+              "md": "Weil stets $1 \\notin L$ gilt, also der Anfang fehlt",
+              "warum": "Nicht stets: Für $M_0 = \\set{5}$ ist $1 \\in L$, und die Induktivität scheitert erst beim Schritt von $4$ auf $5$. $1 \\notin L$ ist nur einer der beiden Fälle."
+            }
+          ],
+          "zeile": "Wäre $L$ induktiv, so wäre $L = \\N$ (Bemerkung 3.5) und $M_0 = M_0 \\cap \\N = M_0 \\cap L = \\emptyset$, ein Widerspruch. Also ist $1 \\notin L$, oder es gibt $n \\in L$ mit $n + 1 \\notin L$.",
+          "grund": "Induktives $L \\subset \\N$ ist ganz $\\N$; die Verneinung von »induktiv« ist ein »oder«.",
+          "stuetzt": [
+            "ax-induktion",
+            "def-induktiv"
+          ]
+        },
+        {
+          "frage": "Fall $1 \\notin L$: Was ist dann das kleinste Element von $M_0$?",
+          "wahl": [
+            {
+              "md": "$1$: es gibt $m \\in M_0$ mit $m \\le 1$, und $M_0 \\subset [1, \\infty)$",
+              "richtig": true
+            },
+            {
+              "md": "$1$: es gilt $L \\cup M_0 = \\N$, also $1 \\in M_0$",
+              "warum": "$L \\cup M_0$ muss nicht ganz $\\N$ sein: Für $M_0 = \\set{3}$ ist $L = \\set{1, 2}$, und $4$ liegt in keiner der beiden Mengen."
+            },
+            {
+              "md": "Keines, denn dann ist $M_0 = \\emptyset$",
+              "warum": "$1 \\notin L$ heißt: Es gibt ein $m \\in M_0$ mit $m \\le 1$. Gerade dann ist $M_0$ nicht leer."
+            }
+          ],
+          "zeile": "Fall 1: $1 \\notin L$. Dann gibt es $m \\in M_0$ mit $m \\le 1$. Wegen $M_0 \\subset \\N \\subset [1, \\infty)$ ist $m = 1$, und $1 \\le m'$ für alle $m' \\in M_0$. Also ist $\\min M_0 = 1$.",
+          "grund": "$1$ ist eine natürliche Zahl; $1 \\notin L$ heißt, dass sie nicht unter allen Elementen von $M_0$ liegt.",
+          "stuetzt": [
+            "def-natuerlich"
+          ]
+        },
+        {
+          "frage": "Fall $n \\in L$, $n + 1 \\notin L$: Warum liegt $n + 1$ in $M_0$?",
+          "wahl": [
+            {
+              "md": "Ein $m \\in M_0$ liegt in $(n, n+1]$, und dort liegt nur $n + 1$",
+              "richtig": true
+            },
+            {
+              "md": "Aus $n + 1 \\notin L$ folgt $n + 1 \\ge m$ für jedes $m \\in M_0$",
+              "warum": "Falsch verneint: $n + 1 \\notin L$ heißt, dass es **ein** $m \\in M_0$ mit $m \\le n + 1$ gibt, nicht alle."
+            },
+            {
+              "md": "Ein $m \\in M_0$ erfüllt $m \\le n + 1$, also ist $m$ gleich $n + 1$",
+              "warum": "Aus $m \\le n + 1$ allein folgt das nicht. Erst $m > n$ (da $n \\in L$) und Korollar 3.11 schließen $m < n + 1$ aus."
+            }
+          ],
+          "zeile": "Fall 2: Es gibt $n \\in L$ mit $n + 1 \\notin L$. Dann gibt es $m \\in M_0$ mit $m \\le n + 1$, und wegen $n \\in L$ ist $m > n$. Da $\\N \\cap (n, n+1) = \\emptyset$ (Korollar 3.11), ist $m = n + 1 \\in M_0$. Jedes $m' \\in M_0$ erfüllt $m' > n$, also $m' \\ge n + 1$. Somit ist $\\min M_0 = n + 1$.",
+          "grund": "Korollar 3.11 wird zweimal gebraucht: für $m = n + 1$ und für die Minimalität, denn jedes Element von $M_0$ ist größer als $n$ (wegen $n \\in L$), und zwischen $n$ und $n + 1$ liegt keine natürliche Zahl.",
+          "stuetzt": [
+            "s-naechste-zahl"
+          ]
+        },
+        {
+          "frage": "Wie kommst du vom kleinsten Element von $M_0$ zu dem von $M$?",
+          "wahl": [
+            {
+              "md": "Zurückschieben: $\\mu := \\min M_0 + m_0 - 1$",
+              "richtig": true
+            },
+            {
+              "md": "Gar nicht nötig: $\\min M = \\min M_0$",
+              "warum": "$M_0$ ist verschoben. Für $M = \\set{-3, 5}$ und $m_0 = -3$ ist $M_0 = \\set{1, 9}$, also $\\min M_0 = 1 \\ne -3$."
+            },
+            {
+              "md": "$\\inf M$ existiert nach (V), das ist das Minimum",
+              "warum": "Ein Infimum muss nicht zur Menge gehören. Dass es hier in $M$ liegt, zeigt erst das Zurückschieben."
+            }
+          ],
+          "zeile": "In beiden Fällen hat $M_0$ ein kleinstes Element $\\mu_0$. Dann ist $\\mu := \\mu_0 + m_0 - 1 \\in M$, und für $m \\in M$ gilt $m - m_0 + 1 \\ge \\mu_0$, also $m \\ge \\mu$. Somit ist $\\mu = \\min M$.",
+          "grund": "Die Verschiebung $m \\mapsto m - m_0 + 1$ erhält die Reihenfolge und lässt sich umkehren.",
+          "stuetzt": []
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Eine ganzzahlige untere Schranke $m_0$ ist mit Satz 3.13 gewonnen.",
+          "$M_0 = \\set{m - m_0 + 1 : m \\in M}$ ist eine nichtleere Teilmenge von $\\N$.",
+          "$L$ ist definiert, disjunkt zu $M_0$, und nicht induktiv, weil sonst $M_0 = \\emptyset$ wäre.",
+          "Beide Fälle ($1 \\notin L$; $n \\in L$, $n + 1 \\notin L$) sind mit Korollar 3.11 bzw. $\\N \\subset [1, \\infty)$ erledigt.",
+          "$\\min M = \\min M_0 + m_0 - 1$ ist zurückgeschoben; Teil 2 folgt über $-M = \\set{-m : m \\in M}$ mit $\\max M = -\\min(-M)$."
+        ]
+      }
     },
     {
       "id": "beweis",
       "type": "order",
+      "teil": "beweis",
       "label": "Beweis ordnen",
       "md": "Bringe den Beweis, dass $\\N$ nach oben unbeschränkt ist, in die richtige Reihenfolge.",
       "items": [
@@ -266,38 +558,190 @@
         "Es gibt daher ein $n \\in \\N$ mit $n > s - 1$.",
         "Dann ist $n + 1 \\in \\N$ und $n + 1 > s$, im Widerspruch dazu, dass $s$ obere Schranke ist."
       ],
-      "explain": "Der entscheidende Trick ist Schritt 3: Knapp unter dem Supremum gibt es immer noch Elemente der Menge. Das ist die $\\varepsilon$-Charakterisierung des Supremums mit $\\varepsilon = 1$."
+      "explain": "Der entscheidende Trick ist Schritt 3: Knapp unter dem Supremum gibt es immer noch Elemente der Menge. Das ist die $\\varepsilon$-Charakterisierung des Supremums mit $\\varepsilon = 1$. Der geführte Beweis oben liest denselben Widerspruch wie das Skript: $s - 1$ wäre selbst eine obere Schranke. Hier ist er andersherum gelesen: $s - 1$ ist keine obere Schranke, also gibt es $n > s - 1$. Beide Lesarten sind gleichwertig."
     },
     {
-      "id": "gauss",
-      "type": "cloze",
-      "md": "Bestimme die Gaußklammern.\n\n$\\lfloor 3{,}99 \\rfloor =$ {{0}} $\\qquad \\lfloor -0{,}5 \\rfloor =$ {{1}} $\\qquad \\lfloor -4 \\rfloor =$ {{2}}",
-      "blanks": [
+      "id": "v3",
+      "type": "numeric",
+      "teil": "typen",
+      "label": "Schwelle zu ε bestimmen",
+      "md": "Bestimme das kleinste $n \\in \\N$ mit $\\tfrac{1}{n^2} < 0{,}001$.",
+      "answer": 32,
+      "tolerance": 0,
+      "placeholder": "n",
+      "explain": "$\\tfrac{1}{n^2} < 0{,}001$ heißt $n^2 > 1000$. Es ist $31^2 = 961 \\le 1000$ und $32^2 = 1024 > 1000$, also $n = 32$. Für alle $n \\ge 32$ gilt die Ungleichung dann ebenso, weil $\\tfrac{1}{n^2}$ fällt."
+    },
+    {
+      "id": "vq1",
+      "type": "choice",
+      "teil": "typen",
+      "label": "Archimedes anwenden",
+      "md": "Für $x \\in \\R$ sei $M := \\set{k \\in \\Z : k \\le x}$. Die Gaußklammer ist $\\lfloor x \\rfloor := \\max M$ (Skript, Definition und Satz 4.8); das Maximum liefert Satz 3.21. Welche Voraussetzung von Satz 3.21 sichert hier erst das archimedische Prinzip?",
+      "options": [
         {
-          "accept": [
-            3
-          ],
-          "numeric": true
+          "md": "$M \\ne \\emptyset$: Es gibt $n \\in \\N$ mit $n \\ge -x$, also $-n \\in M$.",
+          "correct": true
         },
         {
-          "accept": [
-            -1
-          ],
-          "numeric": true
+          "md": "$M$ ist nach oben beschränkt.",
+          "why": "$x$ selbst ist eine obere Schranke von $M$; dafür braucht man nichts."
         },
         {
-          "accept": [
-            -4
-          ],
-          "numeric": true
+          "md": "$M \\subset \\Z$.",
+          "why": "Das gilt nach Definition von $M$: Es enthält nur ganze Zahlen."
+        },
+        {
+          "md": "Keine; Satz 3.21 ist ohne Weiteres anwendbar.",
+          "why": "Ohne Archimedes könnte $x$ unter allen ganzen Zahlen liegen; dann wäre $M$ leer, und Satz 3.21 dürfte man nicht anwenden."
         }
       ],
-      "hint": "Gesucht ist jeweils die größte ganze Zahl, die nicht größer ist als die gegebene Zahl.",
-      "explain": "$3 \\le 3{,}99 < 4$, $-1 \\le -0{,}5 < 0$ und $-4 \\le -4 < -3$. Bei ganzen Zahlen ändert die Gaußklammer nichts."
+      "explain": "Archimedes (Satz 3.13) liefert $n \\in \\N$ mit $n \\ge -x$, also $-n \\le x$ und $-n \\in M$. Nach oben ist $M$ durch $x$ beschränkt, also existiert $k_0 := \\max M$ (Satz 3.21). Da $k_0 + 1 \\notin M$, ist $k_0 + 1 > x$; zusammen $k_0 \\le x < k_0 + 1$."
+    },
+    {
+      "id": "dicht",
+      "type": "choice",
+      "teil": "typen",
+      "md": "Es sei $x > 0$ und $x < \\tfrac1n$ für alle $n \\in \\N$. Woraus folgt der Widerspruch?",
+      "options": [
+        {
+          "md": "Nach dem archimedischen Prinzip gibt es ein $n$ mit $\\tfrac1n < x$.",
+          "correct": true
+        },
+        {
+          "md": "Aus $x > 0$ folgt $x \\ge 1$.",
+          "why": "Falsch: $x = \\tfrac12$ ist positiv und kleiner als $1$."
+        },
+        {
+          "md": "Die Folge $\\tfrac1n$ ist monoton wachsend.",
+          "why": "Sie fällt. Und Monotonie allein liefert hier keinen Widerspruch."
+        },
+        {
+          "md": "Es gibt kein kleinstes positives $\\tfrac1n$.",
+          "why": "Das stimmt, schließt aber nicht aus, dass ein $x > 0$ unter allen $\\tfrac1n$ liegt. Dafür braucht man Archimedes."
+        },
+        {
+          "md": "$x$ ist irrational.",
+          "why": "Über $x$ ist nur $x > 0$ bekannt; ob es rational ist, spielt keine Rolle."
+        }
+      ],
+      "explain": "Wähle $\\varepsilon = x > 0$. Nach dem archimedischen Prinzip gibt es ein $n$ mit $\\tfrac1n < x$. Das widerspricht $x < \\tfrac1n$ für alle $n$.\n\nFolgerung: Ist $0 \\le x < \\tfrac1n$ für alle $n$, dann ist $x = 0$. Mit diesem Argument zeigt man, dass zwei Zahlen gleich sind, deren Abstand kleiner als jedes $\\tfrac1n$ ist. Es ist das Fundament jedes Grenzwertbeweises."
+    },
+    {
+      "id": "ana1-t-archimedes",
+      "type": "gang",
+      "teil": "typen",
+      "label": "Archimedes anwenden",
+      "titel": "Kleiner als jedes 1/n",
+      "md": "Seien $a, b \\in \\R$ mit $\\abs{a - b} \\le \\tfrac1n$ für alle $n \\in \\N$. Zeige $a = b$.",
+      "haben": [
+        "$a, b \\in \\R$",
+        "$\\abs{a - b} \\le \\tfrac1n$ für alle $n \\in \\N$"
+      ],
+      "wollen": {
+        "md": "$a = b$"
+      },
+      "zuege": [
+        {
+          "frage": "Welche Beweisform passt?",
+          "wahl": [
+            {
+              "md": "Widerspruch: Angenommen, $a \\ne b$",
+              "richtig": true
+            },
+            {
+              "md": "Grenzübergang: Mit $\\tfrac1n \\to 0$ folgt $\\abs{a - b} \\le 0$",
+              "warum": "Grenzwerte und ihre Verträglichkeit mit $\\le$ kommen erst in Kapitel 9, und auch dort stützt sich $\\tfrac1n \\to 0$ auf Korollar 3.14. Hier wäre das zirkulär."
+            },
+            {
+              "md": "Direkt: Mit $n = 1$ ist $\\abs{a - b} \\le 1$, also $a = b$",
+              "warum": "Ein einzelnes $n$ reicht nicht: $a = 0$, $b = \\tfrac12$ erfüllt $\\abs{a - b} \\le 1$, aber $a \\ne b$."
+            }
+          ],
+          "zeile": "Angenommen, $a \\ne b$.",
+          "grund": "Es reicht, $a \\ne b$ zu einem Widerspruch zu führen.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Was gewinnst du aus der Annahme?",
+          "wahl": [
+            {
+              "md": "$\\varepsilon := \\abs{a - b} > 0$",
+              "richtig": true
+            },
+            {
+              "md": "$\\abs{a - b} > \\tfrac1n$ für alle $n$",
+              "warum": "Angenommen wird nur $a \\ne b$, nicht das Gegenteil der Voraussetzung. Und selbst deren Verneinung hieße »für ein $n$«, nicht »für alle $n$«."
+            },
+            {
+              "md": "$\\varepsilon := \\tfrac{1}{\\abs{a - b}} > 0$",
+              "warum": "Mit diesem $\\varepsilon$ liefert Korollar 3.14 nur $n > \\abs{a - b}$, und das widerspricht nichts."
+            }
+          ],
+          "zeile": "Dann ist $\\varepsilon := \\abs{a - b} > 0$.",
+          "grund": "Der Betrag einer von $0$ verschiedenen Zahl ist positiv.",
+          "stuetzt": [
+            "ax-koerper"
+          ]
+        },
+        {
+          "frage": "Was liefert Korollar 3.14 für dieses $\\varepsilon$?",
+          "wahl": [
+            {
+              "md": "Ein $n \\in \\N$ mit $\\tfrac1n < \\abs{a - b}$",
+              "richtig": true
+            },
+            {
+              "md": "Ein $n \\in \\N$ mit $\\abs{a - b} < \\tfrac1n$",
+              "warum": "Falsche Richtung: Korollar 3.14 bringt $\\tfrac1n$ unter $\\varepsilon$, nicht darüber. So entsteht kein Widerspruch."
+            },
+            {
+              "md": "Ein $n \\in \\N$ mit $\\tfrac1n = \\abs{a - b}$",
+              "warum": "$\\abs{a - b}$ muss nicht die Form $\\tfrac1n$ haben, etwa $\\abs{a - b} = \\tfrac{\\sqrt2}{10}$."
+            }
+          ],
+          "zeile": "Nach Korollar 3.14 gibt es $n \\in \\N$ mit $\\tfrac1n < \\varepsilon = \\abs{a - b}$.",
+          "grund": "Korollar 3.14 mit $\\varepsilon = \\abs{a - b} > 0$.",
+          "stuetzt": [
+            "s-archimedes"
+          ]
+        },
+        {
+          "frage": "Wo liegt der Widerspruch?",
+          "wahl": [
+            {
+              "md": "Für dieses $n$ gilt $\\abs{a - b} \\le \\tfrac1n < \\abs{a - b}$",
+              "richtig": true
+            },
+            {
+              "md": "Nirgends, die Voraussetzung ist nur für ein $n$ verletzt",
+              "warum": "Die Voraussetzung gilt für **alle** $n$, also auch für dieses. Ein einziges verletztes $n$ genügt für den Widerspruch."
+            },
+            {
+              "md": "$\\abs{a - b} < 0$, weil $\\tfrac1n$ beliebig klein wird",
+              "warum": "Ein Betrag ist nie negativ, und nichts in der Rechnung liefert das. Der Widerspruch entsteht bei einem festen $n$."
+            }
+          ],
+          "zeile": "Nach Voraussetzung gilt für dieses $n$ aber $\\abs{a - b} \\le \\tfrac1n < \\abs{a - b}$, ein Widerspruch. Also ist $a = b$.",
+          "grund": "Eine Zahl kann nicht echt kleiner als sie selbst sein.",
+          "stuetzt": [
+            "ax-koerper"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Annahme ist $a \\ne b$, nicht die Verneinung der Voraussetzung.",
+          "$\\varepsilon = \\abs{a - b} > 0$ ist gesetzt.",
+          "Korollar 3.14 liefert ein $n$ mit $\\tfrac1n < \\abs{a - b}$.",
+          "Der Widerspruch entsteht mit der Voraussetzung für genau dieses $n$."
+        ]
+      }
     },
     {
       "id": "wohlordnung",
       "type": "multi",
+      "teil": "typen",
+      "label": "Minimum und Gaußklammer",
       "md": "Welche Mengen besitzen ein kleinstes Element?",
       "options": [
         {
@@ -322,67 +766,54 @@
       "explain": "Das Wohlordnungsprinzip gilt für Teilmengen von $\\N$ und allgemeiner für nach unten beschränkte Teilmengen von $\\Z$, aber nicht für Mengen reeller Zahlen."
     },
     {
-      "id": "dicht",
-      "type": "choice",
-      "label": "Anwendung",
-      "md": "Es sei $x > 0$ und $x < \\tfrac1n$ für alle $n \\in \\N$. Woraus folgt der Widerspruch?",
-      "options": [
+      "id": "gauss",
+      "type": "cloze",
+      "teil": "typen",
+      "md": "Die Gaußklammer $\\lfloor x \\rfloor$ ist die größte ganze Zahl $\\le x$ (Skript, Definition und Satz 4.8); dass es sie gibt, folgt aus Satz 3.13 und Satz 3.21. Bestimme:\n\n$\\lfloor 3{,}99 \\rfloor =$ {{0}} $\\qquad \\lfloor -0{,}5 \\rfloor =$ {{1}} $\\qquad \\lfloor -4 \\rfloor =$ {{2}}",
+      "blanks": [
         {
-          "md": "Nach dem archimedischen Prinzip gibt es ein $n$ mit $\\tfrac1n < x$.",
-          "correct": true
+          "accept": [
+            3
+          ],
+          "numeric": true
         },
         {
-          "md": "Aus $x > 0$ folgt $x \\ge 1$."
+          "accept": [
+            -1
+          ],
+          "numeric": true
         },
         {
-          "md": "Die Folge $\\tfrac1n$ ist monoton wachsend."
-        },
-        {
-          "md": "Es gibt kein kleinstes positives $\\tfrac1n$."
-        },
-        {
-          "md": "$x$ ist irrational."
+          "accept": [
+            -4
+          ],
+          "numeric": true
         }
       ],
-      "explain": "Wähle $\\varepsilon = x > 0$. Nach dem archimedischen Prinzip gibt es ein $n$ mit $\\tfrac1n < x$. Das widerspricht $x < \\tfrac1n$ für alle $n$.\n\nFolgerung: Ist $0 \\le x < \\tfrac1n$ für alle $n$, dann ist $x = 0$. Mit diesem Argument zeigt man, dass zwei Zahlen gleich sind, deren Abstand kleiner als jedes $\\tfrac1n$ ist. Es ist das Fundament jedes Grenzwertbeweises."
+      "hint": "Gesucht ist jeweils die größte ganze Zahl, die nicht größer ist als die gegebene Zahl.",
+      "explain": "$3 \\le 3{,}99 < 4$, $-1 \\le -0{,}5 < 0$ und $-4 \\le -4 < -3$. Bei ganzen Zahlen ändert die Gaußklammer nichts."
     },
     {
+      "id": "v2",
       "type": "truefalse",
-      "md": "Jeder angeordnete Körper ist archimedisch.",
-      "answer": false,
-      "explain": "Im Körper der rationalen Funktionen $\\mathbb{R}(x)$ (Vorzeichen des Leitkoeffizienten) ist $x$ größer als jede natürliche Zahl.",
-      "label": "Verständnis",
-      "id": "v1"
-    },
-    {
-      "type": "truefalse",
-      "md": "Jeder vollständige angeordnete Körper ist archimedisch.",
+      "teil": "typen",
+      "label": "Aussage prüfen",
+      "md": "$\\Q$ ist archimedisch: Zu jedem $q \\in \\Q$ gibt es $n \\in \\N$ mit $n > q$, obwohl $\\Q$ nicht vollständig ist.",
       "answer": true,
-      "explain": "Wären die natürlichen Zahlen beschränkt, gäbe es ein Supremum $s$ und ein $n > s - 1$, also $n + 1 > s$.",
-      "label": "Klausur",
-      "id": "v2"
+      "explain": "Wahr. Kurz: $\\Q \\subset \\R$, und Satz 3.13 gilt in $\\R$. Direkt: Für $q = \\tfrac{p}{m}$ mit $p \\in \\Z$, $m \\in \\N$ ist $q \\le \\abs{p} < \\abs{p} + 1 \\in \\N$. Die Vollständigkeit ist also hinreichend für das archimedische Prinzip, aber nicht notwendig."
     },
     {
-      "type": "numeric",
-      "label": "Klausur",
-      "md": "Bestimme das kleinste $n$ mit $\\tfrac1n < 0{,}003$.",
-      "answer": 334,
-      "tolerance": 0,
-      "placeholder": "n",
-      "explain": "$n > \\tfrac{1}{0{,}003} = 333{,}3\\ldots$, also $n = 334$.",
-      "id": "v3"
-    },
-    {
+      "id": "v4",
       "type": "truefalse",
+      "teil": "typen",
       "md": "Zwischen zwei verschiedenen rationalen Zahlen liegt stets eine irrationale.",
       "answer": true,
-      "explain": "$a + \\tfrac{b - a}{\\sqrt2}$ liegt dazwischen und ist irrational.",
-      "label": "Verständnis",
-      "id": "v4"
+      "explain": "Seien $a < b$ rational. $q := a + \\tfrac{b - a}{\\sqrt2}$ liegt dazwischen, weil $0 < \\tfrac{1}{\\sqrt2} < 1$. Wäre $q$ rational, so auch $\\sqrt2 = \\tfrac{b - a}{q - a}$. Das benutzt, dass $\\sqrt2$ irrational ist (Lemma 4.3)."
     },
     {
       "id": "neu1",
       "type": "gen",
+      "teil": "typen",
       "gen": "ana-archimedes",
       "level": 1,
       "label": "Neues ε"
@@ -390,6 +821,7 @@
     {
       "id": "neu2",
       "type": "gen",
+      "teil": "typen",
       "gen": "ana-archimedes",
       "level": 2,
       "label": "Neues ε"
@@ -397,6 +829,7 @@
     {
       "id": "neu3",
       "type": "gen",
+      "teil": "typen",
       "gen": "ana-archimedes",
       "level": 3,
       "label": "Zweierpotenzen"
@@ -404,26 +837,162 @@
     {
       "id": "neu4",
       "type": "gen",
+      "teil": "typen",
       "gen": "ana-archimedes",
       "level": 4
     },
     {
+      "id": "x41",
       "type": "gen",
+      "teil": "typen",
       "gen": "ana-archimedes",
-      "level": 4,
-      "id": "x41"
+      "level": 4
+    },
+    {
+      "id": "ana1-b02-3c",
+      "type": "gang",
+      "teil": "blatt",
+      "knoten": "b2-3c",
+      "label": "Blatt 2 · Aufgabe 3.3",
+      "titel": "Starke Induktion begründen",
+      "md": "Sei $n_0 \\in \\Z$. Im Schritt der starken Induktion darf man alle früheren Aussagen benutzen, nicht nur die letzte. Zeige, dass auch diese Variante alle $A(n)$ mit $n \\ge n_0$ liefert.",
+      "haben": [
+        "$n_0 \\in \\Z$, und $A(n_0)$ ist wahr",
+        "Für jedes ganze $n \\ge n_0$: Gilt $A(k)$ für alle ganzen $k$ mit $n_0 \\le k \\le n$, so gilt $A(n+1)$"
+      ],
+      "wollen": {
+        "md": "$A(n)$ gilt für alle ganzen $n \\ge n_0$"
+      },
+      "zuege": [
+        {
+          "frage": "Worauf führst du die Variante zurück?",
+          "wahl": [
+            {
+              "md": "Satz 3.20 für $B(n) :\\Leftrightarrow A(k)$ für alle ganzen $k \\in [n_0, n]$",
+              "richtig": true
+            },
+            {
+              "md": "Gewöhnliche Induktion direkt für die Aussagen $A(n)$",
+              "warum": "Im Schritt hätte man dann nur $A(n)$. Die Voraussetzung der Aufgabe verlangt aber alle $A(k)$ mit $n_0 \\le k \\le n$; mit $A(n)$ allein ist sie nicht anwendbar."
+            },
+            {
+              "md": "Satz 3.20 für $B(n) :\\Leftrightarrow A(n) \\text{ und } A(n-1)$",
+              "warum": "Die Voraussetzung braucht alle früheren Aussagen, nicht nur die letzten zwei. Außerdem ist $A(n_0 - 1)$ gar nicht erklärt."
+            }
+          ],
+          "zeile": "Für ganze $n \\ge n_0$ sei $B(n)$: $A(k)$ gilt für alle $k \\in \\Z$ mit $n_0 \\le k \\le n$. Wir zeigen $B(n)$ für alle $n \\ge n_0$ mit Satz 3.20.",
+          "grund": "$B(n)$ bündelt alles, was die starke Voraussetzung braucht, in einer einzigen Aussage.",
+          "stuetzt": [
+            "s-induktion-n0"
+          ]
+        },
+        {
+          "frage": "Warum gilt $B(n_0)$?",
+          "wahl": [
+            {
+              "md": "Einzige ganze Zahl in $[n_0, n_0]$ ist $n_0$; also $B(n_0) = A(n_0)$",
+              "richtig": true
+            },
+            {
+              "md": "$B(n_0)$ braucht $A(n_0)$ und $A(n_0 + 1)$; beides prüfen",
+              "warum": "$B(n_0)$ spricht nur über $k$ mit $n_0 \\le k \\le n_0$, also nur über $k = n_0$."
+            },
+            {
+              "md": "Aus der Voraussetzung mit $n = n_0 - 1$, da dann nichts zu prüfen ist",
+              "warum": "Die Voraussetzung gilt nur für $n \\ge n_0$. Mit $n = n_0 - 1$ darf man sie nicht anwenden; der Anfang $A(n_0)$ ist eigens gegeben."
+            }
+          ],
+          "zeile": "IA: Die einzige ganze Zahl $k$ mit $n_0 \\le k \\le n_0$ ist $n_0$. Also ist $B(n_0)$ die Aussage $A(n_0)$, und die ist wahr.",
+          "grund": "Der Anfang der Variante ist genau der Anfang für $B$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Gelte $B(n)$ für ein ganzes $n \\ge n_0$. Was liefert die Voraussetzung der Aufgabe?",
+          "wahl": [
+            {
+              "md": "Die Aussage $A(n+1)$, mit $B(n)$ als Prämisse",
+              "richtig": true
+            },
+            {
+              "md": "Unmittelbar die ganze Aussage $B(n+1)$",
+              "warum": "Die Voraussetzung liefert nur die eine Aussage $A(n+1)$. $B(n+1)$ verlangt alle $A(k)$ bis $n + 1$; das muss man noch zusammensetzen."
+            },
+            {
+              "md": "Nur $A(n)$, das schon in $B(n)$ steckt",
+              "warum": "$B(n)$ ist genau die Prämisse der Voraussetzung. Ihre Folgerung $A(n+1)$ darf man also ziehen."
+            }
+          ],
+          "zeile": "IS: Gelte $B(n)$ für ein ganzes $n \\ge n_0$. Dann gilt $A(k)$ für alle ganzen $k$ mit $n_0 \\le k \\le n$, nach Voraussetzung also $A(n+1)$.",
+          "grund": "$B(n)$ ist wörtlich die Prämisse der starken Voraussetzung.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Welche ganzen $k$ umfasst $B(n+1)$?",
+          "wahl": [
+            {
+              "md": "Die mit $n_0 \\le k \\le n$ und dazu $k = n + 1$",
+              "richtig": true
+            },
+            {
+              "md": "Nur $k = n + 1$, die anderen zählen nicht mehr",
+              "warum": "$B(n+1)$ spricht über alle $k$ von $n_0$ bis $n + 1$. Die früheren gehören dazu; sie liefert $B(n)$."
+            },
+            {
+              "md": "Die mit $n_0 \\le k \\le n$, $k = n + 1$ und die in $(n, n+1)$",
+              "warum": "Ganze Zahlen zwischen $n$ und $n + 1$ gibt es nicht (Satz 3.16). Über solche $k$ sagten weder $B(n)$ noch $A(n+1)$ etwas."
+            }
+          ],
+          "zeile": "Ist $k \\in \\Z$ mit $n_0 \\le k \\le n + 1$, so ist $k \\le n$ oder $k = n + 1$, denn $\\Z \\cap (n, n+1) = \\emptyset$ (Satz 3.16). Im ersten Fall gilt $A(k)$ nach $B(n)$, im zweiten nach Zeile 3. Also gilt $B(n+1)$.",
+          "grund": "Ohne ganze Zahlen zwischen $n$ und $n + 1$ zerfallen die $k$ in zwei Fälle, und beide sind abgedeckt.",
+          "stuetzt": [
+            "s-naechste-zahl"
+          ]
+        },
+        {
+          "frage": "Wie folgt nun $A(n)$ für alle $n \\ge n_0$?",
+          "wahl": [
+            {
+              "md": "Satz 3.20 gibt $B(n)$ für alle $n \\ge n_0$; darin steckt $A(n)$",
+              "richtig": true
+            },
+            {
+              "md": "Satz 3.7 gibt $B(n)$ für alle $n \\in \\N$; darin steckt $A(n)$",
+              "warum": "Der Startwert ist $n_0$, und der kann $0$ oder negativ sein. Satz 3.7 beginnt bei $1$; erst Satz 3.20 erlaubt den Anfang bei $n_0$."
+            },
+            {
+              "md": "Satz 3.20 gibt $B(n)$ für alle $n \\ge n_0$; daraus folgt nur $A(n_0)$",
+              "warum": "$B(n)$ enthält $A(k)$ für alle $k$ von $n_0$ bis $n$, insbesondere für $k = n$."
+            }
+          ],
+          "zeile": "Nach Satz 3.20 gilt $B(n)$ für alle ganzen $n \\ge n_0$. Mit $k = n$ folgt daraus $A(n)$ für alle ganzen $n \\ge n_0$.",
+          "grund": "Anfang und Schritt für $B$ sind gezeigt; $A(n)$ ist ein Teil von $B(n)$.",
+          "stuetzt": [
+            "s-induktion-n0"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Hilfsaussage $B(n)$: $A(k)$ für alle ganzen $k$ mit $n_0 \\le k \\le n$ ist definiert.",
+          "$B(n_0)$ ist als $A(n_0)$ erkannt.",
+          "Im Schritt liefert $B(n)$ mit der Voraussetzung $A(n+1)$.",
+          "$B(n+1)$ ist mit $\\Z \\cap (n, n+1) = \\emptyset$ (Satz 3.16) aus $B(n)$ und $A(n+1)$ zusammengesetzt.",
+          "Satz 3.20 ist für $B$ angewandt und $A(n)$ aus $B(n)$ abgelesen."
+        ]
+      }
     },
     {
       "id": "summary",
       "type": "summary",
+      "teil": "blatt",
       "md": "Das Wichtigste:",
       "points": [
-        "$\\N$ ist nach oben unbeschränkt. Das folgt aus der Vollständigkeit, nicht aus den Rechenregeln allein.",
-        "Zu jedem $\\varepsilon > 0$ gibt es $n$ mit $\\tfrac1n < \\varepsilon$: Es gibt keine unendlich kleinen positiven Zahlen.",
-        "Jede nichtleere Teilmenge von $\\N$ hat ein kleinstes Element.",
-        "$\\lfloor x \\rfloor$ ist die größte ganze Zahl $\\le x$, auch für negative $x$.",
-        "Archimedes folgt aus der Vollständigkeit, nicht aus den Anordnungsaxiomen allein.",
-        "Das archimedische Prinzip folgt aus der Vollständigkeit."
+        "$\\N$ ist nach oben unbeschränkt; der Beweis braucht (V), Körper- und Anordnungsaxiome reichen nicht (Satz 3.13).",
+        "Zu jedem $\\varepsilon > 0$ gibt es $n_0$ mit $\\tfrac1n < \\varepsilon$ für alle $n \\ge n_0$ (Korollar 3.14).",
+        "Gilt $\\abs{a - b} \\le \\tfrac1n$ für alle $n$, so ist $a = b$.",
+        "Zwischen $n$ und $n + 1$ liegt keine ganze Zahl.",
+        "Nichtleere, nach unten beschränkte Teilmengen von $\\Z$ haben ein Minimum, nach oben beschränkte ein Maximum; $\\lfloor x \\rfloor$ ist das Maximum von $\\set{k \\in \\Z : k \\le x}$.",
+        "Starke Induktion ist gewöhnliche Induktion für die Aussage »$A(k)$ für alle $n_0 \\le k \\le n$«."
       ]
     }
   ]

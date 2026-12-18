@@ -2,7 +2,7 @@
   "id": "ana1-gleichmaessig",
   "title": "Gleichmäßige Konvergenz",
   "subtitle": "Wenn ganze Funktionen gegen eine Funktion streben",
-  "source": "Skript Jarohs, Kapitel 16",
+  "source": "Skript Jarohs, Kapitel 16 (Definition 16.1 bis Satz 16.6) und Satz 14.37",
   "vault": [
     {
       "path": "02 Wiki/Mathematik/11 Analysis I/Gleichmäßige Konvergenz.md",
@@ -13,11 +13,21 @@
       "title": "Konvergenz von Folgen"
     }
   ],
+  "teile": {
+    "film": "Der ganze Graph im Schlauch",
+    "begriff": "Punktweise und gleichmäßig",
+    "satz": "Was gleichmäßige Konvergenz rettet",
+    "beweis": "Drei Drittel",
+    "typen": "Nachweisen, widerlegen, vertauschen"
+  },
+  "moved": {
+    "v4": "ana1-funktionenreihen"
+  },
   "steps": [
     {
       "id": "film",
       "type": "anim",
-      "md": "Die Funktionen $f_n(x) = x^n$ auf $[0, 1]$. Für jedes feste $x < 1$ geht $x^n \\to 0$, bei $x = 1$ bleibt der Wert $1$. Der blaue Schlauch hat die Breite $\\varepsilon = 0{,}1$ um die Nullfunktion.",
+      "md": "Die Funktionen $f_n(x) = x^n$ auf $[0, 1]$. Für jedes feste $x < 1$ geht $x^n \\to 0$, bei $x = 1$ bleibt der Wert $1$. Der Schlauch hat die Breite $\\varepsilon = 0{,}1$ um die Nullfunktion.",
       "widget": "plot",
       "params": {
         "x": [
@@ -94,7 +104,7 @@
           "dur": 1400
         },
         {
-          "caption": "$n = 40$: Fast der ganze Graph liegt im Schlauch. Aber kurz vor $x = 1$ schnellt er immer nach oben auf $1$. Für jedes $n$ gibt es Stellen mit $x^n > 0{,}1$, etwa $x = 0{,}1^{1/n}$.",
+          "caption": "$n = 40$: Fast der ganze Graph liegt im Schlauch. Aber kurz vor $x = 1$ schnellt er immer nach oben auf $1$. Für jedes $n$ gibt es Stellen weit außerhalb, etwa $x = 0{,}5^{1/n}$ mit $x^n = 0{,}5$.",
           "to": {
             "n": 40
           },
@@ -115,19 +125,21 @@
             "c": 0.8
           }
         }
-      ]
+      ],
+      "teil": "film"
     },
     {
       "id": "intuition",
       "type": "text",
-      "md": "**Punktweise:** $f_n(x)$ konvergiert an jeder Stelle einzeln, das $n_0$ darf von $x$ abhängen. **Gleichmäßig:** ein $n_0$ für alle $x$, ab dem der ganze Graph im $\\varepsilon$-Schlauch um die Grenzfunktion liegt. Bei $x^n$ auf $[0, 1)$ klappt das nicht.",
-      "more": "Bei einer Folge von **Funktionen** kann man an jeder Stelle $x$ einzeln fragen, ob $f_n(x)$ konvergiert. Das ist **punktweise Konvergenz**. Das Problem: Das nötige $n_0$ darf von $x$ abhängen, und bei $x^n$ wird es beliebig groß, je näher $x$ an $1$ liegt.\n\n**Gleichmäßige Konvergenz** verlangt mehr: ein einziges $n_0$, das für **alle** $x$ zugleich funktioniert. Bildlich: Ab $n_0$ liegt der **ganze Graph** von $f_n$ im $\\varepsilon$-Schlauch um die Grenzfunktion. Man misst den Abstand zweier Funktionen durch den größten Abstand ihrer Werte, $\\sup_x |f_n(x) - f(x)|$, und verlangt, dass er gegen $0$ geht.\n\nWarum der Aufwand? Weil nur gleichmäßige Konvergenz gute Eigenschaften vererbt. Der gleichmäßige Grenzwert stetiger Funktionen ist stetig, und man darf Grenzwert und Integral vertauschen. Bei $x^n$ auf $[0, 1]$ geht genau das schief: Die Grenzfunktion springt."
+      "md": "**Punktweise:** $f_n(x)$ konvergiert an jeder Stelle einzeln, der Index $N$ darf von $x$ abhängen. **Gleichmäßig:** ein $N$ für alle $x$, ab dem der ganze Graph im $\\varepsilon$-Schlauch um die Grenzfunktion liegt. Bei $x^n$ auf $[0, 1)$ klappt das nicht.",
+      "more": "Bei einer Folge von **Funktionen** kann man an jeder Stelle $x$ einzeln fragen, ob $f_n(x)$ konvergiert. Das ist **punktweise Konvergenz**. Das nötige $N$ darf dabei von $x$ abhängen, und bei $x^n$ wird es beliebig groß, je näher $x$ an $1$ liegt.\n\n**Gleichmäßige Konvergenz** verlangt mehr: ein einziges $N$, das für **alle** $x$ zugleich passt. Bildlich: Ab $N$ liegt der **ganze Graph** von $f_n$ im $\\varepsilon$-Schlauch um die Grenzfunktion. Gemessen wird der Abstand zweier Funktionen durch den größten Abstand ihrer Werte, $\\sup_x |f_n(x) - f(x)|$, und dieser soll gegen $0$ gehen.\n\nWarum der Aufwand? Gleichmäßige Konvergenz rettet Eigenschaften, die punktweise verloren gehen: Der gleichmäßige Grenzwert stetiger Funktionen ist stetig, und Integral und Grenzwert dürfen vertauscht werden. Bei Ableitungen reicht selbst das nicht: Dort müssen die **Ableitungen** gleichmäßig konvergieren.",
+      "teil": "begriff"
     },
     {
       "id": "definition",
       "type": "text",
-      "md": "**Punktweise:** $f_n(x) \\to f(x)$ für jedes $x$. **Gleichmäßig:** $\\sup_x |f_n(x) - f(x)| \\to 0$. Der Unterschied ist die Reihenfolge der Quantoren: $\\forall x\\ \\exists n_0$ gegen $\\exists n_0\\ \\forall x$. Gleichmäßige Grenzwerte stetiger Funktionen sind stetig.",
-      "more": "> [!definition] Punktweise und gleichmäßige Konvergenz\n> $f_n: D \\to \\R$ konvergiert **punktweise** gegen $f$, wenn $f_n(x) \\to f(x)$ für jedes $x \\in D$.\n> $f_n$ konvergiert **gleichmäßig** gegen $f$, wenn\n> $$\\sup_{x \\in D} |f_n(x) - f(x)| \\to 0,$$\n> das heißt: $\\forall \\varepsilon > 0\\ \\exists n_0\\ \\forall n \\ge n_0\\ \\forall x \\in D: |f_n(x) - f(x)| < \\varepsilon$.\n\nDer Unterschied liegt nur in der Reihenfolge der Quantoren: Bei punktweiser Konvergenz steht $\\forall x$ vor $\\exists n_0$, bei gleichmäßiger dahinter.\n\n> [!satz] Stetigkeit vererbt sich\n> Sind alle $f_n$ stetig und konvergiert $f_n$ gleichmäßig gegen $f$, dann ist $f$ stetig. Außerdem gilt auf $[a, b]$: $\\int_a^b f_n\\,dx \\to \\int_a^b f\\,dx$."
+      "teil": "begriff",
+      "md": "> [!definition] Punktweise und gleichmäßige Konvergenz (Definition 16.1)\n> Sei $D \\subset \\C$ und seien $f, f_n\\colon D \\to \\C$. Die Folge $(f_n)$ konvergiert\n> - **punktweise** gegen $f$, wenn $f_n(z) \\to f(z)$ für jedes $z \\in D$ gilt;\n> - **gleichmäßig** gegen $f$, wenn $f_n - f$ für fast alle $n$ beschränkt ist und $\\|f_n - f\\|_\\infty = \\sup_{z \\in D} |f_n(z) - f(z)| \\to 0$ gilt.\n\nAusgeschrieben unterscheiden sich die beiden nur in der Stellung von $\\forall z$: punktweise $\\forall z\\ \\forall \\varepsilon > 0\\ \\exists N\\ \\forall n \\ge N: |f_n(z) - f(z)| < \\varepsilon$, gleichmäßig $\\forall \\varepsilon > 0\\ \\exists N\\ \\forall n \\ge N\\ \\forall z \\in D: |f_n(z) - f(z)| < \\varepsilon$. Im zweiten Fall darf $N$ nicht von $z$ abhängen.\n\nGleichmäßige Konvergenz ist Konvergenz bezüglich der Supremumsnorm; für beschränkte Funktionen ist das die Konvergenz im metrischen Raum $(B(D, \\C), \\|\\cdot\\|_\\infty)$. Aus gleichmäßiger folgt punktweise Konvergenz gegen dieselbe Funktion, denn $|f_n(z) - f(z)| \\le \\|f_n - f\\|_\\infty$ für jedes $z$ (Bemerkung 16.2).\n\n> [!beispiel] Beispiel\n> $f_n(x) = x^n$ auf $[0, q]$ mit $0 < q < 1$: $\\|f_n - 0\\|_\\infty = q^n \\to 0$, also gleichmäßig gegen $0$.\n\n> [!beispiel] Nichtbeispiel\n> $f_n(x) = x^n$ auf $[0, 1]$ konvergiert punktweise gegen $f$ mit $f(x) = 0$ für $x < 1$ und $f(1) = 1$. Bei $x_n = 2^{-1/n}$ ist $f_n(x_n) = \\tfrac12$, also $\\|f_n - f\\|_\\infty \\ge \\tfrac12$ für alle $n$: nicht gleichmäßig (Bemerkung 16.2)."
     },
     {
       "id": "schlauch",
@@ -197,67 +209,8 @@
           "n": 29
         }
       },
-      "explain": "$0{,}9^{28} \\approx 0{,}052$, $0{,}9^{29} \\approx 0{,}047$. Ab $n = 29$ liegt der ganze Graph im Schlauch, für alle $x \\in [0;\\ 0{,}9]$ gleichzeitig. Das ist gleichmäßige Konvergenz: ein $n_0$ für alle Stellen."
-    },
-    {
-      "id": "ve1",
-      "type": "anim",
-      "md": "**$x^n$ auf $[0, 1)$:** punktweise, aber nicht gleichmäßig konvergent.",
-      "widget": "derivation",
-      "params": {
-        "start": 0,
-        "lines": [
-          {
-            "tex": "x^n \\to 0 \\text{ für } 0 \\le x < 1",
-            "why": "Jede Stelle einzeln."
-          },
-          {
-            "tex": "\\sup_{0 \\le x < 1} |x^n - 0| = 1",
-            "why": "Nahe bei $1$ ist $x^n$ fast $1$, für jedes $n$."
-          },
-          {
-            "tex": "\\sup \\not\\to 0",
-            "why": "Kein gemeinsames $n_0$ für alle $x$."
-          },
-          {
-            "tex": "\\sup_{0 \\le x \\le 1/2} x^n = 2^{-n} \\to 0",
-            "why": "Auf $[0, \\tfrac12]$ dagegen gleichmäßig."
-          }
-        ]
-      },
-      "int": [
-        "k"
-      ],
-      "timeline": [
-        {
-          "caption": "Punktweise.",
-          "to": {
-            "k": 1
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Supremum.",
-          "to": {
-            "k": 2
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Nicht gleichmäßig.",
-          "to": {
-            "k": 3
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Kleineres Intervall.",
-          "to": {
-            "k": 4
-          },
-          "dur": 900
-        }
-      ]
+      "explain": "$0{,}9^{28} \\approx 0{,}052$, $0{,}9^{29} \\approx 0{,}047$. Ab $n = 29$ liegt der ganze Graph im Schlauch, für alle $x \\in [0;\\ 0{,}9]$ zugleich. Das ist gleichmäßige Konvergenz: ein $N$ für alle Stellen.",
+      "teil": "begriff"
     },
     {
       "id": "notiz",
@@ -336,7 +289,8 @@
           }
         ],
         "explain": "Für festes $x < 1$ geht $x^n \\to 0$. Aber für jedes $n$ gibt es $x$ nahe $1$ mit $x^n > \\tfrac12$, also bleibt der Abstand im Supremum $1$."
-      }
+      },
+      "teil": "begriff"
     },
     {
       "id": "notiz2",
@@ -398,55 +352,345 @@
         "md": "Für $a_n = \\tfrac1n$ und $\\varepsilon = 0{,}01$: Welches ist das kleinste $n_0$, sodass $|a_n| < \\varepsilon$ für alle $n \\ge n_0$?",
         "answer": 101,
         "explain": "$\\tfrac1n < 0{,}01$ heißt $n > 100$. Bei $n = 100$ gilt nur Gleichheit."
-      }
+      },
+      "teil": "begriff"
     },
     {
-      "type": "choice",
-      "md": "Was folgt aus gleichmäßiger Konvergenz stetiger Funktionen $f_n \\to f$?",
-      "options": [
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 16.3 (Stetigkeit vererbt sich)\n> Sind alle $f_n\\colon D \\to \\C$ stetig und konvergiert $(f_n)$ gleichmäßig gegen $f$, so ist $f$ stetig.\n>\n> Ohne Gleichmäßigkeit falsch: $x^n$ auf $[0, 1]$ hat stetige Glieder und eine springende Grenzfunktion.\n\n> [!satz] Satz 16.4 (Integral und Grenzwert)\n> Sind $f_n\\colon [a, b] \\to \\C$ stetig und konvergiert $(f_n)$ gleichmäßig gegen $f$, so gilt $\\int_a^b f(x)\\,dx = \\lim_{n \\to \\infty} \\int_a^b f_n(x)\\,dx$.\n>\n> Ein Satz Beweis: $f$ ist stetig nach Satz 16.3, und die Standardabschätzung gibt $\\bigl|\\int_a^b (f_n - f)\\,dx\\bigr| \\le \\|f_n - f\\|_\\infty\\,(b - a) \\to 0$.\n\nGleichmäßig ist nötig (Bemerkung 16.5): $f_n(t) = n t e^{-n t^2}$ auf $[0, 1]$ geht punktweise gegen $0$, aber $\\int_0^1 f_n(t)\\,dt = \\tfrac{1 - e^{-n}}{2} \\to \\tfrac12 \\ne 0$. Stetig muss dagegen nichts sein: Gleichmäßige Grenzwerte integrierbarer Funktionen sind integrierbar."
+    },
+    {
+      "id": "satz2",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 16.6 (Ableitung und Grenzwert)\n> Sei $D \\subset \\C$ konvex und seien $f_n\\colon D \\to \\C$ stetig differenzierbar. Gilt $f_n \\to f$ punktweise und $f_n' \\to g$ **gleichmäßig**, so ist $f$ stetig differenzierbar mit $f' = g$.\n\nWarum die Voraussetzungen:\n- **Die Ableitungen** müssen gleichmäßig konvergieren, die $f_n$ allein reichen nicht. $f_n(x) = \\tfrac{\\sin(nx)}{n}$ geht gleichmäßig gegen $0$, aber $f_n'(x) = \\cos(nx)$ konvergiert nicht (bei $x = \\pi$ ist es $(-1)^n$). Und $\\sqrt{x^2 + \\tfrac1n} \\to |x|$ gleichmäßig auf $\\R$, doch $|x|$ ist in $0$ nicht differenzierbar.\n- **Konvex** (Definition 14.36): Mit $x, y \\in D$ liegt die ganze Strecke $\\lambda x + (1 - \\lambda)y$, $\\lambda \\in [0, 1]$, in $D$. Eine Kreisscheibe ist konvex, $\\C \\setminus \\set{0}$ nicht (die Strecke von $1$ nach $-1$ trifft $0$). Der Beweis braucht die Strecke. Bei offenem $D$ ist Konvexität entbehrlich: Man wendet den Satz auf eine kleine Kreisscheibe um jeden Punkt an, ein Gegenbeispiel gibt es dann nicht. Nötig wird sie bei Mengen, deren Stücke sich nur an einem Punkt häufen. Auf $D = \\set{0} \\cup \\bigcup_{k \\ge 1} [\\tfrac{1}{2k+1}, \\tfrac{1}{2k}]$ sei $f = \\tfrac1k$ auf dem $k$-ten Stück und $f(0) = 0$; $f_n$ stimme auf den Stücken mit $k \\le n$ mit $f$ überein und sei sonst $0$. Jedes $f_n$ ist nahe $0$ gleich $0$ und auf jedem Stück konstant, also gilt $f_n' = 0 \\to 0$ gleichmäßig und $f_n \\to f$ punktweise. Trotzdem ist $f'(0) = 2$, denn auf dem $k$-ten Stück liegt $\\tfrac{f(x)}{x}$ zwischen $2$ und $2 + \\tfrac1k$.\n\nBeweisidee: Für konvexes $D$ gilt $f_n(x) - f_n(y) = \\int_0^1 f_n'(tx + (1 - t)y)\\,dt\\,(x - y)$ (Satz 14.37). Mit Satz 16.4 wird daraus $\\tfrac{f(x) - f(y)}{x - y} = \\int_0^1 g(tx + (1 - t)y)\\,dt$; hält man $y$ fest und lässt $x \\to y$, strebt das Integral gegen $g(y)$, weil $g$ als gleichmäßiger Grenzwert stetig ist."
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-glm-stetig",
+      "teil": "beweis",
+      "knoten": "s-glm-stetig",
+      "titel": "Stetigkeit vererbt sich",
+      "md": "Beweise Satz 16.3: Ein gleichmäßiger Grenzwert stetiger Funktionen ist stetig.",
+      "haben": [
+        "$f_n\\colon D \\to \\C$ stetig für alle $n$",
+        "$f_n \\to f$ gleichmäßig auf $D$"
+      ],
+      "wollen": {
+        "md": "$f$ ist stetig auf $D$",
+        "entpackt": "$\\forall a \\in D\\ \\forall \\varepsilon > 0\\ \\exists \\delta > 0\\ \\forall z \\in B_\\delta(a) \\cap D:\\ |f(z) - f(a)| < \\varepsilon$"
+      },
+      "zuege": [
         {
-          "md": "$f$ ist stetig.",
-          "correct": true
+          "frage": "Womit beginnt der Beweis?",
+          "wahl": [
+            {
+              "md": "$a \\in D$ und $\\varepsilon > 0$ beliebig festhalten",
+              "richtig": true
+            },
+            {
+              "md": "Ein $z \\in D$ festhalten und $f_n(z) \\to f(z)$ nutzen",
+              "warum": "Das ist der punktweise Blick. Er sagt etwas an einer Stelle, aber nichts darüber, wie $f$ sich nahe $a$ verhält."
+            },
+            {
+              "md": "Ein $\\delta > 0$ wählen, das für alle $\\varepsilon$ passt",
+              "warum": "$\\delta$ darf von $\\varepsilon$ abhängen und muss es meist: Für $f(x) = 2x$ braucht $\\varepsilon$ schon $\\delta \\le \\tfrac{\\varepsilon}{2}$."
+            }
+          ],
+          "zeile": "Sei $a \\in D$ und $\\varepsilon > 0$.",
+          "grund": "Das Ziel beginnt mit »für alle $a$, für alle $\\varepsilon$«.",
+          "stuetzt": [
+            "s-eps-delta"
+          ]
         },
         {
-          "md": "$f$ ist differenzierbar.",
-          "why": "$\\sqrt{x^2 + 1/n} \\to |x|$ gleichmäßig, aber $|x|$ ist in $0$ nicht differenzierbar."
+          "frage": "Wie setzt du die gleichmäßige Konvergenz ein?",
+          "wahl": [
+            {
+              "md": "$N$ mit $\\|f - f_n\\|_\\infty < \\tfrac{\\varepsilon}{3}$ für $n \\ge N$; dann $f_N$ festhalten",
+              "richtig": true
+            },
+            {
+              "md": "Zu jedem $z$ ein $N_z$ mit $|f(z) - f_{N_z}(z)| < \\tfrac{\\varepsilon}{3}$",
+              "warum": "Dann vergleicht man an jeder Stelle mit einer anderen Funktion, und keine einzelne stetige Funktion liegt überall nah an $f$. So scheitert das Argument bei $x^n$ auf $[0, 1]$."
+            },
+            {
+              "md": "$N$ mit $\\|f - f_N\\|_\\infty < \\varepsilon$; dann $f_N$ festhalten",
+              "warum": "Der Abstand zu $f_N$ geht zweimal in die Abschätzung ein. Mit $\\varepsilon$ statt $\\tfrac{\\varepsilon}{3}$ bleibt am Ende nur $< 2\\varepsilon + \\tfrac{\\varepsilon}{3}$."
+            }
+          ],
+          "zeile": "Wähle $N$ mit $\\|f - f_n\\|_\\infty < \\tfrac{\\varepsilon}{3}$ für alle $n \\ge N$; insbesondere $|f(z) - f_N(z)| < \\tfrac{\\varepsilon}{3}$ für alle $z \\in D$.",
+          "grund": "Gleichmäßige Konvergenz mit der Toleranz $\\tfrac{\\varepsilon}{3}$; die Schranke gilt für alle $z$ zugleich.",
+          "stuetzt": [
+            "def-glm-konvergenz"
+          ]
         },
         {
-          "md": "Die Folge ist monoton."
+          "frage": "Woher kommt $\\delta$?",
+          "wahl": [
+            {
+              "md": "Aus der Stetigkeit von $f_N$ in $a$, mit Toleranz $\\tfrac{\\varepsilon}{3}$",
+              "richtig": true
+            },
+            {
+              "md": "Aus der Stetigkeit von $f$ in $a$, mit Toleranz $\\tfrac{\\varepsilon}{3}$",
+              "warum": "Die Stetigkeit von $f$ soll erst bewiesen werden; benutzen darf man sie nicht."
+            },
+            {
+              "md": "Als $\\delta := \\|f - f_N\\|_\\infty$",
+              "warum": "Diese Zahl misst Abstände von Funktionswerten, nicht von Stellen, und sie kann $0$ sein, etwa wenn alle $f_n = f$ sind. Dann wäre $\\delta = 0$."
+            }
+          ],
+          "zeile": "$f_N$ ist in $a$ stetig; zur Toleranz $\\tfrac{\\varepsilon}{3}$ gehört also ein $\\delta > 0$, so dass $|f_N(z) - f_N(a)| < \\tfrac{\\varepsilon}{3}$ für jedes $z \\in D$ mit $|z - a| < \\delta$.",
+          "grund": "$\\varepsilon$-$\\delta$-Stetigkeit der einen, festen Funktion $f_N$.",
+          "stuetzt": [
+            "s-eps-delta"
+          ]
         },
         {
-          "md": "$f$ ist konstant."
+          "frage": "Wie zerlegst du $|f(z) - f(a)|$?",
+          "wahl": [
+            {
+              "md": "Über die Zwischenwerte $f_N(z)$ und $f_N(a)$",
+              "richtig": true
+            },
+            {
+              "md": "Nur über den Zwischenwert $f_N(a)$",
+              "warum": "Dann bleibt $|f(z) - f_N(a)|$ stehen, und darüber sagt keine Voraussetzung direkt etwas: Es mischt den Wechsel von $f$ zu $f_N$ mit dem Wechsel von $z$ zu $a$."
+            },
+            {
+              "md": "Über $f_n(z)$ und $f_n(a)$ mit einem $n$, das von $z$ abhängt",
+              "warum": "$\\delta$ stammt aus der Stetigkeit der einen Funktion $f_N$. Für ein anderes $f_n$ gilt die Abschätzung des mittleren Summanden nicht."
+            }
+          ],
+          "zeile": "Für $z \\in B_\\delta(a) \\cap D$ gilt $|f(z) - f(a)| \\le |f(z) - f_N(z)| + |f_N(z) - f_N(a)| + |f_N(a) - f(a)| \\le 2\\|f - f_N\\|_\\infty + |f_N(z) - f_N(a)| < \\tfrac{2\\varepsilon}{3} + \\tfrac{\\varepsilon}{3} = \\varepsilon$. Da $a$ und $\\varepsilon$ beliebig waren, ist $f$ stetig.",
+          "grund": "Dreiecksungleichung; die beiden äußeren Summanden sind durch $\\|f - f_N\\|_\\infty$ beschränkt, weil diese Schranke an jeder Stelle gilt.",
+          "stuetzt": [
+            "def-glm-konvergenz"
+          ]
         }
       ],
-      "explain": "Der $\\tfrac\\varepsilon3$-Beweis braucht genau ein $n$, das für alle $x$ zugleich passt.",
-      "label": "Vererbung",
-      "id": "vq1"
+      "reinschrift": {
+        "kriterien": [
+          "$a \\in D$ und $\\varepsilon > 0$ stehen fest, bevor $N$ und $\\delta$ gewählt werden.",
+          "$N$ kommt aus der gleichmäßigen Konvergenz mit $\\tfrac{\\varepsilon}{3}$, und es wird eine feste Funktion $f_N$ benutzt.",
+          "$\\delta$ kommt aus der Stetigkeit von $f_N$ in $a$.",
+          "Die Dreiecksungleichung läuft über $f_N(z)$ und $f_N(a)$; beide äußeren Summanden sind durch $\\|f - f_N\\|_\\infty < \\tfrac{\\varepsilon}{3}$ beschränkt."
+        ]
+      }
     },
     {
       "id": "stetig-beweis",
       "type": "choice",
-      "label": "Beweis",
+      "label": "Wo die Gleichmäßigkeit eingeht",
       "md": "Bei der $\\tfrac\\varepsilon3$-Abschätzung für den gleichmäßigen Grenzwert stetiger Funktionen: An welcher Stelle wird die Gleichmäßigkeit gebraucht?",
       "options": [
         {
-          "md": "Man wählt ein $n$, für das $|f_n(x) - f(x)| < \\tfrac\\varepsilon3$ für alle $x$ zugleich gilt.",
+          "md": "bei der Wahl eines $n$, das für alle $x$ zugleich passt",
           "correct": true
         },
         {
-          "md": "bei der Stetigkeit von $f_n$ in $x_0$"
+          "md": "bei der Stetigkeit von $f_n$ in $x_0$",
+          "why": "Dass $f_n$ stetig ist, ist Voraussetzung; über die Konvergenz wird dort nichts benutzt."
         },
         {
-          "md": "bei der Dreiecksungleichung"
+          "md": "bei der Dreiecksungleichung",
+          "why": "Die Dreiecksungleichung gilt immer, auch wenn die Folge nur punktweise konvergiert."
         },
         {
-          "md": "bei der Wahl von $\\delta$ für $f$"
+          "md": "bei der Wahl von $\\delta$ für $f$",
+          "why": "Das $\\delta$ wird für $f_n$ gewählt, nicht für $f$; dass $f$ stetig ist, soll ja erst herauskommen."
         },
         {
-          "md": "gar nicht, punktweise Konvergenz reicht"
+          "md": "gar nicht, punktweise Konvergenz reicht",
+          "why": "$x^n$ konvergiert auf $[0, 1]$ punktweise gegen eine Funktion mit Sprung; punktweise reicht also nicht."
         }
       ],
-      "explain": "Sei $\\varepsilon > 0$. Wähle $n$ mit $|f_n(x) - f(x)| < \\tfrac\\varepsilon3$ für **alle** $x$; hier wird die Gleichmäßigkeit gebraucht. Weil $f_n$ stetig ist, gibt es $\\delta > 0$ mit $|f_n(x) - f_n(x_0)| < \\tfrac\\varepsilon3$ für $|x - x_0| < \\delta$. Dann ist\n\n$$|f(x) - f(x_0)| \\le |f(x) - f_n(x)| + |f_n(x) - f_n(x_0)| + |f_n(x_0) - f(x_0)| < \\tfrac\\varepsilon3 + \\tfrac\\varepsilon3 + \\tfrac\\varepsilon3 = \\varepsilon.$$\n\nBei nur punktweiser Konvergenz könnte $n$ von $x$ abhängen, und der erste Summand wäre nicht für alle $x$ zugleich klein. Das ist der Grund, warum $x^n$ auf $[0, 1]$ eine springende Grenzfunktion haben darf."
+      "explain": "Sei $\\varepsilon > 0$. Wähle $n$ mit $|f_n(x) - f(x)| < \\tfrac\\varepsilon3$ für **alle** $x$; hier wird die Gleichmäßigkeit gebraucht. Weil $f_n$ stetig ist, gibt es $\\delta > 0$ mit $|f_n(x) - f_n(x_0)| < \\tfrac\\varepsilon3$ für $|x - x_0| < \\delta$. Dann ist\n\n$$|f(x) - f(x_0)| \\le |f(x) - f_n(x)| + |f_n(x) - f_n(x_0)| + |f_n(x_0) - f(x_0)| < \\tfrac\\varepsilon3 + \\tfrac\\varepsilon3 + \\tfrac\\varepsilon3 = \\varepsilon.$$\n\nBei nur punktweiser Konvergenz könnte $n$ von $x$ abhängen, und der erste Summand wäre nicht für alle $x$ zugleich klein. Das ist der Grund, warum $x^n$ auf $[0, 1]$ eine springende Grenzfunktion haben darf.",
+      "teil": "beweis"
+    },
+    {
+      "type": "gang",
+      "id": "ana1-t-glm-nachweis",
+      "teil": "typen",
+      "label": "Gleichmäßige Konvergenz nachweisen",
+      "titel": "Eine Schranke für alle x",
+      "md": "Zeige, dass $f_n(x) = \\tfrac{x}{1 + n x^2}$ auf $\\R$ gleichmäßig konvergiert.",
+      "haben": [
+        "$f_n\\colon \\R \\to \\R$, $f_n(x) = \\tfrac{x}{1 + n x^2}$ für $n \\in \\N$"
+      ],
+      "wollen": {
+        "md": "$(f_n)$ konvergiert auf $\\R$ gleichmäßig",
+        "entpackt": "Es gibt $f\\colon \\R \\to \\R$ mit $\\|f_n - f\\|_\\infty = \\sup_{x \\in \\R} |f_n(x) - f(x)| \\to 0$."
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "x": [
+            -3,
+            3
+          ],
+          "y": [
+            -0.6,
+            0.6
+          ],
+          "vars": [
+            {
+              "name": "n",
+              "min": 1,
+              "max": 30,
+              "value": 1,
+              "hidden": true
+            },
+            {
+              "name": "b",
+              "min": 0,
+              "max": 1,
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "expr": "x/(1 + n*x^2)",
+              "samples": 400
+            }
+          ],
+          "hbands": [
+            {
+              "y": "b > 0 ? 0 : 5",
+              "eps": "b/(2*sqrt(n))",
+              "color": "accent"
+            }
+          ],
+          "readout": "$n = {n|0}$"
+        },
+        "caption": "$f_n(x) = \\tfrac{x}{1 + n x^2}$ für $n = 1$."
+      },
+      "zuege": [
+        {
+          "frage": "Gegen welche Funktion kann $(f_n)$ überhaupt gleichmäßig konvergieren?",
+          "wahl": [
+            {
+              "md": "Nur gegen den punktweisen Grenzwert, hier $f = 0$",
+              "richtig": true
+            },
+            {
+              "md": "Gegen $f(x) = x$, denn nahe $0$ ist $f_n(x) \\approx x$",
+              "warum": "Die Näherung $f_n(x) \\approx x$ gilt nur für $|x|$ deutlich unter $\\tfrac{1}{\\sqrt n}$, ein Bereich, der mit $n$ schrumpft. An jeder festen Stelle $x \\ne 0$ geht $f_n(x)$ gegen $0$, nicht gegen $x$."
+            },
+            {
+              "md": "Gegen $f(x) = \\tfrac1x$ auf $\\R \\setminus \\set{0}$",
+              "warum": "Für großes $n$ ist $f_n(x) \\approx \\tfrac{x}{n x^2} = \\tfrac{1}{nx}$, und das geht gegen $0$, nicht gegen $\\tfrac1x$."
+            }
+          ],
+          "zeile": "Es ist $f_n(0) = 0$, und für $x \\ne 0$ gilt $|f_n(x)| \\le \\tfrac{|x|}{n x^2} = \\tfrac{1}{n|x|} \\to 0$. Also $f_n \\to f = 0$ punktweise, und nur $f = 0$ kommt als gleichmäßiger Grenzwert in Frage.",
+          "grund": "Gleichmäßige Konvergenz zieht punktweise Konvergenz gegen dieselbe Funktion nach sich.",
+          "szene": {
+            "to": {
+              "n": 6
+            },
+            "int": [
+              "n"
+            ],
+            "dur": 1200,
+            "caption": "An jeder festen Stelle gehen die Werte gegen $0$."
+          },
+          "stuetzt": [
+            "def-glm-konvergenz"
+          ]
+        },
+        {
+          "frage": "Reicht die Schranke $\\tfrac{1}{n|x|}$ für die Gleichmäßigkeit?",
+          "wahl": [
+            {
+              "md": "Nein, die Schranke muss ohne $x$ auskommen",
+              "richtig": true
+            },
+            {
+              "md": "Ja, $\\tfrac{1}{n|x|} \\to 0$ gilt für jedes $x \\ne 0$",
+              "warum": "Das ist nur punktweise. Das Supremum von $\\tfrac{1}{n|x|}$ über $x \\ne 0$ ist für jedes $n$ unendlich."
+            },
+            {
+              "md": "Ja, für $|x| \\ge 1$ ist $\\tfrac{1}{n|x|} \\le \\tfrac1n$",
+              "warum": "Damit ist nur $|x| \\ge 1$ erfasst. Der größte Wert von $|f_n|$ liegt bei $x = \\tfrac{1}{\\sqrt n}$, also gerade nahe $0$."
+            }
+          ],
+          "zeile": "Die Schranke $\\tfrac{1}{n|x|}$ hängt von $x$ ab und ist nahe $0$ unbeschränkt. Gesucht ist $c_n$ mit $|f_n(x)| \\le c_n$ für alle $x \\in \\R$ und $c_n \\to 0$.",
+          "grund": "Gleichmäßig heißt $\\|f_n - f\\|_\\infty \\to 0$; die Schranke muss für alle $x$ zugleich gelten.",
+          "stuetzt": [
+            "def-supnorm"
+          ]
+        },
+        {
+          "frage": "Wie schätzt du $\\tfrac{|x|}{1 + n x^2}$ für alle $x$ zugleich ab?",
+          "wahl": [
+            {
+              "md": "Mit $1 + n x^2 \\ge 2\\sqrt n\\,|x|$ aus $(1 - \\sqrt n|x|)^2 \\ge 0$",
+              "richtig": true
+            },
+            {
+              "md": "Mit $1 + n x^2 \\ge n x^2$, also $|f_n(x)| \\le \\tfrac{1}{n|x|}$",
+              "warum": "Das ist wieder die Schranke, die von $x$ abhängt und nahe $0$ unbeschränkt ist."
+            },
+            {
+              "md": "Mit $1 + n x^2 \\ge 1$, also $|f_n(x)| \\le |x|$",
+              "warum": "$|x|$ hängt nicht von $n$ ab und ist auf $\\R$ unbeschränkt; daraus folgt keine Konvergenz."
+            }
+          ],
+          "zeile": "Aus $(1 - \\sqrt n\\,|x|)^2 \\ge 0$ folgt $1 + n x^2 \\ge 2\\sqrt n\\,|x|$, also $|f_n(x)| \\le \\tfrac{1}{2\\sqrt n}$ für alle $x \\ne 0$; für $x = 0$ ist $f_n(0) = 0$.",
+          "grund": "Ausmultiplizieren: $1 - 2\\sqrt n|x| + n x^2 \\ge 0$. Gleichheit gilt bei $x = \\tfrac{1}{\\sqrt n}$, die Schranke ist also scharf.",
+          "szene": {
+            "set": {
+              "b": 1
+            },
+            "caption": "Der Schlauch der Breite $\\tfrac{1}{2\\sqrt n}$ enthält den ganzen Graphen."
+          },
+          "stuetzt": []
+        },
+        {
+          "frage": "Wie schließt du ab?",
+          "wahl": [
+            {
+              "md": "$\\|f_n\\|_\\infty \\le \\tfrac{1}{2\\sqrt n} \\to 0$; zu $\\varepsilon$ passt $N > \\tfrac{1}{4\\varepsilon^2}$",
+              "richtig": true
+            },
+            {
+              "md": "$\\|f_n\\|_\\infty \\le \\tfrac{1}{2\\sqrt n} \\to 0$; zu $\\varepsilon$ passt $N > \\tfrac{1}{2\\varepsilon}$",
+              "warum": "$\\tfrac{1}{2\\sqrt n} < \\varepsilon$ heißt $n > \\tfrac{1}{4\\varepsilon^2}$. Für $\\varepsilon = 0{,}1$ und $n = 6 > \\tfrac{1}{2\\varepsilon}$ ist $\\tfrac{1}{2\\sqrt6} \\approx 0{,}2 > \\varepsilon$."
+            },
+            {
+              "md": "Das Maximum sitzt bei $x = \\tfrac{1}{\\sqrt n}$ und wandert, also nicht gleichmäßig",
+              "warum": "Wo das Maximum liegt, ist gleich; es zählt nur seine Höhe. Die ist $\\tfrac{1}{2\\sqrt n} \\to 0$."
+            }
+          ],
+          "zeile": "Also $\\|f_n - 0\\|_\\infty \\le \\tfrac{1}{2\\sqrt n}$. Zu $\\varepsilon > 0$ wähle $N \\in \\N$ mit $N > \\tfrac{1}{4\\varepsilon^2}$; für $n \\ge N$ ist $\\|f_n\\|_\\infty \\le \\tfrac{1}{2\\sqrt N} < \\varepsilon$. Damit gilt $f_n \\to 0$ gleichmäßig auf $\\R$.",
+          "grund": "Ein solches $N$ gibt es nach dem archimedischen Prinzip; $n \\mapsto \\tfrac{1}{2\\sqrt n}$ fällt.",
+          "szene": {
+            "to": {
+              "n": 30
+            },
+            "int": [
+              "n"
+            ],
+            "dur": 1600,
+            "caption": "Mit wachsendem $n$ wird der Schlauch schmaler, für alle $x$ zugleich."
+          },
+          "stuetzt": [
+            "s-archimedes",
+            "def-glm-konvergenz"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Zuerst der punktweise Grenzwert $f = 0$, als einziger Kandidat begründet.",
+          "Eine Schranke ohne $x$: $1 + n x^2 \\ge 2\\sqrt n\\,|x|$, also $|f_n(x)| \\le \\tfrac{1}{2\\sqrt n}$ für alle $x \\in \\R$.",
+          "$\\|f_n - 0\\|_\\infty \\le \\tfrac{1}{2\\sqrt n} \\to 0$, mit passendem $N$ zu $\\varepsilon$."
+        ]
+      }
     },
     {
       "id": "ganz-r",
@@ -466,85 +710,364 @@
           "why": "Auf $[0, 1]$ ist $\\sup \\tfrac{|x|}{n} = \\tfrac1n \\to 0$."
         }
       ],
-      "explain": "Gleichmäßigkeit hängt vom Definitionsbereich ab. Auf beschränkten Mengen ist $\\tfrac{x}{n}$ harmlos, auf $\\R$ gibt es für jedes $n$ Stellen, an denen $\\tfrac xn$ riesig ist."
+      "explain": "Gleichmäßigkeit hängt vom Definitionsbereich ab. Auf beschränkten Mengen ist $\\tfrac{x}{n}$ harmlos, auf $\\R$ gibt es für jedes $n$ Stellen, an denen $\\tfrac xn$ riesig ist.",
+      "teil": "typen"
+    },
+    {
+      "type": "gang",
+      "id": "ana1-t-glm-widerlegen",
+      "teil": "typen",
+      "label": "Gleichmäßige Konvergenz widerlegen",
+      "titel": "Die wandernde Stelle",
+      "md": "Zeige, dass $f_n(x) = \\tfrac{nx}{1 + n^2 x^2}$ auf $[0, 1]$ punktweise, aber nicht gleichmäßig konvergiert.",
+      "haben": [
+        "$f_n\\colon [0, 1] \\to \\R$, $f_n(x) = \\tfrac{nx}{1 + n^2 x^2}$ für $n \\in \\N$"
+      ],
+      "wollen": {
+        "md": "$(f_n)$ konvergiert punktweise, aber nicht gleichmäßig",
+        "entpackt": "Es gibt $f$ mit $f_n(x) \\to f(x)$ für jedes $x$, aber $\\|f_n - f\\|_\\infty \\not\\to 0$."
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "x": [
+            -0.03,
+            1.02
+          ],
+          "y": [
+            -0.05,
+            0.6
+          ],
+          "vars": [
+            {
+              "name": "n",
+              "min": 1,
+              "max": 30,
+              "value": 2,
+              "hidden": true
+            },
+            {
+              "name": "w",
+              "min": 0,
+              "max": 1,
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "expr": "n*x/(1 + n^2*x^2)",
+              "domain": [
+                0,
+                1
+              ],
+              "samples": 500
+            },
+            {
+              "expr": "w > 0 ? 0.5 : 0/0",
+              "color": "gray",
+              "dashed": true,
+              "width": 1.4
+            }
+          ],
+          "points": [
+            {
+              "x": "w > 0 ? 1/n : 0/0",
+              "on": "f",
+              "label": "xₙ = 1/n"
+            }
+          ],
+          "readout": "$n = {n|0}$"
+        },
+        "caption": "$f_n(x) = \\tfrac{nx}{1 + n^2 x^2}$ auf $[0, 1]$ für $n = 2$."
+      },
+      "zuege": [
+        {
+          "frage": "Was ist der punktweise Grenzwert?",
+          "wahl": [
+            {
+              "md": "$f = 0$: $f_n(0) = 0$ und $0 \\le f_n(x) \\le \\tfrac{1}{nx}$ für $x > 0$",
+              "richtig": true
+            },
+            {
+              "md": "$f = \\tfrac12$, denn $f_n(\\tfrac1n) = \\tfrac12$ für alle $n$",
+              "warum": "$\\tfrac1n$ ist keine feste Stelle. An jeder festen Stelle $x > 0$ gilt $f_n(x) \\le \\tfrac{1}{nx} \\to 0$."
+            },
+            {
+              "md": "Es gibt keinen, weil die Maxima nicht gegen $0$ gehen",
+              "warum": "Nicht fallende Maxima verhindern nur die Gleichmäßigkeit. An jeder festen Stelle konvergieren die Werte."
+            }
+          ],
+          "zeile": "$f_n(0) = 0$, und für $x \\in (0, 1]$ ist $0 \\le f_n(x) \\le \\tfrac{nx}{n^2 x^2} = \\tfrac{1}{nx} \\to 0$. Also $f_n \\to f = 0$ punktweise.",
+          "grund": "Nenner nach unten durch $n^2 x^2$ abgeschätzt; dann Nullfolge $\\tfrac1n$ mal die feste Zahl $\\tfrac1x$.",
+          "szene": {
+            "to": {
+              "n": 12
+            },
+            "int": [
+              "n"
+            ],
+            "dur": 1400,
+            "caption": "An jeder festen Stelle sinken die Werte gegen $0$, aber der Buckel bleibt."
+          },
+          "stuetzt": [
+            "def-glm-konvergenz"
+          ]
+        },
+        {
+          "frage": "Was genügt, um die Gleichmäßigkeit zu widerlegen?",
+          "wahl": [
+            {
+              "md": "Zeigen, dass $\\|f_n - 0\\|_\\infty$ nicht gegen $0$ geht",
+              "richtig": true
+            },
+            {
+              "md": "Zeigen, dass die Grenzfunktion unstetig ist (Satz 16.3)",
+              "warum": "Hier ist $f = 0$ stetig. Satz 16.3 schließt nur in eine Richtung; eine stetige Grenzfunktion beweist noch keine Gleichmäßigkeit."
+            },
+            {
+              "md": "Eine feste Stelle $x$ finden, an der $f_n(x) \\not\\to 0$",
+              "warum": "Die gibt es nicht: $f_n(x) \\to 0$ an jeder Stelle. Die Störung muss mit $n$ wandern."
+            }
+          ],
+          "zeile": "Als gleichmäßiger Grenzwert käme nur $f = 0$ in Frage (Bemerkung 16.2). Zu zeigen ist also $\\|f_n - 0\\|_\\infty \\not\\to 0$.",
+          "grund": "Gleichmäßig gegen ein $g$ hieße auch punktweise gegen $g$, also $g = f = 0$.",
+          "stuetzt": [
+            "def-glm-konvergenz"
+          ]
+        },
+        {
+          "frage": "An welcher Stelle bleibt $f_n$ groß?",
+          "wahl": [
+            {
+              "md": "Bei $x_n = \\tfrac1n$: $f_n(x_n) = \\tfrac12$",
+              "richtig": true
+            },
+            {
+              "md": "Bei $x = 1$: dort ist $f_n(1) = \\tfrac{n}{1 + n^2}$",
+              "warum": "$\\tfrac{n}{1 + n^2} \\to 0$. Eine feste Stelle zeigt immer nur die punktweise Konvergenz."
+            },
+            {
+              "md": "Bei $x_n = \\tfrac{1}{n^2}$: dort ist der Nenner fast $1$",
+              "warum": "$f_n(\\tfrac{1}{n^2}) = \\tfrac{1/n}{1 + 1/n^2} \\to 0$. Die Stelle muss so wandern, dass $nx$ fest bleibt."
+            }
+          ],
+          "zeile": "Für $x_n = \\tfrac1n \\in [0, 1]$ ist $f_n(x_n) = \\tfrac{1}{1 + 1} = \\tfrac12$, also $\\|f_n - 0\\|_\\infty \\ge \\tfrac12$ für alle $n$.",
+          "grund": "Bei $x = \\tfrac1n$ ist $nx = 1$; das Supremum ist mindestens der Wert an einer Stelle.",
+          "szene": {
+            "set": {
+              "w": 1
+            },
+            "caption": "An der Stelle $\\tfrac1n$ erreicht $f_n$ immer die Höhe $\\tfrac12$."
+          },
+          "stuetzt": [
+            "def-glm-konvergenz",
+            "def-supnorm"
+          ]
+        },
+        {
+          "frage": "Wie formulierst du den Schluss?",
+          "wahl": [
+            {
+              "md": "Für $\\varepsilon = \\tfrac12$ gibt es kein $N$ mit $\\|f_n\\|_\\infty < \\varepsilon$ für $n \\ge N$",
+              "richtig": true
+            },
+            {
+              "md": "Für $\\varepsilon = 1$ gibt es kein $N$ mit $\\|f_n\\|_\\infty < \\varepsilon$ für $n \\ge N$",
+              "warum": "Es ist $\\tfrac{nx}{1 + n^2x^2} \\le \\tfrac12$ wegen $1 + t^2 \\ge 2t$, also $\\|f_n\\|_\\infty = \\tfrac12 < 1$ für alle $n$. Das $\\varepsilon$ muss höchstens $\\tfrac12$ sein."
+            },
+            {
+              "md": "Wegen $\\|f_n\\|_\\infty \\ge \\tfrac12$ konvergiert $(f_n)$ auch punktweise nicht",
+              "warum": "Das widerspricht dem ersten Zug: An jeder festen Stelle geht $f_n(x) \\to 0$. Nur die Gleichmäßigkeit fällt."
+            }
+          ],
+          "zeile": "Für $\\varepsilon = \\tfrac12$ und jedes $N$ ist $\\|f_N - 0\\|_\\infty \\ge \\tfrac12 = \\varepsilon$. Also konvergiert $(f_n)$ auf $[0, 1]$ nicht gleichmäßig, wohl aber punktweise gegen $0$.",
+          "grund": "Verneinung von $\\forall \\varepsilon > 0\\ \\exists N\\ \\forall n \\ge N: \\|f_n - f\\|_\\infty < \\varepsilon$.",
+          "stuetzt": [
+            "def-glm-konvergenz"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Punktweiser Grenzwert $f = 0$ mit der Abschätzung $0 \\le f_n(x) \\le \\tfrac{1}{nx}$ für $x > 0$.",
+          "Nur $f = 0$ kommt als gleichmäßiger Grenzwert in Frage.",
+          "Die wandernde Stelle $x_n = \\tfrac1n \\in [0, 1]$ mit $f_n(x_n) = \\tfrac12$.",
+          "Schluss: $\\|f_n - f\\|_\\infty \\ge \\tfrac12$ für alle $n$, also nicht gleichmäßig."
+        ]
+      }
+    },
+    {
+      "id": "ve1",
+      "type": "anim",
+      "md": "**$x^n$ auf $[0, 1)$:** punktweise, aber nicht gleichmäßig konvergent.",
+      "widget": "derivation",
+      "params": {
+        "start": 0,
+        "lines": [
+          {
+            "tex": "x^n \\to 0 \\text{ für } 0 \\le x < 1",
+            "why": "Jede Stelle einzeln."
+          },
+          {
+            "tex": "\\sup_{0 \\le x < 1} |x^n - 0| = 1",
+            "why": "Nahe bei $1$ ist $x^n$ fast $1$, für jedes $n$."
+          },
+          {
+            "tex": "\\sup \\not\\to 0",
+            "why": "Kein gemeinsames $N$ für alle $x$."
+          },
+          {
+            "tex": "\\sup_{0 \\le x \\le 1/2} x^n = 2^{-n} \\to 0",
+            "why": "Auf $[0, \\tfrac12]$ dagegen gleichmäßig."
+          }
+        ]
+      },
+      "int": [
+        "k"
+      ],
+      "timeline": [
+        {
+          "caption": "Punktweise.",
+          "to": {
+            "k": 1
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Supremum.",
+          "to": {
+            "k": 2
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Nicht gleichmäßig.",
+          "to": {
+            "k": 3
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Kleineres Intervall.",
+          "to": {
+            "k": 4
+          },
+          "dur": 900
+        }
+      ],
+      "teil": "typen"
     },
     {
       "type": "truefalse",
-      "md": "$x^n$ konvergiert auf $[0, 1]$ gleichmäßig.",
+      "md": "$f_n(x) = n x (1 - x)^n$ konvergiert auf $[0, 1]$ gleichmäßig gegen $0$.",
       "answer": false,
-      "explain": "Der Grenzwert springt bei $1$; gleichmäßige Grenzwerte stetiger Funktionen sind stetig.",
-      "label": "Verständnis",
-      "id": "v1"
+      "explain": "Punktweise stimmt es: $f_n(0) = f_n(1) = 0$, und für $0 < x < 1$ geht $n(1 - x)^n \\to 0$. Gleichmäßig aber nicht: An der wandernden Stelle $x_n = \\tfrac{1}{n+1}$ ist $f_n(x_n) = \\bigl(\\tfrac{n}{n+1}\\bigr)^{n+1} \\to \\tfrac1e$, also $\\|f_n\\|_\\infty \\ge \\tfrac14$ für alle $n$.",
+      "id": "v1",
+      "teil": "typen"
+    },
+    {
+      "type": "choice",
+      "md": "Was folgt aus gleichmäßiger Konvergenz stetiger Funktionen $f_n \\to f$?",
+      "options": [
+        {
+          "md": "$f$ ist stetig.",
+          "correct": true
+        },
+        {
+          "md": "$f$ ist differenzierbar.",
+          "why": "$\\sqrt{x^2 + 1/n} \\to |x|$ gleichmäßig, aber $|x|$ ist in $0$ nicht differenzierbar."
+        },
+        {
+          "md": "Die Folge ist monoton.",
+          "why": "$f_n(x) = \\tfrac{(-1)^n}{n}$ konvergiert gleichmäßig gegen $0$ und springt dabei auf und ab."
+        },
+        {
+          "md": "$f$ ist konstant.",
+          "why": "$f_n(x) = x + \\tfrac1n$ konvergiert gleichmäßig gegen $x$."
+        }
+      ],
+      "explain": "Satz 16.3: Der $\\tfrac\\varepsilon3$-Beweis braucht genau ein $f_N$, das für alle $x$ zugleich nah an $f$ liegt.",
+      "label": "Grenzprozesse vertauschen",
+      "id": "vq1",
+      "teil": "typen"
     },
     {
       "type": "truefalse",
       "md": "Konvergiert $f_n \\to f$ gleichmäßig und sind alle $f_n$ differenzierbar, so ist $f$ differenzierbar.",
       "answer": false,
-      "explain": "$\\sqrt{x^2 + \\tfrac1n} \\to |x|$ gleichmäßig.",
-      "label": "Klausur",
-      "id": "v2"
+      "explain": "$\\sqrt{x^2 + \\tfrac1n} \\to |x|$ gleichmäßig auf $\\R$, denn $0 \\le \\sqrt{x^2 + \\tfrac1n} - |x| \\le \\tfrac{1}{\\sqrt n}$. Alle $f_n$ sind differenzierbar, $|x|$ in $0$ nicht. Satz 16.6 verlangt deshalb, dass die Ableitungen gleichmäßig konvergieren.",
+      "id": "v2",
+      "teil": "typen"
+    },
+    {
+      "id": "int1",
+      "type": "numeric",
+      "teil": "typen",
+      "md": "$f_n(x) = 2n^2 x\\, e^{-n^2 x^2}$ konvergiert auf $[0, 1]$ punktweise gegen $0$. Bestimme $\\lim_{n \\to \\infty} \\int_0^1 f_n(x)\\,dx$.",
+      "answer": 1,
+      "tolerance": 0.001,
+      "placeholder": "Zahl",
+      "hint": "Eine Stammfunktion von $2n^2 x\\, e^{-n^2x^2}$ ist $-e^{-n^2 x^2}$.",
+      "explain": "$\\int_0^1 f_n(x)\\,dx = \\bigl[-e^{-n^2x^2}\\bigr]_0^1 = 1 - e^{-n^2} \\to 1$, aber $\\int_0^1 0\\,dx = 0$. Integral und Grenzwert lassen sich hier nicht vertauschen; die Konvergenz ist nicht gleichmäßig, denn das Maximum $f_n\\bigl(\\tfrac{1}{n\\sqrt2}\\bigr) = \\sqrt2\\, n\\, e^{-1/2}$ wächst über alle Grenzen."
     },
     {
       "type": "truefalse",
-      "md": "Eine monotone Folge stetiger Funktionen auf $[a, b]$ mit stetigem punktweisem Grenzwert konvergiert gleichmäßig.",
+      "md": "Eine monotone Folge stetiger Funktionen auf $[a, b]$ mit stetigem punktweisem Grenzwert konvergiert gleichmäßig. (Satz von Dini, nicht im Skript)",
       "answer": true,
-      "explain": "Satz von Dini.",
-      "label": "Extrem",
-      "id": "v3"
-    },
-    {
-      "type": "truefalse",
-      "md": "Jede stetige Funktion auf $[a, b]$ ist gleichmäßiger Grenzwert von Polynomen.",
-      "answer": true,
-      "explain": "Weierstraßscher Approximationssatz.",
-      "label": "Extrem",
-      "id": "v4"
+      "explain": "Satz von Dini. Kompaktheit von $[a, b]$, Monotonie und Stetigkeit des Grenzwerts werden alle gebraucht: $x^n$ auf $[0, 1)$ ist monoton mit stetigem Grenzwert $0$, aber $[0, 1)$ ist nicht kompakt, und die Konvergenz ist nicht gleichmäßig.",
+      "label": "Aussage prüfen",
+      "id": "v3",
+      "teil": "typen"
     },
     {
       "id": "neu1",
       "type": "gen",
       "gen": "ana-glm",
       "level": 1,
-      "label": "Supremum"
+      "label": "Supremum",
+      "teil": "typen"
     },
     {
       "id": "neu2",
       "type": "gen",
       "gen": "ana-glm",
       "level": 2,
-      "label": "Schlauch"
+      "label": "Schlauch",
+      "teil": "typen"
     },
     {
       "id": "neu3",
       "type": "gen",
       "gen": "ana-glm",
       "level": 3,
-      "label": "Schlauch"
+      "teil": "typen"
     },
     {
       "id": "neu4",
       "type": "gen",
       "gen": "ana-glm",
-      "level": 4
+      "level": 4,
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "ana-glm",
       "level": 4,
-      "id": "x41"
+      "id": "x41",
+      "teil": "typen"
     },
     {
       "id": "summary",
       "type": "summary",
+      "teil": "typen",
       "md": "Das Wichtigste:",
       "points": [
-        "Punktweise: an jeder Stelle einzeln. Gleichmäßig: $\\sup_x |f_n(x) - f(x)| \\to 0$, ein $n_0$ für alle $x$.",
-        "Bild: Ab $n_0$ liegt der ganze Graph im $\\varepsilon$-Schlauch.",
-        "Gleichmäßige Grenzwerte stetiger Funktionen sind stetig, Integral und Grenzwert dürfen vertauscht werden.",
-        "$x^n$ konvergiert auf $[0, 1]$ nur punktweise, auf $[0, a]$ mit $a < 1$ gleichmäßig.",
-        "Gleichmäßig: Integrale und Stetigkeit gehen mit, Ableitungen nicht.",
-        "Dini: monoton und kompakt macht punktweise zu gleichmäßig.",
-        "Gleichmäßig: $\\sup_x |f_n(x) - f(x)| \\to 0$; die Grenzfunktion bleibt stetig."
+        "Punktweise: an jeder Stelle einzeln. Gleichmäßig: $\\|f_n - f\\|_\\infty \\to 0$, ein $N$ für alle $x$ zugleich; im Bild liegt ab $N$ der ganze Graph im $\\varepsilon$-Schlauch.",
+        "Gleichmäßige Grenzwerte stetiger Funktionen sind stetig (Satz 16.3), und auf $[a, b]$ darf man Integral und Grenzwert vertauschen (Satz 16.4).",
+        "Ableitungen vertauschen nur, wenn die Ableitungen selbst gleichmäßig konvergieren (Satz 16.6).",
+        "Nachweisen: eine von $x$ unabhängige Schranke für $\\sup_x |f_n(x) - f(x)|$ finden, die gegen $0$ geht.",
+        "Widerlegen: eine wandernde Stelle $x_n$ mit $|f_n(x_n) - f(x_n)| \\ge c > 0$ angeben."
       ]
     }
   ]

@@ -1,0 +1,1155 @@
+{
+  "id": "ana1-logarithmus",
+  "title": "Logarithmus, allgemeine Potenzen und die Zahl π",
+  "subtitle": "Was die Umkehrfunktion von exp und die erste Nullstelle des Kosinus liefern",
+  "source": "Skript Jarohs, Kapitel 12 (Definition und Satz 12.35 bis Bemerkung 12.51)",
+  "vault": [
+    {
+      "path": "02 Wiki/Mathematik/11 Analysis I/Exponentialfunktion.md",
+      "title": "Exponentialfunktion"
+    },
+    {
+      "path": "02 Wiki/Mathematik/01 Formelsammlung/Logarithmusgesetze.md",
+      "title": "Logarithmusgesetze"
+    },
+    {
+      "path": "02 Wiki/Mathematik/11 Analysis I/Komplexe Zahlen.md",
+      "title": "Komplexe Zahlen"
+    }
+  ],
+  "teile": {
+    "film": "Spiegeln an der Diagonale",
+    "begriff": "ln, aˣ und π",
+    "satz": "Rechenregeln, π und Polarkoordinaten",
+    "beweis": "Bijektiv und genau eine Nullstelle",
+    "typen": "Rechnen, Grenzwerte, Polarform"
+  },
+  "steps": [
+    {
+      "id": "film",
+      "type": "anim",
+      "teil": "film",
+      "md": "Weinrot ist $e^x$, gestrichelt die Diagonale $y = x$. Was entsteht, wenn man den Graphen an der Diagonale spiegelt?",
+      "widget": "plot",
+      "params": {
+        "x": [
+          -3,
+          4
+        ],
+        "y": [
+          -3,
+          4
+        ],
+        "vars": [
+          {
+            "name": "t",
+            "min": -3,
+            "max": 2,
+            "value": -2,
+            "hidden": true
+          },
+          {
+            "name": "a",
+            "min": 0.1,
+            "max": 3,
+            "value": 2,
+            "hidden": true
+          },
+          {
+            "name": "j",
+            "min": 0,
+            "max": 1,
+            "value": 0,
+            "hidden": true
+          }
+        ],
+        "functions": [
+          {
+            "expr": "exp(x)",
+            "label": "exp",
+            "labelAt": 1.15
+          },
+          {
+            "name": "g",
+            "expr": "ln(x)",
+            "domain": [
+              0.02,
+              4
+            ],
+            "color": "orange",
+            "label": "ln",
+            "labelAt": 3.2
+          },
+          {
+            "name": "d",
+            "expr": "x",
+            "color": "gray",
+            "dashed": true,
+            "width": 1.4
+          },
+          {
+            "name": "p",
+            "expr": "j > 0.5 ? exp(x*ln(a)) : 0/0",
+            "color": "green"
+          }
+        ],
+        "points": [
+          {
+            "x": "j > 0.5 ? 0/0 : t",
+            "y": "exp(t)",
+            "label": "(t, eᵗ)"
+          },
+          {
+            "x": "j > 0.5 ? 0/0 : exp(t)",
+            "y": "t",
+            "color": "orange",
+            "label": "(eᵗ, t)"
+          }
+        ]
+      },
+      "timeline": [
+        {
+          "caption": "$e^x$ ist stetig und streng wachsend, und jeder Wert ist positiv. Jeder Wert wird also höchstens einmal angenommen: Die Funktion lässt sich umkehren."
+        },
+        {
+          "caption": "Der Punkt $(t, e^t)$ läuft auf $e^x$, sein Spiegelbild $(e^t, t)$ auf der orangen Kurve. Spiegeln an der Diagonale vertauscht $x$ und $y$: Die orange Kurve ist $\\ln$.",
+          "to": {
+            "t": 1.2
+          },
+          "dur": 2400
+        },
+        {
+          "caption": "Bei $t = 0$ liegt der Spiegelpunkt in $(1, 0)$: $\\ln 1 = 0$, weil $e^0 = 1$.",
+          "to": {
+            "t": 0
+          },
+          "dur": 1600
+        },
+        {
+          "caption": "Für $t \\to -\\infty$ rückt $e^t$ an $0$ heran, und der Spiegelpunkt stürzt ab: $\\ln x \\to -\\infty$ für $x \\to 0+$. Für $x \\le 0$ gibt es keinen Logarithmus, weil $e^t$ nie $0$ oder negativ wird.",
+          "to": {
+            "t": -2.8
+          },
+          "dur": 2200,
+          "hold": 7000
+        },
+        {
+          "caption": "Mit $\\ln$ bekommt jede Potenz einen reellen Exponenten: $a^x := e^{x \\ln a}$. Grün ist $2^x$, durch $(0, 1)$ und $(1, 2)$.",
+          "set": {
+            "j": 1,
+            "a": 2
+          }
+        },
+        {
+          "caption": "Für $a = \\tfrac12$ ist $\\ln a < 0$, und $a^x$ fällt. Unterwegs, bei $a = 1$, ist der Graph waagerecht: $1^x = e^{x \\cdot 0} = 1$.",
+          "to": {
+            "a": 0.5
+          },
+          "dur": 2600
+        }
+      ]
+    },
+    {
+      "id": "intuition",
+      "type": "text",
+      "teil": "begriff",
+      "md": "Auf $\\mathbb R$ ist $\\exp$ stetig, streng wachsend und nimmt jeden positiven Wert an. Deshalb gibt es eine Umkehrfunktion, den **natürlichen Logarithmus**; ihr Graph ist das Spiegelbild an der Diagonale. Mit ihm bekommen Potenzen $a^x$ für **jeden** reellen Exponenten einen Sinn, nicht nur für rationale.\n\nAuch die Zahl $\\pi$ entsteht hier, und zwar ohne Kreis und ohne Geometrie: Die Kosinusreihe hat in $(0, 2)$ genau eine Nullstelle, und $\\pi$ ist ihr Doppeltes."
+    },
+    {
+      "id": "definition",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Natürlicher Logarithmus (Definition und Satz 12.35)\n> $\\exp\\colon \\mathbb R \\to (0, \\infty)$ ist bijektiv. Ihre Umkehrfunktion heißt **natürlicher Logarithmus** $\\ln\\colon (0, \\infty) \\to \\mathbb R$, also $e^{\\ln y} = y$ für $y > 0$ und $\\ln(e^x) = x$ für $x \\in \\mathbb R$.\n\n> [!definition] Allgemeine Potenz (Definition 12.38)\n> Für $a > 0$ und $x \\in \\mathbb R$ ist $a^x := e^{x \\ln a}$.\n\n> [!beispiel] Beispiel\n> $\\ln 1 = 0$ und $\\ln e = 1$. $2^{1/2} = e^{\\frac12 \\ln 2}$ ist die positive Zahl mit Quadrat $e^{\\ln 2} = 2$, also $\\sqrt2$: Für rationale Exponenten stimmt die neue Definition mit den bekannten Potenzen überein (Korollar 11.5).\n\n> [!beispiel] Nichtbeispiel\n> $\\ln 0$ und $\\ln(-1)$ gibt es in $\\mathbb R$ nicht, weil $\\exp$ nur positive Werte annimmt. Ebenso ist $(-8)^{1/3}$ über diese Definition nicht erklärt, obwohl $-2$ die reelle dritte Wurzel von $-8$ ist."
+    },
+    {
+      "id": "definition2",
+      "type": "text",
+      "teil": "begriff",
+      "md": "> [!definition] Die Zahl $\\pi$ (Definition 12.44)\n> Der Kosinus hat in $(0, 2)$ genau eine Nullstelle (Korollar 12.43, bewiesen im Teil Beweis). Die Zahl $\\pi$ ist so festgelegt, dass diese Nullstelle $\\frac\\pi2$ ist.\n\n> [!beispiel] Beispiel\n> $\\cos\\frac\\pi2 = 0$, $\\sin\\frac\\pi2 = 1$ und $e^{i\\pi} = -1$ (Satz 12.46).\n\n> [!beispiel] Nichtbeispiel\n> $\\frac\\pi2$ ist nicht irgendeine Nullstelle des Kosinus: Auch $\\frac{3\\pi}2$ ist eine. Festgelegt wird $\\pi$ über die **einzige** Nullstelle im Intervall $(0, 2)$."
+    },
+    {
+      "id": "notiz",
+      "type": "note",
+      "title": "Logarithmusgesetze",
+      "path": "02 Wiki/Mathematik/01 Formelsammlung/Logarithmusgesetze.md",
+      "review": false,
+      "sections": [
+        {
+          "title": "Die Grundgesetze",
+          "blocks": [
+            {
+              "md": "| Regel | Formel |\n|-------|--------|\n| Produktregel | $\\log_b(xy) = \\log_b x + \\log_b y$ |\n| Quotientenregel | $\\log_b\\!\\left(\\dfrac{x}{y}\\right) = \\log_b x - \\log_b y$ |\n| Potenzregel | $\\log_b(x^n) = n\\log_b x$ |"
+            }
+          ]
+        },
+        {
+          "title": "Umkehrbeziehung zur Exponentialfunktion",
+          "blocks": [
+            {
+              "md": "$$\\log_b(x) = y \\iff b^y = x$$\n\n$$\\log_b(b^x) = x \\qquad b^{\\log_b x} = x$$"
+            }
+          ]
+        },
+        {
+          "title": "Spezielle Werte",
+          "blocks": [
+            {
+              "md": "$$\\log_b 1 = 0 \\qquad \\log_b b = 1 \\qquad \\ln e = 1$$"
+            }
+          ]
+        },
+        {
+          "title": "Natürlicher Logarithmus (Spezialfall $b=e$)",
+          "blocks": [
+            {
+              "md": "$$\\ln(xy) = \\ln x + \\ln y \\qquad \\ln\\!\\left(\\frac{x}{y}\\right) = \\ln x - \\ln y \\qquad \\ln(x^n) = n\\ln x$$\n\nDirekte Umkehrung der **Potenzgesetze**. Für andere Basen: **Basiswechsel bei Logarithmen**."
+            }
+          ]
+        }
+      ],
+      "teil": "begriff",
+      "check": {
+        "type": "choice",
+        "md": "Welche Gleichung gilt für alle $x, y > 0$?",
+        "options": [
+          {
+            "md": "$\\ln(x^2 y) = 2\\ln x + \\ln y$",
+            "correct": true
+          },
+          {
+            "md": "$\\ln(x + y) = \\ln x \\cdot \\ln y$",
+            "why": "Für $x = y = 1$ steht links $\\ln 2 > 0$, rechts $0$. Der Logarithmus macht aus Produkten Summen, nicht aus Summen Produkte."
+          },
+          {
+            "md": "$\\ln\\tfrac{x}{y} = \\tfrac{\\ln x}{\\ln y}$",
+            "why": "Richtig ist $\\ln x - \\ln y$. Für $y = 1$ wäre die rechte Seite nicht einmal definiert."
+          },
+          {
+            "md": "$(\\ln x)^2 = 2\\ln x$",
+            "why": "Verwechselt $\\ln(x^2)$ mit $(\\ln x)^2$. Für $x = e^3$ steht links $9$, rechts $6$."
+          }
+        ],
+        "explain": "$\\ln(x^2 y) = \\ln(x^2) + \\ln y$ nach der Produktregel, und $\\ln(x^2) = 2\\ln x$ nach der Potenzregel. Beide folgen aus der Funktionalgleichung $\\exp(a + b) = \\exp(a)\\exp(b)$, weil $\\ln$ die Umkehrfunktion von $\\exp$ ist."
+      }
+    },
+    {
+      "id": "potenz-def",
+      "type": "choice",
+      "teil": "begriff",
+      "md": "Warum definiert man $a^x := e^{x \\ln a}$ nur für $a > 0$?",
+      "options": [
+        {
+          "md": "Weil $\\ln a$ nur für $a > 0$ existiert.",
+          "correct": true,
+          "why": "$\\ln$ ist die Umkehrfunktion von $\\exp\\colon \\mathbb R \\to (0, \\infty)$, ihr Definitionsbereich ist also $(0, \\infty)$."
+        },
+        {
+          "md": "Weil $a^x$ für negatives $a$ bei keinem rationalen $x$ einen Sinn ergibt.",
+          "why": "Für manche rationalen $x$ ergibt es Sinn: $(-8)^2 = 64$ und $(-8)^{1/3} = -2$ als reelle dritte Wurzel. Es gelingt nur nicht für alle $x$, etwa nicht für $x = \\frac12$."
+        },
+        {
+          "md": "Weil $e^{x \\ln a}$ sonst negativ würde.",
+          "why": "$e^y$ ist für jedes reelle $y$ positiv. Das Problem liegt davor: $\\ln a$ ist für $a \\le 0$ gar nicht definiert."
+        }
+      ],
+      "explain": "Die Definition läuft über $\\ln a$, und $\\ln$ lebt auf $(0, \\infty)$. Deshalb ist $a^x$ für jedes $x \\in \\mathbb R$ positiv, und es gelten die Rechenregeln aus Satz 12.40 ohne Ausnahmen."
+    },
+    {
+      "id": "notiz1",
+      "type": "note",
+      "title": "Exponentialfunktion",
+      "path": "02 Wiki/Mathematik/11 Analysis I/Exponentialfunktion.md",
+      "review": false,
+      "sections": [
+        {
+          "blocks": [
+            {
+              "md": "> [!info] Analysis I (Jarohs), Kapitel 11\n> Teil der Sammlung **Analysis I (Jarohs) MOC**. Schulfassung: **Exponentialfunktionen (Grundlagen)**."
+            }
+          ]
+        },
+        {
+          "title": "Definition als Reihe",
+          "blocks": [
+            {
+              "md": "$$\\exp(x) = \\sum_{k=0}^{\\infty} \\frac{x^k}{k!} = 1 + x + \\frac{x^2}{2} + \\frac{x^3}{6} + \\dots$$\nDie Reihe konvergiert für jedes reelle (und komplexe) $x$ absolut: Der Quotient $\\frac{|x|}{k+1}$ geht gegen $0$."
+            }
+          ]
+        },
+        {
+          "title": "Funktionalgleichung",
+          "blocks": [
+            {
+              "md": "$$\\exp(x + y) = \\exp(x)\\,\\exp(y).$$\nBeweis über das Cauchy-Produkt der Reihen und den **binomischen Lehrsatz**. Folgerungen: $\\exp(0) = 1$, $\\exp(-x) = \\frac{1}{\\exp(x)}$, also $\\exp(x) > 0$; $\\exp(n) = e^n$ mit $e = \\exp(1) = \\sum \\frac{1}{k!} = \\lim \\left(1 + \\frac1n\\right)^n$."
+            }
+          ]
+        },
+        {
+          "title": "Eigenschaften",
+          "blocks": [
+            {
+              "md": "- $\\exp$ ist stetig, streng wachsend und bildet $\\mathbb{R}$ bijektiv auf $(0, \\infty)$ ab. Die Umkehrfunktion ist $\\ln$, und man definiert $a^x = \\exp(x \\ln a)$ für $a > 0$.\n- $\\exp' = \\exp$, gliedweise abgeleitet.\n- $\\exp$ wächst schneller als jedes Polynom: $\\frac{x^n}{\\exp(x)} \\to 0$ für $x \\to \\infty$."
+            }
+          ]
+        },
+        {
+          "title": "Fehlerabschätzung",
+          "blocks": [
+            {
+              "md": "Bricht man nach dem Glied $\\frac{x^N}{N!}$ ab, gilt für $|x| \\le 1 + \\frac N2$\n$$\\left|\\exp(x) - \\sum_{k=0}^{N} \\frac{x^k}{k!}\\right| \\le 2\\,\\frac{|x|^{N+1}}{(N+1)!}.$$\nBeispiel: $\\sum_{k=0}^{6} \\frac{1}{k!} \\approx 2{,}71806$ weicht von $e$ um höchstens $\\frac{2}{7!} \\approx 0{,}0004$ ab."
+            }
+          ]
+        },
+        {
+          "title": "Komplex",
+          "blocks": [
+            {
+              "md": "Für reelles $\\varphi$ gilt $\\exp(i\\varphi) = \\cos\\varphi + i \\sin\\varphi$; Kosinus und Sinus lassen sich so über Reihen definieren (**Komplexe Zahlen**)."
+            }
+          ]
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "md": "Woraus folgt die Funktionalgleichung $\\exp(x + y) = \\exp(x)\\exp(y)$, wenn $\\exp$ als Reihe definiert ist?",
+        "options": [
+          {
+            "md": "aus dem Cauchy-Produkt der beiden Reihen und dem binomischen Lehrsatz",
+            "correct": true
+          },
+          {
+            "md": "aus dem Mittelwertsatz"
+          },
+          {
+            "md": "aus dem Zwischenwertsatz"
+          },
+          {
+            "md": "aus der Kettenregel"
+          },
+          {
+            "md": "aus der Definition $e^x = \\lim (1 + \\tfrac xn)^n$ allein"
+          }
+        ],
+        "explain": "Beide Reihen konvergieren absolut, also darf man sie nach Cauchy multiplizieren. Die Glieder $\\sum_{k} \\tfrac{x^k y^{n-k}}{k!(n-k)!}$ fasst der binomische Lehrsatz zu $\\tfrac{(x + y)^n}{n!}$ zusammen."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "notiz2",
+      "type": "note",
+      "title": "Komplexe Zahlen",
+      "path": "02 Wiki/Mathematik/11 Analysis I/Komplexe Zahlen.md",
+      "review": false,
+      "sections": [
+        {
+          "blocks": [
+            {
+              "md": "> [!info] Analysis I (Jarohs), Kapitel 6\n> Teil der Sammlung **Analysis I (Jarohs) MOC**. Schulnahe Einführung: **Komplexe Zahlen (Grundlagen)** und **Polarform komplexer Zahlen**."
+            }
+          ]
+        },
+        {
+          "title": "Definition",
+          "blocks": [
+            {
+              "md": "$\\mathbb{C} = \\mathbb{R}^2$ mit $(a, b) + (c, d) = (a + c,\\ b + d)$ und $(a, b) \\cdot (c, d) = (ac - bd,\\ ad + bc)$. Mit $i = (0, 1)$ schreibt man $z = a + bi$, und es gilt $i^2 = -1$. $\\mathbb{C}$ ist ein Körper, lässt sich aber nicht anordnen.\n\nZu $z = a + bi$ gehören Realteil $\\operatorname{Re} z = a$, Imaginärteil $\\operatorname{Im} z = b$, die konjugierte Zahl $\\bar z = a - bi$ und der Betrag $|z| = \\sqrt{a^2 + b^2} = \\sqrt{z \\bar z}$. Für $z \\ne 0$ ist $\\frac1z = \\frac{\\bar z}{|z|^2}$."
+            }
+          ]
+        },
+        {
+          "title": "Polarform",
+          "blocks": [
+            {
+              "md": "Jedes $z \\ne 0$ lässt sich schreiben als $z = r(\\cos\\varphi + i \\sin\\varphi) = r\\,e^{i\\varphi}$ mit $r = |z|$ und Argument $\\varphi$. Für $w = s\\,e^{i\\psi}$ gilt\n$$z\\,w = r s\\, e^{i(\\varphi + \\psi)}:$$\n**Multiplizieren heißt Beträge multiplizieren und Winkel addieren**, also drehen und strecken. Daraus folgt die Formel von de Moivre $(\\cos\\varphi + i \\sin\\varphi)^n = \\cos(n\\varphi) + i \\sin(n\\varphi)$."
+            }
+          ]
+        },
+        {
+          "title": "Einheitswurzeln",
+          "blocks": [
+            {
+              "md": "Die Lösungen von $z^n = 1$ sind $e^{2\\pi i k / n}$ für $k = 0, \\dots, n - 1$: die Ecken eines regelmäßigen $n$-Ecks auf dem Einheitskreis."
+            }
+          ]
+        },
+        {
+          "title": "Rechenregeln",
+          "blocks": [
+            {
+              "md": "$\\overline{z + w} = \\bar z + \\bar w$, $\\overline{z w} = \\bar z\\, \\bar w$, $|z w| = |z|\\,|w|$, $|z + w| \\le |z| + |w|$."
+            }
+          ]
+        },
+        {
+          "title": "Ausblick",
+          "blocks": [
+            {
+              "md": "Nach dem Fundamentalsatz der Algebra hat jedes nichtkonstante Polynom in $\\mathbb{C}$ eine Nullstelle. Mit der **Exponentialfunktion** als Reihe wird $e^{i\\varphi} = \\cos\\varphi + i \\sin\\varphi$ von einer Merkregel zu einem Satz."
+            }
+          ]
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "md": "Berechne $(1 + i)^4$.",
+        "options": [
+          {
+            "md": "$-4$",
+            "correct": true
+          },
+          {
+            "md": "$4$"
+          },
+          {
+            "md": "$4i$"
+          },
+          {
+            "md": "$-4i$"
+          },
+          {
+            "md": "$2i$"
+          }
+        ],
+        "explain": "$(1 + i)^2 = 1 + 2i - 1 = 2i$, also $(1 + i)^4 = (2i)^2 = -4$."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Definition und Satz 12.35, Bemerkung 12.36 (Logarithmus)\n> $\\exp\\colon \\mathbb R \\to (0, \\infty)$ ist stetig, streng wachsend und bijektiv; $\\ln$ ist stetig und streng wachsend.\n> - $\\ln 1 = 0$, $\\ln x \\to -\\infty$ für $x \\to 0+$ und $\\ln x \\to \\infty$ für $x \\to \\infty$.\n> - Der Beweis zeigt nebenbei: $\\exp$ ist auf ganz $\\mathbb C$ stetig, also auch $\\sin$, $\\cos$, $\\sinh$ und $\\cosh$.\n\n> [!satz] Satz 12.37\n> $\\ln(xy) = \\ln x + \\ln y$ für $x, y > 0$. Beweis in einer Zeile: $e^{\\ln x + \\ln y} = e^{\\ln x}\\, e^{\\ln y} = xy$, dann auf beiden Seiten $\\ln$ anwenden.\n\n> [!satz] Satz 12.39 und Satz 12.40 (allgemeine Potenzen)\n> $a^x$ ist stetig in $x$ bei festem $a > 0$ und stetig in $a$ bei festem $x$, als Verkettung stetiger Funktionen (Satz 12.3). Für $a, b > 0$ und $x, y \\in \\mathbb R$ gilt:\n> 1. $(ab)^x = a^x b^x$\n> 2. $a^x a^y = a^{x+y}$\n> 3. $\\ln(a^x) = x \\ln a$\n> 4. $(a^x)^y = a^{xy}$\n> 5. Aus $x < y$ folgt $a^x < a^y$ für $a > 1$ und $a^x > a^y$ für $a < 1$.\n> 6. Aus $a < b$ folgt $a^x < b^x$ für $x > 0$ und $a^x > b^x$ für $x < 0$.\n>\n> Regel 5 braucht $a \\ne 1$: $1^x = 1$ ist konstant.\n\n> [!satz] Bemerkung und Beispiel 12.41\n> Für $\\alpha > 0$ gilt $x^\\alpha \\to 0$ für $x \\to 0+$; deshalb setzt man $0^\\alpha := 0$. Für $\\alpha < 0$ geht das nicht: $x^{-1} = \\frac1x \\to \\infty$."
+    },
+    {
+      "id": "satz2",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 12.42 und Korollar 12.43\n> 1. $\\sin t \\ge \\frac t3 > 0$ für $t \\in (0, 2]$.\n> 2. $\\cos$ ist auf $[0, 2]$ streng fallend.\n> 3. $\\cos$ hat in $(0, 2)$ genau eine Nullstelle.\n>\n> Teil 3 braucht beides: den Vorzeichenwechsel $\\cos 0 = 1 > 0 > \\cos 2$ samt Stetigkeit für die Existenz und die strenge Monotonie für die Eindeutigkeit.\n\n> [!satz] Bemerkung 12.45\n> Ebenso wie $\\cos 2 < 0$ zeigt man $\\cos\\frac32 > 0$. Also liegt $\\frac\\pi2$ zwischen $\\frac32$ und $2$, und $\\pi \\in (3, 4)$. Außerdem ist $\\pi$ irrational (hier ohne Beweis).\n\n> [!satz] Satz 12.46 und Korollar 12.47\n> - $\\sin\\frac\\pi2 = 1$ (aus $\\sin^2 + \\cos^2 = 1$ und $\\sin\\frac\\pi2 > 0$), $e^{i\\pi/2} = i$, $e^{i\\pi} = -1$, $e^{3\\pi i/2} = -i$, $e^{2\\pi i} = 1$.\n> - $e^{z + 2k\\pi i} = e^z$ für $z \\in \\mathbb C$, $k \\in \\mathbb Z$: $\\exp$ hat die Periode $2\\pi i$.\n> - $\\sin$ und $\\cos$ haben die Periode $2\\pi$, und $\\cos(z + \\frac\\pi2) = -\\sin z$, $\\sin(z + \\frac\\pi2) = \\cos z$, $\\cos(z + \\pi) = -\\cos z$, $\\sin(z + \\pi) = -\\sin z$."
+    },
+    {
+      "id": "satz3",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 12.48\n> $\\cos t > 0$ auf $(-\\frac\\pi2, \\frac\\pi2)$ und $\\sin t > 0$ auf $(0, \\pi)$; $\\cos$ fällt streng auf $[0, \\pi]$, $\\sin$ wächst streng auf $[-\\frac\\pi2, \\frac\\pi2]$.\n\n> [!satz] Definition und Satz 12.49 (Arcusfunktionen)\n> $\\cos\\colon [0, \\pi] \\to [-1, 1]$ und $\\sin\\colon [-\\frac\\pi2, \\frac\\pi2] \\to [-1, 1]$ sind bijektiv; ihre Umkehrfunktionen $\\arccos$ (streng fallend) und $\\arcsin$ (streng wachsend) sind nach Satz 12.33 stetig. Die Einschränkung ist nötig: Auf ganz $\\mathbb R$ ist $\\sin$ nicht injektiv, etwa $\\sin 0 = \\sin \\pi = 0$.\n\n> [!satz] Satz 12.50 (Polarkoordinaten)\n> Jedes $z \\in \\mathbb C \\setminus \\{0\\}$ ist auf genau eine Weise $z = r e^{i\\varphi}$ mit $r > 0$ und $\\varphi \\in (-\\pi, \\pi]$, nämlich $r = |z|$ und\n> $\\varphi = \\arg z = \\arccos\\frac{\\operatorname{Re} z}{|z|}$ für $\\operatorname{Im} z \\ge 0$, $\\arg z = -\\arccos\\frac{\\operatorname{Re} z}{|z|}$ für $\\operatorname{Im} z < 0$.\n> Das Intervall ist halboffen, weil $-\\pi$ und $\\pi$ dieselbe Zahl $e^{\\pm i\\pi} = -1$ beschreiben; mit beiden Enden wäre der Winkel nicht eindeutig.\n\n> [!tip] Bemerkung 12.51\n> Bei $0, \\frac\\pi6, \\frac\\pi4, \\frac\\pi3, \\frac\\pi2$ ist $\\sin = \\frac{\\sqrt0}2, \\frac{\\sqrt1}2, \\frac{\\sqrt2}2, \\frac{\\sqrt3}2, \\frac{\\sqrt4}2$, beim Kosinus in umgekehrter Reihenfolge. Beim Multiplizieren werden Beträge multipliziert und Winkel addiert: $r e^{i\\varphi} \\cdot s e^{i\\psi} = rs\\, e^{i(\\varphi + \\psi)}$."
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-logarithmus",
+      "teil": "beweis",
+      "knoten": "s-logarithmus",
+      "titel": "exp bijektiv, ln stetig",
+      "md": "Zeige: $\\exp$ ist auf $\\mathbb C$ stetig, $\\exp\\colon \\mathbb R \\to (0, \\infty)$ ist bijektiv, und die Umkehrfunktion $\\ln$ ist stetig und streng wachsend.",
+      "haben": [
+        "$e^z = \\sum_{k=0}^\\infty \\frac{z^k}{k!}$ für $z \\in \\mathbb C$ und $e^{z+w} = e^z e^w$",
+        "Für $x \\in \\mathbb R$: $e^x > 0$, und aus $x < y$ folgt $e^x < e^y$ (Korollar 11.5)"
+      ],
+      "wollen": {
+        "md": "$\\exp$ ist stetig, $\\exp\\colon \\mathbb R \\to (0, \\infty)$ ist bijektiv, und $\\ln := \\exp^{-1}$ ist stetig und streng wachsend"
+      },
+      "zuege": [
+        {
+          "frage": "Sei $x \\in \\mathbb C$. Wie bringst du $|e^{x+h} - e^x|$ in eine Form, die du kontrollieren kannst?",
+          "wahl": [
+            {
+              "md": "$|e^{x+h} - e^x| = |e^x|\\,|e^h - 1|$, also reicht $e^h \\to 1$",
+              "richtig": true
+            },
+            {
+              "md": "Die Partialsummen sind stetige Polynome, also ist ihr Grenzwert stetig",
+              "warum": "Grenzwerte stetiger Funktionen müssen nicht stetig sein: $x^n$ auf $[0, 1]$ strebt gegen eine Funktion, die bei $1$ springt. Dafür bräuchte man mehr als punktweise Konvergenz."
+            },
+            {
+              "md": "$|e^{x+h} - e^x| \\le |e^h - 1|$, also reicht $e^h \\to 1$",
+              "warum": "Der Faktor $|e^x|$ darf nicht wegfallen: Für $x = 3$ ist er etwa $20$. Richtig ist die Gleichheit mit diesem Faktor; weil er fest ist, schadet er nicht."
+            }
+          ],
+          "zeile": "Für $h \\in \\mathbb C$ ist $|e^{x+h} - e^x| = |e^x e^h - e^x| = |e^x|\\,|e^h - 1|$.",
+          "grund": "Funktionalgleichung. $|e^x|$ ist eine feste Zahl, es genügt also $e^h \\to 1$ für $h \\to 0$.",
+          "stuetzt": [
+            "s-funktionalgleichung"
+          ]
+        },
+        {
+          "frage": "Wie schätzt du $|e^h - 1|$ ab?",
+          "wahl": [
+            {
+              "md": "Für $|h| < 1$: $|e^h - 1| \\le \\sum_{k \\ge 1} |h|^k = \\frac{|h|}{1 - |h|}$",
+              "richtig": true
+            },
+            {
+              "md": "Für alle $h$: $|e^h - 1| \\le \\sum_{k \\ge 1} |h|^k = \\frac{|h|}{1 - |h|}$",
+              "warum": "Für $|h| \\ge 1$ divergiert die geometrische Reihe, und die Formel ist sinnlos: Bei $h = 2$ stünde rechts $-2$. Für $h \\to 0$ reicht ohnehin $|h| < 1$."
+            },
+            {
+              "md": "Für $|h| < 1$: $|e^h - 1| \\le |h|$",
+              "warum": "Falsch für jedes reelle $h > 0$, weil $e^h - 1 = h + \\frac{h^2}{2} + \\dots > h$; etwa $e^{1/2} - 1 \\approx 0{,}649 > \\frac12$."
+            }
+          ],
+          "zeile": "Für $0 < |h| < 1$ ist $|e^h - 1| = \\Bigl|\\sum_{k=1}^\\infty \\frac{h^k}{k!}\\Bigr| \\le \\sum_{k=1}^\\infty \\frac{|h|^k}{k!} \\le \\sum_{k=1}^\\infty |h|^k = \\frac{|h|}{1 - |h|}$.",
+          "grund": "Dreiecksungleichung für die absolut konvergente Reihe, $k! \\ge 1$ und die geometrische Reihe, die für $|h| < 1$ konvergiert.",
+          "stuetzt": [
+            "def-exp",
+            "s-geometrische-reihe"
+          ]
+        },
+        {
+          "frage": "Was folgt daraus für die Stetigkeit von $\\exp$ in $x$?",
+          "wahl": [
+            {
+              "md": "$\\frac{|h|}{1 - |h|} \\to 0$ für $h \\to 0$, also $e^{x+h} \\to e^x$",
+              "richtig": true
+            },
+            {
+              "md": "Für $|h| \\le \\frac12$ ist $\\frac{|h|}{1 - |h|} \\le 1$; das genügt",
+              "warum": "Eine beschränkte Differenz ist keine verschwindende. Stetigkeit verlangt, dass $|e^{x+h} - e^x|$ gegen $0$ geht, nicht nur klein bleibt."
+            },
+            {
+              "md": "Nur Stetigkeit in $0$; für andere $x$ braucht man eine neue Reihe",
+              "warum": "Die Abschätzung $|e^{x+h} - e^x| \\le |e^x|\\frac{|h|}{1 - |h|}$ gilt an jeder Stelle $x$; der Faktor $|e^x|$ hängt nicht von $h$ ab."
+            }
+          ],
+          "zeile": "Es folgt $|e^{x+h} - e^x| \\le |e^x|\\,\\frac{|h|}{1 - |h|} \\to 0$ für $h \\to 0$. Also ist $\\exp$ in jedem $x \\in \\mathbb C$ stetig, insbesondere auf $\\mathbb R$; damit sind auch $\\sin$, $\\cos$, $\\sinh$ und $\\cosh$ stetig.",
+          "grund": "Für jede Folge $h_n \\to 0$ gilt $\\frac{|h_n|}{1 - |h_n|} \\to 0$ nach den Grenzwertsätzen.",
+          "stuetzt": [
+            "def-stetig"
+          ]
+        },
+        {
+          "frage": "Warum ist $\\exp$ auf $\\mathbb R$ injektiv?",
+          "wahl": [
+            {
+              "md": "$\\exp$ ist auf $\\mathbb R$ streng wachsend",
+              "richtig": true
+            },
+            {
+              "md": "$e^x \\ne 0$ für alle $x$",
+              "warum": "Nullstellenfreiheit sagt nichts über Injektivität: $x^2 + 1$ ist nie $0$, nimmt aber den Wert $2$ bei $\\pm 1$ an."
+            },
+            {
+              "md": "$\\exp$ ist stetig mit $e^0 = 1$",
+              "warum": "Stetigkeit macht nicht injektiv: $x^2$ ist stetig und nimmt jeden positiven Wert zweimal an."
+            }
+          ],
+          "zeile": "Nach Korollar 11.5 ist $\\exp$ auf $\\mathbb R$ streng wachsend, also injektiv.",
+          "grund": "Aus $x \\ne y$, etwa $x < y$, folgt $e^x < e^y$, also $e^x \\ne e^y$.",
+          "stuetzt": [
+            "s-exp-eigenschaften"
+          ]
+        },
+        {
+          "frage": "Wie zeigst du, dass $\\exp$ jeden Wert in $(0, \\infty)$ annimmt?",
+          "wahl": [
+            {
+              "md": "Grenzwerte $0$ und $\\infty$ an den Rändern, dann Bemerkung 12.30",
+              "richtig": true
+            },
+            {
+              "md": "Stetig und injektiv auf $\\mathbb R$ heißt surjektiv auf $(0, \\infty)$",
+              "warum": "$\\frac{x}{1 + |x|}$ ist stetig und injektiv auf $\\mathbb R$, trifft aber nur $(-1, 1)$. Welche Werte getroffen werden, entscheidet das Verhalten an den Rändern."
+            },
+            {
+              "md": "$e^x > 0$ für alle $x$ zeigt $\\exp(\\mathbb R) = (0, \\infty)$",
+              "warum": "Positivität gibt nur $\\exp(\\mathbb R) \\subset (0, \\infty)$. Dass jeder positive Wert getroffen wird, ist gerade die Behauptung."
+            }
+          ],
+          "zeile": "Für $x \\ge 0$ ist $e^x = 1 + x + \\sum_{k \\ge 2} \\frac{x^k}{k!} \\ge 1 + x$, also $e^x \\to \\infty$ für $x \\to \\infty$, und $e^{-x} = \\frac{1}{e^x} \\to 0$. Nach Bemerkung 12.30 ist $\\exp\\colon (-\\infty, \\infty) \\to (0, \\infty)$ surjektiv und mit der Injektivität bijektiv.",
+          "grund": "Bemerkung 12.30: Eine stetige Funktion auf $(a, b)$, die an den Rändern gegen $c$ und $d$ strebt, nimmt jeden Wert in $(c, d)$ an.",
+          "stuetzt": [
+            "def-exp",
+            "s-exp-eigenschaften",
+            "s-surjektiv-rand"
+          ]
+        },
+        {
+          "frage": "Woher kommt die Stetigkeit von $\\ln$?",
+          "wahl": [
+            {
+              "md": "$\\exp$ ist auf dem Intervall $\\mathbb R$ stetig und streng monoton: Satz 12.33",
+              "richtig": true
+            },
+            {
+              "md": "Umkehrfunktionen stetiger bijektiver Funktionen sind stets stetig",
+              "warum": "Nicht ohne Intervall: $f(x) = x$ auf $[0, 1)$ und $f(x) = x - 1$ auf $[2, 3]$ ist stetig und bijektiv auf $[0, 2]$, aber $f^{-1}$ springt bei $1$ von knapp unter $1$ auf $2$."
+            },
+            {
+              "md": "$\\ln$ ist streng wachsend, und streng wachsende Funktionen sind stetig",
+              "warum": "Monotone Funktionen dürfen springen: $f(x) = x$ für $x < 0$ und $f(x) = x + 1$ für $x \\ge 0$ wächst streng und ist in $0$ unstetig."
+            }
+          ],
+          "zeile": "$\\exp$ ist auf dem Intervall $\\mathbb R$ stetig und streng wachsend. Nach Satz 12.33 ist die Umkehrfunktion $\\ln\\colon (0, \\infty) \\to \\mathbb R$ stetig, und sie wächst streng wie $\\exp$.",
+          "grund": "Satz 12.33: Die Umkehrfunktion einer stetigen, streng monotonen Funktion auf einem Intervall ist stetig; die Monotonie überträgt sich (Bemerkung 12.32).",
+          "stuetzt": [
+            "s-umkehr-stetig"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Stetigkeit von $\\exp$ über $|e^{x+h} - e^x| = |e^x|\\,|e^h - 1|$ auf $e^h \\to 1$ zurückgeführt.",
+          "Die Abschätzung $|e^h - 1| \\le \\frac{|h|}{1 - |h|}$ nur für $|h| < 1$ benutzt.",
+          "Injektivität aus der strengen Monotonie, Surjektivität aus $e^x \\to \\infty$, $e^x \\to 0$ und Bemerkung 12.30.",
+          "Stetigkeit von $\\ln$ mit Satz 12.33 begründet, nicht bloß behauptet."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-cos-nullstelle",
+      "teil": "beweis",
+      "knoten": "s-cos-nullstelle",
+      "titel": "Die erste Nullstelle des Kosinus",
+      "md": "Zeige: Der Kosinus hat im Intervall $(0, 2)$ genau eine Nullstelle.",
+      "haben": [
+        "$\\sin t = \\sum_{k \\ge 0} (-1)^k \\frac{t^{2k+1}}{(2k+1)!}$ und $\\cos t = \\sum_{k \\ge 0} (-1)^k \\frac{t^{2k}}{(2k)!}$",
+        "Additionstheoreme für $\\sin$ und $\\cos$",
+        "$\\cos 2 \\le -\\frac13$ (Beispiel 10.17); $\\exp$ und damit $\\cos$ ist stetig"
+      ],
+      "wollen": {
+        "md": "Es gibt genau ein $x \\in (0, 2)$ mit $\\cos x = 0$"
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "x": [
+            -0.2,
+            2.3
+          ],
+          "y": [
+            -0.7,
+            1.3
+          ],
+          "vars": [
+            {
+              "name": "j",
+              "min": 0,
+              "max": 1,
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "k",
+              "min": 0,
+              "max": 1,
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "expr": "cos(x)",
+              "domain": [
+                0,
+                2
+              ],
+              "label": "cos",
+              "labelAt": 0.75
+            },
+            {
+              "name": "s",
+              "expr": "j > 0.5 ? sin(x) : 0/0",
+              "domain": [
+                0,
+                2
+              ],
+              "color": "orange"
+            },
+            {
+              "name": "u",
+              "expr": "j > 0.5 ? x/3 : 0/0",
+              "domain": [
+                0,
+                2
+              ],
+              "color": "green",
+              "dashed": true
+            }
+          ],
+          "points": [
+            {
+              "x": 0,
+              "y": 1,
+              "label": "1"
+            },
+            {
+              "x": 2,
+              "y": "cos(2)",
+              "label": "cos 2"
+            },
+            {
+              "x": "k > 0.5 ? pi/2 : 0/0",
+              "y": 0,
+              "color": "green",
+              "label": "π/2"
+            }
+          ]
+        },
+        "caption": "Der Kosinus auf $[0, 2]$: Er beginnt bei $1$ und endet bei $\\cos 2 \\approx -0{,}416$."
+      },
+      "zuege": [
+        {
+          "frage": "Für $t \\in (0, 2]$ alterniert $\\sin t - t = \\sum_{k \\ge 1} (-1)^k \\frac{t^{2k+1}}{(2k+1)!}$. Was musst du prüfen, um ihren Betrag durch das erste Glied $\\frac{t^3}{6}$ zu beschränken?",
+          "wahl": [
+            {
+              "md": "Die Beträge $\\frac{t^{2k+1}}{(2k+1)!}$ fallen monoton gegen $0$",
+              "richtig": true
+            },
+            {
+              "md": "Die Reihe konvergiert absolut",
+              "warum": "Absolute Konvergenz liefert nur $|\\sin t - t| \\le \\sum_{k \\ge 1} \\frac{t^{2k+1}}{(2k+1)!}$, und das ist größer als $\\frac{t^3}{6}$. Die Schranke durch das erste Glied kommt aus dem Leibnizkriterium."
+            },
+            {
+              "md": "Die Beträge gehen gegen $0$; Monotonie braucht man nicht",
+              "warum": "Ohne Monotonie gilt die Restabschätzung nicht: Bei den Beträgen $1, 0, \\frac12, 0, \\frac14, \\dots$ ist die alternierende Summe $1 + \\frac12 + \\frac14 + \\dots = 2$, also größer als das erste Glied $1$."
+            }
+          ],
+          "zeile": "Für $t \\in (0, 2]$ und $k \\ge 1$ ist $\\frac{t^{2k+3}/(2k+3)!}{t^{2k+1}/(2k+1)!} = \\frac{t^2}{(2k+2)(2k+3)} \\le \\frac{4}{20} < 1$; die Beträge fallen also monoton gegen $0$.",
+          "grund": "Quotient aufeinanderfolgender Beträge; ein fester Faktor unter $1$ macht sie monoton fallend und zur Nullfolge.",
+          "szene": {
+            "set": {
+              "j": 1
+            },
+            "caption": "Orange $\\sin t$, grün gestrichelt die Gerade $\\frac t3$."
+          },
+          "stuetzt": [
+            "def-kosinus-sinus"
+          ]
+        },
+        {
+          "frage": "Welche Abschätzung für $\\sin t$ folgt?",
+          "wahl": [
+            {
+              "md": "$|\\sin t - t| \\le \\frac{t^3}{6}$, also $\\sin t \\ge t\\bigl(1 - \\frac{t^2}{6}\\bigr) \\ge \\frac t3$",
+              "richtig": true
+            },
+            {
+              "md": "$|\\sin t - t| \\le \\frac{t^5}{120}$, also $\\sin t \\ge t - \\frac{t^5}{120} > 0$",
+              "warum": "Die Restabschätzung beschränkt den Rest durch sein **erstes** Glied, und der Rest $\\sin t - t$ beginnt mit $-\\frac{t^3}{6}$. Die Schranke $\\frac{t^5}{120}$ gehört zu $\\sin t - \\bigl(t - \\frac{t^3}{6}\\bigr)$."
+            },
+            {
+              "md": "$\\sin t \\ge t - \\frac{t^3}{6} \\ge t - \\frac86 > 0$",
+              "warum": "$t^3 \\le 8$ verschenkt den Faktor $t$: Bei $t = 1$ ist $t - \\frac86 < 0$, es folgt nichts. Erst $t\\bigl(1 - \\frac{t^2}{6}\\bigr)$ mit $t^2 \\le 4$ hält das Vorzeichen."
+            }
+          ],
+          "zeile": "Nach der Restabschätzung des Leibnizkriteriums ist $|\\sin t - t| \\le \\frac{t^3}{6}$, also $\\sin t \\ge t - \\frac{t^3}{6} = t\\bigl(1 - \\frac{t^2}{6}\\bigr) \\ge t\\bigl(1 - \\frac46\\bigr) = \\frac t3 > 0$ für $t \\in (0, 2]$.",
+          "grund": "Satz 10.15: Der Rest einer alternierenden Reihe mit monoton fallenden Beträgen ist betragsmäßig höchstens sein erstes Glied; außerdem $t^2 \\le 4$.",
+          "szene": {
+            "caption": "Der Sinus bleibt über $\\frac t3$, also positiv."
+          },
+          "stuetzt": [
+            "s-leibniz"
+          ]
+        },
+        {
+          "frage": "Wie vergleichst du $\\cos t$ und $\\cos s$ für $0 \\le s < t \\le 2$?",
+          "wahl": [
+            {
+              "md": "$\\cos t - \\cos s = -2 \\sin\\frac{t+s}{2} \\sin\\frac{t-s}{2}$",
+              "richtig": true
+            },
+            {
+              "md": "$\\cos t - \\cos s = 2 \\sin\\frac{t+s}{2} \\sin\\frac{t-s}{2}$",
+              "warum": "Vorzeichenfehler, und damit wäre $\\cos$ wachsend. Probe mit $s = 0$ und kleinem $t > 0$: links steht $\\cos t - 1 < 0$, rechts eine positive Zahl."
+            },
+            {
+              "md": "Gliedweise: Jedes Glied der Kosinusreihe fällt in $t$",
+              "warum": "Falsch: Das Glied $\\frac{t^4}{24}$ wächst auf $[0, 2]$. Bei wechselnden Vorzeichen fallen nicht alle Glieder, und gliedweise Monotonie gibt es nicht."
+            }
+          ],
+          "zeile": "Für $0 \\le s < t \\le 2$ gilt $\\cos t - \\cos s = -2 \\sin\\frac{t+s}{2}\\, \\sin\\frac{t-s}{2}$.",
+          "grund": "Additionstheoreme mit $t = \\frac{t+s}{2} + \\frac{t-s}{2}$ und $s = \\frac{t+s}{2} - \\frac{t-s}{2}$, dann subtrahieren.",
+          "szene": {
+            "set": {
+              "j": 0
+            },
+            "caption": "Zurück zum Kosinus: Fällt er auf $[0, 2]$?"
+          },
+          "stuetzt": [
+            "s-additionstheoreme"
+          ]
+        },
+        {
+          "frage": "Welches Vorzeichen hat die rechte Seite?",
+          "wahl": [
+            {
+              "md": "Negativ: $\\frac{t+s}{2}$ und $\\frac{t-s}{2}$ liegen in $(0, 2]$",
+              "richtig": true
+            },
+            {
+              "md": "Negativ: $\\sin$ ist auf ganz $\\mathbb R$ positiv",
+              "warum": "$\\sin$ ist ungerade, also $\\sin(-1) = -\\sin 1 < 0$. Positivität ist nur auf $(0, 2]$ gezeigt, und genau dort liegen die beiden Argumente."
+            },
+            {
+              "md": "Negativ: $\\frac{t-s}{2}$ liegt in $(0, 1]$, das genügt",
+              "warum": "Das ist nur einer der beiden Faktoren. Ohne das Vorzeichen von $\\sin\\frac{t+s}{2}$ ist über das Produkt nichts bekannt."
+            }
+          ],
+          "zeile": "Wegen $0 < \\frac{t+s}{2} < 2$ und $0 < \\frac{t-s}{2} \\le 1$ sind nach der Abschätzung $\\sin u \\ge \\frac u3 > 0$ für $u \\in (0, 2]$ (Zug 2) beide Sinusfaktoren positiv. Also $\\cos t < \\cos s$: $\\cos$ fällt auf $[0, 2]$ streng.",
+          "grund": "Satz 12.42.1 auf beide Argumente angewandt; ein negatives Vielfaches eines positiven Produkts ist negativ.",
+          "szene": {
+            "caption": "Jede Sehne fällt: $\\cos$ ist auf $[0, 2]$ streng fallend."
+          },
+          "stuetzt": [
+            "def-monoton-funktion"
+          ]
+        },
+        {
+          "frage": "Warum hat $\\cos$ in $(0, 2)$ überhaupt eine Nullstelle?",
+          "wahl": [
+            {
+              "md": "$\\cos 0 > 0 > \\cos 2$ und $\\cos$ stetig: Zwischenwertsatz",
+              "richtig": true
+            },
+            {
+              "md": "$\\cos$ fällt streng von $1$ aus, irgendwann wird es $0$",
+              "warum": "Streng fallend heißt nicht, dass $0$ erreicht wird: $1 - \\frac t4$ fällt auf $[0, 2]$ streng und bleibt positiv. Es braucht einen Wert unter $0$ und die Stetigkeit."
+            },
+            {
+              "md": "$\\cos 0 > 0 > \\cos 2$; der Vorzeichenwechsel allein genügt",
+              "warum": "Ohne Stetigkeit kann eine Funktion das Vorzeichen wechseln, ohne $0$ zu treffen: $1$ auf $[0, 1]$ und $-1$ auf $(1, 2]$."
+            }
+          ],
+          "zeile": "Es ist $\\cos 0 = 1 > 0$ und $\\cos 2 \\le -\\frac13 < 0$. $\\cos$ ist stetig, weil $\\exp$ auf $\\mathbb C$ stetig ist (Bemerkung 12.36). Der Zwischenwertsatz liefert ein $x \\in (0, 2)$ mit $\\cos x = 0$.",
+          "grund": "Zwischenwertsatz für die stetige Funktion $\\cos$ auf $[0, 2]$ und den Wert $0$ zwischen $\\cos 2$ und $\\cos 0$.",
+          "szene": {
+            "set": {
+              "k": 1
+            },
+            "caption": "Der Graph kreuzt die Achse zwischen $0$ und $2$."
+          },
+          "stuetzt": [
+            "s-zws",
+            "s-logarithmus"
+          ]
+        },
+        {
+          "frage": "Warum gibt es nur eine Nullstelle in $(0, 2)$?",
+          "wahl": [
+            {
+              "md": "Zwei Nullstellen $x < y$ widersprächen dem strengen Fallen",
+              "richtig": true
+            },
+            {
+              "md": "Der Zwischenwertsatz liefert genau eine Stelle",
+              "warum": "Er liefert nur die Existenz: $x^3 - x$ hat auf $[-2, 2]$ einen Vorzeichenwechsel und drei Nullstellen."
+            },
+            {
+              "md": "Eine stetige Funktion trifft den Wert $0$ nur einmal",
+              "warum": "Stetigkeit verhindert keine weiteren Nullstellen: $x^3 - x$ ist stetig und hat drei."
+            }
+          ],
+          "zeile": "Wären $x < y$ zwei Nullstellen in $(0, 2)$, so wäre $0 = \\cos y < \\cos x = 0$, ein Widerspruch. Also hat $\\cos$ in $(0, 2)$ genau eine Nullstelle; sie heißt $\\frac\\pi2$.",
+          "grund": "Streng fallend heißt: aus $x < y$ folgt $\\cos y < \\cos x$.",
+          "szene": {
+            "caption": "Nur ein Schnittpunkt, weil der Graph streng fällt: Diese Stelle heißt $\\frac\\pi2$."
+          },
+          "stuetzt": [
+            "def-monoton-funktion"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Monotones Fallen der Beträge $\\frac{t^{2k+1}}{(2k+1)!}$ geprüft, bevor die Restabschätzung benutzt wird.",
+          "$\\sin t \\ge t\\bigl(1 - \\frac{t^2}{6}\\bigr) \\ge \\frac t3 > 0$ auf $(0, 2]$ ausgerechnet.",
+          "Differenzformel mit dem Minuszeichen, beide Argumente in $(0, 2]$.",
+          "Existenz über den Zwischenwertsatz mit $\\cos 0 > 0 > \\cos 2$ und Stetigkeit, Eindeutigkeit getrennt über die strenge Monotonie."
+        ]
+      }
+    },
+    {
+      "id": "log-rechnen",
+      "type": "numeric",
+      "teil": "typen",
+      "label": "Mit Logarithmus und allgemeinen Potenzen rechnen",
+      "md": "Löse $4^x = 8$.",
+      "answer": 1.5,
+      "tolerance": 0.0005,
+      "placeholder": "x",
+      "hint": "Wende $\\ln$ auf beide Seiten an und benutze $\\ln(a^x) = x \\ln a$.",
+      "explain": "$\\ln$ ist injektiv, also ist $4^x = 8$ gleichwertig mit $x \\ln 4 = \\ln 8$ (Satz 12.40.3). Mit $\\ln 4 = 2 \\ln 2$ und $\\ln 8 = 3 \\ln 2$ folgt $x = \\frac{3 \\ln 2}{2 \\ln 2} = \\frac32$."
+    },
+    {
+      "id": "potenz-vergleich",
+      "type": "choice",
+      "teil": "typen",
+      "md": "Welche Zahl ist am größten?",
+      "options": [
+        {
+          "md": "$2^{\\sqrt2}$",
+          "correct": true,
+          "why": "$2^{\\sqrt2} \\approx 2{,}665$, der größte Exponent zur Basis $2$."
+        },
+        {
+          "md": "$(\\sqrt2)^2$",
+          "why": "$(\\sqrt2)^2 = (2^{1/2})^2 = 2^1 = 2$."
+        },
+        {
+          "md": "$(\\sqrt2)^{\\sqrt2}$",
+          "why": "$(\\sqrt2)^{\\sqrt2} = 2^{\\sqrt2/2} \\approx 1{,}632$."
+        },
+        {
+          "md": "Alle drei sind gleich.",
+          "why": "Als Potenzen von $2$ haben sie die verschiedenen Exponenten $\\sqrt2$, $1$ und $\\frac{\\sqrt2}{2}$."
+        }
+      ],
+      "explain": "Alle drei sind Potenzen von $2$: $(\\sqrt2)^2 = 2^1$ und $(\\sqrt2)^{\\sqrt2} = (2^{1/2})^{\\sqrt2} = 2^{\\sqrt2/2}$ nach Satz 12.40.4. Für $a = 2 > 1$ wächst $a^x$ streng in $x$ (Satz 12.40.5), und $\\sqrt2 > 1 > \\frac{\\sqrt2}{2}$. Also ist $2^{\\sqrt2}$ am größten."
+    },
+    {
+      "type": "gang",
+      "id": "ana1-t-potenz-null",
+      "teil": "typen",
+      "label": "Grenzwerte von Potenzen und Logarithmus",
+      "titel": "x^α strebt gegen null",
+      "md": "Sei $\\alpha > 0$. Zeige $\\lim_{x \\to 0+} x^\\alpha = 0$ für $x^\\alpha := e^{\\alpha \\ln x}$. Das rechtfertigt die Festsetzung $0^\\alpha := 0$ (Bemerkung und Beispiel 12.41).",
+      "haben": [
+        "$\\alpha > 0$",
+        "$x^\\alpha = e^{\\alpha \\ln x}$ für $x > 0$",
+        "$\\ln$ und $\\exp$ sind streng wachsend, $e^y > 0$ für alle $y$"
+      ],
+      "wollen": {
+        "md": "$\\lim_{x \\to 0+} x^\\alpha = 0$",
+        "entpackt": "Für jede Folge $(x_n)$ in $(0, \\infty)$ mit $x_n \\to 0$ gilt $x_n^\\alpha \\to 0$."
+      },
+      "zuege": [
+        {
+          "frage": "Wie packst du $x^\\alpha$ für beliebiges reelles $\\alpha > 0$ an?",
+          "wahl": [
+            {
+              "md": "Über $x^\\alpha = e^{\\alpha \\ln x}$: erst $\\ln x$, dann $\\exp$ untersuchen",
+              "richtig": true
+            },
+            {
+              "md": "Für $0 < x < 1$ ist $0 < x^\\alpha \\le x$, dann einschließen",
+              "warum": "Für $0 < \\alpha < 1$ falsch: $\\bigl(\\frac14\\bigr)^{1/2} = \\frac12 > \\frac14$."
+            },
+            {
+              "md": "Für $0 < x < 1$ ist $x^\\alpha \\le x^m$ mit $m := \\lceil \\alpha \\rceil$, und $x^m \\to 0$",
+              "warum": "Die Abschätzung geht in die falsche Richtung: Für $0 < x < 1$ fällt $x^s$ in $s$ (Satz 12.40.5), also $x^\\alpha \\ge x^m$. Etwa $\\sqrt x \\ge x$ auf $(0, 1)$."
+            }
+          ],
+          "zeile": "Für $x > 0$ ist $x^\\alpha = e^{\\alpha \\ln x}$. Es genügt, das Verhalten von $\\alpha \\ln x$ für $x \\to 0+$ und das von $\\exp$ für sehr negative Argumente zu kennen.",
+          "grund": "Definition 12.38; für irrationales $\\alpha$ gibt es keinen anderen Zugang.",
+          "stuetzt": [
+            "def-potenz-reell"
+          ]
+        },
+        {
+          "frage": "Womit beginnt der Nachweis des rechtsseitigen Grenzwerts?",
+          "wahl": [
+            {
+              "md": "Eine beliebige Folge $x_n > 0$ mit $x_n \\to 0$ festhalten",
+              "richtig": true
+            },
+            {
+              "md": "Die Folge $x_n = \\frac1n$ einsetzen und $n^{-\\alpha} \\to 0$ zeigen",
+              "warum": "Eine einzelne Folge reicht nicht: Die Definition verlangt $x_n^\\alpha \\to 0$ für **jede** Folge $x_n \\to 0$ in $(0, \\infty)$. Bei $\\sin\\frac1x$ etwa liefern manche Folgen einen Grenzwert, andere nicht."
+            },
+            {
+              "md": "$x = 0$ einsetzen: $0^\\alpha = e^{\\alpha \\ln 0}$ ausrechnen",
+              "warum": "$\\ln 0$ gibt es nicht, und $e^y$ ist nie $0$. $0^\\alpha$ soll gerade erst über den Grenzwert festgelegt werden."
+            }
+          ],
+          "zeile": "Sei $(x_n)$ eine Folge in $(0, \\infty)$ mit $x_n \\to 0$. Zu zeigen ist $x_n^\\alpha = e^{\\alpha \\ln x_n} \\to 0$.",
+          "grund": "Definition 12.20: Der rechtsseitige Grenzwert wird über alle Folgen von rechts erklärt.",
+          "stuetzt": [
+            "def-einseitiger-grenzwert"
+          ]
+        },
+        {
+          "frage": "Was passiert mit $\\ln x_n$?",
+          "wahl": [
+            {
+              "md": "$\\ln x_n \\to -\\infty$: zu $K > 0$ ist $x_n < e^{-K}$ für große $n$",
+              "richtig": true
+            },
+            {
+              "md": "$\\ln x_n \\to \\ln 0$, weil $\\ln$ stetig ist",
+              "warum": "$\\ln$ ist in $0$ nicht definiert; Stetigkeit gibt es nur in Punkten von $(0, \\infty)$. Tatsächlich ist $\\ln\\frac1n = -\\ln n$ unbeschränkt."
+            },
+            {
+              "md": "$\\ln x_n \\to -\\infty$, weil $\\ln$ streng wachsend ist",
+              "warum": "Monotonie allein reicht nicht: $\\frac{x}{1+x}$ wächst streng auf $(0, \\infty)$ und strebt für $x \\to 0+$ gegen $0$. Gebraucht wird, dass $\\ln$ jede Schranke $-K$ unterschreitet, etwa bei $e^{-K}$."
+            }
+          ],
+          "zeile": "Sei $K > 0$. Wegen $e^{-K} > 0$ und $x_n \\to 0$ gibt es $N$ mit $x_n < e^{-K}$ für $n \\ge N$, und da $\\ln$ streng wächst, ist $\\ln x_n < \\ln e^{-K} = -K$. Also $\\ln x_n \\to -\\infty$.",
+          "grund": "Konvergenz gegen $0$ mit der Toleranz $e^{-K}$, dann die Monotonie von $\\ln$.",
+          "stuetzt": [
+            "s-logarithmus",
+            "def-bestimmt-divergent"
+          ]
+        },
+        {
+          "frage": "Was folgt für $y_n := \\alpha \\ln x_n$?",
+          "wahl": [
+            {
+              "md": "$y_n \\to -\\infty$",
+              "richtig": true
+            },
+            {
+              "md": "$y_n \\to +\\infty$",
+              "warum": "Ein positiver Faktor erhält das Vorzeichen. Umdrehen würde es nur ein $\\alpha < 0$, und dann ginge $x^\\alpha$ gegen $\\infty$, etwa $x^{-1} = \\frac1x$."
+            },
+            {
+              "md": "Das hängt davon ab, ob $\\alpha < 1$ oder $\\alpha \\ge 1$ ist",
+              "warum": "Jedes positive Vielfache einer Folge gegen $-\\infty$ strebt gegen $-\\infty$. Die Fallunterscheidung gehört zur falschen Abschätzung $x^\\alpha \\le x$."
+            }
+          ],
+          "zeile": "Zu $K' > 0$ wende den vorigen Schritt mit $K := \\frac{K'}{\\alpha}$ an: Für $n \\ge N$ ist $y_n = \\alpha \\ln x_n < -\\alpha K = -K'$. Also $y_n \\to -\\infty$.",
+          "grund": "$\\alpha > 0$ erhält die Richtung der Ungleichung $\\ln x_n < -K$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Warum folgt aus $y_n \\to -\\infty$, dass $e^{y_n} \\to 0$?",
+          "wahl": [
+            {
+              "md": "Für $y \\le 0$ ist $0 < e^y = \\frac{1}{e^{-y}} \\le \\frac{1}{1 - y}$",
+              "richtig": true
+            },
+            {
+              "md": "$\\exp$ ist stetig, also $e^{y_n} \\to e^{-\\infty} = 0$",
+              "warum": "$-\\infty$ ist keine reelle Zahl, und Stetigkeit spricht nur über Grenzwerte in $\\mathbb R$. Man braucht eine Schranke, die gegen $0$ geht."
+            },
+            {
+              "md": "Für $y \\le 0$ ist $0 < e^y \\le 1 + y$",
+              "warum": "Falsche Richtung: $e^y \\ge 1 + y$ für alle $y$, und für $y < -1$ ist $1 + y$ sogar negativ."
+            }
+          ],
+          "zeile": "Für $y \\le 0$ ist $e^{-y} \\ge 1 - y > 0$, also $0 < e^{y} = \\frac{1}{e^{-y}} \\le \\frac{1}{1 - y}$. Mit $y_n \\to -\\infty$ geht $\\frac{1}{1 - y_n} \\to 0$, nach dem Einschließungskriterium also $x_n^\\alpha = e^{y_n} \\to 0$.",
+          "grund": "$e^z \\ge 1 + z$ für $z \\ge 0$ (Reihe mit nichtnegativen Gliedern) und $e^{y} e^{-y} = 1$.",
+          "stuetzt": [
+            "def-exp",
+            "s-exp-eigenschaften",
+            "s-einschliessung"
+          ]
+        },
+        {
+          "frage": "Was ergibt sich für $0^\\alpha$?",
+          "wahl": [
+            {
+              "md": "$0^\\alpha := 0$ macht $x \\mapsto x^\\alpha$ auf $[0, \\infty)$ stetig",
+              "richtig": true
+            },
+            {
+              "md": "$0^\\alpha = e^{\\alpha \\ln 0} = 0$ folgt direkt aus der Definition",
+              "warum": "$\\ln 0$ existiert nicht, die Definition $a^x = e^{x \\ln a}$ verlangt $a > 0$. $0^\\alpha$ ist eine zusätzliche Festsetzung."
+            },
+            {
+              "md": "Ebenso darf man für $\\alpha < 0$ $0^\\alpha := 0$ setzen",
+              "warum": "Für $\\alpha < 0$ geht $\\alpha \\ln x_n \\to +\\infty$ und $x_n^\\alpha \\to \\infty$, etwa $x^{-1} = \\frac1x$. Dort hilft keine Festsetzung."
+            }
+          ],
+          "zeile": "Da $(x_n)$ beliebig war, gilt $\\lim_{x \\to 0+} x^\\alpha = 0$. Mit $0^\\alpha := 0$ ist $x \\mapsto x^\\alpha$ also auch in $0$ stetig.",
+          "grund": "Grenzwert gleich Funktionswert: So wird die Lücke bei $0$ stetig geschlossen.",
+          "stuetzt": [
+            "def-einseitiger-grenzwert"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Eine beliebige Folge $x_n > 0$ mit $x_n \\to 0$ betrachtet, nicht nur $\\frac1n$.",
+          "$\\ln x_n \\to -\\infty$ über $x_n < e^{-K}$ und die Monotonie von $\\ln$ begründet.",
+          "$\\alpha > 0$ benutzt, um $\\alpha \\ln x_n \\to -\\infty$ zu schließen.",
+          "$e^{y_n} \\to 0$ über eine Schranke wie $0 < e^y \\le \\frac{1}{1 - y}$ für $y \\le 0$, nicht über »$e^{-\\infty} = 0$«."
+        ]
+      }
+    },
+    {
+      "id": "polar",
+      "type": "cloze",
+      "teil": "typen",
+      "label": "Polarkoordinaten bestimmen",
+      "md": "Schreibe $z = -1 + i\\sqrt3$ als $z = r e^{i\\varphi}$ mit $r > 0$ und $\\varphi \\in (-\\pi, \\pi]$.\n\n$r =$ {{0}} $\\qquad \\varphi =$ {{1}} $\\cdot\\, \\pi$",
+      "blanks": [
+        {
+          "accept": [
+            2
+          ],
+          "numeric": true,
+          "placeholder": "r"
+        },
+        {
+          "accept": [
+            "2/3"
+          ],
+          "numeric": true,
+          "tolerance": 0.001,
+          "placeholder": "Bruch"
+        }
+      ],
+      "hint": "$r = |z|$. Ist $\\operatorname{Im} z \\ge 0$, so ist $\\varphi = \\arccos\\frac{\\operatorname{Re} z}{|z|}$.",
+      "explain": "$|z| = \\sqrt{1 + 3} = 2$. Wegen $\\operatorname{Im} z = \\sqrt3 \\ge 0$ ist $\\varphi = \\arccos\\bigl(-\\frac12\\bigr) = \\frac{2\\pi}{3}$, denn $\\cos\\frac{2\\pi}3 = -\\cos\\frac\\pi3 = -\\frac12$ und $\\frac{2\\pi}3 \\in [0, \\pi]$. Also $z = 2e^{2\\pi i/3}$."
+    },
+    {
+      "id": "arg-unten",
+      "type": "choice",
+      "teil": "typen",
+      "md": "Welches Argument $\\arg z \\in (-\\pi, \\pi]$ hat $z = 1 - i$?",
+      "options": [
+        {
+          "md": "$-\\frac\\pi4$",
+          "correct": true,
+          "why": "$\\operatorname{Im} z = -1 < 0$, also $\\arg z = -\\arccos\\frac{1}{\\sqrt2} = -\\frac\\pi4$."
+        },
+        {
+          "md": "$\\frac{7\\pi}4$",
+          "why": "Beschreibt dieselbe Richtung, liegt aber nicht in $(-\\pi, \\pi]$. Das Argument ist eindeutig, weil das Intervall festgelegt ist."
+        },
+        {
+          "md": "$\\frac\\pi4$",
+          "why": "Das ist $\\arccos\\frac{\\operatorname{Re} z}{|z|}$ ohne Vorzeichen. Bei $\\operatorname{Im} z < 0$ kommt ein Minus davor; $\\frac\\pi4$ gehört zu $1 + i$."
+        },
+        {
+          "md": "$\\frac{3\\pi}4$",
+          "why": "Das wäre ein Punkt mit negativem Realteil, etwa $-1 + i$. Hier ist $\\operatorname{Re} z = 1 > 0$."
+        }
+      ],
+      "explain": "$|z| = \\sqrt2$ und $\\frac{\\operatorname{Re} z}{|z|} = \\frac{1}{\\sqrt2}$, also $\\arccos\\frac{1}{\\sqrt2} = \\frac\\pi4$. Weil $\\operatorname{Im} z < 0$ ist, wird das Vorzeichen umgedreht (Satz 12.50): $1 - i = \\sqrt2\\, e^{-i\\pi/4}$."
+    },
+    {
+      "id": "pi-schranke",
+      "type": "choice",
+      "teil": "typen",
+      "label": "π einschließen",
+      "md": "Warum folgt aus $\\cos\\frac32 > 0$, dass $\\pi > 3$ ist?",
+      "options": [
+        {
+          "md": "$\\cos$ fällt auf $[0, 2]$ streng, also liegt $\\frac\\pi2$ rechts von $\\frac32$",
+          "correct": true,
+          "why": "Wäre $\\frac\\pi2 \\le \\frac32$, so wäre $\\cos\\frac32 \\le \\cos\\frac\\pi2 = 0$."
+        },
+        {
+          "md": "$\\cos\\frac32$ liegt nahe $0$, also liegt $\\frac\\pi2$ nahe $\\frac32$",
+          "why": "Nähe zu $0$ sagt nichts darüber, auf welcher Seite die Nullstelle liegt. Entscheidend sind das Vorzeichen und die Monotonie."
+        },
+        {
+          "md": "$\\cos 2 < 0$, also liegt $\\frac\\pi2$ links von $2$",
+          "why": "Das liefert die andere Schranke: Die Nullstelle liegt links von $2$, also $\\frac\\pi2 < 2$ und $\\pi < 4$."
+        }
+      ],
+      "explain": "Auf $[0, 2]$ ist $\\cos$ streng fallend mit der einzigen Nullstelle $\\frac\\pi2$ (Korollar 12.43). Links von $\\frac\\pi2$ ist $\\cos$ positiv, rechts negativ. Aus $\\cos\\frac32 > 0$ folgt $\\frac32 < \\frac\\pi2$, aus $\\cos 2 < 0$ folgt $\\frac\\pi2 < 2$: zusammen $\\pi \\in (3, 4)$ (Bemerkung 12.45)."
+    },
+    {
+      "id": "log-gen",
+      "type": "gen",
+      "teil": "typen",
+      "gen": "ana-exp",
+      "level": 2,
+      "label": "Neue Werte"
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "teil": "typen",
+      "md": "Das Wichtigste:",
+      "points": [
+        "$\\ln\\colon (0, \\infty) \\to \\mathbb R$ ist die Umkehrfunktion von $\\exp$ auf $\\mathbb R$; sie ist stetig, weil $\\exp$ auf dem Intervall $\\mathbb R$ stetig und streng monoton ist (Satz 12.33).",
+        "Die allgemeine Potenz $a^x := e^{x \\ln a}$ gibt es nur für $a > 0$; Gleichungen wie $a^x = b$ löst man mit $\\ln(a^x) = x \\ln a$.",
+        "Für $\\alpha > 0$ strebt $x^\\alpha$ für $x \\to 0+$ gegen $0$, weil $\\ln x \\to -\\infty$; daher die Festsetzung $0^\\alpha := 0$.",
+        "$\\frac\\pi2$ ist die einzige Nullstelle des Kosinus in $(0, 2)$: der Zwischenwertsatz gibt die Existenz, die strenge Monotonie die Eindeutigkeit.",
+        "Aus der Definition von $\\pi$ folgen $e^{i\\pi} = -1$, die Periode $2\\pi$ von $\\sin$ und $\\cos$ und die Einschließung $\\pi \\in (3, 4)$.",
+        "Polarkoordinaten $z = |z| e^{i \\arg z}$ mit $\\arg z \\in (-\\pi, \\pi]$: Das Vorzeichen von $\\operatorname{Im} z$ bestimmt das Vorzeichen des Winkels."
+      ]
+    }
+  ]
+}

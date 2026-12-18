@@ -27,7 +27,7 @@ from pathlib import Path
 COURSES = Path(__file__).resolve().parent.parent / "content" / "courses"
 DEFAULT_VAULT = Path.home() / "OneDrive" / "Dokumente" / "Obsidian Vault"
 QUESTIONS = {"choice", "multi", "truefalse", "numeric", "cloze", "order", "match", "sort", "reveal", "gen", "spot", "proof",
-             "estimate", "timeline", "quadrant", "rubric"}
+             "estimate", "timeline", "quadrant", "rubric", "gang"}
 IMAGE_EXT = {"svg", "png", "jpg", "jpeg", "gif", "webp"}
 DROP_FENCES = {"dataview", "dataviewjs", "tasks", "query", "button", "meta-bind", "meta-bind-button"}
 # emoji and pictographs; the check mark and arrows stay (as in scripts/check_content.py)
@@ -262,11 +262,16 @@ def apply(lesson: dict, fresh: list[dict], only_refresh: bool) -> int:
         at = next((k for k, s in enumerate(steps) if s.get("type") in QUESTIONS), None)
         if at is None:
             at = next((k for k, s in enumerate(steps) if s.get("type") == "summary"), len(steps))
+        # a lesson in parts (step key "teil") keeps its parts: the note joins the part it is inserted into
+        teile = any(s.get("teil") for s in steps)
         for n in missing:
             k = 1
             while ("notiz" if k == 1 else f"notiz{k}") in ids:
                 k += 1
             n = {"id": "notiz" if k == 1 else f"notiz{k}", **n}
+            near = steps[at - 1] if at > 0 else (steps[at] if at < len(steps) else {})
+            if teile and near.get("teil"):
+                n["teil"] = near["teil"]
             ids.add(n["id"])
             steps.insert(at, n)
             at += 1

@@ -2,7 +2,7 @@
   "id": "ana1-grenzwertbeweise",
   "title": "Grenzwerte beweisen",
   "subtitle": "Zu jedem ε ein N, Schritt für Schritt aufgeschrieben",
-  "source": "Lehrbuchstandard der Analysis I (Konvergenz von Folgen, Grenzwertsätze, Stetigkeit); eigene Aufbereitung als Beweistraining",
+  "source": "Skript Jarohs, Kapitel 9 (Beispiel 9.5, Satz 9.8 Teil 1, Bemerkungen 9.12, 9.13 und 9.19); Übungsblatt 6, Aufgabe 4; Übungsblatt 7, Aufgaben 1 und 2",
   "vault": [
     {
       "path": "02 Wiki/Mathematik/11 Analysis I/Konvergenz von Folgen.md",
@@ -13,21 +13,33 @@
       "title": "Stetigkeit"
     }
   ],
+  "teile": {
+    "film": "N aus ε ausrechnen",
+    "begriff": "Der Bauplan eines ε-N-Beweises",
+    "satz": "Summenregel, Vergleich, Potenzen",
+    "beweis": "Summenregel Schritt für Schritt",
+    "typen": "N wählen und abschätzen",
+    "blatt": {
+      "titel": "Übungsblätter 6 und 7",
+      "md": "Aus Blatt 7: Grenzwerte zweier Folgen vergleichen und Produkte mit Nullfolgen."
+    }
+  },
   "steps": [
     {
       "id": "film",
       "type": "anim",
-      "md": "Die Folge $a_n = \\tfrac1n$ und ein Band der Breite $\\varepsilon$ um den Grenzwert 0. Ein Grenzwertbeweis liefert zu **jedem** ε ein $N$, ab dem alle Glieder im Band liegen.",
+      "teil": "film",
+      "md": "Die Glieder $a_n = \\tfrac{3n+1}{n+2}$ steigen von unten auf $3$ zu. Wie groß muss $N$ zu einer Toleranz $\\varepsilon$ sein? Man liest es nicht ab, man rechnet es aus.",
       "widget": "epsilon-band",
       "params": {
-        "f": "1/n",
-        "limit": 0,
-        "nMax": 30,
+        "f": "(3*n+1)/(n+2)",
+        "limit": 3,
+        "nMax": 40,
         "eps": 0.5,
-        "n0": 3,
+        "n0": 9,
         "yRange": [
-          -0.6,
-          1.05
+          1.2,
+          3.6
         ]
       },
       "int": [
@@ -35,38 +47,30 @@
       ],
       "timeline": [
         {
-          "caption": "Bei ε = 0,5 liegen alle Glieder ab n = 3 im Band: 1/3 ist kleiner als 0,5.",
+          "caption": "Der Abstand zum Grenzwert ist $|a_n - 3| = \\tfrac{5}{n+2}$. Bei $\\varepsilon = 0{,}5$ heißt $\\tfrac{5}{n+2} < 0{,}5$ dasselbe wie $n > 8$: Ab $N = 9$ liegt alles im Streifen.",
           "set": {
             "eps": 0.5,
-            "n0": 3
+            "n0": 9
           }
         },
         {
-          "caption": "Ein schmaleres Band, ε = 0,2: Jetzt braucht man n ab 6, denn 1/5 ist genau 0,2 und liegt nicht mehr innen.",
+          "caption": "$\\varepsilon = 0{,}25$: $\\tfrac{5}{n+2} < 0{,}25$ heißt $n > 18$, also $N = 19$.",
           "to": {
-            "eps": 0.2,
-            "n0": 6
+            "eps": 0.25,
+            "n0": 19
           },
-          "dur": 2000,
-          "hold": 8000
+          "dur": 1800
         },
         {
-          "caption": "ε = 0,1: ab n = 11. Je kleiner ε, desto später das N.",
+          "caption": "$\\varepsilon = 0{,}15$: $n + 2 > 33{,}\\overline3$, also $N = 32$. Die Rechnung sagt, wo die Schwelle liegt, bevor man hinsieht.",
           "to": {
-            "eps": 0.1,
-            "n0": 11
+            "eps": 0.15,
+            "n0": 32
           },
-          "dur": 2000,
-          "hold": 7000
+          "dur": 1800
         },
         {
-          "caption": "Allgemein: Jedes N größer als 1/ε passt. Genau das schreibt der Beweis auf, für jedes ε auf einmal.",
-          "to": {
-            "eps": 0.05,
-            "n0": 21
-          },
-          "dur": 2000,
-          "hold": 9000
+          "caption": "Allgemein passt jedes $N > \\tfrac5\\varepsilon$. Ein Beweis schreibt genau diese Regel auf, für jedes $\\varepsilon$ zugleich."
         }
       ]
     },
@@ -75,14 +79,16 @@
       "type": "text",
       "label": "Intuition",
       "md": "Ein Konvergenzbeweis gewinnt ein Spiel für jedes $\\varepsilon$ zugleich: $\\varepsilon$ vorgeben, $|a_n - a|$ nach oben abschätzen, $N$ so wählen, dass die Schranke unter $\\varepsilon$ fällt, und die Ungleichungskette aufschreiben.",
-      "more": "»Die Folge kommt dem Grenzwert beliebig nahe« ist anschaulich klar, aber für einen Beweis zu vage. Die Definition macht daraus ein Spiel: Jemand gibt ein noch so kleines $\\varepsilon > 0$ vor, und man muss eine Stelle $N$ nennen, ab der alle Glieder näher als $\\varepsilon$ am Grenzwert liegen.\n\nEin Beweis gewinnt dieses Spiel für jedes $\\varepsilon$ gleichzeitig. Er hat fast immer denselben Aufbau: $\\varepsilon$ beliebig vorgeben, den Abstand $\\abs{a_n - a}$ nach oben abschätzen, $N$ so wählen, dass die Schranke unter $\\varepsilon$ fällt, und zum Schluss die Kette sauber hinschreiben.\n\nBei Summen und Produkten teilt man sich den Spielraum: Jede Folge bekommt $\\tfrac{\\varepsilon}{2}$. Und wer zeigen will, dass etwas **nicht** konvergiert, nimmt das Gegenteil an und findet ein ε, für das es kein $N$ gibt."
+      "more": "»Die Folge kommt dem Grenzwert beliebig nahe« ist anschaulich klar, aber für einen Beweis zu vage. Die Definition macht daraus ein Spiel: Jemand gibt ein noch so kleines $\\varepsilon > 0$ vor, und man muss eine Stelle $N$ nennen, ab der alle Glieder näher als $\\varepsilon$ am Grenzwert liegen.\n\nEin Beweis gewinnt dieses Spiel für jedes $\\varepsilon$ gleichzeitig. Er hat fast immer denselben Aufbau: $\\varepsilon$ beliebig vorgeben, den Abstand $\\abs{a_n - a}$ nach oben abschätzen, $N$ so wählen, dass die Schranke unter $\\varepsilon$ fällt, und zum Schluss die Kette sauber hinschreiben.\n\nBei Summen und Produkten teilt man sich den Spielraum: Jede Folge bekommt $\\tfrac{\\varepsilon}{2}$. Und wer zeigen will, dass etwas **nicht** konvergiert, nimmt das Gegenteil an und findet ein ε, für das es kein $N$ gibt.",
+      "teil": "begriff"
     },
     {
       "id": "definition",
       "type": "text",
       "label": "Definition",
-      "md": "**Bauplan:** 1. Sei $\\varepsilon > 0$. 2. Schätze $|a_n - a|$ durch etwas Einfaches ab, das mit $n$ fällt. 3. Wähle $N$ so, dass die Schranke für $n \\ge N$ unter $\\varepsilon$ liegt. 4. Schreibe die Kette hin. Werkzeuge: Dreiecksungleichung und archimedisches Prinzip.",
-      "more": "> [!definition] Konvergenz\n> $a_n \\to a$, wenn es zu jedem $\\varepsilon > 0$ ein $N \\in \\N$ gibt mit $\\abs{a_n - a} < \\varepsilon$ für alle $n \\ge N$.\n\n> [!satz] Bauplan eines ε-N-Beweises\n> 1. Sei $\\varepsilon > 0$ beliebig. 2. Schätze $\\abs{a_n - a}$ durch etwas Einfaches ab, das mit $n$ kleiner wird. 3. Wähle $N$ so, dass diese Schranke für $n \\ge N$ unter $\\varepsilon$ liegt. 4. Schreibe die Ungleichungskette hin.\n\n> [!tip] Werkzeuge\n> Dreiecksungleichung $\\abs{x + y} \\le \\abs{x} + \\abs{y}$, das archimedische Axiom (zu jedem $x$ gibt es $N > x$), und $\\max(N_1, N_2)$, wenn zwei Bedingungen gleichzeitig gelten sollen."
+      "md": "> [!definition] Bauplan eines ε-N-Beweises\n> Zu zeigen ist $a_n \\to a$: Zu jedem $\\varepsilon > 0$ gibt es $N \\in \\N$ mit $|a_n - a| < \\varepsilon$ für alle $n \\ge N$.\n> 1. Sei $\\varepsilon > 0$ beliebig.\n> 2. Schätze $|a_n - a|$ durch einen einfachen Ausdruck $b_n$ ab, der gegen $0$ geht.\n> 3. Wähle $N \\in \\N$ so, dass $b_n < \\varepsilon$ für alle $n \\ge N$.\n> 4. Schreibe die Kette $|a_n - a| \\le b_n < \\varepsilon$ für alle $n \\ge N$ hin.\n\n> [!beispiel] Beispiel\n> $a_n = \\tfrac{3n+1}{n+2} \\to 3$: Der Abstand ist $|a_n - 3| = \\tfrac{5}{n+2} < \\tfrac5n$, und jedes $N > \\tfrac5\\varepsilon$ ist eine passende Schwelle.\n\n> [!beispiel] Nichtbeispiel\n> »Wähle $N = 100$. Für $n \\ge 100$ ist $|a_n - 3| \\le \\tfrac{5}{102}$, also klein.« Das ist kein Beweis: $N$ steht fest, bevor $\\varepsilon$ gegeben ist, und versagt schon für $\\varepsilon = 0{,}01$.",
+      "more": "> [!tip] Werkzeuge\n> - **Gegen eine Nullfolge abschätzen** (Bemerkung 9.19): Gilt $d(z_n, z) \\le b_n$ für alle $n$ und $b_n \\to 0$, so folgt $z_n \\to z$. Schritt 3 erledigt man dann nur für $b_n$.\n> - **Archimedisches Prinzip:** Zu jeder reellen Zahl $x$ gibt es $N \\in \\N$ mit $N > x$. So wird aus $n > \\tfrac5\\varepsilon$ eine natürliche Schwelle.\n> - **Dreiecksungleichung** und $\\max(N_1, N_2)$, wenn zwei Abschätzungen zugleich gelten sollen.\n> - **Abschätzen statt exakt lösen:** Einen positiven Bruch vergrößert man, indem man den Zähler nach oben und den Nenner nach unten abschätzt.",
+      "teil": "begriff"
     },
     {
       "id": "band",
@@ -105,67 +111,8 @@
         "eps": 0.08,
         "minimal": true
       },
-      "explain": "$\\abs{a_n - 1} = \\tfrac1n < 0{,}08 \\iff n > 12{,}5$. Also ab $n_0 = 13$. Im Beweis würde man allgemein $N > \\tfrac{1}{\\varepsilon}$ wählen."
-    },
-    {
-      "id": "ve1",
-      "type": "anim",
-      "md": "**Ein $\\varepsilon$-$N$-Beweis** für $\\tfrac{3n + 1}{n + 2} \\to 3$, Schritt für Schritt.",
-      "widget": "derivation",
-      "params": {
-        "start": 0,
-        "lines": [
-          {
-            "tex": "\\left|\\frac{3n + 1}{n + 2} - 3\\right| = \\frac{5}{n + 2}",
-            "why": "Hauptnenner: $3n + 1 - 3(n + 2) = -5$."
-          },
-          {
-            "tex": "\\frac{5}{n + 2} < \\frac5n",
-            "why": "Ein einfacherer Ausdruck, der mit $n$ fällt."
-          },
-          {
-            "tex": "\\frac5n < \\varepsilon \\iff n > \\frac5\\varepsilon",
-            "why": "So groß muss $n$ sein."
-          },
-          {
-            "tex": "N > \\tfrac5\\varepsilon:\\ \\ |a_n - 3| < \\varepsilon \\text{ für } n \\ge N",
-            "why": "Archimedes liefert so ein $N$."
-          }
-        ]
-      },
-      "int": [
-        "k"
-      ],
-      "timeline": [
-        {
-          "caption": "Abstand.",
-          "to": {
-            "k": 1
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Abschätzen.",
-          "to": {
-            "k": 2
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Bedingung.",
-          "to": {
-            "k": 3
-          },
-          "dur": 900
-        },
-        {
-          "caption": "Wahl.",
-          "to": {
-            "k": 4
-          },
-          "dur": 900
-        }
-      ]
+      "explain": "$\\abs{a_n - 1} = \\tfrac1n < 0{,}08 \\iff n > 12{,}5$. Also ab $n_0 = 13$. Im Beweis würde man allgemein $N > \\tfrac{1}{\\varepsilon}$ wählen.",
+      "teil": "begriff"
     },
     {
       "id": "notiz",
@@ -227,7 +174,8 @@
         "md": "Für $a_n = \\tfrac1n$ und $\\varepsilon = 0{,}01$: Welches ist das kleinste $n_0$, sodass $|a_n| < \\varepsilon$ für alle $n \\ge n_0$?",
         "answer": 101,
         "explain": "$\\tfrac1n < 0{,}01$ heißt $n > 100$. Bei $n = 100$ gilt nur Gleichheit."
-      }
+      },
+      "teil": "begriff"
     },
     {
       "id": "notiz2",
@@ -303,27 +251,307 @@
           }
         ],
         "explain": "$|f(x)| \\le |x| \\to 0$, also stetig. Der Differenzenquotient $\\tfrac{f(h)}{h} = \\sin\\tfrac1h$ hat keinen Grenzwert. Differenzierbar ohne stetig gibt es nicht."
+      },
+      "teil": "begriff"
+    },
+    {
+      "id": "satz",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Satz 9.8, Teil 1 (Summenregel)\n> Sei $(V, \\|\\cdot\\|)$ ein normierter Raum über $\\K$. Aus $v_n \\to v$ und $w_n \\to w$ folgt $v_n + w_n \\to v + w$.\n>\n> Vorausgesetzt ist, dass **beide** Folgen konvergieren. Die Umkehrung gilt nicht: $(-1)^n + (-1)^{n+1} = 0$ konvergiert, die beiden Summanden nicht.\n\n> [!satz] Vergleich mit einer Nullfolge (Bemerkung 9.19)\n> Ist $(b_n)$ eine reelle Nullfolge und $d(z_n, z) \\le b_n$ für alle $n$, so konvergiert $(z_n)$ gegen $z$.\n>\n> Die Schranke muss gegen $0$ gehen; eine bloß beschränkte reicht nicht: $|(-1)^n - 0| \\le 1$ für alle $n$, und doch konvergiert $(-1)^n$ nicht."
+    },
+    {
+      "id": "satz2",
+      "type": "text",
+      "teil": "satz",
+      "md": "> [!satz] Beispiel 9.5 (Potenzen $z^n$)\n> Für $z \\in \\C$ mit $|z| < 1$ gilt $z^n \\to 0$. Für $|z| > 1$ ist $(z^n)$ unbeschränkt und damit divergent (Satz 9.6, Bemerkung 9.7).\n>\n> Auf dem Rand $|z| = 1$ entscheidet $z$ selbst: $1^n \\to 1$, aber $(-1)^n$ divergiert.\n\nZwei Bemerkungen, die das Beweisen erleichtern:\n\n- **Bemerkung 9.12:** $z_n \\to z$ gilt genau dann, wenn die reelle Folge $d(z_n, z)$ eine Nullfolge ist. Kommt eine zweite Folge der ersten beliebig nahe, $d(z_n, w_n) \\to 0$, so hat sie denselben Grenzwert; das ist Blatt 7, Aufgabe 1.\n- **Bemerkung 9.13:** Aus $z_n \\to z$ folgt $|z_n| \\to |z|$; umgekehrt nur für $z = 0$, denn $|(-1)^n| \\to 1$. Eine Nullfolge mal eine beschränkte Folge ist eine Nullfolge; das ist Blatt 7, Aufgabe 2."
+    },
+    {
+      "type": "gang",
+      "id": "ana1-s-summe",
+      "teil": "beweis",
+      "knoten": "s-summe",
+      "titel": "Summenregel",
+      "md": "Im normierten Raum $(V, \\|\\cdot\\|)$ gelte $v_n \\to v$ und $w_n \\to w$. Zeige $v_n + w_n \\to v + w$ (Satz 9.8, Teil 1).",
+      "haben": [
+        "$(V, \\|\\cdot\\|)$ ist ein normierter Raum über $\\K$",
+        "$v_n \\to v$",
+        "$w_n \\to w$"
+      ],
+      "wollen": {
+        "md": "$v_n + w_n \\to v + w$",
+        "entpackt": "$\\forall \\varepsilon > 0\\ \\exists N\\ \\forall n \\ge N:\\ \\|(v_n + w_n) - (v + w)\\| < \\varepsilon$"
+      },
+      "zuege": [
+        {
+          "frage": "Was legst du als Erstes fest?",
+          "wahl": [
+            {
+              "md": "Ein beliebiges $\\varepsilon > 0$",
+              "richtig": true
+            },
+            {
+              "md": "Ein $N$, das für beide Folgen passt",
+              "warum": "$N$ hängt von $\\varepsilon$ ab. Solange $\\varepsilon$ nicht feststeht, gibt es nichts, wozu $N$ passen könnte."
+            },
+            {
+              "md": "Die Toleranz $\\varepsilon = \\tfrac12$",
+              "warum": "Ein fester Wert beweist nichts über kleinere Toleranzen. Das Ziel verlangt die Abschätzung für jedes $\\varepsilon > 0$."
+            }
+          ],
+          "zeile": "Sei $\\varepsilon > 0$.",
+          "grund": "Das Ziel beginnt mit »für alle $\\varepsilon > 0$«.",
+          "stuetzt": [
+            "def-konvergenz"
+          ]
+        },
+        {
+          "frage": "Wie zerlegst du den Abstand $\\|(v_n + w_n) - (v + w)\\|$?",
+          "wahl": [
+            {
+              "md": "$\\le \\|v_n - v\\| + \\|w_n - w\\|$",
+              "richtig": true
+            },
+            {
+              "md": "$= \\|v_n - v\\| + \\|w_n - w\\|$",
+              "warum": "Gleichheit gilt im Allgemeinen nicht: In $\\R$ mit $v_n - v = 1$ und $w_n - w = -1$ steht links $0$, rechts $2$."
+            },
+            {
+              "md": "$\\le \\|v_n - w_n\\| + \\|v - w\\|$",
+              "warum": "Falsch gruppiert, und die Ungleichung gilt nicht: Für $v_n = w_n = 1$, $v = w = 0$ in $\\R$ steht links $2$, rechts $0$."
+            }
+          ],
+          "zeile": "Für jedes $n$ gilt $\\|(v_n + w_n) - (v + w)\\| = \\|(v_n - v) + (w_n - w)\\| \\le \\|v_n - v\\| + \\|w_n - w\\|$.",
+          "grund": "Umordnen im Vektorraum, dann die Dreiecksungleichung der Norm.",
+          "stuetzt": [
+            "def-norm"
+          ]
+        },
+        {
+          "frage": "Wie klein muss jeder der beiden Summanden werden?",
+          "wahl": [
+            {
+              "md": "Jeder kleiner als $\\tfrac{\\varepsilon}{2}$",
+              "richtig": true
+            },
+            {
+              "md": "Jeder kleiner als $\\varepsilon$",
+              "warum": "Dann liefert die Kette nur eine Summe kleiner als $2\\varepsilon$, nicht kleiner als $\\varepsilon$."
+            },
+            {
+              "md": "Einer kleiner als $\\varepsilon$, der andere gleich $0$",
+              "warum": "$\\|w_n - w\\| = 0$ hieße $w_n = w$; das verlangt Konvergenz nicht, etwa bei $w_n = \\tfrac1n$ und $w = 0$."
+            }
+          ],
+          "zeile": "Wähle $N_1$ mit $\\|v_n - v\\| < \\tfrac{\\varepsilon}{2}$ für alle $n \\ge N_1$ und $N_2$ mit $\\|w_n - w\\| < \\tfrac{\\varepsilon}{2}$ für alle $n \\ge N_2$.",
+          "grund": "Die Konvergenz von $(v_n)$ und $(w_n)$, angewandt mit der Toleranz $\\tfrac{\\varepsilon}{2} > 0$.",
+          "stuetzt": [
+            "def-konvergenz"
+          ]
+        },
+        {
+          "frage": "Ab welchem Index gelten beide Abschätzungen?",
+          "wahl": [
+            {
+              "md": "Ab $N := \\max\\{N_1, N_2\\}$",
+              "richtig": true
+            },
+            {
+              "md": "Ab $N := \\min\\{N_1, N_2\\}$",
+              "warum": "Für $n$ zwischen dem kleineren und dem größeren Wert ist nur eine der beiden Abschätzungen gesichert."
+            },
+            {
+              "md": "Ab $N := N_1$; $N_2$ braucht man nicht",
+              "warum": "Ist $N_2 > N_1$, so ist für $N_1 \\le n < N_2$ die Abschätzung für $\\|w_n - w\\|$ offen."
+            }
+          ],
+          "zeile": "Setze $N := \\max\\{N_1, N_2\\}$.",
+          "grund": "Für $n \\ge N$ ist $n \\ge N_1$ und $n \\ge N_2$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Welche Zeile schließt den Beweis?",
+          "wahl": [
+            {
+              "md": "Für $n \\ge N$: $\\|(v_n + w_n) - (v + w)\\| < \\tfrac{\\varepsilon}{2} + \\tfrac{\\varepsilon}{2} = \\varepsilon$",
+              "richtig": true
+            },
+            {
+              "md": "Für alle $n \\in \\N$: $\\|(v_n + w_n) - (v + w)\\| < \\tfrac{\\varepsilon}{2} + \\tfrac{\\varepsilon}{2}$",
+              "warum": "Die beiden Abschätzungen gelten erst ab $N$; für kleine $n$ können $v_n$ und $w_n$ weit weg liegen."
+            },
+            {
+              "md": "Für $n \\ge N$: $\\|v_n - v\\| + \\|w_n - w\\| < \\varepsilon$, also $v_n \\to v$ und $w_n \\to w$",
+              "warum": "Das schließt im Kreis: Die Konvergenz der Summanden ist vorausgesetzt. Zu zeigen ist die Abschätzung für die Summe."
+            }
+          ],
+          "zeile": "Für alle $n \\ge N$ gilt $\\|(v_n + w_n) - (v + w)\\| \\le \\|v_n - v\\| + \\|w_n - w\\| < \\tfrac{\\varepsilon}{2} + \\tfrac{\\varepsilon}{2} = \\varepsilon$. Da $\\varepsilon > 0$ beliebig war, folgt $v_n + w_n \\to v + w$.",
+          "grund": "Die Zerlegung aus Zug 2, dann die beiden Wahlen aus Zug 3, die für $n \\ge N$ zugleich gelten.",
+          "stuetzt": [
+            "def-konvergenz"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "reihenfolge": [
+          1,
+          3,
+          4,
+          2,
+          5
+        ],
+        "hinweis": "Gefunden wird zuerst die Zerlegung, denn sie zeigt, dass man $\\tfrac{\\varepsilon}{2}$ braucht. Auf dem Papier stehen die Wahlen der Schwellen davor: erst wählen, dann abschätzen.",
+        "kriterien": [
+          "$\\varepsilon > 0$ steht fest, bevor $N_1$ und $N_2$ gewählt werden.",
+          "Beide Schwellen gehören zur Toleranz $\\tfrac{\\varepsilon}{2}$.",
+          "$N = \\max\\{N_1, N_2\\}$ ist gesetzt.",
+          "Die Dreiecksungleichung ist auf $(v_n - v) + (w_n - w)$ angewandt, und die Kette endet mit $< \\varepsilon$ für alle $n \\ge N$."
+        ]
       }
     },
     {
-      "type": "numeric",
-      "label": "Wahl von N",
-      "md": "Für $\\varepsilon = 0{,}01$: Welches ist das kleinste $N$, für das die Abschätzung $\\tfrac5n < \\varepsilon$ für alle $n \\ge N$ gilt?",
-      "answer": 501,
-      "tolerance": 0,
-      "placeholder": "N",
-      "explain": "$\\tfrac5n < 0{,}01 \\iff n > 500$, also $N = 501$.",
-      "id": "vq1"
+      "id": "geofilm",
+      "type": "anim",
+      "teil": "beweis",
+      "md": "**Beispiel 9.5 nach dem Skript:** Warum $|z|^n$ für $|z| > 1$ über jede Schranke wächst und für $|z| < 1$ gegen $0$ geht.",
+      "widget": "derivation",
+      "params": {
+        "start": 0,
+        "lines": [
+          {
+            "tex": "|z| > 1,\\quad r > 0",
+            "why": "Ziel: Ein $|z|^n$ liegt über der Schranke $r$."
+          },
+          {
+            "tex": "|z|^n = \\bigl(1 + (|z| - 1)\\bigr)^n \\ge 1 + n\\,(|z| - 1)",
+            "why": "Bernoulli-Ungleichung (Satz 3.22) mit $x = |z| - 1 > 0$ und $n \\ge 2$."
+          },
+          {
+            "tex": "n > \\tfrac{r}{|z| - 1} \\implies |z|^n > r",
+            "why": "Das archimedische Prinzip liefert so ein $n \\ge 2$; dann ist $1 + n(|z| - 1) > r$."
+          },
+          {
+            "tex": "0 < |z| < 1:\\quad \\bigl|\\tfrac1z\\bigr| > 1",
+            "why": "Der zweite Fall wird auf den ersten zurückgeführt; für $z = 0$ ist nichts zu zeigen."
+          },
+          {
+            "tex": "\\bigl|\\tfrac1z\\bigr|^N > \\tfrac1\\varepsilon \\implies |z|^N < \\varepsilon",
+            "why": "Erster Fall mit der Schranke $r = \\tfrac1\\varepsilon$, dann Kehrwerte."
+          },
+          {
+            "tex": "n \\ge N:\\quad |z^n - 0| = |z|^n \\le |z|^N < \\varepsilon",
+            "why": "Für $|z| < 1$ fallen die Potenzen $|z|^n$. Also $z^n \\to 0$."
+          }
+        ]
+      },
+      "int": [
+        "k"
+      ],
+      "timeline": [
+        {
+          "caption": "Erster Fall: $|z| > 1$ und eine beliebige Schranke $r$.",
+          "to": {
+            "k": 1
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Bernoulli schätzt die Potenz nach unten ab, durch einen Ausdruck, der linear in n wächst.",
+          "to": {
+            "k": 2
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Archimedes macht den linearen Ausdruck größer als r.",
+          "to": {
+            "k": 3
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Zweiter Fall: $|z| < 1$. Der Kehrwert hat Betrag größer als $1$.",
+          "to": {
+            "k": 4
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Der erste Fall mit $r = \\tfrac1\\varepsilon$ liefert eine Schwelle $N$.",
+          "to": {
+            "k": 5
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Ab $N$ liegen alle Potenzen unter $\\varepsilon$.",
+          "to": {
+            "k": 6
+          },
+          "dur": 900
+        }
+      ]
     },
     {
-      "id": "schwelle",
-      "type": "numeric",
-      "label": "Rechnen",
-      "md": "Für $a_n = \\tfrac{1}{n}$ und $\\varepsilon = 0{,}01$: Welches ist das kleinste $N$ mit $\\abs{a_n - 0} < \\varepsilon$ für alle $n \\ge N$?",
-      "answer": 101,
-      "tolerance": 0,
-      "placeholder": "N",
-      "explain": "$\\tfrac1n < 0{,}01 \\iff n > 100$. Für $n = 100$ ist $\\tfrac1n = 0{,}01$, also nicht kleiner. Das kleinste $N$ ist 101."
+      "id": "ve1",
+      "type": "anim",
+      "md": "**Ein $\\varepsilon$-$N$-Beweis** für $\\tfrac{3n + 1}{n + 2} \\to 3$, Schritt für Schritt.",
+      "widget": "derivation",
+      "params": {
+        "start": 0,
+        "lines": [
+          {
+            "tex": "\\left|\\frac{3n + 1}{n + 2} - 3\\right| = \\frac{5}{n + 2}",
+            "why": "Hauptnenner: $3n + 1 - 3(n + 2) = -5$."
+          },
+          {
+            "tex": "\\frac{5}{n + 2} < \\frac5n",
+            "why": "Ein einfacherer Ausdruck, der mit $n$ fällt."
+          },
+          {
+            "tex": "\\frac5n < \\varepsilon \\iff n > \\frac5\\varepsilon",
+            "why": "So groß muss $n$ sein."
+          },
+          {
+            "tex": "N > \\tfrac5\\varepsilon:\\ \\ |a_n - 3| < \\varepsilon \\text{ für } n \\ge N",
+            "why": "Archimedes liefert so ein $N$."
+          }
+        ]
+      },
+      "int": [
+        "k"
+      ],
+      "timeline": [
+        {
+          "caption": "Abstand.",
+          "to": {
+            "k": 1
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Abschätzen.",
+          "to": {
+            "k": 2
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Bedingung.",
+          "to": {
+            "k": 3
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Wahl.",
+          "to": {
+            "k": 4
+          },
+          "dur": 900
+        }
+      ],
+      "teil": "beweis"
     },
     {
       "id": "summe",
@@ -364,7 +592,8 @@
       "hints": [
         "Gib dir ein beliebiges $\\varepsilon > 0$ vor und teile den Spielraum zwischen beiden Folgen auf.",
         "Wähle $N_1$ und $N_2$ für die Schranke $\\tfrac{\\varepsilon}{2}$ und schätze mit der Dreiecksungleichung ab."
-      ]
+      ],
+      "teil": "beweis"
     },
     {
       "id": "eindeutig",
@@ -390,7 +619,8 @@
         }
       ],
       "answer": 2,
-      "explain": "Wenn zwei Bedingungen gleichzeitig gelten sollen, nimmt man das Maximum der beiden Schwellen. Ein häufiger Flüchtigkeitsfehler mit großer Wirkung."
+      "explain": "Wenn zwei Bedingungen gleichzeitig gelten sollen, nimmt man das Maximum der beiden Schwellen. Ein häufiger Flüchtigkeitsfehler mit großer Wirkung.",
+      "teil": "beweis"
     },
     {
       "type": "spot",
@@ -416,25 +646,220 @@
       ],
       "answer": 2,
       "explain": "Archimedes ist genau dafür da: zu jedem $\\varepsilon$ ein natürliches $n_0$.",
-      "id": "v1"
+      "id": "v1",
+      "teil": "beweis"
+    },
+    {
+      "type": "numeric",
+      "label": "N zu ε wählen",
+      "md": "Für $\\varepsilon = 0{,}01$: Welches ist das kleinste $N$, für das die Abschätzung $\\tfrac5n < \\varepsilon$ für alle $n \\ge N$ gilt?",
+      "answer": 501,
+      "tolerance": 0,
+      "placeholder": "N",
+      "explain": "$\\tfrac5n < 0{,}01 \\iff n > 500$, also $N = 501$.",
+      "id": "vq1",
+      "teil": "typen"
+    },
+    {
+      "id": "schwelle",
+      "type": "numeric",
+      "md": "Für $a_n = \\tfrac{3}{2n+1}$ und $\\varepsilon = 0{,}01$: Welches ist das kleinste $N$ mit $\\abs{a_n - 0} < \\varepsilon$ für alle $n \\ge N$?",
+      "answer": 150,
+      "tolerance": 0,
+      "placeholder": "N",
+      "explain": "$\\tfrac{3}{2n+1} < 0{,}01 \\iff 2n + 1 > 300 \\iff n > 149{,}5$. Für $n = 149$ ist $\\tfrac{3}{299} > 0{,}01$, für $n = 150$ schon $\\tfrac{3}{301} < 0{,}01$. Das kleinste $N$ ist also $150$.",
+      "teil": "typen"
+    },
+    {
+      "type": "gang",
+      "id": "ana1-t-abschaetzen",
+      "teil": "typen",
+      "label": "Abschätzen, dann N wählen",
+      "titel": "Zähler hoch, Nenner runter",
+      "md": "Zeige mit der Definition, dass $a_n = \\dfrac{n^2 + 1}{2n^2 + n}$ gegen $\\tfrac12$ konvergiert.",
+      "haben": [
+        "$a_n = \\dfrac{n^2 + 1}{2n^2 + n}$ für $n \\in \\N$"
+      ],
+      "wollen": {
+        "md": "$a_n \\to \\tfrac12$",
+        "entpackt": "$\\forall \\varepsilon > 0\\ \\exists N \\in \\N\\ \\forall n \\ge N:\\ \\bigl|a_n - \\tfrac12\\bigr| < \\varepsilon$"
+      },
+      "szene": {
+        "widget": "epsilon-band",
+        "params": {
+          "f": "(n^2+1)/(2*n^2+n)",
+          "limit": 0.5,
+          "nMax": 30,
+          "eps": 0.1,
+          "n0": 1,
+          "epsMax": 0.2,
+          "yRange": [
+            0.42,
+            0.7
+          ]
+        },
+        "caption": "Die Glieder $a_n = \\tfrac{n^2+1}{2n^2+n}$ liegen ab $n = 3$ knapp unter $\\tfrac12$."
+      },
+      "zuege": [
+        {
+          "frage": "Was rechnest du zuerst aus?",
+          "wahl": [
+            {
+              "md": "$a_n - \\tfrac12$ als einen Bruch",
+              "richtig": true
+            },
+            {
+              "md": "Die Grenzwerte von Zähler und Nenner einzeln",
+              "warum": "Beide wachsen über jede Schranke; »$\\tfrac{\\infty}{\\infty}$« legt nichts fest. Verlangt ist ohnehin die Definition."
+            },
+            {
+              "md": "Ein $N$ raten und $a_N$ ausrechnen",
+              "warum": "Ein Zahlenbeispiel zeigt nichts für alle $\\varepsilon$. Die Schwelle soll aus $\\varepsilon$ ausgerechnet werden, nicht geraten."
+            }
+          ],
+          "zeile": "$a_n - \\tfrac12 = \\dfrac{2(n^2 + 1) - (2n^2 + n)}{2(2n^2 + n)} = \\dfrac{2 - n}{2n(2n+1)}$.",
+          "grund": "Hauptnenner $2(2n^2 + n) = 2n(2n+1)$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Wie schätzt du den Zähler $|2 - n|$ nach oben ab?",
+          "wahl": [
+            {
+              "md": "$|2 - n| \\le n$ für alle $n \\in \\N$",
+              "richtig": true
+            },
+            {
+              "md": "$|2 - n| \\le 2$ für alle $n \\in \\N$",
+              "warum": "Falsch ab $n = 5$: $|2 - 5| = 3 > 2$."
+            },
+            {
+              "md": "$|2 - n| \\le n - 2$ für alle $n \\in \\N$",
+              "warum": "Für $n = 1$ ist $|2 - 1| = 1$, aber $n - 2 = -1$. Die Schranke muss für jedes $n$ gelten."
+            }
+          ],
+          "zeile": "Für alle $n \\in \\N$ gilt $|2 - n| \\le n$.",
+          "grund": "Für $n = 1$ ist $|2 - n| = 1 = n$, für $n \\ge 2$ ist $|2 - n| = n - 2 < n$.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Wie schätzt du den Nenner $2n(2n+1)$ ab?",
+          "wahl": [
+            {
+              "md": "$2n(2n+1) \\ge 4n^2$",
+              "richtig": true
+            },
+            {
+              "md": "$2n(2n+1) \\le 6n^2$",
+              "warum": "Falsche Richtung: Ein größerer Nenner macht den Bruch kleiner. Aus einer oberen Schranke für den Nenner folgt keine obere Schranke für den Bruch."
+            },
+            {
+              "md": "$2n(2n+1) \\ge 2n$",
+              "warum": "Richtig, aber zu grob: Dann bleibt $|a_n - \\tfrac12| \\le \\tfrac{n}{2n} = \\tfrac12$, eine Schranke, die nicht mit $n$ fällt."
+            }
+          ],
+          "zeile": "Wegen $2n(2n+1) = 4n^2 + 2n \\ge 4n^2$ gilt $\\bigl|a_n - \\tfrac12\\bigr| = \\dfrac{|2 - n|}{2n(2n+1)} \\le \\dfrac{n}{4n^2} = \\dfrac{1}{4n}$ für alle $n \\in \\N$.",
+          "grund": "Zähler nach oben, Nenner nach unten: Beides kann einen positiven Bruch nur vergrößern.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Wie wählst du zu gegebenem $\\varepsilon > 0$ die Schwelle $N$?",
+          "wahl": [
+            {
+              "md": "$N \\in \\N$ mit $N > \\tfrac{1}{4\\varepsilon}$",
+              "richtig": true
+            },
+            {
+              "md": "$N := \\tfrac{1}{4\\varepsilon}$",
+              "warum": "$N$ ist ein Index, also eine natürliche Zahl; $\\tfrac{1}{4\\varepsilon}$ ist das meist nicht, etwa $\\tfrac{1}{1{,}2} = 0{,}8\\overline3$ bei $\\varepsilon = 0{,}3$."
+            },
+            {
+              "md": "$N \\in \\N$ mit $N > 4\\varepsilon$",
+              "warum": "Falsch umgestellt: Aus $\\tfrac{1}{4n} < \\varepsilon$ folgt $n > \\tfrac{1}{4\\varepsilon}$. Bei $\\varepsilon = 0{,}01$ wäre $N = 1$ erlaubt, aber $|a_1 - \\tfrac12| = \\tfrac16$."
+            }
+          ],
+          "zeile": "Sei $\\varepsilon > 0$. Nach dem archimedischen Prinzip gibt es $N \\in \\N$ mit $N > \\tfrac{1}{4\\varepsilon}$.",
+          "grund": "$\\tfrac{1}{4n} < \\varepsilon$ gilt genau für $n > \\tfrac{1}{4\\varepsilon}$, und das archimedische Prinzip liefert eine natürliche Zahl darüber.",
+          "szene": {
+            "set": {
+              "eps": 0.05,
+              "n0": 6
+            },
+            "caption": "Bei $\\varepsilon = 0{,}05$ ergibt die Regel $N = 6 > 5$. Die Glieder liegen sogar schon früher im Streifen; die Abschätzung ist grob, aber sie reicht."
+          },
+          "stuetzt": [
+            "def-konvergenz",
+            "s-archimedes"
+          ]
+        },
+        {
+          "frage": "Welche Kette beendet den Beweis?",
+          "wahl": [
+            {
+              "md": "Für $n \\ge N$: $\\bigl|a_n - \\tfrac12\\bigr| \\le \\tfrac{1}{4n} \\le \\tfrac{1}{4N} < \\varepsilon$",
+              "richtig": true
+            },
+            {
+              "md": "Für $n = N$: $\\bigl|a_N - \\tfrac12\\bigr| \\le \\tfrac{1}{4N} < \\varepsilon$",
+              "warum": "Das ist nur ein Glied. Die Definition verlangt die Abschätzung für jedes $n \\ge N$."
+            },
+            {
+              "md": "Für $n \\ge N$: $\\bigl|a_n - \\tfrac12\\bigr| = \\tfrac{1}{4n} < \\varepsilon$",
+              "warum": "Gleichheit gilt nicht, die Abschätzung gab nur $\\le$: Für $n = 2$ ist $|a_2 - \\tfrac12| = 0$, aber $\\tfrac{1}{8} \\ne 0$."
+            }
+          ],
+          "zeile": "Für alle $n \\ge N$ gilt $\\bigl|a_n - \\tfrac12\\bigr| \\le \\tfrac{1}{4n} \\le \\tfrac{1}{4N} < \\varepsilon$. Da $\\varepsilon > 0$ beliebig war, folgt $a_n \\to \\tfrac12$.",
+          "grund": "Zug 3 für die erste Ungleichung, $n \\ge N$ für die zweite, die Wahl von $N$ für die dritte.",
+          "szene": {
+            "set": {
+              "eps": 0.02,
+              "n0": 13
+            },
+            "caption": "Auch bei $\\varepsilon = 0{,}02$ trägt die Regel: $N = 13 > 12{,}5$."
+          },
+          "stuetzt": [
+            "def-konvergenz"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Der Abstand ist als ein Bruch $\\tfrac{2 - n}{2n(2n+1)}$ ausgerechnet.",
+          "Der Zähler ist nach oben ($|2 - n| \\le n$), der Nenner nach unten ($\\ge 4n^2$) abgeschätzt, jeweils für alle $n$ begründet.",
+          "$N \\in \\N$ mit $N > \\tfrac{1}{4\\varepsilon}$ ist mit dem archimedischen Prinzip gewählt, nachdem $\\varepsilon$ feststeht.",
+          "Die Kette $\\bigl|a_n - \\tfrac12\\bigr| \\le \\tfrac{1}{4n} \\le \\tfrac{1}{4N} < \\varepsilon$ gilt für alle $n \\ge N$."
+        ]
+      }
     },
     {
       "type": "numeric",
       "label": "Klausur",
-      "md": "Bestimme $\\lim_{n \\to \\infty}\\bigl(\\sqrt{n^2 + n} - n\\bigr)$ (zwei Nachkommastellen).",
-      "answer": 0.5,
+      "md": "Bestimme $\\lim_{n \\to \\infty}\\bigl(\\sqrt{n^2 + 3n} - \\sqrt{n^2 - n}\\bigr)$ (zwei Nachkommastellen).",
+      "answer": 2,
       "tolerance": 0.006,
       "placeholder": "Zahl",
-      "explain": "Erweitern: $\\tfrac{n}{\\sqrt{n^2 + n} + n} = \\tfrac{1}{\\sqrt{1 + 1/n} + 1} \\to \\tfrac12$. »$\\infty - \\infty$« ist nicht $0$.",
-      "id": "v2"
+      "explain": "Mit $\\sqrt{n^2 + 3n} + \\sqrt{n^2 - n}$ erweitern: $\\dfrac{(n^2 + 3n) - (n^2 - n)}{\\sqrt{n^2 + 3n} + \\sqrt{n^2 - n}} = \\dfrac{4}{\\sqrt{1 + 3/n} + \\sqrt{1 - 1/n}} \\to \\dfrac{4}{2} = 2$. »$\\infty - \\infty$« legt den Wert nicht fest.",
+      "id": "v2",
+      "teil": "typen"
+    },
+    {
+      "type": "numeric",
+      "label": "Über das Skript hinaus",
+      "md": "Bestimme $\\lim_{n \\to \\infty} n\\bigl(\\sqrt[n]2 - 1\\bigr)$ (vier Nachkommastellen).",
+      "answer": 0.6931,
+      "tolerance": 0.0002,
+      "placeholder": "Zahl",
+      "explain": "$\\ln 2 \\approx 0{,}6931$. Die Begründung braucht die Exponentialfunktion (Kapitel 12): $\\sqrt[n]2 = e^{\\ln 2/n}$ und $\\tfrac{e^h - 1}{h} \\to 1$ für $h \\to 0$.",
+      "id": "v5",
+      "teil": "typen"
     },
     {
       "type": "truefalse",
       "md": "Das Produkt zweier divergenter Folgen divergiert.",
       "answer": false,
       "explain": "$(-1)^n \\cdot (-1)^n = 1$.",
-      "label": "Verständnis",
-      "id": "v3"
+      "label": "Aussage prüfen",
+      "id": "v3",
+      "teil": "typen"
     },
     {
       "type": "truefalse",
@@ -442,64 +867,762 @@
       "answer": true,
       "explain": "Konvergierte die Summe, so wäre die divergente Folge Differenz zweier konvergenter.",
       "label": "Verständnis",
-      "id": "v4"
+      "id": "v4",
+      "teil": "typen"
     },
     {
-      "type": "numeric",
-      "label": "Extrem",
-      "md": "Bestimme $\\lim_{n \\to \\infty} n\\bigl(\\sqrt[n]2 - 1\\bigr)$ (vier Nachkommastellen).",
-      "answer": 0.6931,
-      "tolerance": 0.0002,
-      "placeholder": "Zahl",
-      "explain": "$\\sqrt[n]2 = e^{\\ln2/n}$ und $\\tfrac{e^h - 1}{h} \\to 1$: $\\ln 2$.",
-      "id": "v5"
+      "id": "fehler",
+      "type": "gen",
+      "teil": "typen",
+      "label": "Konvergenzbeweise aufbauen und prüfen",
+      "gen": "ana-fehler",
+      "level": 3,
+      "params": {
+        "kind": "beweis",
+        "noExtend": true
+      }
     },
     {
       "id": "neu1",
       "type": "gen",
       "gen": "beweis-analysis",
       "level": 1,
-      "label": "Aufbau erkennen"
+      "label": "Aufbau erkennen",
+      "teil": "typen"
     },
     {
       "id": "neu2",
       "type": "gen",
       "gen": "beweis-analysis",
       "level": 2,
-      "label": "Beweise bauen"
+      "label": "Beweise bauen",
+      "teil": "typen"
     },
     {
       "id": "neu3",
       "type": "gen",
       "gen": "beweis-analysis",
       "level": 3,
-      "label": "Lücken und Gründe"
+      "label": "Lücken und Gründe",
+      "teil": "typen"
     },
     {
       "id": "neu4",
       "type": "gen",
       "gen": "beweis-analysis",
-      "level": 4
+      "level": 4,
+      "teil": "typen"
     },
     {
       "type": "gen",
       "gen": "beweis-analysis",
       "level": 4,
-      "id": "x41"
+      "id": "x41",
+      "teil": "typen"
+    },
+    {
+      "type": "gang",
+      "id": "ana1-b06-4a",
+      "teil": "blatt",
+      "knoten": "b6-4",
+      "label": "Blatt 6 · Aufgabe 4 (i)",
+      "titel": "Die n-te Wurzel aus n",
+      "md": "Zeige, dass $\\sqrt[n]{n}$ gegen $1$ konvergiert. Arbeite mit dem Abstand $c_n := \\sqrt[n]{n} - 1$.",
+      "haben": [
+        "$c_n := \\sqrt[n]{n} - 1$ für $n \\in \\N$"
+      ],
+      "wollen": {
+        "md": "$\\sqrt[n]{n} \\to 1$",
+        "entpackt": "$\\forall \\varepsilon > 0\\ \\exists N\\ \\forall n \\ge N:\\ |\\sqrt[n]{n} - 1| < \\varepsilon$"
+      },
+      "szene": {
+        "widget": "epsilon-band",
+        "params": {
+          "f": "n^(1/n)",
+          "limit": 1,
+          "nMax": 60,
+          "eps": 0.4,
+          "n0": 1,
+          "yRange": [
+            0.9,
+            1.5
+          ]
+        },
+        "caption": "Die Glieder $\\sqrt[n]{n}$: erst ein Anstieg bis $\\sqrt[3]{3} \\approx 1{,}44$, dann ein langsames Absinken gegen $1$."
+      },
+      "zuege": [
+        {
+          "frage": "Welches Vorzeichen hat $c_n$?",
+          "wahl": [
+            {
+              "md": "$c_n \\ge 0$ für alle $n$",
+              "richtig": true
+            },
+            {
+              "md": "$c_n \\le 0$ für alle $n$",
+              "warum": "Schon $c_2 = \\sqrt2 - 1 \\approx 0{,}41$ ist positiv."
+            },
+            {
+              "md": "Das Vorzeichen wechselt mit $n$",
+              "warum": "Aus $n \\ge 1$ folgt $\\sqrt[n]{n} \\ge \\sqrt[n]{1} = 1$ für jedes $n$; es gibt kein negatives $c_n$."
+            }
+          ],
+          "zeile": "Für alle $n \\in \\N$ gilt $\\sqrt[n]{n} \\ge 1$, also $c_n \\ge 0$ und $n = (1 + c_n)^n$.",
+          "grund": "Aus $n \\ge 1$ folgt $\\sqrt[n]{n} \\ge \\sqrt[n]{1} = 1$, denn die $n$-te Wurzel erhält die Ordnung (Satz 4.6).",
+          "stuetzt": [
+            "s-potenzen"
+          ]
+        },
+        {
+          "frage": "Wie schätzt du $(1 + c_n)^n$ nach unten ab?",
+          "wahl": [
+            {
+              "md": "Binomischer Lehrsatz, nur die Glieder mit $c_n^0$ und $c_n^2$ behalten",
+              "richtig": true
+            },
+            {
+              "md": "Bernoulli-Ungleichung: $(1 + c_n)^n \\ge 1 + n c_n$",
+              "warum": "Das stimmt, gibt aber nur $c_n \\le \\tfrac{n-1}{n} < 1$, und diese Schranke ist keine Nullfolge."
+            },
+            {
+              "md": "Binomischer Lehrsatz, nur das Glied $c_n^n$ behalten",
+              "warum": "Das gibt $n \\ge c_n^n$, also $c_n \\le \\sqrt[n]{n}$. Diese Schranke geht gegen $1$, nicht gegen $0$."
+            }
+          ],
+          "zeile": "Für $n \\ge 2$ gilt $n = (1 + c_n)^n = \\sum_{k=0}^{n} \\binom nk c_n^k \\ge 1 + \\binom n2 c_n^2 = 1 + \\tfrac{n(n-1)}{2}\\, c_n^2$.",
+          "grund": "Binomischer Lehrsatz (Satz 3.29). Alle Summanden sind wegen $c_n \\ge 0$ nichtnegativ, also darf man alle außer $k = 0$ und $k = 2$ weglassen; das Glied mit $k = 2$ gibt es erst ab $n = 2$.",
+          "stuetzt": [
+            "s-binom"
+          ]
+        },
+        {
+          "frage": "Was folgt daraus für $c_n$?",
+          "wahl": [
+            {
+              "md": "$c_n^2 \\le \\tfrac2n$, also $c_n \\le \\sqrt{2/n}$",
+              "richtig": true
+            },
+            {
+              "md": "$c_n^2 \\le \\tfrac2n$, also $c_n \\le \\tfrac2n$",
+              "warum": "Aufgelöst wird nach $c_n^2$, nicht nach $c_n$. Für $n = 100$ ist $c_{100} \\approx 0{,}047 > 0{,}02 = \\tfrac{2}{100}$."
+            },
+            {
+              "md": "$c_n^2 \\ge \\tfrac2n$, also $c_n \\ge \\sqrt{2/n}$",
+              "warum": "Falsche Richtung: Die Ungleichung schätzt $c_n^2$ nach oben ab. Für $n = 100$ ist $c_{100} \\approx 0{,}047 < 0{,}14 \\approx \\sqrt{0{,}02}$."
+            }
+          ],
+          "zeile": "Für $n \\ge 2$ folgt $n - 1 \\ge \\tfrac{n(n-1)}{2}\\, c_n^2$, nach Division durch $\\tfrac{n(n-1)}{2} > 0$ also $c_n^2 \\le \\tfrac2n$ und damit $0 \\le c_n \\le \\sqrt{2/n}$.",
+          "grund": "Für $n \\ge 2$ ist $n - 1 > 0$, man darf teilen. Die Quadratwurzel erhält die Ordnung, und $c_n \\ge 0$.",
+          "stuetzt": [
+            "s-potenzen"
+          ]
+        },
+        {
+          "frage": "Wie wählst du zu $\\varepsilon > 0$ die Schwelle $N$?",
+          "wahl": [
+            {
+              "md": "$N \\in \\N$ mit $N \\ge 2$ und $N > \\tfrac{2}{\\varepsilon^2}$",
+              "richtig": true
+            },
+            {
+              "md": "$N \\in \\N$ mit $N \\ge 2$ und $N > \\tfrac{2}{\\varepsilon}$",
+              "warum": "Das macht $\\tfrac2n < \\varepsilon$, gebraucht ist aber $\\sqrt{2/n} < \\varepsilon$. Bei $\\varepsilon = 0{,}1$ wäre $N = 21$ erlaubt, doch $c_{21} \\approx 0{,}16$."
+            },
+            {
+              "md": "$N \\in \\N$ mit $N \\ge 2$ und $N > \\sqrt{2/\\varepsilon}$",
+              "warum": "Falsch umgestellt: $\\sqrt{2/n} < \\varepsilon$ heißt $n > \\tfrac{2}{\\varepsilon^2}$. Bei $\\varepsilon = 0{,}1$ wäre $N = 5$ erlaubt, doch $c_5 \\approx 0{,}38$."
+            }
+          ],
+          "zeile": "Sei $\\varepsilon > 0$. Nach dem archimedischen Prinzip gibt es $N \\in \\N$ mit $N \\ge 2$ und $N > \\tfrac{2}{\\varepsilon^2}$.",
+          "grund": "$\\sqrt{2/n} < \\varepsilon$ gilt genau für $n > \\tfrac{2}{\\varepsilon^2}$. Mit $N \\ge 2$ gilt die Schranke aus Zug 3 für alle $n \\ge N$.",
+          "szene": {
+            "set": {
+              "eps": 0.2,
+              "n0": 51
+            },
+            "caption": "Bei $\\varepsilon = 0{,}2$ liefert die Regel $N = 51 > 50$. Im Streifen liegen die Glieder schon ab $n = 15$: Die Schranke ist grob, aber für den Beweis genügt jede passende Schwelle."
+          },
+          "stuetzt": [
+            "def-konvergenz",
+            "s-archimedes"
+          ]
+        },
+        {
+          "frage": "Wie schließt du den Beweis ab?",
+          "wahl": [
+            {
+              "md": "Für $n \\ge N$: $|\\sqrt[n]{n} - 1| = c_n \\le \\sqrt{2/n} \\le \\sqrt{2/N} < \\varepsilon$",
+              "richtig": true
+            },
+            {
+              "md": "Für $n \\ge N$: $c_n \\le \\sqrt{2/n}$, und $\\sqrt{2/n}$ ist beschränkt",
+              "warum": "Beschränkt reicht nicht. Die Schranke muss unter $\\varepsilon$ fallen; das leistet erst die Wahl von $N$."
+            },
+            {
+              "md": "$c_n \\to 0$, weil $c_n \\ge 0$ ist und fällt",
+              "warum": "Dass $c_n$ fällt, ist nicht gezeigt, und am Anfang stimmt es nicht: $c_1 = 0 < c_2$. Auch eine fallende Folge $\\ge 0$ muss nicht gegen $0$ gehen."
+            }
+          ],
+          "zeile": "Für alle $n \\ge N$ gilt $|\\sqrt[n]{n} - 1| = c_n \\le \\sqrt{2/n} \\le \\sqrt{2/N} < \\varepsilon$. Also $\\sqrt[n]{n} \\to 1$.",
+          "grund": "Zug 3 für $n \\ge N \\ge 2$, dann $n \\ge N$ und die Wahl von $N$. Das ist ein Vergleich mit der Nullfolge $\\sqrt{2/n}$ (Bemerkung 9.19).",
+          "szene": {
+            "set": {
+              "eps": 0.2,
+              "n0": 51
+            },
+            "caption": "Ab $N$ bleibt jedes Glied im Streifen um $1$."
+          },
+          "stuetzt": [
+            "def-konvergenz"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "$c_n \\ge 0$ ist begründet, und $n = (1 + c_n)^n$ steht da.",
+          "$n \\ge 1 + \\tfrac{n(n-1)}{2}\\, c_n^2$ kommt aus dem binomischen Lehrsatz, mit $n \\ge 2$ und dem Hinweis, dass alle Summanden nichtnegativ sind.",
+          "$0 \\le c_n \\le \\sqrt{2/n}$ ist sauber hergeleitet.",
+          "$N > \\tfrac{2}{\\varepsilon^2}$ (und $N \\ge 2$) ist gewählt, und die Kette endet mit $< \\varepsilon$ für alle $n \\ge N$."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-b06-4b",
+      "teil": "blatt",
+      "knoten": "b6-4",
+      "label": "Blatt 6 · Aufgabe 4 (ii)",
+      "titel": "Die n-te Wurzel aus a",
+      "md": "Folgere aus Teil (i): Für jede reelle Zahl $a > 0$ gilt $\\sqrt[n]{a} \\to 1$.",
+      "haben": [
+        "$a > 0$",
+        "$\\sqrt[n]{n} \\to 1$ (Teil (i))"
+      ],
+      "wollen": {
+        "md": "$\\sqrt[n]{a} \\to 1$"
+      },
+      "zuege": [
+        {
+          "frage": "Wie gehst du mit der Lage von $a$ um?",
+          "wahl": [
+            {
+              "md": "Zwei Fälle: $a \\ge 1$ und $0 < a < 1$",
+              "richtig": true
+            },
+            {
+              "md": "Ohne Einschränkung $a \\ge 1$; der andere Fall ist symmetrisch",
+              "warum": "Für $a < 1$ ist $\\sqrt[n]{a} < 1$, und die Kette des ersten Falls kehrt sich nicht von selbst um. Der Fall muss eigens auf den ersten zurückgeführt werden."
+            },
+            {
+              "md": "Gleich $\\sqrt[n]{a} \\le \\sqrt[n]{n}$ für alle $n$ benutzen",
+              "warum": "Das gilt nur für $n \\ge a$: Bei $a = 10$ und $n = 2$ ist $\\sqrt{10} > \\sqrt2$. Für $a < 1$ fehlt zudem eine Schranke nach unten."
+            }
+          ],
+          "zeile": "Fall 1: $a \\ge 1$. Fall 2: $0 < a < 1$.",
+          "grund": "Für $a \\ge 1$ liegt $\\sqrt[n]{a}$ über $1$, für $a < 1$ darunter; die Abschätzungen laufen verschieden.",
+          "stuetzt": []
+        },
+        {
+          "frage": "Womit vergleichst du $\\sqrt[n]{a}$ im Fall $a \\ge 1$?",
+          "wahl": [
+            {
+              "md": "Für $n \\ge a$: $1 \\le \\sqrt[n]{a} \\le \\sqrt[n]{n}$",
+              "richtig": true
+            },
+            {
+              "md": "Für alle $n$: $1 \\le \\sqrt[n]{a} \\le \\sqrt[n]{n}$",
+              "warum": "Für $n < a$ ist die rechte Ungleichung falsch: $a = 10$, $n = 2$ gibt $\\sqrt{10} > \\sqrt2$."
+            },
+            {
+              "md": "Für $n \\ge a$: $\\sqrt[n]{a} \\le \\sqrt[n]{n} - 1$",
+              "warum": "Rechts fehlt die $1$: Für $a = n = 2$ steht links $\\sqrt2 \\approx 1{,}41$, rechts $\\sqrt2 - 1 \\approx 0{,}41$."
+            }
+          ],
+          "zeile": "Fall 1. Für alle $n \\ge a$ gilt $1 \\le \\sqrt[n]{a} \\le \\sqrt[n]{n}$, also $0 \\le \\sqrt[n]{a} - 1 \\le \\sqrt[n]{n} - 1$.",
+          "grund": "Aus $1 \\le a \\le n$ folgt die Kette, denn die $n$-te Wurzel erhält die Ordnung (Satz 4.6).",
+          "stuetzt": [
+            "s-potenzen"
+          ]
+        },
+        {
+          "frage": "Teil (i) liefert zu $\\varepsilon > 0$ eine Schwelle $N_1$. Welche Schwelle nimmst du in Fall 1?",
+          "wahl": [
+            {
+              "md": "Ein $N \\in \\N$ mit $N \\ge N_1$ und $N \\ge a$",
+              "richtig": true
+            },
+            {
+              "md": "$N := N_1$, die Schwelle aus Teil (i)",
+              "warum": "Für $n < a$ ist die Vergleichskette nicht gesichert. Zu $\\varepsilon = 1$ passt in (i) schon $N_1 = 1$, aber für $a = 100$ ist $\\sqrt[1]{100} - 1 = 99$."
+            },
+            {
+              "md": "Ein $N \\in \\N$ mit $N \\ge a$; $N_1$ braucht man nicht",
+              "warum": "Ohne $N_1$ ist $\\sqrt[n]{n} - 1 < \\varepsilon$ nicht gesichert: Für $a = 2$, $N = 2$ und $\\varepsilon = 0{,}1$ ist bei $n = 2$ schon $\\sqrt2 - 1 \\approx 0{,}41 > \\varepsilon$."
+            }
+          ],
+          "zeile": "Sei $\\varepsilon > 0$. Nach (i) gibt es $N_1$ mit $\\sqrt[n]{n} - 1 < \\varepsilon$ für $n \\ge N_1$, nach dem archimedischen Prinzip ein $N \\in \\N$ mit $N \\ge N_1$ und $N \\ge a$. Für $n \\ge N$ gilt $|\\sqrt[n]{a} - 1| \\le \\sqrt[n]{n} - 1 < \\varepsilon$.",
+          "grund": "Ab $N$ gelten die Vergleichskette und die Schranke aus (i) zugleich. Die endlich vielen $n < a$ stören nicht (Bemerkung 9.51).",
+          "stuetzt": [
+            "def-konvergenz",
+            "s-archimedes"
+          ]
+        },
+        {
+          "frage": "Wie führst du den Fall $0 < a < 1$ auf Fall 1 zurück?",
+          "wahl": [
+            {
+              "md": "Mit $b := \\tfrac1a > 1$ und $\\sqrt[n]{a} \\cdot \\sqrt[n]{b} = 1$",
+              "richtig": true
+            },
+            {
+              "md": "Mit derselben Kette $1 \\le \\sqrt[n]{a} \\le \\sqrt[n]{n}$",
+              "warum": "Für $a < 1$ ist $\\sqrt[n]{a} < 1$, die linke Ungleichung ist falsch, etwa $\\sqrt{1/4} = \\tfrac12$."
+            },
+            {
+              "md": "Mit $\\sqrt[n]{a} = \\sqrt[n]{n}$, denn beide streben gegen $1$",
+              "warum": "Das ist die Behauptung, und gleiche Grenzwerte machen die Glieder nicht gleich: $\\sqrt{1/4} = \\tfrac12 \\ne \\sqrt2$."
+            }
+          ],
+          "zeile": "Fall 2. Setze $b := \\tfrac1a > 1$. Dann ist $\\sqrt[n]{a}\\,\\sqrt[n]{b} = \\sqrt[n]{ab} = 1$ und $0 < \\sqrt[n]{a} < 1$.",
+          "grund": "Rechenregeln für Wurzeln (Satz 4.6); aus $a < 1$ folgt $\\sqrt[n]{a} < \\sqrt[n]{1} = 1$.",
+          "stuetzt": [
+            "s-potenzen"
+          ]
+        },
+        {
+          "frage": "Wie schätzt du $|\\sqrt[n]{a} - 1|$ in Fall 2 ab?",
+          "wahl": [
+            {
+              "md": "$1 - \\sqrt[n]{a} = \\sqrt[n]{a}\\,\\bigl(\\sqrt[n]{b} - 1\\bigr) \\le \\sqrt[n]{b} - 1$",
+              "richtig": true
+            },
+            {
+              "md": "$1 - \\sqrt[n]{a} = \\sqrt[n]{a}\\,\\bigl(1 - \\sqrt[n]{b}\\bigr) \\le 1 - \\sqrt[n]{b}$",
+              "warum": "Vorzeichen vertauscht: $\\sqrt[n]{a}\\,(1 - \\sqrt[n]{b}) = \\sqrt[n]{a} - 1 < 0$, links steht aber die positive Zahl $1 - \\sqrt[n]{a}$."
+            },
+            {
+              "md": "$1 - \\sqrt[n]{a} = \\sqrt[n]{b} - 1$, denn $\\sqrt[n]{a}\\,\\sqrt[n]{b} = 1$",
+              "warum": "Gleichheit gilt nicht: Für $a = \\tfrac14$, $n = 2$ ist $1 - \\tfrac12 = \\tfrac12$, aber $\\sqrt4 - 1 = 1$."
+            }
+          ],
+          "zeile": "Für alle $n$ gilt $|\\sqrt[n]{a} - 1| = 1 - \\sqrt[n]{a} = \\sqrt[n]{a}\\,\\bigl(\\sqrt[n]{b} - 1\\bigr) \\le \\sqrt[n]{b} - 1$, und nach Fall 1 ist $\\sqrt[n]{b} - 1$ eine Nullfolge. Also $\\sqrt[n]{a} \\to 1$.",
+          "grund": "$\\sqrt[n]{a}\\,\\sqrt[n]{b} = 1$ und $0 < \\sqrt[n]{a} < 1$; dann Vergleich mit einer Nullfolge (Bemerkung 9.19).",
+          "stuetzt": [
+            "def-konvergenz"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "kriterien": [
+          "Die Fälle $a \\ge 1$ und $0 < a < 1$ sind getrennt behandelt.",
+          "In Fall 1 gilt die Kette $1 \\le \\sqrt[n]{a} \\le \\sqrt[n]{n}$ erst ab $n \\ge a$, und $N$ ist entsprechend gewählt.",
+          "In Fall 2 ist $b = \\tfrac1a$ gesetzt und $1 - \\sqrt[n]{a} \\le \\sqrt[n]{b} - 1$ begründet.",
+          "Beide Fälle enden mit dem Vergleich gegen eine Nullfolge, aus Teil (i) beziehungsweise aus Fall 1."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-b07-1",
+      "teil": "blatt",
+      "knoten": "b7-1",
+      "label": "Blatt 7 · Aufgabe 1",
+      "titel": "Abstand gegen null",
+      "md": "Seien $(x_n)$ und $(y_n)$ Folgen in einem metrischen Raum $(M,d)$ mit $d(x_n, y_n) \\to 0$, und sei $x \\in M$. Konvergiert eine der beiden Folgen gegen $x$, dann auch die andere.",
+      "haben": [
+        "$d(x_n, y_n) \\to 0$",
+        "$x_n \\to x$ oder $y_n \\to x$"
+      ],
+      "wollen": {
+        "md": "Die andere Folge konvergiert ebenfalls gegen $x$",
+        "entpackt": "Aus $x_n \\to x$ folgt $\\forall \\varepsilon > 0\\ \\exists N\\ \\forall n \\ge N:\\ d(y_n, x) < \\varepsilon$, aus $y_n \\to x$ dasselbe mit $d(x_n, x)$."
+      },
+      "szene": {
+        "widget": "metrik-folgen",
+        "params": {
+          "spur": 7,
+          "n": 3,
+          "paare": 1
+        },
+        "caption": "Die Abstände $d(x_n, y_n)$ schrumpfen. Läuft eine Folge gegen $x$, dann auch die andere?"
+      },
+      "zuege": [
+        {
+          "frage": "Eine der beiden Folgen konvergiert gegen $x$. Was darfst du annehmen?",
+          "wahl": [
+            {
+              "md": "Ohne Einschränkung $x_n \\to x$; der andere Fall geht genauso",
+              "richtig": true
+            },
+            {
+              "md": "Beide Folgen konvergieren, das darf man annehmen",
+              "warum": "Vorausgesetzt ist nur eine Folge. Dass auch die andere konvergiert, ist gerade die Behauptung."
+            },
+            {
+              "md": "$x_n = y_n$ für fast alle $n$, denn der Abstand geht gegen $0$",
+              "warum": "Nur der Abstand geht gegen $0$. Die Folgen dürfen sich in jedem Glied unterscheiden, etwa $y_n = x_n + \\tfrac1n$ in $\\mathbb R$."
+            }
+          ],
+          "zeile": "Ohne Einschränkung gelte $x_n \\to x$. Zu zeigen ist $y_n \\to x$.",
+          "grund": "Die Metrik ist symmetrisch, $d(x_n, y_n) = d(y_n, x_n)$. Vertauscht man die Rollen, bleibt der Beweis wörtlich gleich.",
+          "szene": {
+            "set": {
+              "pfad": 1
+            },
+            "caption": "Angenommen, $(x_n)$ läuft gegen $x$."
+          },
+          "stuetzt": [
+            "def-metrik"
+          ]
+        },
+        {
+          "frage": "Womit beginnt der Nachweis von $y_n \\to x$?",
+          "wahl": [
+            {
+              "md": "Ein beliebiges $\\varepsilon > 0$ festhalten",
+              "richtig": true
+            },
+            {
+              "md": "Ein $N$ für beide Folgen wählen",
+              "warum": "$N$ darf von $\\varepsilon$ abhängen. Also muss $\\varepsilon$ zuerst feststehen."
+            },
+            {
+              "md": "Ein beliebiges $n \\ge N$ betrachten",
+              "warum": "Ein $n \\ge N$ setzt ein festes $N$ voraus, und das gibt es erst, wenn $\\varepsilon$ feststeht."
+            }
+          ],
+          "zeile": "Sei $\\varepsilon > 0$.",
+          "grund": "Das Ziel beginnt mit »für alle $\\varepsilon$«.",
+          "szene": {
+            "to": {
+              "eps": 1
+            },
+            "dur": 700,
+            "caption": "Um $x$ liegt jetzt die Kugel $B_\\varepsilon(x)$. In ihr soll $y_n$ landen."
+          },
+          "stuetzt": [
+            "def-konvergenz"
+          ]
+        },
+        {
+          "frage": "Wie kommst du von $y_n$ nach $x$?",
+          "wahl": [
+            {
+              "md": "Über $x_n$ gehen: Dreiecksungleichung",
+              "richtig": true
+            },
+            {
+              "md": "Über $y_{n+1}$ gehen: Dreiecksungleichung",
+              "warum": "Über $y_{n+1}$ weißt du so wenig wie über $y_n$: Der Summand $d(y_{n+1}, x)$ ist wieder von der gesuchten Art. Der Zwischenpunkt muss einer sein, über den die Voraussetzungen etwas sagen."
+            },
+            {
+              "md": "Die Folge $(y_n)$ direkt abschätzen",
+              "warum": "Über $(y_n)$ allein weißt du nichts. Information gibt es nur über $x_n$ und über den Abstand $d(x_n, y_n)$."
+            }
+          ],
+          "zeile": "Für jedes $n$ gilt $d(y_n, x) \\le d(y_n, x_n) + d(x_n, x)$.",
+          "grund": "Dreiecksungleichung mit dem Zwischenpunkt $x_n$; über beide Summanden sagen die Voraussetzungen etwas.",
+          "szene": {
+            "set": {
+              "dreieck": 1,
+              "gesucht": 1
+            },
+            "caption": "Gesucht ist $d(y_n, x)$. Der Umweg über $x_n$ besteht aus zwei Stücken, die für große $n$ klein werden."
+          },
+          "stuetzt": [
+            "def-metrik"
+          ]
+        },
+        {
+          "frage": "Wie klein soll $d(x_n, x)$ werden?",
+          "wahl": [
+            {
+              "md": "Kleiner als $\\tfrac{\\varepsilon}{2}$",
+              "richtig": true
+            },
+            {
+              "md": "Kleiner als $\\varepsilon$",
+              "warum": "Dann darf $d(x_n, x)$ allein schon fast $\\varepsilon$ sein, und die Summe liegt nicht sicher unter $\\varepsilon$. Mit $\\varepsilon$ für beide Summanden bleibt nur $< 2\\varepsilon$."
+            },
+            {
+              "md": "Gleich $0$ für große $n$",
+              "warum": "Konvergenz liefert »beliebig klein«, nicht $0$. Ein Abstand $0$ hieße $x_n = x$, und das tritt etwa bei $x_n = x + \\tfrac1n$ in $\\mathbb R$ nie ein."
+            }
+          ],
+          "zeile": "Wähle $N_1$ mit $d(x_n, x) < \\tfrac{\\varepsilon}{2}$ für alle $n \\ge N_1$.",
+          "grund": "Ein solches $N_1$ gibt es nach $x_n \\to x$, angewandt mit der Toleranz $\\tfrac{\\varepsilon}{2} > 0$. Halbe Toleranz, weil zwei Summanden unter $\\tfrac{\\varepsilon}{2}$ zusammen weniger als $\\varepsilon$ ergeben.",
+          "szene": {
+            "set": {
+              "halb": 1,
+              "N1": 4
+            },
+            "caption": "Ab $N_1$ liegen alle $x_n$ in der Kugel vom Radius $\\tfrac{\\varepsilon}{2}$."
+          },
+          "stuetzt": [
+            "def-konvergenz"
+          ]
+        },
+        {
+          "frage": "Wie wird der andere Summand $d(y_n, x_n)$ klein?",
+          "wahl": [
+            {
+              "md": "Ein eigenes $N_2$ aus $d(x_n, y_n) \\to 0$",
+              "richtig": true
+            },
+            {
+              "md": "Dasselbe $N_1$ wie für $d(x_n, x)$",
+              "warum": "$N_1$ stammt aus $x_n \\to x$ und sagt nichts über $d(x_n, y_n)$. Bei $x_n = x$ passt $N_1 = 1$, aber für $y_n = x + \\tfrac1n$ in $\\mathbb R$ und $\\varepsilon = 1$ ist $d(y_1, x_1) = 1 > \\tfrac{\\varepsilon}{2}$."
+            },
+            {
+              "md": "$d(y_n, x_n) \\le d(x_n, x)$, also reicht $N_1$",
+              "warum": "Diese Ungleichung gilt im Allgemeinen nicht: Für $x_n = x$ und $y_n = x + \\tfrac1n$ in $\\mathbb R$ ist $d(y_n, x_n) = \\tfrac1n$, aber $d(x_n, x) = 0$."
+            }
+          ],
+          "zeile": "Wähle $N_2$ mit $d(y_n, x_n) < \\tfrac{\\varepsilon}{2}$ für alle $n \\ge N_2$.",
+          "grund": "Ein solches $N_2$ gibt es, weil die Zahlenfolge $d(x_n, y_n)$ gegen $0$ geht (Toleranz $\\tfrac{\\varepsilon}{2}$); mit der Symmetrie ist $d(y_n, x_n) = d(x_n, y_n)$.",
+          "szene": {
+            "set": {
+              "N2": 5
+            },
+            "caption": "Ab $N_2$ ist jeder Abstand $d(y_n, x_n)$ kleiner als $\\tfrac{\\varepsilon}{2}$."
+          },
+          "stuetzt": [
+            "def-konvergenz",
+            "def-metrik"
+          ]
+        },
+        {
+          "frage": "Ab wann gelten beide Abschätzungen?",
+          "wahl": [
+            {
+              "md": "Ab $N := \\max(N_1, N_2)$",
+              "richtig": true
+            },
+            {
+              "md": "Ab $N := \\min(N_1, N_2)$",
+              "warum": "Für $n$ zwischen dem kleineren und dem größeren Wert ist nur eine der beiden Abschätzungen gesichert."
+            },
+            {
+              "md": "Ab $N := N_1$, weil es zuerst kam",
+              "warum": "Ist $N_2 > N_1$, so ist für $N_1 \\le n < N_2$ die zweite Abschätzung nicht gesichert."
+            }
+          ],
+          "zeile": "Für $n \\ge N := \\max(N_1, N_2)$ gilt $d(y_n, x) \\le d(y_n, x_n) + d(x_n, x) < \\tfrac{\\varepsilon}{2} + \\tfrac{\\varepsilon}{2} = \\varepsilon$. Da $\\varepsilon > 0$ beliebig war, folgt $y_n \\to x$.",
+          "grund": "Ab $N$ gelten beide Abschätzungen zugleich.",
+          "szene": {
+            "to": {
+              "n": 6
+            },
+            "dur": 900,
+            "caption": "Ab $\\max(N_1, N_2)$ liegt jedes $y_n$ in $B_\\varepsilon(x)$."
+          },
+          "stuetzt": [
+            "def-konvergenz"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "reihenfolge": [
+          1,
+          2,
+          4,
+          5,
+          3,
+          6
+        ],
+        "hinweis": "Auf dem Papier stehen die Wahlen von $N_1$ und $N_2$ vor der Abschätzung: erst wählen, dann abschätzen.",
+        "kriterien": [
+          "$\\varepsilon > 0$ steht fest, bevor ein $N$ gewählt wird.",
+          "$N_1$ und $N_2$ kommen aus den beiden Voraussetzungen, mit Toleranzen, die zusammen höchstens $\\varepsilon$ ergeben (etwa je $\\tfrac{\\varepsilon}{2}$).",
+          "$N = \\max(N_1, N_2)$ ist gesetzt, und für alle $n \\ge N$ steht die Kette $d(y_n, x) \\le d(y_n, x_n) + d(x_n, x) < \\varepsilon$ da.",
+          "Die Dreiecksungleichung mit Zwischenpunkt $x_n$ ist genannt.",
+          "Die Symmetrie von $d$ ist benutzt (für den zweiten Fall und für $d(y_n, x_n)$)."
+        ]
+      }
+    },
+    {
+      "type": "gang",
+      "id": "ana1-b07-2",
+      "teil": "blatt",
+      "knoten": "b7-2",
+      "label": "Blatt 7 · Aufgabe 2",
+      "titel": "Nullfolge mal beschränkt",
+      "md": "In einem normierten Raum $(V, \\|\\cdot\\|)$ über $\\mathbb K$ seien $(v_n) \\subset V$ und $(r_n) \\subset \\mathbb K$ beschränkt, und eine der beiden Folgen sei eine Nullfolge. Dann ist $(r_n v_n)$ eine Nullfolge.",
+      "haben": [
+        "$(r_n)$ und $(v_n)$ beschränkt",
+        "$r_n \\to 0$ oder $v_n \\to 0$"
+      ],
+      "wollen": {
+        "md": "$r_n v_n \\to 0$",
+        "entpackt": "$\\forall \\varepsilon > 0\\ \\exists N\\ \\forall n \\ge N:\\ \\|r_n v_n\\| < \\varepsilon$"
+      },
+      "zuege": [
+        {
+          "frage": "Du weißt nicht, welche der beiden Folgen die Nullfolge ist. Wie gehst du vor?",
+          "wahl": [
+            {
+              "md": "Fall $r_n \\to 0$ ausführen; der Fall $v_n \\to 0$ läuft genauso",
+              "richtig": true
+            },
+            {
+              "md": "Annehmen, dass beide Nullfolgen sind; das vereinfacht",
+              "warum": "Vorausgesetzt ist nur eine Nullfolge. Die andere ist bloß beschränkt, etwa $r_n = (-1)^n$."
+            },
+            {
+              "md": "Die Grenzwertsätze anwenden: $\\lim r_n v_n = \\lim r_n \\cdot \\lim v_n$",
+              "warum": "Die Produktregel verlangt, dass beide Folgen konvergieren. Hier ist eine nur beschränkt, etwa $v_n = (-1)^n v$ mit $v \\ne 0$."
+            }
+          ],
+          "zeile": "Fall 1: $r_n \\to 0$. (Fall 2, $v_n \\to 0$, geht mit vertauschten Rollen.)",
+          "grund": "Die Abschätzung unten benutzt nur die beiden reellen Zahlen $|r_n|$ und $\\|v_n\\|$; in ihr sind die Rollen symmetrisch.",
+          "stuetzt": [
+            "def-norm"
+          ]
+        },
+        {
+          "frage": "Was holst du aus der Beschränktheit von $(v_n)$?",
+          "wahl": [
+            {
+              "md": "Ein $C > 0$ mit $\\|v_n\\| \\le C$ für alle $n$",
+              "richtig": true
+            },
+            {
+              "md": "$\\|v_n\\|$ konvergiert gegen ein $C$",
+              "warum": "Beschränkt heißt nicht konvergent. Die Normen müssen keinen Grenzwert haben."
+            },
+            {
+              "md": "Ein $C \\ge 0$ mit $\\|v_n\\| \\le C$, etwa $C = \\sup_n \\|v_n\\|$",
+              "warum": "Das Supremum ist $0$, wenn alle $v_n = 0$ sind. Später wird durch $C$ geteilt. Eine Schranke darf man vergrößern, also nimm $C > 0$."
+            }
+          ],
+          "zeile": "Es gibt $C > 0$ mit $\\|v_n\\| \\le C$ für alle $n \\in \\mathbb N$.",
+          "grund": "Beschränkt heißt: Alle $v_n$ liegen in einer Kugel $B_R(m)$ mit $R > 0$; mit der Dreiecksungleichung ist $\\|v_n\\| \\le \\|v_n - m\\| + \\|m\\| < R + \\|m\\| =: C$, und $C > 0$.",
+          "stuetzt": [
+            "def-beschraenkt",
+            "def-norm"
+          ]
+        },
+        {
+          "frage": "Womit beginnt die eigentliche Abschätzung?",
+          "wahl": [
+            {
+              "md": "Sei $\\varepsilon > 0$",
+              "richtig": true
+            },
+            {
+              "md": "Sei $n \\ge N$",
+              "warum": "Noch gibt es kein $N$; es hängt von $\\varepsilon$ ab."
+            },
+            {
+              "md": "Setze $\\varepsilon := C$",
+              "warum": "$\\varepsilon$ ist beliebig vorgegeben und wird nicht gewählt."
+            }
+          ],
+          "zeile": "Sei $\\varepsilon > 0$.",
+          "grund": "Das Ziel beginnt mit »für alle $\\varepsilon$«.",
+          "stuetzt": [
+            "def-konvergenz"
+          ]
+        },
+        {
+          "frage": "Wie schätzt du $\\|r_n v_n\\|$ ab?",
+          "wahl": [
+            {
+              "md": "$\\|r_n v_n\\| = |r_n|\\,\\|v_n\\|$",
+              "richtig": true
+            },
+            {
+              "md": "$\\|r_n v_n\\| \\le |r_n| + \\|v_n\\|$",
+              "warum": "Diese Ungleichung gilt im Allgemeinen nicht: Für $|r_n| = \\|v_n\\| = 3$ steht links $9$, rechts $6$. Für ein Produkt aus Skalar und Vektor gilt die Homogenität."
+            },
+            {
+              "md": "$\\|r_n v_n\\| = r_n \\|v_n\\|$",
+              "warum": "$r_n$ kann negativ oder komplex sein. Die Norm zieht den Betrag $|r_n|$ heraus."
+            }
+          ],
+          "zeile": "$\\|r_n v_n\\| = |r_n|\\,\\|v_n\\| \\le C\\,|r_n|$ für alle $n$.",
+          "grund": "Homogenität der Norm, dann die Schranke $C$.",
+          "stuetzt": [
+            "def-norm"
+          ]
+        },
+        {
+          "frage": "Welche Schranke brauchst du für $|r_n|$?",
+          "wahl": [
+            {
+              "md": "$|r_n| < \\tfrac{\\varepsilon}{C}$",
+              "richtig": true
+            },
+            {
+              "md": "$|r_n| < \\varepsilon$",
+              "warum": "Dann ist $\\|r_n v_n\\|$ nur kleiner als $C\\varepsilon$, und für $C > 1$ ist das mehr als $\\varepsilon$."
+            },
+            {
+              "md": "$|r_n| < C\\varepsilon$",
+              "warum": "Dann bleibt $C^2 \\varepsilon$ stehen, und für $C > 1$ ist das mehr als $\\varepsilon$."
+            }
+          ],
+          "zeile": "Wähle $N$ mit $|r_n| < \\tfrac{\\varepsilon}{C}$ für alle $n \\ge N$.",
+          "grund": "$r_n \\to 0$, angewandt mit der Toleranz $\\tfrac{\\varepsilon}{C} > 0$. Deshalb musste $C > 0$ sein.",
+          "stuetzt": [
+            "def-konvergenz"
+          ]
+        },
+        {
+          "frage": "Welche Zeile schließt den Beweis?",
+          "wahl": [
+            {
+              "md": "Für $n \\ge N$: $\\|r_n v_n\\| \\le C\\,|r_n| < \\varepsilon$",
+              "richtig": true
+            },
+            {
+              "md": "Für $n \\ge N$: $\\|r_n v_n\\| \\le C\\,|r_n|$, also beschränkt",
+              "warum": "Das stimmt, zeigt aber nur Beschränktheit. Zu zeigen ist ein Abstand zu $0$ kleiner als $\\varepsilon$."
+            },
+            {
+              "md": "Für alle $n$: $\\|r_n v_n\\| < \\varepsilon$",
+              "warum": "Die Schranke $|r_n| < \\tfrac{\\varepsilon}{C}$ gilt erst ab $N$."
+            }
+          ],
+          "zeile": "Für $n \\ge N$ gilt $\\|r_n v_n - 0\\| \\le C\\,|r_n| < C \\cdot \\tfrac{\\varepsilon}{C} = \\varepsilon$. Da $\\varepsilon > 0$ beliebig war, folgt $r_n v_n \\to 0$.",
+          "grund": "Homogenität und Schranke $C$ (Zeile 4), dann $|r_n| < \\tfrac{\\varepsilon}{C}$ für $n \\ge N$ (Zeile 5). Im Fall $v_n \\to 0$ tauschen $|r_n|$ und $\\|v_n\\|$ die Rollen: $|r_n| \\le C$ und $\\|v_n\\| < \\tfrac{\\varepsilon}{C}$.",
+          "stuetzt": [
+            "def-konvergenz"
+          ]
+        }
+      ],
+      "reinschrift": {
+        "reihenfolge": [
+          1,
+          2,
+          3,
+          5,
+          4,
+          6
+        ],
+        "hinweis": "Auf dem Papier steht die Wahl von $N$ vor der Abschätzung: erst wählen, dann abschätzen.",
+        "kriterien": [
+          "Die Fallunterscheidung ist genannt, der zweite Fall begründet.",
+          "Die Schranke ist positiv: $C > 0$.",
+          "$\\varepsilon > 0$ steht vor der Wahl von $N$.",
+          "Die Homogenität $\\|r_n v_n\\| = |r_n|\\,\\|v_n\\|$ ist benutzt.",
+          "$N$ kommt aus $r_n \\to 0$ mit der Toleranz $\\tfrac{\\varepsilon}{C}$, und für $n \\ge N$ steht $\\|r_n v_n\\| < \\varepsilon$ da."
+        ]
+      }
     },
     {
       "id": "summary",
       "type": "summary",
       "md": "Das Wichtigste:",
       "points": [
-        "Ein Konvergenzbeweis liefert zu jedem $\\varepsilon > 0$ ein $N$, ab dem $\\abs{a_n - a} < \\varepsilon$.",
-        "Bauplan: ε vorgeben, Abstand abschätzen, $N$ wählen, Kette hinschreiben.",
+        "Ein Konvergenzbeweis nennt keine einzelne Schwelle, sondern eine Regel, die zu jedem $\\varepsilon$ ein $N$ liefert, etwa $N > \\tfrac5\\varepsilon$.",
+        "Bauplan: $\\varepsilon$ vorgeben, $|a_n - a|$ ausrechnen und nach oben abschätzen, $N$ wählen, die Kette hinschreiben.",
         "Bei zwei Bedingungen gleichzeitig: $\\max(N_1, N_2)$; bei Summen: je $\\tfrac{\\varepsilon}{2}$.",
-        "Divergenz und Eindeutigkeit zeigt man oft per Widerspruch mit einem geschickt gewählten ε.",
-        "$n_0$ ist eine natürliche Zahl; Archimedes liefert sie.",
-        "Unbestimmte Ausdrücke wie $\\infty - \\infty$ umformen, nicht raten.",
-        "$\\varepsilon$-$N$-Beweis: Abstand ausrechnen, nach oben abschätzen, $N$ wählen."
-      ]
+        "$N$ ist eine natürliche Zahl; das archimedische Prinzip liefert sie.",
+        "Gegen eine Nullfolge abschätzen: Aus $d(z_n, z) \\le b_n$ und $b_n \\to 0$ folgt $z_n \\to z$.",
+        "Das Produkt aus einer Nullfolge und einer beschränkten Folge strebt gegen $0$ (Bemerkung 9.13, Blatt 7.2)."
+      ],
+      "teil": "blatt"
     }
   ]
 }

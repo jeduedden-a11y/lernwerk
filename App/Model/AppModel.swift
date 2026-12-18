@@ -105,7 +105,8 @@ struct UpNextItem: Identifiable, Hashable {
 @Observable
 final class AppModel {
     /// Bumped whenever the native bridge to the runtime changes (runtime.json minShell compares against it).
-    static let shellVersion = 1
+    /// 2: guided proofs are kept by the shell ("gang", "gangs"), and the course map (mode "netz") can open one ("proof").
+    static let shellVersion = 2
 
     private(set) var courses: [Course] = []
     /// Subject folders (Mathematik, Informatik, ...) as content/courses/index.json defines them.
@@ -157,8 +158,10 @@ final class AppModel {
         if !demo, let data = try? Data(contentsOf: stateURL), let s = try? JSONDecoder().decode(LearnerState.self, from: data) {
             loaded = s
         }
-        // courses merged into others take their progress along (Stochastik into Mathematik Oberstufe)
+        // courses merged into others take their progress along (Stochastik into Mathematik Oberstufe),
+        // questions moved into another lesson take their cards (StepMoves)
         loaded.renameCourses(CourseAliases.map)
+        loaded.moveSteps(StepMoves.map)
         state = loaded
         let contentSync = ContentSync(source: contentSource, root: cacheRoot, shellVersion: Self.shellVersion, bundleRoot: locator.bundleRoot)
         // a new install brings newer lessons than older downloads; they must not hide them
@@ -661,6 +664,29 @@ final class AppModel {
         }
         guard let l = c.lessons.first(where: { $0.id == lessonId }) else { return }
         start(c, l)
+    }
+
+    // MARK: guided proofs and the course map (Satz-Netz)
+
+    /// One guided proof on its own, from the course map: a review of that single step, so an existing card moves
+    /// with it and nothing new is created.
+    func startProof(courseId: String, lessonId: String, stepId: String) {
+        guard let c = course(courseId), c.lessons.contains(where: { $0.id == lessonId && $0.isReady }) else { return }
+        presentedLesson = LessonSession(mode: .review, course: c,
+                                        reviewItems: [ReviewItem(lessonUrl: lessonURL(c, lessonId), stepId: stepId)],
+                                        title: "Beweis Schritt für Schritt", accentHex: c.color)
+    }
+
+    /// The end of a guided proof: kept with the progress (course map, other devices).
+    func noteGang(_ outcome: GangOutcome) {
+        state.noteGang(outcome)
+        scheduleSave()
+    }
+
+    /// Progress for the course map of the runtime (runtime/netz.js).
+    func netzProgress() -> [String: Any] {
+        let done = state.lessons.filter { $0.value.isCompleted }.map(\.key).sorted()
+        return ["gangs": state.gangJSON, "done": done]
     }
 
     /// A training round from the learning path: a training topic, or the build tasks of a lab station ("lab-<id>").
@@ -1364,8 +1390,9 @@ final class AppModel {
                     if let snap = try await sync.download(device: device) { incoming.append((snapshot: snap, sha: sha)) }
                 }
                 if state.merge(incoming) { takenFrom += incoming.map { $0.snapshot.name } }
-                // another device on an older version may still use the ids of merged courses
+                // another device on an older version may still use the ids of merged courses and moved questions
                 state.renameCourses(CourseAliases.map)
+                state.moveSteps(StepMoves.map)
                 everything = false
             }
             let snapshot = ProgressSnapshot(state: state, name: deviceName, savedAt: Date())
