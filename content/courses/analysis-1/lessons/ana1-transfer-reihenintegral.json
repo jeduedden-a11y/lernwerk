@@ -1,0 +1,235 @@
+{
+  "id": "ana1-transfer-reihenintegral",
+  "title": "Transfer: Ein Integral wird zur Reihe",
+  "subtitle": "Gleichmäßige Konvergenz, partielle Integration und Restglied · 19 Punkte",
+  "unit": "P.",
+  "source": "Transferaufgabe zu Skript Jarohs, Kapitel 14 bis 16",
+  "steps": [
+    {
+      "id": "rahmen",
+      "type": "text",
+      "label": "Transferaufgabe",
+      "md": "**Transferaufgabe.** Die Situation kommt in der Vorlesung so nicht vor; du brauchst nur Sätze und Techniken, die du kennst, in einem neuen Zusammenhang, oft aus mehreren Kapiteln zugleich. Wie in der Klausur gibt es **keine Hilfsmittel**. Löse jede Teilaufgabe zuerst auf Papier oder im Notizblatt, vollständig mit Quantoren und Begründungen. Dann prüft Lernwerk eine Kontrollfrage zum Kern, zeigt den **Erwartungshorizont**, und du hakst ab, was deine Lösung enthält. Bewertet wird mit Punkten; spätere Teile dürfen frühere benutzen, auch wenn du diese nicht gelöst hast."
+    },
+    {
+      "id": "material",
+      "type": "text",
+      "label": "Ausgangslage",
+      "md": "Für $x \\in (0, 1]$ ist $x^{-x} = e^{-x \\ln x}$. Setze\n$$g(x) := \\begin{cases} -x \\ln x, & 0 < x \\le 1,\\\\ 0, & x = 0,\\end{cases} \\qquad h(x) := e^{g(x)} \\quad (0 \\le x \\le 1),$$\nalso $h(x) = x^{-x}$ für $x > 0$ und $h(0) = 1$. Eine Stammfunktion von $h$ in geschlossener Form ist nicht bekannt. Ziel ist trotzdem die überraschende Formel\n$$\\int_0^1 x^{-x}\\,dx = \\sum_{k=1}^{\\infty} \\frac{1}{k^k} = 1 + \\frac14 + \\frac1{27} + \\frac1{256} + \\dots$$\nVerwenden dürfen Sie:\n- $\\lim\\limits_{x \\to 0+} x^\\alpha (\\ln x)^m = 0$ für $\\alpha > 0$ und $m \\in \\mathbb N$ (etwa mit L'Hospital);\n- das **Weierstraß-Kriterium**: Sind $f_n\\colon D \\to \\mathbb R$ mit $\\sum_n \\|f_n\\|_\\infty < \\infty$, so konvergiert $\\sum_n f_n$ gleichmäßig auf $D$;\n- **Satz 16.4**: Konvergiert eine Folge stetiger Funktionen auf $[a, b]$ gleichmäßig gegen $f$, so ist $\\int_a^b f_n \\to \\int_a^b f$;\n- **partielle Integration** (Satz 14.23) für stetig differenzierbare Funktionen auf einem kompakten Intervall $[a, b]$."
+    },
+    {
+      "id": "ta",
+      "type": "rubric",
+      "part": "a",
+      "review": false,
+      "operator": {
+        "word": "Zeigen",
+        "means": "Eine Aussage durch Rechnung und Schlüsse bestätigen; jeder Schritt wird begründet."
+      },
+      "md": "Zeigen Sie, dass $g$ auf $[0, 1]$ stetig ist und dass $0 \\le g(x) \\le \\frac1e$ für alle $x \\in [0, 1]$ gilt. (3 Punkte)",
+      "solution": "Auf $(0, 1]$ ist $g$ als Produkt stetiger Funktionen stetig. In $0$ gilt $g(x) = -x \\ln x \\to 0 = g(0)$ für $x \\to 0+$ (Grenzwert mit $\\alpha = m = 1$).\n\nFür $x \\in (0, 1]$ ist $\\ln x \\le 0$, also $g(x) \\ge 0$; ebenso $g(0) = 0$.\n\nAuf $(0, 1)$ ist $g'(x) = -\\ln x - 1$, also $g'(x) > 0$ für $0 < x < \\frac1e$ und $g'(x) < 0$ für $\\frac1e < x < 1$. Nach dem Monotoniesatz (Folgerung aus dem Mittelwertsatz) wächst $g$ auf $\\big[0, \\frac1e\\big]$ (mit der Stetigkeit in $0$) und fällt auf $\\big[\\frac1e, 1\\big]$. Das Maximum ist $g\\big(\\frac1e\\big) = -\\frac1e \\ln\\frac1e = \\frac1e$.",
+      "criteria": [
+        {
+          "md": "Stetigkeit in $0$ über $x \\ln x \\to 0$",
+          "points": 1
+        },
+        {
+          "md": "$g \\ge 0$ wegen $\\ln x \\le 0$",
+          "points": 1
+        },
+        {
+          "md": "Maximum $\\frac1e$ bei $\\frac1e$ über das Vorzeichen von $g'$ und Monotonie",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "numeric",
+        "md": "Wie groß ist $\\max_{[0, 1]} g$? Auf drei Nachkommastellen.",
+        "answer": 0.36788,
+        "tolerance": 0.001,
+        "placeholder": "Maximum",
+        "explain": "$g'(x) = -\\ln x - 1 = 0 \\iff x = \\frac1e$, und $g\\big(\\frac1e\\big) = \\frac1e \\approx 0{,}368$."
+      }
+    },
+    {
+      "id": "tb",
+      "type": "rubric",
+      "part": "b",
+      "review": false,
+      "operator": {
+        "word": "Beweisen",
+        "means": "Eine Aussage nach gültigen Schlussregeln lückenlos herleiten."
+      },
+      "md": "Beweisen Sie, dass $\\sum_{n=0}^{\\infty} \\frac{g(x)^n}{n!}$ auf $[0, 1]$ gleichmäßig gegen $h$ konvergiert, und folgern Sie\n$$\\int_0^1 h(x)\\,dx = \\sum_{n=0}^{\\infty} \\frac{1}{n!} \\int_0^1 g(x)^n\\,dx.$$\n(4 Punkte)",
+      "solution": "**Punktweise:** Für jedes $x \\in [0, 1]$ ist $\\sum_{n=0}^\\infty \\frac{g(x)^n}{n!} = e^{g(x)} = h(x)$ (Exponentialreihe).\n\n**Gleichmäßig:** Die Glieder $f_n := \\frac{g^n}{n!}$ sind nach a) stetig auf $[0, 1]$, und nach a) gilt $\\|f_n\\|_\\infty \\le \\frac{e^{-n}}{n!}$. Die Reihe $\\sum_{n=0}^\\infty \\frac{e^{-n}}{n!} = e^{1/e}$ konvergiert. Nach dem Weierstraß-Kriterium konvergiert $\\sum f_n$ gleichmäßig auf $[0, 1]$, und zwar gegen den punktweisen Grenzwert $h$.\n\n**Vertauschen:** Die Partialsummen $S_N := \\sum_{n=0}^N f_n$ sind stetig und konvergieren gleichmäßig gegen $h$. Nach Satz 16.4 und der Linearität des Integrals für endliche Summen gilt $\\int_0^1 h = \\lim_{N \\to \\infty} \\int_0^1 S_N = \\lim_{N \\to \\infty} \\sum_{n=0}^N \\frac{1}{n!}\\int_0^1 g^n = \\sum_{n=0}^\\infty \\frac{1}{n!}\\int_0^1 g^n$.",
+      "criteria": [
+        {
+          "md": "Punktweiser Grenzwert $h$ über die Exponentialreihe",
+          "points": 1
+        },
+        {
+          "md": "Majorante $\\|f_n\\|_\\infty \\le \\frac{e^{-n}}{n!}$ mit konvergenter Reihe",
+          "points": 1
+        },
+        {
+          "md": "Weierstraß-Kriterium: gleichmäßige Konvergenz",
+          "points": 1
+        },
+        {
+          "md": "Satz 16.4 auf die stetigen Partialsummen, Linearität",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "md": "Warum darf man hier Integral und Reihe vertauschen?",
+        "options": [
+          {
+            "md": "Die Reihe konvergiert gleichmäßig auf $[0, 1]$, und ihre Partialsummen sind stetig (Satz 16.4)",
+            "correct": true
+          },
+          {
+            "md": "Jede Potenzreihe darf man gliedweise integrieren, und $\\sum \\frac{g(x)^n}{n!}$ ist eine Potenzreihe in $x$"
+          },
+          {
+            "md": "Weil $h$ stetig und damit integrierbar ist"
+          },
+          {
+            "md": "Weil die Exponentialreihe für jedes feste $x$ absolut konvergiert"
+          }
+        ],
+        "explain": "Punktweise (auch absolute) Konvergenz und Integrierbarkeit der Grenzfunktion reichen nicht. Und $\\sum \\frac{(-x\\ln x)^n}{n!}$ ist keine Potenzreihe in $x$; gebraucht wird die gleichmäßige Konvergenz, hier aus dem Weierstraß-Kriterium mit der Schranke $g \\le \\frac1e$ aus a)."
+      }
+    },
+    {
+      "id": "tc",
+      "type": "rubric",
+      "part": "c",
+      "review": false,
+      "operator": {
+        "word": "Beweisen",
+        "means": "Eine Aussage nach gültigen Schlussregeln lückenlos herleiten."
+      },
+      "md": "Für $m \\in \\mathbb N$ und $k \\in \\mathbb N_0$ sei $J(m, k) := \\int_0^1 x^m (\\ln x)^k\\,dx$, der Integrand in $0$ stetig durch $0$ fortgesetzt. Beweisen Sie $J(m, k) = -\\dfrac{k}{m + 1}\\, J(m, k - 1)$ für $k \\ge 1$ und folgern Sie\n$$\\int_0^1 g(x)^n\\,dx = \\frac{n!}{(n + 1)^{n + 1}} \\quad \\text{für alle } n \\in \\mathbb N_0.$$\n(5 Punkte)",
+      "solution": "Sei $0 < \\varepsilon < 1$. Auf $[\\varepsilon, 1]$ sind $u(x) = (\\ln x)^k$ und $v(x) = \\frac{x^{m+1}}{m + 1}$ stetig differenzierbar mit $u'(x) = \\frac{k (\\ln x)^{k-1}}{x}$ und $v' = x^m$. Partielle Integration:\n$$\\int_\\varepsilon^1 x^m (\\ln x)^k\\,dx = \\Big[\\tfrac{x^{m+1}}{m+1} (\\ln x)^k\\Big]_\\varepsilon^1 - \\frac{k}{m + 1}\\int_\\varepsilon^1 x^m (\\ln x)^{k-1}\\,dx.$$\nDer Randterm ist $0 - \\frac{\\varepsilon^{m+1} (\\ln\\varepsilon)^k}{m + 1} \\to 0$ für $\\varepsilon \\to 0+$ (wegen $k \\ge 1$ verschwindet er bei $1$).\n\nFür eine auf $[0, 1]$ stetige Funktion $\\varphi$ gilt $\\Big|\\int_0^1 \\varphi - \\int_\\varepsilon^1 \\varphi\\Big| = \\Big|\\int_0^\\varepsilon \\varphi\\Big| \\le \\varepsilon\\, \\|\\varphi\\|_\\infty \\to 0$. Beide Integranden sind wegen $m \\ge 1$ in $0$ stetig fortsetzbar; mit $\\varepsilon \\to 0+$ folgt $J(m, k) = -\\frac{k}{m + 1} J(m, k - 1)$.\n\nMit $J(m, 0) = \\frac{1}{m + 1}$ ergibt Induktion über $k$: $J(m, k) = \\frac{(-1)^k\\, k!}{(m + 1)^{k + 1}}$.\n\nFür $n \\ge 1$ ist $g(x)^n = (-1)^n x^n (\\ln x)^n$, also $\\int_0^1 g^n = (-1)^n J(n, n) = (-1)^n \\cdot \\frac{(-1)^n\\, n!}{(n + 1)^{n + 1}} = \\frac{n!}{(n + 1)^{n + 1}}$. Für $n = 0$ ist $\\int_0^1 1\\,dx = 1 = \\frac{0!}{1^1}$.",
+      "criteria": [
+        {
+          "md": "Partielle Integration auf $[\\varepsilon, 1]$ mit passenden $u$, $v$",
+          "points": 1
+        },
+        {
+          "md": "Randterm $\\to 0$ über $\\varepsilon^{m+1}(\\ln\\varepsilon)^k \\to 0$",
+          "points": 1
+        },
+        {
+          "md": "Grenzübergang $\\varepsilon \\to 0+$ begründet (Stetigkeit auf $[0, 1]$, $|\\int_0^\\varepsilon \\varphi| \\le \\varepsilon\\|\\varphi\\|_\\infty$)",
+          "points": 1
+        },
+        {
+          "md": "Induktion: $J(m, k) = \\frac{(-1)^k k!}{(m+1)^{k+1}}$",
+          "points": 1
+        },
+        {
+          "md": "Spezialfall $m = k = n$ mit Vorzeichen, Fall $n = 0$",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "numeric",
+        "md": "Wie groß ist $\\int_0^1 x^2 (\\ln x)^2\\,dx$? Auf vier Nachkommastellen.",
+        "answer": 0.074074,
+        "tolerance": 0.0005,
+        "placeholder": "Integral",
+        "explain": "$J(2, 2) = \\frac{(-1)^2\\, 2!}{3^3} = \\frac{2}{27} \\approx 0{,}0741$. Schritt für Schritt: $J(2, 0) = \\frac13$, $J(2, 1) = -\\frac13 \\cdot \\frac13 = -\\frac19$, $J(2, 2) = -\\frac23 \\cdot \\big(-\\frac19\\big) = \\frac{2}{27}$."
+      }
+    },
+    {
+      "id": "td",
+      "type": "rubric",
+      "part": "d",
+      "review": false,
+      "operator": {
+        "word": "Berechnen",
+        "means": "Ein Ergebnis von einem Ansatz ausgehend durch Rechenoperationen gewinnen; der Weg wird angegeben."
+      },
+      "md": "Folgern Sie $\\int_0^1 x^{-x}\\,dx = \\sum_{k=1}^\\infty k^{-k}$ und berechnen Sie die Teilsumme $s_4 := \\sum_{k=1}^{4} k^{-k}$ als gekürzten Bruch. (3 Punkte)",
+      "solution": "Nach b) und c): $\\int_0^1 x^{-x}\\,dx = \\sum_{n=0}^\\infty \\frac{1}{n!} \\cdot \\frac{n!}{(n + 1)^{n + 1}} = \\sum_{n=0}^\\infty \\frac{1}{(n + 1)^{n + 1}} = \\sum_{k=1}^\\infty \\frac{1}{k^k}$ (Indexverschiebung $k = n + 1$).\n\n$s_4 = 1 + \\frac14 + \\frac1{27} + \\frac1{256} = \\frac{6912 + 1728 + 256 + 27}{6912} = \\frac{8923}{6912} \\approx 1{,}2909$. Der Bruch ist gekürzt: $6912 = 2^8 \\cdot 3^3$, und $8923$ ist ungerade mit Quersumme $22$, also nicht durch $3$ teilbar.",
+      "criteria": [
+        {
+          "md": "Einsetzen von c) in b), $n!$ gekürzt",
+          "points": 1
+        },
+        {
+          "md": "Indexverschiebung zu $\\sum_{k \\ge 1} k^{-k}$",
+          "points": 1
+        },
+        {
+          "md": "$s_4 = \\frac{8923}{6912}$",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "numeric",
+        "md": "Wie groß ist $\\int_0^1 x^{-x}\\,dx$ auf drei Nachkommastellen?",
+        "answer": 1.291,
+        "tolerance": 0.001,
+        "placeholder": "Integral",
+        "explain": "$s_4 = \\frac{8923}{6912} \\approx 1{,}29094$, und nach e) ist der Rest $0 < R_4 \\le \\frac{1}{4 \\cdot 5^4} = 0{,}0004$. Das Integral liegt also in $[1{,}29094;\\ 1{,}29134]$ und ist auf drei Stellen $1{,}291$ (genauer $1{,}29129$)."
+      }
+    },
+    {
+      "id": "te",
+      "type": "rubric",
+      "part": "e",
+      "review": false,
+      "operator": {
+        "word": "Untersuchen",
+        "means": "Eigenschaften durch Rechnung oder Beweis feststellen und begründet angeben."
+      },
+      "md": "Für $N \\in \\mathbb N$ sei $R_N := \\sum_{k=N+1}^\\infty k^{-k}$. Zeigen Sie $0 < R_N \\le \\dfrac{1}{N\\,(N + 1)^N}$, bestimmen Sie das kleinste $N$, für das diese Schranke $R_N \\le 10^{-6}$ garantiert, und untersuchen Sie, ob für dieses Ziel tatsächlich so viele Glieder nötig sind. (4 Punkte)",
+      "solution": "Alle Glieder sind positiv, also $R_N > 0$. Für $k \\ge N + 1$ ist $k^{-k} \\le (N + 1)^{-k}$, also mit der geometrischen Reihe\n$$R_N \\le \\sum_{k=N+1}^\\infty (N + 1)^{-k} = \\frac{(N + 1)^{-(N+1)}}{1 - \\frac{1}{N + 1}} = \\frac{(N + 1)^{-(N+1)} (N + 1)}{N} = \\frac{1}{N\\,(N + 1)^N}.$$\n$N = 6$: $6 \\cdot 7^6 = 6 \\cdot 117\\,649 = 705\\,894 < 10^6$, die Schranke ist größer als $10^{-6}$. $N = 7$: $7 \\cdot 8^7 = 7 \\cdot 2\\,097\\,152 = 14\\,680\\,064 \\ge 10^6$. Kleinstes $N$ also $7$.\n\nNötig ist das wirklich: Schon das erste weggelassene Glied gibt $R_6 > 7^{-7} = \\frac{1}{823\\,543} > 10^{-6}$. Mit sechs Gliedern ist der Fehler also tatsächlich größer als $10^{-6}$; die Schranke verschenkt hier nichts.",
+      "criteria": [
+        {
+          "md": "Vergleich $k^{-k} \\le (N + 1)^{-k}$ und $R_N > 0$",
+          "points": 1
+        },
+        {
+          "md": "Geometrische Reihe ausgewertet zu $\\frac{1}{N(N+1)^N}$",
+          "points": 1
+        },
+        {
+          "md": "$N = 7$ mit $6 \\cdot 7^6 < 10^6 \\le 7 \\cdot 8^7$",
+          "points": 1
+        },
+        {
+          "md": "$R_6 > 7^{-7} > 10^{-6}$: sieben Glieder sind wirklich nötig",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "numeric",
+        "md": "Welches kleinste $N$ garantiert die Schranke $R_N \\le 10^{-6}$?",
+        "answer": 7,
+        "tolerance": 0,
+        "placeholder": "N",
+        "explain": "$\\frac{1}{6 \\cdot 7^6} = \\frac{1}{705\\,894} > 10^{-6}$, aber $\\frac{1}{7 \\cdot 8^7} = \\frac{1}{14\\,680\\,064} < 10^{-6}$; also $N = 7$. Und weil $R_6 > 7^{-7} > 10^{-6}$, reichen sechs Glieder auch tatsächlich nicht."
+      }
+    },
+    {
+      "id": "note",
+      "type": "grade",
+      "md": "Deine Bewertung:"
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "md": "Das Wichtigste:",
+      "points": [
+        "Hat eine Funktion keine Stammfunktion in geschlossener Form, kann man sie über eine Reihe integrieren, sofern die Reihe gleichmäßig konvergiert.",
+        "Das Weierstraß-Kriterium braucht nur eine Schranke für $\\sup|f_n|$; hier liefert sie die Kurvendiskussion von $-x \\ln x$.",
+        "Partielle Integration an einer Singularität: auf $[\\varepsilon, 1]$ rechnen, den Randterm abschätzen, dann $\\varepsilon \\to 0+$.",
+        "Restglieder schätzt man mit einer geometrischen Reihe ab; das erste weggelassene Glied zeigt, ob die Schranke scharf genug ist."
+      ]
+    }
+  ]
+}

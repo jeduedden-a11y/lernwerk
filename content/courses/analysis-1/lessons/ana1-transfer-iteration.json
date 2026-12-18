@@ -1,0 +1,234 @@
+{
+  "id": "ana1-transfer-iteration",
+  "title": "Transfer: Eine Iteration, die um den Fixpunkt springt",
+  "subtitle": "Banachscher Fixpunktsatz, Mittelwertsatz und Fehlerverhalten · 20 Punkte",
+  "unit": "P.",
+  "source": "Transferaufgabe zu Skript Jarohs, Satz 12.14 und Satz 13.15",
+  "steps": [
+    {
+      "id": "rahmen",
+      "type": "text",
+      "label": "Transferaufgabe",
+      "md": "**Transferaufgabe.** Die Situation kommt in der Vorlesung so nicht vor; du brauchst nur Sätze und Techniken, die du kennst, in einem neuen Zusammenhang, oft aus mehreren Kapiteln zugleich. Wie in der Klausur gibt es **keine Hilfsmittel**. Löse jede Teilaufgabe zuerst auf Papier oder im Notizblatt, vollständig mit Quantoren und Begründungen. Dann prüft Lernwerk eine Kontrollfrage zum Kern, zeigt den **Erwartungshorizont**, und du hakst ab, was deine Lösung enthält. Bewertet wird mit Punkten; spätere Teile dürfen frühere benutzen, auch wenn du diese nicht gelöst hast."
+    },
+    {
+      "id": "material",
+      "type": "text",
+      "label": "Ausgangslage",
+      "md": "Für einen Startwert $x_0 \\in [0, 6]$ sei die Folge $(x_n)_{n \\in \\mathbb N_0}$ rekursiv definiert durch\n$$x_{n+1} = f(x_n), \\qquad f(x) = \\sqrt{6 - x}.$$\nGefragt ist: Konvergiert die Folge, wogegen, wie schnell, und auf welche Weise nähert sie sich dem Grenzwert? Und was passiert, wenn man stattdessen die Umkehrfunktion iteriert?\n\nZur Erinnerung:\n- **Banachscher Fixpunktsatz (Satz 12.14):** Ist $(M, d)$ ein nichtleerer vollständiger metrischer Raum und $f\\colon M \\to M$ eine Kontraktion mit Konstante $q < 1$, so hat $f$ genau einen Fixpunkt $x^*$, und für jeden Startwert gilt $x_n \\to x^*$. Aus dem Beweis folgt die Fehlerschranke $d(x_n, x^*) \\le \\frac{q^n}{1 - q}\\, d(x_1, x_0)$.\n- **Mittelwertsatz (Satz 13.15):** Ist $f\\colon [a, b] \\to \\mathbb R$ stetig und auf $(a, b)$ differenzierbar, so gibt es $\\xi \\in (a, b)$ mit $f(b) - f(a) = f'(\\xi)(b - a)$.\n- Abgeschlossene Teilmengen von $\\mathbb R$ sind mit $d(x, y) = |x - y|$ vollständig."
+    },
+    {
+      "id": "ta",
+      "type": "rubric",
+      "part": "a",
+      "review": false,
+      "operator": {
+        "word": "Zeigen",
+        "means": "Eine Aussage durch Rechnung und Schlüsse bestätigen; jeder Schritt wird begründet."
+      },
+      "md": "Zeigen Sie, dass $f$ das Intervall $[1, 5]$ in sich abbildet und dort eine Kontraktion mit Konstante $q = \\frac12$ ist. Folgern Sie, dass $f$ in $[1, 5]$ genau einen Fixpunkt hat, und bestimmen Sie ihn. (4 Punkte)",
+      "solution": "$f$ ist auf $[1, 5]$ stetig und streng fallend mit $f(1) = \\sqrt5$ und $f(5) = 1$, also $f([1, 5]) = [1, \\sqrt5] \\subset [1, 5]$, denn $\\sqrt5 \\le 5$.\n\nWegen $6 - x \\ge 1 > 0$ ist $f$ auf $[1, 5]$ differenzierbar mit $f'(x) = -\\frac{1}{2\\sqrt{6 - x}}$ und $|f'(x)| \\le \\frac{1}{2\\sqrt1} = \\frac12$. Seien $x, y \\in [1, 5]$ mit $x < y$. Nach dem Mittelwertsatz gibt es $\\xi \\in (x, y)$ mit $f(y) - f(x) = f'(\\xi)(y - x)$, also $|f(y) - f(x)| \\le \\frac12 |y - x|$. Für $x = y$ ist das trivial. Damit ist $f$ eine Kontraktion mit $q = \\frac12$.\n\n$[1, 5]$ ist abgeschlossen in $\\mathbb R$, also vollständig, und nicht leer. Nach dem Banachschen Fixpunktsatz hat $f$ genau einen Fixpunkt $x^*$ in $[1, 5]$. Aus $\\sqrt{6 - x} = x$ folgt $x \\ge 0$ und $x^2 + x - 6 = (x - 2)(x + 3) = 0$, also $x^* = 2$; umgekehrt ist $f(2) = \\sqrt4 = 2$.",
+      "criteria": [
+        {
+          "md": "Selbstabbildung: Monotonie und Randwerte, $f([1, 5]) = [1, \\sqrt5] \\subset [1, 5]$",
+          "points": 1
+        },
+        {
+          "md": "$|f'(x)| \\le \\frac12$ auf $[1, 5]$",
+          "points": 1
+        },
+        {
+          "md": "Mittelwertsatz liefert $|f(x) - f(y)| \\le \\frac12|x - y|$ für alle $x, y$",
+          "points": 1
+        },
+        {
+          "md": "Vollständigkeit von $[1, 5]$ genannt, Banach angewandt, Fixpunkt $x^* = 2$",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "numeric",
+        "md": "Wie groß ist die **kleinste** Lipschitz-Konstante von $f$ auf $[1, 5]$?",
+        "answer": 0.5,
+        "tolerance": 0.001,
+        "placeholder": "q",
+        "explain": "$|f'(x)| = \\frac{1}{2\\sqrt{6 - x}}$ wächst mit $x$ und ist bei $x = 5$ am größten: $\\frac12$. Nach dem Mittelwertsatz ist $\\frac12$ eine Lipschitz-Konstante; kleiner geht es nicht, weil die Sekantensteigungen bei $5$ gegen $|f'(5)| = \\frac12$ streben."
+      }
+    },
+    {
+      "id": "tb",
+      "type": "rubric",
+      "part": "b",
+      "review": false,
+      "operator": {
+        "word": "Beweisen",
+        "means": "Eine Aussage nach gültigen Schlussregeln lückenlos herleiten."
+      },
+      "md": "Beweisen Sie: Für **jeden** Startwert $x_0 \\in [0, 6]$ ist die Folge wohldefiniert und konvergiert gegen $2$. Begründen Sie außerdem, warum man den Fixpunktsatz nicht direkt auf $[0, 6]$ anwenden kann. (4 Punkte)",
+      "solution": "**Wohldefiniert:** Für $x \\in [0, 6]$ ist $6 - x \\in [0, 6]$, also $f(x) \\in [0, \\sqrt6] \\subset [0, 6]$. Per Induktion liegen alle $x_n$ in $[0, 6]$, die Wurzel ist stets erklärt.\n\n**Nach zwei Schritten in $[1, 5]$:** Es ist $x_1 \\in [0, \\sqrt6]$. Wegen $\\sqrt6 < 5$ gilt $6 - x_1 \\ge 6 - \\sqrt6 > 1$, also $x_2 = \\sqrt{6 - x_1} > 1$; außerdem $x_2 \\le \\sqrt6 < 5$. Also $x_2 \\in [1, 5]$ für jeden Startwert.\n\n**Konvergenz:** Die Folge $(y_n) := (x_{n+2})$ ist die Iteration von $f$ auf $[1, 5]$ mit Startwert $y_0 = x_2 \\in [1, 5]$. Nach a) und dem Fixpunktsatz gilt $y_n \\to 2$, also auch $x_n \\to 2$, denn das Weglassen endlich vieler Glieder ändert weder Konvergenz noch Grenzwert.\n\n**Warum nicht direkt:** Auf $[0, 6]$ ist $f$ nicht einmal Lipschitz-stetig: Für $0 < h \\le 6$ ist $\\frac{|f(6) - f(6 - h)|}{h} = \\frac{\\sqrt h}{h} = \\frac{1}{\\sqrt h}$, und das ist für $h \\to 0+$ unbeschränkt. Eine Kontraktion auf $[0, 6]$ ist $f$ daher nicht.",
+      "criteria": [
+        {
+          "md": "Wohldefiniertheit: $f([0, 6]) \\subset [0, 6]$, Induktion",
+          "points": 1
+        },
+        {
+          "md": "$x_2 \\in [1, 5]$ für jeden Startwert, mit $\\sqrt6 < 5$ begründet",
+          "points": 1
+        },
+        {
+          "md": "a) auf die verschobene Folge $(x_{n+2})$ angewandt, endlich viele Glieder ändern den Grenzwert nicht",
+          "points": 1
+        },
+        {
+          "md": "$f$ ist auf $[0, 6]$ nicht Lipschitz-stetig (Differenzenquotient bei $6$ unbeschränkt)",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "md": "Welche Beobachtung trägt den Beweis, dass **jeder** Startwert in $[0, 6]$ gegen $2$ führt?",
+        "options": [
+          {
+            "md": "Spätestens $x_2$ liegt in $[1, 5]$, und dort ist $f$ eine Kontraktion",
+            "correct": true
+          },
+          {
+            "md": "$f$ ist auf ganz $[0, 6]$ eine Kontraktion mit $q = \\frac12$"
+          },
+          {
+            "md": "$f$ ist fallend, also ist $(x_n)$ monoton und beschränkt"
+          },
+          {
+            "md": "$[0, 6]$ ist kompakt, also konvergiert jede Folge in $[0, 6]$"
+          }
+        ],
+        "explain": "$f$ ist auf $[0, 6]$ keine Kontraktion (unbeschränkte Steigung bei $6$). Aber $x_1 \\le \\sqrt6 < 5$ erzwingt $x_2 \\ge \\sqrt{6 - \\sqrt6} > 1$. Ab dort greift a). Eine fallende Funktion erzeugt übrigens gerade **keine** monotone Folge, sondern eine, die hin und her springt."
+      }
+    },
+    {
+      "id": "tc",
+      "type": "rubric",
+      "part": "c",
+      "review": false,
+      "operator": {
+        "word": "Berechnen",
+        "means": "Ein Ergebnis von einem Ansatz ausgehend durch Rechenoperationen gewinnen; der Weg wird angegeben."
+      },
+      "md": "Es sei $x_0 = 5$. Berechnen Sie mit der Fehlerschranke aus dem Fixpunktsatz (auf $[1, 5]$ mit $q = \\frac12$) das kleinste $n$, für das diese Schranke $|x_n - 2| \\le 10^{-3}$ garantiert. (3 Punkte)",
+      "solution": "$x_1 = f(5) = 1$, also $|x_1 - x_0| = 4$. Die Schranke lautet $|x_n - 2| \\le \\frac{(1/2)^n}{1 - 1/2} \\cdot 4 = 8 \\cdot 2^{-n}$. Es gilt $8 \\cdot 2^{-n} \\le 10^{-3} \\iff 2^n \\ge 8000$. Wegen $2^{12} = 4096 < 8000 \\le 8192 = 2^{13}$ ist $n = 13$ das kleinste solche $n$.",
+      "criteria": [
+        {
+          "md": "$x_1 = 1$ und $|x_1 - x_0| = 4$",
+          "points": 1
+        },
+        {
+          "md": "Schranke $8 \\cdot 2^{-n}$",
+          "points": 1
+        },
+        {
+          "md": "$n = 13$ mit $2^{12} < 8000 \\le 2^{13}$",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "numeric",
+        "md": "Welches $n$ liefert die Schranke für $x_0 = 5$ als kleinstes?",
+        "answer": 13,
+        "tolerance": 0,
+        "placeholder": "n",
+        "explain": "$\\frac{q^n}{1 - q}|x_1 - x_0| = 8 \\cdot 2^{-n} \\le 10^{-3}$ heißt $2^n \\ge 8000$, also $n = 13$. Wer $|x_1 - x_0|$ vergisst oder $\\frac1{1 - q}$ weglässt, landet bei $n = 11$ oder $n = 12$."
+      }
+    },
+    {
+      "id": "td",
+      "type": "rubric",
+      "part": "d",
+      "review": false,
+      "operator": {
+        "word": "Beweisen",
+        "means": "Eine Aussage nach gültigen Schlussregeln lückenlos herleiten."
+      },
+      "md": "Sei $x_0 \\in [0, 6] \\setminus \\{2\\}$. Beweisen Sie:\n(i) $x_{n+1} - 2 = -\\dfrac{x_n - 2}{x_{n+1} + 2}$ für alle $n \\in \\mathbb N_0$,\n(ii) $x_n \\ne 2$ für alle $n$, und die Glieder liegen abwechselnd links und rechts von $2$,\n(iii) $\\lim\\limits_{n \\to \\infty} \\dfrac{x_{n+1} - 2}{x_n - 2}$ existiert.\nBestimmen Sie den Grenzwert in (iii) und vergleichen Sie ihn mit $f'(2)$ und mit $q = \\frac12$ aus a). (5 Punkte)",
+      "solution": "(i) Aus $x_{n+1}^2 = 6 - x_n$ folgt $x_{n+1}^2 - 4 = 2 - x_n$, also $(x_{n+1} - 2)(x_{n+1} + 2) = -(x_n - 2)$. Wegen $x_{n+1} \\ge 0$ ist $x_{n+1} + 2 \\ge 2 > 0$, man darf dividieren.\n\n(ii) Induktion: $x_0 \\ne 2$ nach Voraussetzung. Ist $x_n \\ne 2$, so ist nach (i) $x_{n+1} - 2 \\ne 0$, und weil der Nenner $x_{n+1} + 2$ positiv ist, hat $x_{n+1} - 2$ das entgegengesetzte Vorzeichen von $x_n - 2$. Also wechseln die Vorzeichen von $x_n - 2$ bei jedem Schritt.\n\n(iii) Nach (i) und (ii) ist $\\frac{x_{n+1} - 2}{x_n - 2} = -\\frac{1}{x_{n+1} + 2}$. Nach b) gilt $x_{n+1} \\to 2$, nach den Grenzwertsätzen also $\\frac{x_{n+1} - 2}{x_n - 2} \\to -\\frac14$.\n\nVergleich: $f'(2) = -\\frac{1}{2\\sqrt4} = -\\frac14$. Der Fehler wird pro Schritt asymptotisch mit $f'(x^*)$ multipliziert; das negative Vorzeichen erklärt das Springen. Die Konstante $q = \\frac12$ ist nur eine Schranke für ganz $[1, 5]$, in der Nähe des Fixpunkts schrumpft der Fehler pro Schritt etwa um den Faktor $\\frac14$ statt $\\frac12$.",
+      "criteria": [
+        {
+          "md": "Identität (i) aus $x_{n+1}^2 = 6 - x_n$, Division begründet ($x_{n+1} + 2 > 0$)",
+          "points": 2
+        },
+        {
+          "md": "(ii) per Induktion: $x_n \\ne 2$ und Vorzeichenwechsel",
+          "points": 1
+        },
+        {
+          "md": "(iii) Grenzwert $-\\frac14$ mit b) und Grenzwertsätzen",
+          "points": 1
+        },
+        {
+          "md": "Vergleich: Grenzwert gleich $f'(2)$, betragsmäßig kleiner als $q = \\frac12$",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "numeric",
+        "md": "Gegen welchen Wert strebt $\\dfrac{x_{n+1} - 2}{x_n - 2}$?",
+        "answer": -0.25,
+        "tolerance": 0.001,
+        "placeholder": "Grenzwert",
+        "explain": "$\\frac{x_{n+1} - 2}{x_n - 2} = -\\frac{1}{x_{n+1} + 2} \\to -\\frac14 = f'(2)$. Der Schlüssel ist die dritte binomische Formel: $x_{n+1}^2 - 4 = 2 - x_n$."
+      }
+    },
+    {
+      "id": "te",
+      "type": "rubric",
+      "part": "e",
+      "review": false,
+      "operator": {
+        "word": "Entscheiden mit Begründung",
+        "means": "Sich für eine von mehreren Möglichkeiten festlegen und die Wahl beweisen."
+      },
+      "md": "Man könnte auch die Umkehrung iterieren: $y_{n+1} = g(y_n)$ mit $g(y) = 6 - y^2$ und $y_0 \\in \\mathbb R$. Auch $g$ hat den Fixpunkt $2$. Entscheiden Sie mit Beweis, für welche Startwerte $y_0$ die Folge $(y_n)$ gegen $2$ konvergiert. (4 Punkte)",
+      "solution": "Es gilt $y_{n+1} - 2 = 4 - y_n^2 = -(y_n - 2)(y_n + 2)$ für alle $n$.\n\nAngenommen, $y_n \\to 2$. Dann gibt es $N$ mit $y_n > 1$ für alle $n \\ge N$, also $|y_n + 2| > 3$ und $|y_{n+1} - 2| \\ge 3\\,|y_n - 2|$ für $n \\ge N$. Wäre $y_N \\ne 2$, so folgte per Induktion $|y_{N+k} - 2| \\ge 3^k\\, |y_N - 2| \\to \\infty$, im Widerspruch zur Konvergenz. Also ist $y_N = 2$, und dann $y_n = 2$ für alle $n \\ge N$. Umgekehrt konvergiert jede Folge, die einmal den Wert $2$ annimmt, gegen $2$, weil sie danach konstant ist.\n\n**Ergebnis:** $(y_n)$ konvergiert genau dann gegen $2$, wenn $y_N = 2$ für ein $N$ gilt, etwa für $y_0 = 2$, $y_0 = -2$ (denn $g(-2) = 2$) oder $y_0 = \\pm\\sqrt8$ (denn $g(\\pm\\sqrt8) = -2$). Weil die Gleichung $g(y) = c$ höchstens zwei Lösungen hat, hat $\\{y_0 : y_N = 2\\}$ höchstens $2^N$ Elemente; die Menge aller solchen Startwerte ist als abzählbare Vereinigung endlicher Mengen abzählbar. Für alle übrigen Startwerte konvergiert die Folge nicht gegen $2$ (sie kann trotzdem konvergieren, etwa gegen den zweiten Fixpunkt $-3$ bei $y_0 = -3$). Das passt zu $|g'(2)| = 4 > 1$: Der Fixpunkt stößt ab.",
+      "criteria": [
+        {
+          "md": "Identität $y_{n+1} - 2 = -(y_n - 2)(y_n + 2)$",
+          "points": 1
+        },
+        {
+          "md": "Nahe $2$ gilt $|y_{n+1} - 2| \\ge 3|y_n - 2|$",
+          "points": 1
+        },
+        {
+          "md": "Widerspruch: Konvergenz gegen $2$ nur, wenn die Folge den Wert $2$ exakt trifft",
+          "points": 1
+        },
+        {
+          "md": "Ergebnis mit Beispiel (etwa $y_0 = -2$) und Einordnung: nur abzählbar viele Startwerte",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "numeric",
+        "md": "Welcher **negative** Startwert $y_0$ liefert schon $y_1 = 2$?",
+        "answer": -2,
+        "tolerance": 0,
+        "placeholder": "y₀",
+        "explain": "$6 - y_0^2 = 2 \\iff y_0^2 = 4$, negativ also $y_0 = -2$. Danach bleibt die Folge bei $2$; jeder Startwert, der nie exakt auf $2$ trifft, wird vom Fixpunkt weggestoßen, weil $|g'(2)| = 4$."
+      }
+    },
+    {
+      "id": "note",
+      "type": "grade",
+      "md": "Deine Bewertung:"
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "md": "Das Wichtigste:",
+      "points": [
+        "Gerät eine Iteration nach endlich vielen Schritten in einen Bereich, auf dem $f$ kontrahiert, genügt das: Endlich viele Glieder ändern den Grenzwert nicht.",
+        "Die Kontraktionskonstante ist eine globale Schranke; lokal wird der Fehler pro Schritt etwa mit $f'(x^*)$ multipliziert. Ist $f'(x^*) < 0$, springt die Folge um den Fixpunkt.",
+        "Ist $|g'(x^*)| > 1$, stößt der Fixpunkt ab: Gegen ihn konvergieren nur Folgen, die ihn exakt treffen."
+      ]
+    }
+  ]
+}
