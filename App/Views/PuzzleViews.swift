@@ -1,7 +1,7 @@
 import SwiftUI
 import LernwerkCore
 
-// Puzzle: riddles without a clock in four tiers. The Üben tab has a section with level, streak and the way in, the
+// Puzzle: riddles without a clock in five tiers. The Üben tab has a section with level, streak and the way in, the
 // home screen a small card, and the list filters by tier, category and state. A puzzle runs in the lesson player
 // (mode .puzzle); the notepad and the calculator take their own part of the screen there, as in every lesson.
 
@@ -439,7 +439,7 @@ struct PuzzleRow: View {
             HStack(spacing: 12) {
                 Image(systemName: category?.symbol ?? "puzzlepiece.extension.fill")
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(puzzle.level.badgeText)
                     .frame(width: 40, height: 40)
                     .background(puzzle.level.gradient, in: .rect(cornerRadius: 11, style: .continuous))
                     .accessibilityHidden(true)

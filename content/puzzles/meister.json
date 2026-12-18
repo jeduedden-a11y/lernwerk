@@ -2,911 +2,257 @@
   "tier": 5,
   "puzzles": [
     {
-      "id": "m-einstand",
-      "title": "Einstand",
+      "id": "ms-zwei-schachteln",
+      "title": "Zwei Schachteln Streichhölzer",
       "tier": 5,
       "category": "wahrscheinlichkeit",
-      "teaser": "Ein kleiner Vorteil pro Punkt, ein großer pro Spiel.",
-      "md": "Im Tennis gewinnt ein Spiel, wer zuerst vier Punkte hat und dabei **zwei Punkte Vorsprung**. Steht es 40:40 (Einstand), wird so lange weitergespielt, bis einer zwei Punkte vorn liegt. Die Aufschlägerin gewinnt jeden Punkt unabhängig mit Wahrscheinlichkeit $p=0{,}6$.",
-      "parts": [
-        {
-          "md": "Mit welcher Wahrscheinlichkeit gewinnt sie das Spiel, wenn es gerade **Einstand** steht? Auf drei Nachkommastellen.",
-          "answer": {
-            "type": "numeric",
-            "answer": 0.6923076923076923,
-            "answerText": "9/13, etwa 0,692",
-            "tolerance": 0.001,
-            "placeholder": "Zahl eingeben"
-          },
-          "hints": [
-            "Nach zwei weiteren Punkten ist das Spiel entschieden oder es steht wieder Einstand.",
-            "Nenne die gesuchte Wahrscheinlichkeit $D$. Dann gilt $D=p^2+2pq\\cdot D$."
-          ],
-          "solution": "Nach zwei Punkten: beide gewonnen ($p^2=0{,}36$), beide verloren ($q^2=0{,}16$) oder wieder Einstand ($2pq=0{,}48$). Also $D=p^2+2pq\\,D$, das heißt $$D=\\frac{p^2}{p^2+q^2}=\\frac{0{,}36}{0{,}52}=\\frac{9}{13}\\approx0{,}692.$$"
-        },
-        {
-          "md": "Wie viele Punkte werden ab Einstand im Mittel noch gespielt, bis das Spiel entschieden ist?",
-          "answer": {
-            "type": "numeric",
-            "answer": 3.8461538461538463,
-            "answerText": "50/13, etwa 3,85",
-            "tolerance": 0.01,
-            "placeholder": "Zahl eingeben"
-          },
-          "hints": [
-            "Zähle in Paaren von Punkten. Ein Paar entscheidet mit Wahrscheinlichkeit $p^2+q^2$.",
-            "Die Zahl der Paare ist geometrisch verteilt."
-          ],
-          "solution": "Jedes Paar von Punkten entscheidet mit Wahrscheinlichkeit $p^2+q^2=0{,}52$, die Zahl der Paare ist geometrisch mit Erwartungswert $\\frac1{0{,}52}$. Punkte: $$\\frac{2}{0{,}52}=\\frac{50}{13}\\approx3{,}85.$$"
-        },
-        {
-          "md": "Mit welcher Wahrscheinlichkeit gewinnt sie das Spiel **von 0:0 an**? Auf drei Nachkommastellen.",
-          "answer": {
-            "type": "numeric",
-            "answer": 0.7357292307692308,
-            "answerText": "etwa 0,736",
-            "tolerance": 0.001,
-            "placeholder": "Zahl eingeben"
-          },
-          "hints": [
-            "Sortiere nach dem Stand, bei dem das Spiel endet: 4:0, 4:1, 4:2 oder über 3:3.",
-            "Beim Sieg 4:k fällt der letzte Punkt an sie; die $k$ verlorenen Punkte liegen irgendwo unter den ersten $3+k$.",
-            "3:3 erreicht sie mit Wahrscheinlichkeit $\\binom63p^3q^3$; ab dort hilft Teil a."
-          ],
-          "solution": "$$P=p^4\\Big(1+\\binom41q+\\binom52q^2\\Big)+\\binom63p^3q^3\\cdot\\frac{p^2}{p^2+q^2}.$$ Mit $p=0{,}6$: $0{,}1296\\cdot2{,}76=0{,}3577$ und $20\\cdot0{,}216\\cdot0{,}064\\cdot\\frac9{13}=0{,}1914$, zusammen etwa $0{,}736$."
-        }
+      "teaser": "Eine ist leer. Wie viel steckt noch in der anderen?",
+      "md": "Ein Pfeifenraucher trägt in jeder Jackentasche eine Schachtel mit **50 Streichhölzern**. Braucht er eines, greift er zufällig, mit Wahrscheinlichkeit $\\frac12$, in eine der beiden Taschen und nimmt ein Streichholz heraus. Irgendwann greift er zum ersten Mal in eine Schachtel, die **leer** ist.\n\nWie viele Streichhölzer liegen dann im Mittel noch in der anderen Schachtel? Gib das Ergebnis auf zwei Nachkommastellen an.",
+      "answer": {
+        "type": "numeric",
+        "answer": 7.038512976105055,
+        "answerText": "etwa 7,04",
+        "tolerance": 0.01,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Liegen in der anderen Schachtel noch $k$ Streichhölzer, dann gab es vor dem Griff ins Leere genau $50$ Griffe in die eine und $50-k$ in die andere Tasche, und der letzte Griff ging in die leere. Wie wahrscheinlich ist das?",
+        "$P(\\text{Rest}=k)=\\binom{100-k}{50}\\,2^{-(100-k)}$. Die Summe $\\sum k\\,P(k)$ direkt auszurechnen ist mühsam. Bestimme lieber den Mittelwert von $m=100-k$, der Zahl der Griffe vor dem Griff ins Leere.",
+        "Nutze $(m+1)\\binom{m}{50}=51\\binom{m+1}{51}$. Die entstehende Summe ist fast die Verteilung desselben Problems mit 51 Streichhölzern je Schachtel, und deren Wahrscheinlichkeiten addieren sich zu 1."
       ],
-      "solution": "Ein Vorteil von 60 zu 40 pro Punkt wird über Einstand zu 69 zu 31 und über das ganze Spiel zu etwa 74 zu 26. Das Spiel verstärkt kleine Unterschiede, weil es mehrere Punkte bündelt und erst mit zwei Punkten Vorsprung endet.",
-      "more": "Dasselbe passiert noch einmal beim Satz und beim Match: Wer 55 Prozent der Punkte gewinnt, gewinnt die meisten Matches."
+      "solution": "Mit $N=50$ und $m=2N-k$ ist $P(m)=\\binom{m}{N}2^{-m}$ für $m=N,\\dots,2N$: Beide Taschen können die leere sein (Faktor 2), der letzte von $m+1$ Griffen geht in sie.\n\nWegen $m\\binom mN=(N+1)\\binom{m+1}{N+1}-\\binom mN$ gilt\n\n$$E[m]=2(N+1)\\sum_{j=N+1}^{2N+1}\\binom{j}{N+1}2^{-j}\\;-\\;1.$$\n\nDie Summe ist die Verteilung des Problems mit $N+1$ Streichhölzern, nur ohne ihren letzten Summanden $\\binom{2N+2}{N+1}2^{-(2N+2)}$; sie ist also $1$ minus diesen Summanden. Ausgerechnet:\n\n$$E[\\text{Rest}]=2N-E[m]=(2N+1)\\binom{2N}{N}\\frac{1}{4^N}-1=101\\cdot\\binom{100}{50}\\frac{1}{2^{100}}-1\\approx7{,}04.$$",
+      "more": "Für große $N$ verhält sich der Rest wie $2\\sqrt{N/\\pi}-1$, wächst also nur mit der Wurzel. Das Problem geht auf Stefan Banach zurück."
     },
     {
-      "id": "m-bertrand",
-      "title": "Bertrands Sehne",
+      "id": "ms-springer-heimweg",
+      "title": "Der Springer findet heim",
       "tier": 5,
       "category": "wahrscheinlichkeit",
-      "teaser": "Eine zufällige Sehne, drei verschiedene Antworten.",
-      "md": "In einen Kreis ist ein gleichseitiges Dreieck eingezeichnet. Eine **zufällige Sehne** wird gezogen. Wie wahrscheinlich ist sie länger als eine Dreiecksseite? Das hängt davon ab, wie die Sehne gewählt wird.\n\nHilfreich: Eine Sehne ist genau dann länger als die Dreiecksseite, wenn ihr Mittelpunkt weniger als den **halben Radius** vom Kreismittelpunkt entfernt ist.",
-      "parts": [
-        {
-          "md": "Beide Endpunkte werden unabhängig und gleichmäßig auf dem Kreisrand gewählt. Wahrscheinlichkeit?",
-          "answer": {
-            "type": "numeric",
-            "answer": 0.3333333333333333,
-            "answerText": "1/3",
-            "tolerance": 0.001,
-            "placeholder": "Zahl eingeben"
-          },
-          "hints": [
-            "Halte den ersten Endpunkt fest und lege eine Ecke des Dreiecks dorthin.",
-            "Wo muss der zweite Punkt liegen, damit die Sehne das Dreieck durchquert?"
-          ],
-          "solution": "Liegt eine Dreiecksecke am ersten Endpunkt, ist die Sehne genau dann länger, wenn der zweite Endpunkt auf dem gegenüberliegenden Bogen zwischen den anderen beiden Ecken liegt: ein Drittel des Umfangs, also $\\frac13$."
-        },
-        {
-          "md": "Ein Radius wird zufällig gewählt, auf ihm ein Punkt gleichmäßig; die Sehne steht dort senkrecht auf dem Radius. Wahrscheinlichkeit?",
-          "answer": {
-            "type": "numeric",
-            "answer": 0.5,
-            "answerText": "1/2",
-            "tolerance": 0.001,
-            "placeholder": "Zahl eingeben"
-          },
-          "hints": [
-            "Der gewählte Punkt ist der Mittelpunkt der Sehne.",
-            "Sein Abstand zur Mitte ist gleichverteilt zwischen 0 und $r$."
-          ],
-          "solution": "Der Punkt ist der Sehnenmittelpunkt und hat einen gleichverteilten Abstand zwischen $0$ und $r$. Er muss unter $\\frac r2$ liegen: Wahrscheinlichkeit $\\frac12$."
-        },
-        {
-          "md": "Der Mittelpunkt der Sehne wird gleichmäßig in der Kreisfläche gewählt. Wahrscheinlichkeit?",
-          "answer": {
-            "type": "numeric",
-            "answer": 0.25,
-            "answerText": "1/4",
-            "tolerance": 0.001,
-            "placeholder": "Zahl eingeben"
-          },
-          "hints": [
-            "Der Mittelpunkt muss in einem kleineren Kreis liegen.",
-            "Flächen gehen mit dem Quadrat des Radius."
-          ],
-          "solution": "Der Mittelpunkt muss im Kreis mit Radius $\\frac r2$ liegen. Flächenverhältnis $\\left(\\frac12\\right)^2=\\frac14$."
-        },
-        {
-          "md": "Was folgt aus den drei Ergebnissen?",
-          "answer": {
-            "type": "choice",
-            "options": [
-              {
-                "md": "„Eine zufällige Sehne“ ist erst durch ein Verfahren festgelegt; jede der drei Zahlen ist für ihr Verfahren richtig.",
-                "correct": true,
-                "why": "Es gibt keine natürliche Gleichverteilung auf der Menge aller Sehnen. Wer das Verfahren nicht nennt, hat die Frage nicht gestellt."
-              },
-              {
-                "md": "Nur $\\frac13$ ist richtig, weil der Kreisrand die natürliche Wahl ist.",
-                "correct": false,
-                "why": "Jede der drei Wahlen ist für sich gleichmäßig."
-              },
-              {
-                "md": "Man muss die drei Werte mitteln, das ergibt etwa $0{,}36$.",
-                "correct": false,
-                "why": "Ein Mittelwert beschreibt kein Verfahren, er vermischt drei."
-              },
-              {
-                "md": "Mindestens eine Rechnung ist falsch, denn eine Wahrscheinlichkeit kann nur einen Wert haben.",
-                "correct": false,
-                "why": "Alle drei Rechnungen stimmen."
-              }
-            ]
-          },
-          "hints": [
-            "Was genau ist in jedem Teil gleichverteilt?"
-          ],
-          "solution": "Die Frage ist erst mit einem Zufallsverfahren gestellt. Gleichverteilt sind einmal Bogenpunkte, einmal Abstände, einmal Flächenpunkte, und diese Maße stimmen nicht überein."
-        }
+      "teaser": "Zufällige Sprünge, und doch eine glatte Zahl.",
+      "md": "Ein Springer steht auf **a1** eines sonst leeren Schachbretts. Er zieht immer weiter, und jedes Mal wählt er mit gleicher Wahrscheinlichkeit eines der Felder, die er von seinem Feld aus mit einem Springerzug erreichen kann.\n\nWie viele Züge braucht er im Mittel, bis er **zum ersten Mal wieder** auf a1 steht?",
+      "answer": {
+        "type": "numeric",
+        "answer": 168,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Wege abzuzählen ist aussichtslos. Frage stattdessen: Welchen Anteil der Zeit verbringt der Springer auf lange Sicht auf a1?",
+        "Die Springerzüge bilden einen Graphen ohne Richtung. Bei einer Irrfahrt auf einem solchen Graphen ist der Zeitanteil auf einem Feld proportional zu seinem Grad, der Zahl der Züge von dort.",
+        "Die mittlere Rückkehrzeit ist der Kehrwert dieses Zeitanteils. Zähle die Grade aller 64 Felder zusammen."
       ],
-      "solution": "$\\frac13$, $\\frac12$ und $\\frac14$: Das Wort „zufällig“ legt bei unendlich vielen Möglichkeiten nichts fest, solange nicht gesagt ist, was gleichverteilt sein soll.",
-      "more": "Edwin Jaynes schlug vor, das Verfahren zu wählen, das sich bei Drehung, Streckung und Verschiebung des Kreises nicht ändert. Das führt auf $\\frac12$, und Strohhalm-Wurfexperimente bestätigen es."
+      "solution": "Für eine Irrfahrt auf einem Graphen ist $\\pi(v)=\\frac{\\deg v}{\\sum_w\\deg w}$ stationär: In jeden Knoten fließt genau so viel Wahrscheinlichkeit hinein wie hinaus. Die mittlere Rückkehrzeit ist $\\frac1{\\pi(v)}$.\n\nGrade auf dem Schachbrett: 4 Felder mit 2 Zügen, 8 mit 3, 20 mit 4, 16 mit 6 und 16 mit 8. Zusammen\n\n$$4\\cdot2+8\\cdot3+20\\cdot4+16\\cdot6+16\\cdot8=336.$$\n\nDie Ecke hat Grad 2, also ist die mittlere Rückkehrzeit $\\frac{336}{2}=168$ Züge.",
+      "more": "Von d4 aus (Grad 8) wären es nur $336/8=42$ Züge. Dieselbe Rechnung gibt für den König in der Ecke $420/3=140$ Züge."
     },
     {
-      "id": "m-gluecksstraehne",
-      "title": "Glückssträhne",
+      "id": "ms-sechs-sechs-eins",
+      "title": "Warten auf 6, 6, 1, 6, 6",
       "tier": 5,
       "category": "wahrscheinlichkeit",
-      "teaser": "Zählen ist leicht, die Wahrscheinlichkeit nicht.",
-      "md": "Eine faire Münze wird **20-mal** geworfen. Eine *Serie* ist ein maximaler Block gleicher Würfe direkt hintereinander, etwa KKK in Z**KKK**Z.",
-      "parts": [
-        {
-          "md": "Wie viele Serien aus **Kopf** gibt es im Mittel?",
-          "answer": {
-            "type": "numeric",
-            "answer": 5.25,
-            "answerText": "21/4 = 5,25",
-            "tolerance": 0.001,
-            "placeholder": "Zahl eingeben"
-          },
-          "hints": [
-            "Jede Kopf-Serie hat genau einen Anfang. Zähle Anfänge.",
-            "Wurf 1 beginnt eine Serie, wenn er Kopf ist; Wurf $i>1$, wenn er Kopf ist und der vorige Zahl."
-          ],
-          "solution": "Linearität des Erwartungswerts über die Anfänge: $\\frac12+19\\cdot\\frac14=5{,}25$."
-        },
-        {
-          "md": "Wie viele Kopf-Serien der Länge **mindestens 4** gibt es im Mittel?",
-          "answer": {
-            "type": "numeric",
-            "answer": 0.5625,
-            "answerText": "9/16 = 0,5625",
-            "tolerance": 0.0001,
-            "placeholder": "Zahl eingeben"
-          },
-          "hints": [
-            "Wieder Anfänge zählen: Ab Wurf $i$ müssen vier Köpfe folgen.",
-            "Wurf 1 braucht nur die vier Köpfe, ein späterer Anfang zusätzlich eine Zahl davor. Wie viele Anfänge sind möglich?"
-          ],
-          "solution": "Anfang bei Wurf 1: $\\left(\\frac12\\right)^4=\\frac1{16}$. Anfang bei Wurf 2 bis 17 (16 Stellen): je $\\left(\\frac12\\right)^5$. Summe $\\frac1{16}+\\frac{16}{32}=\\frac9{16}=0{,}5625$."
-        },
-        {
-          "md": "Wie wahrscheinlich gibt es **mindestens eine** Kopf-Serie der Länge 4 oder mehr? Auf drei Nachkommastellen.",
-          "answer": {
-            "type": "numeric",
-            "answer": 0.47801876068115234,
-            "answerText": "etwa 0,478",
-            "tolerance": 0.001,
-            "placeholder": "Zahl eingeben"
-          },
-          "hints": [
-            "Der Erwartungswert aus Teil b ist größer als die gesuchte Wahrscheinlichkeit. Warum?",
-            "Zähle die Wurffolgen **ohne** vier Köpfe hintereinander. Eine solche Folge endet auf Z, ZK, ZKK oder ZKKK.",
-            "Für die Anzahl $a_n$ gilt $a_n=a_{n-1}+a_{n-2}+a_{n-3}+a_{n-4}$ mit $a_0,\\dots,a_3=1,2,4,8$."
-          ],
-          "solution": "Die Folgen ohne KKKK zählt $a_n=a_{n-1}+a_{n-2}+a_{n-3}+a_{n-4}$, also $1,2,4,8,15,29,56,108,\\dots$ bis $a_{20}=547337$. Damit $$P=1-\\frac{547337}{2^{20}}\\approx0{,}478.$$ Der Erwartungswert $0{,}5625$ ist größer, weil manche Folgen zwei lange Serien haben und doppelt zählen."
-        }
+      "teaser": "Ein faires Casino rechnet es aus.",
+      "md": "Du würfelst mit einem fairen Würfel so lange, bis die Augenzahlen **6, 6, 1, 6, 6** direkt hintereinander gefallen sind.\n\nWie viele Würfe brauchst du im Mittel?",
+      "answer": {
+        "type": "numeric",
+        "answer": 7818,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Stell dir ein faires Casino vor: Vor jedem Wurf steigt ein neuer Spieler mit 1 Euro ein und setzt alles darauf, dass der nächste Wurf die erste Zahl des Musters bringt, bei Erfolg alles auf die zweite und so weiter, jeweils zur fairen Quote 6.",
+        "Das Spiel ist fair. Also ist im Mittel die Summe aller Auszahlungen bei Spielende gleich der Summe aller Einsätze, und die ist die Zahl der Würfe.",
+        "Wer hält am Ende noch Geld? Der Spieler, der mit dem ersten Wurf des Musters einstieg, und jeder, dessen bisher gesehene Würfe ein Ende des Musters sind, das zugleich ein Anfang ist."
       ],
-      "solution": "Erwartete Anzahlen gehen mit Linearität fast ohne Rechnung, die Wahrscheinlichkeit „mindestens eine“ braucht dagegen eine Rekursion. Dass in 20 Würfen fast jede zweite Folge eine Viererserie enthält, überrascht die meisten: Glückssträhnen sind im Zufall eingebaut.",
-      "more": "Die längste Serie in $n$ Würfen wächst etwa wie $\\log_2 n$. Wer eine erfundene Wurffolge von einer echten unterscheiden will, sucht nach zu kurzen Serien."
+      "solution": "Beim ersten Auftreten von 6, 6, 1, 6, 6 haben noch drei Spieler Geld:\n\n- wer vor dem ersten Wurf des Musters einstieg: $6^5=7776$ Euro,\n- wer vor dem vierten einstieg und 6, 6 gesehen hat, den Anfang des Musters: $6^2=36$ Euro,\n- wer vor dem letzten einstieg und 6 gesehen hat: $6$ Euro.\n\nAlle anderen haben ihren Euro verloren. Weil das Spiel fair ist (Satz vom optionalen Stoppen), gilt\n\n$$E[T]=6^5+6^2+6=7818.$$",
+      "more": "Das Muster 1, 2, 3, 4, 5 überlappt sich nicht mit sich selbst und braucht im Mittel nur $6^5=7776$ Würfe, das Muster 6, 6, 6, 6, 6 dagegen $6^5+6^4+6^3+6^2+6=9330$."
     },
     {
-      "id": "m-eins-vier-fuenf",
-      "title": "Eins, vier oder fünf",
+      "id": "ms-sieben-huete",
+      "title": "Sieben Hüte",
       "tier": 5,
       "category": "strategie",
-      "teaser": "Drei Haufen, eine Regel, eine Zahl pro Haufen.",
-      "md": "Zwei spielen abwechselnd. Wer am Zug ist, nimmt von **einem** Haufen **1, 4 oder 5** Steine. Wer nicht mehr ziehen kann, verliert.",
-      "parts": [
-        {
-          "md": "Es gibt nur einen Haufen mit **30** Steinen, du ziehst zuerst. Wie viele Steine nimmst du, um sicher zu gewinnen?",
-          "answer": {
-            "type": "numeric",
-            "answer": 4,
-            "answerText": "4",
-            "tolerance": 0,
-            "placeholder": "Anzahl"
-          },
-          "hints": [
-            "Bestimme von unten, welche Haufengrößen für den Spieler am Zug verloren sind.",
-            "Verloren sind 0, 2, 8, 10, 16, 18, … Erkennst du die Periode?"
-          ],
-          "solution": "Verlorene Größen (für den Spieler am Zug): $0,2,8,10,16,18,24,26,\\dots$, also Rest 0 oder 2 modulo 8. Von 30 führt nur das Nehmen von **4** auf 26."
-        },
-        {
-          "md": "Jeder Haufengröße $n$ ordnet man ihren **Grundy-Wert** $g(n)$ zu: die kleinste Zahl ab 0, die nicht unter den Werten der erreichbaren Größen vorkommt. Welchen Wert hat $g(30)$?",
-          "answer": {
-            "type": "numeric",
-            "answer": 2,
-            "answerText": "2",
-            "tolerance": 0,
-            "placeholder": "Zahl"
-          },
-          "hints": [
-            "$g(0)=0$; die verlorenen Größen sind genau die mit $g=0$.",
-            "Die Werte laufen mit Periode 8: $0,1,0,1,2,3,2,3,\\dots$"
-          ],
-          "solution": "Die Folge $g(0),g(1),\\dots$ lautet $0,1,0,1,2,3,2,3$ und wiederholt sich mit Periode 8. Wegen $30\\equiv6\\pmod 8$ ist $g(30)=2$."
-        },
-        {
-          "md": "Jetzt liegen **drei** Haufen mit 13, 22 und 30 Steinen. Nach dem Satz von Sprague und Grundy gewinnt der Spieler am Zug genau dann, wenn $g(13)\\oplus g(22)\\oplus g(30)\\neq0$ ($\\oplus$: bitweises XOR). Welche ersten Züge gewinnen? Wähle **alle**.",
-          "answer": {
-            "type": "multi",
-            "options": [
-              {
-                "md": "Vom 13er-Haufen 5 nehmen",
-                "correct": true
-              },
-              {
-                "md": "Vom 22er-Haufen 5 nehmen",
-                "correct": true
-              },
-              {
-                "md": "Vom 30er-Haufen 5 nehmen",
-                "correct": true
-              },
-              {
-                "md": "Vom 30er-Haufen 4 nehmen",
-                "correct": false,
-                "why": "Das gewinnt allein, aber hier bleibt $3\\oplus2\\oplus0=1$."
-              },
-              {
-                "md": "Vom 13er-Haufen 1 nehmen",
-                "correct": false,
-                "why": "$g(12)=2$, Summe $2\\oplus2\\oplus2=2$."
-              },
-              {
-                "md": "Vom 22er-Haufen 1 nehmen",
-                "correct": false,
-                "why": "$g(21)=3$, Summe $3\\oplus3\\oplus2=2$."
-              }
-            ]
-          },
-          "hints": [
-            "$g(13)=3$, $g(22)=2$, $g(30)=2$, zusammen $3\\oplus2\\oplus2=3$.",
-            "Ein Zug gewinnt, wenn er einen Haufen mit Wert $g$ auf einen Wert $g\\oplus3$ bringt."
-          ],
-          "solution": "$g(13)=3$, $g(22)=2$, $g(30)=2$, XOR $=3$. Gesucht: Haufen mit Wert $g$, die man auf $g\\oplus3$ bringen kann. 13 (Wert 3) muss auf Wert 0: nach 8, also **5 nehmen**. 22 (Wert 2) muss auf Wert 1: nach 17, **5 nehmen**. 30 (Wert 2) muss auf Wert 1: nach 25, **5 nehmen**."
-        }
+      "teaser": "Ein fehlerkorrigierender Code als Mannschaftstaktik.",
+      "md": "Sieben Spieler bekommen zufällig je einen roten oder blauen Hut, unabhängig mit je $\\frac12$. Jeder sieht die Hüte der anderen sechs, nicht den eigenen. Gleichzeitig und ohne jede Verständigung sagt jeder „rot“, „blau“ oder „passe“. Die Mannschaft gewinnt, wenn **mindestens einer richtig** rät und **keiner falsch**. Vorher dürfen sie eine Strategie absprechen.\n\nMit welcher Wahrscheinlichkeit gewinnt die Mannschaft bei der besten Strategie?",
+      "answer": {
+        "type": "numeric",
+        "answer": 0.875,
+        "answerText": "7/8 = 0,875",
+        "tolerance": 0.001,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Eine Obergrenze zuerst: Jeder einzelne Rateversuch ist über alle 128 Verteilungen genau so oft richtig wie falsch. Was heißt das für das Verhältnis von gewonnenen zu verlorenen Verteilungen?",
+        "Gut ist eine Strategie, die in den verlorenen Verteilungen alle sieben falsch raten lässt und in den gewonnenen genau einen richtig. Gesucht sind also wenige Verteilungen, sodass jede andere sich von genau einer davon in genau einem Hut unterscheidet.",
+        "Nummeriere die Spieler 1 bis 7 und schreibe die Nummern als drei Binärziffern. Betrachte die Verteilungen, bei denen die bitweise XOR-Summe der Nummern aller rot behüteten Spieler 0 ist."
       ],
-      "solution": "Ein Haufen allein wird durch seine Periode gelöst, mehrere Haufen durch Grundy-Werte und XOR. Jeder Haufen verhält sich dabei wie ein Nim-Haufen der Größe $g(n)$.",
-      "more": "Bei jeder endlichen Zugmenge sind die Grundy-Werte irgendwann periodisch. Wie lang die Vorperiode und die Periode werden, lässt sich aber nicht leicht vorhersagen."
+      "solution": "**Code:** Es gibt 16 Verteilungen, bei denen die XOR-Summe der Nummern aller Roten $0$ ist (Hamming-Code). Jede der anderen 112 hat eine XOR-Summe $s\\neq0$ und wird durch Umfärben genau des Spielers $s$ zu einem Codewort.\n\n**Strategie:** Jeder prüft, ob eine seiner beiden möglichen Hutfarben ein Codewort ergäbe. Wenn ja, sagt er die andere Farbe, sonst passt er.\n\n- Kein Codewort (112 Fälle): Nur Spieler $s$ kann ein Codewort erzeugen; er rät, und zwar richtig. Alle anderen passen.\n- Codewort (16 Fälle): Alle sieben raten, alle falsch.\n\nGewinn: $\\frac{112}{128}=\\frac78$. **Mehr geht nicht:** Richtige und falsche Rateversuche sind gleich viele; jede gewonnene Verteilung braucht mindestens einen richtigen, jede verlorene trägt höchstens sieben falsche. Also gewonnen $\\le7\\cdot$ verloren, das heißt höchstens $\\frac78$.",
+      "more": "Bei $2^k-1$ Spielern erreicht der Hamming-Code genau $1-2^{-k}$, und das ist jeweils optimal."
     },
     {
-      "id": "m-wuerfeln-mit-gebuehr",
-      "title": "Würfeln mit Gebühr",
+      "id": "ms-farbe-raten",
+      "title": "Zweiundfünfzig Mal raten",
       "tier": 5,
       "category": "strategie",
-      "teaser": "Wann der nächste Wurf sich nicht mehr lohnt.",
-      "md": "Du würfelst mit einem fairen Würfel und bekommst die Augenzahl des **letzten** Wurfs in Euro. Nach jedem Wurf darfst du aufhören oder neu würfeln; ein früherer Wurf kann nicht zurückgeholt werden.",
-      "parts": [
-        {
-          "md": "Du darfst höchstens **dreimal** würfeln. Welchen Erwartungswert hat die beste Strategie?",
-          "answer": {
-            "type": "numeric",
-            "answer": 4.666666666666667,
-            "answerText": "14/3, etwa 4,67",
-            "tolerance": 0.01,
-            "placeholder": "Zahl eingeben"
-          },
-          "hints": [
-            "Rechne von hinten: Mit einem Wurf bekommst du 3,5.",
-            "Mit zwei Würfen behältst du den ersten, wenn er mehr als 3,5 zeigt."
-          ],
-          "solution": "Ein Wurf: $3{,}5$. Zwei Würfe: 4, 5, 6 behalten, sonst $3{,}5$: $\\frac{4+5+6}{6}+\\frac36\\cdot3{,}5=4{,}25$. Drei Würfe: 5 und 6 behalten, sonst $4{,}25$: $\\frac{11}6+\\frac46\\cdot4{,}25=\\frac{14}3\\approx4{,}67$."
-        },
-        {
-          "md": "Wie viele Würfe müssen mindestens erlaubt sein, damit der Erwartungswert über **5 €** liegt?",
-          "answer": {
-            "type": "numeric",
-            "answer": 5,
-            "answerText": "5",
-            "tolerance": 0,
-            "placeholder": "Anzahl"
-          },
-          "hints": [
-            "Setze die Rekursion $v_{n+1}=\\frac16\\sum_{k=1}^6\\max(k,v_n)$ fort.",
-            "$v_4=4{,}94$, $v_5$?"
-          ],
-          "solution": "$v_1,\\dots,v_5=3{,}5;\\ 4{,}25;\\ 4{,}67;\\ 4{,}94;\\ 5{,}13$. Erst bei **5** Würfen liegt der Wert über 5 €."
-        },
-        {
-          "md": "Jetzt darfst du **beliebig oft** würfeln, aber **jeder** Wurf, auch der erste, kostet **0,50 €**. Welchen Erwartungswert hat dein Gewinn nach Abzug aller Gebühren bei bester Strategie?",
-          "answer": {
-            "type": "numeric",
-            "answer": 4,
-            "answerText": "4",
-            "tolerance": 0.01,
-            "placeholder": "Zahl eingeben"
-          },
-          "hints": [
-            "Ohne Wurfgrenze ist die Lage nach jedem Wurf dieselbe wie am Anfang. Nenne den Wert $v$.",
-            "Du hörst auf, wenn die Augenzahl mindestens $v$ ist. Probiere „behalte 5 und 6“ und „behalte 4, 5, 6“."
-          ],
-          "solution": "Für den Wert $v$ gilt $v=\\frac16\\sum\\max(k,v)-0{,}5$. Mit „behalte 5 und 6“: $v=\\frac{11}{6}+\\frac46v-\\frac12$, also $v=4$. Dann ist 4 genau gleichwertig, die Regel passt. Erwarteter Gewinn **4 €**."
-        },
-        {
-          "md": "Die Gebühr sinkt auf **0,25 €** pro Wurf. Ab welcher Augenzahl hörst du auf?",
-          "answer": {
-            "type": "numeric",
-            "answer": 5,
-            "answerText": "5",
-            "tolerance": 0,
-            "placeholder": "Augenzahl"
-          },
-          "hints": [
-            "Bestimme wieder den Wert $v$ und vergleiche ihn mit den Augenzahlen."
-          ],
-          "solution": "Mit „behalte 5 und 6“: $v=\\frac{11}6+\\frac46v-\\frac14$, also $v=4{,}75$. Eine 4 ist weniger wert als $4{,}75$, also neu würfeln; ab **5** aufhören."
-        }
+      "teaser": "Die Strategie ist klar. Der Erwartungswert nicht.",
+      "md": "Ein gut gemischtes Blatt aus **26 roten und 26 schwarzen** Karten wird Karte für Karte aufgedeckt. Vor jeder Karte tippst du auf ihre Farbe, danach siehst du sie und merkst sie dir.\n\nWie viele Treffer erzielst du im Mittel mit der besten Strategie? Gib das Ergebnis auf zwei Nachkommastellen an.",
+      "answer": {
+        "type": "numeric",
+        "answer": 30.040664774713896,
+        "answerText": "etwa 30,04",
+        "tolerance": 0.01,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Die beste Strategie liegt nahe: Tippe auf die Farbe, von der noch mehr Karten im Stapel liegen; bei Gleichstand ist es egal. Schwierig ist nur der Erwartungswert.",
+        "Verfolge den Unterschied $d$ zwischen roten und schwarzen Karten im Reststapel. Abseits von Gleichständen ist ein Treffer genau ein Schritt, der $|d|$ verkleinert. $|d|$ beginnt und endet bei 0.",
+        "Außerhalb der Gleichstände triffst du deshalb in jedem Fall genau 26 Mal, bei einem Gleichstand mit Wahrscheinlichkeit $\\frac12$. Für die mittlere Zahl der Gleichstände hilft $\\sum_{j=0}^{n}\\binom{2j}{j}\\binom{2n-2j}{n-j}=4^n$."
       ],
-      "solution": "Bei begrenzten Würfen rechnet man von hinten, bei unbegrenzten sucht man einen Fixpunkt: Der Wert des Spiels ist zugleich die Schwelle, ab der man aufhört.",
-      "more": "Dasselbe Schema steckt in Suchproblemen aller Art: Eine Wohnung, ein Angebot, ein Preis ist anzunehmen, sobald er besser ist als der erwartete Wert des Weitersuchens nach Abzug der Kosten."
+      "solution": "Sei $Z$ die Zahl der Karten, vor denen Gleichstand herrscht. Bei Gleichstand wächst $|d|$ in jedem Fall. Sonst verkleinert ein Treffer $|d|$ und ein Fehler vergrößert es. Da $|d|$ bei 0 beginnt und endet, gilt $\\text{Treffer}_\\text{sonst}=Z+\\text{Fehler}_\\text{sonst}$, zusammen mit $\\text{Treffer}_\\text{sonst}+\\text{Fehler}_\\text{sonst}=52-Z$ also genau $26$ Treffer außerhalb der Gleichstände.\n\nGleichstand nach $2j$ Karten hat die Wahrscheinlichkeit $\\binom{2j}{j}\\binom{52-2j}{26-j}/\\binom{52}{26}$. Mit der Identität aus dem Tipp, ohne den Summanden $j=26$ (der Stapel ist dann leer):\n\n$$E[Z]=\\frac{4^{26}}{\\binom{52}{26}}-1\\approx8{,}081,\\qquad E[\\text{Treffer}]=26+\\tfrac12E[Z]\\approx30{,}04.$$",
+      "more": "Für $n$ Karten jeder Farbe wächst der Vorteil gegenüber blindem Raten wie $\\frac12\\sqrt{\\pi n}$."
     },
     {
-      "id": "m-wie-viel-setzen",
-      "title": "Wie viel setzen?",
+      "id": "ms-prinzessin",
+      "title": "Die wandernde Prinzessin",
       "tier": 5,
       "category": "strategie",
-      "teaser": "Ein Vorteil, der durch zu viel Mut verloren geht.",
-      "md": "Eine Münze zeigt mit Wahrscheinlichkeit $0{,}6$ Kopf. Du setzt in jeder Runde einen **festen Anteil** $f$ deines aktuellen Vermögens auf Kopf: Bei Kopf gewinnst du den Einsatz dazu, bei Zahl verlierst du ihn. Es wird sehr oft gespielt.",
-      "parts": [
-        {
-          "md": "Welcher Anteil $f$ lässt das Vermögen auf lange Sicht am schnellsten wachsen?",
-          "answer": {
-            "type": "numeric",
-            "answer": 0.2,
-            "answerText": "0,2",
-            "tolerance": 0.001,
-            "placeholder": "Anteil, etwa 0,1"
-          },
-          "hints": [
-            "Nach $n$ Runden mit $k$ Gewinnen hast du $(1+f)^k(1-f)^{n-k}$ mal das Startvermögen; typisch ist $k\\approx0{,}6n$.",
-            "Maximiere $r(f)=0{,}6\\ln(1+f)+0{,}4\\ln(1-f)$."
-          ],
-          "solution": "Die typische Wachstumsrate pro Runde ist $r(f)=0{,}6\\ln(1+f)+0{,}4\\ln(1-f)$. Ableitung null: $\\frac{0{,}6}{1+f}=\\frac{0{,}4}{1-f}$, also $f=0{,}2$ (Kelly-Anteil $2p-1$)."
-        },
-        {
-          "md": "Du startest mit 1000 € und setzt 20 Prozent. Welches Vermögen ist nach **100 Runden** typisch (60 Gewinne, 40 Verluste)? Auf ganze Euro.",
-          "answer": {
-            "type": "numeric",
-            "answer": 7490,
-            "answerText": "etwa 7490 €",
-            "tolerance": 10,
-            "placeholder": "Euro"
-          },
-          "hints": [
-            "Die Reihenfolge der Gewinne spielt keine Rolle."
-          ],
-          "solution": "$1000\\cdot1{,}2^{60}\\cdot0{,}8^{40}=1000\\cdot e^{100\\,r(0{,}2)}\\approx7490$ €. Die Rate ist $r(0{,}2)\\approx0{,}0201$ pro Runde."
-        },
-        {
-          "md": "Ab welchem Anteil $f$ schrumpft das typische Vermögen, obwohl jede einzelne Wette einen Vorteil hat? Auf drei Nachkommastellen.",
-          "answer": {
-            "type": "numeric",
-            "answer": 0.3894,
-            "answerText": "etwa 0,389",
-            "tolerance": 0.002,
-            "placeholder": "Anteil"
-          },
-          "hints": [
-            "Gesucht ist die Nullstelle von $r(f)$ oberhalb von 0.",
-            "$r(0{,}3)>0$, $r(0{,}5)<0$. Halbiere das Intervall."
-          ],
-          "solution": "$r(f)=0$ hat neben $f=0$ die Lösung $f\\approx0{,}389$. Wer mehr setzt, verliert typischerweise, trotz positiven Erwartungswerts jeder Runde."
-        },
-        {
-          "md": "Du setzt **50 Prozent**. Was stimmt nach sehr vielen Runden?",
-          "answer": {
-            "type": "choice",
-            "options": [
-              {
-                "md": "Der Erwartungswert des Vermögens wächst, aber fast jeder einzelne Spielverlauf endet fast bei null.",
-                "correct": true,
-                "why": "Der Erwartungswert wächst um 10 Prozent pro Runde, getragen von sehr seltenen Glücksläufen; typisch ist $r(0{,}5)<0$."
-              },
-              {
-                "md": "Erwartungswert und typisches Vermögen wachsen beide, nur langsamer als bei 20 Prozent.",
-                "correct": false,
-                "why": "Das typische Vermögen schrumpft."
-              },
-              {
-                "md": "Erwartungswert und typisches Vermögen schrumpfen beide.",
-                "correct": false,
-                "why": "Jede Runde hat den Erwartungsfaktor $1+0{,}5\\cdot0{,}2=1{,}1$."
-              },
-              {
-                "md": "Das hängt vom Startvermögen ab.",
-                "correct": false,
-                "why": "Bei festem Anteil spielt das Startvermögen keine Rolle."
-              }
-            ]
-          },
-          "hints": [
-            "Vergleiche den Erwartungsfaktor pro Runde mit $e^{r(0{,}5)}$."
-          ],
-          "solution": "Erwartungsfaktor pro Runde $0{,}6\\cdot1{,}5+0{,}4\\cdot0{,}5=1{,}1$, typischer Faktor $1{,}5^{0{,}6}\\cdot0{,}5^{0{,}4}\\approx0{,}967$. Der Mittelwert wird von wenigen Glückspilzen getragen, fast alle anderen verarmen."
-        }
+      "teaser": "Sie zieht jede Nacht um. Du darfst jeden Morgen eine Tür öffnen.",
+      "md": "In einem langen Flur liegen **17 Zimmer** nebeneinander, nummeriert von 1 bis 17. In einem davon wohnt eine Prinzessin, du weißt nicht, in welchem. Jeden Morgen darfst du **eine** Tür öffnen; ist sie dort, hast du sie gefunden. Jede Nacht zieht sie in ein **benachbartes** Zimmer um, nach links oder rechts, wie sie will. Stehen bleiben darf sie nicht.\n\nWie viele Morgen brauchst du mindestens, um sie mit Sicherheit zu finden?",
+      "answer": {
+        "type": "numeric",
+        "answer": 30,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Färbe die Zimmer abwechselnd hell und dunkel. Was passiert jede Nacht mit der Farbe ihres Zimmers?",
+        "Angenommen, die Nummer ihres Zimmers ist am ersten Morgen gerade. Öffne an den Morgen 1, 2, 3, … die Zimmer 2, 3, 4, … Warum kann sie an dir nicht vorbeikommen?",
+        "Kennst du die Parität nicht, brauchst du einen zweiten Durchgang zurück. Rechne aus, wann er beginnen muss, damit die Parität passt; an den Rändern kommt man ohne Zimmer 1 und 17 aus."
       ],
-      "solution": "Bei wiederholten Wetten zählt nicht der Erwartungswert einer Runde, sondern die Wachstumsrate $r(f)$. Sie wird beim Kelly-Anteil $f=2p-1=0{,}2$ maximal und kippt ab etwa $0{,}39$ ins Negative.",
-      "more": "John Kelly fand die Regel 1956 bei der Frage, wie viel ein Spieler mit einem verrauschten Insider-Draht setzen sollte. Viele Anleger setzen bewusst nur einen halben Kelly-Anteil: etwas weniger Wachstum, viel weniger Schwankung."
+      "solution": "**Strategie:** Öffne an den Morgen 1 bis 15 die Zimmer $2,3,\\dots,16$, an den Morgen 16 bis 30 die Zimmer $16,15,\\dots,2$.\n\nAm Morgen $t\\le15$ steht die Suche in Zimmer $t+1$. Ist ihr Zimmer am ersten Morgen gerade, hat sie an jedem dieser Morgen dieselbe Parität wie die Suche und steht nie links von dir; überspringen kann sie dich nicht, weil sie sich wie du um einen Schritt bewegt und die Parität gleich bleibt. Am Rand (Zimmer 17) wird sie spätestens am Morgen 15 eingeholt.\n\nIst ihr Zimmer am ersten Morgen ungerade, ist ihre Parität nach 15 Nächten passend zu Zimmer 16 am Morgen 16, und der Rückweg $16,\\dots,2$ fängt sie genau so.\n\nDass 29 Morgen nicht reichen, zeigt eine vollständige Suche über alle Mengen von Zimmern, in denen sie noch sein kann. Allgemein braucht man bei $n\\ge3$ Zimmern genau $2n-4$ Morgen.",
+      "more": "Bei drei Zimmern genügen zwei Morgen: zweimal Zimmer 2."
     },
     {
-      "id": "m-ameise-gummiband",
+      "id": "ms-jeep",
+      "title": "Mit dem Jeep durch die Wüste",
+      "tier": 5,
+      "category": "denksport",
+      "teaser": "Depots anlegen, zurückfahren, wieder holen.",
+      "md": "Ein Jeep kommt mit einer vollen Tankfüllung genau **100 km** weit. Mehr Treibstoff, als in den Tank passt, kann er nicht mitnehmen. Am Rand der Wüste steht Treibstoff für genau **drei** Tankfüllungen. Unterwegs darf der Jeep beliebig oft Treibstoff in Depots abladen und später wieder aufnehmen.\n\nWie weit kommt er höchstens in die Wüste hinein, wenn er nicht zurückkehren muss? Gib die Strecke in km auf eine Nachkommastelle an.",
+      "answer": {
+        "type": "numeric",
+        "answer": 153.33333333333334,
+        "answerText": "153⅓ km, etwa 153,3 km",
+        "tolerance": 0.1,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Denke rückwärts: Mit der letzten vollen Tankfüllung, die in einem Depot bereitsteht, schafft er noch 100 km.",
+        "Um zwei Tankfüllungen um eine Strecke $x$ weiterzubringen, muss der Jeep sie dreimal fahren: hin, zurück, hin. Das kostet $3x$. Wie groß ist $x$, wenn dabei genau eine Füllung verbraucht wird?",
+        "Mit drei Füllungen fährt er jeden Kilometer der ersten Etappe fünfmal."
+      ],
+      "solution": "Solange $k$ volle Füllungen zu bewegen sind, fährt der Jeep jeden Kilometer $2k-1$ Mal (hin und zurück, nur die letzte Fahrt einfach). Eine Etappe endet, wenn genau eine Füllung verbraucht ist:\n\n- 3 Füllungen: $5x_1=100$, also $x_1=20$ km; dort liegen genau 2 Füllungen.\n- 2 Füllungen: $3x_2=100$, also $x_2=33\\tfrac13$ km; dort liegt genau 1 Füllung.\n- 1 Füllung: $x_3=100$ km.\n\n$$d=100\\left(1+\\tfrac13+\\tfrac15\\right)=153\\tfrac13\\text{ km}.$$\n\nDass es nicht weiter geht, bewies N. J. Fine 1947.",
+      "more": "Weil $1+\\frac13+\\frac15+\\dots$ divergiert, kommt der Jeep mit genug Treibstoff beliebig weit, aber sehr langsam: Für 1000 km braucht er 68.100.151 Tankfüllungen."
+    },
+    {
+      "id": "ms-hund-und-hase",
+      "title": "Der Hund und der Hase",
+      "tier": 5,
+      "category": "denksport",
+      "teaser": "Die Kurve ist schwer, die Länge nicht.",
+      "md": "Ein Hase läuft mit **10 m/s** schnurgerade über ein Feld. Als er an einem Punkt $P$ vorbeikommt, startet ein Hund, der **100 m** von $P$ entfernt steht, und zwar senkrecht zur Laufrichtung des Hasen. Der Hund läuft mit **15 m/s** und richtet sich in jedem Augenblick genau auf den Hasen aus.\n\nWelche Strecke in Metern legt der Hund zurück, bis er den Hasen erreicht?",
+      "answer": {
+        "type": "numeric",
+        "answer": 180,
+        "answerText": "180 m",
+        "tolerance": 0.5,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Die Kurve des Hundes brauchst du nicht. Beschreibe die Lage durch den Abstand $r$ und den Winkel $\\varphi$ zwischen der Blickrichtung des Hundes und der Laufrichtung des Hasen.",
+        "Bestimme $\\dot r$ und die Änderung von $s=r\\cos\\varphi$, also wie weit der Hase dem Hund in seiner Laufrichtung voraus ist.",
+        "Eine Kombination $\\alpha r+\\beta s$ nimmt mit konstanter Rate ab."
+      ],
+      "solution": "Mit $v=15$, $u=10$ gilt $\\dot r=-v+u\\cos\\varphi$ und $\\dot s=u-v\\cos\\varphi$. Daraus\n\n$$v\\,\\dot r+u\\,\\dot s=u^2-v^2=-125.$$\n\nAm Anfang ist $r=100$, $s=0$, also $vr+us=1500$; beim Fang ist $r=s=0$. Das dauert $\\frac{1500}{125}=12$ s, und der Hund läuft $15\\cdot12=180$ m.",
+      "more": "Allgemein dauert die Jagd $\\frac{a\\,v}{v^2-u^2}$. Der Hase ist beim Fang 120 m über $P$ hinaus. Bei gleicher Geschwindigkeit holt der Hund ihn nie ein, der Abstand strebt gegen $\\frac a2$."
+    },
+    {
+      "id": "ms-ameise-gummiband",
       "title": "Die Ameise auf dem Gummiband",
       "tier": 5,
       "category": "denksport",
-      "teaser": "Das Ziel flieht schneller, als sie läuft.",
-      "md": "Ein Gummiband ist anfangs **100 m** lang. Eine Ameise startet am linken Ende und läuft mit **10 m pro Sekunde** nach rechts. Am Ende jeder Sekunde wird das Band auf einen Schlag gleichmäßig um **100 m** gedehnt, das linke Ende bleibt fest; die Ameise wird dabei mitgezogen.",
-      "parts": [
-        {
-          "md": "Wie weit vom linken Ende ist die Ameise direkt nach der ersten Dehnung?",
-          "answer": {
-            "type": "numeric",
-            "answer": 20,
-            "answerText": "20 m",
-            "tolerance": 0.001,
-            "placeholder": "Meter"
-          },
-          "hints": [
-            "Die Dehnung verschiebt jeden Punkt im selben Verhältnis."
-          ],
-          "solution": "In der ersten Sekunde läuft sie 10 m auf 100 m, also ein Zehntel des Bandes. Das Band wird 200 m lang, ein Zehntel davon sind **20 m**."
-        },
-        {
-          "md": "In der wievielten Sekunde erreicht sie das rechte Ende?",
-          "answer": {
-            "type": "numeric",
-            "answer": 12367,
-            "answerText": "in Sekunde 12367",
-            "tolerance": 0,
-            "placeholder": "Sekunde"
-          },
-          "hints": [
-            "Rechne in Anteilen des Bandes: Die Dehnung ändert den Anteil nicht.",
-            "In Sekunde $k$ ist das Band $100k$ m lang; sie schafft den Anteil $\\frac{1}{10k}$.",
-            "Gesucht ist das kleinste $n$ mit $1+\\frac12+\\dots+\\frac1n\\ge10$. Nutze $H_n\\approx\\ln n+0{,}5772$."
-          ],
-          "solution": "Nach $n$ Sekunden hat sie den Anteil $\\frac1{10}H_n$ geschafft. Sie kommt an, sobald $H_n\\ge10$: Wegen $H_n\\approx\\ln n+0{,}5772$ ist $n\\approx e^{9{,}4228}\\approx12\\,367$, genau **12367**."
-        },
-        {
-          "md": "Jetzt wird das Band **gleichmäßig** gedehnt: Seine Länge ist $100+100t$ Meter nach $t$ Sekunden. Nach wie vielen Sekunden kommt die Ameise an? Auf ganze Sekunden.",
-          "answer": {
-            "type": "numeric",
-            "answer": 22025.5,
-            "answerText": "e hoch 10 minus 1, etwa 22025",
-            "tolerance": 1,
-            "placeholder": "Sekunden"
-          },
-          "hints": [
-            "Für den Anteil $u(t)$ gilt $u'(t)=\\frac{10}{100+100t}$.",
-            "Integriere: $u(t)=0{,}1\\ln(1+t)$."
-          ],
-          "solution": "$u'(t)=\\frac{0{,}1}{1+t}$, also $u(t)=0{,}1\\ln(1+t)$. $u=1$ bei $t=e^{10}-1\\approx22025$ s, gut sechs Stunden."
-        },
-        {
-          "md": "Statt um 100 m wird das Band am Ende jeder Sekunde **auf das Doppelte** gedehnt. Was passiert?",
-          "answer": {
-            "type": "choice",
-            "options": [
-              {
-                "md": "Sie kommt nie an; sie schafft insgesamt nur ein Fünftel des Bandes.",
-                "correct": true,
-                "why": "Die Anteile $\\frac1{10}+\\frac1{20}+\\frac1{40}+\\dots$ summieren sich zu $\\frac15$."
-              },
-              {
-                "md": "Sie kommt an, braucht aber noch länger als in Teil b.",
-                "correct": false
-              },
-              {
-                "md": "Sie kommt nach genau 10 Sekunden an.",
-                "correct": false
-              },
-              {
-                "md": "Sie kommt nie an, weil das Band unendlich lang wird.",
-                "correct": false,
-                "why": "Auch in Teil b wird das Band beliebig lang, und sie kommt doch an."
-              }
-            ]
-          },
-          "hints": [
-            "Welchen Anteil schafft sie in Sekunde $k$, wenn das Band $100\\cdot2^{k-1}$ m lang ist?"
-          ],
-          "solution": "In Sekunde $k$ schafft sie den Anteil $\\frac{10}{100\\cdot2^{k-1}}$. Die geometrische Reihe summiert sich zu $\\frac15$: Sie bleibt für immer vor einem Fünftel des Bandes."
-        }
+      "teaser": "Das Band wächst schneller, als sie läuft.",
+      "md": "Ein Gummiband ist **4 cm** lang, ein Ende ist festgehalten. Das andere Ende wird gleichmäßig weggezogen, sodass das Band in jeder Sekunde **2 cm** länger wird; dabei dehnt es sich überall gleichmäßig. Zur Zeit 0 startet am festen Ende eine Ameise, die mit **1 cm/s** relativ zum Band auf das andere Ende zuläuft.\n\nNach wie vielen Sekunden erreicht sie das Ende? Auf eine Nachkommastelle.",
+      "answer": {
+        "type": "numeric",
+        "answer": 12.778112197861299,
+        "answerText": "2(e² − 1) s, etwa 12,8 s",
+        "tolerance": 0.05,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Rechne nicht in Zentimetern, sondern in Anteilen des Bandes. Das Dehnen ändert den Anteil nicht, an dem die Ameise steht.",
+        "In der kurzen Zeit $dt$ legt sie $1\\,dt$ cm zurück, also den Anteil $\\frac{dt}{4+2t}$ der momentanen Bandlänge.",
+        "Sie ist am Ende, wenn diese Anteile zusammen 1 ergeben: $\\int_0^T\\frac{dt}{4+2t}=1$."
       ],
-      "solution": "Wer in Anteilen rechnet statt in Metern, sieht die Dehnung nicht mehr. Die harmonische Reihe wächst über jede Grenze, nur sehr langsam; die geometrische bleibt beschränkt.",
-      "more": "Dasselbe Bild beschreibt Licht in einem sich ausdehnenden Universum: Ob ein ferner Ort je erreicht wird, hängt davon ab, wie schnell die Ausdehnung wächst."
+      "solution": "Der Anteil $q(t)$ des Bandes hinter der Ameise wächst mit $\\dot q=\\frac{1}{4+2t}$. Also\n\n$$q(T)=\\tfrac12\\ln\\left(1+\\tfrac T2\\right)=1\\quad\\Longrightarrow\\quad T=2\\left(e^2-1\\right)\\approx12{,}8\\text{ s}.$$\n\nDas Band ist dann $4+2T\\approx29{,}6$ cm lang.",
+      "more": "Sie kommt bei jeder Dehnrate an, weil der Logarithmus über alle Grenzen wächst. Bei 1 km Band, 1 km/s Dehnung und 1 cm/s Ameise dauert es $e^{100\\,000}-1$ Sekunden."
     },
     {
-      "id": "m-gekreuzte-leitern",
-      "title": "Gekreuzte Leitern",
-      "tier": 5,
-      "category": "denksport",
-      "teaser": "Wie breit ist der Gang?",
-      "md": "In einem Gang lehnen zwei Leitern: Jede steht mit dem Fuß an einer Wand und lehnt oben an der gegenüberliegenden. Sie kreuzen sich irgendwo dazwischen.",
-      "parts": [
-        {
-          "md": "Zuerst ein einfacher Fall: Zwei senkrechte Masten sind 3 m und 6 m hoch. Von jeder Mastspitze läuft ein Seil zum Fuß des anderen Mastes. In welcher Höhe kreuzen sich die Seile?",
-          "answer": {
-            "type": "numeric",
-            "answer": 2,
-            "answerText": "2 m",
-            "tolerance": 0.001,
-            "placeholder": "Meter"
-          },
-          "hints": [
-            "Ähnliche Dreiecke: Der Kreuzungspunkt teilt den Abstand der Masten im Verhältnis der Höhen.",
-            "Für die Kreuzungshöhe $h$ gilt $\\frac1h=\\frac1A+\\frac1B$."
-          ],
-          "solution": "Mit ähnlichen Dreiecken: $\\frac hA+\\frac hB=1$, also $\\frac1h=\\frac13+\\frac16=\\frac12$, $h=$ **2 m**."
-        },
-        {
-          "md": "Wie hängt diese Kreuzungshöhe vom Abstand der Masten ab?",
-          "answer": {
-            "type": "choice",
-            "options": [
-              {
-                "md": "Gar nicht.",
-                "correct": true,
-                "why": "Der Abstand kürzt sich in $\\frac hA+\\frac hB=1$ heraus."
-              },
-              {
-                "md": "Sie wächst mit dem Abstand.",
-                "correct": false
-              },
-              {
-                "md": "Sie fällt mit dem Abstand.",
-                "correct": false
-              },
-              {
-                "md": "Sie ist am größten, wenn der Abstand der mittleren Höhe entspricht.",
-                "correct": false
-              }
-            ]
-          },
-          "hints": [
-            "Kommt der Abstand in der Gleichung aus Teil a vor?"
-          ],
-          "solution": "Der Abstand $w$ teilt sich in $x$ und $w-x$ mit $\\frac xw=\\frac hA$ und $\\frac{w-x}w=\\frac hB$; Addition gibt $\\frac hA+\\frac hB=1$ ohne $w$."
-        },
-        {
-          "md": "Jetzt die Leitern: **3 m** und **2 m** lang, sie kreuzen sich in **1 m** Höhe. Wie breit ist der Gang? Auf drei Nachkommastellen.",
-          "answer": {
-            "type": "numeric",
-            "answer": 1.2312,
-            "answerText": "etwa 1,231 m",
-            "tolerance": 0.002,
-            "placeholder": "Meter"
-          },
-          "hints": [
-            "Bei Gangbreite $w$ erreichen die Leitern die Höhen $A=\\sqrt{9-w^2}$ und $B=\\sqrt{4-w^2}$.",
-            "Teil a gilt auch hier: $\\frac1A+\\frac1B=1$.",
-            "Löse numerisch, etwa durch Halbieren: $w$ liegt zwischen 1 und 1,5."
-          ],
-          "solution": "Mit $A=\\sqrt{9-w^2}$, $B=\\sqrt{4-w^2}$ und $\\frac1A+\\frac1B=1$ liefert Intervallhalbierung $w\\approx1{,}231$ m. Ein Ansatz mit Polynomen führt auf eine Gleichung vierten Grades, die man ohnehin numerisch löst."
-        },
-        {
-          "md": "Wie hoch reicht die **längere** Leiter an der Wand? Auf zwei Nachkommastellen.",
-          "answer": {
-            "type": "numeric",
-            "answer": 2.736,
-            "answerText": "etwa 2,74 m",
-            "tolerance": 0.01,
-            "placeholder": "Meter"
-          },
-          "hints": [
-            "$A=\\sqrt{9-w^2}$ mit dem Ergebnis aus Teil c."
-          ],
-          "solution": "$A=\\sqrt{9-1{,}231^2}\\approx2{,}74$ m; die kürzere reicht bis $\\sqrt{4-w^2}\\approx1{,}58$ m. Probe: $\\frac1{2{,}736}+\\frac1{1{,}576}\\approx1$."
-        }
-      ],
-      "solution": "Der Schlüssel ist die Kreuzungsformel $\\frac1h=\\frac1A+\\frac1B$, die nicht von der Gangbreite abhängt. Bei den Leitern sind $A$ und $B$ unbekannt, aber über Pythagoras an die Breite gebunden; daraus wird eine Gleichung in einer Unbekannten.",
-      "more": "Dieselbe Formel kennt man aus der Physik als Parallelschaltung zweier Widerstände und aus der Optik als Linsengleichung."
-    },
-    {
-      "id": "m-billard",
-      "title": "Billard im Rechteck",
-      "tier": 5,
-      "category": "denksport",
-      "teaser": "Spiegle den Tisch, nicht die Kugel.",
-      "md": "Ein rechteckiger Tisch hat nur in den vier **Ecken** Löcher. Eine Kugel startet in der Ecke links unten und rollt unter **45 Grad** los. An jeder Bande wird sie gespiegelt (Einfallswinkel gleich Ausfallswinkel), bis sie in eine Ecke fällt. Längen in Metern, der Tisch ist zuerst 7 breit und 5 hoch.",
-      "parts": [
-        {
-          "md": "Wie oft berührt die Kugel auf dem 7×5-Tisch eine Bande, bevor sie in eine Ecke fällt?",
-          "answer": {
-            "type": "numeric",
-            "answer": 10,
-            "answerText": "10",
-            "tolerance": 0,
-            "placeholder": "Anzahl"
-          },
-          "hints": [
-            "Spiegle statt der Kugel den Tisch: Dann läuft die Kugel geradeaus auf der Diagonale $y=x$ durch ein Gitter aus Tischkopien.",
-            "Sie fällt bei der ersten Gitterecke, also bei $x=y=\\operatorname{kgV}(7,5)=35$.",
-            "Bis dahin kreuzt sie senkrechte und waagerechte Gitterlinien. Wie viele?"
-          ],
-          "solution": "Gespiegelt läuft sie auf $y=x$ bis $(35,35)$. Dabei kreuzt sie die senkrechten Linien $x=7,14,21,28$ (4) und die waagerechten $y=5,10,\\dots,30$ (6), nie beide zugleich. Zusammen **10** Banden."
-        },
-        {
-          "md": "Wie lang ist ihr Weg bis zum Loch? Auf zwei Nachkommastellen.",
-          "answer": {
-            "type": "numeric",
-            "answer": 49.497,
-            "answerText": "35 mal Wurzel 2, etwa 49,50",
-            "tolerance": 0.01,
-            "placeholder": "Meter"
-          },
-          "hints": [
-            "Die Spiegelung ändert keine Längen."
-          ],
-          "solution": "Die gerade Strecke von $(0,0)$ nach $(35,35)$ hat die Länge $35\\sqrt2\\approx49{,}50$."
-        },
-        {
-          "md": "Jetzt ist der Tisch **12 breit und 8 hoch**. Wie oft trifft die Kugel eine Bande?",
-          "answer": {
-            "type": "numeric",
-            "answer": 3,
-            "answerText": "3",
-            "tolerance": 0,
-            "placeholder": "Anzahl"
-          },
-          "hints": [
-            "$\\operatorname{kgV}(12,8)=24$.",
-            "Zähle wieder die Gitterlinien, die sie vor $(24,24)$ kreuzt."
-          ],
-          "solution": "Bis $(24,24)$ kreuzt sie $x=12$ (1) und $y=8,16$ (2): **3** Banden. Allgemein sind es $\\frac ag+\\frac bg-2$ mit $g=\\operatorname{ggT}(a,b)$."
-        },
-        {
-          "md": "In welcher Ecke landet sie auf dem 12×8-Tisch?",
-          "answer": {
-            "type": "choice",
-            "options": [
-              {
-                "md": "Links oben, direkt über dem Start",
-                "correct": true,
-                "why": "$24=2\\cdot12$ (gerade: wieder links) und $24=3\\cdot8$ (ungerade: oben)."
-              },
-              {
-                "md": "Rechts oben, gegenüber dem Start",
-                "correct": false
-              },
-              {
-                "md": "Rechts unten",
-                "correct": false
-              },
-              {
-                "md": "Wieder links unten, wo sie gestartet ist",
-                "correct": false,
-                "why": "Dazu müssten beide Vielfachen gerade sein; das kann bei der ersten Gitterecke nicht passieren."
-              }
-            ]
-          },
-          "hints": [
-            "Eine gerade Zahl von Tischbreiten bringt sie zurück auf die linke Seite."
-          ],
-          "solution": "$24=2\\cdot12$: eine gerade Zahl von Spiegelungen links-rechts, also links. $24=3\\cdot8$: ungerade oben-unten, also oben. Sie fällt **links oben**."
-        }
-      ],
-      "solution": "Der Trick heißt Entfalten: Man spiegelt den Tisch an jeder Bande und lässt die Kugel geradeaus laufen. Dann bestimmt das kgV der Seiten den Weg, die Banden sind gekreuzte Gitterlinien, und die Parität der Vielfachen verrät die Ecke.",
-      "more": "Mit anderen Winkeln als 45 Grad erreicht die Kugel genau dann eine Ecke, wenn die Steigung rational ist. Bei irrationaler Steigung kommt sie jedem Punkt des Tisches beliebig nahe und fällt nie."
-    },
-    {
-      "id": "m-gefaerbte-wuerfel",
-      "title": "Gefärbte Würfel",
+      "id": "ms-kokosnuesse",
+      "title": "Fünf Seeleute und ein Affe",
       "tier": 5,
       "category": "diskret",
-      "teaser": "Drehen macht viele Färbungen gleich, aber nicht gleich viele.",
-      "md": "Die sechs Flächen eines Würfels werden gefärbt. Zwei Färbungen gelten als **gleich**, wenn man die eine durch Drehen des Würfels in die andere überführen kann (Spiegeln ist nicht erlaubt).",
-      "parts": [
-        {
-          "md": "Wie viele Drehungen bilden einen Würfel auf sich ab, die Drehung um 0 Grad mitgezählt?",
-          "answer": {
-            "type": "numeric",
-            "answer": 24,
-            "answerText": "24",
-            "tolerance": 0,
-            "placeholder": "Anzahl"
-          },
-          "hints": [
-            "Wohin kann die Bodenfläche kommen, und wie viele Lagen hat der Würfel danach noch?"
-          ],
-          "solution": "Die Bodenfläche kann auf jede der 6 Flächen kommen, danach ist noch eine Vierteldrehung um die senkrechte Achse frei: $6\\cdot4=24$."
-        },
-        {
-          "md": "Wie viele verschiedene Würfel gibt es mit **zwei Farben** (jede Farbe darf beliebig oft vorkommen, auch gar nicht)?",
-          "answer": {
-            "type": "numeric",
-            "answer": 10,
-            "answerText": "10",
-            "tolerance": 0,
-            "placeholder": "Anzahl"
-          },
-          "hints": [
-            "Ordne nach der Zahl der schwarzen Flächen: 0, 1, 2, …, 6.",
-            "Bei zwei schwarzen Flächen: Liegen sie nebeneinander oder gegenüber?"
-          ],
-          "solution": "Nach der Zahl der schwarzen Flächen: 0 (1), 1 (1), 2 (2: benachbart, gegenüber), 3 (2: um eine Ecke, in einer Reihe), 4 (2), 5 (1), 6 (1). Zusammen **10**."
-        },
-        {
-          "md": "Und mit **drei Farben**?",
-          "answer": {
-            "type": "numeric",
-            "answer": 57,
-            "answerText": "57",
-            "tolerance": 0,
-            "placeholder": "Anzahl"
-          },
-          "hints": [
-            "Burnsides Lemma: Die Anzahl ist der Durchschnitt, über alle 24 Drehungen, der Färbungen, die die Drehung festhält.",
-            "Eine Drehung hält eine Färbung fest, wenn jeder Flächenzyklus einfarbig ist. Bei $z$ Zyklen sind das $3^z$.",
-            "Die Drehungen haben 6 (Identität), 3 (6 Vierteldrehungen), 4 (3 halbe Drehungen um Flächenachsen), 2 (8 Drehungen um Raumdiagonalen) und 3 (6 halbe Drehungen um Kantenachsen) Zyklen."
-          ],
-          "solution": "$$\\frac1{24}\\big(3^6+6\\cdot3^3+3\\cdot3^4+8\\cdot3^2+6\\cdot3^3\\big)=\\frac{729+162+243+72+162}{24}=\\frac{1368}{24}=57.$$"
-        },
-        {
-          "md": "Wie viele Würfel gibt es, deren sechs Flächen **sechs verschiedene** Farben tragen?",
-          "answer": {
-            "type": "numeric",
-            "answer": 30,
-            "answerText": "30",
-            "tolerance": 0,
-            "placeholder": "Anzahl"
-          },
-          "hints": [
-            "Keine Drehung außer der Identität hält eine solche Färbung fest."
-          ],
-          "solution": "Es gibt $6!=720$ Färbungen, und jede Drehung außer der Identität bewegt jede von ihnen. Jede Klasse hat also 24 Färbungen: $\\frac{720}{24}=30$."
-        }
+      "teaser": "Fünf heimliche Teilungen, jedes Mal bleibt eine Nuss übrig.",
+      "md": "Fünf Schiffbrüchige sammeln tagsüber einen Haufen Kokosnüsse und wollen ihn am Morgen gerecht teilen. In der Nacht wacht einer auf, teilt den Haufen in fünf gleiche Teile, wobei **eine Nuss übrig bleibt**, gibt sie dem Affen, versteckt sein Fünftel und schiebt den Rest wieder zusammen. Nacheinander tun das alle fünf, jedes Mal bleibt genau eine Nuss für den Affen. Am Morgen teilen sie den Rest in fünf gleiche Teile, diesmal **ohne Rest**.\n\nWie viele Kokosnüsse waren es mindestens?",
+      "answer": {
+        "type": "numeric",
+        "answer": 3121,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Gäbe es vier Nüsse mehr, ginge jede Teilung glatt auf. Rechne mit $n+4$.",
+        "Aus $n$ wird nach einer Nacht $\\frac45(n-1)$, und es gilt $\\frac45(n-1)+4=\\frac45(n+4)$.",
+        "Nach fünf Nächten liegen $\\left(\\frac45\\right)^5(n+4)-4$ Nüsse da. Das muss eine durch 5 teilbare ganze Zahl sein."
       ],
-      "solution": "Kleine Fälle lassen sich sortieren, größere zählt man mit Burnsides Lemma: Mittelwert der Fixpunkte über die Gruppe. Bei lauter verschiedenen Farben hält keine Drehung etwas fest, und die Zählung wird zur Division.",
-      "more": "Pólyas Abzählsatz verallgemeinert die Rechnung aus Teil c: Ersetzt man $3$ durch eine Variable, erhält man ein Polynom, das für jede Farbanzahl die Antwort gibt, $\\frac1{24}(k^6+3k^4+12k^3+8k^2)$."
+      "solution": "Nach fünf Nächten liegen $\\frac{4^5}{5^5}(n+4)-4$ Nüsse da. Damit das ganz ist, muss $5^5=3125$ die Zahl $n+4$ teilen: $n=3125k-4$. Der Rest am Morgen ist $1024k-4$, und der muss durch 5 teilbar sein: $1024k\\equiv4$, also $4k\\equiv4\\pmod5$, $k\\equiv1$. Kleinste Lösung $k=1$:\n\n$$n=3121.$$\n\nProbe: $3121\\to2496\\to1996\\to1596\\to1276\\to1020=5\\cdot204$.",
+      "more": "Bleibt auch am Morgen eine Nuss für den Affen übrig, sind es mindestens 15 621 Nüsse. Die Geschichte erschien 1926 in der Saturday Evening Post."
     },
     {
-      "id": "m-dominos-im-streifen",
-      "title": "Dominos im Streifen",
+      "id": "ms-lichter-fuenf",
+      "title": "Fünfundzwanzig Lampen",
       "tier": 5,
       "category": "diskret",
-      "teaser": "Drei Zeilen machen die Rekursion spannender.",
-      "md": "Ein Streifen aus Kästchen wird lückenlos und ohne Überlappung mit **Dominosteinen** (1×2, waagerecht oder senkrecht) belegt. Gesucht ist jeweils die Zahl der Belegungen.",
-      "parts": [
-        {
-          "md": "Wie viele Belegungen hat ein **2×10**-Streifen?",
-          "answer": {
-            "type": "numeric",
-            "answer": 89,
-            "answerText": "89",
-            "tolerance": 0,
-            "placeholder": "Anzahl"
-          },
-          "hints": [
-            "Wie kann die linke Spalte belegt sein? Entweder ein senkrechter Stein oder …",
-            "$a_n=a_{n-1}+a_{n-2}$."
-          ],
-          "solution": "Links steht ein senkrechter Stein (Rest $2\\times(n-1)$) oder zwei waagerechte übereinander (Rest $2\\times(n-2)$). Fibonacci: $1,2,3,5,8,\\dots$, $a_{10}=$ **89**."
-        },
-        {
-          "md": "Wie viele Belegungen hat ein **3×4**-Streifen?",
-          "answer": {
-            "type": "numeric",
-            "answer": 11,
-            "answerText": "11",
-            "tolerance": 0,
-            "placeholder": "Anzahl"
-          },
-          "hints": [
-            "Ein 3×2-Stück hat 3 Belegungen.",
-            "Nicht jede Belegung zerfällt in 3×2-Stücke: Es gibt Belegungen, die erst nach der ganzen Länge „glatt“ enden."
-          ],
-          "solution": "Zerfällt die Belegung nach Spalte 2: $3\\cdot3=9$. Zusätzlich gibt es 2 Belegungen, die über die Mitte hinweg verzahnt sind (je eine von oben und von unten). Zusammen **11**."
-        },
-        {
-          "md": "Wie viele Belegungen hat ein **3×8**-Streifen?",
-          "answer": {
-            "type": "numeric",
-            "answer": 153,
-            "answerText": "153",
-            "tolerance": 0,
-            "placeholder": "Anzahl"
-          },
-          "hints": [
-            "Für $b_n$ (Breite $n$, gerade) gilt $b_n=4b_{n-2}-b_{n-4}$ mit $b_0=1$, $b_2=3$.",
-            "Woher kommt die Rekursion? Ein Stück, das erst nach $2k$ Spalten glatt endet, gibt es für $k\\ge2$ genau zweimal."
-          ],
-          "solution": "Mit $b_n=3b_{n-2}+2(b_{n-4}+b_{n-6}+\\dots+b_0)$ folgt $b_n=4b_{n-2}-b_{n-4}$: $1,3,11,41,$ **153**."
-        },
-        {
-          "md": "Wie viele Belegungen hat ein **3×7**-Streifen?",
-          "answer": {
-            "type": "numeric",
-            "answer": 0,
-            "answerText": "0",
-            "tolerance": 0,
-            "placeholder": "Anzahl"
-          },
-          "hints": [
-            "Wie viele Kästchen hat der Streifen?"
-          ],
-          "solution": "$3\\cdot7=21$ Kästchen sind ungerade, jeder Stein deckt zwei: **0** Belegungen."
-        }
+      "teaser": "Nicht jedes Muster lässt sich ausschalten. Wie viele schon?",
+      "md": "25 Lampen bilden ein $5\\times5$-Feld. Drückst du auf eine Lampe, wechseln sie und ihre direkten Nachbarn oben, unten, links und rechts den Zustand (nicht schräg).\n\nVon wie vielen der $2^{25}$ möglichen Anfangsmuster aus kannst du **alle** Lampen ausschalten?",
+      "answer": {
+        "type": "numeric",
+        "answer": 8388608,
+        "answerText": "2²³ = 8 388 608",
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Die Reihenfolge der Drücke ist egal, und zweimal Drücken hebt sich auf. Das Problem ist lineare Algebra über $\\{0,1\\}$ mit $1+1=0$.",
+        "Die lösbaren Muster sind das Bild einer linearen Abbildung $\\{0,1\\}^{25}\\to\\{0,1\\}^{25}$, es sind also $2^{25-d}$ Stück. Dabei ist $d$ die Dimension der Druckmuster, die gar nichts ändern.",
+        "Druckmuster, die nichts ändern, findest du durch „Licht jagen“: Ist die erste Zeile gewählt, sind alle weiteren Zeilen erzwungen. Prüfe, für welche der 32 ersten Zeilen am Ende alles dunkel bleibt."
       ],
-      "solution": "Bei zwei Zeilen zerfällt jede Belegung nach einer oder zwei Spalten, bei drei Zeilen gibt es zusätzlich verzahnte Blöcke beliebiger gerader Länge. Wer die Blöcke zählt, erhält $b_n=4b_{n-2}-b_{n-4}$.",
-      "more": "Für beliebige Rechtecke fanden Kasteleyn sowie Temperley und Fisher 1961 eine geschlossene Produktformel mit Kosinuswerten. Das Schachbrett hat 12 988 816 Dominobelegungen."
+      "solution": "Legt man fest, welche Lampen der ersten Zeile gedrückt werden, ist jede weitere Zeile erzwungen: Unter jeder Lampe, die dann noch brennt, muss gedrückt werden. Genau vier erste Zeilen ergeben ein Druckmuster, das nichts ändert: die leere, $01110$, $10101$ und $11011$. Zwei davon erzeugen den Raum:\n\n$$\\begin{smallmatrix}0&1&1&1&0\\\\1&0&1&0&1\\\\1&1&0&1&1\\\\1&0&1&0&1\\\\0&1&1&1&0\\end{smallmatrix}\\qquad\\begin{smallmatrix}1&0&1&0&1\\\\1&0&1&0&1\\\\0&0&0&0&0\\\\1&0&1&0&1\\\\1&0&1&0&1\\end{smallmatrix}$$\n\nAlso $d=2$, der Rang ist $23$, und lösbar sind $2^{23}=8\\,388\\,608$ Muster, genau ein Viertel.",
+      "more": "Weil die Abbildung symmetrisch ist, ist ein Muster genau dann lösbar, wenn es auf jedem der beiden Muster oben eine gerade Zahl brennender Lampen hat."
     },
     {
-      "id": "m-steigend-oder-fallend",
-      "title": "Steigend oder fallend",
+      "id": "ms-elf-in-reihe",
+      "title": "Elf in einer Reihe",
       "tier": 5,
       "category": "diskret",
-      "teaser": "Jede Zahlenfolge hat eine Ordnung in sich, man muss sie nur finden.",
-      "md": "Eine Folge verschiedener Zahlen hat eine **steigende Teilfolge der Länge $k$**, wenn man $k$ Glieder auswählen kann (ohne die Reihenfolge zu ändern), die von links nach rechts wachsen; ebenso für fallend. In 3, 7, 1, 8, 2, 9 steigt etwa 3, 7, 8, 9.",
-      "parts": [
-        {
-          "md": "Wie lang muss eine Folge verschiedener Zahlen **mindestens** sein, damit sie sicher eine steigende oder eine fallende Teilfolge der Länge **5** enthält?",
-          "answer": {
-            "type": "numeric",
-            "answer": 17,
-            "answerText": "17",
-            "tolerance": 0,
-            "placeholder": "Länge"
-          },
-          "hints": [
-            "Schreibe an jedes Glied das Paar $(s,f)$: Länge der längsten steigenden und der längsten fallenden Teilfolge, die dort endet.",
-            "Zwei verschiedene Glieder haben nie dasselbe Paar. Wie viele Paare gibt es mit $s,f\\le4$?",
-            "Für die Gegenrichtung: Finde eine Folge der Länge 16 ohne Fünferkette, etwa aus vier fallenden Viererblöcken."
-          ],
-          "solution": "Haben alle Glieder $s,f\\le4$, gibt es nur $16$ Paare, und verschiedene Glieder haben verschiedene Paare (das spätere übertrifft das frühere in $s$ oder in $f$). Also erzwingen **17** Glieder eine Fünferkette. Die Folge $4,3,2,1,\\,8,7,6,5,\\,12,11,10,9,\\,16,15,14,13$ zeigt, dass 16 nicht reichen (Satz von Erdős und Szekeres)."
-        },
-        {
-          "md": "Wie viele Anordnungen von 1, 2, 3, 4 haben **keine** steigende Teilfolge der Länge 3?",
-          "answer": {
-            "type": "numeric",
-            "answer": 14,
-            "answerText": "14",
-            "tolerance": 0,
-            "placeholder": "Anzahl"
-          },
-          "hints": [
-            "Probiere klein: Bei 1, 2, 3 sind es 5 Anordnungen.",
-            "Die Zahlen $1,2,5,14,\\dots$ kennst du vielleicht."
-          ],
-          "solution": "Es sind die Catalan-Zahlen: $1,2,5,$ **14**. Man kann sie etwa über die Position der größten Zahl rekursiv zählen."
-        },
-        {
-          "md": "Wie viele Anordnungen von 1 bis 9 haben weder eine steigende noch eine fallende Teilfolge der Länge **4**?",
-          "answer": {
-            "type": "numeric",
-            "answer": 1764,
-            "answerText": "1764",
-            "tolerance": 0,
-            "placeholder": "Anzahl"
-          },
-          "hints": [
-            "Nach Teil a ist 9 die größte Länge ohne Viererkette; jede solche Anordnung ist ein Extremfall.",
-            "Die Robinson-Schensted-Korrespondenz ordnet jeder Anordnung zwei Young-Tableaus derselben Form zu; die längste steigende Teilfolge ist die Länge der ersten Zeile, die längste fallende die Höhe.",
-            "Hier muss die Form ein 3×3-Quadrat sein. Die Hakenlängenformel gibt die Zahl der Tableaus: $\\frac{9!}{5\\cdot4\\cdot3\\cdot4\\cdot3\\cdot2\\cdot3\\cdot2\\cdot1}$."
-          ],
-          "solution": "Nach Robinson und Schensted entspricht jede Anordnung einem Paar von Standard-Tableaus gleicher Form; erste Zeile und erste Spalte messen die längste steigende und fallende Teilfolge. Ohne Viererkette bei 9 Zahlen bleibt nur das 3×3-Quadrat. Hakenlängen: $\\frac{362\\,880}{8640}=42$ Tableaus, also $42^2=$ **1764** Anordnungen."
-        }
+      "teaser": "Ordnung findet sich immer, wenn die Folge lang genug ist.",
+      "md": "Eine Folge besteht aus lauter verschiedenen reellen Zahlen.\n\nWie lang muss sie **mindestens** sein, damit man aus ihr in jedem Fall elf Glieder auswählen kann, die in der gegebenen Reihenfolge streng steigen oder streng fallen?",
+      "answer": {
+        "type": "numeric",
+        "answer": 101,
+        "placeholder": "Zahl eingeben"
+      },
+      "hints": [
+        "Erst eine untere Schranke: Baue eine möglichst lange Folge ohne elf steigende und ohne elf fallende Glieder. Blöcke helfen.",
+        "Ordne jedem Glied das Paar $(a,b)$ zu: $a$ ist die Länge der längsten steigenden Teilfolge, die dort endet, $b$ die der längsten fallenden.",
+        "Zwei verschiedene Glieder haben nie dasselbe Paar. Wie viele Paare gibt es, wenn $a\\le10$ und $b\\le10$?"
       ],
-      "solution": "Erdős und Szekeres zeigen mit Schubfächern, dass Ordnung unvermeidlich ist: $(k-1)^2+1$ Zahlen erzwingen eine monotone Teilfolge der Länge $k$. Robinson und Schensted zählen dann genau, wie viele Anordnungen knapp darunter bleiben.",
-      "more": "Die längste steigende Teilfolge einer zufälligen Anordnung von $n$ Zahlen ist etwa $2\\sqrt n$ lang. Ihre Schwankungen folgen der Tracy-Widom-Verteilung, die auch bei Zufallsmatrizen und Busabfahrten in Cuernavaca auftaucht."
+      "solution": "**100 reichen nicht:** Zehn fallende Zehnerblöcke, aufsteigend angeordnet: $10,9,\\dots,1,\\;20,19,\\dots,11,\\;\\dots,\\;100,\\dots,91$. Steigend kann man aus jedem Block nur ein Glied nehmen, fallend nur innerhalb eines Blocks; beides höchstens 10.\n\n**101 reichen:** Für $i<j$ ist entweder $x_i<x_j$, dann $a_j>a_i$, oder $x_i>x_j$, dann $b_j>b_i$. Die Paare $(a,b)$ sind also verschieden. Wären alle $a,b\\le10$, gäbe es nur 100 Paare. Bei 101 Gliedern hat eines $a\\ge11$ oder $b\\ge11$.",
+      "more": "Satz von Erdős und Szekeres (1935): Jede Folge aus $(r-1)(s-1)+1$ verschiedenen Zahlen enthält $r$ steigende oder $s$ fallende Glieder, und weniger reichen nicht."
     }
   ]
 }

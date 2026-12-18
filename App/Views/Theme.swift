@@ -422,8 +422,8 @@ struct GoalRing: View {
 }
 
 /// The four training levels and, for puzzles, a fifth. Their colours run like a heat scale: green, amber, red,
-/// purple. Meister has no hue of its own: ink in light appearance, chalk in dark, so the scale ends where the text
-/// colour is.
+/// purple. Meister has no hue at all, like the black belt after the coloured ones: graphite in light appearance,
+/// near-white in dark, so it can never be mistaken for the purple of Experte.
 struct Level: Identifiable, Hashable {
     let value: Int
     init(_ value: Int) { self.value = max(1, min(5, value)) }
@@ -441,13 +441,14 @@ struct Level: Identifiable, Hashable {
             "Zwei, drei Schritte und weniger glatte Werte.",
             "Umgekehrt gefragt, mehrere Ideen verbunden.",
             "Transfer, Begründen, Fallen erkennen.",
-            "Mehrteilige Aufgaben, jeder Teil baut auf dem vorigen auf.",
+            "Wettbewerbsniveau: eine Zahl als Antwort, davor eine tiefe Idee.",
         ][value - 1]
     }
 
-    /// Ink #2E2A4F (13.5:1 on white) and chalk #D9D5F2 (12.0:1 on the dark card).
-    private static let ink = Color.appearance(light: "#2E2A4F", dark: "#D9D5F2")
-    private static let ink2 = Color.appearance(light: "#463E7A", dark: "#B7B0E6")
+    /// Graphite #1C1C1E to #3A3A3C (white label 17.1:1 and 11.4:1) and near-white #F2F2F7 to #C7C7CC in dark
+    /// appearance (label #1C1C1E, at least 10.1:1).
+    private static let ink = Color.appearance(light: "#1C1C1E", dark: "#F2F2F7")
+    private static let ink2 = Color.appearance(light: "#3A3A3C", dark: "#C7C7CC")
 
     var colors: [Color] {
         switch value {
@@ -470,8 +471,8 @@ struct Level: Identifiable, Hashable {
         }
     }
 
-    /// The label on the badge: white, on the chalk of Meister in dark appearance deep ink (#1F1B33, 11.7:1).
-    var badgeText: Color { value == 5 ? Color.appearance(light: "#FFFFFF", dark: "#1F1B33") : .white }
+    /// The label on the badge: white, on the near-white of Meister in dark appearance graphite (#1C1C1E).
+    var badgeText: Color { value == 5 ? Color.appearance(light: "#FFFFFF", dark: "#1C1C1E") : .white }
 
     var gradient: LinearGradient { LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing) }
 
