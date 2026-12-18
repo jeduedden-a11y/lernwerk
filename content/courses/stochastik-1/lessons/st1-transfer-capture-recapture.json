@@ -1,0 +1,245 @@
+{
+  "id": "st1-transfer-capture-recapture",
+  "title": "Transfer: Fische zählen",
+  "subtitle": "Capture-Recapture, Verzerrung und Maximum-Likelihood · 20 Punkte",
+  "unit": "P.",
+  "steps": [
+    {
+      "id": "rahmen",
+      "type": "text",
+      "label": "Transferaufgabe",
+      "md": "**Transferaufgabe.** Die Situation kommt in der Vorlesung so nicht vor; du brauchst nur, was du kennst, in einem neuen Zusammenhang. Wie in der Klausur sind keine Hilfsmittel erlaubt; Näherungswerte, die du brauchst, stehen in der Ausgangslage. Löse jede Teilaufgabe zuerst auf Papier oder im Notizblatt, dann prüft Lernwerk die Kontrollfrage, zeigt den **Erwartungshorizont**, und du hakst ab, was deine Lösung enthält. Bewertet wird mit Punkten."
+    },
+    {
+      "id": "material",
+      "type": "text",
+      "label": "Ausgangslage",
+      "md": "Um die unbekannte Zahl $N$ der Fische in einem Teich zu schätzen, fängt man $m$ Fische, markiert sie und setzt sie zurück. Später fängt man $n$ Fische und zählt die markierten unter ihnen; ihre Zahl sei $X$.\n\n**Modellannahmen**: Die Population ist geschlossen (keine Zu- oder Abwanderung, keine Geburten, kein Tod), Markierungen gehen nicht verloren, und der zweite Fang ist eine rein zufällige Auswahl von $n$ der $N$ Fische ohne Zurücklegen.\n\n**Schätzer**: Lincoln-Petersen $\\hat N = \\frac{mn}{X}$ (mit $\\hat N = \\infty$ bei $X = 0$) und Chapman $\\hat N_C = \\frac{(m+1)(n+1)}{X+1} - 1$.\n\n**Daten**: $m = 60$ markierte Fische; im zweiten Fang $n = 50$ Fische, davon $x = 12$ markiert.\n\n**Hinweis**: Für $j > a$ ist $\\binom aj = 0$. Die Vandermonde-Identität $\\sum_{i} \\binom{a}{i}\\binom{b}{r-i} = \\binom{a+b}{r}$ darf benutzt werden."
+    },
+    {
+      "id": "ta",
+      "type": "rubric",
+      "part": "a",
+      "review": false,
+      "operator": {
+        "word": "Bestimmen",
+        "means": "Einen Zusammenhang oder einen möglichen Lösungsweg aufzeigen und das Ergebnis formulieren."
+      },
+      "md": "Bestimmen Sie die Verteilung von $X$ und $E(X)$. Begründen Sie damit den Ansatz $\\hat N = \\frac{mn}{X}$ und berechnen Sie die Schätzung für die Daten. (3 Punkte)",
+      "solution": "Alle $\\binom Nn$ möglichen zweiten Fänge sind gleich wahrscheinlich; günstig für $X = j$ sind die mit $j$ markierten und $n - j$ unmarkierten Fischen: $P(X = j) = \\frac{\\binom mj\\binom{N-m}{n-j}}{\\binom Nn}$, $X$ ist **hypergeometrisch** verteilt. Mit Indikatoren, $X = \\sum_{i=1}^n \\mathbb 1_{\\{i\\text{-ter gefangener Fisch markiert}\\}}$ und $P(i\\text{-ter markiert}) = \\frac mN$ aus Symmetrie, folgt $E(X) = \\frac{nm}{N}$. Setzt man die Beobachtung für den Erwartungswert ein (Momentenmethode), $x = \\frac{nm}{N}$, so ergibt sich $\\hat N = \\frac{mn}{x} = \\frac{60\\cdot50}{12} = 250$.",
+      "criteria": [
+        {
+          "md": "Hypergeometrische Verteilung mit Begründung",
+          "points": 1
+        },
+        {
+          "md": "$E(X) = \\frac{nm}{N}$ über Indikatoren oder Formel",
+          "points": 1
+        },
+        {
+          "md": "Momentenansatz und $\\hat N = 250$",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "numeric",
+        "md": "Welche Schätzung liefert $\\hat N$ für die Daten?",
+        "answer": 250,
+        "tolerance": 0.5,
+        "placeholder": "Fische",
+        "explain": "$\\hat N = \\frac{60\\cdot50}{12} = 250$."
+      }
+    },
+    {
+      "id": "tb",
+      "type": "rubric",
+      "part": "b",
+      "review": false,
+      "operator": {
+        "word": "Zeigen",
+        "means": "Eine Aussage nach gültigen Schlussregeln, Berechnungen oder Herleitungen bestätigen."
+      },
+      "md": "Zeigen Sie, dass $E(\\hat N) = \\infty$ ist, sobald $n \\le N - m$. Bestimmen Sie für einen kleinen Teich mit $N = 6$, $m = 3$, $n = 2$ die Verteilung von $X$ und $E(\\hat N \\mid X \\ge 1)$, und deuten Sie das Ergebnis. (4 Punkte)",
+      "solution": "Ist $n \\le N - m$, so kann der zweite Fang nur aus unmarkierten Fischen bestehen: $P(X = 0) = \\binom{N-m}{n}/\\binom Nn > 0$. Dort ist $\\hat N = \\infty$; ein mit positiver Wahrscheinlichkeit unendlicher, sonst positiver Schätzer hat $E(\\hat N) = \\infty$. Erwartungstreue ist damit ausgeschlossen. Beispiel: $\\binom62 = 15$, $P(X = 0) = \\frac{\\binom32}{15} = \\frac15$, $P(X = 1) = \\frac{3\\cdot3}{15} = \\frac35$, $P(X = 2) = \\frac{\\binom32}{15} = \\frac15$. $\\hat N = \\frac6X$ ist $6$ bei $X = 1$ und $3$ bei $X = 2$, also $E(\\hat N \\mid X \\ge 1) = \\frac{\\frac35\\cdot6 + \\frac15\\cdot3}{\\frac45} = \\frac{21}{4} = 5{,}25 < 6$. Selbst wenn man den Fall $X = 0$ ausschließt, schätzt $\\hat N$ hier im Mittel zu klein.",
+      "criteria": [
+        {
+          "md": "$P(X = 0) > 0$ für $n \\le N - m$, daher $E(\\hat N) = \\infty$",
+          "points": 1
+        },
+        {
+          "md": "Verteilung $\\frac15$, $\\frac35$, $\\frac15$",
+          "points": 1
+        },
+        {
+          "md": "$E(\\hat N \\mid X \\ge 1) = 5{,}25$ als bedingter Erwartungswert",
+          "points": 1
+        },
+        {
+          "md": "Deutung: verzerrt, im Beispiel nach unten",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "numeric",
+        "md": "Wie groß ist $E(\\hat N \\mid X \\ge 1)$ im kleinen Teich?",
+        "answer": 5.25,
+        "tolerance": 0.01,
+        "placeholder": "Zahl",
+        "explain": "$\\frac{\\frac35\\cdot6 + \\frac15\\cdot3}{\\frac45} = \\frac{4{,}2}{0{,}8} = 5{,}25$."
+      }
+    },
+    {
+      "id": "tc",
+      "type": "rubric",
+      "part": "c",
+      "review": false,
+      "operator": {
+        "word": "Beweisen",
+        "means": "Eine Aussage nach gültigen Schlussregeln lückenlos herleiten."
+      },
+      "md": "Beweisen Sie $E(\\hat N_C) = N - (n+1)\\,\\frac{\\binom{N-m}{n+1}}{\\binom Nn}$. Folgern Sie: Ist $m + n \\ge N$, so ist $\\hat N_C$ erwartungstreu. (6 Punkte)",
+      "solution": "Kern ist die Identität $\\frac{1}{j+1}\\binom mj = \\frac{1}{m+1}\\binom{m+1}{j+1}$; beide Seiten sind $\\frac{m!}{(j+1)!\\,(m-j)!}$. Damit $E\\bigl(\\frac{1}{X+1}\\bigr) = \\sum_j \\frac{1}{j+1}\\,\\frac{\\binom mj\\binom{N-m}{n-j}}{\\binom Nn} = \\frac{1}{(m+1)\\binom Nn}\\sum_j \\binom{m+1}{j+1}\\binom{N-m}{n-j}$. Mit $i = j + 1$ läuft die Summe über $i \\ge 1$ und hat die Form $\\sum_{i \\ge 1}\\binom{m+1}{i}\\binom{N-m}{n+1-i}$. Nach Vandermonde ist die volle Summe über $i \\ge 0$ gleich $\\binom{N+1}{n+1}$; es fehlt der Summand $i = 0$, also $\\binom{N-m}{n+1}$. Mit $\\binom{N+1}{n+1} = \\frac{N+1}{n+1}\\binom Nn$ folgt $E\\bigl(\\frac{(m+1)(n+1)}{X+1}\\bigr) = (n+1)\\,\\frac{\\binom{N+1}{n+1} - \\binom{N-m}{n+1}}{\\binom Nn} = N + 1 - (n+1)\\,\\frac{\\binom{N-m}{n+1}}{\\binom Nn}$, und nach Abziehen von $1$ die Behauptung. Ist $m + n \\ge N$, so ist $n + 1 > N - m$ und $\\binom{N-m}{n+1} = 0$: $E(\\hat N_C) = N$. Sonst ist die Verzerrung negativ, aber winzig, solange man viele markierte Fische im Fang erwartet; bei $N = 250$ und den Daten ist sie kleiner als $10^{-3}$.",
+      "criteria": [
+        {
+          "md": "Identität $\\frac{1}{j+1}\\binom mj = \\frac{1}{m+1}\\binom{m+1}{j+1}$ begründet",
+          "points": 2
+        },
+        {
+          "md": "Indexverschiebung und Vandermonde, fehlender Summand $\\binom{N-m}{n+1}$",
+          "points": 2
+        },
+        {
+          "md": "$\\binom{N+1}{n+1} = \\frac{N+1}{n+1}\\binom Nn$ und die allgemeine Formel",
+          "points": 1
+        },
+        {
+          "md": "Fall $m + n \\ge N$: Summand verschwindet, $\\hat N_C$ erwartungstreu",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "numeric",
+        "md": "Welchen Erwartungswert hat $\\hat N_C$ im kleinen Teich aus Teil b ($N = 6$, $m = 3$, $n = 2$)?",
+        "answer": 5.8,
+        "tolerance": 0.01,
+        "placeholder": "Zahl",
+        "explain": "Hier ist $m + n = 5 < 6$: $E(\\hat N_C) = 6 - 3\\cdot\\frac{\\binom33}{\\binom62} = 6 - \\frac15 = 5{,}8$. Direkt: $\\hat N_C = \\frac{12}{X+1} - 1$ ist $11$, $5$, $3$, also $\\frac15\\cdot11 + \\frac35\\cdot5 + \\frac15\\cdot3 = 5{,}8$."
+      }
+    },
+    {
+      "id": "td",
+      "type": "rubric",
+      "part": "d",
+      "review": false,
+      "operator": {
+        "word": "Bestimmen",
+        "means": "Einen Zusammenhang oder einen möglichen Lösungsweg aufzeigen und das Ergebnis formulieren."
+      },
+      "md": "Bei festen $m, n, x$ ist $L(N) = P_N(X = x)$ die Likelihood des unbekannten $N$ (möglich sind $N \\ge m + n - x$). Bestimmen Sie den Quotienten $\\frac{L(N)}{L(N-1)}$ und daraus alle Maximum-Likelihood-Schätzwerte für die Daten. (4 Punkte)",
+      "solution": "$\\frac{L(N)}{L(N-1)} = \\frac{\\binom{N-m}{n-x}}{\\binom{N-1-m}{n-x}}\\cdot\\frac{\\binom{N-1}{n}}{\\binom Nn} = \\frac{N-m}{N-m-n+x}\\cdot\\frac{N-n}{N}$. Der Quotient ist $\\ge 1$ genau dann, wenn $(N-m)(N-n) \\ge N(N-m-n+x)$; ausmultipliziert heben sich $N^2$ und $(m+n)N$ weg, es bleibt $mn \\ge xN$, also $N \\le \\frac{mn}{x}$, Gleichheit genau bei $N = \\frac{mn}{x}$. $L$ wächst also bis $\\frac{mn}{x}$ und fällt danach streng. Für die Daten ist $\\frac{mn}{x} = 250$ ganzzahlig, also $L(250) = L(249)$: **Beide** sind Maximum-Likelihood-Schätzwerte. Allgemein ist $\\lfloor\\frac{mn}{x}\\rfloor$ ein ML-Schätzwert; bis aufs Abrunden ist das $\\hat N$.",
+      "criteria": [
+        {
+          "md": "Quotient richtig vereinfacht",
+          "points": 1
+        },
+        {
+          "md": "$\\frac{L(N)}{L(N-1)} \\ge 1 \\iff N \\le \\frac{mn}{x}$",
+          "points": 1
+        },
+        {
+          "md": "Monotonie: erst steigend, dann fallend",
+          "points": 1
+        },
+        {
+          "md": "ML-Schätzwerte $249$ und $250$, Gleichstand erkannt",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "md": "Für welche $N$ ist $L(N)$ bei den Daten maximal?",
+        "options": [
+          {
+            "md": "für $N = 249$ und $N = 250$ gleichermaßen",
+            "correct": true
+          },
+          {
+            "md": "nur für $N = 250$"
+          },
+          {
+            "md": "nur für $N = 251$"
+          },
+          {
+            "md": "nur für $N = 249$"
+          },
+          {
+            "md": "$L$ hat kein Maximum, weil $L(N)$ für $N \\to \\infty$ steigt"
+          }
+        ],
+        "explain": "Bei $N = 250 = \\frac{mn}{x}$ ist der Quotient $\\frac{L(250)}{L(249)} = \\frac{190\\cdot200}{250\\cdot152} = 1$; davor ist er größer, danach kleiner als $1$."
+      }
+    },
+    {
+      "id": "te",
+      "type": "rubric",
+      "part": "e",
+      "review": false,
+      "operator": {
+        "word": "Beurteilen",
+        "means": "Zu einem Sachverhalt ein selbstständiges Urteil unter Verwendung von Fachwissen und Fachmethoden begründet formulieren."
+      },
+      "md": "Das Markieren stresst die Fische; danach meiden markierte Fische die Reusen. Beurteilen Sie, wie sich das auf $\\hat N$ auswirkt, und nennen Sie eine weitere Annahme, deren Verletzung die Schätzung verzerrt, mit der Richtung der Verzerrung. (3 Punkte)",
+      "solution": "Meiden markierte Fische die Reusen, sind sie im zweiten Fang unterrepräsentiert: $X$ ist systematisch kleiner als im Modell, $\\hat N = \\frac{mn}{X}$ also systematisch **zu groß**. Ein besserer Schätzer wie $\\hat N_C$ hilft nicht, weil das Modell selbst falsch ist. Weitere Beispiele: Zuwanderung oder Nachwuchs zwischen den Fängen bringen unmarkierte Fische hinzu, der Anteil markierter sinkt, $\\hat N$ überschätzt den Bestand zur Zeit der Markierung; gehen Markierungen verloren, überschätzt $\\hat N$ ebenso. Lernen markierte Fische dagegen, dass die Reuse Futter enthält, werden sie leichter gefangen und $\\hat N$ unterschätzt. Urteil: Die Schätzung ist nur so gut wie die Annahme gleicher Fangwahrscheinlichkeit; man sollte zwischen den Fängen Zeit zur Erholung lassen oder mit einem dritten Fang prüfen.",
+      "criteria": [
+        {
+          "md": "Markierte unterrepräsentiert, $X$ zu klein",
+          "points": 1
+        },
+        {
+          "md": "Folge: systematische Überschätzung von $N$",
+          "points": 1
+        },
+        {
+          "md": "Weitere verletzte Annahme mit richtiger Richtung der Wirkung",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "md": "Markierte Fische gehen nach dem Markieren **leichter** in die Reuse als unmarkierte. Wie wirkt sich das auf $\\hat N$ aus?",
+        "options": [
+          {
+            "md": "$\\hat N$ unterschätzt $N$ systematisch",
+            "correct": true
+          },
+          {
+            "md": "$\\hat N$ überschätzt $N$ systematisch"
+          },
+          {
+            "md": "keine Wirkung, $\\hat N$ bleibt im Mittel richtig"
+          },
+          {
+            "md": "nur die Varianz von $\\hat N$ ändert sich"
+          }
+        ],
+        "explain": "Markierte sind im zweiten Fang überrepräsentiert, $X$ ist zu groß und $\\frac{mn}{X}$ zu klein."
+      }
+    },
+    {
+      "id": "note",
+      "type": "grade",
+      "md": "Deine Bewertung:"
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "md": "Das Wichtigste:",
+      "points": [
+        "Capture-Recapture: $X$ ist hypergeometrisch, $E(X) = \\frac{nm}{N}$; die Momentenmethode liefert $\\hat N = \\frac{mn}{X}$.",
+        "$\\hat N$ hat keinen endlichen Erwartungswert; der Chapman-Schätzer ist für $m + n \\ge N$ exakt erwartungstreu.",
+        "Die Likelihood wächst bis $\\frac{mn}{x}$ und fällt dann; ist $\\frac{mn}{x}$ ganz, gibt es zwei ML-Schätzwerte.",
+        "Verletzte Modellannahmen verzerren systematisch; kein Schätzer korrigiert ein falsches Modell."
+      ]
+    }
+  ]
+}

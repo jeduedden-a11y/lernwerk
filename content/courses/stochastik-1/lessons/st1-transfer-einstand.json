@@ -1,0 +1,234 @@
+{
+  "id": "st1-transfer-einstand",
+  "title": "Transfer: Einstand im Tennis",
+  "subtitle": "Markov-Kette, Absorptionswahrscheinlichkeit und Spieldauer · 20 Punkte",
+  "unit": "P.",
+  "steps": [
+    {
+      "id": "rahmen",
+      "type": "text",
+      "label": "Transferaufgabe",
+      "md": "**Transferaufgabe.** Die Situation kommt in der Vorlesung so nicht vor; du brauchst nur, was du kennst, in einem neuen Zusammenhang. Wie in der Klausur sind keine Hilfsmittel erlaubt; Näherungswerte, die du brauchst, stehen in der Ausgangslage. Löse jede Teilaufgabe zuerst auf Papier oder im Notizblatt, dann prüft Lernwerk die Kontrollfrage, zeigt den **Erwartungshorizont**, und du hakst ab, was deine Lösung enthält. Bewertet wird mit Punkten."
+    },
+    {
+      "id": "material",
+      "type": "text",
+      "label": "Ausgangslage",
+      "md": "Im Tennis gewinnt ein Spieler ein Spiel, sobald er mindestens vier Punkte und zwei Punkte mehr als der Gegner hat. Steht es $3:3$ (**Einstand**, „40 beide“), geht es weiter, bis einer zwei Punkte Vorsprung hat: Nach einem Punkt für $A$ heißt es **Vorteil $A$**; gewinnt $A$ auch den nächsten Punkt, hat er das Spiel, sonst steht es wieder Einstand. Ebenso für $B$.\n\n**Modell**: Der Aufschläger $A$ gewinnt jeden Punkt mit Wahrscheinlichkeit $p \\in (0, 1)$, unabhängig von allen anderen Punkten; $q = 1 - p$. Der Spielstand ab Einstand ist eine Markov-Kette mit den Zuständen Einstand, Vorteil $A$, Vorteil $B$, Spiel $A$, Spiel $B$; die beiden letzten sind absorbierend. $T$ ist die Zahl der Punkte ab Einstand bis zum Spielende, $G$ das Ereignis, dass $A$ das Spiel gewinnt, und $w = P(G)$ ab Einstand.\n\n**Zahlen**: In den Zahlenbeispielen ist $p = 0{,}6$; $0{,}6^4 = 0{,}1296$, $0{,}24^3 = 0{,}013824$."
+    },
+    {
+      "id": "ta",
+      "type": "rubric",
+      "part": "a",
+      "review": false,
+      "operator": {
+        "word": "Bestimmen",
+        "means": "Einen Zusammenhang oder einen möglichen Lösungsweg aufzeigen und das Ergebnis formulieren."
+      },
+      "md": "Stellen Sie für die Gewinnwahrscheinlichkeiten von $A$ aus den drei nicht absorbierenden Zuständen ein Gleichungssystem auf, indem Sie nach dem ersten Punkt zerlegen, und bestimmen Sie $w$ in Abhängigkeit von $p$. Berechnen Sie $w$ für $p = 0{,}6$. (4 Punkte)",
+      "solution": "Seien $w$, $a$, $b$ die Gewinnwahrscheinlichkeiten von $A$ aus Einstand, Vorteil $A$ und Vorteil $B$. Zerlegung nach dem ersten Punkt (totale Wahrscheinlichkeit; wegen der Unabhängigkeit hängt der weitere Verlauf nur vom neuen Zustand ab): $w = p\\,a + q\\,b$, $a = p\\cdot1 + q\\,w$, $b = p\\,w + q\\cdot0$. Einsetzen: $w = p^2 + pq\\,w + qp\\,w = p^2 + 2pq\\,w$. Wegen $2pq \\le \\frac12 < 1$ ist das eindeutig lösbar: $w = \\frac{p^2}{1 - 2pq} = \\frac{p^2}{p^2 + q^2}$, denn $1 = (p + q)^2 = p^2 + 2pq + q^2$. Für $p = 0{,}6$: $w = \\frac{0{,}36}{0{,}36 + 0{,}16} = \\frac{9}{13} \\approx 0{,}692$.",
+      "criteria": [
+        {
+          "md": "Drei Gleichungen aus der Zerlegung nach dem ersten Punkt",
+          "points": 1
+        },
+        {
+          "md": "$w = p^2 + 2pq\\,w$ hergeleitet, $1 - 2pq > 0$ beachtet",
+          "points": 1
+        },
+        {
+          "md": "$w = \\frac{p^2}{p^2 + q^2}$",
+          "points": 1
+        },
+        {
+          "md": "$w = \\frac{9}{13} \\approx 0{,}692$",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "numeric",
+        "md": "Wie groß ist $w$ für $p = 0{,}6$? (drei Nachkommastellen)",
+        "answer": 0.692,
+        "tolerance": 0.002,
+        "placeholder": "Wahrscheinlichkeit",
+        "explain": "$w = \\frac{0{,}36}{0{,}52} = \\frac{9}{13} \\approx 0{,}692$."
+      }
+    },
+    {
+      "id": "tb",
+      "type": "rubric",
+      "part": "b",
+      "review": false,
+      "operator": {
+        "word": "Beweisen",
+        "means": "Eine Aussage nach gültigen Schlussregeln lückenlos herleiten."
+      },
+      "md": "Beweisen Sie, dass $T$ fast sicher gerade ist und $\\frac T2$ geometrisch verteilt mit Parameter $s = p^2 + q^2$: $P(T = 2k) = (1 - s)^{k-1}s$ für $k \\ge 1$. Folgern Sie, dass das Spiel fast sicher endet, berechnen Sie $E(T)$, und bestimmen Sie das $p$, für das die Dauer im Mittel am größten ist. (5 Punkte)",
+      "solution": "Man fasst die Punkte ab Einstand zu Paaren zusammen. Nach einer ungeraden Zahl von Punkten steht es immer Vorteil, dort kann das Spiel nicht enden; nach jedem Paar steht es entweder wieder Einstand (gemischtes Paar $AB$ oder $BA$, Wahrscheinlichkeit $2pq = 1 - s$) oder das Spiel ist entschieden ($AA$ oder $BB$, Wahrscheinlichkeit $p^2 + q^2 = s$). Also ist $T$ gerade. Die Paare bestehen aus verschiedenen Punkten und sind daher unabhängig; $\\{T = 2k\\}$ heißt: die ersten $k - 1$ Paare gemischt, das $k$-te nicht. Also $P(T = 2k) = (1 - s)^{k-1}s$. Wegen $s > 0$ ist $P(T < \\infty) = \\sum_{k \\ge 1}(1-s)^{k-1}s = 1$, und $E(T) = 2\\,E(\\tfrac T2) = \\frac2s = \\frac{2}{p^2 + q^2}$. Da $p^2 + q^2 = 1 - 2p(1-p)$ bei $p = \\frac12$ minimal ist (Wert $\\frac12$), dauert das Spiel dort am längsten, $E(T) = 4$. Für $p = 0{,}6$: $E(T) = \\frac{2}{0{,}52} = \\frac{50}{13} \\approx 3{,}85$.",
+      "criteria": [
+        {
+          "md": "Zerlegung in Punktpaare, $T$ gerade begründet",
+          "points": 1
+        },
+        {
+          "md": "Unabhängigkeit der Paare und $P(T = 2k) = (1 - s)^{k-1}s$",
+          "points": 2
+        },
+        {
+          "md": "$P(T < \\infty) = 1$ und $E(T) = \\frac{2}{p^2 + q^2}$",
+          "points": 1
+        },
+        {
+          "md": "Maximum bei $p = \\frac12$ mit $E(T) = 4$",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "numeric",
+        "md": "Wie viele Punkte dauert es bei $p = 0{,}6$ ab Einstand im Mittel bis zum Spielende? (zwei Nachkommastellen)",
+        "answer": 3.846,
+        "tolerance": 0.01,
+        "placeholder": "Punkte",
+        "explain": "$E(T) = \\frac{2}{0{,}36 + 0{,}16} = \\frac{50}{13} \\approx 3{,}85$."
+      }
+    },
+    {
+      "id": "tc",
+      "type": "rubric",
+      "part": "c",
+      "review": false,
+      "operator": {
+        "word": "Zeigen",
+        "means": "Eine Aussage nach gültigen Schlussregeln, Berechnungen oder Herleitungen bestätigen."
+      },
+      "md": "Zeigen Sie, dass $G$ und $T$ unabhängig sind, d. h. $P(G \\cap \\{T = 2k\\}) = P(G)\\,P(T = 2k)$ für alle $k$. Erklären Sie das Ergebnis ohne Rechnung. (3 Punkte)",
+      "solution": "$G \\cap \\{T = 2k\\}$ heißt: $k - 1$ gemischte Paare, dann $AA$. Also $P(G \\cap \\{T = 2k\\}) = (2pq)^{k-1}p^2 = (1 - s)^{k-1}s\\cdot\\frac{p^2}{s} = P(T = 2k)\\,P(G)$ für alle $k$, und $\\{T = \\infty\\}$ ist eine Nullmenge. Anschaulich: Gemischte Paare führen unverändert auf Einstand zurück und verraten nichts über den Sieger; entschieden wird im letzten Paar, und gegeben „nicht gemischt“ ist es mit Wahrscheinlichkeit $\\frac{p^2}{p^2 + q^2}$ ein $AA$, egal wie viele Paare vorher kamen.",
+      "criteria": [
+        {
+          "md": "$P(G \\cap \\{T = 2k\\}) = (2pq)^{k-1}p^2$",
+          "points": 1
+        },
+        {
+          "md": "Faktorisierung $= P(T = 2k)\\,P(G)$ für alle $k$",
+          "points": 1
+        },
+        {
+          "md": "Erklärung über das entscheidende letzte Paar",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "numeric",
+        "md": "Wie groß ist bei $p = 0{,}6$ die bedingte Wahrscheinlichkeit $P(T = 2 \\mid G)$?",
+        "answer": 0.52,
+        "tolerance": 0.005,
+        "placeholder": "Wahrscheinlichkeit",
+        "explain": "Wegen der Unabhängigkeit ist $P(T = 2 \\mid G) = P(T = 2) = p^2 + q^2 = 0{,}52$; direkt: $\\frac{p^2}{w} = 0{,}36\\cdot\\frac{13}{9} = 0{,}52$."
+      }
+    },
+    {
+      "id": "td",
+      "type": "rubric",
+      "part": "d",
+      "review": false,
+      "operator": {
+        "word": "Berechnen",
+        "means": "Ergebnisse von einem Ansatz ausgehend durch Rechenoperationen gewinnen; der Rechenweg muss sichtbar sein."
+      },
+      "md": "Berechnen Sie für $p = 0{,}6$ die Wahrscheinlichkeit, dass $A$ sein Aufschlagspiel ab $0:0$ gewinnt. (4 Punkte)",
+      "solution": "Ohne Einstand gewinnt $A$, wenn er den vierten Punkt macht und $B$ vorher höchstens zwei hat: $4:0$, $4:1$, $4:2$ mit $\\binom30$, $\\binom41$, $\\binom52$ Anordnungen der Punkte vor dem letzten. Das gibt $p^4(1 + 4q + 10q^2) = 0{,}1296\\cdot(1 + 1{,}6 + 1{,}6) = 0{,}1296\\cdot4{,}2 \\approx 0{,}5443$. Einstand wird mit $\\binom63 p^3q^3 = 20\\cdot0{,}013824 = 0{,}27648$ erreicht; danach gewinnt $A$ mit $w = \\frac{9}{13}$, unabhängig vom Weg dorthin (Markov-Eigenschaft). Zusammen $0{,}5443 + 0{,}27648\\cdot\\frac{9}{13} \\approx 0{,}5443 + 0{,}1914 \\approx 0{,}736$.",
+      "criteria": [
+        {
+          "md": "Fälle $4:0$, $4:1$, $4:2$ mit den richtigen Binomialkoeffizienten",
+          "points": 1
+        },
+        {
+          "md": "$P(\\text{Einstand}) = 20\\,p^3q^3$",
+          "points": 1
+        },
+        {
+          "md": "Kombination mit $w$ über die Markov-Eigenschaft",
+          "points": 1
+        },
+        {
+          "md": "Ergebnis $\\approx 0{,}736$",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "numeric",
+        "md": "Mit welcher Wahrscheinlichkeit gewinnt $A$ das Spiel ab $0:0$? (drei Nachkommastellen)",
+        "answer": 0.736,
+        "tolerance": 0.003,
+        "placeholder": "Wahrscheinlichkeit",
+        "explain": "$0{,}1296\\cdot4{,}2 + 20\\cdot0{,}013824\\cdot\\frac{9}{13} \\approx 0{,}5443 + 0{,}1914 \\approx 0{,}736$."
+      }
+    },
+    {
+      "id": "te",
+      "type": "rubric",
+      "part": "e",
+      "review": false,
+      "operator": {
+        "word": "Beurteilen",
+        "means": "Zu einem Sachverhalt ein selbstständiges Urteil unter Verwendung von Fachwissen und Fachmethoden begründet formulieren."
+      },
+      "md": "Ein Verband erwägt die **No-Ad-Regel**: Bei Einstand entscheidet ein einziger Punkt. Beurteilen Sie, wem die Regel nützt; belegen Sie das Urteil allgemein für $p > \\frac12$ und mit dem Zahlenbeispiel. (4 Punkte)",
+      "solution": "Mit No-Ad gewinnt $A$ ab Einstand mit $p$ statt mit $w = \\frac{p^2}{p^2 + q^2}$. Es gilt $w > p \\iff p > p^2 + q^2 \\iff p(1 - p) > q^2 \\iff pq > q^2 \\iff p > q \\iff p > \\frac12$. Die Vorteil-Regel verstärkt also den Vorsprung des besseren Spielers; No-Ad nimmt ihm einen Teil davon. Zahlen: Spielgewinn $0{,}5443 + 0{,}27648\\cdot0{,}6 \\approx 0{,}710$ statt $0{,}736$; dafür dauert es ab Einstand nur einen Punkt statt im Mittel $3{,}85$. Urteil: No-Ad nützt dem schwächeren Spieler (meist dem Rückschläger) und verkürzt die Spiele; wer will, dass sich der bessere Spieler verlässlicher durchsetzt, behält die Vorteil-Regel.",
+      "criteria": [
+        {
+          "md": "Vergleich von $w$ mit $p$ als Kern erkannt",
+          "points": 1
+        },
+        {
+          "md": "Äquivalenzkette $w > p \\iff p > \\frac12$",
+          "points": 1
+        },
+        {
+          "md": "Zahlen $\\approx 0{,}710$ gegen $0{,}736$",
+          "points": 1
+        },
+        {
+          "md": "Urteil: nützt dem Schwächeren, kürzere Spiele",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "md": "Für welche $p$ gewinnt der Aufschläger ab Einstand mit der Vorteil-Regel häufiger als mit No-Ad?",
+        "options": [
+          {
+            "md": "genau für $p > \\frac12$",
+            "correct": true
+          },
+          {
+            "md": "für alle $p \\in (0, 1)$"
+          },
+          {
+            "md": "für kein $p$"
+          },
+          {
+            "md": "genau für $p < \\frac12$"
+          }
+        ],
+        "explain": "$\\frac{p^2}{p^2 + q^2} > p \\iff p > p^2 + q^2 \\iff pq > q^2 \\iff p > q$."
+      }
+    },
+    {
+      "id": "note",
+      "type": "grade",
+      "md": "Deine Bewertung:"
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "md": "Das Wichtigste:",
+      "points": [
+        "Zerlegung nach dem ersten Schritt liefert Absorptionswahrscheinlichkeiten einer Markov-Kette als Lösung eines linearen Gleichungssystems.",
+        "Ab Einstand ist $\\frac T2$ geometrisch mit $s = p^2 + q^2$; $E(T) = \\frac{2}{p^2 + q^2}$ ist bei $p = \\frac12$ am größten.",
+        "Sieger und Dauer sind unabhängig: Gemischte Paare setzen die Kette zurück, ohne etwas zu verraten.",
+        "Die Vorteil-Regel verstärkt Unterschiede: $\\frac{p^2}{p^2 + q^2} > p$ genau für $p > \\frac12$."
+      ]
+    }
+  ]
+}
