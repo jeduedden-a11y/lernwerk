@@ -257,7 +257,7 @@ final class AppModel {
 
     var puzzleStreak: Int { state.puzzleStreak() }
 
-    func puzzleTierHex(_ tier: Int) -> String { ["#26A65B", "#E8930C", "#E5484D", "#8E4EC6"][max(1, min(4, tier)) - 1] }
+    func puzzleTierHex(_ tier: Int) -> String { ["#26A65B", "#E8930C", "#E5484D", "#8E4EC6", "#463E7A"][PuzzleScore.clamp(tier) - 1] }
 
     func puzzleURL(_ puzzle: PuzzleRef) -> String { "lw://app/" + (puzzle.file ?? "puzzles/index.json") }
 

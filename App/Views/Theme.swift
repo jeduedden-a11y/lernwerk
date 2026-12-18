@@ -17,6 +17,12 @@ extension Color {
 }
 
 extension Color {
+    /// One colour for light and one for dark appearance.
+    static func appearance(light: String, dark: String) -> Color {
+        let l = UIColor(Color(hex: light)), d = UIColor(Color(hex: dark))
+        return Color(UIColor { $0.userInterfaceStyle == .dark ? d : l })
+    }
+
     /// The bright variant of a pigment for dark surfaces: same hue, a little less saturation, and as bright as every
     /// other pigment (relative luminance about 0.4), so no colour shouts and none sinks into the black.
     static func glow(_ hex: String) -> Color {
@@ -415,14 +421,19 @@ struct GoalRing: View {
     }
 }
 
-/// The four training levels. Their colours run like a heat scale: green, amber, red, purple.
+/// The four training levels and, for puzzles, a fifth. Their colours run like a heat scale: green, amber, red,
+/// purple. Meister has no hue of its own: ink in light appearance, chalk in dark, so the scale ends where the text
+/// colour is.
 struct Level: Identifiable, Hashable {
     let value: Int
-    init(_ value: Int) { self.value = max(1, min(4, value)) }
+    init(_ value: Int) { self.value = max(1, min(5, value)) }
     var id: Int { value }
+    /// The training levels Leicht to Experte.
     static let all: [Level] = (1...4).map { Level($0) }
+    /// The puzzle tiers, Leicht to Meister.
+    static let tiers: [Level] = (1...5).map { Level($0) }
 
-    var name: String { ["Leicht", "Mittel", "Schwer", "Experte"][value - 1] }
+    var name: String { ["Leicht", "Mittel", "Schwer", "Experte", "Meister"][value - 1] }
 
     var blurb: String {
         [
@@ -430,27 +441,37 @@ struct Level: Identifiable, Hashable {
             "Zwei, drei Schritte und weniger glatte Werte.",
             "Umgekehrt gefragt, mehrere Ideen verbunden.",
             "Transfer, Begründen, Fallen erkennen.",
+            "Mehrteilige Aufgaben, jeder Teil baut auf dem vorigen auf.",
         ][value - 1]
     }
+
+    /// Ink #2E2A4F (13.5:1 on white) and chalk #D9D5F2 (12.0:1 on the dark card).
+    private static let ink = Color.appearance(light: "#2E2A4F", dark: "#D9D5F2")
+    private static let ink2 = Color.appearance(light: "#463E7A", dark: "#B7B0E6")
 
     var colors: [Color] {
         switch value {
         case 1: return [Color(hex: "#26A65B"), Color(hex: "#1E9E8F")]
         case 2: return [Color(hex: "#E8930C"), Color(hex: "#E0661B")]
         case 3: return [Color(hex: "#E5484D"), Color(hex: "#C2255C")]
-        default: return [Color(hex: "#8E4EC6"), Color(hex: "#5B5BD6")]
+        case 4: return [Color(hex: "#8E4EC6"), Color(hex: "#5B5BD6")]
+        default: return [Self.ink, Self.ink2]
         }
     }
 
-    /// Darker stops of the same hues for the badge, so its white label keeps at least 4.5:1 in both appearances.
+    /// Darker stops of the same hues for the badge, so its label keeps at least 4.5:1 in both appearances.
     var badgeColors: [Color] {
         switch value {
         case 1: return [Color(hex: "#1F864A"), Color(hex: "#198478")]
         case 2: return [Color(hex: "#A56809"), Color(hex: "#BF5717")]
         case 3: return [Color(hex: "#D24247"), Color(hex: "#C2255C")]
-        default: return [Color(hex: "#8E4EC6"), Color(hex: "#5B5BD6")]
+        case 4: return [Color(hex: "#8E4EC6"), Color(hex: "#5B5BD6")]
+        default: return [Self.ink, Self.ink2]
         }
     }
+
+    /// The label on the badge: white, on the chalk of Meister in dark appearance deep ink (#1F1B33, 11.7:1).
+    var badgeText: Color { value == 5 ? Color.appearance(light: "#FFFFFF", dark: "#1F1B33") : .white }
 
     var gradient: LinearGradient { LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing) }
 
@@ -486,15 +507,15 @@ struct LevelBadge: View {
     var body: some View {
         HStack(spacing: 6) {
             HStack(alignment: .bottom, spacing: 2) {
-                ForEach(Level.all) { lv in
+                ForEach(level.value > 4 ? Level.tiers : Level.all) { lv in
                     RoundedRectangle(cornerRadius: 1, style: .continuous)
-                        .fill(Color.white.opacity(lv.value <= level.value ? 1 : 0.38))
+                        .fill(level.badgeText.opacity(lv.value <= level.value ? 1 : 0.38))
                         .frame(width: 3, height: 4 + 2 * CGFloat(lv.value))
                 }
             }
             Text(level.name).font(.subheadline.weight(.bold))
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(level.badgeText)
         .padding(.horizontal, 12)
         .padding(.vertical, 5)
         .background(LinearGradient(colors: level.badgeColors, startPoint: .topLeading, endPoint: .bottomTrailing), in: .capsule)

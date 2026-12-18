@@ -48,7 +48,7 @@ public struct PuzzleFile: Codable, Sendable, Equatable {
 public struct PuzzleRef: Codable, Hashable, Sendable, Identifiable {
     public var id: String
     public var title: String
-    /// 1 Leicht, 2 Mittel, 3 Schwer, 4 Experte.
+    /// 1 Leicht, 2 Mittel, 3 Schwer, 4 Experte, 5 Meister.
     public var tier: Int
     public var category: String
     /// One line for the list, without giving anything away.
@@ -66,24 +66,63 @@ public struct PuzzleRef: Codable, Hashable, Sendable, Identifiable {
     }
 }
 
+/// One part a), b), c) of a puzzle in several parts (Meister): hints opened, its solution shown, solved.
+public struct PuzzlePart: Codable, Hashable, Sendable {
+    public var hints: Int
+    public var revealed: Bool
+    public var solved: Bool
+
+    public init(hints: Int = 0, revealed: Bool = false, solved: Bool = false) {
+        self.hints = hints
+        self.revealed = revealed
+        self.solved = solved
+    }
+
+    enum CodingKeys: String, CodingKey { case hints, revealed, solved }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        hints = (try? c.decode(Int.self, forKey: .hints)) ?? 0
+        revealed = (try? c.decode(Bool.self, forKey: .revealed)) ?? false
+        solved = (try? c.decode(Bool.self, forKey: .solved)) ?? false
+    }
+
+    /// Share of the part's points: solved alone 1, with a hint 0.5, after its solution was shown nothing.
+    public var share: Double { solved && !revealed ? (hints > 0 ? 0.5 : 1) : 0 }
+
+    /// Two reports of the same part: hints and a shown solution only add up.
+    public static func merged(_ a: [PuzzlePart]?, _ b: [PuzzlePart]?) -> [PuzzlePart]? {
+        guard let a, !a.isEmpty else { return b }
+        guard let b, !b.isEmpty else { return a }
+        return (0..<max(a.count, b.count)).map { i in
+            let x = i < a.count ? a[i] : PuzzlePart(), y = i < b.count ? b[i] : PuzzlePart()
+            return PuzzlePart(hints: max(x.hints, y.hints), revealed: x.revealed || y.revealed, solved: x.solved || y.solved)
+        }
+    }
+}
+
 /// What the runtime reports about the puzzle on screen: after a hint, after the solution was shown, after solving.
-/// hints counts the hints opened in this attempt, including those shown again from earlier attempts.
+/// hints counts the hints opened in this attempt, including those shown again from earlier attempts. A puzzle in
+/// several parts also sends its parts; it counts as solved once every part is through and at least one was solved
+/// without its solution, and its points are shared out over the parts.
 public struct PuzzleInfo: Codable, Sendable, Equatable {
     public var id: String
     public var solved: Bool
     public var hints: Int
     public var revealed: Bool
     public var attempts: Int
+    public var parts: [PuzzlePart]?
 
-    public init(id: String, solved: Bool, hints: Int, revealed: Bool, attempts: Int) {
+    public init(id: String, solved: Bool, hints: Int, revealed: Bool, attempts: Int, parts: [PuzzlePart]? = nil) {
         self.id = id
         self.solved = solved
         self.hints = hints
         self.revealed = revealed
         self.attempts = attempts
+        self.parts = parts
     }
 
-    enum CodingKeys: String, CodingKey { case id, solved, hints, revealed, attempts }
+    enum CodingKeys: String, CodingKey { case id, solved, hints, revealed, attempts, parts }
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -92,6 +131,7 @@ public struct PuzzleInfo: Codable, Sendable, Equatable {
         hints = (try? c.decode(Int.self, forKey: .hints)) ?? 0
         revealed = (try? c.decode(Bool.self, forKey: .revealed)) ?? false
         attempts = (try? c.decode(Int.self, forKey: .attempts)) ?? 0
+        parts = try? c.decodeIfPresent([PuzzlePart].self, forKey: .parts)
     }
 }
 
@@ -110,6 +150,8 @@ public struct PuzzleRecord: Codable, Hashable, Sendable {
     public var revealed: Bool = false
     /// Answers checked in the attempt that solved it.
     public var attempts: Int = 0
+    /// A puzzle in several parts: what happened to each part so far, so a new start keeps hints and shown solutions.
+    public var parts: [PuzzlePart]?
     public var updatedAt: Date
 
     public init(tier: Int, updatedAt: Date = Date()) {
@@ -121,7 +163,7 @@ public struct PuzzleRecord: Codable, Hashable, Sendable {
     /// Solved by oneself: the solution was not shown first. Only these count for the streak.
     public var solvedOwn: Bool { solvedAt != nil && points > 0 }
 
-    enum CodingKeys: String, CodingKey { case tier, solvedAt, solvedDay, points, hints, revealed, attempts, updatedAt }
+    enum CodingKeys: String, CodingKey { case tier, solvedAt, solvedDay, points, hints, revealed, attempts, parts, updatedAt }
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -132,6 +174,7 @@ public struct PuzzleRecord: Codable, Hashable, Sendable {
         hints = (try? c.decode(Int.self, forKey: .hints)) ?? 0
         revealed = (try? c.decode(Bool.self, forKey: .revealed)) ?? false
         attempts = (try? c.decode(Int.self, forKey: .attempts)) ?? 0
+        parts = try? c.decodeIfPresent([PuzzlePart].self, forKey: .parts)
         updatedAt = (try? c.decode(Date.self, forKey: .updatedAt)) ?? .distantPast
     }
 
@@ -147,6 +190,7 @@ public struct PuzzleRecord: Codable, Hashable, Sendable {
             var r = a.updatedAt >= b.updatedAt ? a : b
             r.hints = max(a.hints, b.hints)
             r.revealed = a.revealed || b.revealed
+            r.parts = PuzzlePart.merged(a.parts, b.parts)
             r.updatedAt = max(a.updatedAt, b.updatedAt)
             return r
         }
@@ -154,17 +198,27 @@ public struct PuzzleRecord: Codable, Hashable, Sendable {
 }
 
 public enum PuzzleScore {
-    public static let tierNames = ["Leicht", "Mittel", "Schwer", "Experte"]
+    public static let tierNames = ["Leicht", "Mittel", "Schwer", "Experte", "Meister"]
+    public static let maxTier = 5
 
-    public static func tierName(_ tier: Int) -> String { tierNames[max(1, min(4, tier)) - 1] }
+    public static func clamp(_ tier: Int) -> Int { max(1, min(maxTier, tier)) }
 
-    /// Points of a tier: 10, 20, 40, 80.
-    public static func base(tier: Int) -> Int { 10 << (max(1, min(4, tier)) - 1) }
+    public static func tierName(_ tier: Int) -> String { tierNames[clamp(tier) - 1] }
+
+    /// Points of a tier: 10, 20, 40, 80, 160.
+    public static func base(tier: Int) -> Int { 10 << (clamp(tier) - 1) }
 
     /// With a hint half the points, after the solution was shown none.
     public static func points(tier: Int, hints: Int, revealed: Bool) -> Int {
         if revealed { return 0 }
         return hints > 0 ? base(tier: tier) / 2 : base(tier: tier)
+    }
+
+    /// A puzzle in several parts: every part carries the same share of the points, by what happened to it.
+    public static func points(tier: Int, parts: [PuzzlePart]) -> Int {
+        guard !parts.isEmpty else { return 0 }
+        let share = parts.reduce(0) { $0 + $1.share } / Double(parts.count)
+        return Int((Double(base(tier: tier)) * share).rounded())
     }
 }
 
@@ -199,19 +253,21 @@ public struct PuzzleLevel: Equatable, Sendable {
     public var title: String { Self.titles[min(level, Self.titles.count) - 1] }
 }
 
-/// A random puzzle that fits the puzzle level: levels 1 to 3 mostly Leicht, 4 to 6 Mittel, 7 to 9 Schwer, from 10 on
-/// Experte, and now and then one tier lighter or harder. Only open puzzles count (not solved, solution not shown).
+/// A random puzzle that fits the puzzle level: levels 1 to 3 mostly Leicht, 4 to 6 Mittel, 7 to 9 Schwer, 10 to 12
+/// Experte, from 13 on Meister, and now and then one tier lighter or harder. Only open puzzles count (not solved,
+/// solution not shown).
 public enum PuzzlePick {
     /// The tier that fits a puzzle level.
-    public static func tier(level: Int) -> Int { min(4, (max(1, level) - 1) / 3 + 1) }
+    public static func tier(level: Int) -> Int { min(PuzzleScore.maxTier, (max(1, level) - 1) / 3 + 1) }
 
-    /// Shares of the four tiers: the fitting tier 70 percent, one harder 20, one lighter 10. At the edges the share of
+    /// Shares of the five tiers: the fitting tier 70 percent, one harder 20, one lighter 10. At the edges the share of
     /// the missing neighbour goes to the fitting tier.
     public static func weights(level: Int) -> [Double] {
+        let top = PuzzleScore.maxTier
         let home = tier(level: level)
-        var w = [0.0, 0.0, 0.0, 0.0]
+        var w = [Double](repeating: 0, count: top)
         w[home - 1] = 0.7
-        if home < 4 { w[home] = 0.2 } else { w[home - 1] += 0.2 }
+        if home < top { w[home] = 0.2 } else { w[home - 1] += 0.2 }
         if home > 1 { w[home - 2] = 0.1 } else { w[home - 1] += 0.1 }
         return w
     }
@@ -228,16 +284,17 @@ public enum PuzzlePick {
                                                         excluding: String? = nil, using rng: inout G) -> PuzzleRef? {
         let open = puzzles.filter { $0.id != excluding && isOpen(records[$0.id]) }
         guard !open.isEmpty else { return nil }
-        let byTier = Dictionary(grouping: open) { max(1, min(4, $0.tier)) }
+        let top = PuzzleScore.maxTier
+        let byTier = Dictionary(grouping: open) { PuzzleScore.clamp($0.tier) }
         var w = weights(level: level)
-        for t in 1...4 where byTier[t] == nil { w[t - 1] = 0 }
+        for t in 1...top where byTier[t] == nil { w[t - 1] = 0 }
         let sum = w.reduce(0, +)
         let home = tier(level: level)
         var pick: Int
         if sum > 0 {
-            pick = (1...4).last { w[$0 - 1] > 0 } ?? home
+            pick = (1...top).last { w[$0 - 1] > 0 } ?? home
             var x = Double.random(in: 0..<sum, using: &rng)
-            for t in 1...4 where w[t - 1] > 0 {
+            for t in 1...top where w[t - 1] > 0 {
                 if x < w[t - 1] { pick = t; break }
                 x -= w[t - 1]
             }
@@ -302,8 +359,9 @@ extension LearnerState {
     public mutating func recordPuzzle(_ info: PuzzleInfo, tier: Int, now: Date = Date(), calendar: Calendar = .current) -> Int {
         var r = puzzles[info.id] ?? PuzzleRecord(tier: tier, updatedAt: now)
         guard !r.isSolved else { return 0 }
-        r.tier = max(1, min(4, tier))
+        r.tier = PuzzleScore.clamp(tier)
         r.hints = max(r.hints, info.hints)
+        r.parts = PuzzlePart.merged(r.parts, info.parts)
         r.revealed = r.revealed || info.revealed
         r.updatedAt = now
         var gained = 0
@@ -311,7 +369,12 @@ extension LearnerState {
             r.solvedAt = now
             r.solvedDay = DayKey.key(for: now, calendar: calendar)
             r.attempts = info.attempts
-            r.points = PuzzleScore.points(tier: r.tier, hints: r.hints, revealed: r.revealed)
+            if let parts = r.parts, !parts.isEmpty {
+                // a puzzle in parts: a part whose solution was shown earlier gives nothing, even when solved now
+                r.points = r.revealed ? 0 : PuzzleScore.points(tier: r.tier, parts: parts)
+            } else {
+                r.points = PuzzleScore.points(tier: r.tier, hints: r.hints, revealed: r.revealed)
+            }
             gained = r.points
         }
         puzzles[info.id] = r

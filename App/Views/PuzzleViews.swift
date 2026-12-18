@@ -29,7 +29,7 @@ enum PuzzleText {
         let other: String
         switch tier {
         case 1: other = "ab und zu Mittel"
-        case 4: other = "ab und zu Schwer"
+        case 5: other = "ab und zu Experte"
         default: other = "ab und zu eine Stufe leichter oder schwerer"
         }
         return "Zufällig passt zu Level \(level): meist \(PuzzleScore.tierName(tier)), \(other)."
@@ -77,13 +77,13 @@ struct PuzzleStatsRow: View {
     }
 }
 
-/// Solved puzzles per tier as four short bars; each opens the list on its tier.
+/// Solved puzzles per tier as five short bars; each opens the list on its tier.
 struct PuzzleTierBars: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
         HStack(spacing: 10) {
-            ForEach(Level.all) { lv in
+            ForEach(Level.tiers) { lv in
                 let all = model.puzzles.filter { $0.tier == lv.value }
                 let solved = all.filter { model.state.puzzles[$0.id]?.isSolved == true }.count
                 NavigationLink(value: PuzzleRoute(tier: lv.value)) {
@@ -309,18 +309,20 @@ struct PuzzleListView: View {
                         stat("\(model.state.bestPuzzleStreak())", "längste Serie")
                         stat("\(model.state.puzzlePoints)", "Punkte")
                     }
-                    Text("Leicht 10, Mittel 20, Schwer 40, Experte 80 Punkte. Mit Tipp gibt es die Hälfte, nach einem Blick in die Lösung nichts. Jeder Tag mit einem selbst gelösten Rätsel verlängert die Serie.")
+                    Text("Leicht 10, Mittel 20, Schwer 40, Experte 80, Meister 160 Punkte. Mit Tipp gibt es die Hälfte, nach einem Blick in die Lösung nichts; Meister-Rätsel haben mehrere Teile und werden je Teil so gezählt. Jeder Tag mit einem selbst gelösten Rätsel verlängert die Serie.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .card()
 
-                Picker("Stufe", selection: $tier) {
-                    Text("Alle").tag(0)
-                    ForEach(Level.all) { lv in Text(lv.name).tag(lv.value) }
+                // six choices are too many segments for an iPhone, so the tiers are chips like the categories below
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        chip(title: "Alle Stufen", symbol: "square.stack", on: tier == 0) { tier = 0 }
+                        ForEach(Level.tiers) { lv in tierChip(lv) }
+                    }
                 }
-                .pickerStyle(.segmented)
 
                 if let categories = model.puzzleIndex?.categories, !categories.isEmpty {
                     ScrollView(.horizontal, showsIndicators: false) {
@@ -380,6 +382,33 @@ struct PuzzleListView: View {
             Text(value).font(.headline.monospacedDigit())
             Text(label).font(.caption).foregroundStyle(.secondary)
         }
+    }
+
+    /// A tier: its rising bars in front of the name, filled in the colours of the tier when chosen.
+    private func tierChip(_ lv: Level) -> some View {
+        let on = tier == lv.value
+        return Button { tier = on ? 0 : lv.value } label: {
+            HStack(spacing: 6) {
+                HStack(alignment: .bottom, spacing: 1.5) {
+                    ForEach(1...lv.value, id: \.self) { k in
+                        RoundedRectangle(cornerRadius: 1, style: .continuous)
+                            .frame(width: 2.5, height: 3 + 1.6 * CGFloat(k))
+                    }
+                }
+                .foregroundStyle(on ? AnyShapeStyle(lv.badgeText) : AnyShapeStyle(lv.colors[0]))
+                .accessibilityHidden(true)
+                Text(lv.name)
+            }
+            .font(.subheadline.weight(.semibold))
+            .padding(.horizontal, 12)
+            .padding(.vertical, 7)
+            .foregroundStyle(on ? lv.badgeText : Color.primary)
+            .background(on ? AnyShapeStyle(LinearGradient(colors: lv.badgeColors, startPoint: .topLeading, endPoint: .bottomTrailing))
+                           : AnyShapeStyle(Color.primary.opacity(0.08)), in: .capsule)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Stufe \(lv.name)")
+        .accessibilityAddTraits(on ? .isSelected : [])
     }
 
     private func chip(title: String, symbol: String, on: Bool, action: @escaping () -> Void) -> some View {

@@ -456,7 +456,8 @@ final class CoreTests: XCTestCase {
         cal.timeZone = TimeZone(identifier: "UTC")!
         let now = Date(timeIntervalSince1970: 1_800_000_000)
         var s = LearnerState()
-        XCTAssertEqual([1, 2, 3, 4].map { PuzzleScore.base(tier: $0) }, [10, 20, 40, 80])
+        XCTAssertEqual([1, 2, 3, 4, 5].map { PuzzleScore.base(tier: $0) }, [10, 20, 40, 80, 160])
+        XCTAssertEqual(PuzzleScore.tierName(5), "Meister")
         // solved straight away: full points, a second report changes nothing
         XCTAssertEqual(s.recordPuzzle(PuzzleInfo(id: "a", solved: true, hints: 0, revealed: false, attempts: 1), tier: 3, now: now, calendar: cal), 40)
         XCTAssertEqual(s.recordPuzzle(PuzzleInfo(id: "a", solved: true, hints: 0, revealed: false, attempts: 1), tier: 3, now: now, calendar: cal), 0)
@@ -475,6 +476,38 @@ final class CoreTests: XCTestCase {
             return XCTFail("puzzle message not parsed")
         }
         XCTAssertEqual(info, PuzzleInfo(id: "d", solved: true, hints: 2, revealed: false, attempts: 3))
+    }
+
+    func testPuzzleInPartsSharesPoints() throws {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        var s = LearnerState()
+        // a) alone, b) with a hint, c) its solution shown: (1 + 0.5 + 0) / 3 of 160
+        let open = [PuzzlePart(), PuzzlePart(hints: 1), PuzzlePart()]
+        s.recordPuzzle(PuzzleInfo(id: "m", solved: false, hints: 1, revealed: false, attempts: 0, parts: open), tier: 5, now: now)
+        let done = [PuzzlePart(solved: true), PuzzlePart(hints: 1, solved: true), PuzzlePart(revealed: true)]
+        XCTAssertEqual(s.recordPuzzle(PuzzleInfo(id: "m", solved: true, hints: 1, revealed: false, attempts: 4, parts: done), tier: 5, now: now), 80)
+        XCTAssertTrue(s.puzzles["m"]?.solvedOwn ?? false)
+
+        // a hint or a shown part from an earlier attempt stays: the new start reports the part clean, it still counts half
+        var t = LearnerState()
+        t.recordPuzzle(PuzzleInfo(id: "n", solved: false, hints: 2, revealed: false, attempts: 0,
+                                  parts: [PuzzlePart(hints: 2), PuzzlePart(revealed: true)]), tier: 5, now: now)
+        let clean = [PuzzlePart(solved: true), PuzzlePart(solved: true)]
+        XCTAssertEqual(t.recordPuzzle(PuzzleInfo(id: "n", solved: true, hints: 0, revealed: false, attempts: 2, parts: clean), tier: 5, now: now), 40)
+
+        // every part shown: the puzzle is closed without points
+        var u = LearnerState()
+        u.recordPuzzle(PuzzleInfo(id: "o", solved: false, hints: 0, revealed: true, attempts: 1,
+                                  parts: [PuzzlePart(revealed: true), PuzzlePart(revealed: true)]), tier: 5, now: now)
+        XCTAssertFalse(PuzzlePick.isOpen(u.puzzles["o"]))
+        XCTAssertEqual(u.puzzlePoints, 0)
+
+        // the parts come through the message bridge
+        guard case .puzzle(let info) = RuntimeMessage.parse(["type": "puzzle", "id": "m", "solved": false, "hints": 1, "revealed": false,
+                                                             "attempts": 0, "parts": [["hints": 1, "revealed": false, "solved": true]]]) else {
+            return XCTFail("puzzle message not parsed")
+        }
+        XCTAssertEqual(info.parts, [PuzzlePart(hints: 1, solved: true)])
     }
 
     func testPuzzleStreakAndLevel() {
@@ -511,14 +544,15 @@ final class CoreTests: XCTestCase {
     }
 
     func testRandomPuzzleFitsLevel() {
-        // level 1 to 3 Leicht, 4 to 6 Mittel, 7 to 9 Schwer, from 10 Experte
-        XCTAssertEqual([1, 3, 4, 6, 7, 9, 10, 15].map { PuzzlePick.tier(level: $0) }, [1, 1, 2, 2, 3, 3, 4, 4])
-        for level in 1...12 {
+        // level 1 to 3 Leicht, 4 to 6 Mittel, 7 to 9 Schwer, 10 to 12 Experte, from 13 Meister
+        XCTAssertEqual([1, 3, 4, 6, 7, 9, 10, 12, 13, 20].map { PuzzlePick.tier(level: $0) }, [1, 1, 2, 2, 3, 3, 4, 4, 5, 5])
+        for level in 1...16 {
             XCTAssertEqual(PuzzlePick.weights(level: level).reduce(0, +), 1, accuracy: 1e-9)
         }
-        XCTAssertEqual(PuzzlePick.weights(level: 5), [0.1, 0.7, 0.2, 0])
-        for (w, e) in zip(PuzzlePick.weights(level: 1), [0.8, 0.2, 0, 0]) { XCTAssertEqual(w, e, accuracy: 1e-9) }
-        for (w, e) in zip(PuzzlePick.weights(level: 11), [0, 0, 0.1, 0.9]) { XCTAssertEqual(w, e, accuracy: 1e-9) }
+        XCTAssertEqual(PuzzlePick.weights(level: 5), [0.1, 0.7, 0.2, 0, 0])
+        for (w, e) in zip(PuzzlePick.weights(level: 1), [0.8, 0.2, 0, 0, 0]) { XCTAssertEqual(w, e, accuracy: 1e-9) }
+        for (w, e) in zip(PuzzlePick.weights(level: 11), [0, 0, 0.1, 0.7, 0.2]) { XCTAssertEqual(w, e, accuracy: 1e-9) }
+        for (w, e) in zip(PuzzlePick.weights(level: 14), [0, 0, 0, 0.1, 0.9]) { XCTAssertEqual(w, e, accuracy: 1e-9) }
 
         let puzzles = (1...4).flatMap { t in (0..<5).map { PuzzleRef(id: "t\(t)-\($0)", title: "R", tier: t, category: "c") } }
         let now = Date(timeIntervalSince1970: 1_800_000_000)

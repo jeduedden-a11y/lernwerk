@@ -671,18 +671,25 @@ body {
   --lv2-a: #e8930c; --lv2-b: #e0661b;
   --lv3-a: #e5484d; --lv3-b: #c2255c;
   --lv4-a: #8e4ec6; --lv4-b: #5b5bd6;
+  /* Meister: no hue of its own, ink in light appearance and chalk in dark, with the label in the opposite */
+  --lv5-a: #2e2a4f; --lv5-b: #463e7a; --lv5-fg: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --lv5-a: #d9d5f2; --lv5-b: #b7b0e6; --lv5-fg: #1f1b33; }
 }
 .lv1 { --lv-a: var(--lv1-a); --lv-b: var(--lv1-b); }
 .lv2 { --lv-a: var(--lv2-a); --lv-b: var(--lv2-b); }
 .lv3 { --lv-a: var(--lv3-a); --lv-b: var(--lv3-b); }
 .lv4 { --lv-a: var(--lv4-a); --lv-b: var(--lv4-b); }
+.lv5 { --lv-a: var(--lv5-a); --lv-b: var(--lv5-b); --lv-fg: var(--lv5-fg); }
 .lw-level {
   display: inline-flex; align-items: center; gap: 6px; margin-left: auto;
   padding: 3px 10px 3px 8px; border-radius: 999px;
   background: linear-gradient(100deg, var(--lv-a), var(--lv-b));
-  color: #fff; font-size: 0.92em; font-weight: 700; letter-spacing: 0.02em; text-transform: none;
+  color: var(--lv-fg, #fff); font-size: 0.92em; font-weight: 700; letter-spacing: 0.02em; text-transform: none;
   text-shadow: 0 1px 1px rgba(0, 0, 0, 0.18);
 }
+.lw-level.lv5 { text-shadow: none; }
 .lw-subtitle .lw-level { margin-left: 0; font-size: 0.8em; vertical-align: 1px; }
 .lw-level .bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; }
 .lw-level .bars i { display: block; width: 3px; border-radius: 1px; background: rgba(255, 255, 255, 0.38); }
@@ -690,7 +697,11 @@ body {
 .lw-level .bars i:nth-child(2) { height: 7px; }
 .lw-level .bars i:nth-child(3) { height: 9px; }
 .lw-level .bars i:nth-child(4) { height: 11px; }
-.lw-level .bars i.on { background: #fff; }
+.lw-level .bars i:nth-child(5) { height: 13px; }
+.lw-level .bars i.on { background: var(--lv-fg, #fff); }
+.lw-level.lv5 .bars { height: 13px; }
+.lw-level.lv5 .bars i { background: color-mix(in srgb, var(--lv-fg) 38%, transparent); }
+.lw-level.lv5 .bars i.on { background: var(--lv-fg); }
 
 /* training header: a band with the whole scale, the current level glowing */
 .lw-head.practice { position: relative; }
@@ -704,6 +715,28 @@ body {
 .lw-head.lv2 .lw-level-band { --lv-end: 50%; }
 .lw-head.lv3 .lw-level-band { --lv-end: 75%; }
 .lw-head.lv4 .lw-level-band { --lv-end: 100%; }
+/* Meister: the whole scale, then a last stretch in ink or chalk */
+.lw-head.lv5 .lw-level-band {
+  background: linear-gradient(90deg, var(--lv1-a), var(--lv2-a) 29%, var(--lv3-a) 53%, var(--lv4-b) 78%, var(--lv5-a));
+}
+
+/* puzzle in parts: one capsule per part; shape tells the state, the letter stays readable in every state */
+.lw-parts { display: flex; gap: 6px; margin-top: 12px; }
+.lw-part {
+  flex: 1; max-width: 72px; height: 28px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+  font-size: 0.82em; font-weight: 750; color: var(--label-2);
+  border: 1.5px solid color-mix(in srgb, var(--label) 18%, transparent);
+  background: transparent;
+}
+.lw-part.current { color: var(--label); border-color: var(--lv-b); border-width: 2.5px; }
+.lw-part.solved { background: linear-gradient(100deg, var(--lv-a), var(--lv-b)); border-color: transparent; color: var(--lv-fg, #fff); }
+.lw-part.half {
+  background: linear-gradient(90deg, var(--lv-a) 50%, transparent 50%); border-color: var(--lv-a); color: var(--label);
+}
+.lw-part.half .lw-part-letter {
+  padding: 0 6px; border-radius: 8px; background: var(--card-solid);
+}
+.lw-part.shown { border-style: dashed; border-color: color-mix(in srgb, var(--label) 50%, transparent); color: var(--label-2); text-decoration: line-through; }
 .lw-head.practice .lw-kicker { color: var(--lv-b); }
 
 /* "one more of this kind" after a generated task */
