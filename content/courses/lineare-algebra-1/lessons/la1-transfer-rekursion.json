@@ -1,0 +1,255 @@
+{
+  "id": "la1-transfer-rekursion",
+  "title": "Transfer: Rekursionen als Vektorraum",
+  "subtitle": "Folgenraum, Begleitmatrix und Verschiebung · 20 Punkte",
+  "unit": "P.",
+  "steps": [
+    {
+      "id": "rahmen",
+      "type": "text",
+      "label": "Transferaufgabe",
+      "md": "**Transferaufgabe.** Die Situation kommt in der Vorlesung so nicht vor; du brauchst nur Begriffe und Sätze, die du kennst, in einem neuen Zusammenhang. Wie in der Klausur gilt: keine Hilfsmittel, mindestens zwei Teile sind Beweise. Löse jede Teilaufgabe zuerst auf Papier oder im Notizblatt, dann prüft Lernwerk die Kontrollfrage, zeigt den **Erwartungshorizont**, und du hakst ab, was deine Lösung enthält. Bewertet wird mit Punkten."
+    },
+    {
+      "id": "material",
+      "type": "text",
+      "label": "Ausgangslage",
+      "md": "Sei $\\mathbb R^{\\mathbb N_0}$ der Vektorraum aller reellen Folgen $a = (a_n)_{n \\ge 0}$ mit gliedweiser Addition und Skalarmultiplikation. Betrachtet wird\n\n$$V = \\{a \\in \\mathbb R^{\\mathbb N_0} : a_{n+3} = 5a_{n+2} - 8a_{n+1} + 4a_n \\text{ für alle } n \\ge 0\\}.$$\n\nFasst man drei aufeinanderfolgende Glieder zu $x_n = (a_n, a_{n+1}, a_{n+2})^T$ zusammen, so gilt $x_{n+1} = Ax_n$ mit der **Begleitmatrix**\n\n$$A = \\begin{pmatrix}0&1&0\\\\0&0&1\\\\4&-8&5\\end{pmatrix}.$$\n\nWeiter seien $\\Phi: V \\to \\mathbb R^3$, $\\Phi(a) = (a_0, a_1, a_2)^T$, und die **Verschiebung** $S$, die einer Folge $(a_n)_{n \\ge 0}$ die Folge $(a_{n+1})_{n \\ge 0}$ zuordnet.\n\nAllgemein heißt für einen Körper $K$ und $c_0, \\dots, c_{m-1} \\in K$ die Matrix\n\n$$C = \\begin{pmatrix}0&1&&\\\\&\\ddots&\\ddots&\\\\&&0&1\\\\c_0&c_1&\\cdots&c_{m-1}\\end{pmatrix} \\in K^{m \\times m}$$\n\neine **Begleitmatrix**: Einsen direkt oberhalb der Diagonale, in der letzten Zeile die $c_i$, sonst Nullen."
+    },
+    {
+      "id": "ta",
+      "type": "rubric",
+      "part": "a",
+      "review": false,
+      "operator": {
+        "word": "Beweisen",
+        "means": "Eine Aussage nach gültigen Schlussregeln lückenlos herleiten."
+      },
+      "md": "Beweisen Sie, dass $V$ ein Untervektorraum von $\\mathbb R^{\\mathbb N_0}$ und $\\Phi$ ein Isomorphismus ist. Folgern Sie $\\dim V = 3$.",
+      "solution": "**Unterraum.** Die Nullfolge erfüllt die Rekursion. Sind $a, b \\in V$ und $\\lambda \\in \\mathbb R$, so gilt für alle $n$\n\n$$(a + \\lambda b)_{n+3} = a_{n+3} + \\lambda b_{n+3} = 5(a + \\lambda b)_{n+2} - 8(a + \\lambda b)_{n+1} + 4(a + \\lambda b)_n,$$\n\nweil die Bedingung in den Gliedern linear ist; also $a + \\lambda b \\in V$. (Kürzer: $V$ ist der Kern der linearen Abbildung $a \\mapsto (a_{n+3} - 5a_{n+2} + 8a_{n+1} - 4a_n)_{n \\ge 0}$.)\n\n**Linear** ist $\\Phi$, weil Ablesen von Gliedern mit Summen und Vielfachen verträglich ist.\n\n**Injektiv.** Sei $\\Phi(a) = 0$, also $a_0 = a_1 = a_2 = 0$. Sind $a_n, a_{n+1}, a_{n+2}$ null, so auch $a_{n+3} = 5a_{n+2} - 8a_{n+1} + 4a_n = 0$; per Induktion ist $a = 0$, also $\\ker \\Phi = \\{0\\}$.\n\n**Surjektiv.** Zu $(s_0, s_1, s_2)^T \\in \\mathbb R^3$ setze $a_0 = s_0$, $a_1 = s_1$, $a_2 = s_2$ und definiere $a_{n+3}$ rekursiv durch die Gleichung. Diese Folge liegt in $V$, und $\\Phi(a) = (s_0, s_1, s_2)^T$.\n\nAlso ist $\\Phi$ ein Isomorphismus und $\\dim V = \\dim \\mathbb R^3 = 3$, obwohl $\\mathbb R^{\\mathbb N_0}$ unendlichdimensional ist.",
+      "criteria": [
+        {
+          "md": "Nullfolge in $V$ und Abgeschlossenheit unter Summen und Vielfachen (oder $V$ als Kern einer linearen Abbildung)",
+          "points": 1
+        },
+        {
+          "md": "Linearität von $\\Phi$",
+          "points": 1
+        },
+        {
+          "md": "Injektivität: aus $a_0 = a_1 = a_2 = 0$ per Induktion $a = 0$",
+          "points": 1
+        },
+        {
+          "md": "Surjektivität: rekursive Konstruktion zu beliebigen Startwerten",
+          "points": 1
+        },
+        {
+          "md": "$\\dim V = 3$ über den Isomorphismus gefolgert",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "md": "Welches Argument zeigt, dass $\\Phi$ injektiv ist?",
+        "options": [
+          {
+            "md": "Die Rekursion legt jedes Glied durch die drei vorherigen fest; aus $a_0 = a_1 = a_2 = 0$ folgt per Induktion $a_n = 0$ für alle $n$",
+            "correct": true
+          },
+          {
+            "md": "$V$ und $\\mathbb R^3$ haben dieselbe Dimension, also ist jede lineare Abbildung dazwischen injektiv",
+            "why": "Zirkulär: $\\dim V = 3$ soll erst aus dem Isomorphismus folgen. Außerdem ist nicht jede lineare Abbildung zwischen gleich großen Räumen injektiv, die Nullabbildung etwa nicht."
+          },
+          {
+            "md": "$\\det A = 4 \\neq 0$",
+            "why": "Die Invertierbarkeit von $A$ erlaubt, die Folge nach links fortzusetzen; mit dem Kern von $\\Phi$ hat sie nichts zu tun."
+          },
+          {
+            "md": "Weil $\\Phi(0) = 0$ gilt",
+            "why": "Das gilt für jede lineare Abbildung, auch für nicht injektive."
+          }
+        ],
+        "explain": "Ist $\\Phi(a) = 0$, so sind die ersten drei Glieder null; die Rekursion gibt $a_3 = 0$, dann $a_4 = 0$ und so fort. Also ist $\\ker \\Phi = \\{0\\}$."
+      }
+    },
+    {
+      "id": "tb",
+      "type": "rubric",
+      "part": "b",
+      "review": false,
+      "operator": {
+        "word": "Zeigen",
+        "means": "Eine Aussage nach gültigen Schlussregeln, Berechnungen oder Herleitungen bestätigen."
+      },
+      "md": "Zeigen Sie, dass $S$ eine lineare Abbildung $V \\to V$ ist und dass $\\Phi \\circ S = A \\circ \\Phi$ gilt. Was bedeutet das für eine Darstellungsmatrix von $S$? Berechnen Sie $\\chi_A$ und zerlegen Sie es in Linearfaktoren.",
+      "solution": "Ist $a \\in V$, so gilt die Rekursion für alle $n \\ge 0$, insbesondere an der Stelle $n + 1$: $a_{n+4} = 5a_{n+3} - 8a_{n+2} + 4a_{n+1}$. Das ist die Rekursion für $b = S(a)$ mit $b_n = a_{n+1}$, also $S(a) \\in V$. Linear ist $S$, weil gliedweise gerechnet wird. Weiter ist\n\n$$\\Phi(S(a)) = (a_1, a_2, a_3)^T = x_1 = Ax_0 = A\\,\\Phi(a).$$\n\nMit der Basis $\\mathcal B = \\big(\\Phi^{-1}(e_1), \\Phi^{-1}(e_2), \\Phi^{-1}(e_3)\\big)$ von $V$ heißt das: $A = M_{\\mathcal B}(S)$ ist die Darstellungsmatrix der Verschiebung. Entwicklung nach der ersten Spalte:\n\n$$\\chi_A(\\lambda) = \\det\\begin{pmatrix}\\lambda&-1&0\\\\0&\\lambda&-1\\\\-4&8&\\lambda-5\\end{pmatrix} = \\lambda\\big(\\lambda(\\lambda - 5) + 8\\big) - 4 = \\lambda^3 - 5\\lambda^2 + 8\\lambda - 4.$$\n\n$\\lambda = 1$ ist Nullstelle ($1 - 5 + 8 - 4 = 0$), Polynomdivision gibt $\\lambda^2 - 4\\lambda + 4$, also $\\chi_A(\\lambda) = (\\lambda - 1)(\\lambda - 2)^2$. Die Koeffizienten stammen aus der Rekursion; das gilt für jede Begleitmatrix.",
+      "criteria": [
+        {
+          "md": "$S(a) \\in V$: Rekursion an der Stelle $n + 1$; Linearität",
+          "points": 1
+        },
+        {
+          "md": "$\\Phi \\circ S = A \\circ \\Phi$ und Deutung: $A$ ist Darstellungsmatrix von $S$ bezüglich $\\Phi^{-1}(e_1), \\Phi^{-1}(e_2), \\Phi^{-1}(e_3)$",
+          "points": 1
+        },
+        {
+          "md": "$\\chi_A(\\lambda) = \\lambda^3 - 5\\lambda^2 + 8\\lambda - 4$ korrekt berechnet",
+          "points": 1
+        },
+        {
+          "md": "Zerlegung $(\\lambda - 1)(\\lambda - 2)^2$",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "numeric",
+        "md": "Welche Zahl ist doppelte Nullstelle von $\\chi_A$?",
+        "answer": 2,
+        "tolerance": 0,
+        "placeholder": "Zahl",
+        "explain": "$\\chi_A(\\lambda) = \\lambda^3 - 5\\lambda^2 + 8\\lambda - 4 = (\\lambda - 1)(\\lambda - 2)^2$: $2$ ist doppelte, $1$ einfache Nullstelle. Probe über die Spur: $1 + 2 + 2 = 5 = \\operatorname{Spur} A$."
+      }
+    },
+    {
+      "id": "tc",
+      "type": "rubric",
+      "part": "c",
+      "review": false,
+      "operator": {
+        "word": "Beweisen",
+        "means": "Eine Aussage nach gültigen Schlussregeln lückenlos herleiten."
+      },
+      "md": "Beweisen Sie: Ist $C \\in K^{m \\times m}$ eine Begleitmatrix und $\\lambda$ ein Eigenwert von $C$, so ist $\\operatorname{Eig}(C, \\lambda)$ eindimensional. Entscheiden Sie damit, ob $A$ diagonalisierbar ist.",
+      "solution": "Sei $Cx = \\lambda x$ mit $x = (x_1, \\dots, x_m)^T$. Die Zeilen $1$ bis $m - 1$ von $C$ ergeben $(Cx)_i = x_{i+1}$, also $x_{i+1} = \\lambda x_i$ für $i = 1, \\dots, m - 1$ und damit\n\n$$x = x_1\\,(1, \\lambda, \\lambda^2, \\dots, \\lambda^{m-1})^T.$$\n\nJeder Eigenvektor ist also ein Vielfaches von $v_\\lambda = (1, \\lambda, \\dots, \\lambda^{m-1})^T$: $\\operatorname{Eig}(C, \\lambda) \\subseteq \\operatorname{span}(v_\\lambda)$. Weil $\\lambda$ Eigenwert ist, ist der Eigenraum nicht $\\{0\\}$, also gleich $\\operatorname{span}(v_\\lambda)$ und eindimensional. (Gleichwertig: Die ersten $m - 1$ Zeilen von $C - \\lambda I$ sind linear unabhängig, also $\\operatorname{Rang}(C - \\lambda I) \\ge m - 1$.)\n\nFür $A$: Der Eigenwert $2$ hat algebraische Vielfachheit $2$, aber geometrische Vielfachheit $1$. Die Eigenraumdimensionen summieren sich zu $1 + 1 = 2 < 3$; $A$ ist **nicht** diagonalisierbar. Allgemein ist eine Begleitmatrix genau dann diagonalisierbar, wenn ihr charakteristisches Polynom über $K$ in paarweise verschiedene Linearfaktoren zerfällt.",
+      "criteria": [
+        {
+          "md": "Eigenwertgleichung zeilenweise gelesen: $x_{i+1} = \\lambda x_i$",
+          "points": 1
+        },
+        {
+          "md": "$x = x_1(1, \\lambda, \\dots, \\lambda^{m-1})^T$, also $\\dim \\operatorname{Eig}(C, \\lambda) = 1$",
+          "points": 1
+        },
+        {
+          "md": "Beim Eigenwert $2$: geometrische Vielfachheit $1$, algebraische $2$",
+          "points": 1
+        },
+        {
+          "md": "Entscheidung: nicht diagonalisierbar, mit Kriterium begründet",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "md": "Welche Aussage über $\\operatorname{Eig}(A, 2)$ ist richtig?",
+        "options": [
+          {
+            "md": "$\\operatorname{Eig}(A, 2) = \\operatorname{span}\\big((1, 2, 4)^T\\big)$",
+            "correct": true
+          },
+          {
+            "md": "$\\operatorname{Eig}(A, 2)$ ist zweidimensional, weil $2$ doppelte Nullstelle von $\\chi_A$ ist",
+            "why": "Die algebraische Vielfachheit ist nur eine obere Schranke für die Dimension des Eigenraums."
+          },
+          {
+            "md": "$\\operatorname{Eig}(A, 2) = \\operatorname{span}\\big((1, 1, 1)^T\\big)$",
+            "why": "$(1, 1, 1)^T$ gehört zum Eigenwert $1$."
+          },
+          {
+            "md": "$\\operatorname{Eig}(A, 2) = \\{0\\}$",
+            "why": "$2$ ist Nullstelle von $\\chi_A$, also Eigenwert; der Eigenraum ist nicht trivial."
+          }
+        ],
+        "explain": "Nach dem Beweis ist jeder Eigenvektor ein Vielfaches von $(1, \\lambda, \\lambda^2)^T$, für $\\lambda = 2$ also von $(1, 2, 4)^T$. Probe: $A(1, 2, 4)^T = (2, 4, 8)^T$."
+      }
+    },
+    {
+      "id": "td",
+      "type": "rubric",
+      "part": "d",
+      "review": false,
+      "operator": {
+        "word": "Zeigen",
+        "means": "Eine Aussage nach gültigen Schlussregeln, Berechnungen oder Herleitungen bestätigen."
+      },
+      "md": "Zeigen Sie, dass die Folgen $u = (1)_{n \\ge 0}$, $v = (2^n)_{n \\ge 0}$ und $w = (n\\,2^n)_{n \\ge 0}$ in $V$ liegen und eine Basis $\\mathcal C = (u, v, w)$ von $V$ bilden. Bestimmen Sie $M_{\\mathcal C}(S)$.",
+      "solution": "**In $V$.** Für $u$: $1 = 5 - 8 + 4$. Für $v$ nach Division durch $2^n$: $8 = 5 \\cdot 4 - 8 \\cdot 2 + 4$. Für $w$ nach Division durch $2^n$ ist zu zeigen $8(n + 3) = 20(n + 2) - 16(n + 1) + 4n$; beide Seiten sind $8n + 24$.\n\n**Basis.** Wegen $\\dim V = 3$ genügt lineare Unabhängigkeit, und die prüft man unter dem Isomorphismus $\\Phi$: $\\Phi(u) = (1, 1, 1)^T$, $\\Phi(v) = (1, 2, 4)^T$, $\\Phi(w) = (0, 2, 8)^T$ und\n\n$$\\det\\begin{pmatrix}1&1&0\\\\1&2&2\\\\1&4&8\\end{pmatrix} = 1 \\cdot (16 - 8) - 1 \\cdot (8 - 2) = 2 \\neq 0.$$\n\n**Darstellungsmatrix.** $S(u) = u$, $S(v) = (2^{n+1})_n = 2v$ und $S(w) = \\big((n + 1)\\,2^{n+1}\\big)_n = 2\\,(n\\,2^n)_n + 2\\,(2^n)_n = 2v + 2w$. Spaltenweise\n\n$$M_{\\mathcal C}(S) = \\begin{pmatrix}1&0&0\\\\0&2&2\\\\0&0&2\\end{pmatrix}.$$\n\nMit b ist $A$ ähnlich zu dieser Dreiecksmatrix: $A = TJT^{-1}$ mit $T = \\big(\\Phi(u) \\mid \\Phi(v) \\mid \\Phi(w)\\big)$ und $J = M_{\\mathcal C}(S)$. Der Eintrag $2$ oberhalb der Diagonale ist der Grund für den Summanden $n\\,2^n$.",
+      "criteria": [
+        {
+          "md": "$u, v, w \\in V$ durch Einsetzen nachgewiesen",
+          "points": 1
+        },
+        {
+          "md": "Lineare Unabhängigkeit, etwa über $\\Phi$ und $\\det \\neq 0$",
+          "points": 1
+        },
+        {
+          "md": "$\\dim V = 3$ genutzt: drei linear unabhängige Vektoren bilden eine Basis",
+          "points": 1
+        },
+        {
+          "md": "$S(w) = 2v + 2w$ und $M_{\\mathcal C}(S)$ korrekt",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "numeric",
+        "md": "Welchen Wert hat $\\det\\big(\\Phi(u) \\mid \\Phi(v) \\mid \\Phi(w)\\big)$?",
+        "answer": 2,
+        "tolerance": 0,
+        "placeholder": "Zahl",
+        "explain": "$\\det\\begin{pmatrix}1&1&0\\\\1&2&2\\\\1&4&8\\end{pmatrix} = 8 - 6 = 2 \\neq 0$: Die drei Folgen sind linear unabhängig."
+      }
+    },
+    {
+      "id": "te",
+      "type": "rubric",
+      "part": "e",
+      "review": false,
+      "operator": {
+        "word": "Berechnen",
+        "means": "Ergebnisse von einem Ansatz ausgehend durch Rechenoperationen gewinnen; der Rechenweg muss sichtbar sein."
+      },
+      "md": "Die Folge $a \\in V$ hat die Startwerte $a_0 = 1$, $a_1 = 3$, $a_2 = 13$. Berechnen Sie eine geschlossene Formel für $a_n$ und den Wert $a_{10}$.",
+      "solution": "Ansatz in der Basis aus d: $a = \\alpha u + \\beta v + \\gamma w$, also $a_n = \\alpha + \\beta\\,2^n + \\gamma\\,n\\,2^n$. Startwerte:\n\n$$\\alpha + \\beta = 1, \\qquad \\alpha + 2\\beta + 2\\gamma = 3, \\qquad \\alpha + 4\\beta + 8\\gamma = 13.$$\n\nDifferenzen: $\\beta + 2\\gamma = 2$ und $2\\beta + 6\\gamma = 10$, also $\\gamma = 3$, $\\beta = -4$, $\\alpha = 5$ und\n\n$$a_n = 5 + (3n - 4)\\,2^n.$$\n\nProbe: Die Rekursion gibt $a_3 = 5 \\cdot 13 - 8 \\cdot 3 + 4 \\cdot 1 = 45$, die Formel $5 + 5 \\cdot 8 = 45$. Also $a_{10} = 5 + 26 \\cdot 1024 = 26629$.",
+      "criteria": [
+        {
+          "md": "Ansatz in der Basis $(u, v, w)$",
+          "points": 1
+        },
+        {
+          "md": "Gleichungssystem gelöst: $\\alpha = 5$, $\\beta = -4$, $\\gamma = 3$",
+          "points": 1
+        },
+        {
+          "md": "$a_{10} = 26629$",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "numeric",
+        "md": "Wie groß ist $a_{10}$?",
+        "answer": 26629,
+        "tolerance": 0,
+        "placeholder": "Zahl",
+        "explain": "$a_n = 5 + (3n - 4)\\,2^n$, also $a_{10} = 5 + 26 \\cdot 1024 = 26629$."
+      }
+    },
+    {
+      "id": "note",
+      "type": "grade",
+      "md": "Deine Bewertung:"
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "md": "Das Wichtigste:",
+      "points": [
+        "Lösungen einer linearen Rekursion der Ordnung $m$ bilden einen Vektorraum; die Startwerte liefern einen Isomorphismus auf $K^m$.",
+        "Die Verschiebung hat in der Startwert-Basis die Begleitmatrix als Darstellungsmatrix; deren charakteristisches Polynom trägt die Koeffizienten der Rekursion.",
+        "Eigenräume von Begleitmatrizen sind eindimensional. Eine doppelte Nullstelle verhindert deshalb die Diagonalisierung, und in der Lösung erscheint $n\\lambda^n$."
+      ]
+    }
+  ]
+}

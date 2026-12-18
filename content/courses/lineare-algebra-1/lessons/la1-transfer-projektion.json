@@ -1,0 +1,259 @@
+{
+  "id": "la1-transfer-projektion",
+  "title": "Transfer: Projektionen",
+  "subtitle": "Direkte Summe, Diagonalisierbarkeit und Interpolation · 22 Punkte",
+  "unit": "P.",
+  "steps": [
+    {
+      "id": "rahmen",
+      "type": "text",
+      "label": "Transferaufgabe",
+      "md": "**Transferaufgabe.** Die Situation kommt in der Vorlesung so nicht vor; du brauchst nur Begriffe und Sätze, die du kennst, in einem neuen Zusammenhang. Wie in der Klausur gilt: keine Hilfsmittel, mindestens zwei Teile sind Beweise. Löse jede Teilaufgabe zuerst auf Papier oder im Notizblatt, dann prüft Lernwerk die Kontrollfrage, zeigt den **Erwartungshorizont**, und du hakst ab, was deine Lösung enthält. Bewertet wird mit Punkten."
+    },
+    {
+      "id": "material",
+      "type": "text",
+      "label": "Ausgangslage",
+      "md": "Sei $V$ ein endlichdimensionaler Vektorraum über einem Körper $K$. Eine lineare Abbildung $P: V \\to V$ mit $P \\circ P = P$ heißt **Projektion**; man schreibt kurz $P^2 = P$.\n\nBeispiel: Auf $W = \\mathbb R[x]_{\\le 3}$, dem Raum der reellen Polynome vom Grad höchstens $3$, ordnet\n\n$$P(p) = p(0) + \\big(p(1) - p(0)\\big)\\,x$$\n\njedem Polynom die Gerade zu, die bei $x = 0$ und $x = 1$ dieselben Werte hat wie $p$ (lineare Interpolation).\n\nAuf $W$ ist außerdem das Skalarprodukt $\\langle p, q\\rangle = \\int_0^1 p(x)\\,q(x)\\,\\mathrm dx$ gegeben. Eine Projektion heißt **orthogonal**, wenn $\\langle k, w\\rangle = 0$ für alle $k \\in \\ker P$ und $w \\in \\operatorname{im} P$ gilt."
+    },
+    {
+      "id": "ta",
+      "type": "rubric",
+      "part": "a",
+      "review": false,
+      "operator": {
+        "word": "Beweisen",
+        "means": "Eine Aussage nach gültigen Schlussregeln lückenlos herleiten."
+      },
+      "md": "Beweisen Sie für jede Projektion $P: V \\to V$: $P(w) = w$ für alle $w \\in \\operatorname{im} P$, und $V = \\ker P \\oplus \\operatorname{im} P$.",
+      "solution": "**Bild bleibt fest.** Ist $w = P(u)$, so $P(w) = P^2(u) = P(u) = w$.\n\n**Summe.** Für $v \\in V$ ist $v = \\big(v - P(v)\\big) + P(v)$. Der zweite Summand liegt in $\\operatorname{im} P$, der erste in $\\ker P$, denn $P\\big(v - P(v)\\big) = P(v) - P^2(v) = 0$. Also $V = \\ker P + \\operatorname{im} P$.\n\n**Schnitt.** Ist $w \\in \\ker P \\cap \\operatorname{im} P$, so ist nach dem ersten Schritt $w = P(w) = 0$. Also ist die Summe direkt.",
+      "criteria": [
+        {
+          "md": "$P(w) = w$ für $w = P(u)$ aus $P^2 = P$",
+          "points": 1
+        },
+        {
+          "md": "Zerlegung $v = (v - Pv) + Pv$ angegeben",
+          "points": 1
+        },
+        {
+          "md": "$v - Pv \\in \\ker P$ nachgerechnet",
+          "points": 1
+        },
+        {
+          "md": "$\\ker P \\cap \\operatorname{im} P = \\{0\\}$ bewiesen",
+          "points": 2
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "md": "Welche Zerlegung trägt den Beweis von $V = \\ker P + \\operatorname{im} P$?",
+        "options": [
+          {
+            "md": "$v = \\big(v - P(v)\\big) + P(v)$",
+            "correct": true
+          },
+          {
+            "md": "$v = \\tfrac12\\big(v + P(v)\\big) + \\tfrac12\\big(v - P(v)\\big)$",
+            "why": "$\\tfrac12(v + P(v))$ liegt im Allgemeinen nicht im Bild; außerdem braucht $\\tfrac12$ die Bedingung $1 + 1 \\neq 0$."
+          },
+          {
+            "md": "$v = P(v) + P^2(v)$",
+            "why": "Das ist $2P(v)$, im Allgemeinen nicht $v$."
+          },
+          {
+            "md": "$v = P(v) + P(v - v)$",
+            "why": "Das ist nur $P(v)$."
+          }
+        ],
+        "explain": "$P(v) \\in \\operatorname{im} P$ und $P(v - P(v)) = P(v) - P^2(v) = 0$: Der Rest liegt im Kern."
+      }
+    },
+    {
+      "id": "tb",
+      "type": "rubric",
+      "part": "b",
+      "review": false,
+      "operator": {
+        "word": "Beweisen",
+        "means": "Eine Aussage nach gültigen Schlussregeln lückenlos herleiten."
+      },
+      "md": "Beweisen Sie: Jede Projektion $P$ ist diagonalisierbar und hat nur Eigenwerte in $\\{0, 1\\}$. Für $K = \\mathbb R$ gilt $\\operatorname{Spur} P = \\operatorname{Rang} P$.",
+      "solution": "Wähle eine Basis $(w_1, \\dots, w_r)$ von $\\operatorname{im} P$ und eine Basis $(k_1, \\dots, k_s)$ von $\\ker P$. Nach a ist $(w_1, \\dots, w_r, k_1, \\dots, k_s)$ eine Basis von $V$, und $P(w_i) = w_i$, $P(k_j) = 0$. Die Darstellungsmatrix ist\n\n$$\\begin{pmatrix}I_r & 0\\\\0 & 0\\end{pmatrix},$$\n\nalso ist $P$ diagonalisierbar. Ist $P(v) = \\lambda v$ mit $v \\neq 0$, so $\\lambda v = P(v) = P^2(v) = \\lambda^2 v$, also $\\lambda^2 = \\lambda$ und $\\lambda \\in \\{0, 1\\}$. Die Spur ist für ähnliche Matrizen gleich, also basisunabhängig, und hier $r \\cdot 1 = r = \\dim \\operatorname{im} P = \\operatorname{Rang} P$. (In Charakteristik $p > 0$ gilt nur $\\operatorname{Spur} P = r \\cdot 1 \\in K$, also der Rang modulo $p$.)",
+      "criteria": [
+        {
+          "md": "Basis von $V$ aus Basen von Bild und Kern (mit a)",
+          "points": 1
+        },
+        {
+          "md": "Darstellungsmatrix $\\operatorname{diag}(1, \\dots, 1, 0, \\dots, 0)$, also diagonalisierbar",
+          "points": 1
+        },
+        {
+          "md": "$\\lambda^2 = \\lambda$ für Eigenwerte",
+          "points": 1
+        },
+        {
+          "md": "Spur basisunabhängig und gleich $r = \\operatorname{Rang} P$",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "numeric",
+        "md": "Eine Projektion $P: \\mathbb R^7 \\to \\mathbb R^7$ hat Spur $3$. Wie groß ist $\\dim \\ker P$?",
+        "answer": 4,
+        "tolerance": 0,
+        "placeholder": "dim",
+        "explain": "$\\operatorname{Rang} P = \\operatorname{Spur} P = 3$, also $\\dim \\ker P = 7 - 3 = 4$ nach der Dimensionsformel."
+      }
+    },
+    {
+      "id": "tc",
+      "type": "rubric",
+      "part": "c",
+      "review": false,
+      "operator": {
+        "word": "Berechnen",
+        "means": "Ergebnisse von einem Ansatz ausgehend durch Rechenoperationen gewinnen; der Rechenweg muss sichtbar sein."
+      },
+      "md": "Zeigen Sie, dass das Beispiel $P$ auf $W$ eine Projektion ist. Berechnen Sie die Darstellungsmatrix bezüglich $(1, x, x^2, x^3)$ und bestimmen Sie Basen von $\\ker P$ und $\\operatorname{im} P$.",
+      "solution": "$P$ ist linear, weil Auswerten an $0$ und an $1$ linear ist. Ist $q = a + bx$ eine Gerade, so $q(0) = a$ und $q(1) = a + b$, also $P(q) = a + bx = q$. Weil jedes $P(p)$ eine Gerade ist, folgt $P^2 = P$. Bilder der Basis: $P(1) = 1$, $P(x) = x$, $P(x^2) = 0 + (1 - 0)\\,x = x$, $P(x^3) = x$. Spaltenweise\n\n$$M = \\begin{pmatrix}1&0&0&0\\\\0&1&1&1\\\\0&0&0&0\\\\0&0&0&0\\end{pmatrix}, \\qquad M^2 = M.$$\n\n$\\operatorname{im} P = \\operatorname{span}(1, x) = \\mathbb R[x]_{\\le 1}$. $\\ker P = \\{p : p(0) = p(1) = 0\\}$ hat nach der Dimensionsformel Dimension $4 - 2 = 2$; $x^2 - x$ und $x^3 - x$ liegen darin und sind linear unabhängig (verschiedene Grade), also eine Basis. Probe: $\\operatorname{Spur} M = 2 = \\operatorname{Rang} M$.",
+      "criteria": [
+        {
+          "md": "$P^2 = P$ begründet: Geraden bleiben fest",
+          "points": 1
+        },
+        {
+          "md": "Darstellungsmatrix $M$ korrekt",
+          "points": 1
+        },
+        {
+          "md": "$\\operatorname{im} P = \\mathbb R[x]_{\\le 1}$",
+          "points": 1
+        },
+        {
+          "md": "Basis $x^2 - x$, $x^3 - x$ von $\\ker P$ mit Dimensionsbegründung",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "numeric",
+        "md": "Sei $p = x^3 - 2x^2 + 5$. Welchen Wert hat $P(p)$ an der Stelle $x = 3$?",
+        "answer": 2,
+        "tolerance": 0,
+        "placeholder": "Zahl",
+        "explain": "$p(0) = 5$, $p(1) = 4$, also $P(p) = 5 - x$ und $P(p)(3) = 2$."
+      }
+    },
+    {
+      "id": "td",
+      "type": "rubric",
+      "part": "d",
+      "review": false,
+      "operator": {
+        "word": "Entscheiden",
+        "means": "Sich bei Alternativen eindeutig festlegen und die Festlegung mit Sätzen der Vorlesung begründen."
+      },
+      "md": "Entscheiden Sie mit Begründung, ob $P$ eine orthogonale Projektion bezüglich $\\langle \\cdot, \\cdot \\rangle$ ist. Berechnen Sie die orthogonale Projektion $Q(x^2)$ von $x^2$ auf $\\mathbb R[x]_{\\le 1}$ und vergleichen Sie mit $P(x^2)$.",
+      "solution": "$x^2 - x \\in \\ker P$ und $1 \\in \\operatorname{im} P$, aber $\\langle x^2 - x, 1\\rangle = \\int_0^1 (x^2 - x)\\,\\mathrm dx = \\frac13 - \\frac12 = -\\frac16 \\neq 0$. $P$ ist also **keine** orthogonale Projektion.\n\nOrthogonale Projektion: $Q(x^2) = a + bx$ mit $x^2 - a - bx \\perp 1$ und $x^2 - a - bx \\perp x$, also\n\n$$\\tfrac13 - a - \\tfrac b2 = 0, \\qquad \\tfrac14 - \\tfrac a2 - \\tfrac b3 = 0.$$\n\nAus der ersten Gleichung $a = \\frac13 - \\frac b2$; eingesetzt $\\frac1{12} - \\frac b{12} = 0$, also $b = 1$ und $a = -\\frac16$: $Q(x^2) = x - \\frac16$, während $P(x^2) = x$. Beide Projektionen haben dasselbe Bild $\\mathbb R[x]_{\\le 1}$, aber verschiedene Kerne: Eine Projektion ist erst durch Bild **und** Kern festgelegt.",
+      "criteria": [
+        {
+          "md": "Kriterium $\\ker P \\perp \\operatorname{im} P$ angewandt",
+          "points": 1
+        },
+        {
+          "md": "$\\langle x^2 - x, 1\\rangle = -\\frac16 \\neq 0$, also nicht orthogonal",
+          "points": 1
+        },
+        {
+          "md": "Bedingungen für $Q(x^2)$ aufgestellt",
+          "points": 1
+        },
+        {
+          "md": "$Q(x^2) = x - \\frac16$ und Vergleich mit $P(x^2) = x$",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "numeric",
+        "md": "$Q(x^2) = a + bx$. Wie groß ist $a$?",
+        "answer": -0.166667,
+        "tolerance": 0.002,
+        "placeholder": "Bruch oder Dezimalzahl",
+        "explain": "$a = -\\frac16$ und $b = 1$, also $Q(x^2) = x - \\frac16$."
+      }
+    },
+    {
+      "id": "te",
+      "type": "rubric",
+      "part": "e",
+      "review": false,
+      "operator": {
+        "word": "Beweisen",
+        "means": "Eine Aussage nach gültigen Schlussregeln lückenlos herleiten."
+      },
+      "md": "Sei $1 + 1 \\neq 0$ in $K$. Beweisen Sie: Sind $P$ und $Q$ Projektionen auf $V$ und ist auch $P + Q$ eine Projektion, so gilt $PQ = QP = 0$. Zeigen Sie mit einem Beispiel über $\\mathbb F_2$, dass die Voraussetzung $1 + 1 \\neq 0$ nötig ist.",
+      "solution": "Aus $(P + Q)^2 = P^2 + PQ + QP + Q^2 = P + PQ + QP + Q$ und $(P + Q)^2 = P + Q$ folgt\n\n$$PQ + QP = 0. \\qquad (\\ast)$$\n\nMultiplikation von $(\\ast)$ mit $P$ von links gibt $PQ + PQP = 0$, von rechts $PQP + QP = 0$. Subtraktion: $PQ = QP$. In $(\\ast)$ eingesetzt: $(1 + 1)\\,PQ = 0$, und weil $1 + 1 \\neq 0$ in $K$ invertierbar ist, $PQ = 0$ und damit auch $QP = 0$.\n\nBeispiel über $\\mathbb F_2$: $V = \\mathbb F_2$ und $P = Q = \\operatorname{id}$. Dann ist $P + Q = (1 + 1)\\operatorname{id} = 0$ eine Projektion, aber $PQ = \\operatorname{id} \\neq 0$.",
+      "criteria": [
+        {
+          "md": "$PQ + QP = 0$ durch Ausmultiplizieren (ohne Vertauschen)",
+          "points": 1
+        },
+        {
+          "md": "Multiplikation mit $P$ von links und von rechts",
+          "points": 1
+        },
+        {
+          "md": "$PQ = QP$ gefolgert",
+          "points": 1
+        },
+        {
+          "md": "$(1 + 1)PQ = 0 \\Rightarrow PQ = 0$ mit der Voraussetzung",
+          "points": 1
+        },
+        {
+          "md": "Gegenbeispiel über $\\mathbb F_2$",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "md": "An welcher Stelle braucht der Beweis $1 + 1 \\neq 0$?",
+        "options": [
+          {
+            "md": "Beim Schluss von $(1 + 1)\\,PQ = 0$ auf $PQ = 0$",
+            "correct": true
+          },
+          {
+            "md": "Beim Ausmultiplizieren von $(P + Q)^2$",
+            "why": "Ausmultiplizieren geht in jedem Ring; man darf nur $PQ$ und $QP$ nicht zusammenfassen."
+          },
+          {
+            "md": "Beim Schluss von $PQ + PQP = 0$ und $PQP + QP = 0$ auf $PQ = QP$",
+            "why": "Das ist eine Subtraktion, sie gilt über jedem Körper."
+          },
+          {
+            "md": "Bei $P^2 = P$",
+            "why": "Das ist die Voraussetzung, kein Schluss."
+          }
+        ],
+        "explain": "Erst am Ende steht $(1 + 1)\\,PQ = 0$. Über $\\mathbb F_2$ ist $1 + 1 = 0$, und das Beispiel $P = Q = \\operatorname{id}$ zeigt, dass die Aussage dort falsch ist."
+      }
+    },
+    {
+      "id": "note",
+      "type": "grade",
+      "md": "Deine Bewertung:"
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "md": "Das Wichtigste:",
+      "points": [
+        "Für eine Projektion gilt $V = \\ker P \\oplus \\operatorname{im} P$, und auf dem Bild ist $P$ die Identität.",
+        "Projektionen sind diagonalisierbar mit Eigenwerten $0$ und $1$; über $\\mathbb R$ ist die Spur der Rang.",
+        "Eine Projektion ist durch Bild und Kern festgelegt; orthogonal ist sie genau dann, wenn beide senkrecht aufeinander stehen."
+      ]
+    }
+  ]
+}

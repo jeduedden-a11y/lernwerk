@@ -1,0 +1,255 @@
+{
+  "id": "la1-transfer-code",
+  "title": "Transfer: Ein fehlerkorrigierender Code",
+  "subtitle": "Kern, Rang und Abstand über dem Körper mit zwei Elementen · 21 Punkte",
+  "unit": "P.",
+  "steps": [
+    {
+      "id": "rahmen",
+      "type": "text",
+      "label": "Transferaufgabe",
+      "md": "**Transferaufgabe.** Die Situation kommt in der Vorlesung so nicht vor; du brauchst nur Begriffe und Sätze, die du kennst, in einem neuen Zusammenhang. Wie in der Klausur gilt: keine Hilfsmittel, mindestens zwei Teile sind Beweise. Löse jede Teilaufgabe zuerst auf Papier oder im Notizblatt, dann prüft Lernwerk die Kontrollfrage, zeigt den **Erwartungshorizont**, und du hakst ab, was deine Lösung enthält. Bewertet wird mit Punkten."
+    },
+    {
+      "id": "material",
+      "type": "text",
+      "label": "Ausgangslage",
+      "md": "Eine Raumsonde sendet Daten als Wörter aus $7$ Bits, also als Vektoren in $\\mathbb F_2^7$; dabei ist $\\mathbb F_2 = \\{0, 1\\}$ der Körper mit $1 + 1 = 0$. Unterwegs kippen gelegentlich einzelne Bits. Gesendet werden nur **Codewörter**, die Elemente von\n\n$$C = \\ker H = \\{x \\in \\mathbb F_2^7 : Hx = 0\\}, \\qquad H = \\begin{pmatrix}0&0&0&1&1&1&1\\\\0&1&1&0&0&1&1\\\\1&0&1&0&1&0&1\\end{pmatrix} \\in \\mathbb F_2^{3 \\times 7}.$$\n\nDie $j$-te Spalte $h_j$ von $H$ ist die Zahl $j$ im Zweiersystem (oben die Stelle für $4$, unten die für $1$).\n\nDas **Gewicht** $\\operatorname{wt}(x)$ ist die Anzahl der Einsen von $x$, der **Abstand** $d(x, y) = \\operatorname{wt}(x - y)$ die Anzahl der Stellen, an denen sich $x$ und $y$ unterscheiden. Wer ein Wort $y$ empfängt, berechnet das **Syndrom** $Hy \\in \\mathbb F_2^3$. Mit $e_j$ wird der $j$-te Einheitsvektor des $\\mathbb F_2^7$ bezeichnet; Wörter werden als Spalten gelesen."
+    },
+    {
+      "id": "ta",
+      "type": "rubric",
+      "part": "a",
+      "review": false,
+      "operator": {
+        "word": "Bestimmen",
+        "means": "Einen Zusammenhang oder einen möglichen Lösungsweg aufzeigen und das Ergebnis formulieren."
+      },
+      "md": "Bestimmen Sie den Rang von $H$, die Dimension von $C$, die Anzahl der Codewörter und eine Basis von $C$.",
+      "solution": "Die Spalten $h_1, h_2, h_4$ sind die drei Einheitsvektoren des $\\mathbb F_2^3$, also $\\operatorname{Rang} H = 3$. Dimensionsformel für $x \\mapsto Hx$: $\\dim C = 7 - 3 = 4$. Ein $4$-dimensionaler Vektorraum über $\\mathbb F_2$ hat $2^4 = 16$ Elemente, denn jedes Element ist auf genau eine Weise $\\sum \\mu_i b_i$ mit $\\mu_i \\in \\{0, 1\\}$.\n\n**Basis.** Die Stellen $3, 5, 6, 7$ sind frei. Setzt man eine davon auf $1$ und die anderen freien auf $0$, so muss $h_j$ durch die Pivotspalten ausgeglichen werden: $h_3 = h_1 + h_2$, $h_5 = h_1 + h_4$, $h_6 = h_2 + h_4$, $h_7 = h_1 + h_2 + h_4$. Das gibt\n\n$$c_3 = (1,1,1,0,0,0,0), \\quad c_5 = (1,0,0,1,1,0,0), \\quad c_6 = (0,1,0,1,0,1,0), \\quad c_7 = (1,1,0,1,0,0,1).$$\n\nSie sind linear unabhängig, weil jedes an genau einer der freien Stellen eine $1$ hat; vier unabhängige Vektoren im $4$-dimensionalen $C$ bilden eine Basis.",
+      "criteria": [
+        {
+          "md": "$\\operatorname{Rang} H = 3$ begründet",
+          "points": 1
+        },
+        {
+          "md": "$\\dim C = 4$ mit der Dimensionsformel",
+          "points": 1
+        },
+        {
+          "md": "$|C| = 2^4 = 16$ begründet",
+          "points": 1
+        },
+        {
+          "md": "Basis von $C$ aus vier Codewörtern",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "numeric",
+        "md": "Wie viele Codewörter enthält $C$?",
+        "answer": 16,
+        "tolerance": 0,
+        "placeholder": "Anzahl",
+        "explain": "$\\dim C = 7 - \\operatorname{Rang} H = 4$, und ein $4$-dimensionaler Raum über $\\mathbb F_2$ hat $2^4 = 16$ Elemente."
+      }
+    },
+    {
+      "id": "tb",
+      "type": "rubric",
+      "part": "b",
+      "review": false,
+      "operator": {
+        "word": "Beweisen",
+        "means": "Eine Aussage nach gültigen Schlussregeln lückenlos herleiten."
+      },
+      "md": "Beweisen Sie: Jedes Codewort $c \\neq 0$ hat Gewicht mindestens $3$, und zwei verschiedene Codewörter haben Abstand mindestens $3$. Zeigen Sie, dass Gewicht $3$ vorkommt.",
+      "solution": "Hat $c$ Einsen genau an den Stellen $j \\in J$, so ist $Hc = \\sum_{j \\in J} h_j$.\n\n- $\\operatorname{wt}(c) = 1$, also $c = e_j$: $Hc = h_j \\neq 0$, denn keine Spalte ist null.\n- $\\operatorname{wt}(c) = 2$, also $c = e_i + e_j$ mit $i \\neq j$: $Hc = h_i + h_j$. Über $\\mathbb F_2$ ist $h_i + h_j = 0$ gleichbedeutend mit $h_i = -h_j = h_j$; die Spalten sind aber paarweise verschieden (verschiedene Zahlen im Zweiersystem). Also $Hc \\neq 0$.\n\nDamit hat jedes Codewort $c \\neq 0$ Gewicht mindestens $3$. Für $c \\neq c'$ in $C$ liegt $c - c'$ in $C$, weil $C$ ein Unterraum ist, und ist $\\neq 0$; also $d(c, c') = \\operatorname{wt}(c - c') \\ge 3$. Gewicht $3$ kommt vor: $c_3 = e_1 + e_2 + e_3 \\in C$ wegen $h_1 + h_2 = h_3$.",
+      "criteria": [
+        {
+          "md": "$Hc$ als Summe der Spalten an den Einser-Stellen",
+          "points": 1
+        },
+        {
+          "md": "Gewicht $1$ ausgeschlossen: keine Spalte ist null",
+          "points": 1
+        },
+        {
+          "md": "Gewicht $2$ ausgeschlossen: Spalten paarweise verschieden, und $h_i + h_j = 0 \\iff h_i = h_j$ über $\\mathbb F_2$",
+          "points": 1
+        },
+        {
+          "md": "Übergang zum Abstand: $c - c' \\in C$, weil $C$ ein Unterraum ist",
+          "points": 1
+        },
+        {
+          "md": "Beispiel vom Gewicht $3$",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "md": "Auf welcher Eigenschaft von $H$ beruht, dass kein Codewort Gewicht $1$ oder $2$ hat?",
+        "options": [
+          {
+            "md": "Die Spalten von $H$ sind ungleich null und paarweise verschieden",
+            "correct": true
+          },
+          {
+            "md": "$H$ hat vollen Rang $3$",
+            "why": "Voller Rang reicht nicht: Drei Einheitsvektoren und dazu zweimal dieselbe Spalte geben Rang $3$, aber ein Codewort vom Gewicht $2$."
+          },
+          {
+            "md": "$H$ hat mehr Spalten als Zeilen",
+            "why": "Das sorgt nur dafür, dass der Kern nicht trivial ist."
+          },
+          {
+            "md": "$C$ hat $16$ Elemente",
+            "why": "Die Anzahl sagt nichts über die Gewichte."
+          }
+        ],
+        "explain": "$Hc$ ist die Summe der Spalten an den Einser-Stellen. Gewicht $1$ gäbe eine Nullspalte, Gewicht $2$ zwei gleiche Spalten, denn über $\\mathbb F_2$ ist $h_i + h_j = 0$ genau für $h_i = h_j$."
+      }
+    },
+    {
+      "id": "tc",
+      "type": "rubric",
+      "part": "c",
+      "review": false,
+      "operator": {
+        "word": "Beweisen",
+        "means": "Eine Aussage nach gültigen Schlussregeln lückenlos herleiten."
+      },
+      "md": "Beweisen Sie: Zu jedem $y \\in \\mathbb F_2^7$ gibt es genau ein Codewort $c$ mit $d(y, c) \\le 1$; ist $y \\neq c$, so ist die Stelle, an der sie sich unterscheiden, die Zahl mit der Zweierdarstellung $Hy$. Deuten Sie die Gleichung $16 \\cdot 8 = 2^7$.",
+      "solution": "**Existenz.** Ist $Hy = 0$, so ist $c = y$. Sonst ist $Hy$ einer der $7$ Vektoren $\\neq 0$ in $\\mathbb F_2^3$, und jeder davon kommt genau einmal als Spalte vor: $Hy = h_j$ für genau ein $j$. Dann ist $c = y + e_j$ ein Codewort, denn $Hc = Hy + h_j = h_j + h_j = 0$, und $d(y, c) = 1$. Die Stelle $j$ hat die Zweierdarstellung $Hy$.\n\n**Eindeutigkeit.** Seien $c, c' \\in C$ mit $d(y, c) \\le 1$ und $d(y, c') \\le 1$. An jeder Stelle, an der sich $c$ und $c'$ unterscheiden, unterscheidet sich $y$ von $c$ oder von $c'$; also $d(c, c') \\le d(c, y) + d(y, c') \\le 2$. Nach b folgt $c = c'$.\n\n**Deutung.** Um jedes der $16$ Codewörter liegen die $1 + 7 = 8$ Wörter vom Abstand höchstens $1$. Diese Kugeln sind disjunkt (Eindeutigkeit) und überdecken $\\mathbb F_2^7$ (Existenz): $16 \\cdot 8 = 128 = 2^7$. Der Code ist **perfekt**, kein Wort bleibt übrig und keines liegt doppelt. Das ist der Hamming-Code der Länge $7$.",
+      "criteria": [
+        {
+          "md": "Ist $Hy \\neq 0$, so $Hy = h_j$ für genau ein $j$ (alle $7$ Vektoren $\\neq 0$ sind Spalten)",
+          "points": 1
+        },
+        {
+          "md": "$c = y + e_j \\in C$ nachgerechnet, Fehlerstelle aus dem Syndrom",
+          "points": 1
+        },
+        {
+          "md": "Eindeutigkeit: $d(c, c') \\le 2$ über die Dreiecksungleichung, Widerspruch zu b",
+          "points": 2
+        },
+        {
+          "md": "Deutung: disjunkte Kugeln vom Radius $1$ überdecken $\\mathbb F_2^7$",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "md": "Warum kann es nicht zwei Codewörter $c \\neq c'$ mit $d(y, c) \\le 1$ und $d(y, c') \\le 1$ geben?",
+        "options": [
+          {
+            "md": "Dann wäre $d(c, c') \\le 2$, aber verschiedene Codewörter haben Abstand mindestens $3$",
+            "correct": true
+          },
+          {
+            "md": "Weil das Syndrom $Hy$ eindeutig bestimmt ist",
+            "why": "Das Syndrom ist eindeutig, aber daraus allein folgt nicht, dass nur ein Codewort in der Nähe liegt; dafür braucht man den Mindestabstand."
+          },
+          {
+            "md": "Weil $C$ nur $16$ Elemente hat",
+            "why": "Die Anzahl allein sagt nichts darüber, wie dicht die Codewörter liegen."
+          },
+          {
+            "md": "Weil $H$ Rang $3$ hat",
+            "why": "Der Rang bestimmt $\\dim C$, nicht den Abstand der Codewörter."
+          }
+        ],
+        "explain": "Dreiecksungleichung: $d(c, c') \\le d(c, y) + d(y, c') \\le 2$. Nach b ist das für verschiedene Codewörter unmöglich."
+      }
+    },
+    {
+      "id": "td",
+      "type": "rubric",
+      "part": "d",
+      "review": false,
+      "operator": {
+        "word": "Berechnen",
+        "means": "Ergebnisse von einem Ansatz ausgehend durch Rechenoperationen gewinnen; der Rechenweg muss sichtbar sein."
+      },
+      "md": "Empfangen wird $y = (0, 0, 1, 1, 1, 0, 1)^T$. Höchstens ein Bit ist gekippt. Berechnen Sie das Syndrom, die Fehlerstelle und das gesendete Codewort.",
+      "solution": "$$Hy = h_3 + h_4 + h_5 + h_7 = \\begin{pmatrix}0\\\\1\\\\1\\end{pmatrix} + \\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix} + \\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix} + \\begin{pmatrix}1\\\\1\\\\1\\end{pmatrix} = \\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix}$$\n\n(modulo $2$ gerechnet). Das ist $5$ im Zweiersystem: Bit $5$ ist gekippt. Gesendet wurde $c = y + e_5 = (0, 0, 1, 1, 0, 0, 1)^T$. Probe: $Hc = h_3 + h_4 + h_7 = 0$; tatsächlich ist $c = c_3 + c_7$.",
+      "criteria": [
+        {
+          "md": "Syndrom $(1, 0, 1)^T$ korrekt modulo $2$",
+          "points": 1
+        },
+        {
+          "md": "Fehlerstelle $5$",
+          "points": 1
+        },
+        {
+          "md": "Codewort $(0, 0, 1, 1, 0, 0, 1)^T$ mit Probe",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "numeric",
+        "md": "An welcher Stelle ist das Bit gekippt?",
+        "answer": 5,
+        "tolerance": 0,
+        "placeholder": "Stelle",
+        "explain": "$Hy = (1, 0, 1)^T$ ist die Zweierdarstellung von $5$; also $c = y + e_5 = (0, 0, 1, 1, 0, 0, 1)^T$."
+      }
+    },
+    {
+      "id": "te",
+      "type": "rubric",
+      "part": "e",
+      "review": false,
+      "operator": {
+        "word": "Entscheiden",
+        "means": "Sich bei Alternativen eindeutig festlegen und die Festlegung mit Sätzen der Vorlesung begründen."
+      },
+      "md": "Entscheiden Sie mit Begründung: (1) Was liefert die Decodierung aus c, wenn genau zwei Bits gekippt sind? (2) Gibt es eine Matrix $H' \\in \\mathbb F_2^{3 \\times 8}$, deren Kern ein Code der Länge $8$ mit Mindestabstand $3$ ist?",
+      "solution": "(1) Sind die Bits $i \\neq j$ gekippt, $y = c + e_i + e_j$, so ist $Hy = h_i + h_j \\neq 0$ nach b. Das ist eine Spalte $h_k$, und zwar mit $k \\neq i, j$: Aus $h_i + h_j = h_i$ folgte $h_j = 0$. Die Decodierung kippt Bit $k$ und liefert $c + e_i + e_j + e_k$, ein Codewort im Abstand $3$ von $c$. Sie decodiert also **falsch**, ohne es zu bemerken. Beispiel: $c = 0$, Fehler an $1$ und $2$, Syndrom $h_1 + h_2 = h_3$, Ergebnis $c_3 \\neq 0$.\n\n(2) **Nein.** Der Beweis von b zeigt für jede Kontrollmatrix: Ihr Kern hat genau dann Mindestgewicht $\\ge 3$, wenn ihre Spalten ungleich null und paarweise verschieden sind; ein Codewort vom Gewicht $1$ entspricht einer Nullspalte, eines vom Gewicht $2$ zwei gleichen Spalten. In $\\mathbb F_2^3$ gibt es aber nur $2^3 - 1 = 7$ Vektoren $\\neq 0$; unter acht Spalten wäre eine null oder zwei gleich. Mit $r$ Kontrollzeilen ist die Länge höchstens $2^r - 1$.",
+      "criteria": [
+        {
+          "md": "Bei zwei Fehlern ist das Syndrom eine dritte Spalte $h_k$ mit $k \\neq i, j$",
+          "points": 1
+        },
+        {
+          "md": "Folge: Korrektur zu einem falschen Codewort",
+          "points": 1
+        },
+        {
+          "md": "Kriterium: Mindestgewicht $\\ge 3$ genau bei Spalten $\\neq 0$ und paarweise verschieden",
+          "points": 1
+        },
+        {
+          "md": "Nur $7$ Vektoren $\\neq 0$ in $\\mathbb F_2^3$, also keine Länge $8$",
+          "points": 1
+        }
+      ],
+      "check": {
+        "type": "numeric",
+        "md": "Gesendet wird $c = 0$, gekippt sind die Bits $1$ und $6$. Welches Bit kippt die Decodierung zusätzlich?",
+        "answer": 7,
+        "tolerance": 0,
+        "placeholder": "Stelle",
+        "explain": "$Hy = h_1 + h_6 = (0, 0, 1)^T + (1, 1, 0)^T = (1, 1, 1)^T = h_7$. Die Decodierung kippt Bit $7$ und landet beim Codewort $e_1 + e_6 + e_7 \\neq 0$."
+      }
+    },
+    {
+      "id": "note",
+      "type": "grade",
+      "md": "Deine Bewertung:"
+    },
+    {
+      "id": "summary",
+      "type": "summary",
+      "md": "Das Wichtigste:",
+      "points": [
+        "Ein linearer Code ist ein Kern: $\\dim C = n - \\operatorname{Rang} H$ und $|C| = 2^{\\dim C}$ über $\\mathbb F_2$.",
+        "Mindestgewicht $\\ge 3$ genau dann, wenn die Spalten der Kontrollmatrix ungleich null und paarweise verschieden sind; weil $C$ ein Unterraum ist, ist das zugleich der Mindestabstand.",
+        "Das Syndrom $Hy = He$ hängt nur vom Fehler ab und nennt beim Hamming-Code die Fehlerstelle; bei zwei Fehlern führt es zu einem falschen Codewort."
+      ]
+    }
+  ]
+}

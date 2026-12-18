@@ -3044,7 +3044,7 @@
     const max = step.points || crits.reduce((s, c) => s + (c.points || 1), 0) || 1;
     const label = card.querySelector(".lw-step-label");
     // Bewertungseinheiten in Abitur exams, Punkte in university exams
-    const unit = (S.exam && S.exam.unit) || "BE";
+    const unit = (S.exam && S.exam.unit) || (S.lesson && S.lesson.unit) || "BE";
     // plain: questions of the library (own notes): points to tick off, without exam units
     const plain = !!step.plain;
     if (step.part) label.append(el("span", { class: "lw-be", text: "Aufgabe " + step.part }));
@@ -3284,15 +3284,19 @@
     const rows = S.results.filter((r) => r.max);
     const got = rows.reduce((s, r) => s + r.points, 0), max = rows.reduce((s, r) => s + r.max, 0);
     const pct = max ? (100 * got) / max : 0, np = LW.notenpunkte(pct);
-    card.append(el("div", { class: "lw-exam-score", text: np + (np === 1 ? " Notenpunkt" : " Notenpunkte") }),
-      el("div", { class: "lw-subtitle", text: got + " von " + max + " BE, " + Math.round(pct) + " Prozent" }));
+    // lesson.unit "P.": a university task, graded 1,0 to 5,0 instead of Notenpunkte
+    const uni = !!(S.lesson && S.lesson.unit === "P.");
+    card.append(el("div", { class: "lw-exam-score", text: uni ? "Note " + LW.uniNote(pct) : np + (np === 1 ? " Notenpunkt" : " Notenpunkte") }),
+      el("div", { class: "lw-subtitle", text: got + " von " + max + (uni ? " Punkten, " : " BE, ") + Math.round(pct) + " Prozent" }));
     card.append(el("div", { class: "lw-exam-table" }, rows.map((r) => el("div", { class: "lw-exam-row" + (r.points / r.max < 0.5 ? " weak" : "") }, [
       el("span", { class: "name", text: r.part ? "Aufgabe " + r.part : "Teilaufgabe" }),
       el("span", { class: "bar" }, [el("span", { style: "width:" + Math.round((100 * r.points) / r.max) + "%" })]),
       el("span", { class: "count", text: r.points + " / " + r.max }),
     ]))));
     const key = NP_KEY.filter(([, n]) => n % 3 === 0 || n === 15).map(([p, n]) => n + " NP ab " + p + " %").join(" · ");
-    card.append(el("div", { class: "lw-md lw-np-key", html: md("Notenschlüssel der Oberstufe: " + key + ". Unter 20 Prozent gibt es 0 Punkte; ab 5 Punkten gilt eine Leistung als ausreichend.") }));
+    card.append(el("div", { class: "lw-md lw-np-key", html: md(uni
+      ? "Notenschlüssel: ab 50 Prozent 4,0 (bestanden), dann alle 5 Prozent eine Stufe besser bis 1,0 ab 95 Prozent; unter 50 Prozent 5,0."
+      : "Notenschlüssel der Oberstufe: " + key + ". Unter 20 Prozent gibt es 0 Punkte; ab 5 Punkten gilt eine Leistung als ausreichend.") }));
     return { el: card, question: false };
   };
 
