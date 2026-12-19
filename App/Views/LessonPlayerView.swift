@@ -627,8 +627,6 @@ struct LessonPlayerView: View {
                 "hintsShown": record?.hints ?? 0,
                 "revealedBefore": record?.revealed ?? false,
                 "solvedBefore": record?.isSolved ?? false,
-                // a puzzle in parts: hints and shown solutions per part, so a new start keeps them
-                "parts": (record?.parts ?? []).map { ["hints": $0.hints, "revealed": $0.revealed, "solved": $0.solved] as [String: Any] },
             ] as [String: Any]
         }
         return options

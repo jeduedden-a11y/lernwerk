@@ -66,63 +66,24 @@ public struct PuzzleRef: Codable, Hashable, Sendable, Identifiable {
     }
 }
 
-/// One part a), b), c) of a puzzle in several parts (Meister): hints opened, its solution shown, solved.
-public struct PuzzlePart: Codable, Hashable, Sendable {
-    public var hints: Int
-    public var revealed: Bool
-    public var solved: Bool
-
-    public init(hints: Int = 0, revealed: Bool = false, solved: Bool = false) {
-        self.hints = hints
-        self.revealed = revealed
-        self.solved = solved
-    }
-
-    enum CodingKeys: String, CodingKey { case hints, revealed, solved }
-
-    public init(from decoder: Decoder) throws {
-        let c = try decoder.container(keyedBy: CodingKeys.self)
-        hints = (try? c.decode(Int.self, forKey: .hints)) ?? 0
-        revealed = (try? c.decode(Bool.self, forKey: .revealed)) ?? false
-        solved = (try? c.decode(Bool.self, forKey: .solved)) ?? false
-    }
-
-    /// Share of the part's points: solved alone 1, with a hint 0.5, after its solution was shown nothing.
-    public var share: Double { solved && !revealed ? (hints > 0 ? 0.5 : 1) : 0 }
-
-    /// Two reports of the same part: hints and a shown solution only add up.
-    public static func merged(_ a: [PuzzlePart]?, _ b: [PuzzlePart]?) -> [PuzzlePart]? {
-        guard let a, !a.isEmpty else { return b }
-        guard let b, !b.isEmpty else { return a }
-        return (0..<max(a.count, b.count)).map { i in
-            let x = i < a.count ? a[i] : PuzzlePart(), y = i < b.count ? b[i] : PuzzlePart()
-            return PuzzlePart(hints: max(x.hints, y.hints), revealed: x.revealed || y.revealed, solved: x.solved || y.solved)
-        }
-    }
-}
-
 /// What the runtime reports about the puzzle on screen: after a hint, after the solution was shown, after solving.
-/// hints counts the hints opened in this attempt, including those shown again from earlier attempts. A puzzle in
-/// several parts also sends its parts; it counts as solved once every part is through and at least one was solved
-/// without its solution, and its points are shared out over the parts.
+/// hints counts the hints opened in this attempt, including those shown again from earlier attempts.
 public struct PuzzleInfo: Codable, Sendable, Equatable {
     public var id: String
     public var solved: Bool
     public var hints: Int
     public var revealed: Bool
     public var attempts: Int
-    public var parts: [PuzzlePart]?
 
-    public init(id: String, solved: Bool, hints: Int, revealed: Bool, attempts: Int, parts: [PuzzlePart]? = nil) {
+    public init(id: String, solved: Bool, hints: Int, revealed: Bool, attempts: Int) {
         self.id = id
         self.solved = solved
         self.hints = hints
         self.revealed = revealed
         self.attempts = attempts
-        self.parts = parts
     }
 
-    enum CodingKeys: String, CodingKey { case id, solved, hints, revealed, attempts, parts }
+    enum CodingKeys: String, CodingKey { case id, solved, hints, revealed, attempts }
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -131,7 +92,6 @@ public struct PuzzleInfo: Codable, Sendable, Equatable {
         hints = (try? c.decode(Int.self, forKey: .hints)) ?? 0
         revealed = (try? c.decode(Bool.self, forKey: .revealed)) ?? false
         attempts = (try? c.decode(Int.self, forKey: .attempts)) ?? 0
-        parts = try? c.decodeIfPresent([PuzzlePart].self, forKey: .parts)
     }
 }
 
@@ -150,8 +110,6 @@ public struct PuzzleRecord: Codable, Hashable, Sendable {
     public var revealed: Bool = false
     /// Answers checked in the attempt that solved it.
     public var attempts: Int = 0
-    /// A puzzle in several parts: what happened to each part so far, so a new start keeps hints and shown solutions.
-    public var parts: [PuzzlePart]?
     public var updatedAt: Date
 
     public init(tier: Int, updatedAt: Date = Date()) {
@@ -163,7 +121,7 @@ public struct PuzzleRecord: Codable, Hashable, Sendable {
     /// Solved by oneself: the solution was not shown first. Only these count for the streak.
     public var solvedOwn: Bool { solvedAt != nil && points > 0 }
 
-    enum CodingKeys: String, CodingKey { case tier, solvedAt, solvedDay, points, hints, revealed, attempts, parts, updatedAt }
+    enum CodingKeys: String, CodingKey { case tier, solvedAt, solvedDay, points, hints, revealed, attempts, updatedAt }
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -174,7 +132,6 @@ public struct PuzzleRecord: Codable, Hashable, Sendable {
         hints = (try? c.decode(Int.self, forKey: .hints)) ?? 0
         revealed = (try? c.decode(Bool.self, forKey: .revealed)) ?? false
         attempts = (try? c.decode(Int.self, forKey: .attempts)) ?? 0
-        parts = try? c.decodeIfPresent([PuzzlePart].self, forKey: .parts)
         updatedAt = (try? c.decode(Date.self, forKey: .updatedAt)) ?? .distantPast
     }
 
@@ -190,7 +147,6 @@ public struct PuzzleRecord: Codable, Hashable, Sendable {
             var r = a.updatedAt >= b.updatedAt ? a : b
             r.hints = max(a.hints, b.hints)
             r.revealed = a.revealed || b.revealed
-            r.parts = PuzzlePart.merged(a.parts, b.parts)
             r.updatedAt = max(a.updatedAt, b.updatedAt)
             return r
         }
@@ -212,13 +168,6 @@ public enum PuzzleScore {
     public static func points(tier: Int, hints: Int, revealed: Bool) -> Int {
         if revealed { return 0 }
         return hints > 0 ? base(tier: tier) / 2 : base(tier: tier)
-    }
-
-    /// A puzzle in several parts: every part carries the same share of the points, by what happened to it.
-    public static func points(tier: Int, parts: [PuzzlePart]) -> Int {
-        guard !parts.isEmpty else { return 0 }
-        let share = parts.reduce(0) { $0 + $1.share } / Double(parts.count)
-        return Int((Double(base(tier: tier)) * share).rounded())
     }
 }
 
@@ -361,7 +310,6 @@ extension LearnerState {
         guard !r.isSolved else { return 0 }
         r.tier = PuzzleScore.clamp(tier)
         r.hints = max(r.hints, info.hints)
-        r.parts = PuzzlePart.merged(r.parts, info.parts)
         r.revealed = r.revealed || info.revealed
         r.updatedAt = now
         var gained = 0
@@ -369,12 +317,7 @@ extension LearnerState {
             r.solvedAt = now
             r.solvedDay = DayKey.key(for: now, calendar: calendar)
             r.attempts = info.attempts
-            if let parts = r.parts, !parts.isEmpty {
-                // a puzzle in parts: a part whose solution was shown earlier gives nothing, even when solved now
-                r.points = r.revealed ? 0 : PuzzleScore.points(tier: r.tier, parts: parts)
-            } else {
-                r.points = PuzzleScore.points(tier: r.tier, hints: r.hints, revealed: r.revealed)
-            }
+            r.points = PuzzleScore.points(tier: r.tier, hints: r.hints, revealed: r.revealed)
             gained = r.points
         }
         puzzles[info.id] = r

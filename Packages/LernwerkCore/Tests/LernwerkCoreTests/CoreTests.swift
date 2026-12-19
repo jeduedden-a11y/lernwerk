@@ -478,36 +478,16 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(info, PuzzleInfo(id: "d", solved: true, hints: 2, revealed: false, attempts: 3))
     }
 
-    func testPuzzleInPartsSharesPoints() throws {
+    func testMeisterPuzzleScoresLikeTheOthers() {
         let now = Date(timeIntervalSince1970: 1_800_000_000)
         var s = LearnerState()
-        // a) alone, b) with a hint, c) its solution shown: (1 + 0.5 + 0) / 3 of 160
-        let open = [PuzzlePart(), PuzzlePart(hints: 1), PuzzlePart()]
-        s.recordPuzzle(PuzzleInfo(id: "m", solved: false, hints: 1, revealed: false, attempts: 0, parts: open), tier: 5, now: now)
-        let done = [PuzzlePart(solved: true), PuzzlePart(hints: 1, solved: true), PuzzlePart(revealed: true)]
-        XCTAssertEqual(s.recordPuzzle(PuzzleInfo(id: "m", solved: true, hints: 1, revealed: false, attempts: 4, parts: done), tier: 5, now: now), 80)
-        XCTAssertTrue(s.puzzles["m"]?.solvedOwn ?? false)
-
-        // a hint or a shown part from an earlier attempt stays: the new start reports the part clean, it still counts half
-        var t = LearnerState()
-        t.recordPuzzle(PuzzleInfo(id: "n", solved: false, hints: 2, revealed: false, attempts: 0,
-                                  parts: [PuzzlePart(hints: 2), PuzzlePart(revealed: true)]), tier: 5, now: now)
-        let clean = [PuzzlePart(solved: true), PuzzlePart(solved: true)]
-        XCTAssertEqual(t.recordPuzzle(PuzzleInfo(id: "n", solved: true, hints: 0, revealed: false, attempts: 2, parts: clean), tier: 5, now: now), 40)
-
-        // every part shown: the puzzle is closed without points
-        var u = LearnerState()
-        u.recordPuzzle(PuzzleInfo(id: "o", solved: false, hints: 0, revealed: true, attempts: 1,
-                                  parts: [PuzzlePart(revealed: true), PuzzlePart(revealed: true)]), tier: 5, now: now)
-        XCTAssertFalse(PuzzlePick.isOpen(u.puzzles["o"]))
-        XCTAssertEqual(u.puzzlePoints, 0)
-
-        // the parts come through the message bridge
-        guard case .puzzle(let info) = RuntimeMessage.parse(["type": "puzzle", "id": "m", "solved": false, "hints": 1, "revealed": false,
-                                                             "attempts": 0, "parts": [["hints": 1, "revealed": false, "solved": true]]]) else {
-            return XCTFail("puzzle message not parsed")
-        }
-        XCTAssertEqual(info.parts, [PuzzlePart(hints: 1, solved: true)])
+        // Meister: one answer like every other tier, 160 points alone, half with a hint, none after the solution
+        XCTAssertEqual(s.recordPuzzle(PuzzleInfo(id: "m", solved: true, hints: 0, revealed: false, attempts: 2), tier: 5, now: now), 160)
+        s.recordPuzzle(PuzzleInfo(id: "n", solved: false, hints: 1, revealed: false, attempts: 0), tier: 5, now: now)
+        XCTAssertEqual(s.recordPuzzle(PuzzleInfo(id: "n", solved: true, hints: 0, revealed: false, attempts: 1), tier: 5, now: now), 80)
+        s.recordPuzzle(PuzzleInfo(id: "o", solved: false, hints: 0, revealed: true, attempts: 1), tier: 5, now: now)
+        XCTAssertFalse(PuzzlePick.isOpen(s.puzzles["o"]))
+        XCTAssertEqual(s.puzzlePoints, 240)
     }
 
     func testPuzzleStreakAndLevel() {

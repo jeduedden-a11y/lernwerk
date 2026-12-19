@@ -665,8 +665,8 @@ def check_blanks(where: str, blanks) -> None:
 
 
 def check_puzzles(widgets: set[str]) -> None:
-    """The puzzle area: content/puzzles/index.json names the categories and one file per tier (1 to 5). A puzzle has
-    answer and hints, or (Meister) parts with md, answer, hints and solution each."""
+    """The puzzle area: content/puzzles/index.json names the categories and one file per tier (1 to 5). Every puzzle,
+    Meister included, has one answer and its hints; there are no puzzles in parts."""
     pdir = ROOT / "puzzles"
     if not pdir.is_dir():
         return
@@ -718,37 +718,19 @@ def check_puzzles(widgets: set[str]) -> None:
             for key in ("title", "md", "solution"):
                 if not isinstance(p.get(key), str) or not p[key].strip():
                     problem(where, f"{key} fehlt")
-            parts = p.get("parts")
-            units = []  # (where, md, answer, hints)
-            texts = [p.get("title"), p.get("teaser"), p.get("solution"), p.get("more"), p.get("md")]
-            if parts is not None:
-                if not isinstance(parts, list) or len(parts) < 2:
-                    problem(where, "parts braucht mindestens zwei Teile")
-                    parts = []
-                if "answer" in p or "hints" in p:
-                    problem(where, "ein Rätsel in Teilen hat answer und hints nur in den Teilen")
-                for k, q in enumerate(parts):
-                    qw = f"{where} Teil {k + 1}"
-                    if not isinstance(q, dict):
-                        problem(qw, "kein Objekt")
-                        continue
-                    for key in ("md", "solution"):
-                        if not isinstance(q.get(key), str) or not q[key].strip():
-                            problem(qw, f"{key} fehlt")
-                    texts += [q.get("md"), q.get("solution")]
-                    units.append((qw, q.get("md", ""), q.get("answer"), q.get("hints")))
+            if "parts" in p:
+                problem(where, "Rätsel in Teilen gibt es nicht: eine Antwort, dazu Tipps und Lösung")
+            hints = p.get("hints")
+            if not isinstance(hints, list) or not hints or not all(isinstance(h, str) and h.strip() for h in hints):
+                problem(where, "hints braucht mindestens einen Tipp")
+            texts = [p.get("title"), p.get("teaser"), p.get("solution"), p.get("more"), p.get("md")] + (hints if isinstance(hints, list) else [])
+            answer = p.get("answer")
+            if not isinstance(answer, dict) or answer.get("type") not in ("numeric", "cloze", "choice", "multi", "truefalse"):
+                problem(where, "answer braucht type numeric, cloze, choice, multi oder truefalse")
             else:
-                units.append((where, p.get("md", ""), p.get("answer"), p.get("hints")))
-            for uw, umd, answer, hints in units:
-                if not isinstance(hints, list) or not hints or not all(isinstance(h, str) and h.strip() for h in hints):
-                    problem(uw, "hints braucht mindestens einen Tipp")
-                texts += hints if isinstance(hints, list) else []
-                if not isinstance(answer, dict) or answer.get("type") not in ("numeric", "cloze", "choice", "multi", "truefalse"):
-                    problem(uw, "answer braucht type numeric, cloze, choice, multi oder truefalse")
-                else:
-                    check_step(uw, dict(answer, md=umd), widgets)
-                    if answer.get("type") == "cloze":
-                        check_blanks(uw, answer.get("blanks"))
+                check_step(where, dict(answer, md=p.get("md", "")), widgets)
+                if answer.get("type") == "cloze":
+                    check_blanks(where, answer.get("blanks"))
             for t in texts:
                 if isinstance(t, str):
                     if EMOJI.search(t) and not ALLOWED_SYMBOLS.search(t):

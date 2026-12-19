@@ -619,7 +619,7 @@
   // ------------------------------------------------------------------ difficulty levels
   //
   // Generated tasks come in four levels. The colours run from green to purple (lw.css, --lv1 … --lv4). Puzzles have a
-  // fifth, Meister, in ink and chalk (--lv5); only the chip and the puzzle header know it.
+  // fifth, Meister, in graphite and near-white (--lv5); only the chip and the puzzle header know it.
 
   const LEVELS = [null, { name: "Leicht" }, { name: "Mittel" }, { name: "Schwer" }, { name: "Experte" }, { name: "Meister" }];
   LW.levels = LEVELS;
@@ -1070,11 +1070,7 @@
       box.append(el("div", { class: "lw-help-item " + it.kind }, [el("div", { class: "lw-help-label", text: it.label }), mdEl(it.md)]));
       shown += 1;
       if (it.kind === "way") S.helped = true;
-      if (it.kind === "hint") {
-        S.hints = (S.hints || 0) + 1;
-        const part = puzzlePart();
-        if (part && !quiet) part.hints += 1;
-      }
+      if (it.kind === "hint") S.hints = (S.hints || 0) + 1;
       if (shown >= items.length) b.remove(); else b.textContent = label();
       // a puzzle remembers its hints at once (they halve the points), and the solution button may appear now
       if (S.mode === "puzzle" && !quiet) { puzzlePost(false); announce(); }
@@ -4275,7 +4271,7 @@
     if (S.phase === "answering" && inst.question) {
       const label = inst.primaryLabel ? inst.primaryLabel() : S.attempts > 0 ? "Erneut prüfen" : "Prüfen";
       // a puzzle has no limit of tries; the solution is there once the learner has tried or opened a hint
-      if (S.mode === "puzzle") return { label, enabled: !!inst.canCheck() && !S.needsChange, style: "check", canGiveUp: S.attempts > 0 || (S.hints || 0) > 0, giveUpLabel: puzzlePart() ? "Lösung dieses Teils" : "Lösung zeigen" };
+      if (S.mode === "puzzle") return { label, enabled: !!inst.canCheck() && !S.needsChange, style: "check", canGiveUp: S.attempts > 0 || (S.hints || 0) > 0, giveUpLabel: "Lösung zeigen" };
       // a step with its own help (gang: "Zug zeigen") names the second button itself and keeps it at hand
       if (inst.helpLabel) {
         const help = inst.helpLabel();
@@ -4896,7 +4892,6 @@
     if (head) S.root.append(head);
     S.root.append(inst.el);
     if (inst.shown) inst.shown();
-    if (S.mode === "puzzle") partsBar();
     if (i > 0) {
       const target = head || inst.el;
       requestAnimationFrame(() => target.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" }));
@@ -5006,10 +5001,7 @@
         }
       }
       if (S.phase === "done") variantButton(inst.el, S.steps[S.cur].genSource);
-      if (S.phase === "done" && S.mode === "puzzle") {
-        if (puzzlePart()) partSettled(inst, !!(r && r.correct), false);
-        else puzzleSettled(inst, !!(r && r.correct));
-      }
+      if (S.phase === "done" && S.mode === "puzzle") puzzleSettled(inst, !!(r && r.correct));
       announce();
       return;
     }
@@ -5034,10 +5026,7 @@
     S.phase = "done";
     S.needsChange = false;
     variantButton(inst.el, S.steps[S.cur].genSource);
-    if (S.mode === "puzzle") {
-      if (puzzlePart()) partSettled(inst, false, true);
-      else { S.puzzle.revealed = true; puzzleSettled(inst, false); }
-    }
+    if (S.mode === "puzzle") { S.puzzle.revealed = true; puzzleSettled(inst, false); }
     announce();
   };
 
@@ -5047,62 +5036,10 @@
   // No clock and no limit of tries. Hints halve the points, the solution shown first leaves none; the app keeps the
   // score. Every change (hint, solution, solve) is reported at once with { type: "puzzle" }, so closing early loses
   // nothing.
-  //
-  // A puzzle in several parts (Meister) has, instead of answer and hints, parts: [{ md, answer, hints, solution }];
-  // md of the puzzle is the situation, solution sums the parts up. The parts come one after the other as their own
-  // cards, each with its own hints and its own "Lösung dieses Teils". Every part carries the same share of the points
-  // (alone all of it, with a hint half, after its solution none); the report lists the parts, the app counts. The
-  // puzzle is through when the last part is: solved if at least one part was solved without its solution.
-
-  /** The part on screen of a puzzle in parts, or null. */
-  function puzzlePart() {
-    const P = S.puzzle;
-    return P && P.parts && S.mode === "puzzle" ? P.parts[S.cur] || null : null;
-  }
 
   function puzzleInfo() {
     const P = S.puzzle;
-    if (P.parts) {
-      const hints = P.parts.reduce((n, q) => n + q.hints, 0);
-      return { id: P.id, solved: !!P.solved, hints, revealed: !!P.revealed, attempts: P.attempts || 0,
-        parts: P.parts.map((q) => ({ hints: q.hints, revealed: q.revealed, solved: q.solved })) };
-    }
     return { id: P.id, solved: !!P.solved, hints: S.hints || 0, revealed: !!P.revealed, attempts: S.attempts || 0 };
-  }
-
-  /** The row of parts in the header: open, current, solved, solved with a hint, solution shown. Shape and word, not
-   *  colour alone, tell them apart. */
-  function partsBar() {
-    const P = S.puzzle;
-    if (!P || !P.parts || !P.bar) return;
-    P.bar.replaceChildren(...P.parts.map((q, k) => {
-      const state = q.solved && !q.revealed ? (q.hints ? "half" : "solved") : q.revealed ? "shown" : k === S.cur && !P.settled ? "current" : "open";
-      const word = { half: "gelöst mit Tipp", solved: "gelöst", shown: "Lösung gesehen", current: "jetzt dran", open: "offen" }[state];
-      return el("span", { class: "lw-part " + state, role: "listitem", "aria-label": "Teil " + q.letter + ": " + word, title: word }, [
-        el("span", { class: "lw-part-letter", text: q.letter }),
-      ]);
-    }));
-  }
-
-  /** One part is through: its solution under it, the bar moves on; after the last part the whole puzzle settles. */
-  function partSettled(inst, solved, shown) {
-    const P = S.puzzle, q = puzzlePart();
-    if (!q || q.done) return;
-    q.done = true;
-    if (solved) q.solved = true;
-    if (shown) q.revealed = true;
-    P.attempts = (P.attempts || 0) + (S.attempts || 0);
-    if (q.solution) inst.el.append(el("div", { class: "lw-help" }, [
-      el("div", { class: "lw-help-item way" }, [el("div", { class: "lw-help-label", text: (solved ? "So geht Teil " : "Lösung Teil ") + q.letter }), mdEl(q.solution)]),
-    ]));
-    if (S.cur >= P.parts.length - 1) {
-      const own = P.parts.some((x) => x.solved && !x.revealed);
-      P.revealed = !own && P.parts.every((x) => x.revealed);
-      puzzleSettled(inst, own);
-    } else {
-      partsBar();
-      puzzlePost();
-    }
   }
 
   function puzzlePost() {
@@ -5116,9 +5053,8 @@
     if (!P || P.settled) return;
     P.settled = true;
     P.solved = !!solved;
-    partsBar();
     if (P.solution) inst.el.append(el("div", { class: "lw-help" }, [
-      el("div", { class: "lw-help-item way" }, [el("div", { class: "lw-help-label", text: P.parts ? "Der Weg im Ganzen" : solved ? "So geht es" : "Lösung" }), mdEl(P.solution)]),
+      el("div", { class: "lw-help-item way" }, [el("div", { class: "lw-help-label", text: solved ? "So geht es" : "Lösung" }), mdEl(P.solution)]),
     ]));
     if (P.more) inst.el.append(el("div", { class: "lw-help" }, [el("div", { class: "lw-help-item hint" }, [el("div", { class: "lw-help-label", text: "Weiterdenken" }), mdEl(P.more)])]));
     puzzlePost();
@@ -5132,47 +5068,22 @@
     S.puzzle = { id: p.id, solution: p.solution, more: p.more, solved: false, revealed: !!X.revealedBefore, settled: false };
     S.lesson = { id: "puzzle-" + p.id, title: p.title };
     const wrong = "Noch nicht. Lass dir Zeit, es läuft keine Uhr.";
-    const multi = Array.isArray(p.parts) && p.parts.length > 0;
-    if (multi) {
-      // earlier attempts: hints opened and solutions shown per part stay, so the points stay honest
-      const before = Array.isArray(X.parts) ? X.parts : [];
-      S.puzzle.parts = p.parts.map((q, k) => {
-        const b = before[k] || {};
-        return { letter: q.letter || "abcdefghij"[k], solution: q.solution || "", hints: 0, revealed: !!b.revealed, solved: false, done: false, hintsBefore: +b.hints || 0 };
-      });
-      S.steps = p.parts.map((q, k) => {
-        const ans = q.answer || {}, part = S.puzzle.parts[k];
-        return Object.assign({}, ans, {
-          id: p.id + "-" + part.letter, md: (k === 0 && p.md ? p.md + "\n\n" : "") + "**" + part.letter + ")** " + (q.md || ""),
-          image: k === 0 ? p.image : q.image, alt: k === 0 ? p.alt : q.alt,
-          label: "Teil " + part.letter + " von " + p.parts.length + (part.revealed ? " · Lösung schon gesehen" : ""),
-          hints: q.hints || [], hintsOpen: part.hintsBefore, attempts: 1e9, way: null, explain: ans.explain || null,
-          review: false, lessonId: null, level: null, wrong: ans.wrong || wrong,
-        });
-      });
-      // hints shown again count as before, not twice
-      S.puzzle.parts.forEach((q) => { q.hints = Math.min(q.hintsBefore, (S.steps[S.puzzle.parts.indexOf(q)].hints || []).length); });
-    } else {
-      const ans = p.answer || {};
-      S.steps = [Object.assign({}, ans, {
-        id: p.id, md: p.md, image: p.image, alt: p.alt, label: "Rätsel", hints: p.hints || [], hintsOpen: X.hintsShown || 0,
-        attempts: 1e9, way: null, explain: ans.explain || null, review: false, lessonId: null, level: null,
-        wrong: ans.wrong || wrong,
-      })];
-    }
+    const ans = p.answer || {};
+    S.steps = [Object.assign({}, ans, {
+      id: p.id, md: p.md, image: p.image, alt: p.alt, label: "Rätsel", hints: p.hints || [], hintsOpen: X.hintsShown || 0,
+      attempts: 1e9, way: null, explain: ans.explain || null, review: false, lessonId: null, level: null,
+      wrong: ans.wrong || wrong,
+    })];
     S.base = String(X.url).replace(/[^/]*$/, "");
     const pts = X.points || 0;
     const note = X.solvedBefore ? "Schon gelöst. Noch einmal lösen bringt keine neuen Punkte."
       : X.revealedBefore ? "Die Lösung hast du schon gesehen. Lösen zählt jetzt ohne Punkte."
-      : multi ? (pts ? pts + " Punkte in " + p.parts.length + " Teilen, je Teil mit Tipp die Hälfte. " : "") + "Keine Uhr, beliebig viele Versuche."
       : (pts ? pts + " Punkte, mit Tipp die Hälfte. " : "") + "Keine Uhr, beliebig viele Versuche.";
-    if (multi) S.puzzle.bar = el("div", { class: "lw-parts", role: "list", "aria-label": "Teile des Rätsels" });
     S.root.append(el("header", { class: "lw-head practice lv" + tier }, [
       el("div", { class: "lw-level-band", "aria-hidden": "true" }),
       el("div", { class: "lw-kicker", text: X.kicker || "Puzzle" }),
       el("div", { class: "lw-title", text: p.title }),
       el("div", { class: "lw-subtitle" }, [levelChip(tier), el("span", { text: " " + note })]),
-      multi ? S.puzzle.bar : null,
     ]));
   }
 
