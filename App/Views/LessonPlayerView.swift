@@ -214,7 +214,8 @@ struct LessonPlayerView: View {
                 return
             }
             guard !isFinished else { continue }
-            if primary.canGiveUp { controller.giveUp() } else if primary.enabled { controller.primary() }
+            // the page takes a give-up for an open question at any time, the button only shows after a first try
+            if primary.style == "check" { controller.giveUp() } else if primary.enabled { controller.primary() }
         }
     }
     #endif
