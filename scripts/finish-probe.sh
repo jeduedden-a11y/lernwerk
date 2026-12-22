@@ -23,23 +23,47 @@ limit 900 xcrun simctl bootstatus "$UDID" -b >/dev/null || { echo "warning: simu
 limit 300 xcrun simctl install "$UDID" "$APP" || exit 0
 sleep 15
 touch /tmp/probe-start
-limit 90 xcrun simctl launch "$UDID" "$BUNDLE_ID" -LWDemo YES -LWProbe YES -AppleLanguages "(de)" -AppleLocale de_DE || exit 0
-DATA="$(limit 30 xcrun simctl get_app_container "$UDID" "$BUNDLE_ID" data)"
+ERR=/tmp/probe-stderr.txt
+rm -f "$ERR"
+ARGS=(-LWDemo YES -LWProbe YES -AppleLanguages "(de)" -AppleLocale de_DE)
+# the process of a simulator app runs on the Mac itself: its number tells for certain whether it still lives
+# (asking launchctl inside the simulator can time out on a slow runner and then looks like a crash)
+start() { limit 120 xcrun simctl launch "$@" "$UDID" "$BUNDLE_ID" "${ARGS[@]}" 2>&1 | tee -a "$OUT/start.txt" | sed -n "s/^$BUNDLE_ID: \([0-9][0-9]*\)$/\1/p" | tail -1; }
+PID="$(start --stderr="$ERR")"
+[ -n "$PID" ] || PID="$(start)"
+if [ -z "$PID" ]; then
+  { echo "Abschluss-Probe: nicht gestartet"; cat "$OUT/start.txt"; } | tee "$OUT/probe.txt"
+  exit 1
+fi
+rm -f "$OUT/start.txt"
+DATA="$(limit 60 xcrun simctl get_app_container "$UDID" "$BUNDLE_ID" data)"
 LOG="$DATA/Documents/probe.txt"
 
-running() { limit 30 xcrun simctl spawn "$UDID" launchctl list 2>/dev/null | grep -q "$BUNDLE_ID"; }
-
 result="Zeit abgelaufen"
-for ((t = 0; t < LIMIT; t += 5)); do
+BEGIN=$SECONDS
+while [ $((SECONDS - BEGIN)) -lt "$LIMIT" ]; do
   sleep 5
   if grep -q '^ENDE' "$LOG" 2>/dev/null; then result="durchgelaufen"; break; fi
-  if ! running; then result="ABGESTÜRZT"; break; fi
+  if ! kill -0 "$PID" 2>/dev/null; then result="ABGESTÜRZT"; break; fi
 done
-sleep 8
 {
-  echo "Abschluss-Probe: $result"
+  echo "Abschluss-Probe: $result nach $((SECONDS - BEGIN)) s"
   cat "$LOG" 2>/dev/null
 } | tee "$OUT/probe.txt"
+if [ "$result" = "ABGESTÜRZT" ]; then
+  # the report takes a while; the reason of a Swift trap also stands in the error output
+  for _ in 1 2 3 4 5 6 7 8 9 10 11 12; do
+    find "$REPORTS" -name 'Lernwerk*' -newer /tmp/probe-start 2>/dev/null | grep -q . && break
+    sleep 5
+  done
+  {
+    echo "--- Fehlerausgabe"
+    tail -40 "$ERR" 2>/dev/null
+    echo "--- Systemprotokoll"
+    limit 90 xcrun simctl spawn "$UDID" log show --last 3m --style compact \
+      --predicate 'process == "Lernwerk" AND (messageType == error OR messageType == fault)' 2>/dev/null | tail -60
+  } | tee -a "$OUT/probe.txt"
+fi
 find "$REPORTS" -name 'Lernwerk*' -newer /tmp/probe-start -exec cp {} "$OUT/" \; 2>/dev/null
 ls "$OUT" | grep -i '\.ips$' || echo "kein Absturzbericht"
 limit 30 xcrun simctl terminate "$UDID" "$BUNDLE_ID" >/dev/null 2>&1 || true
