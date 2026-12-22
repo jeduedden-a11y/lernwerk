@@ -36,6 +36,10 @@
             "why": "Für $k \\ge 4$ gibt es höchstens drei Lösungen; der Wert $5$ an der Stelle $x = 0$ spielt keine Rolle."
           },
           {
+            "md": "$6$",
+            "why": "Zwischen $0$ und $4$ liegen nur drei ganze Zahlen; ab $k = 4$ gibt es höchstens drei Lösungen."
+          },
+          {
             "md": "infinitely many",
             "why": "Oberhalb des Gipfels $4$ schneidet $y = k$ nur noch die beiden äußeren Äste."
           }
@@ -51,8 +55,16 @@
         "md": "The positive numbers $a$, $b$ and $c$, all greater than $1$, satisfy $\\log_a b = 3$ and $\\log_b c = 2$.\n\nWhat is the value of $\\log_c\\left(a^2 b\\right)$?",
         "options": [
           {
+            "md": "$\\dfrac{1}{3}$",
+            "why": "Das ist nur $2\\log_c a$; der Beitrag $\\log_c b = \\frac12$ fehlt."
+          },
+          {
             "md": "$\\dfrac{1}{2}$",
             "why": "Das ist nur $\\log_c b$; der Beitrag $2\\log_c a = \\frac13$ fehlt."
+          },
+          {
+            "md": "$\\dfrac{2}{3}$",
+            "why": "Das ist $\\log_c a + \\log_c b = \\frac16 + \\frac12$; der Exponent $2$ von $a$ fehlt."
           },
           {
             "md": "$\\dfrac{5}{6}$",
@@ -76,7 +88,7 @@
           }
         ],
         "hint": "Drücke $b$ und $c$ als Potenzen von $a$ aus.",
-        "explain": "**B.** Alles auf eine Basis: Mit $\\ln a = 1$ (Einheit) ist $\\ln b = 3$ und $\\ln c = 2\\ln b = 6$. Dann $\\log_c(a^2b) = \\frac{2\\ln a + \\ln b}{\\ln c} = \\frac{2 + 3}{6} = \\frac56$. Anders: $b = a^3$, $c = b^2 = a^6$, also $a^2 b = a^5 = c^{5/6}$."
+        "explain": "**D.** Alles auf eine Basis: Mit $\\ln a = 1$ (Einheit) ist $\\ln b = 3$ und $\\ln c = 2\\ln b = 6$. Dann $\\log_c(a^2b) = \\frac{2\\ln a + \\ln b}{\\ln c} = \\frac{2 + 3}{6} = \\frac56$. Anders: $b = a^3$, $c = b^2 = a^6$, also $a^2 b = a^5 = c^{5/6}$."
       },
       {
         "type": "choice",
@@ -94,24 +106,32 @@
             "why": "Das Vorzeichen: $(-1)^4 = +1$."
           },
           {
+            "md": "$-12$",
+            "why": "Das ist der Koeffizient von $x^{-3}$ ($k = 5$), nicht das konstante Glied."
+          },
+          {
             "md": "$15$",
             "why": "Der Faktor $2^2$ aus $(2x^2)^2$ fehlt."
+          },
+          {
+            "md": "$20$",
+            "why": "Das ist $\\binom63$, der mittlere Binomialkoeffizient; das konstante Glied gehört zu $k = 4$."
           },
           {
             "md": "$60$",
             "correct": true
           },
           {
-            "md": "$240$",
-            "why": "Es wurde $2^4$ statt $2^2$ genommen: Der Faktor $2$ gehört zu $x^2$, und $x^2$ kommt nur zweimal vor."
+            "md": "$160$",
+            "why": "Das ist der Betrag des Koeffizienten von $x^3$; $k = 3$ gibt nicht das konstante Glied."
           },
           {
-            "md": "$20$",
-            "why": "Das ist $\\binom63$, der mittlere Binomialkoeffizient; das konstante Glied gehört zu $k = 4$."
+            "md": "$240$",
+            "why": "Es wurde $2^4$ statt $2^2$ genommen: Der Faktor $2$ gehört zu $x^2$, und $x^2$ kommt nur zweimal vor."
           }
         ],
         "hint": "Schreibe das allgemeine Glied auf und bestimme den Exponenten von $x$ in Abhängigkeit von $k$.",
-        "explain": "**D.** Allgemeines Glied: $\\binom6k (2x^2)^{6-k}\\left(-\\frac1x\\right)^k = \\binom6k 2^{6-k}(-1)^k x^{12 - 3k}$. Konstant für $k = 4$: $\\binom64 \\cdot 2^2 \\cdot 1 = 15 \\cdot 4 = 60$."
+        "explain": "**F.** Allgemeines Glied: $\\binom6k (2x^2)^{6-k}\\left(-\\frac1x\\right)^k = \\binom6k 2^{6-k}(-1)^k x^{12 - 3k}$. Konstant für $k = 4$: $\\binom64 \\cdot 2^2 \\cdot 1 = 15 \\cdot 4 = 60$."
       },
       {
         "type": "choice",
@@ -141,8 +161,16 @@
             "why": "Für $\\cos x = 1$ gibt es pro Periode nur eine Lösung, nicht zwei wie bei $\\cos x = c$ mit $|c| < 1$."
           },
           {
+            "md": "$5$",
+            "why": "Alle Vielfachen von $\\pi$ gezählt; bei $\\pi$ und $3\\pi$ ist $\\cos x = -1$."
+          },
+          {
             "md": "$6$",
             "why": "Doppelt gezählt: $\\cos x = 1$ hat pro Periode genau eine Lösung, und $\\cos x = 2$ keine."
+          },
+          {
+            "md": "$8$",
+            "why": "Zwei Faktoren mit je zwei Lösungen in zwei Perioden: $\\cos x = 2$ ist unmöglich, und $\\cos x = 1$ hat nur eine Lösung pro Periode."
           }
         ],
         "hint": "Ersetze $\\sin^2 x$ und löse die quadratische Gleichung in $\\cos x$.",
@@ -156,6 +184,14 @@
         "md": "The circle $C$ has equation $x^2 + y^2 - 6x + 4y = 12$. A tangent to $C$ is drawn from the point $(10, 2)$ and touches $C$ at $T$.\n\nWhat is the length of the line segment from $(10, 2)$ to $T$?",
         "options": [
           {
+            "md": "$\\sqrt{65} - 5$",
+            "why": "Das ist der kürzeste Abstand des Punktes vom Kreis, nicht die Tangentenlänge."
+          },
+          {
+            "md": "$5$",
+            "why": "Das ist der Radius, nicht die Tangentenlänge."
+          },
+          {
             "md": "$2\\sqrt{10}$",
             "correct": true
           },
@@ -168,20 +204,20 @@
             "why": "Das ist der Abstand zum Mittelpunkt, nicht die Tangentenlänge."
           },
           {
+            "md": "$\\sqrt{90}$",
+            "why": "Pythagoras falsch herum: Die Tangentenlänge ist eine Kathete, $d^2 - r^2$, nicht $d^2 + r^2$."
+          },
+          {
             "md": "$12$",
             "why": "Mittelpunkt mit falschen Vorzeichen $(-3, 2)$: Der Mittelpunkt ist $(3, -2)$."
           },
           {
-            "md": "$5$",
-            "why": "Das ist der Radius, nicht die Tangentenlänge."
-          },
-          {
-            "md": "$\\sqrt{90}$",
-            "why": "Pythagoras falsch herum: Die Tangentenlänge ist eine Kathete, $d^2 - r^2$, nicht $d^2 + r^2$."
+            "md": "$\\sqrt{65} + 5$",
+            "why": "Das ist der Abstand zum fernsten Punkt des Kreises."
           }
         ],
         "hint": "Radius zum Berührpunkt und Tangente stehen senkrecht aufeinander.",
-        "explain": "**A.** Quadratisch ergänzen: $(x - 3)^2 + (y + 2)^2 = 25$, Mittelpunkt $(3, -2)$, Radius $5$. Abstand zum Punkt: $d^2 = 7^2 + 4^2 = 65$. Der Radius zum Berührpunkt steht senkrecht auf der Tangente, also $|PT|^2 = d^2 - r^2 = 40$ und $|PT| = 2\\sqrt{10}$."
+        "explain": "**C.** Quadratisch ergänzen: $(x - 3)^2 + (y + 2)^2 = 25$, Mittelpunkt $(3, -2)$, Radius $5$. Abstand zum Punkt: $d^2 = 7^2 + 4^2 = 65$. Der Radius zum Berührpunkt steht senkrecht auf der Tangente, also $|PT|^2 = d^2 - r^2 = 40$ und $|PT| = 2\\sqrt{10}$."
       },
       {
         "type": "choice",
@@ -191,16 +227,16 @@
         "md": "A set of $10$ numbers has mean $8$ and standard deviation $2$. Two more numbers, each equal to $8$, are added to the set.\n\nWhat is the standard deviation of the new set of $12$ numbers?",
         "options": [
           {
+            "md": "$\\sqrt{\\dfrac{8}{3}}$",
+            "why": "Es wurden $8$ statt $10$ Quadrate gezählt."
+          },
+          {
             "md": "$\\dfrac{5}{3}$",
             "why": "Das ist $2 \\cdot \\frac{10}{12}$: Skaliert wird die Varianz, nicht die Standardabweichung."
           },
           {
             "md": "$\\sqrt{\\dfrac{10}{3}}$",
             "correct": true
-          },
-          {
-            "md": "$\\sqrt{\\dfrac{8}{3}}$",
-            "why": "Es wurden $8$ statt $10$ Quadrate gezählt."
           },
           {
             "md": "$\\sqrt{\\dfrac{40}{11}}$",
@@ -211,12 +247,20 @@
             "why": "Die Abweichungen bleiben gleich, aber sie verteilen sich auf mehr Werte: Die Standardabweichung sinkt."
           },
           {
+            "md": "$\\dfrac{12}{5}$",
+            "why": "Das ist $2 \\cdot \\frac{12}{10}$: Zusätzliche Werte genau am Mittelwert machen die Streuung kleiner, nicht größer."
+          },
+          {
             "md": "$\\dfrac{10}{3}$",
             "why": "Das ist die Varianz; die Standardabweichung ist ihre Wurzel."
+          },
+          {
+            "md": "$4$",
+            "why": "Das ist die alte Varianz."
           }
         ],
         "hint": "Was passiert mit dem Mittelwert, und was mit der Summe der quadrierten Abweichungen?",
-        "explain": "**B.** Der Mittelwert bleibt $8$. Die Summe der quadrierten Abweichungen ist $10 \\cdot 2^2 = 40$, die beiden neuen Werte tragen $0$ bei. Neue Varianz $\\frac{40}{12} = \\frac{10}{3}$, Standardabweichung $\\sqrt{\\frac{10}{3}}$."
+        "explain": "**C.** Der Mittelwert bleibt $8$. Die Summe der quadrierten Abweichungen ist $10 \\cdot 2^2 = 40$, die beiden neuen Werte tragen $0$ bei. Neue Varianz $\\frac{40}{12} = \\frac{10}{3}$, Standardabweichung $\\sqrt{\\frac{10}{3}}$."
       }
     ],
     4: [
@@ -228,16 +272,20 @@
         "md": "Two fair six-sided dice are thrown. Given that the sum of the two scores is even, what is the probability that the product of the two scores is a multiple of $6$?",
         "options": [
           {
+            "md": "$\\dfrac{5}{36}$",
+            "why": "Das ist die Wahrscheinlichkeit von »Summe gerade und Produkt Vielfaches von 6«; es fehlt die Division durch $P(\\text{Summe gerade}) = \\frac12$."
+          },
+          {
+            "md": "$\\dfrac{1}{6}$",
+            "why": "$3$ von $18$: $(6, 2)$ und $(2, 6)$ sind verschiedene Ergebnisse, ebenso $(6, 4)$ und $(4, 6)$."
+          },
+          {
             "md": "$\\dfrac{2}{9}$",
             "why": "$4$ von $18$: Eines der Paare $(6, 2)$, $(6, 4)$, $(6, 6)$, $(2, 6)$, $(4, 6)$ fehlt."
           },
           {
             "md": "$\\dfrac{5}{18}$",
             "correct": true
-          },
-          {
-            "md": "$\\dfrac{5}{36}$",
-            "why": "Das ist die Wahrscheinlichkeit von »Summe gerade und Produkt Vielfaches von 6«; es fehlt die Division durch $P(\\text{Summe gerade}) = \\frac12$."
           },
           {
             "md": "$\\dfrac{1}{3}$",
@@ -250,10 +298,14 @@
           {
             "md": "$\\dfrac{1}{2}$",
             "why": "Alle $9$ Paare aus geraden Zahlen gezählt. Es fehlt der Faktor $3$: $(2, 4)$ gibt $8$."
+          },
+          {
+            "md": "$\\dfrac{5}{9}$",
+            "why": "$5$ von $9$: Zur Bedingung »Summe gerade« gehören auch die neun Paare aus ungeraden Zahlen."
           }
         ],
         "hint": "Eine gerade Summe heißt: beide Würfel gerade oder beide ungerade. Untersuche die beiden Fälle getrennt.",
-        "explain": "**B.** Gerade Summe: beide gerade ($9$ Paare) oder beide ungerade ($9$ Paare), zusammen $18$. Bei beiden ungerade ist das Produkt ungerade. Bei beiden gerade aus $\\{2, 4, 6\\}$ braucht man eine $6$ für den Faktor $3$: $(6,2), (6,4), (6,6), (2,6), (4,6)$, also $5$ Paare. Ergebnis $\\frac{5}{18}$."
+        "explain": "**D.** Gerade Summe: beide gerade ($9$ Paare) oder beide ungerade ($9$ Paare), zusammen $18$. Bei beiden ungerade ist das Produkt ungerade. Bei beiden gerade aus $\\{2, 4, 6\\}$ braucht man eine $6$ für den Faktor $3$: $(6,2), (6,4), (6,6), (2,6), (4,6)$, also $5$ Paare. Ergebnis $\\frac{5}{18}$."
       },
       {
         "type": "choice",
@@ -306,6 +358,14 @@
         "md": "What is the minimum value of\n\n$$x^2 + \\frac{1}{x^2} - 2\\left(x + \\frac{1}{x}\\right)$$\n\nfor $x > 0$?",
         "options": [
           {
+            "md": "$-5$",
+            "why": "Vom Scheitelwert $-3$ wurde die $2$ noch einmal abgezogen; außerdem ist der Scheitel gar nicht erreichbar."
+          },
+          {
+            "md": "$-4$",
+            "why": "Das ist nur der Teil $-2\\left(x + \\frac1x\\right)$ bei $x = 1$; dazu kommt $x^2 + \\frac{1}{x^2} = 2$."
+          },
+          {
             "md": "$-3$",
             "why": "Das ist das Minimum von $(t - 1)^2 - 3$ über alle $t$. Aber $t = x + \\frac1x \\ge 2$, der Wert $t = 1$ ist nicht erreichbar."
           },
@@ -322,12 +382,16 @@
             "why": "Das ist $t^2 - 2t$ bei $t = 2$; die $-2$ aus $x^2 + \\frac{1}{x^2} = t^2 - 2$ fehlt."
           },
           {
+            "md": "$1$",
+            "why": "Das ist der Wert bei $x + \\frac1x = 3$; bei $x + \\frac1x = 2$ wird es kleiner."
+          },
+          {
             "md": "$2$",
             "why": "Das ist nur das Minimum von $x^2 + \\frac{1}{x^2}$."
           }
         ],
         "hint": "Setze $t = x + \\frac1x$. Welche Werte kann $t$ für $x > 0$ annehmen?",
-        "explain": "**B.** Mit $t = x + \\frac1x$ ist $x^2 + \\frac{1}{x^2} = t^2 - 2$, der Ausdruck also $t^2 - 2t - 2 = (t - 1)^2 - 3$. Für $x > 0$ ist $t \\ge 2$ (AM-GM), und auf $t \\ge 2$ wächst $(t-1)^2 - 3$. Minimum bei $t = 2$, also $x = 1$: $1 - 3 = -2$. **Falle:** den Scheitel $t = 1$ nehmen, der gar nicht erreichbar ist."
+        "explain": "**D.** Mit $t = x + \\frac1x$ ist $x^2 + \\frac{1}{x^2} = t^2 - 2$, der Ausdruck also $t^2 - 2t - 2 = (t - 1)^2 - 3$. Für $x > 0$ ist $t \\ge 2$ (AM-GM), und auf $t \\ge 2$ wächst $(t-1)^2 - 3$. Minimum bei $t = 2$, also $x = 1$: $1 - 3 = -2$. **Falle:** den Scheitel $t = 1$ nehmen, der gar nicht erreichbar ist."
       },
       {
         "type": "choice",
@@ -341,6 +405,10 @@
             "why": "Das ist nur die Summe der $n \\equiv 4 \\pmod 7$."
           },
           {
+            "md": "$735$",
+            "why": "Das ist die Summe der Vielfachen von $7$ bis $98$; bei ihnen lässt $n^2 + n + 1$ den Rest $1$."
+          },
+          {
             "md": "$765$",
             "why": "Das ist nur die Summe der $n \\equiv 2 \\pmod 7$."
           },
@@ -349,16 +417,24 @@
             "why": "Das letzte Glied $100$ der Reihe $2, 9, \\dots$ fehlt."
           },
           {
+            "md": "$1363$",
+            "why": "Das letzte Glied $95$ der Reihe $4, 11, \\dots$ fehlt."
+          },
+          {
             "md": "$1458$",
             "correct": true
           },
           {
             "md": "$1560$",
             "why": "Die Reihe $4, 11, \\dots$ wurde bis $102$ geführt, also über $100$ hinaus."
+          },
+          {
+            "md": "$3592$",
+            "why": "Das ist die Summe aller übrigen Zahlen von $1$ bis $100$."
           }
         ],
         "hint": "Prüfe nur die sieben Reste $0$ bis $6$, dann summiere zwei arithmetische Folgen.",
-        "explain": "**D.** Nur der Rest von $n$ bei Division durch $7$ zählt. Probieren der Reste $0$ bis $6$: $n^2 + n + 1 \\equiv 0$ genau für $n \\equiv 2$ ($4 + 2 + 1 = 7$) und $n \\equiv 4$ ($16 + 4 + 1 = 21$). $n \\equiv 2$: $2, 9, \\dots, 100$, $15$ Glieder, Summe $\\frac{15 \\cdot 102}{2} = 765$. $n \\equiv 4$: $4, 11, \\dots, 95$, $14$ Glieder, Summe $7 \\cdot 99 = 693$. Zusammen $1458$."
+        "explain": "**F.** Nur der Rest von $n$ bei Division durch $7$ zählt. Probieren der Reste $0$ bis $6$: $n^2 + n + 1 \\equiv 0$ genau für $n \\equiv 2$ ($4 + 2 + 1 = 7$) und $n \\equiv 4$ ($16 + 4 + 1 = 21$). $n \\equiv 2$: $2, 9, \\dots, 100$, $15$ Glieder, Summe $\\frac{15 \\cdot 102}{2} = 765$. $n \\equiv 4$: $4, 11, \\dots, 95$, $14$ Glieder, Summe $7 \\cdot 99 = 693$. Zusammen $1458$."
       },
       {
         "type": "choice",
@@ -370,6 +446,10 @@
           {
             "md": "$\\sqrt2 - 1$",
             "why": "Nur der Teil von $0$ bis $\\frac\\pi4$; dazu kommt $1 + \\sqrt2$ von $\\frac\\pi4$ bis $\\pi$."
+          },
+          {
+            "md": "$\\sqrt2$",
+            "why": "Das ist die Amplitude von $\\sin x - \\cos x$, nicht die Fläche."
           },
           {
             "md": "$2$",
@@ -390,10 +470,14 @@
           {
             "md": "$\\pi\\sqrt2$",
             "why": "Amplitude mal Intervalllänge. Ein Sinusbogen der Höhe $\\sqrt2$ hat die Fläche $2\\sqrt2$, nicht $\\pi\\sqrt2$."
+          },
+          {
+            "md": "$4\\sqrt2$",
+            "why": "Das ist das Integral über eine ganze Periode, von $0$ bis $2\\pi$."
           }
         ],
         "hint": "Wo wechselt $\\sin x - \\cos x$ das Vorzeichen? Oder schreibe es als ein einziger Sinus.",
-        "explain": "**D.** $\\sin x - \\cos x$ wechselt in $[0, \\pi]$ nur bei $x = \\frac\\pi4$ das Vorzeichen. $\\int_0^{\\pi/4}(\\cos x - \\sin x)\\,\\mathrm dx = [\\sin x + \\cos x]_0^{\\pi/4} = \\sqrt2 - 1$ und $\\int_{\\pi/4}^{\\pi}(\\sin x - \\cos x)\\,\\mathrm dx = [-\\cos x - \\sin x]_{\\pi/4}^{\\pi} = 1 + \\sqrt2$. Zusammen $2\\sqrt2$. **Schnell:** $\\sin x - \\cos x = \\sqrt2\\sin\\left(x - \\frac\\pi4\\right)$; das Integral des Betrags über ein Stück der Länge $\\pi$ ist immer $\\sqrt2 \\cdot 2$."
+        "explain": "**E.** $\\sin x - \\cos x$ wechselt in $[0, \\pi]$ nur bei $x = \\frac\\pi4$ das Vorzeichen. $\\int_0^{\\pi/4}(\\cos x - \\sin x)\\,\\mathrm dx = [\\sin x + \\cos x]_0^{\\pi/4} = \\sqrt2 - 1$ und $\\int_{\\pi/4}^{\\pi}(\\sin x - \\cos x)\\,\\mathrm dx = [-\\cos x - \\sin x]_{\\pi/4}^{\\pi} = 1 + \\sqrt2$. Zusammen $2\\sqrt2$. **Schnell:** $\\sin x - \\cos x = \\sqrt2\\sin\\left(x - \\frac\\pi4\\right)$; das Integral des Betrags über ein Stück der Länge $\\pi$ ist immer $\\sqrt2 \\cdot 2$."
       },
       {
         "type": "choice",
@@ -425,6 +509,14 @@
           {
             "md": "$|m| < \\dfrac13$",
             "why": "Das ist $m^2 < \\frac19$; aus $64 - 48(1 + m^2) > 0$ folgt $m^2 < \\frac13$."
+          },
+          {
+            "md": "$|m| < 1$",
+            "why": "Bei $m = 0{,}9$ ist $64 - 48(1 + m^2) < 0$: Die Gerade verfehlt den Kreis."
+          },
+          {
+            "md": "$0 < m < \\dfrac{1}{\\sqrt3}$",
+            "why": "Auch Geraden mit negativer Steigung und die $x$-Achse selbst treffen den Kreis; er liegt symmetrisch zur $x$-Achse."
           }
         ],
         "hint": "Setze $y = mx$ ein und verlange eine positive Diskriminante.",
@@ -493,6 +585,10 @@
             "why": "Die Behauptung ist falsch, siehe $a = -1$, $b = 1$."
           },
           {
+            "md": "The claim is false, and the first error in the proof is in line I.",
+            "why": "Zeile I ist die Voraussetzung der Behauptung; sie anzunehmen ist kein Fehler."
+          },
+          {
             "md": "The claim is false, and the first error in the proof is in line II.",
             "why": "$a < b$ heißt genau $b - a > 0$."
           },
@@ -507,10 +603,14 @@
           {
             "md": "The claim is false, and the first error in the proof is in line V.",
             "why": "Aus $\\frac1a - \\frac1b > 0$ folgt $\\frac1a > \\frac1b$ ohne Bedingung."
+          },
+          {
+            "md": "The claim is false, but every line of the proof is correct.",
+            "why": "Aus richtigen Schritten folgt nur Richtiges. Weil die Behauptung falsch ist, muss eine Zeile falsch sein."
           }
         ],
         "hint": "Teste die Behauptung mit einer negativen und einer positiven Zahl. Wo im Beweis spielt das Vorzeichen eine Rolle?",
-        "explain": "**D.** Die Behauptung gilt nur, wenn $a$ und $b$ dasselbe Vorzeichen haben: $a = -1$, $b = 1$ widerlegt sie. Im Beweis wird in III durch $ab$ geteilt, ohne zu wissen, dass $ab > 0$ ist; bei $ab < 0$ dreht sich das Zeichen. Alle anderen Zeilen sind richtig."
+        "explain": "**E.** Die Behauptung gilt nur, wenn $a$ und $b$ dasselbe Vorzeichen haben: $a = -1$, $b = 1$ widerlegt sie. Im Beweis wird in III durch $ab$ geteilt, ohne zu wissen, dass $ab > 0$ ist; bei $ab < 0$ dreht sich das Zeichen. Alle anderen Zeilen sind richtig."
       },
       {
         "type": "choice",
@@ -628,6 +728,14 @@
           {
             "md": "There is an $\\varepsilon > 0$ and a positive integer $N$ such that $|a_n| \\ge \\varepsilon$ for some $n > N$.",
             "why": "Das mittlere »es gibt ein $N$« muss zu »für jedes $N$« werden."
+          },
+          {
+            "md": "There is an $\\varepsilon > 0$ such that, for every positive integer $N$, there is some $n \\le N$ with $|a_n| \\ge \\varepsilon$.",
+            "why": "Die Bereichsangabe $n > N$ wird nicht verneint; sie gehört zum Quantor für $n$."
+          },
+          {
+            "md": "For every positive integer $N$, there is an $\\varepsilon > 0$ such that $|a_n| \\ge \\varepsilon$ for some $n > N$.",
+            "why": "Die Reihenfolge der Quantoren ist vertauscht, $\\varepsilon$ darf hier von $N$ abhängen. Das gilt auch für $a_n = \\frac1n$, obwohl diese Folge $P$ erfüllt."
           }
         ],
         "hint": "Gehe von außen nach innen: Jeder Quantor wird getauscht, die Bedingung $\\varepsilon > 0$ bleibt, nur das Innerste wird verneint.",
@@ -727,6 +835,10 @@
         "md": "It is claimed that $n^2 + n + 41$ is prime for every positive integer $n$.\n\nWhat is the smallest positive integer $n$ for which the claim fails?",
         "options": [
           {
+            "md": "$1$",
+            "why": "$1 + 1 + 41 = 43$ ist prim."
+          },
+          {
             "md": "$10$",
             "why": "$10^2 + 10 + 41 = 151$ ist prim."
           },
@@ -756,7 +868,7 @@
           }
         ],
         "hint": "Für welches $n$ lässt sich aus $n^2 + n + 41 = n(n+1) + 41$ der Faktor $41$ ausklammern?",
-        "explain": "**D.** Bei $n = 40$: $40^2 + 40 + 41 = 40 \\cdot 41 + 41 = 41^2$. Für $n = 1$ bis $39$ ist der Wert prim (Eulers Polynom). **Schnell:** Man sucht ein $n$, bei dem sich $41$ ausklammern lässt; $n = 41$ klappt sofort ($41 \\cdot 43$), aber $n = 40$ schon vorher, weil $n(n+1) = 40 \\cdot 41$."
+        "explain": "**E.** Bei $n = 40$: $40^2 + 40 + 41 = 40 \\cdot 41 + 41 = 41^2$. Für $n = 1$ bis $39$ ist der Wert prim (Eulers Polynom). **Schnell:** Man sucht ein $n$, bei dem sich $41$ ausklammern lässt; $n = 41$ klappt sofort ($41 \\cdot 43$), aber $n = 40$ schon vorher, weil $n(n+1) = 40 \\cdot 41$."
       }
     ],
     4: [
@@ -790,6 +902,14 @@
           {
             "md": "$4p^3 + 27q^2 > 0$ is necessary and sufficient for three distinct real roots.",
             "why": "Das Zeichen ist falsch: Drei verschiedene reelle Nullstellen gibt es genau bei $4p^3 + 27q^2 < 0$."
+          },
+          {
+            "md": "$p < 0$ and $q = 0$ is necessary and sufficient for three distinct real roots.",
+            "why": "Hinreichend, aber nicht notwendig: $x^3 - 3x + 1 = 0$ hat drei reelle Lösungen, obwohl $q \\ne 0$ ist."
+          },
+          {
+            "md": "$p < q$ is necessary for three distinct real roots.",
+            "why": "Nicht notwendig: $x^3 - 19x - 30 = 0$ hat die Lösungen $-3$, $-2$ und $5$, obwohl $p > q$ ist."
           }
         ],
         "hint": "Wie viele Extrempunkte braucht ein Graph, der die $x$-Achse dreimal schneidet? Und reicht das?",
@@ -829,6 +949,10 @@
           {
             "md": "There is no consistent assignment.",
             "why": "Es gibt eine: 2 und 4 wahr, 1, 3 und 5 falsch. Dann stimmt jede Aussage mit ihrem Wahrheitswert überein."
+          },
+          {
+            "md": "There is more than one consistent assignment.",
+            "why": "Aussage 1 muss falsch sein, und daraus folgen alle anderen Wahrheitswerte zwingend."
           }
         ],
         "hint": "Kann Aussage 1 wahr sein? Was sagt sie über sich selbst?",
