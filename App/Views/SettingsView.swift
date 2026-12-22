@@ -247,6 +247,8 @@ struct SettingsView: View {
                     Text("Löscht abgeschlossene Lektionen, Wiederholungen und Punkte. Notizen bleiben. Mit dem Abgleich gilt das auch für deine anderen Geräte.")
                 }
 
+                CrashReportSection()
+
                 Section("Über") {
                     LabeledContent("Version", value: appVersion)
                     if let url = URL(string: "https://github.com/\(source.owner)/\(source.repo)") {
@@ -347,6 +349,29 @@ extension SettingsView {
             if ask && (reminderOn || badgeOn) { _ = await Reminders.shared.requestPermission() }
             notificationsDenied = await Reminders.shared.isDenied()
             await Reminders.shared.refresh(state: model.state)
+        }
+    }
+}
+
+/// Only there after the app ended unexpectedly: the report to share, so the cause can be found.
+private struct CrashReportSection: View {
+    @State private var report = CrashLog.shared.report
+
+    var body: some View {
+        if let report {
+            Section {
+                ShareLink(item: report, preview: SharePreview("Lernwerk Absturzbericht")) {
+                    Label("Bericht teilen", systemImage: "square.and.arrow.up")
+                }
+                Button("Bericht löschen", role: .destructive) {
+                    CrashLog.shared.clear()
+                    self.report = nil
+                }
+            } header: {
+                Text("Letzter Absturz")
+            } footer: {
+                Text("Lernwerk wurde zuletzt unerwartet beendet. Der Bericht nennt die letzten Schritte in der App und, sobald iOS ihn liefert, die Absturzstelle. Er bleibt auf dem Gerät, bis du ihn teilst.")
+            }
         }
     }
 }

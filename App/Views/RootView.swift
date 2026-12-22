@@ -44,11 +44,18 @@ struct RootView: View {
         .sensoryFeedback(.selection, trigger: model.selectedTab)
         // lernwerk://weiter, lernwerk://wiederholen, lernwerk://tagesmix (for shortcuts on the home screen)
         .onOpenURL { model.open($0) }
+        .onChange(of: model.presentedLesson?.id) { _, _ in
+            CrashLog.shared.note(model.presentedLesson.map { "geöffnet: \($0.title) (\($0.mode))" } ?? "geschlossen")
+        }
         .task {
+            if CrashLog.shared.endedUnexpectedly { model.toast = "Zuletzt unerwartet beendet. Bericht in den Einstellungen." }
             model.openLaunchTarget()
             await model.syncProgress()
             await model.syncContent()
             await model.pushNotes(quiet: true)
+        }
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            CrashLog.shared.setActive(phase == .active)
         }
         .onChange(of: scenePhase) { _, phase in
             switch phase {
@@ -76,37 +83,40 @@ struct ContinueAccessory: View {
     @Environment(AppModel.self) private var model
     @Environment(\.colorScheme) private var scheme
 
+    /// One and the same view in every state. The tab bar of iOS 26 lays its accessory out itself; exchanging the root
+    /// of the accessory while the bar comes back from under a lesson can end the app.
     var body: some View {
-        if let target = model.continueTarget {
-            Button {
-                model.start(target.course, target.lesson)
-            } label: {
-                HStack(spacing: 10) {
+        let target = model.continueTarget
+        Button {
+            if let target { model.start(target.course, target.lesson) }
+        } label: {
+            HStack(spacing: 10) {
+                if let target {
                     CourseBadge(course: target.course, size: 28)
-                    VStack(alignment: .leading, spacing: 0) {
-                        Text(target.lesson.title)
-                            .font(.subheadline.weight(.semibold))
-                            .lineLimit(1)
-                        Text(subtitle(target))
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .lineLimit(1)
-                    }
-                    Spacer(minLength: 0)
-                    Image(systemName: "play.fill")
-                        .font(.body.weight(.semibold))
-                        .foregroundStyle(target.course.ink(scheme))
+                } else {
+                    Image(systemName: "checkmark.seal.fill")
                 }
-                .padding(.horizontal, 14)
-                .contentShape(.rect)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(target?.lesson.title ?? "Alle Lektionen abgeschlossen")
+                        .font(.subheadline.weight(.semibold))
+                        .lineLimit(1)
+                    Text(target.map { subtitle($0) } ?? "Weiter geht es mit Wiederholungen")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "play.fill")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(target?.course.ink(scheme) ?? Color.secondary)
+                    .opacity(target == nil ? 0 : 1)
             }
-            .buttonStyle(.plain)
-            .accessibilityHint("Startet die Lektion")
-        } else {
-            Label("Alle Lektionen abgeschlossen", systemImage: "checkmark.seal.fill")
-                .font(.subheadline.weight(.semibold))
-                .padding(.horizontal, 14)
+            .padding(.horizontal, 14)
+            .contentShape(.rect)
         }
+        .buttonStyle(.plain)
+        .disabled(target == nil)
+        .accessibilityHint(target == nil ? "" : "Startet die Lektion")
     }
 
     private func subtitle(_ t: (course: Course, lesson: LessonRef)) -> String {

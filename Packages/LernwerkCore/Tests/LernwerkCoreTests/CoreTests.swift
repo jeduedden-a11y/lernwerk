@@ -720,6 +720,88 @@ final class CoreTests: XCTestCase {
         }
     }
 
+    // MARK: daily mix
+
+    private func mixCourse() -> Course {
+        func lesson(_ id: String) -> LessonRef { LessonRef(id: id, title: id, minutes: 5, ref: nil, status: nil) }
+        return Course(id: "c", title: "Kurs", subtitle: nil, description: nil, color: "#000000", symbol: "book", vault: nil,
+                      chapters: [Chapter(id: "k1", title: "K1", lessons: [lesson("a"), lesson("b")]),
+                                 Chapter(id: "k2", title: "K2", lessons: [lesson("d"), lesson("e")])],
+                      practice: [
+                          PracticeTopic(id: "t1", title: "nach a", after: "a", gens: ["g-a"]),
+                          PracticeTopic(id: "t2", title: "nach b", after: "b", gens: ["g-b"]),
+                          PracticeTopic(id: "t3", title: "Mischung", gens: ["g-d", "g-e"], chapter: "k2"),
+                          PracticeTopic(id: "t4", title: "ohne Lektion", gens: ["g-frei"], chapter: "k2"),
+                          PracticeTopic(id: "t5", title: "ohne Kapitel", gens: ["formeln"]),
+                      ])
+    }
+
+    /// Only finished lessons open a topic for the daily mix; skipped ones and topics that name no lesson do not.
+    func testMixTopicsComeFromFinishedLessons() {
+        let course = mixCourse()
+        let users = ["g-a": ["a"], "g-b": ["b"], "g-d": ["d", "a"], "g-e": ["e"]]
+        var state = LearnerState()
+        XCTAssertTrue(state.mixTopics(in: course, lessonsByGen: users).isEmpty)
+        func finish(_ id: String) {
+            var p = LessonProgress(courseId: "c")
+            p.completedAt = Date()
+            state.lessons[id] = p
+        }
+        state.skip(lessonID: "b", courseID: "c")
+        XCTAssertTrue(state.mixTopics(in: course, lessonsByGen: users).isEmpty)
+        finish("a")
+        // g-d is also used in lesson a, but its own chapter decides
+        XCTAssertEqual(state.mixTopics(in: course, lessonsByGen: users).map(\.topic.id), ["t1"])
+        finish("d")
+        let two = state.mixTopics(in: course, lessonsByGen: users)
+        XCTAssertEqual(two.map(\.topic.id), ["t1", "t3"])
+        XCTAssertEqual(two.last?.gens, ["g-d"])
+        // the whole chapter finished: its topics are open even when no lesson names their generator
+        finish("e")
+        XCTAssertEqual(state.mixTopics(in: course, chapter: course.chapters[1], lessonsByGen: users).map(\.gens), [["g-d", "g-e"], ["g-frei"]])
+        XCTAssertEqual(state.mixTopics(in: course, chapter: course.chapters[0], lessonsByGen: users).map(\.topic.id), ["t1"])
+    }
+
+    func testMixCardsComeFromFinishedLessons() {
+        let course = mixCourse()
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        var state = LearnerState()
+        for id in ["a", "d"] {
+            var p = LessonProgress(courseId: "c")
+            p.completedAt = now
+            state.lessons[id] = p
+        }
+        let formula = FormulaBook.lessonID(course: "c")
+        for (lesson, step, offset) in [("a", "q1", -20.0), ("b", "q1", -30.0), ("d", "q1", -10.0), ("d", "q2", 50.0), (formula, "f1", -5.0)] {
+            let card = ReviewCard(courseId: "c", lessonId: lesson, stepId: step, due: now.addingTimeInterval(offset))
+            state.cards[card.id] = card
+        }
+        XCTAssertEqual(state.mixCards(now: now).map(\.id), ["a#q1", "d#q1", formula + "#f1"])
+        XCTAssertEqual(state.mixCards(courseID: "x", now: now), [])
+        XCTAssertEqual(state.mixCards(courseID: "c", chapter: course.chapters[1], now: now).map(\.id), ["d#q1"])
+        XCTAssertEqual(state.mixCards(courseID: "c", chapter: course.chapters[1], chapterFormulas: ["f1"], now: now).map(\.id), ["d#q1", formula + "#f1"])
+        XCTAssertEqual(state.mixCards(courseID: "c", chapter: course.chapters[1], due: false, now: now).map(\.id), ["d#q2"])
+    }
+
+    func testMixDrawFillsUpFromFewTopics() {
+        var rng = SeededGenerator(seed: 7)
+        let one = MixTopic(courseId: "c", topic: PracticeTopic(id: "t", title: "T", gens: ["x", "y"]), gens: ["x", "y"])
+        let two = MixTopic(courseId: "c", topic: PracticeTopic(id: "u", title: "U", gens: ["z"]), gens: ["z"])
+        let drawn = DailyMix.draw([one, two], count: 6, using: &rng)
+        XCTAssertEqual(drawn.map { $0.topic.topic.id }, ["t", "u", "t", "u", "t", "u"])
+        XCTAssertEqual(Set([drawn[0].gen, drawn[2].gen]), ["x", "y"])
+        XCTAssertTrue(DailyMix.draw([], count: 6, using: &rng).isEmpty)
+        XCTAssertTrue(DailyMix.draw([MixTopic(courseId: "c", topic: one.topic, gens: [])], count: 3, using: &rng).isEmpty)
+    }
+
+    func testMixScopeKey() {
+        XCTAssertEqual(MixScope(key: ""), .all)
+        XCTAssertEqual(MixScope(key: "physik"), MixScope(courseId: "physik"))
+        XCTAssertEqual(MixScope(key: "physik/felder"), MixScope(courseId: "physik", chapterId: "felder"))
+        XCTAssertEqual(MixScope(courseId: "physik", chapterId: "felder").key, "physik/felder")
+        XCTAssertEqual(MixScope.all.key, "")
+    }
+
     func testCalculatorFormatsGerman() {
         XCTAssertEqual(CalcEngine.format(0.5), "0,5")
         XCTAssertEqual(CalcEngine.format(1234.5), "1234,5")

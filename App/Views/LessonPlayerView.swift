@@ -158,7 +158,10 @@ struct LessonPlayerView: View {
         .sensoryFeedback(.selection, trigger: tap)
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in keyboardUp = true }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in keyboardUp = false }
-        .onDisappear { speaker.stop() }
+        .onDisappear {
+            speaker.stop()
+            CrashLog.shared.note("Spieler weg")
+        }
         .sheet(isPresented: $showNote, onDismiss: { if isFinished { dismiss() } }) {
             if let course = session.course, let lesson = session.lesson {
                 NoteEditor(course: course, lesson: lesson, meta: session.meta, stepID: session.meta?.stepIDs[safe: stepIndex], existing: model.notes(for: lesson.id).first)
@@ -215,8 +218,21 @@ struct LessonPlayerView: View {
             }
             guard !isFinished else { continue }
             // the page takes a give-up for an open question at any time, the button only shows after a first try
-            if primary.style == "check" { controller.giveUp() } else if primary.enabled { controller.primary() }
+            if primary.style == "check" {
+                await openKeyboardForProbe()
+                controller.giveUp()
+            } else if primary.enabled {
+                controller.primary()
+            }
         }
+    }
+
+    /// Opens the keyboard on the field of the question, as a person would, and notes whether the math keys are on it.
+    private func openKeyboardForProbe() async {
+        guard await controller.focusField() else { return }
+        try? await Task.sleep(nanoseconds: 900_000_000)
+        let keys = (controller.webView as? LessonWKWebView)?.isShowingKeys == true
+        FinishProbe.noteKeyboard("Feld offen in \(session.title): Tastatur \(keyboardUp ? "ja" : "nein"), Rechenleiste \(keys ? "ja" : "nein")")
     }
     #endif
 
@@ -330,6 +346,7 @@ struct LessonPlayerView: View {
     }
 
     private func afterCompletion() {
+        CrashLog.shared.note("Abschlusskarte zu")
         if noteAfterFinish {
             noteAfterFinish = false
             showNote = true
@@ -632,11 +649,13 @@ struct LessonPlayerView: View {
             options["exam"] = exam
         case .mix:
             options["mode"] = "mix"
-            options["mix"] = [
-                "title": "Heute gemischt",
+            var mix: [String: Any] = [
+                "title": session.mixTitle ?? "Heute gemischt",
                 "items": session.reviewItems.map(\.json),
                 "gens": session.picks.map(\.json),
-            ] as [String: Any]
+            ]
+            if session.mixTitle != nil { mix["scoped"] = true }
+            options["mix"] = mix
         case .puzzle:
             // the runtime loads the puzzle from its file; hints opened earlier are shown again, an earlier look at
             // the solution or an earlier solve is named, so the points stay honest
@@ -682,6 +701,7 @@ struct LessonPlayerView: View {
             speaker.stop()
             primary = PrimaryState(label: "Schließen", enabled: true, style: "finish")
             finished = FinishedSheet(result: result, xp: xp)
+            CrashLog.shared.note("Abschlusskarte auf")
         case .vault(let path, _):
             vaultNote = VaultNoteTarget(path: model.wikiPath(forVaultPath: path))
         case .gang(let outcome):

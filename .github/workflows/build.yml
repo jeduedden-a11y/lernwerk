@@ -137,7 +137,24 @@ jobs:
         if: matrix.device == 'iphone'
         timeout-minutes: 28
         continue-on-error: true
-        run: bash scripts/finish-probe.sh build-sim/Build/Products/Debug-iphonesimulator/Lernwerk.app shots 660
+        run: bash scripts/finish-probe.sh build-sim/Build/Products/Debug-iphonesimulator/Lernwerk.app shots 900
+
+      # at once: the screenshots after it take up to half an hour, and their branch then replaces this state
+      - name: Ergebnis der Probe ablegen
+        if: matrix.device == 'iphone' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f shots/probe.txt ] || exit 0
+          cp -R shots "$RUNNER_TEMP/probe"
+          cd "$RUNNER_TEMP/probe"
+          git init -q -b ci-screenshots
+          git config user.name "lernwerk-ci"
+          git config user.email "lernwerk-ci@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Abschluss-Probe ${GITHUB_SHA::7}"
+          git push -f -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:ci-screenshots-iphone
 
       - name: Screenshots
         timeout-minutes: 32

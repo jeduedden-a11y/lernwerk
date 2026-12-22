@@ -180,6 +180,11 @@ enum FinishProbe {
     private static var rounds = 0
     private static var lines: [String] = []
 
+    /// The keyboard opens for every question; the log keeps one line per session and outcome.
+    static func noteKeyboard(_ text: String) {
+        if !lines.contains(text) { log(text) }
+    }
+
     static func log(_ text: String) {
         lines.append(text)
         guard let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return }

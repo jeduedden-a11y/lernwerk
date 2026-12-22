@@ -5455,7 +5455,7 @@
         S.root.append(el("header", { class: "lw-head" }, [
           el("div", { class: "lw-kicker", text: "Tagesmix" }),
           el("div", { class: "lw-title", text: X.title || "Heute gemischt" }),
-          el("div", { class: "lw-subtitle", text: review.length + (review.length === 1 ? " Wiederholung, " : " Wiederholungen, ") + fresh.length + (fresh.length === 1 ? " neue Aufgabe" : " neue Aufgaben") + " aus deinen Fächern" }),
+          el("div", { class: "lw-subtitle", text: review.length + (review.length === 1 ? " Wiederholung, " : " Wiederholungen, ") + fresh.length + (fresh.length === 1 ? " neue Aufgabe" : " neue Aufgaben") + (X.scoped ? " aus abgeschlossenen Lektionen" : " aus deinen Fächern") }),
         ]));
       } else if (S.mode === "review") {
         const cache = new Map();

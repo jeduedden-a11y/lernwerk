@@ -63,9 +63,9 @@ final class Reminders: NSObject, UNUserNotificationCenterDelegate {
             let content = UNMutableNotificationContent()
             content.title = due > 0 ? "Zeit für den Tagesmix" : "Ein paar Minuten Lernwerk"
             switch due {
-            case 0: content.body = "Heute ist keine Wiederholung fällig. Neue Aufgaben aus deinen Fächern warten im Tagesmix."
-            case 1: content.body = "1 Wiederholung ist fällig, dazu neue Aufgaben aus deinen Fächern."
-            default: content.body = "\(due) Wiederholungen sind fällig, dazu neue Aufgaben aus deinen Fächern."
+            case 0: content.body = "Heute ist keine Wiederholung fällig. Neue Aufgaben aus deinen Lektionen warten im Tagesmix."
+            case 1: content.body = "1 Wiederholung ist fällig, dazu neue Aufgaben aus deinen Lektionen."
+            default: content.body = "\(due) Wiederholungen sind fällig, dazu neue Aufgaben aus deinen Lektionen."
             }
             content.sound = .default
             if s.badge { content.badge = NSNumber(value: due) }
@@ -81,12 +81,22 @@ final class Reminders: NSObject, UNUserNotificationCenterDelegate {
 
     // MARK: UNUserNotificationCenterDelegate
 
-    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
-        [.banner, .list]
+    // The variants with a completion handler: the async ones call UIKit's handler on a background thread, and UIKit
+    // ends the app when it then touches the user interface there.
+
+    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
+                                            withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        completionHandler([.banner, .list])
     }
 
-    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
-        guard let link = response.notification.request.content.userInfo["url"] as? String, let url = URL(string: link) else { return }
-        await MainActor.run { self.onOpen?(url) }
+    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                                            withCompletionHandler completionHandler: @escaping () -> Void) {
+        let link = response.notification.request.content.userInfo["url"] as? String
+        DispatchQueue.main.async {
+            if let link, let url = URL(string: link) {
+                MainActor.assumeIsolated { Reminders.shared.onOpen?(url) }
+            }
+            completionHandler()
+        }
     }
 }

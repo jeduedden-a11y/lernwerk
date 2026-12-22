@@ -46,6 +46,25 @@ final class LessonController {
         run("LW.insertText(\(json)[0]); 0")
     }
 
+    #if DEBUG
+    /// Finish probe: puts the cursor into the open answer field; false when the question has none.
+    func focusField() async -> Bool {
+        guard loaded, let webView else { return false }
+        let js = """
+        (() => {
+          const open = [...document.querySelectorAll("input, textarea")].filter((e) =>
+            !e.disabled && !e.readOnly && e.offsetParent && !/checkbox|radio|range|button/.test(e.type));
+          if (!open.length) return 0;
+          open[open.length - 1].focus();
+          return 1;
+        })()
+        """
+        return await withCheckedContinuation { done in
+            webView.evaluateJavaScript(js) { result, _ in done.resume(returning: (result as? NSNumber)?.intValue == 1) }
+        }
+    }
+    #endif
+
     func endEditing() { run("document.activeElement && document.activeElement.blur(); 0") }
 
     /// Scrolls the current step back into view, for example after the scratch pad took part of the screen.
@@ -159,14 +178,14 @@ struct LessonWebView: UIViewRepresentable {
         Coordinator(controller: controller, startOptions: startOptions, onMessage: onMessage)
     }
 
-    func makeUIView(context: Context) -> WKWebView {
+    func makeUIView(context: Context) -> LessonWKWebView {
         let config = WKWebViewConfiguration()
         config.setURLSchemeHandler(ContentSchemeHandler(locator: locator), forURLScheme: "lw")
         let content = WKUserContentController()
         content.add(WeakMessageProxy(context.coordinator), name: "lw")
         config.userContentController = content
         config.dataDetectorTypes = []
-        let web = WKWebView(frame: .zero, configuration: config)
+        let web = LessonWKWebView(frame: .zero, configuration: config)
         web.isOpaque = false
         web.backgroundColor = .clear
         web.scrollView.backgroundColor = .clear
@@ -176,17 +195,18 @@ struct LessonWebView: UIViewRepresentable {
         web.isInspectable = true
         web.navigationDelegate = context.coordinator
         controller.webView = web
-        context.coordinator.installKeys(on: web)
+        web.keyBar = context.coordinator.makeKeyBar()
         if let url = URL(string: "lw://app/runtime/index.html") { web.load(URLRequest(url: url)) }
         return web
     }
 
-    func updateUIView(_ web: WKWebView, context: Context) {
+    func updateUIView(_ web: LessonWKWebView, context: Context) {
         context.coordinator.onMessage = onMessage
     }
 
-    static func dismantleUIView(_ web: WKWebView, coordinator: Coordinator) {
+    static func dismantleUIView(_ web: LessonWKWebView, coordinator: Coordinator) {
         web.configuration.userContentController.removeScriptMessageHandler(forName: "lw")
+        web.retire()
     }
 
     @MainActor
@@ -195,7 +215,6 @@ struct LessonWebView: UIViewRepresentable {
         var startOptions: [String: Any]
         var onMessage: (RuntimeMessage) -> Void
         private var started = false
-        private var keysInstalled = false
 
         init(controller: LessonController, startOptions: [String: Any], onMessage: @escaping (RuntimeMessage) -> Void) {
             self.controller = controller
@@ -206,9 +225,8 @@ struct LessonWebView: UIViewRepresentable {
         }
 
         /// Puts minus, plus, slash and friends on the keyboard of the lesson.
-        func installKeys(on web: WKWebView) {
-            guard !keysInstalled else { return }
-            keysInstalled = MathKeyboard.install(on: web, insert: { [weak self] text in
+        func makeKeyBar() -> MathKeyBar {
+            MathKeyBar(insert: { [weak self] text in
                 self?.controller.insert(text)
             }, done: { [weak self] in
                 self?.controller.endEditing()
@@ -218,8 +236,8 @@ struct LessonWebView: UIViewRepresentable {
         /// The system leaves the bar out in some cases (the floating keyboard on the iPad, for example):
         /// then the keys appear at the field, and disappear again once the bar is back.
         @objc private func keyboardDidShow(_ note: Notification) {
-            guard keysInstalled, let web = controller.webView, web.window != nil, MathKeyboard.isEditing(in: web) else { return }
-            let showing = MathKeyboard.isShowing(in: web)
+            guard let web = controller.webView as? LessonWKWebView, web.window != nil, web.isEditingField else { return }
+            let showing = web.isShowingKeys
             if showing != controller.nativeKeys { controller.setNativeKeys(showing) }
         }
 
@@ -231,12 +249,11 @@ struct LessonWebView: UIViewRepresentable {
             controller.didLoad()
             guard !started else { return }
             started = true
-            installKeys(on: webView)
             var theme = startOptions["theme"] as? [String: Any] ?? [:]
-            theme["nativeKeys"] = keysInstalled
+            theme["nativeKeys"] = true
             startOptions["theme"] = theme
             controller.start(startOptions)
-            if keysInstalled { controller.setNativeKeys(true) }
+            controller.setNativeKeys(true)
         }
 
         func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction) async -> WKNavigationActionPolicy {

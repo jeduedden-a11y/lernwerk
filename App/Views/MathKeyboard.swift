@@ -1,58 +1,34 @@
 import UIKit
 import WebKit
-import ObjectiveC
 
-/// Math keys right on the keyboard of the lesson: minus, plus, slash, power, root, brackets, pi.
+/// The web view of a lesson, with math keys right on the keyboard: minus, plus, slash, power, root, brackets, pi.
 ///
-/// iOS shows only digits and a comma for number fields. WKWebView takes its keyboard accessory bar from an internal
-/// content view, so the app gives that view a subclass at runtime whose inputAccessoryView is this bar. If the system
-/// leaves the bar out (or WebKit changes), the lesson runtime shows the same keys as a row at the field instead.
-enum MathKeyboard {
-    nonisolated(unsafe) private static let barKey = UnsafeRawPointer(UnsafeMutableRawPointer.allocate(byteCount: 1, alignment: 1))
+/// iOS shows only digits and a comma for number fields. WebKit asks the web view for the bar above the keyboard, so
+/// overriding inputAccessoryView is enough. (Earlier the app exchanged the class of a view inside WebKit at runtime;
+/// that can end the app when the web view goes away at the end of a lesson.) If the system leaves the bar out, the
+/// lesson runtime shows the same keys as a row at the field instead.
+final class LessonWKWebView: WKWebView {
+    var keyBar: MathKeyBar?
 
-    @MainActor
-    private static func contentView(of webView: WKWebView) -> UIView? {
-        webView.scrollView.subviews.first { NSStringFromClass(type(of: $0)).contains("WKContent") }
-    }
-
-    /// Returns true when the bar is in place.
-    @MainActor
-    @discardableResult
-    static func install(on webView: WKWebView, insert: @escaping (String) -> Void, done: @escaping () -> Void) -> Bool {
-        guard let content = contentView(of: webView) else { return false }
-        objc_setAssociatedObject(content, barKey, MathKeyBar(insert: insert, done: done), .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
-        let base: AnyClass = type(of: content)
-        let baseName = NSStringFromClass(base)
-        if baseName.hasPrefix("LWMath_") { return true }
-        let name = "LWMath_" + baseName
-        if let existing = NSClassFromString(name) {
-            object_setClass(content, existing)
-            return true
-        }
-        let selector = #selector(getter: UIResponder.inputAccessoryView)
-        guard let method = class_getInstanceMethod(UIView.self, selector),
-              let sub = objc_allocateClassPair(base, name, 0) else { return false }
-        let key = barKey
-        let block: @convention(block) (AnyObject) -> UIView? = { object in
-            objc_getAssociatedObject(object, key) as? UIView
-        }
-        class_addMethod(sub, selector, imp_implementationWithBlock(block), method_getTypeEncoding(method))
-        objc_registerClassPair(sub)
-        object_setClass(content, sub)
-        return true
-    }
+    override var inputAccessoryView: UIView? { keyBar ?? super.inputAccessoryView }
 
     /// A field of the lesson has the keyboard.
-    @MainActor
-    static func isEditing(in webView: WKWebView) -> Bool {
-        contentView(of: webView)?.isFirstResponder == true
+    var isEditingField: Bool {
+        scrollView.subviews.contains { $0.isFirstResponder }
     }
 
     /// The bar is on screen right now.
-    @MainActor
-    static func isShowing(in webView: WKWebView) -> Bool {
-        guard let content = contentView(of: webView), let bar = objc_getAssociatedObject(content, barKey) as? UIView else { return false }
-        return bar.window != nil && !bar.isHidden
+    var isShowingKeys: Bool {
+        guard let keyBar else { return false }
+        return keyBar.window != nil && !keyBar.isHidden
+    }
+
+    /// Before the view goes: closes the keyboard and lets go of the bar while everything is still in place.
+    func retire() {
+        endEditing(true)
+        keyBar = nil
+        navigationDelegate = nil
+        stopLoading()
     }
 }
 

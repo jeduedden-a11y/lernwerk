@@ -76,6 +76,8 @@ struct LessonSession: Identifiable, Equatable {
     var logMistakes = false
     /// A round of tasks from the mistake log: solved ones leave it.
     var mistakeRound = false
+    /// The course or chapter the daily mix is limited to; nil for everything.
+    var mixTitle: String? = nil
     /// Seeds the generated tasks: every run of a lesson or training round brings new numbers.
     var seed: Int = Int.random(in: 1...999_983)
     /// Questions from the library (the standard notes of the vault): a review of steps that come complete.
@@ -92,6 +94,13 @@ struct LessonSession: Identifiable, Equatable {
 
 enum AppTab: String, Hashable {
     case learn, review, notes, stats, search
+}
+
+/// A course with the chapters the daily mix can be limited to.
+struct MixChoice: Identifiable {
+    var course: Course
+    var chapters: [Chapter]
+    var id: String { course.id }
 }
 
 /// One card of the "Als Nächstes" shelf on the home screen.
@@ -133,6 +142,8 @@ final class AppModel {
 
     @ObservationIgnored let locator: ContentLocator
     @ObservationIgnored private var metaCache: [String: LessonMeta] = [:]
+    /// Per course: generator name to the lessons that use it (for topics that name no lesson).
+    @ObservationIgnored private var lessonsByGenCache: [String: [String: [String]]] = [:]
     @ObservationIgnored private var formulaCache: [String: FormulaBook?] = [:]
     @ObservationIgnored private var saveTask: Task<Void, Never>?
     @ObservationIgnored private let keychain = Keychain()
@@ -180,6 +191,7 @@ final class AppModel {
 
     func reloadCourses() {
         metaCache = [:]
+        lessonsByGenCache = [:]
         formulaCache = [:]
         wikiLessonIndex = nil
         guard let index = locator.decode(CourseIndex.self, "courses/index.json") else { courses = []; subjects = []; return }
@@ -1068,9 +1080,81 @@ final class AppModel {
                                         accentHex: course.color, picks: picks, chapterId: chapter?.id, taskCount: plan.count, minutes: plan.minutes)
     }
 
-    /// What the daily mix would contain: up to six due repetitions and up to six new tasks, weak topics first.
+    /// What the daily mix is about, kept on this device: everything finished, one course or one chapter.
+    private(set) var storedMixScope = MixScope(key: UserDefaults.standard.string(forKey: "mixScope") ?? "")
+
+    func setMixScope(_ scope: MixScope) {
+        storedMixScope = scope
+        UserDefaults.standard.set(scope.key, forKey: "mixScope")
+    }
+
+    /// The chosen scope, or everything when the course or chapter is gone from the content.
+    var mixScope: MixScope {
+        guard let id = storedMixScope.courseId, let c = course(id) else { return .all }
+        guard let chapter = storedMixScope.chapterId else { return storedMixScope }
+        return c.chapters.contains { $0.id == chapter } ? storedMixScope : MixScope(courseId: id)
+    }
+
+    /// Name of a scope for the card and the round: the chapter, else the course, nil for everything.
+    func mixScopeTitle(_ scope: MixScope) -> String? {
+        guard let id = scope.courseId, let c = course(id) else { return nil }
+        return c.chapters.first { $0.id == scope.chapterId }?.title ?? c.title
+    }
+
+    /// Courses and chapters with at least one finished lesson, for the choice in the mix card.
+    var mixChoices: [MixChoice] {
+        let finished = state.finishedLessonIDs
+        return courses.compactMap { c -> MixChoice? in
+            let chapters = c.chapters.filter { chapter in chapter.lessons.contains { finished.contains($0.id) } }
+            return chapters.isEmpty ? nil : MixChoice(course: c, chapters: chapters)
+        }
+    }
+
+    /// Generator name to the lessons of the course that use it. Only courses with topics that name no lesson need it.
+    private func lessonsByGen(_ course: Course) -> [String: [String]] {
+        if let known = lessonsByGenCache[course.id] { return known }
+        var users: [String: [String]] = [:]
+        if course.practiceTopics.contains(where: { $0.after == nil }) {
+            for lesson in course.readyLessons {
+                for gen in meta(course, lesson)?.gens ?? [] { users[gen, default: []].append(lesson.id) }
+            }
+        }
+        lessonsByGenCache[course.id] = users
+        return users
+    }
+
+    /// Due (or still waiting) cards of the scope, finished lessons only.
+    private func mixCards(_ scope: MixScope, due: Bool = true) -> [ReviewCard] {
+        guard let id = scope.courseId, let c = course(id) else { return state.mixCards(due: due) }
+        let chapter = c.chapters.first { $0.id == scope.chapterId }
+        var formulas: Set<String> = []
+        if let chapter, let book = formulaBook(c) {
+            for lesson in chapter.lessons { formulas.formUnion(book.formulas(forLesson: lesson.id).map(\.id)) }
+        }
+        return state.mixCards(courseID: id, chapter: chapter, chapterFormulas: formulas, due: due)
+    }
+
+    /// Topics of the scope with generators from finished lessons, in course order.
+    private func mixTopics(_ scope: MixScope) -> [MixTopic] {
+        let finished = state.finishedLessonIDs
+        let list = courses.filter { c in
+            (scope.courseId == nil || c.id == scope.courseId) && c.lessons.contains { finished.contains($0.id) }
+        }
+        return list.flatMap { c -> [MixTopic] in
+            let chapter = c.chapters.first { $0.id == scope.chapterId }
+            return state.mixTopics(in: c, chapter: chapter, lessonsByGen: lessonsByGen(c))
+        }
+    }
+
+    /// What the daily mix would contain: up to six due repetitions and six new tasks, weak topics first. Everything
+    /// comes from finished lessons. In a chosen course or chapter with little to ask, cards not due yet fill the round.
     func mixPlan() -> (items: [ReviewItem], picks: [GenPick]) {
-        let items = dueCards.prefix(6).compactMap { card -> ReviewItem? in
+        let scope = mixScope
+        let topics = mixTopics(scope)
+        var cards = Array(mixCards(scope).prefix(topics.isEmpty ? 12 : 6))
+        let least = topics.isEmpty ? 6 : 4
+        if scope != .all && cards.count < least { cards += mixCards(scope, due: false).prefix(least - cards.count) }
+        let items = cards.compactMap { card -> ReviewItem? in
             guard let c = course(card.courseId) else { return nil }
             return ReviewItem(lessonUrl: lessonURL(c, card.lessonId), stepId: card.stepId)
         }
@@ -1078,31 +1162,44 @@ final class AppModel {
             if case .topic(let c, let t) = spot.kind { return PracticeStat.key(course: c, topic: t) }
             return nil
         })
-        let ranked = unlockedTopics.enumerated().sorted { a, b in
-            let wa = weak.contains(PracticeStat.key(course: a.element.course.id, topic: a.element.topic.id))
-            let wb = weak.contains(PracticeStat.key(course: b.element.course.id, topic: b.element.topic.id))
+        func stat(_ t: MixTopic) -> PracticeStat {
+            state.practice[PracticeStat.key(course: t.courseId, topic: t.topic.id)] ?? PracticeStat()
+        }
+        let ranked: [MixTopic] = topics.enumerated().sorted { a, b in
+            let wa = weak.contains(PracticeStat.key(course: a.element.courseId, topic: a.element.topic.id))
+            let wb = weak.contains(PracticeStat.key(course: b.element.courseId, topic: b.element.topic.id))
             if wa != wb { return wa }
             // otherwise the topics trained longest ago come first
-            let la = practiceStat(a.element.course, a.element.topic).lastAt ?? .distantPast
-            let lb = practiceStat(b.element.course, b.element.topic).lastAt ?? .distantPast
+            let la = stat(a.element).lastAt ?? .distantPast
+            let lb = stat(b.element).lastAt ?? .distantPast
             return la != lb ? la < lb : a.offset < b.offset
         }.map { $0.element }
-        let picks = ranked.prefix(6).compactMap { entry -> GenPick? in
-            guard let gen = entry.topic.gens.randomElement() else { return nil }
-            let stat = practiceStat(entry.course, entry.topic)
-            let level = max(1, min(4, stat.highestMastered + 1))
-            return GenPick(gen: gen, level: level, topicId: entry.topic.id, topicTitle: "\(entry.course.title) · \(entry.topic.title)", courseId: entry.course.id)
+        var rng = SystemRandomNumberGenerator()
+        let picks = DailyMix.draw(Array(ranked.prefix(6)), count: 6, using: &rng).map { entry -> GenPick in
+            let t = entry.topic
+            let level = max(1, min(4, stat(t).highestMastered + 1))
+            let courseTitle = course(t.courseId)?.title ?? t.courseId
+            return GenPick(gen: entry.gen, level: level, topicId: t.topic.id, topicTitle: "\(courseTitle) · \(t.topic.title)", courseId: t.courseId)
         }
         return (items, picks)
     }
 
-    var canStartMix: Bool { !dueCards.isEmpty || !unlockedTopics.isEmpty }
+    /// False until the first lesson is finished (or when the chosen course or chapter has nothing to ask).
+    var canStartMix: Bool {
+        let scope = mixScope
+        if !mixCards(scope).isEmpty || !mixTopics(scope).isEmpty { return true }
+        return scope != .all && !mixCards(scope, due: false).isEmpty
+    }
 
     func startMix() {
         let plan = mixPlan()
         guard !plan.items.isEmpty || !plan.picks.isEmpty else { return }
-        presentedLesson = LessonSession(mode: .mix, reviewItems: plan.items, title: "Tagesmix", accentHex: courses.first?.color ?? "#BE4828",
-                                        picks: plan.picks, taskCount: plan.items.count + plan.picks.count)
+        let scope = mixScope
+        let color = courses.first { $0.id == scope.courseId }?.color ?? courses.first?.color ?? "#BE4828"
+        var session = LessonSession(mode: .mix, reviewItems: plan.items, title: "Tagesmix", accentHex: color,
+                                    picks: plan.picks, taskCount: plan.items.count + plan.picks.count)
+        session.mixTitle = mixScopeTitle(scope)
+        presentedLesson = session
     }
 
     /// Topics and lessons that most need practice.
@@ -1174,7 +1271,10 @@ final class AppModel {
             let added = state.logMistakes(result, courseId: course.id, topicTitles: titles)
             if added > 0 { toast = added == 1 ? "1 Aufgabe im Fehlerprotokoll" : "\(added) Aufgaben im Fehlerprotokoll" }
         }
-        scheduleSave()
+        // at once, not after the usual pause: a finished round must be safe whatever happens next
+        saveTask?.cancel()
+        saveNow()
+        CrashLog.shared.note("Ergebnis gespeichert: \(session.title)")
         return xp
     }
 
@@ -1426,8 +1526,12 @@ final class AppModel {
         guard progressSyncOn, isVaultConfigured else { return }
         let box = BackgroundTaskBox()
         box.id = UIApplication.shared.beginBackgroundTask(withName: "Fortschritt") {
-            // iOS calls the expiry handler on the main thread
-            MainActor.assumeIsolated { box.end() }
+            // iOS usually calls the expiry handler on the main thread; assuming it elsewhere would end the app
+            if Thread.isMainThread {
+                MainActor.assumeIsolated { box.end() }
+            } else {
+                DispatchQueue.main.async { MainActor.assumeIsolated { box.end() } }
+            }
         }
         Task {
             await syncProgress()

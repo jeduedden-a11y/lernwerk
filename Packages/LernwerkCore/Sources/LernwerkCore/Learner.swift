@@ -475,6 +475,8 @@ public struct LearnerState: Codable, Sendable {
             }
         }
         var spots: [WeakSpot] = []
+        // grouped once: going through every card for each of more than a thousand lessons held up the screen
+        let cardsByLesson = Dictionary(grouping: cards.values, by: \.lessonId)
         for course in courses {
             for topic in course.practiceTopics {
                 let key = PracticeStat.key(course: course.id, topic: topic.id)
@@ -490,9 +492,9 @@ public struct LearnerState: Codable, Sendable {
                                       share: all.share, evidence: all.total, reason: reason))
             }
             for lesson in course.readyLessons {
-                let lessonCards = cards.values.filter { $0.lessonId == lesson.id }
+                guard let lessonCards = cardsByLesson[lesson.id] else { continue }
                 let failing = lessonCards.filter { $0.reps == 0 && $0.lapses > 0 }.count
-                guard failing >= 2, !lessonCards.isEmpty else { continue }
+                guard failing >= 2 else { continue }
                 let share = 1 - Double(failing) / Double(lessonCards.count)
                 spots.append(WeakSpot(kind: .lesson(courseId: course.id, lessonId: lesson.id), title: lesson.title, share: share,
                                       evidence: lessonCards.count, reason: "\(failing) von \(lessonCards.count) Fragen zuletzt nicht gewusst"))

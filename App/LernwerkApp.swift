@@ -7,6 +7,7 @@ struct LernwerkApp: App {
     init() {
         // Launch arguments become UserDefaults: -LWDemo YES -LWTab review -LWCourse oekonomik -LWLesson oek-markt
         let defaults = UserDefaults.standard
+        CrashLog.shared.start(demo: defaults.bool(forKey: "LWDemo"))
         let model = AppModel(demo: defaults.bool(forKey: "LWDemo"))
         if let tab = defaults.string(forKey: "LWTab").flatMap(AppTab.init(rawValue:)) {
             model.selectedTab = tab

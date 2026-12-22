@@ -12,10 +12,8 @@ struct ReviewView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    if model.canStartMix {
-                        MixCard()
-                            .appearOnce(0)
-                    }
+                    MixCard()
+                        .appearOnce(0)
                     TestsSection(examTarget: $examTarget)
                         .appearOnce(1)
                     if model.state.cards.isEmpty {
@@ -68,7 +66,8 @@ struct ReviewView: View {
     }
 }
 
-/// The daily mix: due repetitions and new tasks from every subject in one round, weak topics first.
+/// The daily mix: due repetitions and new tasks in one round, weak topics first. It asks only what is finished,
+/// from every subject or from one chosen course or chapter.
 struct MixCard: View {
     @Environment(AppModel.self) private var model
     static let colors = [Color(hex: "#BE4828"), Color(hex: "#C22B42")]
@@ -76,6 +75,8 @@ struct MixCard: View {
     var body: some View {
         let plan = model.mixPlan()
         let subjects = Set(plan.picks.map(\.courseId)).count
+        let isEmpty = plan.items.isEmpty && plan.picks.isEmpty
+        let choices = model.mixChoices
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 12) {
                 Image(systemName: "shuffle")
@@ -87,28 +88,86 @@ struct MixCard: View {
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Tagesmix").font(.title3.bold())
-                    Text(composition(plan.items.count, plan.picks.count, subjects))
+                    Text(isEmpty ? "Noch nichts zu fragen" : composition(plan.items.count, plan.picks.count, subjects))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
-            Text("Abwechselnd eine Wiederholung und eine neue Aufgabe. Themen, die noch wackeln, kommen zuerst dran, danach die, die du am längsten nicht geübt hast.")
+            Text(choices.isEmpty
+                 ? "Der Tagesmix fragt nur, was du schon gelernt hast. Schließe eine Lektion ab, dann kommen ihre Aufgaben hierher."
+                 : "Nur aus Lektionen, die du abgeschlossen hast: abwechselnd eine Wiederholung und eine neue Aufgabe. Themen, die noch wackeln, kommen zuerst dran.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
-            Button {
-                model.startMix()
-            } label: {
-                Label("Tagesmix starten", systemImage: "play.fill")
-                    .font(.headline)
-                    .frame(maxWidth: .infinity)
+            if choices.isEmpty {
+                Button {
+                    model.selectedTab = .learn
+                } label: {
+                    Label("Zu den Lektionen", systemImage: "book.fill")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.glass)
+                .controlSize(.large)
+            } else {
+                scopeMenu(choices)
+                Button {
+                    model.startMix()
+                } label: {
+                    Label("Tagesmix starten", systemImage: "play.fill")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.glassProminent)
+                .tint(Self.colors[1])
+                .controlSize(.large)
+                .disabled(isEmpty)
             }
-            .buttonStyle(.glassProminent)
-            .tint(Self.colors[1])
-            .controlSize(.large)
         }
         .card()
+    }
+
+    /// Everything, one course or one chapter. Only what has a finished lesson is offered.
+    private func scopeMenu(_ choices: [MixChoice]) -> some View {
+        Menu {
+            Toggle("Alle abgeschlossenen Lektionen", isOn: chosen(.all))
+            ForEach(choices) { choice in
+                Menu(choice.course.title) {
+                    Toggle("Ganzer Kurs", isOn: chosen(MixScope(courseId: choice.course.id)))
+                    Divider()
+                    ForEach(choice.chapters) { chapter in
+                        Toggle(chapter.title, isOn: chosen(MixScope(courseId: choice.course.id, chapterId: chapter.id)))
+                    }
+                }
+            }
+        } label: {
+            HStack(spacing: 8) {
+                Image(systemName: "line.3.horizontal.decrease")
+                    .foregroundStyle(.secondary)
+                    .accessibilityHidden(true)
+                Text(model.mixScopeTitle(model.mixScope) ?? "Alle abgeschlossenen Lektionen")
+                    .lineLimit(1)
+                Spacer(minLength: 8)
+                Image(systemName: "chevron.up.chevron.down")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .accessibilityHidden(true)
+            }
+            .font(.subheadline.weight(.medium))
+            .foregroundStyle(.primary)
+            .padding(.horizontal, 14)
+            .frame(minHeight: 44)
+            .background(Color.primary.opacity(0.06), in: .rect(cornerRadius: 12, style: .continuous))
+            .contentShape(.rect)
+        }
+        .accessibilityLabel("Umfang des Tagesmix")
+        .accessibilityValue(model.mixScopeTitle(model.mixScope) ?? "Alle abgeschlossenen Lektionen")
+    }
+
+    /// On when the scope is the chosen one; a tap chooses it.
+    private func chosen(_ scope: MixScope) -> Binding<Bool> {
+        Binding(get: { model.mixScope == scope }, set: { _ in model.setMixScope(scope) })
     }
 
     private func composition(_ repeats: Int, _ fresh: Int, _ courses: Int) -> String {
