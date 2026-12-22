@@ -108,7 +108,7 @@ jobs:
       matrix:
         device: [iphone, ipad]
     runs-on: ${{ inputs.runner || 'macos-26-intel' }}
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
@@ -130,6 +130,14 @@ jobs:
           xcodebuild -project Lernwerk.xcodeproj -scheme Lernwerk -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build-sim \
             build 2>&1 | tail -5
+
+      # plays every kind of session to its end; a crash there reaches the branch with the screenshots as probe.txt
+      # and as crash report (.ips)
+      - name: Abschluss-Probe
+        if: matrix.device == 'iphone'
+        timeout-minutes: 28
+        continue-on-error: true
+        run: bash scripts/finish-probe.sh build-sim/Build/Products/Debug-iphonesimulator/Lernwerk.app shots 660
 
       - name: Screenshots
         timeout-minutes: 32

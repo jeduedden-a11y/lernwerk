@@ -141,6 +141,12 @@ extension AppModel {
     func openLaunchTarget() {
         let defaults = UserDefaults.standard
         guard presentedLesson == nil else { return }
+        #if DEBUG
+        if FinishProbe.isOn {
+            Task { await FinishProbe.run(self) }
+            return
+        }
+        #endif
         if let id = defaults.string(forKey: "LWLesson"), let hit = DemoData.find(self, id) {
             start(hit.course, hit.lesson, fromStart: true)
             let step = defaults.integer(forKey: "LWStep")
@@ -158,3 +164,60 @@ extension AppModel {
         if defaults.bool(forKey: "LWReview") { startReview() }
     }
 }
+
+#if DEBUG
+/// Finish probe of the CI: plays one session of every kind to its end and closes it again, twice, and writes what it
+/// reached to Documents/probe.txt. A crash shows as a missing last line; scripts/finish-probe.sh collects the report.
+@MainActor
+enum FinishProbe {
+    static let isOn = UserDefaults.standard.bool(forKey: "LWProbe")
+    /// The training round asks for one more round, once per pass.
+    static var wantsRound: Bool {
+        defer { rounds += 1 }
+        return rounds % 2 == 0
+    }
+
+    private static var rounds = 0
+    private static var lines: [String] = []
+
+    static func log(_ text: String) {
+        lines.append(text)
+        guard let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return }
+        try? lines.joined(separator: "\n").appending("\n").write(to: dir.appendingPathComponent("probe.txt"), atomically: true, encoding: .utf8)
+    }
+
+    static func run(_ model: AppModel) async {
+        func topic(_ id: String) -> (Course, PracticeTopic)? {
+            for c in model.courses { if let t = c.practiceTopics.first(where: { $0.id == id }) { return (c, t) } }
+            return nil
+        }
+        let kinds: [(String, () -> Void)] = [
+            ("Lektion", { if let hit = DemoData.find(model, "eth-gabe") { model.start(hit.course, hit.lesson, fromStart: true) } }),
+            ("Training", { if let hit = topic("folgen") { model.startPractice(hit.0, hit.1, level: 2) } }),
+            ("Klausur", { if let c = model.course("analysis-1") { model.startExam(c) } }),
+            ("Tagesmix", { model.startMix() }),
+            ("Wiederholung", { model.startReview() }),
+            ("Rätsel", { _ = model.startRandomPuzzle() }),
+        ]
+        for pass in 1...2 {
+            for (name, start) in kinds {
+                log("Start \(name) \(pass)")
+                model.selectedTab = pass == 1 ? .learn : .review
+                start()
+                guard model.presentedLesson != nil else { log("nicht gestartet: \(name)"); continue }
+                // closed for good once nothing is on screen for longer than the pause before a follow-up round
+                var quiet = 0, waited = 0
+                while quiet < 4 && waited < 240 {
+                    try? await Task.sleep(nanoseconds: 500_000_000)
+                    waited += 1
+                    quiet = model.presentedLesson == nil ? quiet + 1 : 0
+                }
+                log(waited < 240 ? "Zu \(name) \(pass)" : "Zeit abgelaufen: \(name) \(pass)")
+                model.presentedLesson = nil
+                try? await Task.sleep(nanoseconds: 800_000_000)
+            }
+        }
+        log("ENDE")
+    }
+}
+#endif

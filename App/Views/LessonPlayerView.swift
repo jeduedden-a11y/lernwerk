@@ -147,6 +147,9 @@ struct LessonPlayerView: View {
             if session.mode == .lesson, let course = session.course, let lesson = session.lesson {
                 wikiPath = model.wikiNote(for: course, lesson)
             }
+            #if DEBUG
+            await playForProbe()
+            #endif
         }
         // a light tap for a correct answer, a clear one for a wrong answer, the success pattern at the end
         .sensoryFeedback(trigger: success) { _, _ in answerHaptics ? SensoryFeedback.impact(weight: .light, intensity: 0.9) : nil }
@@ -195,6 +198,26 @@ struct LessonPlayerView: View {
         }
         .statusBarHidden(false)
     }
+
+    #if DEBUG
+    /// The finish probe of the CI (-LWProbe YES, scripts/finish-probe.sh): plays the session to its end by asking for
+    /// every solution, then closes the summary the way "Fertig" does, for a training round "Neue Runde" once.
+    private func playForProbe() async {
+        guard FinishProbe.isOn else { return }
+        while !Task.isCancelled {
+            try? await Task.sleep(nanoseconds: 350_000_000)
+            if finished != nil {
+                FinishProbe.log("Abschluss \(session.title)")
+                try? await Task.sleep(nanoseconds: 1_800_000_000)
+                if session.mode == .practice, FinishProbe.wantsRound { nextRound = session.level }
+                finished = nil
+                return
+            }
+            guard !isFinished else { continue }
+            if primary.canGiveUp { controller.giveUp() } else if primary.enabled { controller.primary() }
+        }
+    }
+    #endif
 
     private func columnWidth(_ size: CGSize) -> CGFloat { min(520, max(340, (size.width * 0.42).rounded())) }
     private func columnHeight(_ size: CGSize) -> CGFloat { min(600, max(300, (size.height * 0.45).rounded())) }
