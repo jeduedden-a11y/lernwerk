@@ -81,7 +81,8 @@ jobs:
 
       - name: Projekt erzeugen
         run: |
-          brew install xcodegen
+          # on Intel Homebrew builds it from source, and a download on the way fails now and then
+          for attempt in 1 2 3; do brew install xcodegen && break; echo "brew: Versuch $attempt gescheitert"; sleep 20; done
           xcodegen generate
 
       - name: App bauen (unsigniert, für Sideloadly)
@@ -145,7 +146,8 @@ jobs:
       - name: Projekt erzeugen
         run: |
           bash scripts/bundle-content.sh
-          brew install xcodegen
+          # on Intel Homebrew builds it from source, and a download on the way fails now and then
+          for attempt in 1 2 3; do brew install xcodegen && break; echo "brew: Versuch $attempt gescheitert"; sleep 20; done
           xcodegen generate
 
       - name: Simulator-Build mit Demo-Daten
