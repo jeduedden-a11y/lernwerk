@@ -32,6 +32,7 @@
       "md": "Weinrot ist $e^x$, gestrichelt die Diagonale $y = x$. Was entsteht, wenn man den Graphen an der Diagonale spiegelt?",
       "widget": "plot",
       "params": {
+        "stil": "fein",
         "x": [
           -3,
           4
@@ -104,6 +105,22 @@
             "y": "t",
             "color": "orange",
             "label": "(eᵗ, t)"
+          }
+        ],
+        "lines": [
+          {
+            "from": [
+              "t",
+              "exp(t)"
+            ],
+            "to": [
+              "exp(t)",
+              "t"
+            ],
+            "color": "gray",
+            "dashed": true,
+            "width": 1.6,
+            "op": "1 - j"
           }
         ]
       },
@@ -610,6 +627,7 @@
       "szene": {
         "widget": "plot",
         "params": {
+          "stil": "fein",
           "x": [
             -0.2,
             2.3
@@ -953,7 +971,17 @@
           "grund": "Definition 12.20: Der rechtsseitige Grenzwert wird über alle Folgen von rechts erklärt.",
           "stuetzt": [
             "def-einseitiger-grenzwert"
-          ]
+          ],
+          "szene": {
+            "set": {
+              "p": 1
+            },
+            "to": {
+              "x": 0.4
+            },
+            "dur": 1000,
+            "caption": "Eine Stelle $x_n$ wandert gegen $0$."
+          }
         },
         {
           "frage": "Was passiert mit $\\ln x_n$?",
@@ -976,7 +1004,14 @@
           "stuetzt": [
             "s-logarithmus",
             "def-bestimmt-divergent"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "x": 0.05
+            },
+            "dur": 1300,
+            "caption": "Der Logarithmus fällt dabei unter jede Schranke."
+          }
         },
         {
           "frage": "Was folgt für $y_n := \\alpha \\ln x_n$?",
@@ -996,7 +1031,10 @@
           ],
           "zeile": "Zu $K' > 0$ wende den vorigen Schritt mit $K := \\frac{K'}{\\alpha}$ an: Für $n \\ge N$ ist $y_n = \\alpha \\ln x_n < -\\alpha K = -K'$. Also $y_n \\to -\\infty$.",
           "grund": "$\\alpha > 0$ erhält die Richtung der Ungleichung $\\ln x_n < -K$.",
-          "stuetzt": []
+          "stuetzt": [],
+          "szene": {
+            "caption": "Das ändert auch der Faktor $\\alpha > 0$ nicht."
+          }
         },
         {
           "frage": "Warum folgt aus $y_n \\to -\\infty$, dass $e^{y_n} \\to 0$?",
@@ -1020,7 +1058,14 @@
             "def-exp",
             "s-exp-eigenschaften",
             "s-einschliessung"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "x": 0.002
+            },
+            "dur": 1300,
+            "caption": "Der Wert $e^{\\alpha \\ln x_n}$ geht gegen $0$."
+          }
         },
         {
           "frage": "Was ergibt sich für $0^\\alpha$?",
@@ -1042,7 +1087,18 @@
           "grund": "Grenzwert gleich Funktionswert: So wird die Lücke bei $0$ stetig geschlossen.",
           "stuetzt": [
             "def-einseitiger-grenzwert"
-          ]
+          ],
+          "szene": {
+            "set": {
+              "z": 1,
+              "p": 0
+            },
+            "to": {
+              "a": 0.2
+            },
+            "dur": 1500,
+            "caption": "Mit $0^\\alpha := 0$ schließt sich die Lücke, auch bei kleinem $\\alpha$, wo der Graph viel steiler ankommt."
+          }
         }
       ],
       "reinschrift": {
@@ -1052,6 +1108,78 @@
           "$\\alpha > 0$ benutzt, um $\\alpha \\ln x_n \\to -\\infty$ zu schließen.",
           "$e^{y_n} \\to 0$ über eine Schranke wie $0 < e^y \\le \\frac{1}{1 - y}$ für $y \\le 0$, nicht über »$e^{-\\infty} = 0$«."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            0,
+            1.7
+          ],
+          "y": [
+            0,
+            1.5
+          ],
+          "vars": [
+            {
+              "name": "a",
+              "value": 0.5,
+              "hidden": true
+            },
+            {
+              "name": "x",
+              "value": 1.2,
+              "hidden": true
+            },
+            {
+              "name": "p",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "z",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "f",
+              "expr": "x^a",
+              "domain": [
+                0,
+                1.7
+              ],
+              "enden": "(-",
+              "samples": 500,
+              "label": "xᵅ",
+              "labelAt": 1.45,
+              "ahnen": {
+                "var": "a",
+                "werte": []
+              }
+            }
+          ],
+          "points": [
+            {
+              "x": "x",
+              "y": 0,
+              "color": "orange",
+              "on": "f",
+              "guides": true,
+              "op": "p"
+            },
+            {
+              "x": 0,
+              "y": 0,
+              "color": "green",
+              "op": "z"
+            }
+          ],
+          "readout": "$\\alpha = {a|2}$, $x = {x|3}$: $\\ \\ln x = {ln(x)|2}$, $\\ x^\\alpha = {x^a|3}$"
+        },
+        "caption": "$x^\\alpha$ für $\\alpha = \\frac12$. In $0$ ist die Funktion noch nicht erklärt."
       }
     },
     {

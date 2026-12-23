@@ -24,6 +24,7 @@
       "md": "Die Funktion $f(x) = 3x^5 - 5x^3$ und ihre Tangente. Wo wird die Tangente waagerecht, und liegt dort jedes Mal ein Extremum?",
       "widget": "plot",
       "params": {
+        "stil": "fein",
         "x": [
           -1.45,
           1.45
@@ -57,6 +58,28 @@
           }
         ],
         "points": [
+          {
+            "x": -1,
+            "on": "f",
+            "color": "green",
+            "label": "Maximum",
+            "op": "t > -1.001 ? 1 : 0"
+          },
+          {
+            "x": 0,
+            "on": "f",
+            "color": "gray",
+            "label": "kein Extremum",
+            "hohl": true,
+            "op": "t > -0.001 ? 1 : 0"
+          },
+          {
+            "x": 1,
+            "on": "f",
+            "color": "green",
+            "label": "Minimum",
+            "op": "t > 0.999 ? 1 : 0"
+          },
           {
             "x": "t",
             "on": "f"
@@ -405,6 +428,7 @@
       "szene": {
         "widget": "plot",
         "params": {
+          "stil": "fein",
           "x": [
             -0.1,
             2.3
@@ -615,6 +639,7 @@
       "szene": {
         "widget": "plot",
         "params": {
+          "stil": "fein",
           "x": [
             -1.2,
             8
@@ -875,7 +900,14 @@
           ],
           "zeile": "Setze $h\\colon (0, \\infty) \\to \\R$, $h(x) = \\tfrac{x}{e} - \\ln x$. Zu zeigen ist $h(x) \\ge 0$ für alle $x > 0$, mit Gleichheit nur in $x = e$.",
           "grund": "Eine Ungleichung zwischen zwei Funktionen ist eine Aussage über das Vorzeichen ihrer Differenz.",
-          "stuetzt": []
+          "stuetzt": [],
+          "szene": {
+            "to": {
+              "p": 1
+            },
+            "dur": 600,
+            "caption": "$h(x)$ ist der senkrechte Abstand (grün)."
+          }
         },
         {
           "frage": "Wo ist $h'$ negativ, wo positiv?",
@@ -897,7 +929,14 @@
           "grund": "Der Nenner $ex$ ist positiv, das Vorzeichen bestimmt $x - e$.",
           "stuetzt": [
             "s-umkehr-ableitung"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "x": 2.71828
+            },
+            "dur": 1800,
+            "caption": "Bis $x = e$ wird er kleiner. Dort berühren sich Gerade und Kurve."
+          }
         },
         {
           "frage": "Was folgt daraus für die Werte von $h$?",
@@ -920,7 +959,14 @@
           "stuetzt": [
             "s-monotonie-ableitung",
             "def-extremum"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "x": 5
+            },
+            "dur": 1600,
+            "caption": "Danach wird er wieder größer. Er ist nirgends negativ."
+          }
         },
         {
           "frage": "Wie folgt $\\pi^e < e^\\pi$?",
@@ -944,7 +990,17 @@
             "def-potenz-reell",
             "s-logarithmus",
             "def-exp"
-          ]
+          ],
+          "szene": {
+            "set": {
+              "x": 3.14159
+            },
+            "to": {
+              "z": 30
+            },
+            "dur": 1800,
+            "caption": "Bei $\\pi$ ist der Abstand schon positiv, wenn auch winzig: $\\ln\\pi < \\frac\\pi e$."
+          }
         }
       ],
       "reinschrift": {
@@ -954,6 +1010,105 @@
           "Strenge Monotonie auf $(0, e]$ und $[e, \\infty)$ (Korollar 13.16) gibt $h(x) > h(e) = 0$ für $x \\ne e$; $h'(e) = 0$ allein reicht nicht.",
           "Mit $x = \\pi \\ne e$ die strenge Ungleichung $e \\ln \\pi < \\pi$ und über das streng wachsende $\\exp$ der Schluss $\\pi^e < e^\\pi$."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            0,
+            6
+          ],
+          "y": [
+            -1,
+            2.3
+          ],
+          "vars": [
+            {
+              "name": "x",
+              "value": 0.9,
+              "hidden": true
+            },
+            {
+              "name": "p",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "z",
+              "value": 1,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "f",
+              "expr": "ln(x)",
+              "domain": [
+                0.2,
+                6
+              ],
+              "label": "ln x",
+              "labelAt": 5.5
+            },
+            {
+              "name": "g",
+              "expr": "x/e",
+              "color": "orange",
+              "label": "x/e",
+              "labelAt": 4.7
+            }
+          ],
+          "lines": [
+            {
+              "from": [
+                "x",
+                "f(x)"
+              ],
+              "to": [
+                "x",
+                "g(x)"
+              ],
+              "color": "green",
+              "width": 5,
+              "op": "p"
+            }
+          ],
+          "points": [
+            {
+              "x": "x",
+              "y": 0,
+              "color": "accent",
+              "on": "f",
+              "op": "p"
+            },
+            {
+              "x": "x",
+              "y": 0,
+              "color": "orange",
+              "on": "g",
+              "op": "p"
+            },
+            {
+              "x": "e",
+              "y": 0,
+              "color": "label",
+              "label": "e"
+            }
+          ],
+          "lupe": {
+            "x": "pi",
+            "y": 1.15,
+            "zoom": "z",
+            "r": 50,
+            "bei": [
+              0.3,
+              0.24
+            ]
+          },
+          "readout": "$x = {x|3}$: $\\ h(x) = \\frac xe - \\ln x = {x/e - ln(x)|4}$"
+        },
+        "caption": "Die Gerade $\\frac xe$ und die Kurve $\\ln x$."
       }
     },
     {

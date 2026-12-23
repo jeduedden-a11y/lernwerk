@@ -24,6 +24,7 @@
       "md": "Weinrot ist eine Toleranz $\\varepsilon$ um den Funktionswert $f(x_0)$, orange ein Bereich $(x_0 - \\delta, x_0 + \\delta)$, über dem der Graph im weinroten Streifen bleibt. Passt ein $\\delta$ für alle Stellen?",
       "widget": "plot",
       "params": {
+        "stil": "fein",
         "x": [
           -0.4,
           4.6
@@ -84,11 +85,17 @@
             "label": "f(x₀)"
           }
         ],
-        "readout": "$x_0 = {x0|2}$, $\\delta = {j > 0.5 ? eps^2 : sqrt(x0^2 + eps) - x0|3}$"
+        "readout": "$x_0 = {x0|2}$, $\\delta = {j > 0.5 ? eps^2 : sqrt(x0^2 + eps) - x0|3}$",
+        "streifen": {
+          "f": "f",
+          "x": "x0",
+          "d": "j > 0.5 ? eps^2 : sqrt(x0^2 + eps) - x0",
+          "eps": "eps"
+        }
       },
       "timeline": [
         {
-          "caption": "$f(x) = x^2$ bei $x_0 = 0{,}5$ mit $\\varepsilon = 1$. Das breiteste $\\delta$, das die Toleranz einhält, ist etwa $0{,}618$."
+          "caption": "$f(x) = x^2$ bei $x_0 = 0{,}5$ mit $\\varepsilon = 1$. Das breiteste $\\delta$, das die Toleranz einhält, ist etwa $0{,}618$: Das grüne Stück des Graphen stößt gerade an den Rand des Streifens."
         },
         {
           "caption": "Bei $x_0 = 1{,}5$ ist der Graph steiler; das passende $\\delta$ schrumpft auf etwa $0{,}303$.",
@@ -258,7 +265,10 @@
           "stuetzt": [
             "def-fixpunkt",
             "def-lipschitz"
-          ]
+          ],
+          "szene": {
+            "caption": "Zwei verschiedene Fixpunkte müssten näher zusammenrücken und zugleich stehen bleiben. Das geht nicht."
+          }
         },
         {
           "frage": "Woher nimmst du einen Kandidaten für einen Fixpunkt?",
@@ -280,7 +290,14 @@
           "grund": "Eine Selbstabbildung kann man beliebig oft hintereinander ausführen.",
           "stuetzt": [
             "def-fixpunkt"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "n": 1
+            },
+            "dur": 900,
+            "caption": "Ein Schritt: vom Startwert $y$ hinauf zum Graphen, dann hinüber zur Diagonalen."
+          }
         },
         {
           "frage": "Wie schnell schrumpfen die Schritte $d(y_{k+1}, y_k)$?",
@@ -303,7 +320,14 @@
           "stuetzt": [
             "ax-induktion",
             "def-lipschitz"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "n": 3
+            },
+            "dur": 1300,
+            "caption": "Jeder Schritt ist höchstens $q$-mal so lang wie der vorige."
+          }
         },
         {
           "frage": "Reicht das schon für die Konvergenz?",
@@ -326,7 +350,14 @@
           "stuetzt": [
             "def-metrik",
             "s-geometrische-reihe"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "n": 5
+            },
+            "dur": 1200,
+            "caption": "Alle weiteren Schritte zusammen sind kürzer als eine geometrische Reihe."
+          }
         },
         {
           "frage": "Was folgt aus dieser Schranke?",
@@ -349,7 +380,14 @@
           "stuetzt": [
             "def-cauchy",
             "def-vollstaendig"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "n": 9
+            },
+            "dur": 1600,
+            "caption": "Die Treppe kommt zur Ruhe: $(y_k)$ konvergiert."
+          }
         },
         {
           "frage": "Warum ist $x$ ein Fixpunkt?",
@@ -372,7 +410,17 @@
           "stuetzt": [
             "s-lipschitz-glm",
             "s-eindeutig"
-          ]
+          ],
+          "szene": {
+            "set": {
+              "g": 1
+            },
+            "to": {
+              "s": 4.7
+            },
+            "dur": 2400,
+            "caption": "Der Zielpunkt ist der Schnittpunkt, von jedem Startwert aus."
+          }
         }
       ],
       "reinschrift": {
@@ -383,6 +431,303 @@
           "Vollständigkeit für die Existenz des Grenzwerts genannt.",
           "$f(x) = x$ über die Stetigkeit von $f$ begründet."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            0,
+            5
+          ],
+          "y": [
+            0,
+            4.4
+          ],
+          "height": 316,
+          "vars": [
+            {
+              "name": "n",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "s",
+              "value": 0.3,
+              "hidden": true
+            },
+            {
+              "name": "g",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "f",
+              "expr": "0.6*x + 1",
+              "label": "f",
+              "labelAt": 0.6
+            },
+            {
+              "expr": "x",
+              "color": "gray",
+              "dashed": true
+            }
+          ],
+          "lines": [
+            {
+              "from": [
+                "(2.5 + (s - 2.5)*1.0)",
+                0
+              ],
+              "to": [
+                "(2.5 + (s - 2.5)*1.0)",
+                "(2.5 + (s - 2.5)*0.6)"
+              ],
+              "color": "orange",
+              "width": 2.4,
+              "op": "n > 0 + 0.2 ? 1 : 0"
+            },
+            {
+              "from": [
+                "(2.5 + (s - 2.5)*1.0)",
+                "(2.5 + (s - 2.5)*0.6)"
+              ],
+              "to": [
+                "(2.5 + (s - 2.5)*0.6)",
+                "(2.5 + (s - 2.5)*0.6)"
+              ],
+              "color": "orange",
+              "width": 2.4,
+              "op": "n > 0 + 0.6 ? 1 : 0"
+            },
+            {
+              "from": [
+                "(2.5 + (s - 2.5)*0.6)",
+                "(2.5 + (s - 2.5)*0.6)"
+              ],
+              "to": [
+                "(2.5 + (s - 2.5)*0.6)",
+                "(2.5 + (s - 2.5)*0.36)"
+              ],
+              "color": "orange",
+              "width": 2.4,
+              "op": "n > 1 + 0.2 ? 1 : 0"
+            },
+            {
+              "from": [
+                "(2.5 + (s - 2.5)*0.6)",
+                "(2.5 + (s - 2.5)*0.36)"
+              ],
+              "to": [
+                "(2.5 + (s - 2.5)*0.36)",
+                "(2.5 + (s - 2.5)*0.36)"
+              ],
+              "color": "orange",
+              "width": 2.4,
+              "op": "n > 1 + 0.6 ? 1 : 0"
+            },
+            {
+              "from": [
+                "(2.5 + (s - 2.5)*0.36)",
+                "(2.5 + (s - 2.5)*0.36)"
+              ],
+              "to": [
+                "(2.5 + (s - 2.5)*0.36)",
+                "(2.5 + (s - 2.5)*0.216)"
+              ],
+              "color": "orange",
+              "width": 2.4,
+              "op": "n > 2 + 0.2 ? 1 : 0"
+            },
+            {
+              "from": [
+                "(2.5 + (s - 2.5)*0.36)",
+                "(2.5 + (s - 2.5)*0.216)"
+              ],
+              "to": [
+                "(2.5 + (s - 2.5)*0.216)",
+                "(2.5 + (s - 2.5)*0.216)"
+              ],
+              "color": "orange",
+              "width": 2.4,
+              "op": "n > 2 + 0.6 ? 1 : 0"
+            },
+            {
+              "from": [
+                "(2.5 + (s - 2.5)*0.216)",
+                "(2.5 + (s - 2.5)*0.216)"
+              ],
+              "to": [
+                "(2.5 + (s - 2.5)*0.216)",
+                "(2.5 + (s - 2.5)*0.1296)"
+              ],
+              "color": "orange",
+              "width": 2.4,
+              "op": "n > 3 + 0.2 ? 1 : 0"
+            },
+            {
+              "from": [
+                "(2.5 + (s - 2.5)*0.216)",
+                "(2.5 + (s - 2.5)*0.1296)"
+              ],
+              "to": [
+                "(2.5 + (s - 2.5)*0.1296)",
+                "(2.5 + (s - 2.5)*0.1296)"
+              ],
+              "color": "orange",
+              "width": 2.4,
+              "op": "n > 3 + 0.6 ? 1 : 0"
+            },
+            {
+              "from": [
+                "(2.5 + (s - 2.5)*0.1296)",
+                "(2.5 + (s - 2.5)*0.1296)"
+              ],
+              "to": [
+                "(2.5 + (s - 2.5)*0.1296)",
+                "(2.5 + (s - 2.5)*0.07776)"
+              ],
+              "color": "orange",
+              "width": 2.4,
+              "op": "n > 4 + 0.2 ? 1 : 0"
+            },
+            {
+              "from": [
+                "(2.5 + (s - 2.5)*0.1296)",
+                "(2.5 + (s - 2.5)*0.07776)"
+              ],
+              "to": [
+                "(2.5 + (s - 2.5)*0.07776)",
+                "(2.5 + (s - 2.5)*0.07776)"
+              ],
+              "color": "orange",
+              "width": 2.4,
+              "op": "n > 4 + 0.6 ? 1 : 0"
+            },
+            {
+              "from": [
+                "(2.5 + (s - 2.5)*0.07776)",
+                "(2.5 + (s - 2.5)*0.07776)"
+              ],
+              "to": [
+                "(2.5 + (s - 2.5)*0.07776)",
+                "(2.5 + (s - 2.5)*0.04666)"
+              ],
+              "color": "orange",
+              "width": 2.4,
+              "op": "n > 5 + 0.2 ? 1 : 0"
+            },
+            {
+              "from": [
+                "(2.5 + (s - 2.5)*0.07776)",
+                "(2.5 + (s - 2.5)*0.04666)"
+              ],
+              "to": [
+                "(2.5 + (s - 2.5)*0.04666)",
+                "(2.5 + (s - 2.5)*0.04666)"
+              ],
+              "color": "orange",
+              "width": 2.4,
+              "op": "n > 5 + 0.6 ? 1 : 0"
+            },
+            {
+              "from": [
+                "(2.5 + (s - 2.5)*0.04666)",
+                "(2.5 + (s - 2.5)*0.04666)"
+              ],
+              "to": [
+                "(2.5 + (s - 2.5)*0.04666)",
+                "(2.5 + (s - 2.5)*0.02799)"
+              ],
+              "color": "orange",
+              "width": 2.4,
+              "op": "n > 6 + 0.2 ? 1 : 0"
+            },
+            {
+              "from": [
+                "(2.5 + (s - 2.5)*0.04666)",
+                "(2.5 + (s - 2.5)*0.02799)"
+              ],
+              "to": [
+                "(2.5 + (s - 2.5)*0.02799)",
+                "(2.5 + (s - 2.5)*0.02799)"
+              ],
+              "color": "orange",
+              "width": 2.4,
+              "op": "n > 6 + 0.6 ? 1 : 0"
+            },
+            {
+              "from": [
+                "(2.5 + (s - 2.5)*0.02799)",
+                "(2.5 + (s - 2.5)*0.02799)"
+              ],
+              "to": [
+                "(2.5 + (s - 2.5)*0.02799)",
+                "(2.5 + (s - 2.5)*0.0168)"
+              ],
+              "color": "orange",
+              "width": 2.4,
+              "op": "n > 7 + 0.2 ? 1 : 0"
+            },
+            {
+              "from": [
+                "(2.5 + (s - 2.5)*0.02799)",
+                "(2.5 + (s - 2.5)*0.0168)"
+              ],
+              "to": [
+                "(2.5 + (s - 2.5)*0.0168)",
+                "(2.5 + (s - 2.5)*0.0168)"
+              ],
+              "color": "orange",
+              "width": 2.4,
+              "op": "n > 7 + 0.6 ? 1 : 0"
+            },
+            {
+              "from": [
+                "(2.5 + (s - 2.5)*0.0168)",
+                "(2.5 + (s - 2.5)*0.0168)"
+              ],
+              "to": [
+                "(2.5 + (s - 2.5)*0.0168)",
+                "(2.5 + (s - 2.5)*0.01008)"
+              ],
+              "color": "orange",
+              "width": 2.4,
+              "op": "n > 8 + 0.2 ? 1 : 0"
+            },
+            {
+              "from": [
+                "(2.5 + (s - 2.5)*0.0168)",
+                "(2.5 + (s - 2.5)*0.01008)"
+              ],
+              "to": [
+                "(2.5 + (s - 2.5)*0.01008)",
+                "(2.5 + (s - 2.5)*0.01008)"
+              ],
+              "color": "orange",
+              "width": 2.4,
+              "op": "n > 8 + 0.6 ? 1 : 0"
+            }
+          ],
+          "points": [
+            {
+              "x": 2.5,
+              "y": 2.5,
+              "color": "green",
+              "label": "x",
+              "op": "g"
+            },
+            {
+              "x": "s",
+              "y": 0,
+              "color": "orange",
+              "label": "y"
+            }
+          ]
+        },
+        "caption": "Eine Kontraktion $f$ und die Diagonale. Ein Fixpunkt ist ein Schnittpunkt der beiden."
       }
     },
     {
@@ -459,7 +804,14 @@
           ],
           "zeile": "Setze $y := n$ und $x := n + \\frac\\delta2$ mit einem $n \\in \\mathbb N$, das gleich festgelegt wird. Dann ist $|x - y| = \\frac\\delta2 < \\delta$.",
           "grund": "Je kleiner $\\delta$, desto weiter draußen muss das Paar liegen, wo der Graph steil ist.",
-          "stuetzt": []
+          "stuetzt": [],
+          "szene": {
+            "to": {
+              "t": 1
+            },
+            "dur": 500,
+            "caption": "Zwei Stellen im festen Abstand $\\frac\\delta2$, hier $0{,}5$."
+          }
         },
         {
           "frage": "Wie schätzt du $|x^2 - y^2|$ ab?",
@@ -479,7 +831,14 @@
           ],
           "zeile": "$|x^2 - y^2| = |x + y|\\,|x - y| = \\bigl(2n + \\tfrac\\delta2\\bigr)\\tfrac\\delta2 \\ge n\\delta$.",
           "grund": "Dritte binomische Formel; $\\frac{\\delta^2}{4} \\ge 0$ fällt beim Abschätzen weg.",
-          "stuetzt": []
+          "stuetzt": [],
+          "szene": {
+            "to": {
+              "n": 3
+            },
+            "dur": 1500,
+            "caption": "Weiter rechts ist bei gleichem Abstand der Unterschied der Werte größer."
+          }
         },
         {
           "frage": "Wie groß muss $n$ sein?",
@@ -501,7 +860,14 @@
           "grund": "$\\mathbb N$ ist nach oben unbeschränkt (Satz 3.13).",
           "stuetzt": [
             "s-archimedes"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "n": 5.2
+            },
+            "dur": 1500,
+            "caption": "Er wächst über jede Schranke. So klein $\\delta$ auch ist: Weit genug rechts überschreitet er $\\varepsilon = 1$."
+          }
         }
       ],
       "reinschrift": {
@@ -511,6 +877,74 @@
           "Abschätzung $|x^2 - y^2| = \\bigl(2n + \\frac\\delta2\\bigr)\\frac\\delta2 \\ge n\\delta$.",
           "$n \\ge \\frac1\\delta$ über das archimedische Prinzip."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            0,
+            6
+          ],
+          "y": [
+            0,
+            34
+          ],
+          "vars": [
+            {
+              "name": "n",
+              "value": 1,
+              "hidden": true
+            },
+            {
+              "name": "t",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "f",
+              "expr": "x^2",
+              "label": "f",
+              "labelAt": 3.6
+            }
+          ],
+          "dreiecke": [
+            {
+              "a": [
+                "n",
+                "f(n)"
+              ],
+              "b": [
+                "n + 0.5",
+                "f(n + 0.5)"
+              ],
+              "dy": "Δf",
+              "color": "orange",
+              "op": "t"
+            }
+          ],
+          "points": [
+            {
+              "x": "n",
+              "y": 0,
+              "color": "orange",
+              "on": "f",
+              "op": "t"
+            },
+            {
+              "x": "n + 0.5",
+              "y": 0,
+              "color": "orange",
+              "on": "f",
+              "op": "t"
+            }
+          ],
+          "readout": "Unterschied der Werte: ${n + 0.25|2}$",
+          "readoutOp": "t"
+        },
+        "caption": "$f(x) = x^2$ wird nach rechts immer steiler."
       }
     },
     {
@@ -671,7 +1105,17 @@
           "stuetzt": [
             "def-glm-stetig",
             "s-potenzen"
-          ]
+          ],
+          "szene": {
+            "set": {
+              "e": 0.6
+            },
+            "to": {
+              "c": 0.36
+            },
+            "dur": 2200,
+            "caption": "Zu $\\varepsilon$ gehört $\\delta = \\varepsilon^2$, und zwar überall dasselbe. Am engsten wird es bei $0$, und auch dort reicht es."
+          }
         },
         {
           "frage": "Wie widerlegst du die Lipschitz-Stetigkeit?",
@@ -693,7 +1137,17 @@
           "grund": "Widerlegt werden muss jede mögliche Konstante, also ein beliebiges $L$.",
           "stuetzt": [
             "def-lipschitz"
-          ]
+          ],
+          "szene": {
+            "set": {
+              "e": 0
+            },
+            "to": {
+              "g": 1
+            },
+            "dur": 600,
+            "caption": "Lipschitz-stetig hieße: Der Graph bleibt unter einer Geraden $L \\cdot x$ durch $0$."
+          }
         },
         {
           "frage": "Welches Paar widerlegt die Annahme?",
@@ -713,7 +1167,14 @@
           ],
           "zeile": "Mit $y = 0$ und $x = \\frac{1}{4L^2}$ ist $\\sqrt x = \\frac{1}{2L} > \\frac{1}{4L} = L x$, ein Widerspruch. Also ist $g$ nicht Lipschitz-stetig.",
           "grund": "Der Differenzenquotient $\\frac{\\sqrt x}{x} = \\frac{1}{\\sqrt x}$ wird für $x \\to 0$ beliebig groß.",
-          "stuetzt": []
+          "stuetzt": [],
+          "szene": {
+            "to": {
+              "l": 2.2
+            },
+            "dur": 1600,
+            "caption": "Nahe $0$ liegt er über jeder solchen Geraden, auch wenn sie steiler ist."
+          }
         }
       ],
       "reinschrift": {
@@ -723,6 +1184,106 @@
           "Für »nicht Lipschitz« jede Konstante $L$ widerlegt, mit einer Stelle, die von $L$ abhängt.",
           "Rechnung $\\frac{1}{2L} > \\frac{1}{4L}$ bei $x = \\frac{1}{4L^2}$."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            0,
+            3
+          ],
+          "y": [
+            0,
+            1.9
+          ],
+          "vars": [
+            {
+              "name": "c",
+              "value": 2.2,
+              "hidden": true
+            },
+            {
+              "name": "e",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "l",
+              "value": 1.1,
+              "hidden": true
+            },
+            {
+              "name": "g",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "f",
+              "expr": "sqrt(x)",
+              "domain": [
+                0,
+                3
+              ],
+              "samples": 500,
+              "label": "√x",
+              "labelAt": 2.7
+            },
+            {
+              "name": "h",
+              "expr": "l*x",
+              "color": "orange",
+              "label": "L·x",
+              "labelAt": 1.3,
+              "op": "g"
+            }
+          ],
+          "hbands": [
+            {
+              "y": "sqrt(c)",
+              "eps": "e",
+              "color": "accent"
+            }
+          ],
+          "vbands": [
+            {
+              "x": "c",
+              "d": "e^2",
+              "color": "orange"
+            }
+          ],
+          "streifen": {
+            "f": "f",
+            "x": "c",
+            "d": "e^2",
+            "eps": "e"
+          },
+          "points": [
+            {
+              "x": "c",
+              "y": 0,
+              "color": "label",
+              "on": "f",
+              "op": "e > 0 ? 1 : 0"
+            },
+            {
+              "x": "1/(4*l^2)",
+              "y": 0,
+              "color": "red",
+              "on": "f",
+              "op": "g"
+            },
+            {
+              "x": "1/(4*l^2)",
+              "y": "h(1/(4*l^2))",
+              "color": "orange",
+              "op": "g"
+            }
+          ]
+        },
+        "caption": "$g(x) = \\sqrt x$ kommt bei $0$ senkrecht an."
       }
     },
     {
@@ -806,6 +1367,7 @@
       "szene": {
         "widget": "rekursion",
         "params": {
+          "stil": "fein",
           "f": "1/(2 + x)",
           "x0": 0,
           "xmin": 0,

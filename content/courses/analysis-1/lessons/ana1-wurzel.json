@@ -28,6 +28,7 @@
       "md": "Die Kurve ist $y = x^2$, die Linie die Höhe $2$. Das Band über der $x$-Achse ist die Menge $M = \\set{y \\ge 0 : y^2 \\le 2}$. Wo liegt ihre kleinste obere Schranke $s$?",
       "widget": "plot",
       "params": {
+        "stil": "fein",
         "x": [
           0,
           2.2
@@ -70,6 +71,11 @@
             "max": 0.2,
             "value": -0.1,
             "hidden": true
+          },
+          {
+            "name": "z",
+            "value": 1,
+            "hidden": true
           }
         ],
         "points": [
@@ -83,10 +89,21 @@
             "x": "s + d",
             "on": "f",
             "color": "orange",
-            "label": "s ± 0,1"
+            "label": "s ± 0,1",
+            "op": "abs(d) > 0.004 ? 1 : 0"
           }
         ],
-        "readout": "$s = {s|3}$, $s^2 = {s^2|3}$; Nachbar ${s+d|3}$ mit Quadrat ${(s+d)^2|3}$"
+        "readout": "$s = {s|3}$, $s^2 = {s^2|3}$; Nachbar ${s+d|3}$ mit Quadrat ${(s+d)^2|3}$",
+        "lupe": {
+          "x": "sqrt(2)",
+          "y": 2,
+          "zoom": "z",
+          "bei": [
+            0.27,
+            0.27
+          ],
+          "r": 52
+        }
       },
       "timeline": [
         {
@@ -101,12 +118,13 @@
           "dur": 1600
         },
         {
-          "caption": "Beide Fälle scheitern. Für das Supremum bleibt nur $s^2 = 2$, also $s = \\sqrt2 \\approx 1{,}414$. So beweist Satz 4.4, dass Wurzeln existieren.",
+          "caption": "Beide Fälle scheitern. Für das Supremum bleibt nur $s^2 = 2$, also $s = \\sqrt2 \\approx 1{,}414$: Dort endet $M$ genau unter dem Schnittpunkt der Kurve mit der Höhe $2$. So beweist Satz 4.4, dass Wurzeln existieren.",
           "to": {
-            "s": 1.414,
-            "d": 0
+            "s": 1.4142,
+            "d": 0,
+            "z": 10
           },
-          "dur": 1600
+          "dur": 2200
         }
       ]
     },
@@ -135,6 +153,7 @@
       "md": "Der rote Graph ist $x^2$, die Linie die Höhe $2$. **Ziehe den Punkt so, dass $s^2$ möglichst nahe bei $2$ liegt**, auf zwei Nachkommastellen genau.",
       "widget": "plot",
       "params": {
+        "stil": "fein",
         "x": [
           0,
           2.2
@@ -512,7 +531,14 @@
           ],
           "zeile": "Für $n = 1$ ist $x = a$. Sei $n \\ge 2$ und $M := \\set{y \\ge 0 : y^n \\le a}$. Wegen $0^n = 0 \\le a$ ist $0 \\in M$.",
           "grund": "Mit $\\le$ statt $<$ ist $M$ auch für $a = 0$ nicht leer.",
-          "stuetzt": []
+          "stuetzt": [],
+          "szene": {
+            "to": {
+              "m": 1
+            },
+            "dur": 600,
+            "caption": "$M$: alle Stellen, an denen die Kurve höchstens $a$ erreicht."
+          }
         },
         {
           "frage": "Welche obere Schranke hat $M$?",
@@ -535,7 +561,10 @@
           "stuetzt": [
             "s-potenzmonotonie",
             "ax-vollstaendigkeit"
-          ]
+          ],
+          "szene": {
+            "caption": "$M$ ist nach oben beschränkt und hat ein Supremum $x$. Wo kann es liegen?"
+          }
         },
         {
           "frage": "Wie führst du den Fall $x^n > a$ zum Widerspruch?",
@@ -557,7 +586,14 @@
           "grund": "Eine obere Schranke unter $\\sup M$ widerspricht der Definition des Supremums als kleinster oberer Schranke.",
           "stuetzt": [
             "def-supremum"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "p": 1
+            },
+            "dur": 500,
+            "caption": "Angenommen, $x$ läge zu weit rechts."
+          }
         },
         {
           "frage": "Wie klein muss $\\tfrac1k$ sein?",
@@ -579,7 +615,14 @@
           "grund": "Beide Zahlen im Minimum sind positiv; zu jeder positiven Zahl gibt es ein kleineres $\\tfrac1k$.",
           "stuetzt": [
             "s-archimedes"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "q": 1
+            },
+            "dur": 500,
+            "caption": "Dann gibt es links davon noch Platz für einen kleinen Schritt $\\frac1k$."
+          }
         },
         {
           "frage": "Wie schätzt du $(x - \\tfrac1k)^n$ nach unten ab?",
@@ -603,7 +646,10 @@
             "s-bernoulli",
             "s-potenzmonotonie",
             "def-supremum"
-          ]
+          ],
+          "szene": {
+            "caption": "Auch $x - \\frac1k$ liegt noch rechts von ganz $M$. Dann war $x$ nicht die kleinste obere Schranke."
+          }
         },
         {
           "frage": "Wie klein wählst du den Schritt $\\tfrac1j$ nach rechts im Fall $x^n < a$?",
@@ -625,7 +671,18 @@
           "grund": "$c$ enthält den Summanden $\\binom nn x^0 = 1$ und ist deshalb positiv.",
           "stuetzt": [
             "s-archimedes"
-          ]
+          ],
+          "szene": {
+            "set": {
+              "q": 0,
+              "w": 0.1667
+            },
+            "to": {
+              "s": 0.95
+            },
+            "dur": 1300,
+            "caption": "Angenommen, $x$ läge zu weit links. Rechts davon ist Platz für einen Schritt $\\frac1j$."
+          }
         },
         {
           "frage": "Wie schätzt du $(x + \\tfrac1j)^n$ nach oben ab?",
@@ -648,7 +705,14 @@
           "stuetzt": [
             "s-binom",
             "def-supremum"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "q": 1
+            },
+            "dur": 500,
+            "caption": "$x + \\frac1j$ liegt dann noch in $M$. Also war $x$ keine obere Schranke."
+          }
         },
         {
           "frage": "Warum gibt es höchstens ein $x \\ge 0$ mit $x^n = a$?",
@@ -670,7 +734,17 @@
           "grund": "Auf $[0, \\infty)$ ist $y \\mapsto y^n$ streng wachsend.",
           "stuetzt": [
             "s-potenzmonotonie"
-          ]
+          ],
+          "szene": {
+            "set": {
+              "q": 0
+            },
+            "to": {
+              "s": 1.26
+            },
+            "dur": 1200,
+            "caption": "Übrig bleibt genau die Stelle mit $x^n = a$. Weil die Kurve streng steigt, gibt es nur eine."
+          }
         }
       ],
       "reinschrift": {
@@ -681,6 +755,144 @@
           "Die Eindeutigkeit folgt aus der strengen Monotonie von $y \\mapsto y^n$ auf $[0, \\infty)$.",
           "Der Fall $n = 1$ ist erledigt."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            0,
+            1.8
+          ],
+          "y": [
+            0,
+            5
+          ],
+          "vars": [
+            {
+              "name": "m",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "s",
+              "value": 1.55,
+              "hidden": true
+            },
+            {
+              "name": "p",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "w",
+              "value": -0.2,
+              "hidden": true
+            },
+            {
+              "name": "q",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "f",
+              "expr": "x^3",
+              "label": "tⁿ",
+              "labelAt": 1.62
+            }
+          ],
+          "hlines": [
+            {
+              "y": 2,
+              "color": "green",
+              "label": "a",
+              "links": true
+            }
+          ],
+          "lines": [
+            {
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                1.26,
+                0
+              ],
+              "color": "accent",
+              "width": 8,
+              "op": "m",
+              "enden": "[-"
+            },
+            {
+              "from": [
+                "s",
+                0
+              ],
+              "to": [
+                "s",
+                "f(s)"
+              ],
+              "color": "label",
+              "dashed": true,
+              "width": 1.6,
+              "op": "p"
+            },
+            {
+              "from": [
+                "s + w",
+                0
+              ],
+              "to": [
+                "s + w",
+                "f(s + w)"
+              ],
+              "color": "orange",
+              "dashed": true,
+              "width": 1.6,
+              "op": "q"
+            }
+          ],
+          "labels": [
+            {
+              "x": 0.22,
+              "y": 0.42,
+              "text": "M",
+              "color": "accent",
+              "op": "m"
+            }
+          ],
+          "points": [
+            {
+              "x": "s",
+              "y": 0,
+              "color": "label",
+              "label": "x",
+              "op": "p"
+            },
+            {
+              "x": "s",
+              "y": "f(s)",
+              "color": "label",
+              "op": "p"
+            },
+            {
+              "x": "s + w",
+              "y": 0,
+              "color": "orange",
+              "op": "q"
+            },
+            {
+              "x": "s + w",
+              "y": "f(s + w)",
+              "color": "orange",
+              "op": "q"
+            }
+          ]
+        },
+        "caption": "Gesucht ist die Stelle, an der $t^n$ den Wert $a$ hat. Im Bild ist $n = 3$ und $a = 2$."
       }
     },
     {

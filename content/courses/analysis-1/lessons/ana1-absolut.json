@@ -36,6 +36,7 @@
       "md": "Orange die Teilsummen von $1 - \\tfrac12 + \\tfrac13 - \\tfrac14 \\pm \\dots$, grün gestrichelt der Wert $\\ln 2$. Was passiert, wenn man dieselben Glieder ohne Vorzeichen addiert?",
       "widget": "sequence",
       "params": {
+        "stil": "fein",
         "term": "(b + (1 - b)*(-1)^(n+1))/n",
         "mode": "sums",
         "vars": [
@@ -59,9 +60,6 @@
         ],
         "readout": "$s_{{N|0}} = {s|4}$"
       },
-      "int": [
-        "N"
-      ],
       "timeline": [
         {
           "caption": "Die erste Teilsumme ist $1$. Jedes weitere Glied ist im Betrag kleiner als das vorige und hat das andere Vorzeichen.",
@@ -80,10 +78,11 @@
         },
         {
           "caption": "Jetzt dieselben Glieder ohne Vorzeichen: $1 + \\tfrac12 + \\tfrac13 + \\dots$ Die Teilsummen steigen, bei $n = 60$ schon auf etwa $4{,}68$, und wachsen über jede Schranke. Die Linie $\\ln 2$ gehört nur zur alternierenden Reihe.",
-          "set": {
+          "hold": 8000,
+          "to": {
             "b": 1
           },
-          "hold": 8000
+          "dur": 2200
         },
         {
           "caption": "Konvergent, aber nicht absolut konvergent: Die Konvergenz lebt davon, dass sich positive und negative Glieder gegenseitig aufheben."
@@ -622,6 +621,7 @@
       "md": "Die Teilsummen von $1 - \\tfrac12 + \\tfrac13 - \\tfrac14 \\pm \\dots$ pendeln um $\\ln 2 \\approx 0{,}6931$. **Stelle $n$ so ein, dass die Teilsumme weniger als $0{,}01$ von $\\ln 2$ entfernt ist.**",
       "widget": "sequence",
       "params": {
+        "stil": "fein",
         "term": "(-1)^(n+1)/n",
         "mode": "sums",
         "limit": "ln(2)",
@@ -952,7 +952,10 @@
           "grund": "Bei der Potenz $2^k$ im Nenner kürzt sich der Quotient benachbarter Glieder gut; ein Vergleich mit $\\frac{1}{k^2}$ ginge auch, braucht aber erst $k^4 \\le 2^k$ (für $k \\ge 16$).",
           "stuetzt": [
             "s-quotientenkriterium"
-          ]
+          ],
+          "szene": {
+            "caption": "Entscheidend ist, wie sich benachbarte Glieder zueinander verhalten."
+          }
         },
         {
           "frage": "Wie lautet der Quotient $\\frac{z_{k+1}}{z_k}$, und ab welchem $k$ darfst du ihn bilden?",
@@ -974,7 +977,14 @@
           "grund": "Das Quotientenkriterium verlangt $z_k \\ne 0$ nur ab einem Index $n_0$, hier $n_0 = 1$.",
           "stuetzt": [
             "s-quotientenkriterium"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "t": 1
+            },
+            "dur": 1600,
+            "caption": "Jetzt die Quotienten $\\frac{z_{k+1}}{z_k}$. Sie beginnen bei $2$ und fallen unter $1$."
+          }
         },
         {
           "frage": "Was liefert dieser Quotient für die Reihe?",
@@ -999,7 +1009,14 @@
             "s-limsup-konvergenz",
             "s-quotientenkriterium",
             "s-reihe-anfang"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "h": 1
+            },
+            "dur": 600,
+            "caption": "Sie streben gegen $\\frac12$. Irgendwann schrumpft jedes Glied fast auf die Hälfte des vorigen."
+          }
         },
         {
           "frage": "Was folgt damit für die Konvergenz der Reihe selbst?",
@@ -1031,6 +1048,45 @@
           "Der Grenzwert $\\frac12 < 1$ ist begründet, nicht nur einzelne Quotienten unter $1$ (mit der Wurzel ebenso: $\\sqrt[k]{z_k} = \\frac{(\\sqrt[k]{k})^2}{2} \\to \\frac12$).",
           "Das Ergebnis nennt absolute Konvergenz und Konvergenz."
         ]
+      },
+      "szene": {
+        "widget": "sequence",
+        "params": {
+          "stil": "fein",
+          "term": "(1 - t)*n^2/2^n + t*0.5*(1 + 1/n)^2",
+          "nMax": 18,
+          "n": 18,
+          "nSlider": false,
+          "yRange": [
+            0,
+            2.15
+          ],
+          "vars": [
+            {
+              "name": "t",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "h",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "ziele": [
+            {
+              "y": 0.5,
+              "label": "1/2",
+              "op": "h"
+            },
+            {
+              "y": 1,
+              "op": "t"
+            }
+          ],
+          "readout": "Wert bei $k = {N|0}$: ${a|4}$"
+        },
+        "caption": "Die Glieder $\\frac{k^2}{2^k}$ wachsen erst, dann gewinnt $2^k$."
       }
     },
     {
@@ -1067,7 +1123,14 @@
           ],
           "zeile": "Für alle $k \\ge 1$ gilt $\\abs{z_k} = \\frac{\\abs{\\cos k}}{k^2} \\le \\frac{1}{k^2}$.",
           "grund": "Der Kosinus nimmt nur Werte in $[-1, 1]$ an, und der Nenner $k^2$ ist positiv.",
-          "stuetzt": []
+          "stuetzt": [],
+          "szene": {
+            "to": {
+              "h": 1
+            },
+            "dur": 700,
+            "caption": "Alle Glieder liegen zwischen $-\\frac{1}{k^2}$ und $\\frac{1}{k^2}$."
+          }
         },
         {
           "frage": "Welche Vergleichsreihe passt zu dieser Abschätzung, und in welcher Rolle?",
@@ -1090,7 +1153,14 @@
           "stuetzt": [
             "s-reihe-ks",
             "s-majorante"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "m": 1
+            },
+            "dur": 1300,
+            "caption": "Nach oben geklappt sind es die Beträge. Sie bleiben unter der orangen Kurve."
+          }
         },
         {
           "frage": "Was gilt damit für die Reihe $\\sum_{k=1}^{\\infty} \\frac{\\cos k}{k^2}$?",
@@ -1122,6 +1192,132 @@
           "Die Konvergenz von $\\sum \\frac{1}{k^2}$ ist belegt, und das Majorantenkriterium ist genannt.",
           "Das Ergebnis nennt absolute Konvergenz und Konvergenz; ein Leibniz-Argument kommt nicht vor."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            0,
+            12.5
+          ],
+          "y": [
+            -0.6,
+            1.1
+          ],
+          "xLabel": "k",
+          "vars": [
+            {
+              "name": "h",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "m",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "o",
+              "expr": "1/x^2",
+              "domain": [
+                0.95,
+                12.5
+              ],
+              "color": "orange",
+              "label": "1/k²",
+              "labelAt": 2,
+              "op": "h"
+            },
+            {
+              "name": "u",
+              "expr": "-1/x^2",
+              "domain": [
+                1.2,
+                12.5
+              ],
+              "color": "orange",
+              "op": "h*(1 - m)"
+            }
+          ],
+          "points": [
+            {
+              "x": 1,
+              "y": "0.5403 + m*0.0",
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 2,
+              "y": "-0.10404 + m*0.20808",
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 3,
+              "y": "-0.11 + m*0.22",
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 4,
+              "y": "-0.04085 + m*0.0817",
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 5,
+              "y": "0.01135 + m*0.0",
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 6,
+              "y": "0.02667 + m*0.0",
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 7,
+              "y": "0.01539 + m*0.0",
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 8,
+              "y": "-0.00227 + m*0.00454",
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 9,
+              "y": "-0.01125 + m*0.0225",
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 10,
+              "y": "-0.00839 + m*0.01678",
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 11,
+              "y": "4e-05 + m*0.0",
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 12,
+              "y": "0.00586 + m*0.0",
+              "color": "accent",
+              "r": 4.4
+            }
+          ]
+        },
+        "caption": "Die Glieder $\\frac{\\cos k}{k^2}$ wechseln das Vorzeichen, aber nicht regelmäßig. Leibniz hilft hier nicht."
       }
     },
     {
@@ -1142,6 +1338,7 @@
       "szene": {
         "widget": "sequence",
         "params": {
+          "stil": "fein",
           "term": "2*n*(-1)^n/(n^2+1)",
           "mode": "sums",
           "nMax": 40,

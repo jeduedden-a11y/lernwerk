@@ -32,6 +32,7 @@
       "md": "Zwei Kurven, die beide gegen $0$ gehen. Unter der einen bleibt die Fläche bis ins Unendliche endlich, unter der anderen nicht.",
       "widget": "plot",
       "params": {
+        "stil": "fein",
         "x": [
           0,
           12.5
@@ -435,7 +436,10 @@
           ],
           "zeile": "Für $k \\ge c + 1$ und $t \\in [k-1, k]$ gilt $f(k) \\le f(t) \\le f(k-1)$.",
           "grund": "$f$ ist monoton fallend und $k - 1 \\le t \\le k$.",
-          "stuetzt": []
+          "stuetzt": [],
+          "szene": {
+            "caption": "Links steht der größte Wert, rechts der kleinste."
+          }
         },
         {
           "frage": "Wie wird daraus eine Aussage über $\\int_{k-1}^k f(t)\\,dt$?",
@@ -458,7 +462,16 @@
           "stuetzt": [
             "s-monoton-integrierbar",
             "s-integral-linear"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "u": 1,
+              "o": 1,
+              "a": 0
+            },
+            "dur": 700,
+            "caption": "Der kleine Balken passt unter den Graphen, der große darüber."
+          }
         },
         {
           "frage": "Wie fasst du die Abschätzungen für $k = c + 1, \\dots, N$ zusammen?",
@@ -480,7 +493,17 @@
           "grund": "Intervalladditivität; rechts läuft der Index $k - 1$ von $c$ bis $N - 1$.",
           "stuetzt": [
             "s-additivitaet"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "N": 7
+            },
+            "dur": 2000,
+            "int": [
+              "N"
+            ],
+            "caption": "Stück für Stück zwei Treppen, und der Graph verläuft dazwischen."
+          }
         },
         {
           "frage": "Warum genügt es jetzt, Beschränktheit zu vergleichen?",
@@ -504,7 +527,10 @@
             "s-reihe-beschraenkt",
             "s-monotonie",
             "def-uneigentliches-integral"
-          ]
+          ],
+          "szene": {
+            "caption": "Beides wächst nur. Es kommt also nur darauf an, ob es beschränkt bleibt."
+          }
         },
         {
           "frage": "Die Reihe konvergiere. Wie schätzt du $\\int_c^y f$ für reelles $y \\ge c$ ab?",
@@ -526,7 +552,15 @@
           "grund": "$I$ wächst (Zeile 4), dann die rechte Ungleichung aus Zeile 3; die Partialsummen sind durch den Reihenwert beschränkt.",
           "stuetzt": [
             "s-integral-linear"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "u": 0,
+              "a": 1
+            },
+            "dur": 600,
+            "caption": "Bleibt die obere Treppe beschränkt, dann auch die Fläche darunter."
+          }
         },
         {
           "frage": "Das Integral existiere. Wie schätzt du die Partialsummen $S_N$ ab?",
@@ -548,7 +582,17 @@
           "grund": "Linke Ungleichung aus Zeile 3; $I$ wächst gegen $\\int_c^\\infty f$ (Zeile 4).",
           "stuetzt": [
             "s-reihe-beschraenkt"
-          ]
+          ],
+          "szene": {
+            "set": {
+              "o": 0
+            },
+            "to": {
+              "u": 1
+            },
+            "dur": 600,
+            "caption": "Bleibt die Fläche beschränkt, dann auch die untere Treppe darin."
+          }
         }
       ],
       "reinschrift": {
@@ -559,6 +603,88 @@
           "Die Richtung Reihe $\\Rightarrow$ Integral behandelt reelle $y$ über ein ganzes $N \\ge y$.",
           "Die Richtung Integral $\\Rightarrow$ Reihe nimmt das Glied $f(c)$ mit."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            0,
+            8.2
+          ],
+          "y": [
+            0,
+            2.2
+          ],
+          "xLabel": "t",
+          "vars": [
+            {
+              "name": "N",
+              "value": 2,
+              "hidden": true
+            },
+            {
+              "name": "u",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "o",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "a",
+              "value": 1,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "f",
+              "expr": "2/x^1.1",
+              "domain": [
+                0.92,
+                8.2
+              ],
+              "label": "f",
+              "labelAt": 2.7
+            }
+          ],
+          "areas": [
+            {
+              "f": "f",
+              "from": 1,
+              "to": "N",
+              "color": "teal",
+              "opacity": 0.24,
+              "op": "a"
+            }
+          ],
+          "riemann": [
+            {
+              "f": "f",
+              "from": 1,
+              "to": "N",
+              "n": "N - 1",
+              "kind": "right",
+              "color": "accent",
+              "name": "U",
+              "op": "u"
+            },
+            {
+              "f": "f",
+              "from": 1,
+              "to": "N",
+              "n": "N - 1",
+              "kind": "left",
+              "color": "orange",
+              "name": "O",
+              "op": "o"
+            }
+          ]
+        },
+        "caption": "Eine fallende Funktion $f \\ge 0$ über dem Stück von $1$ bis $2$."
       }
     },
     {
@@ -711,7 +837,14 @@
           "stuetzt": [
             "s-stetig-integrierbar",
             "def-uneigentliches-integral"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "b": 5
+            },
+            "dur": 1300,
+            "caption": "Wir lassen $y$ wachsen. Bleibt die Fläche stehen?"
+          }
         },
         {
           "frage": "Welche Ungleichung muss eine Majorante $g$ erfüllen?",
@@ -733,7 +866,10 @@
           "grund": "Das sind die Voraussetzungen von Bemerkung 14.29; $f$ selbst ist auf jedem $[0, y]$ integrierbar (Zeile 1).",
           "stuetzt": [
             "s-majorante-integral"
-          ]
+          ],
+          "szene": {
+            "caption": "Gesucht ist eine größere Funktion, deren Fläche man ausrechnen kann."
+          }
         },
         {
           "frage": "Welche Majorante wählst du?",
@@ -753,7 +889,14 @@
           ],
           "zeile": "Für $x \\ge 0$ gilt $|f(x)| = \\dfrac{|\\sin x|}{1 + x^2} \\le \\dfrac{1}{1 + x^2} =: g(x)$, und $g$ ist stetig.",
           "grund": "$|\\sin x| \\le 1$; als stetige Funktion ist $g$ auf jedem $[0, y]$ integrierbar.",
-          "stuetzt": []
+          "stuetzt": [],
+          "szene": {
+            "to": {
+              "g": 1
+            },
+            "dur": 700,
+            "caption": "$g(x) = \\frac{1}{1 + x^2}$ schließt $f$ von oben und unten ein."
+          }
         },
         {
           "frage": "Existiert $\\int_0^\\infty g(x)\\,dx$?",
@@ -776,7 +919,17 @@
           "stuetzt": [
             "s-hauptsatz",
             "def-uneigentliches-integral"
-          ]
+          ],
+          "szene": {
+            "set": {
+              "m": 1
+            },
+            "to": {
+              "b": 11
+            },
+            "dur": 1800,
+            "caption": "Die ganze Fläche unter $g$ ist $\\frac\\pi2$."
+          }
         },
         {
           "frage": "Was folgt mit dem Majorantenkriterium?",
@@ -800,7 +953,10 @@
             "s-majorante-integral",
             "s-betrag-produkt",
             "s-integral-linear"
-          ]
+          ],
+          "szene": {
+            "caption": "Unter $|f|$ liegt noch weniger. Weit draußen kommt fast nichts mehr dazu."
+          }
         }
       ],
       "reinschrift": {
@@ -810,6 +966,78 @@
           "$\\int_0^\\infty g$ ist als Grenzwert $\\lim_{y \\to \\infty} \\arctan y = \\tfrac{\\pi}{2}$ berechnet, nicht durch Einsetzen von $\\infty$.",
           "Das Majorantenkriterium (Bemerkung 14.29) ist genannt; die Schranke $\\left|\\int_0^\\infty f\\right| \\le \\tfrac{\\pi}{2}$ ist begründet."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            0,
+            11
+          ],
+          "y": [
+            -0.35,
+            1.1
+          ],
+          "vars": [
+            {
+              "name": "b",
+              "value": 3,
+              "hidden": true
+            },
+            {
+              "name": "g",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "m",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "f",
+              "expr": "sin(x)/(1 + x^2)",
+              "label": "f",
+              "labelAt": 4.8
+            },
+            {
+              "name": "g",
+              "expr": "1/(1 + x^2)",
+              "color": "orange",
+              "label": "g",
+              "labelAt": 0.9,
+              "op": "g"
+            },
+            {
+              "name": "h",
+              "expr": "-1/(1 + x^2)",
+              "color": "orange",
+              "dashed": true,
+              "op": "g"
+            }
+          ],
+          "areas": [
+            {
+              "f": "g",
+              "from": 0,
+              "to": "b",
+              "color": "orange",
+              "opacity": 0.16,
+              "op": "m"
+            },
+            {
+              "f": "f",
+              "from": 0,
+              "to": "b",
+              "color": "accent",
+              "opacity": 0.36
+            }
+          ]
+        },
+        "caption": "$f(x) = \\frac{\\sin x}{1 + x^2}$ und die Fläche bis $y = 3$."
       }
     },
     {
@@ -871,7 +1099,14 @@
           "grund": "Der Logarithmus lässt sich im Integral durch Substitution behandeln; Satz 14.30 mit $c = 2$.",
           "stuetzt": [
             "s-integralkriterium"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "c": 1
+            },
+            "dur": 700,
+            "caption": "Ihre rechten oberen Ecken liegen auf dem Graphen von $f$."
+          }
         },
         {
           "frage": "Was musst du an $f$ prüfen, bevor Satz 14.30 greift?",
@@ -894,7 +1129,10 @@
           "stuetzt": [
             "s-ableitungsregeln",
             "s-monotonie-ableitung"
-          ]
+          ],
+          "szene": {
+            "caption": "$f$ fällt. Kein Balken ragt über den Graphen hinaus."
+          }
         },
         {
           "frage": "Wie berechnest du $\\int_2^y f(t)\\,dt$?",
@@ -917,7 +1155,14 @@
           "stuetzt": [
             "s-substitution",
             "s-hauptsatz"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "a": 1
+            },
+            "dur": 600,
+            "caption": "Die Fläche unter $f$ lässt sich ausrechnen."
+          }
         },
         {
           "frage": "Was ergibt sich für $y \\to \\infty$?",
@@ -939,7 +1184,17 @@
           "grund": "Definition 14.27, Fall 1.",
           "stuetzt": [
             "def-uneigentliches-integral"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "N": 12
+            },
+            "dur": 1500,
+            "int": [
+              "N"
+            ],
+            "caption": "Sie bleibt auch bis unendlich endlich, nämlich $\\frac{1}{\\ln 2}$."
+          }
         },
         {
           "frage": "Was sagt das Integralkriterium jetzt über die Reihe?",
@@ -961,7 +1216,10 @@
           "grund": "Integralkriterium; $f \\ge 0$ fällt (Zeile 2), und das Integral existiert (Zeile 4).",
           "stuetzt": [
             "s-integralkriterium"
-          ]
+          ],
+          "szene": {
+            "caption": "Die Balken liegen darunter, also hat auch die Reihe eine endliche Summe."
+          }
         }
       ],
       "reinschrift": {
@@ -971,6 +1229,73 @@
           "Der Grenzwert $y \\to \\infty$ ist gebildet und ergibt $\\tfrac{1}{\\ln 2}$.",
           "Satz 14.30 mit $c = 2$ ist zitiert, ohne den Reihenwert mit dem Integral gleichzusetzen."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            1,
+            12.4
+          ],
+          "y": [
+            0,
+            1.15
+          ],
+          "xLabel": "t",
+          "vars": [
+            {
+              "name": "N",
+              "value": 8,
+              "hidden": true
+            },
+            {
+              "name": "c",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "a",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "f",
+              "expr": "1/(x*ln(x)^2)",
+              "domain": [
+                1.96,
+                12.4
+              ],
+              "label": "f",
+              "labelAt": 2.3,
+              "op": "c"
+            }
+          ],
+          "areas": [
+            {
+              "f": "f",
+              "from": 2,
+              "to": "N",
+              "color": "teal",
+              "opacity": 0.24,
+              "op": "a"
+            }
+          ],
+          "riemann": [
+            {
+              "f": "f",
+              "from": 2,
+              "to": "N",
+              "n": "N - 2",
+              "kind": "right",
+              "color": "accent",
+              "name": "U"
+            }
+          ]
+        },
+        "caption": "Die Balken sind die Glieder der Reihe ab $k = 3$, jeder mit Breite $1$."
       }
     },
     {

@@ -23,6 +23,7 @@
       "md": "Die Funktion $f(x) = x^2$ an der Stelle $x_0 = 1$. Der weinrote Streifen ist eine Toleranz $\\varepsilon$ um den Funktionswert $f(x_0) = 1$, der orange Streifen ein Bereich $(x_0 - \\delta, x_0 + \\delta)$ um $x_0$.",
       "widget": "plot",
       "params": {
+        "stil": "fein",
         "x": [
           -0.5,
           2.5
@@ -59,6 +60,16 @@
             "max": 1,
             "value": 0,
             "hidden": true
+          },
+          {
+            "name": "m",
+            "value": 1,
+            "hidden": true
+          },
+          {
+            "name": "o",
+            "value": 0,
+            "hidden": true
           }
         ],
         "functions": [
@@ -88,16 +99,32 @@
             "x": "x0",
             "on": "f",
             "label": "f(x₀)"
+          },
+          {
+            "x": "x0 + 1/m",
+            "on": "f",
+            "color": "orange",
+            "op": "o",
+            "spur": {
+              "var": "m",
+              "von": 1
+            }
           }
         ],
-        "readout": "$\\varepsilon = {eps|2}$, $\\delta = {d|3}$"
+        "readout": "$\\varepsilon = {eps|2}$, $\\delta = {d|3}$",
+        "streifen": {
+          "f": "f",
+          "x": "x0",
+          "d": "d",
+          "eps": "eps"
+        }
       },
       "timeline": [
         {
-          "caption": "Der Wunsch: Alle $x$ im orangen Bereich sollen Funktionswerte im weinroten Streifen haben. Bei $\\varepsilon = 1$ klappt das mit $\\delta = 0{,}4$: Der Graph über dem orangen Bereich bleibt im weinroten Streifen."
+          "caption": "Der Wunsch: Alle $x$ im orangen Bereich sollen Funktionswerte im weinroten Streifen haben. Grün ist das Stück des Graphen über dem orangen Bereich, links auf der $y$-Achse stehen seine Werte. Bei $\\varepsilon = 1$ klappt es mit $\\delta = 0{,}4$."
         },
         {
-          "caption": "Strengere Toleranz, $\\varepsilon = 0{,}5$: Dann muss der orange Bereich schmaler werden. $\\delta = 0{,}22$ reicht.",
+          "caption": "Strengere Toleranz, $\\varepsilon = 0{,}5$: Mit dem alten $\\delta$ würden die Ränder rot herausragen, also muss der orange Bereich schmaler werden. $\\delta = 0{,}22$ reicht.",
           "to": {
             "eps": 0.5,
             "d": 0.22
@@ -114,7 +141,7 @@
           "hold": 6500
         },
         {
-          "caption": "Jetzt springt die Funktion rechts von $x_0$ um $1$ nach oben. Bei $\\varepsilon = 0{,}5$ hilft kein $\\delta$: Rechts von $x_0$ liegen die Werte über $2$, also außerhalb des Streifens, egal wie schmal der orange Bereich wird.",
+          "caption": "Jetzt springt die Funktion rechts von $x_0$ um $1$ nach oben. Bei $\\varepsilon = 0{,}5$ hilft kein $\\delta$: Rechts von $x_0$ liegen die Werte über $2$, also außerhalb des Streifens (rot), egal wie schmal der orange Bereich wird.",
           "set": {
             "j": 1,
             "eps": 0.5,
@@ -127,7 +154,16 @@
           "hold": 7000
         },
         {
-          "caption": "Diese Funktion ist in $x_0$ **unstetig**. Mit Folgen gesagt: Für $x_n = 1 + \\tfrac1n \\to 1$ gilt $f(x_n) \\to 2$, aber $f(1) = 1$. Der Grenzwert der Funktionswerte ist nicht der Funktionswert."
+          "caption": "Diese Funktion ist in $x_0$ **unstetig**. Mit Folgen gesagt: Für $x_n = 1 + \\tfrac1n \\to 1$ gilt $f(x_n) \\to 2$, aber $f(1) = 1$. Der Grenzwert der Funktionswerte ist nicht der Funktionswert.",
+          "set": {
+            "o": 1,
+            "m": 1
+          },
+          "to": {
+            "m": 24
+          },
+          "dur": 2600,
+          "hold": 6500
         }
       ],
       "teil": "film"
@@ -260,6 +296,7 @@
       "md": "$f(x) = x^2$, $x_0 = 1$, $\\varepsilon = 0{,}5$ ist fest. **Wähle $\\delta$ so, dass der Graph über dem orangen Bereich ganz im weinroten Streifen bleibt.**",
       "widget": "plot",
       "params": {
+        "stil": "fein",
         "x": [
           -0.2,
           2.2
@@ -281,7 +318,9 @@
         ],
         "functions": [
           {
-            "expr": "x^2"
+            "expr": "x^2",
+            "label": "f",
+            "labelAt": 1.65
           }
         ],
         "hbands": [
@@ -309,7 +348,13 @@
             "color": "orange"
           }
         ],
-        "readout": "Rechter Rand: $f(1 + \\delta) = {(1 + d)^2|3}$, erlaubt ist höchstens $1{,}5$."
+        "readout": "Rechter Rand: $f(1 + \\delta) = {(1 + d)^2|3}$, erlaubt ist höchstens $1{,}5$.",
+        "streifen": {
+          "f": "f",
+          "x": 1,
+          "d": "d",
+          "eps": 0.5
+        }
       },
       "goal": {
         "when": "(1 + d)^2 <= 1.5",
@@ -505,6 +550,7 @@
       "szene": {
         "widget": "plot",
         "params": {
+          "stil": "fein",
           "x": [
             -0.2,
             2.2
@@ -575,7 +621,13 @@
               "on": "f",
               "color": "orange"
             }
-          ]
+          ],
+          "streifen": {
+            "f": "f",
+            "x": 1,
+            "d": "d",
+            "eps": "eps"
+          }
         },
         "caption": "$f(x) = x^2$ bei $a = 1$: Erfüllt $f$ dort die Bedingung (∗), dann auch die Folgenbedingung?"
       }
@@ -639,7 +691,18 @@
           "stuetzt": [
             "def-quantoren",
             "def-kugel"
-          ]
+          ],
+          "szene": {
+            "set": {
+              "e": 0.45,
+              "d": 0.6
+            },
+            "to": {
+              "d": 0.12
+            },
+            "dur": 1800,
+            "caption": "Bei diesem $\\varepsilon$ hilft kein $\\delta$: Rechts von $a$ liegen immer Werte außerhalb des Streifens (rot)."
+          }
         },
         {
           "frage": "Welche $\\delta$ setzt du ein, um daraus eine Folge zu gewinnen?",
@@ -661,7 +724,17 @@
           "grund": "Die Verneinung gilt für jedes $\\delta > 0$, insbesondere für $\\delta = \\tfrac1n$; das $\\varepsilon$ bleibt für alle $n$ dasselbe.",
           "stuetzt": [
             "def-kugel"
-          ]
+          ],
+          "szene": {
+            "set": {
+              "d": 0
+            },
+            "to": {
+              "p": 1
+            },
+            "dur": 500,
+            "caption": "Zu $\\delta = \\frac1n$ wählen wir jeweils ein solches $z_n$."
+          }
         },
         {
           "frage": "Mit welcher Schwelle $N$ zeigst du $z_n \\to a$ zu einer Toleranz $\\eta > 0$?",
@@ -684,7 +757,17 @@
           "stuetzt": [
             "s-archimedes",
             "def-konvergenz"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "n": 9
+            },
+            "dur": 1700,
+            "int": [
+              "n"
+            ],
+            "caption": "Die $z_n$ laufen gegen $a$."
+          }
         },
         {
           "frage": "Was zeigt diese Folge über $f$?",
@@ -707,7 +790,10 @@
           "stuetzt": [
             "def-konvergenz",
             "def-stetig"
-          ]
+          ],
+          "szene": {
+            "caption": "Ihre Werte bleiben alle über dem Streifen und kommen $f(a)$ nicht näher."
+          }
         }
       ],
       "reinschrift": {
@@ -718,6 +804,97 @@
           "$z_n \\to a$ ist mit dem archimedischen Prinzip begründet.",
           "$f(z_n) \\not\\to f(a)$ folgt aus dem Abstand $\\ge \\varepsilon$ für alle $n$."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            0,
+            2.2
+          ],
+          "y": [
+            0,
+            3
+          ],
+          "vars": [
+            {
+              "name": "e",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "d",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "n",
+              "value": 1,
+              "hidden": true
+            },
+            {
+              "name": "p",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "f",
+              "expr": "x <= 1 ? 0.5*x + 0.5 : 0.5*x + 1.2",
+              "label": "f",
+              "labelAt": 1.85,
+              "spruenge": true
+            }
+          ],
+          "hbands": [
+            {
+              "y": 1,
+              "eps": "e",
+              "color": "accent"
+            }
+          ],
+          "vbands": [
+            {
+              "x": 1,
+              "d": "d",
+              "color": "orange"
+            }
+          ],
+          "streifen": {
+            "f": "f",
+            "x": 1,
+            "d": "d",
+            "eps": "e"
+          },
+          "points": [
+            {
+              "x": 1,
+              "y": 1,
+              "color": "label",
+              "label": "f(a)"
+            },
+            {
+              "x": "1 + 0.8/n",
+              "y": 0,
+              "color": "orange",
+              "on": "f",
+              "op": "p",
+              "spur": {
+                "var": "n"
+              }
+            },
+            {
+              "x": "1 + 0.8/n",
+              "y": 0,
+              "color": "orange",
+              "label": "zₙ",
+              "op": "p"
+            }
+          ]
+        },
+        "caption": "Eine Funktion, für die (∗) bei $a = 1$ nicht gilt."
       }
     },
     {
@@ -738,6 +915,7 @@
       "szene": {
         "widget": "plot",
         "params": {
+          "stil": "fein",
           "x": [
             0,
             2.6
@@ -795,7 +973,13 @@
               "label": "(a, 1/a)"
             }
           ],
-          "readout": "$\\varepsilon = {eps|2}$, $\\delta = {d|2}$"
+          "readout": "$\\varepsilon = {eps|2}$, $\\delta = {d|2}$",
+          "streifen": {
+            "f": "f",
+            "x": 1,
+            "d": "d",
+            "eps": "eps"
+          }
         },
         "caption": "$f(x) = \\tfrac1x$ bei $a = 1$ mit der Toleranz $\\varepsilon = 0{,}5$. Links von $a$ wird der Graph immer steiler."
       },
@@ -1043,6 +1227,7 @@
       "szene": {
         "widget": "plot",
         "params": {
+          "stil": "fein",
           "x": [
             0.4,
             3.6
@@ -1086,29 +1271,35 @@
               "expr": "0",
               "domain": [
                 0.4,
-                0.999
-              ]
+                1
+              ],
+              "enden": "-)"
             },
             {
               "expr": "1",
               "domain": [
                 1,
-                1.999
-              ]
+                2
+              ],
+              "enden": "[)",
+              "label": "g",
+              "labelAt": 1.5
             },
             {
               "expr": "2",
               "domain": [
                 2,
-                2.999
-              ]
+                3
+              ],
+              "enden": "[)"
             },
             {
               "expr": "3",
               "domain": [
                 3,
                 3.6
-              ]
+              ],
+              "enden": "[-"
             }
           ],
           "vbands": [
@@ -1127,7 +1318,11 @@
             {
               "x": "2 - 1/n - q",
               "y": "floor(2 - 1/n - q)",
-              "color": "orange"
+              "color": "orange",
+              "spur": {
+                "var": "n",
+                "von": 2
+              }
             },
             {
               "x": "va",

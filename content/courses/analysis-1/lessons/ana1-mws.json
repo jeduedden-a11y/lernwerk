@@ -27,6 +27,7 @@
       "md": "$f(x) = x^3$ auf $[0, 2]$. Grün ist die Sekante durch die Endpunkte, ihre Steigung ist die **mittlere** Steigung $\\tfrac{8 - 0}{2} = 4$. Orange ist die Tangente an einer Stelle $\\xi$, die wir wandern lassen.",
       "widget": "plot",
       "params": {
+        "stil": "fein",
         "x": [
           -0.3,
           2.4
@@ -301,7 +302,10 @@
           "stuetzt": [
             "def-extremum",
             "s-ableitungsregeln"
-          ]
+          ],
+          "szene": {
+            "caption": "Hier ist es ein Minimum. Bei einem Maximum steht das Bild auf dem Kopf."
+          }
         },
         {
           "frage": "Was gibt dir das lokale Minimum, zusammen damit, dass $x$ im offenen Intervall liegt?",
@@ -323,7 +327,14 @@
           "grund": "Definition 13.12 gibt eine Kugel um $x$, auf der $f \\ge f(x)$ gilt; da $x$ innerer Punkt ist, darf man den Radius so verkleinern, dass das abgeschlossene Intervall in $(a, b)$ liegt.",
           "stuetzt": [
             "def-extremum"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "e": 1.2
+            },
+            "dur": 900,
+            "caption": "Im orangen Streifen liegt kein Wert unter $f(x)$."
+          }
         },
         {
           "frage": "Welches Vorzeichen haben die Differenzenquotienten rechts von $x$, also $c_n = \\frac{f(x + \\varepsilon/n) - f(x)}{\\varepsilon/n}$?",
@@ -343,7 +354,14 @@
           ],
           "zeile": "Für $n \\in \\N$ ist $c_n := \\frac{f(x + \\varepsilon/n) - f(x)}{\\varepsilon/n} \\ge 0$.",
           "grund": "Zähler $\\ge 0$ wegen des Minimums, Nenner $> 0$.",
-          "stuetzt": []
+          "stuetzt": [],
+          "szene": {
+            "to": {
+              "r": 1
+            },
+            "dur": 600,
+            "caption": "Nach rechts geht es nicht abwärts: Die grüne Sekante hat keine negative Steigung."
+          }
         },
         {
           "frage": "Und links von $x$: Welches Vorzeichen hat $d_n = \\frac{f(x - \\varepsilon/n) - f(x)}{-\\varepsilon/n}$?",
@@ -363,7 +381,14 @@
           ],
           "zeile": "Ebenso ist $d_n := \\frac{f(x - \\varepsilon/n) - f(x)}{-\\varepsilon/n} \\le 0$ für alle $n \\in \\N$.",
           "grund": "Zähler $\\ge 0$, Nenner $-\\tfrac\\varepsilon n < 0$.",
-          "stuetzt": []
+          "stuetzt": [],
+          "szene": {
+            "to": {
+              "l": 1
+            },
+            "dur": 600,
+            "caption": "Nach links auch nicht: Die türkise Sekante hat keine positive Steigung."
+          }
         },
         {
           "frage": "Wie kommst du von den Vorzeichen der Quotienten zu $f'(x)$?",
@@ -387,7 +412,14 @@
             "def-ableitung",
             "def-funktionsgrenzwert",
             "s-ordnung"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "n": 14
+            },
+            "dur": 2200,
+            "caption": "Beide drehen sich in dieselbe Tangente. Deren Steigung ist $\\ge 0$ und $\\le 0$, also $0$."
+          }
         }
       ],
       "reinschrift": {
@@ -397,6 +429,97 @@
           "Die Vorzeichen beider Quotienten sind begründet, links mit dem negativen Nenner.",
           "Beide Quotientenfolgen streben gegen $f'(x)$, und die Ungleichungen bleiben im Grenzwert erhalten."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            0,
+            3.2
+          ],
+          "y": [
+            0,
+            2.8
+          ],
+          "vars": [
+            {
+              "name": "e",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "r",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "l",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "n",
+              "value": 1,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "f",
+              "expr": "0.75*(x - 1.6)^2 + 0.16*(x - 1.6)^3 + 0.8",
+              "label": "f",
+              "labelAt": 0.35
+            }
+          ],
+          "vbands": [
+            {
+              "x": 1.6,
+              "d": "e",
+              "color": "orange"
+            }
+          ],
+          "secants": [
+            {
+              "f": "f",
+              "from": 1.6,
+              "to": "1.6 + 1.1/n",
+              "color": "green",
+              "op": "r"
+            },
+            {
+              "f": "f",
+              "from": "1.6 - 1.1/n",
+              "to": 1.6,
+              "color": "teal",
+              "op": "l"
+            }
+          ],
+          "points": [
+            {
+              "x": 1.6,
+              "y": 0,
+              "color": "label",
+              "label": "x",
+              "on": "f"
+            },
+            {
+              "x": "1.6 + 1.1/n",
+              "y": 0,
+              "color": "green",
+              "on": "f",
+              "op": "r"
+            },
+            {
+              "x": "1.6 - 1.1/n",
+              "y": 0,
+              "color": "teal",
+              "on": "f",
+              "op": "l"
+            }
+          ]
+        },
+        "caption": "Ein lokales Extremum an der Stelle $x$."
       }
     },
     {
@@ -416,6 +539,7 @@
       "szene": {
         "widget": "plot",
         "params": {
+          "stil": "fein",
           "x": [
             -0.2,
             2.2
@@ -779,7 +903,14 @@
           "grund": "$f(b) - f(a) = f'(\\xi)(b - a)$ mit $f = \\exp$, $a = 0$, $b = x$.",
           "stuetzt": [
             "s-mws"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "s": 1
+            },
+            "dur": 700,
+            "caption": "An einer Stelle $\\xi$ ist der Graph genau so steil wie die Sekante."
+          }
         },
         {
           "frage": "Welche Abschätzung von $e^\\xi$ liefert beide Ungleichungen streng?",
@@ -801,7 +932,14 @@
           "grund": "Die Strenge kommt daher, dass $\\xi$ im offenen Intervall $(0, x)$ liegt.",
           "stuetzt": [
             "s-exp-eigenschaften"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "k": 1
+            },
+            "dur": 700,
+            "caption": "Orange startet mit der Steigung $1$ bei $0$, türkis mit der größeren Steigung $e^x$. Die Sekante liegt dazwischen."
+          }
         },
         {
           "frage": "Wie wird daraus die Behauptung?",
@@ -821,7 +959,14 @@
           ],
           "zeile": "Multiplikation von $1 < e^\\xi < e^x$ mit $x > 0$ gibt $x < x\\,e^\\xi = e^x - 1 < x\\,e^x$, also $1 + x < e^x < 1 + x\\,e^x$.",
           "grund": "Multiplikation mit einer positiven Zahl erhält strenge Ungleichungen.",
-          "stuetzt": []
+          "stuetzt": [],
+          "szene": {
+            "to": {
+              "p": 1
+            },
+            "dur": 600,
+            "caption": "Bei $x$ angekommen, liegt $e^x$ zwischen den beiden Höhen."
+          }
         }
       ],
       "reinschrift": {
@@ -831,6 +976,131 @@
           "Die strenge Monotonie von $\\exp$ liefert $1 < e^\\xi < e^x$.",
           "Die Multiplikation mit $x > 0$ erhält beide strengen Ungleichungen."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            -0.2,
+            1.5
+          ],
+          "y": [
+            0,
+            5.4
+          ],
+          "vars": [
+            {
+              "name": "b",
+              "value": 1.2,
+              "hidden": true
+            },
+            {
+              "name": "s",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "k",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "p",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "f",
+              "expr": "exp(x)",
+              "label": "eˣ",
+              "labelAt": 1.42
+            }
+          ],
+          "secants": [
+            {
+              "f": "f",
+              "from": 0,
+              "to": "b",
+              "color": "green",
+              "op": "s"
+            }
+          ],
+          "tangents": [
+            {
+              "f": "f",
+              "at": "ln((exp(b) - 1)/b)",
+              "color": "green",
+              "length": 0.42,
+              "op": "s*(1 - k)"
+            }
+          ],
+          "lines": [
+            {
+              "from": [
+                0,
+                1
+              ],
+              "to": [
+                "b",
+                "1 + b"
+              ],
+              "color": "orange",
+              "op": "k"
+            },
+            {
+              "from": [
+                0,
+                1
+              ],
+              "to": [
+                "b",
+                "1 + b*exp(b)"
+              ],
+              "color": "teal",
+              "op": "k"
+            }
+          ],
+          "points": [
+            {
+              "x": 0,
+              "y": 1,
+              "color": "label"
+            },
+            {
+              "x": "b",
+              "y": 0,
+              "color": "label",
+              "label": "(x, eˣ)",
+              "on": "f"
+            },
+            {
+              "x": "ln((exp(b) - 1)/b)",
+              "y": 0,
+              "color": "green",
+              "label": "ξ",
+              "on": "f",
+              "op": "s*(1 - k)"
+            },
+            {
+              "x": "b",
+              "y": "1 + b",
+              "color": "orange",
+              "label": "1 + x",
+              "op": "p"
+            },
+            {
+              "x": "b",
+              "y": "1 + b*exp(b)",
+              "color": "teal",
+              "label": "1 + x·eˣ",
+              "op": "p"
+            }
+          ]
+        },
+        "caption": "$e^x$ zwischen $0$ und einer Stelle $x > 0$."
       }
     },
     {
@@ -989,6 +1259,7 @@
       "md": "$f(x) = \\sin x$ auf $[0, 2]$. **Ziehe $\\xi$ an die Stelle, an der die Tangente parallel zur Sekante ist.**",
       "widget": "plot",
       "params": {
+        "stil": "fein",
         "x": [
           -0.2,
           2.4

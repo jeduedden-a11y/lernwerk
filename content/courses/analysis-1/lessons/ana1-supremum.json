@@ -31,6 +31,7 @@
       "md": "Die Punkte sind die Zahlen $1 - \\tfrac1n$, also $0, \\tfrac12, \\tfrac23, \\tfrac34, \\dots$ Der Schieber $s$ ist ein Kandidat für eine **obere Schranke**: eine Zahl, die von keinem Punkt überholt wird.",
       "widget": "numberline",
       "params": {
+        "stil": "fein",
         "set": {
           "kind": "sequence",
           "f": "1 - 1/n",
@@ -43,7 +44,15 @@
         "target": "sup",
         "start": 1.35,
         "snap": 0.01,
-        "setLabel": "M = {1 − 1/n}"
+        "setLabel": "M = {1 − 1/n}",
+        "lupe": {
+          "x": 1,
+          "bei": [
+            0.53,
+            0.27
+          ],
+          "n": 900
+        }
       },
       "timeline": [
         {
@@ -57,11 +66,12 @@
           "dur": 1800
         },
         {
-          "caption": "Bei $s = 1$ ist immer noch kein Punkt rechts davon, denn $1 - \\tfrac1n < 1$ für jedes $n$.",
+          "caption": "Bei $s = 1$ ist immer noch kein Punkt rechts davon, denn $1 - \\tfrac1n < 1$ für jedes $n$. Die Lupe zeigt die Punkte dicht vor der $1$.",
           "to": {
-            "s": 1
+            "s": 1,
+            "zoom": 4
           },
-          "dur": 1400
+          "dur": 1600
         },
         {
           "caption": "Ein kleines Stück weiter, $s = 0{,}95$: Jetzt liegen Punkte rechts von $s$, etwa $1 - \\tfrac1{30}$. Diese Zahl ist **keine** obere Schranke mehr.",
@@ -72,11 +82,12 @@
           "hold": 5600
         },
         {
-          "caption": "Das gilt für **jede** Zahl unter $1$, egal wie knapp: Die Punkte kommen der $1$ beliebig nahe. Also ist $1$ die kleinste obere Schranke, das **Supremum**, obwohl $1$ selbst gar nicht zur Menge gehört.",
+          "caption": "Das gilt für **jede** Zahl unter $1$, egal wie knapp: Auch bei $40$-facher Vergrößerung rücken links Punkte an die $1$ heran. Also ist $1$ die kleinste obere Schranke, das **Supremum**, obwohl $1$ selbst gar nicht zur Menge gehört.",
           "to": {
-            "s": 1
+            "s": 1,
+            "zoom": 40
           },
-          "dur": 1400
+          "dur": 2200
         }
       ],
       "teil": "film"
@@ -100,6 +111,7 @@
       "md": "Hier ist $M = [-1, 1)$. Der hell getönte Bereich rechts von $s$ enthält alle Zahlen, die größer sind als $s$.\n\n**Schiebe $s$ auf die kleinste obere Schranke von $M$.**",
       "widget": "numberline",
       "params": {
+        "stil": "fein",
         "set": {
           "kind": "interval",
           "a": -1,
@@ -299,7 +311,17 @@
           "grund": "Das Ziel beginnt mit »zu jedem $\\varepsilon > 0$«; $s - (s - \\varepsilon) = \\varepsilon > 0$ heißt $s - \\varepsilon < s$.",
           "stuetzt": [
             "ax-koerper"
-          ]
+          ],
+          "szene": {
+            "set": {
+              "k": 1
+            },
+            "to": {
+              "e": 0.7
+            },
+            "dur": 900,
+            "caption": "Ein Stück $\\varepsilon$ links von $s$."
+          }
         },
         {
           "frage": "Wie nutzt du, dass $s$ die kleinste obere Schranke ist?",
@@ -322,7 +344,10 @@
           "stuetzt": [
             "def-supremum",
             "ax-koerper"
-          ]
+          ],
+          "szene": {
+            "caption": "Kleiner als $s$ ist keine obere Schranke, also auch $s - \\varepsilon$ nicht."
+          }
         },
         {
           "frage": "Wie verneinst du »$s - \\varepsilon$ ist obere Schranke von $M$«?",
@@ -345,7 +370,14 @@
           "stuetzt": [
             "def-schranke",
             "def-quantoren"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "p": 1
+            },
+            "dur": 500,
+            "caption": "Ein $x \\in M$ liegt rechts davon."
+          }
         },
         {
           "frage": "Was heißt $x \\not\\le s - \\varepsilon$?",
@@ -367,7 +399,14 @@
           "grund": "Lemma 2.7, Teil 1: Von $x < t$, $x = t$, $x > t$ gilt genau eines; $x \\le t$ deckt die ersten beiden ab.",
           "stuetzt": [
             "ax-koerper"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "e": 0.34
+            },
+            "dur": 1300,
+            "caption": "Das bleibt so, wie klein man $\\varepsilon$ auch wählt."
+          }
         }
       ],
       "reinschrift": {
@@ -377,6 +416,115 @@
           "Die Verneinung von »obere Schranke« liefert **ein** Element, kein »für alle«.",
           "$x > s - \\varepsilon$ ist mit der Trichotomie aus $x \\not\\le s - \\varepsilon$ gewonnen."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "y": [
+            -0.5,
+            0.5
+          ],
+          "grid": false,
+          "height": 132,
+          "skala": false,
+          "x": [
+            0,
+            3
+          ],
+          "vars": [
+            {
+              "name": "e",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "k",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "p",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "lines": [
+            {
+              "from": [
+                0.3,
+                0
+              ],
+              "to": [
+                1.2,
+                0
+              ],
+              "color": "accent",
+              "width": 8,
+              "enden": "[]"
+            },
+            {
+              "from": [
+                1.6,
+                0
+              ],
+              "to": [
+                2.5,
+                0
+              ],
+              "color": "accent",
+              "width": 8,
+              "enden": "[)"
+            },
+            {
+              "from": [
+                "2.5 - e",
+                0
+              ],
+              "to": [
+                2.5,
+                0
+              ],
+              "color": "green",
+              "width": 8,
+              "enden": "-)",
+              "op": "k"
+            }
+          ],
+          "points": [
+            {
+              "x": 2.5,
+              "y": 0,
+              "color": "accent",
+              "label": "s",
+              "hohl": true
+            },
+            {
+              "x": "2.5 - e",
+              "y": 0,
+              "color": "orange",
+              "label": "s − ε",
+              "op": "k",
+              "seite": "u"
+            },
+            {
+              "x": "2.5 - e/2",
+              "y": 0,
+              "color": "green",
+              "label": "x",
+              "op": "p"
+            }
+          ],
+          "labels": [
+            {
+              "x": 0.75,
+              "y": 0,
+              "text": "M",
+              "color": "accent"
+            }
+          ]
+        },
+        "caption": "Eine Menge $M$ und ihr Supremum $s$."
       }
     },
     {
@@ -414,7 +562,14 @@
           "grund": "$s$ ist schon obere Schranke; Supremum heißt zusätzlich: kleiner oder gleich jeder anderen oberen Schranke.",
           "stuetzt": [
             "def-supremum"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "k": 1
+            },
+            "dur": 500,
+            "caption": "Irgendeine andere obere Schranke $t$."
+          }
         },
         {
           "frage": "Wie gehst du gegen $s \\le t$ vor?",
@@ -436,7 +591,14 @@
           "grund": "Nach der Trichotomie ist $t < s$ das Gegenteil von $s \\le t$.",
           "stuetzt": [
             "ax-koerper"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "t": 1.9
+            },
+            "dur": 1200,
+            "caption": "Angenommen, $t$ läge links von $s$."
+          }
         },
         {
           "frage": "Welches $\\varepsilon$ setzt du ein?",
@@ -458,7 +620,14 @@
           "grund": "$t < s$ heißt $s - t > 0$; die $\\varepsilon$-Bedingung gilt für jedes positive $\\varepsilon$, also auch für dieses.",
           "stuetzt": [
             "ax-koerper"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "p": 1
+            },
+            "dur": 600,
+            "caption": "Zwischen $t$ und $s$ ist Platz für ein $\\varepsilon$, also liegt dort ein $x \\in M$."
+          }
         },
         {
           "frage": "Was folgt aus $x > t$?",
@@ -481,7 +650,17 @@
           "stuetzt": [
             "def-schranke",
             "def-supremum"
-          ]
+          ],
+          "szene": {
+            "set": {
+              "p": 0
+            },
+            "to": {
+              "t": 2.75
+            },
+            "dur": 1200,
+            "caption": "$x$ läge rechts von der Schranke $t$. Also bleibt für $t$ nur ein Platz bei $s$ oder rechts davon."
+          }
         }
       ],
       "reinschrift": {
@@ -491,6 +670,119 @@
           "$\\varepsilon := s - t$ ist positiv, und die Voraussetzung liefert $x \\in M$ mit $x > t$.",
           "Der Widerspruch zur Schrankeneigenschaft von $t$ ist ausgesprochen."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "y": [
+            -0.5,
+            0.5
+          ],
+          "grid": false,
+          "height": 132,
+          "skala": false,
+          "x": [
+            0,
+            3
+          ],
+          "vars": [
+            {
+              "name": "t",
+              "value": 2.85,
+              "hidden": true
+            },
+            {
+              "name": "k",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "p",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "g",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "lines": [
+            {
+              "from": [
+                0.3,
+                0
+              ],
+              "to": [
+                1.2,
+                0
+              ],
+              "color": "accent",
+              "width": 8,
+              "enden": "[]"
+            },
+            {
+              "from": [
+                1.6,
+                0
+              ],
+              "to": [
+                2.5,
+                0
+              ],
+              "color": "accent",
+              "width": 8,
+              "enden": "[)"
+            },
+            {
+              "from": [
+                "t",
+                0
+              ],
+              "to": [
+                2.5,
+                0
+              ],
+              "color": "green",
+              "width": 8,
+              "enden": "-)",
+              "op": "p"
+            }
+          ],
+          "points": [
+            {
+              "x": 2.5,
+              "y": 0,
+              "color": "accent",
+              "label": "s",
+              "hohl": true
+            },
+            {
+              "x": "t",
+              "y": 0,
+              "color": "orange",
+              "label": "t",
+              "op": "k"
+            },
+            {
+              "x": "(t + 2.5)/2",
+              "y": 0,
+              "color": "green",
+              "label": "x",
+              "op": "p"
+            }
+          ],
+          "labels": [
+            {
+              "x": 0.75,
+              "y": 0,
+              "text": "M",
+              "color": "accent"
+            }
+          ]
+        },
+        "caption": "$s$ ist obere Schranke von $M$, und beliebig dicht unter $s$ liegen Elemente von $M$."
       }
     },
     {
@@ -499,6 +791,7 @@
       "md": "Jetzt eine Menge aus Folgengliedern: $M = \\set{1 + \\tfrac{1}{n^2} : n \\in \\N}$, also $2, \\tfrac54, \\tfrac{10}9, \\dots$ Rote Punkte liegen links von $s$ und verhindern, dass $s$ eine untere Schranke ist.\n\n**Finde $\\inf M$.**",
       "widget": "numberline",
       "params": {
+        "stil": "fein",
         "set": {
           "kind": "sequence",
           "f": "1 + 1/n^2",
@@ -618,7 +911,14 @@
           "stuetzt": [
             "ax-koerper",
             "def-schranke"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "h": 1
+            },
+            "dur": 600,
+            "caption": "Alle Höhen liegen unter $1$."
+          }
         },
         {
           "frage": "Welche Richtung der $\\varepsilon$-Kennzeichnung brauchst du jetzt?",
@@ -640,7 +940,14 @@
           "grund": "$M \\ne \\emptyset$, und $1$ ist schon obere Schranke; die Richtung ⇐ macht aus der $\\varepsilon$-Bedingung die Minimalität.",
           "stuetzt": [
             "s-sup-eps"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "k": 1
+            },
+            "dur": 600,
+            "caption": "Eine Schwelle $1 - \\varepsilon$ knapp unter $1$. Der Graph muss sie überschreiten."
+          }
         },
         {
           "frage": "Welches $x$ wählst du zu $\\varepsilon$?",
@@ -662,7 +969,14 @@
           "grund": "Erweitern mit $\\varepsilon$; $\\tfrac1\\varepsilon > 0$ nach Lemma 2.7, Teil 2 iv.",
           "stuetzt": [
             "ax-koerper"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "p": 1
+            },
+            "dur": 600,
+            "caption": "Der Vorschlag: die Stelle $x = \\frac1\\varepsilon$."
+          }
         },
         {
           "frage": "Wie zeigst du $\\tfrac{1}{1 + \\varepsilon} > 1 - \\varepsilon$?",
@@ -685,7 +999,14 @@
           "stuetzt": [
             "ax-koerper",
             "s-quadrat-positiv"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "e": 0.12
+            },
+            "dur": 1700,
+            "caption": "Dort liegt der Graph schon über der Schwelle, auch bei kleinerem $\\varepsilon$."
+          }
         },
         {
           "frage": "Wie siehst du, dass $M$ kein Maximum hat?",
@@ -707,7 +1028,10 @@
           "grund": "Ein Maximum ist ein Element von $M$ und zugleich das Supremum (Bemerkung 2.11, Teil 2).",
           "stuetzt": [
             "def-supremum"
-          ]
+          ],
+          "szene": {
+            "caption": "Die Höhe $1$ selbst kommt nicht vor: $\\sup M = 1$ gehört nicht zu $M$."
+          }
         }
       ],
       "reinschrift": {
@@ -718,6 +1042,89 @@
           "Die entscheidende Abschätzung $\\tfrac{1}{1 + \\varepsilon} > 1 - \\varepsilon \\iff \\varepsilon^2 > 0$ steht da.",
           "$1 \\notin M$ ist gezeigt und daraus »kein Maximum« gefolgert."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            0,
+            10
+          ],
+          "y": [
+            0,
+            1.2
+          ],
+          "vars": [
+            {
+              "name": "h",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "e",
+              "value": 0.3,
+              "hidden": true
+            },
+            {
+              "name": "k",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "p",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "f",
+              "expr": "x/(x + 1)",
+              "domain": [
+                0,
+                10
+              ],
+              "enden": "(-",
+              "label": "x/(x + 1)",
+              "labelAt": 1.5
+            }
+          ],
+          "hlines": [
+            {
+              "y": 1,
+              "op": "h",
+              "color": "green",
+              "label": "1",
+              "links": true
+            },
+            {
+              "y": "1 - e",
+              "op": "k",
+              "color": "orange"
+            }
+          ],
+          "labels": [
+            {
+              "x": 9.9,
+              "y": "0.93 - e",
+              "text": "1 − ε",
+              "color": "orange",
+              "anchor": "end",
+              "op": "k"
+            }
+          ],
+          "points": [
+            {
+              "x": "1/e",
+              "y": "f(1/e)",
+              "color": "accent",
+              "op": "p",
+              "guides": true
+            }
+          ]
+        },
+        "caption": "$M$ ist die Menge aller Höhen, die dieser Graph für $x > 0$ erreicht."
       }
     },
     {

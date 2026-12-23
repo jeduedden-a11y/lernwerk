@@ -26,6 +26,7 @@
       "md": "$f(x) = x^2$ und die Stelle $x_0 = 1$. Die grüne Gerade ist eine **Sekante** durch die Punkte bei $x_0$ und $x_0 + h$. Was passiert, wenn $h$ immer kleiner wird?",
       "widget": "plot",
       "params": {
+        "stil": "fein",
         "x": [
           -0.5,
           3.5
@@ -47,6 +48,11 @@
             "min": 0.001,
             "max": 3,
             "value": 2,
+            "hidden": true
+          },
+          {
+            "name": "z",
+            "value": 1,
             "hidden": true
           }
         ],
@@ -77,11 +83,36 @@
             "color": "green"
           }
         ],
-        "readout": "$h = {h|3}$, Steigung der Sekante ${ms|4}$"
+        "readout": "$h = {h|3}$, Steigung der Sekante ${ms|4}$",
+        "dreiecke": [
+          {
+            "a": [
+              "x0",
+              "f(x0)"
+            ],
+            "b": [
+              "x0 + h",
+              "f(x0 + h)"
+            ],
+            "dx": "h",
+            "dy": "Δf",
+            "color": "green"
+          }
+        ],
+        "lupe": {
+          "x": "x0",
+          "y": "f(x0)",
+          "zoom": "z",
+          "bei": [
+            0.27,
+            0.28
+          ],
+          "r": 56
+        }
       },
       "timeline": [
         {
-          "caption": "Bei $h = 2$ geht die Sekante durch $(1 \\mid 1)$ und $(3 \\mid 9)$. Ihre Steigung ist $\\tfrac{9 - 1}{2} = 4$, eine **mittlere** Änderungsrate."
+          "caption": "Bei $h = 2$ geht die Sekante durch $(1 \\mid 1)$ und $(3 \\mid 9)$. Das Dreieck hat die Breite $h = 2$ und die Höhe $\\Delta f = 9 - 1$. Die Steigung ist $\\tfrac{\\Delta f}{h} = \\tfrac{8}{2} = 4$, eine **mittlere** Änderungsrate."
         },
         {
           "caption": "$h = 1$: Steigung $3$. $h = 0{,}5$: Steigung $2{,}5$. Allgemein ist sie $\\tfrac{(1 + h)^2 - 1}{h} = 2 + h$.",
@@ -99,7 +130,11 @@
           "hold": 6500
         },
         {
-          "caption": "Zweiter Blick: Nahe $x_0$ ist der Graph von der Tangente kaum zu unterscheiden. Hier ist $f(1 + h) = 1 + 2h + h^2$, der Fehler der Tangente ist also genau $h^2$. Er ist klein gegen $h$, denn $\\tfrac{h^2}{h} = h \\to 0$: $h^2 = o(h)$. Die Ableitung ist der Koeffizient der **besten linearen Näherung**."
+          "caption": "Zweiter Blick, mit der Lupe: Nahe $x_0$ ist der Graph von der Tangente kaum zu unterscheiden. Hier ist $f(1 + h) = 1 + 2h + h^2$, der Fehler der Tangente ist also genau $h^2$. Er ist klein gegen $h$, denn $\\tfrac{h^2}{h} = h \\to 0$: $h^2 = o(h)$. Die Ableitung ist der Koeffizient der **besten linearen Näherung**.",
+          "to": {
+            "z": 12
+          },
+          "dur": 2200
         }
       ],
       "teil": "film"
@@ -346,6 +381,7 @@
       "szene": {
         "widget": "plot",
         "params": {
+          "stil": "fein",
           "x": [
             -0.3,
             0.3
@@ -626,7 +662,14 @@
           "grund": "In $0$ zählt nur Definition 13.1.",
           "stuetzt": [
             "def-ableitung"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "s": 1
+            },
+            "dur": 600,
+            "caption": "Die Sekante durch $0$ und $(h, f(h))$ hat die Steigung $h \\cos\\frac1h$."
+          }
         },
         {
           "frage": "Welchen Grenzwert hat $h \\cos\\tfrac1h$ für $h \\to 0$?",
@@ -649,7 +692,17 @@
           "stuetzt": [
             "def-ableitung",
             "s-einschliessung"
-          ]
+          ],
+          "szene": {
+            "set": {
+              "u": 1
+            },
+            "to": {
+              "h": 0.04
+            },
+            "dur": 2200,
+            "caption": "Der Graph liegt zwischen $-x^2$ und $x^2$. Mit $h \\to 0$ wird die Sekante waagerecht."
+          }
         },
         {
           "frage": "Was ist $f'(x)$ für $x \\ne 0$?",
@@ -672,7 +725,17 @@
           "stuetzt": [
             "s-ableitungsregeln",
             "s-kettenregel"
-          ]
+          ],
+          "szene": {
+            "set": {
+              "s": 0
+            },
+            "to": {
+              "z": 13
+            },
+            "dur": 1600,
+            "caption": "Neben $0$ bleibt der Graph aber steil, wie die Lupe zeigt."
+          }
         },
         {
           "frage": "Mit welchen Stellen $x_n \\to 0$ zeigst du, dass $f'$ in $0$ unstetig ist?",
@@ -692,7 +755,18 @@
           ],
           "zeile": "Für $x_n = \\frac{1}{\\pi/2 + 2\\pi n} \\to 0$ ist $\\cos\\tfrac{1}{x_n} = 0$ und $\\sin\\tfrac{1}{x_n} = 1$, also $f'(x_n) = 1$ für alle $n$.",
           "grund": "Es ist $\\tfrac{1}{x_n} = \\tfrac\\pi2 + 2\\pi n$, dort hat der Kosinus eine Nullstelle und der Sinus den Wert $1$.",
-          "stuetzt": []
+          "stuetzt": [],
+          "szene": {
+            "set": {
+              "z": 1,
+              "n": 1
+            },
+            "to": {
+              "t": 1
+            },
+            "dur": 500,
+            "caption": "An den Stellen $x_n$ hat die Tangente immer Steigung $1$."
+          }
         },
         {
           "frage": "Was folgt aus $x_n \\to 0$ und $f'(x_n) = 1$?",
@@ -714,7 +788,14 @@
           "grund": "Stetigkeit von $f'$ in $0$ verlangt $f'(x_n) \\to f'(0)$ für jede Folge $x_n \\to 0$.",
           "stuetzt": [
             "def-stetig"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "n": 4
+            },
+            "dur": 1800,
+            "caption": "Diese Stellen rücken an $0$ heran, die Steigung $1$ bleibt. In $0$ selbst ist sie $0$."
+          }
         }
       ],
       "reinschrift": {
@@ -724,6 +805,132 @@
           "$f'(x) = 2x \\cos\\tfrac1x + \\sin\\tfrac1x$ für $x \\ne 0$, mit der inneren Ableitung von $\\tfrac1x$.",
           "Eine konkrete Folge $x_n \\to 0$ mit $f'(x_n) \\not\\to 0$ ist angegeben und ausgerechnet."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            -0.42,
+            0.42
+          ],
+          "y": [
+            -0.2,
+            0.2
+          ],
+          "vars": [
+            {
+              "name": "h",
+              "value": 0.36,
+              "hidden": true
+            },
+            {
+              "name": "s",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "u",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "n",
+              "value": 1,
+              "hidden": true
+            },
+            {
+              "name": "t",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "z",
+              "value": 1,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "f",
+              "expr": "x == 0 ? 0 : x^2*cos(1/x)",
+              "samples": 1400,
+              "label": "f",
+              "labelAt": -0.37
+            },
+            {
+              "expr": "x^2",
+              "color": "gray",
+              "dashed": true,
+              "op": "u"
+            },
+            {
+              "expr": "-x^2",
+              "color": "gray",
+              "dashed": true,
+              "op": "u"
+            }
+          ],
+          "lines": [
+            {
+              "from": [
+                -0.42,
+                "-0.42*h*cos(1/h)"
+              ],
+              "to": [
+                0.42,
+                "0.42*h*cos(1/h)"
+              ],
+              "color": "green",
+              "op": "s"
+            },
+            {
+              "from": [
+                "1/(pi/2 + 2*pi*n) - 0.05",
+                -0.05
+              ],
+              "to": [
+                "1/(pi/2 + 2*pi*n) + 0.05",
+                0.05
+              ],
+              "color": "orange",
+              "width": 3,
+              "op": "t"
+            }
+          ],
+          "points": [
+            {
+              "x": 0,
+              "y": 0,
+              "color": "label"
+            },
+            {
+              "x": "h",
+              "y": 0,
+              "color": "green",
+              "on": "f",
+              "op": "s"
+            },
+            {
+              "x": "1/(pi/2 + 2*pi*n)",
+              "y": 0,
+              "color": "orange",
+              "label": "xₙ",
+              "op": "t"
+            }
+          ],
+          "lupe": {
+            "x": 0.055,
+            "y": 0,
+            "zoom": "z",
+            "r": 50,
+            "bei": [
+              0.78,
+              0.25
+            ]
+          }
+        },
+        "caption": "$f(x) = x^2 \\cos\\frac1x$ schwingt bei $0$ immer schneller, aber immer flacher."
       }
     },
     {
@@ -799,6 +1006,7 @@
       "md": "$f(x) = \\tfrac{x^3}{3} - x$ mit Tangente (orange). **Ziehe den Punkt an eine Stelle, an der die Tangente die Steigung $3$ hat.**",
       "widget": "plot",
       "params": {
+        "stil": "fein",
         "x": [
           -3,
           3

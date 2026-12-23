@@ -27,6 +27,7 @@
       "md": "Der Graph von $f(x) = x^2$. Eine Menge wird hin- und wieder zurückgebildet, einmal von der $x$-Achse aus, einmal von der $y$-Achse aus.",
       "widget": "plot",
       "params": {
+        "stil": "fein",
         "x": [
           -3,
           3
@@ -37,7 +38,9 @@
         ],
         "functions": [
           {
-            "expr": "x^2"
+            "expr": "x^2",
+            "label": "f",
+            "labelAt": 2.2
           }
         ],
         "vars": [
@@ -80,6 +83,16 @@
             "name": "e2",
             "value": 0,
             "hidden": true
+          },
+          {
+            "name": "sa",
+            "value": 99,
+            "hidden": true
+          },
+          {
+            "name": "sd",
+            "value": 0,
+            "hidden": true
           }
         ],
         "vbands": [
@@ -103,52 +116,94 @@
             "eps": "e2",
             "color": "green"
           }
-        ]
+        ],
+        "streifen": {
+          "f": "f",
+          "x": "sa",
+          "d": "sd",
+          "eps": 99,
+          "y": 0
+        }
       },
       "timeline": [
         {
           "caption": "Die Menge $A = [0, 2]$ auf der $x$-Achse.",
           "set": {
             "a1": 1,
+            "d1": 0
+          },
+          "to": {
             "d1": 1
-          }
+          },
+          "dur": 900
         },
         {
-          "caption": "Ihr Bild: Die Werte von $x^2$ auf $A$ füllen $f(A) = [0, 4]$.",
+          "caption": "Ihr Bild: Das grüne Stück des Graphen liegt über $A$. Seine Höhen füllen auf der $y$-Achse genau $f(A) = [0, 4]$.",
           "set": {
+            "sa": 1,
+            "sd": 0,
             "b1": 2,
+            "e1": 0
+          },
+          "to": {
+            "sd": 1,
             "e1": 2
-          }
+          },
+          "dur": 1500
         },
         {
           "caption": "Zurück: Auch die Zahlen von $-2$ bis $0$ landen in $[0, 4]$, also ist $f^{-1}(f(A)) = [-2, 2]$. Hin und zurück kann die Menge **wachsen**.",
           "set": {
             "a2": 0,
-            "d2": 2
-          }
+            "d2": 0,
+            "sa": 0,
+            "sd": 0
+          },
+          "to": {
+            "d2": 2,
+            "sd": 2
+          },
+          "dur": 1500
         },
         {
           "caption": "Jetzt andersherum: die Menge $B = [-4, 4]$ auf der $y$-Achse.",
           "set": {
             "a1": 99,
             "a2": 99,
+            "sa": 99,
+            "sd": 0,
             "b1": 0,
+            "e1": 0
+          },
+          "to": {
             "e1": 4
-          }
+          },
+          "dur": 1000
         },
         {
           "caption": "Ihr Urbild: Genau für $x \\in [-2, 2]$ liegt $x^2$ in $B$, also $f^{-1}(B) = [-2, 2]$.",
           "set": {
             "a1": 0,
-            "d1": 2
-          }
+            "d1": 0,
+            "sa": 0,
+            "sd": 0
+          },
+          "to": {
+            "d1": 2,
+            "sd": 2
+          },
+          "dur": 1500
         },
         {
           "caption": "Wieder hin: $f(f^{-1}(B)) = [0, 4]$. Negative Werte trifft $x^2$ nie. Zurück und hin kann die Menge **schrumpfen**.",
           "set": {
             "b2": 2,
+            "e2": 0
+          },
+          "to": {
             "e2": 2
-          }
+          },
+          "dur": 1000
         },
         {
           "caption": "Ist $f$ injektiv, wächst nichts; ist $f$ surjektiv, schrumpft nichts. Bei einer Bijektion passiert beides nicht."
@@ -331,7 +386,15 @@
           "grund": "Definition des Bildes.",
           "stuetzt": [
             "def-bild-urbild"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "p": 1,
+              "s": 1
+            },
+            "dur": 600,
+            "caption": "$x$ liegt in beiden Mengen. Der grüne Balken links zeigt alle Werte solcher Stellen, also $f(A_1 \\cap A_2)$."
+          }
         },
         {
           "frage": "Was folgt daraus für die Lage von $y$ in $f(A_1)$ und $f(A_2)$?",
@@ -354,7 +417,14 @@
           "stuetzt": [
             "def-bild-urbild",
             "def-mengenoperationen"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "b": 1
+            },
+            "dur": 600,
+            "caption": "Orange $f(A_1)$, türkis $f(A_2)$: Der grüne Balken liegt in beiden."
+          }
         },
         {
           "frage": "Versuch der Rückrichtung: Was weißt du über ein $y \\in f(A_1) \\cap f(A_2)$?",
@@ -376,7 +446,17 @@
           "grund": "Definition von Bild und Schnitt, für jede Menge einzeln.",
           "stuetzt": [
             "def-bild-urbild"
-          ]
+          ],
+          "szene": {
+            "set": {
+              "p": 0
+            },
+            "to": {
+              "q": 1
+            },
+            "dur": 600,
+            "caption": "Zu einem gemeinsamen Wert können zwei verschiedene Stellen gehören, eine aus $A_1$ und eine aus $A_2$."
+          }
         },
         {
           "frage": "Welches Beispiel zeigt, dass Gleichheit fehlen kann?",
@@ -399,7 +479,10 @@
           "stuetzt": [
             "def-bild-urbild",
             "def-mengenoperationen"
-          ]
+          ],
+          "szene": {
+            "caption": "$-1$ liegt nur in $A_1$ und $1$ nur in $A_2$. Ihr Wert $1$ fehlt im grünen Balken, obwohl er in beiden Bildern liegt."
+          }
         },
         {
           "frage": "Was ändert sich, wenn $f$ injektiv ist?",
@@ -423,7 +506,17 @@
             "def-injektiv",
             "def-bild-urbild",
             "def-mengenoperationen"
-          ]
+          ],
+          "szene": {
+            "set": {
+              "q": 0
+            },
+            "to": {
+              "m": 1
+            },
+            "dur": 1500,
+            "caption": "Bei einer injektiven Funktion gibt es keine solchen Paare. Dann füllt Grün den ganzen gemeinsamen Teil."
+          }
         }
       ],
       "reinschrift": {
@@ -433,6 +526,173 @@
           "Für injektives $f$ folgt $x_1 = x_2$ ausdrücklich aus der Injektivität.",
           "Bild- und Urbildkriterium sind nicht verwechselt."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            -2,
+            2
+          ],
+          "y": [
+            -0.6,
+            3
+          ],
+          "vars": [
+            {
+              "name": "p",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "s",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "b",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "q",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "m",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "f",
+              "expr": "(1 - m)*x^2 + m*0.75*(x + 1.5)",
+              "label": "f",
+              "labelAt": 1.62
+            }
+          ],
+          "lines": [
+            {
+              "from": [
+                -1.5,
+                -0.14
+              ],
+              "to": [
+                0.5,
+                -0.14
+              ],
+              "color": "orange",
+              "width": 6
+            },
+            {
+              "from": [
+                -0.5,
+                -0.34
+              ],
+              "to": [
+                1.5,
+                -0.34
+              ],
+              "color": "teal",
+              "width": 6
+            },
+            {
+              "from": [
+                -1.94,
+                0
+              ],
+              "to": [
+                -1.94,
+                "2.25 - 0.75*m"
+              ],
+              "color": "orange",
+              "width": 6,
+              "op": "b"
+            },
+            {
+              "from": [
+                -1.84,
+                "0.75*m"
+              ],
+              "to": [
+                -1.84,
+                2.25
+              ],
+              "color": "teal",
+              "width": 6,
+              "op": "b"
+            },
+            {
+              "from": [
+                -1.72,
+                "0.75*m"
+              ],
+              "to": [
+                -1.72,
+                "0.25 + 1.25*m"
+              ],
+              "color": "green",
+              "width": 6,
+              "op": "s"
+            },
+            {
+              "from": [
+                -1,
+                1
+              ],
+              "to": [
+                1,
+                1
+              ],
+              "color": "gray",
+              "dashed": true,
+              "op": "q",
+              "width": 1.6
+            }
+          ],
+          "labels": [
+            {
+              "x": -0.95,
+              "y": -0.4,
+              "text": "A₁",
+              "color": "orange"
+            },
+            {
+              "x": 1.76,
+              "y": -0.3,
+              "text": "A₂",
+              "color": "teal"
+            }
+          ],
+          "points": [
+            {
+              "x": 0.4,
+              "y": "f(0.4)",
+              "color": "accent",
+              "label": "(x, y)",
+              "op": "p",
+              "guides": true
+            },
+            {
+              "x": -1,
+              "y": 1,
+              "color": "orange",
+              "label": "x₁",
+              "op": "q"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "color": "teal",
+              "label": "x₂",
+              "op": "q"
+            }
+          ]
+        },
+        "caption": "$f(x) = x^2$ und zwei Mengen $A_1$, $A_2$, die sich überlappen."
       }
     },
     {
@@ -463,6 +723,7 @@
       "szene": {
         "widget": "mapping",
         "params": {
+          "stil": "fein",
           "left": [
             "1",
             "2"
@@ -601,6 +862,7 @@
       "szene": {
         "widget": "mapping",
         "params": {
+          "stil": "fein",
           "left": [
             "1"
           ],
@@ -756,7 +1018,10 @@
           "stuetzt": [
             "b0-3a",
             "def-teilmenge"
-          ]
+          ],
+          "szene": {
+            "caption": "Gesucht sind alle Elemente links, deren Pfeil in $f(A)$ endet."
+          }
         },
         {
           "frage": "Sei $x \\in f^{-1}(f(A))$. Was folgt?",
@@ -778,7 +1043,10 @@
           "grund": "Definition des Urbilds, dann Definition des Bildes.",
           "stuetzt": [
             "def-bild-urbild"
-          ]
+          ],
+          "szene": {
+            "caption": "Endet der Pfeil von $x$ in $f(A)$, dann endet dort auch ein Pfeil aus $A$."
+          }
         },
         {
           "frage": "Wie kommst du von $f(a) = f(x)$ zu $x \\in A$?",
@@ -800,7 +1068,14 @@
           "grund": "Definition der Injektivität.",
           "stuetzt": [
             "def-injektiv"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "r": 1
+            },
+            "dur": 1200,
+            "caption": "Rückwärts gibt es zu jedem Bild nur einen Weg. Er führt nach $A$ zurück."
+          }
         },
         {
           "frage": "Was ist damit gezeigt?",
@@ -823,7 +1098,10 @@
           "stuetzt": [
             "b0-3a",
             "def-teilmenge"
-          ]
+          ],
+          "szene": {
+            "caption": "Von $b$ und $d$ kommt man nur zu $1$ und $2$: Kein fremdes Element kommt hinzu."
+          }
         }
       ],
       "reinschrift": {
@@ -833,6 +1111,32 @@
           "Die Injektivität steht genau an der Stelle $f(a) = f(x) \\Rightarrow a = x$.",
           "Beide Inklusionen sind zur Gleichheit zusammengesetzt."
         ]
+      },
+      "szene": {
+        "widget": "mapping",
+        "params": {
+          "stil": "fein",
+          "left": [
+            "1",
+            "2",
+            "3"
+          ],
+          "right": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "map": [
+            1,
+            3,
+            0
+          ],
+          "leftName": "X",
+          "rightName": "Y",
+          "marken": false
+        },
+        "caption": "Eine injektive Abbildung. Wir nehmen zum Beispiel $A = \\set{1, 2}$, also $f(A) = \\set{b, d}$."
       }
     },
     {
@@ -894,7 +1198,10 @@
           "grund": "Die Voraussetzung gilt für alle Teilmengen, also auch für eine einelementige.",
           "stuetzt": [
             "def-bild-urbild"
-          ]
+          ],
+          "szene": {
+            "caption": "Mit $A = \\set{x}$ ist $f(A) = \\set{y}$."
+          }
         },
         {
           "frage": "Warum liegt $x'$ in $f^{-1}(f(\\set{x}))$?",
@@ -916,7 +1223,14 @@
           "grund": "Urbildkriterium mit $B = f(\\set{x}) = \\set{f(x)}$.",
           "stuetzt": [
             "def-bild-urbild"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "r": 1
+            },
+            "dur": 1200,
+            "caption": "Rückwärts führt von $y$ auch ein Pfeil zu $x'$. Also liegt $x'$ in $f^{-1}(f(\\set{x}))$."
+          }
         },
         {
           "frage": "Was folgt aus $x' \\in \\set{x}$?",
@@ -938,7 +1252,10 @@
           "grund": "Einziges Element von $\\set{x}$ ist $x$.",
           "stuetzt": [
             "def-injektiv"
-          ]
+          ],
+          "szene": {
+            "caption": "Die Voraussetzung lässt dort nur $x$ zu. Zwei verschiedene Punkte wie im Bild kann es also nicht geben."
+          }
         }
       ],
       "reinschrift": {
@@ -948,6 +1265,27 @@
           "$x' \\in f^{-1}(f(\\set{x}))$ ist mit dem Urbildkriterium begründet.",
           "Aus $x' \\in \\set{x}$ ist $x' = x$ geschlossen."
         ]
+      },
+      "szene": {
+        "widget": "mapping",
+        "params": {
+          "stil": "fein",
+          "left": [
+            "x",
+            "x′"
+          ],
+          "right": [
+            "y"
+          ],
+          "map": [
+            0,
+            0
+          ],
+          "leftName": "X",
+          "rightName": "Y",
+          "marken": false
+        },
+        "caption": "$x$ und $x'$ haben dasselbe Bild $y$. Müssen sie gleich sein?"
       }
     },
     {
@@ -1009,7 +1347,10 @@
           "grund": "Surjektiv heißt: Jedes $y \\in Y$ wird getroffen.",
           "stuetzt": [
             "def-surjektiv"
-          ]
+          ],
+          "szene": {
+            "caption": "Zu jedem $y \\in B$ führt mindestens ein Pfeil."
+          }
         },
         {
           "frage": "Warum liegt $y$ dann in $f(f^{-1}(B))$?",
@@ -1031,7 +1372,14 @@
           "grund": "Urbildkriterium, dann Bild mit dem Zeugen $x$.",
           "stuetzt": [
             "def-bild-urbild"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "r": 1
+            },
+            "dur": 1200,
+            "caption": "Rückwärts sammelt man alle Urbilder von $B$ ein: $1$, $2$ und $3$."
+          }
         },
         {
           "frage": "Was ist damit gezeigt?",
@@ -1054,7 +1402,14 @@
           "stuetzt": [
             "b0-3b",
             "def-teilmenge"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "r": 0
+            },
+            "dur": 1200,
+            "caption": "Wieder vorwärts erreicht man jedes Element von $B$ und nichts anderes."
+          }
         }
       ],
       "reinschrift": {
@@ -1064,6 +1419,33 @@
           "$x \\in f^{-1}(B)$ ist mit $f(x) = y \\in B$ begründet.",
           "Beide Inklusionen sind zur Gleichheit zusammengesetzt."
         ]
+      },
+      "szene": {
+        "widget": "mapping",
+        "params": {
+          "stil": "fein",
+          "left": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "right": [
+            "a",
+            "b",
+            "c"
+          ],
+          "map": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "leftName": "X",
+          "rightName": "Y",
+          "marken": false
+        },
+        "caption": "Eine surjektive Abbildung. Wir nehmen zum Beispiel $B = \\set{a, b}$."
       }
     },
     {
@@ -1124,7 +1506,10 @@
           "grund": "Die Voraussetzung gilt für alle Teilmengen von $Y$, also auch für $Y$ selbst.",
           "stuetzt": [
             "def-bild-urbild"
-          ]
+          ],
+          "szene": {
+            "caption": "Wir testen die Voraussetzung mit $B = Y$, also mit allen Elementen rechts."
+          }
         },
         {
           "frage": "Welche Menge ist $f^{-1}(Y)$?",
@@ -1146,7 +1531,14 @@
           "grund": "Definition des Urbilds und der Abbildung $f\\colon X \\to Y$.",
           "stuetzt": [
             "def-bild-urbild"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "r": 1
+            },
+            "dur": 1200,
+            "caption": "Rückwärts erreicht man jedes Element links: $f^{-1}(Y) = X$."
+          }
         },
         {
           "frage": "Was folgt nun?",
@@ -1169,7 +1561,18 @@
           "stuetzt": [
             "def-surjektiv",
             "def-bild-urbild"
-          ]
+          ],
+          "szene": {
+            "set": {
+              "r": 0,
+              "map": [
+                0,
+                1,
+                2
+              ]
+            },
+            "caption": "Vorwärts entsteht nur $f(X)$. Damit das ganz $Y$ ist, muss auch $c$ getroffen werden."
+          }
         }
       ],
       "reinschrift": {
@@ -1179,6 +1582,31 @@
           "$f^{-1}(Y) = X$ ist begründet.",
           "Die Kette $f(X) = f(f^{-1}(Y)) = Y$ steht da."
         ]
+      },
+      "szene": {
+        "widget": "mapping",
+        "params": {
+          "stil": "fein",
+          "left": [
+            "1",
+            "2",
+            "3"
+          ],
+          "right": [
+            "a",
+            "b",
+            "c"
+          ],
+          "map": [
+            0,
+            0,
+            1
+          ],
+          "leftName": "X",
+          "rightName": "Y",
+          "marken": false
+        },
+        "caption": "Diese Abbildung trifft $c$ nicht. Kann die Voraussetzung für sie gelten?"
       }
     },
     {

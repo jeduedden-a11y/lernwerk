@@ -31,6 +31,7 @@
       "md": "Wir sammeln Fläche unter einer Kurve. Wie schnell wächst sie?",
       "widget": "plot",
       "params": {
+        "stil": "fein",
         "x": [
           -0.1,
           2.15
@@ -45,6 +46,11 @@
             "min": 0,
             "max": 2,
             "value": 0.3,
+            "hidden": true
+          },
+          {
+            "name": "h",
+            "value": 0,
             "hidden": true
           }
         ],
@@ -76,9 +82,38 @@
             "to": "b",
             "color": "accent",
             "opacity": 0.28
+          },
+          {
+            "f": "f",
+            "from": "b",
+            "to": "b + h",
+            "color": "green",
+            "opacity": 0.42
           }
         ],
-        "readout": "$b = {b|2}$: Fläche $F(b) = {b^3/3|3}$, Steigung von $F$ bei $b$: ${b^2|3} = f(b)$"
+        "readout": "$b = {b|2}$: Fläche $F(b) = {b^3/3|3}$, Steigung von $F$ bei $b$: ${b^2|3} = f(b)$",
+        "dreiecke": [
+          {
+            "a": [
+              "b",
+              "b^3/3"
+            ],
+            "b": [
+              "b + h",
+              "(b + h)^3/3"
+            ],
+            "dx": "h",
+            "dy": "ΔF",
+            "color": "green"
+          }
+        ],
+        "points": [
+          {
+            "x": "b",
+            "on": "f2",
+            "color": "orange"
+          }
+        ]
       },
       "timeline": [
         {
@@ -102,11 +137,27 @@
           "dur": 2000
         },
         {
-          "caption": "Wie schnell wächst die Fläche? Schiebt man $b$ ein winziges Stück $h$ weiter, kommt ein Streifen dazu, der ungefähr $h \\cdot f(b)$ groß ist. Also hat $F$ an der Stelle $b$ die Steigung $f(b)$. **Das ist der Hauptsatz: $F' = f$.**",
+          "caption": "Wie schnell wächst die Fläche? Wir halten bei $b = 1{,}5$ an.",
           "to": {
             "b": 1.5
           },
           "dur": 1200,
+          "hold": 2600
+        },
+        {
+          "caption": "Schiebt man $b$ um ein Stück $h$ weiter, kommt der grüne Streifen dazu. Er ist $h$ breit und ungefähr $f(b)$ hoch. Um genau diese Fläche steigt $F$: $\\Delta F \\approx h \\cdot f(b)$.",
+          "to": {
+            "h": 0.36
+          },
+          "dur": 1600,
+          "hold": 6500
+        },
+        {
+          "caption": "Je kleiner $h$, desto besser passt das Rechteck. Teilt man durch $h$ und lässt $h \\to 0$ gehen, hat $F$ an der Stelle $b$ die Steigung $f(b)$. **Das ist der Hauptsatz: $F' = f$.**",
+          "to": {
+            "h": 0.03
+          },
+          "dur": 2200,
           "hold": 9000
         }
       ],
@@ -485,7 +536,14 @@
           "stuetzt": [
             "s-additivitaet",
             "s-stetig-integrierbar"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "s": 1
+            },
+            "dur": 600,
+            "caption": "Der Zuwachs von $F$ ist der grüne Streifen."
+          }
         },
         {
           "frage": "Wie wird aus dem Integral $\\int_x^{x_n} f(t)\\,dt$ ein einzelner Funktionswert?",
@@ -507,7 +565,14 @@
           "grund": "Satz 14.18 mit $g \\equiv 1$ auf dem Intervall zwischen $x$ und $x_n$, auf dem $f$ stetig ist. Für $x_n < x$ wendet man ihn auf $[x_n, x]$ an und wechselt auf beiden Seiten das Vorzeichen.",
           "stuetzt": [
             "s-mws-integral"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "r": 1
+            },
+            "dur": 600,
+            "caption": "Ein Rechteck der Höhe $f(\\xi_n)$ hat dieselbe Fläche. Geteilt durch die Breite bleibt $f(\\xi_n)$."
+          }
         },
         {
           "frage": "Was weißt du über die Zwischenstellen $\\xi_n$?",
@@ -527,7 +592,14 @@
           ],
           "zeile": "Da $\\xi_n$ zwischen $x$ und $x_n$ liegt, ist $|\\xi_n - x| \\le |x_n - x| \\to 0$, also $\\xi_n \\to x$.",
           "grund": "Einschließung: $\\xi_n$ ist höchstens so weit von $x$ entfernt wie $x_n$.",
-          "stuetzt": []
+          "stuetzt": [],
+          "szene": {
+            "to": {
+              "h": 0.45
+            },
+            "dur": 1600,
+            "caption": "Rückt $x_n$ an $x$ heran, ist $\\xi_n$ dazwischen eingesperrt."
+          }
         },
         {
           "frage": "Warum gilt $f(\\xi_n) \\to f(x)$?",
@@ -549,7 +621,14 @@
           "grund": "Definition 12.1: Die Bilder einer gegen $x$ konvergenten Folge konvergieren gegen $f(x)$.",
           "stuetzt": [
             "def-stetig"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "h": 0.06
+            },
+            "dur": 1600,
+            "caption": "Die Höhe $f(\\xi_n)$ geht gegen $f(x)$."
+          }
         },
         {
           "frage": "Für welche Stellen $x$ ist damit $F'(x) = f(x)$ gezeigt?",
@@ -582,6 +661,131 @@
           "Der Mittelwertsatz der Integralrechnung liefert $\\xi_n$ zwischen $x$ und $x_n$, und der Differenzenquotient ist $f(\\xi_n)$.",
           "$\\xi_n \\to x$ ist mit $|\\xi_n - x| \\le |x_n - x|$ begründet, danach die Stetigkeit von $f$ in $x$."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            0,
+            3
+          ],
+          "y": [
+            0,
+            3
+          ],
+          "vars": [
+            {
+              "name": "h",
+              "value": 1.3,
+              "hidden": true
+            },
+            {
+              "name": "s",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "r",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "f",
+              "expr": "0.3*x^2 + 0.6",
+              "label": "f",
+              "labelAt": 2.75
+            },
+            {
+              "name": "m",
+              "expr": "(0.1*((1.2 + h)^3 - 1.728)/h + 0.6)",
+              "hidden": true
+            }
+          ],
+          "areas": [
+            {
+              "f": "f",
+              "from": 0,
+              "to": 1.2,
+              "color": "accent",
+              "opacity": 0.24
+            },
+            {
+              "f": "f",
+              "from": 1.2,
+              "to": "1.2 + h",
+              "color": "green",
+              "opacity": 0.3,
+              "op": "s"
+            }
+          ],
+          "lines": [
+            {
+              "from": [
+                1.2,
+                "(0.1*((1.2 + h)^3 - 1.728)/h + 0.6)"
+              ],
+              "to": [
+                "1.2 + h",
+                "(0.1*((1.2 + h)^3 - 1.728)/h + 0.6)"
+              ],
+              "color": "orange",
+              "op": "r"
+            },
+            {
+              "from": [
+                1.2,
+                0
+              ],
+              "to": [
+                1.2,
+                "(0.1*((1.2 + h)^3 - 1.728)/h + 0.6)"
+              ],
+              "color": "orange",
+              "op": "r"
+            },
+            {
+              "from": [
+                "1.2 + h",
+                0
+              ],
+              "to": [
+                "1.2 + h",
+                "(0.1*((1.2 + h)^3 - 1.728)/h + 0.6)"
+              ],
+              "color": "orange",
+              "op": "r"
+            }
+          ],
+          "points": [
+            {
+              "x": 1.2,
+              "y": 0,
+              "color": "label",
+              "label": "x",
+              "seite": "lo"
+            },
+            {
+              "x": "1.2 + h",
+              "y": 0,
+              "color": "label",
+              "label": "xₙ",
+              "seite": "ro"
+            },
+            {
+              "x": "sqrt(((0.1*((1.2 + h)^3 - 1.728)/h + 0.6) - 0.6)/0.3)",
+              "y": 0,
+              "color": "orange",
+              "label": "f(ξₙ)",
+              "on": "f",
+              "op": "r"
+            }
+          ],
+          "readout": "Differenzenquotient ${0.1*((1.2 + h)^3 - 1.728)/h + 0.6|3}$, $\\ f(x) = {f(1.2)|3}$"
+        },
+        "caption": "$F(x)$ ist die weinrote Fläche bis $x$. Daneben liegt ein weiterer Punkt $x_n$."
       }
     },
     {
@@ -873,6 +1077,7 @@
       "md": "**Stelle die obere Grenze $b$ so ein, dass die Fläche unter $x^2$ von $0$ bis $b$ genau $1$ beträgt.**",
       "widget": "plot",
       "params": {
+        "stil": "fein",
         "x": [
           -0.1,
           2.15
@@ -1018,7 +1223,14 @@
           "grund": "Ober- und Untersummen und damit das Riemann-Integral sind nur für beschränkte Funktionen erklärt.",
           "stuetzt": [
             "def-riemann-integral"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "m": 1
+            },
+            "dur": 600,
+            "caption": "$M$ ist die größte Höhe, die $|f|$ erreicht."
+          }
         },
         {
           "frage": "Welche Punkte musst du miteinander vergleichen?",
@@ -1040,7 +1252,14 @@
           "grund": "Die Ungleichung ist symmetrisch in $x$ und $y$.",
           "stuetzt": [
             "def-lipschitz"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "p": 1
+            },
+            "dur": 500,
+            "caption": "Zwei Stellen $y < x$."
+          }
         },
         {
           "frage": "Wie schreibst du $F(x) - F(y)$?",
@@ -1062,7 +1281,14 @@
           "grund": "Intervalladditivität mit orientierten Integralen, gleich wie $c$ zu $x$ und $y$ liegt; $f$ ist auf dem Teilintervall $[y, x]$ integrierbar.",
           "stuetzt": [
             "s-additivitaet"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "s": 1
+            },
+            "dur": 600,
+            "caption": "$F(x) - F(y)$ ist der grüne Streifen dazwischen."
+          }
         },
         {
           "frage": "Wie schätzt du $\\left|\\int_y^x f(t)\\,dt\\right|$ ab?",
@@ -1084,7 +1310,14 @@
           "grund": "Standardabschätzung (Korollar 14.15) auf dem Intervall $[y, x]$; das Supremum über $[y, x]$ ist höchstens das über $[a, b]$.",
           "stuetzt": [
             "s-standardabschaetzung"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "r": 1
+            },
+            "dur": 600,
+            "caption": "Er passt in ein Rechteck der Höhe $M$ über demselben Stück."
+          }
         },
         {
           "frage": "Welche Lipschitz-Konstante liefert die Rechnung?",
@@ -1106,7 +1339,15 @@
           "grund": "Wegen $M \\le L$ wird die Ungleichung aus Zeile 4 nur schwächer; $L > 0$ verlangt Definition 12.9.",
           "stuetzt": [
             "def-lipschitz"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "a": 1.6,
+              "b": 2.2
+            },
+            "dur": 1600,
+            "caption": "Das gilt für jedes Paar von Stellen, auch über einem Sprung."
+          }
         }
       ],
       "reinschrift": {
@@ -1117,6 +1358,121 @@
           "Die entscheidende Abschätzung $\\left|\\int_y^x f\\right| \\le M\\,(x - y)$ ist mit der Standardabschätzung begründet.",
           "Eine Konstante $L > 0$ ist angegeben."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            0,
+            3.2
+          ],
+          "y": [
+            0,
+            2.6
+          ],
+          "vars": [
+            {
+              "name": "m",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "a",
+              "value": 0.7,
+              "hidden": true
+            },
+            {
+              "name": "b",
+              "value": 2.4,
+              "hidden": true
+            },
+            {
+              "name": "p",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "s",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "r",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "f",
+              "expr": "x < 1.1 ? 1.5 - 0.4*x : (x < 2 ? 0.5 + 0.2*x : 2)",
+              "domain": [
+                0,
+                3
+              ],
+              "samples": 400,
+              "label": "f",
+              "labelAt": 0.3
+            },
+            {
+              "name": "M",
+              "expr": "2",
+              "hidden": true
+            }
+          ],
+          "areas": [
+            {
+              "f": "M",
+              "from": "a",
+              "to": "b",
+              "color": "orange",
+              "opacity": 0.2,
+              "op": "r"
+            },
+            {
+              "f": "f",
+              "from": "a",
+              "to": "b",
+              "color": "green",
+              "opacity": 0.34,
+              "op": "s"
+            }
+          ],
+          "hlines": [
+            {
+              "y": 2,
+              "op": "m",
+              "color": "orange"
+            }
+          ],
+          "labels": [
+            {
+              "x": 0.18,
+              "y": 2.2,
+              "text": "M",
+              "color": "orange",
+              "op": "m"
+            }
+          ],
+          "points": [
+            {
+              "x": "a",
+              "y": 0,
+              "color": "label",
+              "label": "y",
+              "op": "p"
+            },
+            {
+              "x": "b",
+              "y": 0,
+              "color": "label",
+              "label": "x",
+              "op": "p"
+            }
+          ]
+        },
+        "caption": "$f$ ist integrierbar, aber nicht stetig."
       }
     },
     {

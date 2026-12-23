@@ -28,6 +28,7 @@
       "md": "$f(x) = e^x - 1$ und $g(x) = \\sin(2x)$ mit ihren Tangenten in $0$. Beide verschwinden in $0$. Was macht der Quotient $\\tfrac{f(x)}{g(x)}$, wenn $x$ gegen $0$ läuft?",
       "widget": "plot",
       "params": {
+        "stil": "fein",
         "x": [
           -0.8,
           0.8
@@ -42,6 +43,11 @@
             "min": 0.01,
             "max": 0.8,
             "value": 0.7,
+            "hidden": true
+          },
+          {
+            "name": "z",
+            "value": 1,
             "hidden": true
           }
         ],
@@ -91,7 +97,17 @@
             "label": "g(x₀)"
           }
         ],
-        "readout": "$x_0 = {x0|2}$: Quotient der Werte {(exp(x0) - 1)/sin(2*x0)|3}, Quotient der Ableitungen {exp(x0)/(2*cos(2*x0))|3}"
+        "readout": "$x_0 = {x0|2}$: Quotient der Werte {(exp(x0) - 1)/sin(2*x0)|3}, Quotient der Ableitungen {exp(x0)/(2*cos(2*x0))|3}",
+        "lupe": {
+          "x": 0,
+          "y": 0,
+          "zoom": "z",
+          "bei": [
+            0.26,
+            0.27
+          ],
+          "r": 54
+        }
       },
       "timeline": [
         {
@@ -105,9 +121,10 @@
           "dur": 2000
         },
         {
-          "caption": "Je näher $x_0$ an $0$ rückt, desto genauer folgt der Quotient der Werte dem Quotienten der Ableitungen. Beide streben gegen $\\tfrac12$.",
+          "caption": "Je näher $x_0$ an $0$ rückt, desto genauer folgt der Quotient der Werte dem Quotienten der Ableitungen. Unter der Lupe sind Graphen und Tangenten nicht mehr zu trennen: Der Wert von $g$ ist doppelt so groß wie der von $f$, der Quotient strebt gegen $\\tfrac12$.",
           "to": {
-            "x0": 0.02
+            "x0": 0.02,
+            "z": 14
           },
           "dur": 2600,
           "hold": 6500
@@ -576,7 +593,14 @@
           "grund": "Definition 12.38: $t^x = e^{x \\ln t}$ für $t > 0$.",
           "stuetzt": [
             "def-potenz-reell"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "p": 1
+            },
+            "dur": 500,
+            "caption": "Wir verfolgen den Exponenten $x \\ln(1 + \\frac ax)$. Sein Wert steht unter dem Bild."
+          }
         },
         {
           "frage": "Als welcher Quotient schreibst du den Exponenten $x \\ln(1 + \\tfrac ax)$?",
@@ -643,7 +667,14 @@
           "stuetzt": [
             "s-kettenregel",
             "s-umkehr-ableitung"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "x": 38
+            },
+            "dur": 2200,
+            "caption": "Er geht gegen $a$ …"
+          }
         },
         {
           "frage": "Was folgt für $\\bigl(1 + \\tfrac ax\\bigr)^x$?",
@@ -667,7 +698,14 @@
             "s-hospital",
             "def-stetig",
             "def-exp"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "a": 1.9
+            },
+            "dur": 1700,
+            "caption": "… und die Kurve deshalb gegen $e^a$. Das gilt für jedes $a$, hier bis $a = 1{,}9$."
+          }
         }
       ],
       "reinschrift": {
@@ -678,6 +716,71 @@
           "$\\frac{f'}{g'} = \\frac{a}{1 + a/x} \\to a$ ist mit der Kettenregel berechnet.",
           "Der Schluss benutzt die Stetigkeit von $\\exp$."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            0,
+            40
+          ],
+          "y": [
+            0,
+            8
+          ],
+          "vars": [
+            {
+              "name": "a",
+              "value": 1,
+              "hidden": true
+            },
+            {
+              "name": "x",
+              "value": 3,
+              "hidden": true
+            },
+            {
+              "name": "p",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "f",
+              "expr": "(1 + a/x)^x",
+              "domain": [
+                0.05,
+                40
+              ],
+              "samples": 500,
+              "label": "(1 + a/x)ˣ",
+              "labelAt": 22
+            }
+          ],
+          "hlines": [
+            {
+              "y": "exp(a)",
+              "color": "green",
+              "label": "eᵃ",
+              "links": true
+            }
+          ],
+          "points": [
+            {
+              "x": "x",
+              "y": 0,
+              "color": "orange",
+              "on": "f",
+              "op": "p",
+              "guides": true
+            }
+          ],
+          "readoutOp": "p",
+          "readout": "$x \\ln(1 + \\frac ax) = {x*ln(1 + a/x)|3}$, $\\ (1 + \\frac ax)^x = {(1 + a/x)^x|3}$"
+        },
+        "caption": "$(1 + \\frac ax)^x$ für $a = 1$. Die grüne Linie liegt bei $e^a$."
       }
     },
     {

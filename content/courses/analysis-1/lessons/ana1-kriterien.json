@@ -31,6 +31,7 @@
       "md": "Die Reihe $\\sum_{n \\ge 1} \\tfrac{n^3}{2^n}$: weinrot die Glieder, orange die Teilsummen, grün gestrichelt die Summe $26$. Die Glieder wachsen am Anfang sogar. Konvergiert die Reihe trotzdem?",
       "widget": "sequence",
       "params": {
+        "stil": "fein",
         "term": "n^3/2^n",
         "mode": "both",
         "limit": 26,
@@ -43,9 +44,6 @@
         ],
         "readout": "$a_{{N|0}} = {a|4}$, $s_{{N|0}} = {s|4}$"
       },
-      "int": [
-        "N"
-      ],
       "timeline": [
         {
           "caption": "$a_1 = \\tfrac12$, $a_2 = 2$, $a_3 = \\tfrac{27}{8}$, $a_4 = 4$: Die Glieder werden zuerst größer.",
@@ -412,7 +410,14 @@
           "grund": "Zwischen $\\rho$ und $1$ braucht es Platz: Über $\\rho$ darf die Wurzel noch ein wenig liegen, unter $1$ muss die Vergleichsreihe bleiben. Der Mittelpunkt leistet beides, auch für $\\rho = 0$.",
           "stuetzt": [
             "ax-koerper"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "q": 1
+            },
+            "dur": 600,
+            "caption": "$q$ liegt genau in der Mitte zwischen $\\rho$ und $1$."
+          }
         },
         {
           "frage": "Was liefert der Limes superior mit dem Abstand $\\varepsilon := q - \\rho > 0$?",
@@ -435,7 +440,14 @@
           "stuetzt": [
             "def-limsup",
             "b8-1"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "n": 1
+            },
+            "dur": 600,
+            "caption": "Ab $n_0$ liegen alle Wurzeln unter $q$."
+          }
         },
         {
           "frage": "Wie wird aus der Schranke für die Wurzel eine Schranke für $|z_k|$?",
@@ -458,7 +470,14 @@
           "stuetzt": [
             "s-wurzel",
             "s-potenzmonotonie"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "m": 1
+            },
+            "dur": 1700,
+            "caption": "Hoch $k$ genommen: Aus den Wurzeln werden die Glieder $|z_k|$, aus der Linie $q$ wird die Kurve $q^k$."
+          }
         },
         {
           "frage": "Welche Vergleichsreihe nimmst du, und konvergiert sie?",
@@ -480,7 +499,10 @@
           "grund": "$q \\ge \\tfrac12 > 0$ und $q < 1$, also $|q| < 1$.",
           "stuetzt": [
             "s-geometrische-reihe"
-          ]
+          ],
+          "szene": {
+            "caption": "Unter der grünen Kurve steht eine konvergente geometrische Reihe."
+          }
         },
         {
           "frage": "Was schließt du daraus?",
@@ -502,7 +524,10 @@
           "grund": "Majorantenkriterium mit $a_k = q^k$, angewandt auf die Folge $(|z_k|)$.",
           "stuetzt": [
             "s-majorante"
-          ]
+          ],
+          "szene": {
+            "caption": "Ab $n_0$ liegen alle Glieder darunter: Die Kurve ist die Majorante."
+          }
         }
       ],
       "reinschrift": {
@@ -512,6 +537,164 @@
           "Die Schranke $|z_k| \\le q^k$ für $k \\ge n_0$ ist durch Potenzieren begründet.",
           "Geometrische Reihe und Majorantenkriterium sind genannt; das Ergebnis lautet absolute Konvergenz."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            0,
+            14.6
+          ],
+          "y": [
+            0,
+            1.15
+          ],
+          "xLabel": "k",
+          "vars": [
+            {
+              "name": "m",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "q",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "n",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "g",
+              "expr": "0.75^x",
+              "color": "green",
+              "label": "qᵏ",
+              "labelAt": 3.2,
+              "op": "m"
+            }
+          ],
+          "hlines": [
+            {
+              "y": 0.5,
+              "color": "accent",
+              "label": "ρ",
+              "op": "1 - m",
+              "links": true
+            },
+            {
+              "y": 0.75,
+              "color": "green",
+              "label": "q",
+              "op": "q*(1 - m)"
+            },
+            {
+              "y": 1,
+              "color": "gray",
+              "label": "1",
+              "op": "1 - m"
+            }
+          ],
+          "vlines": [
+            {
+              "x": 2.5,
+              "color": "orange",
+              "label": "n₀",
+              "op": "n"
+            }
+          ],
+          "points": [
+            {
+              "x": 1,
+              "y": "(1 - m)*0.85 + m*0.85",
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 2,
+              "y": "(1 - m)*0.875 + m*0.76562",
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 3,
+              "y": "(1 - m)*0.6167 + m*0.23454",
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 4,
+              "y": "(1 - m)*0.6875 + m*0.2234",
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 5,
+              "y": "(1 - m)*0.57 + m*0.06017",
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 6,
+              "y": "(1 - m)*0.625 + m*0.0596",
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 7,
+              "y": "(1 - m)*0.55 + m*0.01522",
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 8,
+              "y": "(1 - m)*0.5938 + m*0.01546",
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 9,
+              "y": "(1 - m)*0.5389 + m*0.00383",
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 10,
+              "y": "(1 - m)*0.575 + m*0.00395",
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 11,
+              "y": "(1 - m)*0.5318 + m*0.00096",
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 12,
+              "y": "(1 - m)*0.5625 + m*0.001",
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 13,
+              "y": "(1 - m)*0.5269 + m*0.00024",
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 14,
+              "y": "(1 - m)*0.5536 + m*0.00025",
+              "color": "accent",
+              "r": 4.4
+            }
+          ]
+        },
+        "caption": "Die Wurzeln $\\sqrt[k]{|z_k|}$. Ihr Limes superior ist $\\rho$, hier $0{,}5$."
       }
     },
     {
@@ -710,7 +893,10 @@
           "grund": "Zählergrad $1$, Nennergrad $3$: Die Glieder verhalten sich wie $k^{-2}$, und $\\sum k^{-2}$ konvergiert.",
           "stuetzt": [
             "s-reihe-ks"
-          ]
+          ],
+          "szene": {
+            "caption": "Sie fallen etwa wie $\\frac{1}{k^2}$, nicht wie eine geometrische Folge."
+          }
         },
         {
           "frage": "In welche Richtung schätzt du Zähler und Nenner ab, um eine Majorante zu bekommen?",
@@ -754,7 +940,14 @@
           "grund": "Zähler durch $2k$ ersetzt, Nenner durch $k^3$; gekürzt mit $k > 0$.",
           "stuetzt": [
             "ax-koerper"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "m": 1
+            },
+            "dur": 700,
+            "caption": "Die Kurve $\\frac{2}{k^2}$ liegt über allen Gliedern."
+          }
         },
         {
           "frage": "Womit sicherst du die Konvergenz von $\\sum_{k \\ge 1} \\tfrac{2}{k^2}$?",
@@ -776,7 +969,14 @@
           "grund": "Beispiel 10.11 vergleicht $k^{-2}$ mit der Teleskopreihe $\\sum \\tfrac{2}{k(k+1)}$.",
           "stuetzt": [
             "s-reihe-ks"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "z": 14
+            },
+            "dur": 1500,
+            "caption": "Unter der Lupe sieht man es auch weit draußen."
+          }
         },
         {
           "frage": "Was folgt für die Reihe?",
@@ -808,6 +1008,132 @@
           "Die Konvergenz von $\\sum \\tfrac{2}{k^2}$ ist mit Beispiel 10.11 begründet, nicht mit Quotient oder Nullfolge.",
           "Das Ergebnis lautet absolute Konvergenz nach dem Majorantenkriterium."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            0,
+            12.5
+          ],
+          "y": [
+            0,
+            2.2
+          ],
+          "xLabel": "k",
+          "vars": [
+            {
+              "name": "m",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "z",
+              "value": 1,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "g",
+              "expr": "2/x^2",
+              "domain": [
+                0.9,
+                12.5
+              ],
+              "color": "green",
+              "label": "2/k²",
+              "labelAt": 1.7,
+              "op": "m"
+            }
+          ],
+          "points": [
+            {
+              "x": 1,
+              "y": 1.0,
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 2,
+              "y": 0.33333,
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 3,
+              "y": 0.14286,
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 4,
+              "y": 0.07692,
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 5,
+              "y": 0.04762,
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 6,
+              "y": 0.03226,
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 7,
+              "y": 0.02326,
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 8,
+              "y": 0.01754,
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 9,
+              "y": 0.0137,
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 10,
+              "y": 0.01099,
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 11,
+              "y": 0.00901,
+              "color": "accent",
+              "r": 4.4
+            },
+            {
+              "x": 12,
+              "y": 0.00752,
+              "color": "accent",
+              "r": 4.4
+            }
+          ],
+          "lupe": {
+            "x": 8,
+            "y": 0.024,
+            "zoom": "z",
+            "r": 54,
+            "bei": [
+              0.68,
+              0.36
+            ]
+          }
+        },
+        "caption": "Die Glieder $\\frac{k + 1}{k^3 + 1}$."
       }
     },
     {
@@ -1058,6 +1384,7 @@
       "szene": {
         "widget": "sequence",
         "params": {
+          "stil": "fein",
           "term": "n/fact(n)^(1/n)",
           "mode": "terms",
           "nMax": 40,

@@ -35,6 +35,7 @@
       "md": "Stell dir alle denkbaren Situationen als Fläche vor. Im linken Kreis ist die Aussage $A$ wahr, im rechten die Aussage $B$. Jeder Junktor markiert dann einfach einen Teil der Fläche.",
       "widget": "venn",
       "params": {
+        "stil": "fein",
         "sets": 2,
         "labels": [
           "A wahr",
@@ -295,6 +296,7 @@
       "szene": {
         "widget": "venn",
         "params": {
+          "stil": "fein",
           "sets": 2,
           "labels": [
             "A wahr",
@@ -726,7 +728,14 @@
           "grund": "Die Aussage beginnt mit $\\forall x$.",
           "stuetzt": [
             "def-quantoren"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "v": 1
+            },
+            "dur": 500,
+            "caption": "Ein $x$ festhalten heißt: eine senkrechte Linie wählen."
+          }
         },
         {
           "frage": "Welches $y$ wählst du zu diesem $x$?",
@@ -748,7 +757,14 @@
           "grund": "$y$ darf von $x$ abhängen, weil $\\exists y$ hinter $\\forall x$ steht.",
           "stuetzt": [
             "def-quantoren"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "w": 1
+            },
+            "dur": 500,
+            "caption": "Der Punkt mit $y = x + 1$ liegt auf ihr, genau $1$ über der Diagonalen."
+          }
         },
         {
           "frage": "Wie zeigst du $y > x$?",
@@ -768,7 +784,14 @@
           ],
           "zeile": "Es ist $y - x = (x + 1) - x = 1 > 0$, also $y > x$. Da $x$ beliebig war, ist (a) bewiesen.",
           "grund": "$y > x$ heißt $y - x > 0$.",
-          "stuetzt": []
+          "stuetzt": [],
+          "szene": {
+            "to": {
+              "x0": 1.8
+            },
+            "dur": 1800,
+            "caption": "Das klappt für jedes $x$: Jede senkrechte Linie trifft den grünen Bereich."
+          }
         },
         {
           "frage": "Welche Aussage beweist du, um (b) zu widerlegen?",
@@ -791,7 +814,18 @@
           "stuetzt": [
             "def-quantoren",
             "def-junktoren"
-          ]
+          ],
+          "szene": {
+            "set": {
+              "v": 0,
+              "w": 0
+            },
+            "to": {
+              "h": 1
+            },
+            "dur": 600,
+            "caption": "Ein $y$ festhalten heißt: eine waagerechte Linie wählen. Für (b) müsste eine von ihnen ganz im Grünen liegen."
+          }
         },
         {
           "frage": "Welches $x$ wählst du zu einem beliebigen $y$?",
@@ -813,7 +847,17 @@
           "grund": "Zu jedem Kandidaten $y$ gibt es ein $x$, das nicht unter $y$ liegt; kein $y$ ist größer als alle $x$.",
           "stuetzt": [
             "def-quantoren"
-          ]
+          ],
+          "szene": {
+            "set": {
+              "q": 1
+            },
+            "to": {
+              "c": -1
+            },
+            "dur": 1600,
+            "caption": "Bei $x = y$ stößt sie an die Diagonale. Ab dort liegt sie nicht mehr im Grünen, egal wie hoch man sie legt."
+          }
         },
         {
           "frage": "Woran liegt es, dass (a) wahr und (b) falsch ist?",
@@ -835,7 +879,14 @@
           "grund": "$\\forall x\\ \\exists y$ und $\\exists y\\ \\forall x$ sind verschiedene Aussagen.",
           "stuetzt": [
             "def-quantoren"
-          ]
+          ],
+          "szene": {
+            "set": {
+              "v": 1,
+              "w": 1
+            },
+            "caption": "Jede senkrechte Linie trifft das Grüne, aber keine waagerechte liegt ganz darin."
+          }
         }
       ],
       "reinschrift": {
@@ -845,6 +896,141 @@
           "Für (b) ist die Verneinung $\\forall y\\ \\exists x: x \\ge y$ richtig gebildet (beide Quantoren gekippt, $>$ zu $\\ge$).",
           "Zu einem beliebigen $y$ ist ein passendes $x$ angegeben und $x \\ge y$ geprüft."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            -3,
+            3
+          ],
+          "y": [
+            -3,
+            4
+          ],
+          "xLabel": "x",
+          "yLabel": "y",
+          "vars": [
+            {
+              "name": "v",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "x0",
+              "value": -2,
+              "hidden": true
+            },
+            {
+              "name": "w",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "h",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "c",
+              "value": 2,
+              "hidden": true
+            },
+            {
+              "name": "q",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "d",
+              "expr": "x",
+              "color": "gray",
+              "label": "y = x",
+              "labelAt": -2.2
+            },
+            {
+              "name": "o",
+              "expr": "4",
+              "hidden": true
+            }
+          ],
+          "areas": [
+            {
+              "f": "o",
+              "base": "d",
+              "from": -3,
+              "to": 3,
+              "color": "green",
+              "opacity": 0.22
+            }
+          ],
+          "lines": [
+            {
+              "from": [
+                "x0",
+                -3
+              ],
+              "to": [
+                "x0",
+                4
+              ],
+              "color": "orange",
+              "op": "v"
+            },
+            {
+              "from": [
+                -3,
+                "c"
+              ],
+              "to": [
+                3,
+                "c"
+              ],
+              "color": "accent",
+              "op": "h"
+            },
+            {
+              "from": [
+                "c",
+                "c"
+              ],
+              "to": [
+                3,
+                "c"
+              ],
+              "color": "red",
+              "width": 6,
+              "op": "q"
+            }
+          ],
+          "points": [
+            {
+              "x": "x0",
+              "y": "x0",
+              "color": "orange",
+              "hohl": true,
+              "op": "v"
+            },
+            {
+              "x": "x0",
+              "y": "x0 + 1",
+              "color": "green",
+              "label": "(x, x + 1)",
+              "op": "w"
+            },
+            {
+              "x": "c",
+              "y": "c",
+              "color": "red",
+              "label": "x = y",
+              "op": "q"
+            }
+          ]
+        },
+        "caption": "Im grünen Bereich liegen alle Punkte $(x, y)$ mit $y > x$."
       }
     },
     {

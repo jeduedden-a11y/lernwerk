@@ -28,6 +28,7 @@
       "md": "Die Kurve zeigt für jeden Punkt $x$ seinen Abstand $\\operatorname{dist}(x, M)$ zur Menge $M = [0, 1] \\cup \\{4\\}$, die dick auf der Achse liegt. Die gestrichelte Linie liegt auf der Höhe $r$; grün sind alle $x$, deren Abstand kleiner als $r$ ist.",
       "widget": "plot",
       "params": {
+        "stil": "fein",
         "x": [
           -2,
           6
@@ -44,6 +45,11 @@
             "min": 0,
             "max": 2,
             "value": 0.5,
+            "hidden": true
+          },
+          {
+            "name": "q",
+            "value": 0,
             "hidden": true
           }
         ],
@@ -64,7 +70,8 @@
               0
             ],
             "color": "accent",
-            "width": 7
+            "width": 7,
+            "enden": "[]"
           }
         ],
         "points": [
@@ -72,6 +79,14 @@
             "x": 4,
             "y": 0,
             "color": "accent"
+          },
+          {
+            "x": 2.5,
+            "on": "f",
+            "color": "orange",
+            "hohl": true,
+            "label": "2,5",
+            "op": "q"
           }
         ],
         "hlines": [
@@ -108,7 +123,8 @@
         {
           "caption": "Bei $r = 1{,}5$ stoßen die Streifen bei $2{,}5$ zusammen. Genau dieser Punkt fehlt aber: Sein Abstand zu $M$ ist $1{,}5$, also nicht kleiner als $r$.",
           "to": {
-            "r": 1.5
+            "r": 1.5,
+            "q": 1
           },
           "dur": 1400,
           "hold": 7000
@@ -116,7 +132,8 @@
         {
           "caption": "Bei $r = 1{,}8$ ist die Lücke zu. Die Punkte mit Abstand unter $r$ bilden das eine Intervall $(-r, 4 + r)$.",
           "to": {
-            "r": 1.8
+            "r": 1.8,
+            "q": 0
           },
           "dur": 1400
         }
@@ -246,7 +263,14 @@
           ],
           "zeile": "Wir zeigen zuerst $\\operatorname{dist}(x, M) - \\operatorname{dist}(y, M) \\le d(x, y)$ für beliebige $x, y \\in X$.",
           "grund": "$|a| \\le c$ heißt $a \\le c$ und $-a \\le c$. Die Hälfte ohne Betrag lässt sich direkt mit dem Infimum angehen.",
-          "stuetzt": []
+          "stuetzt": [],
+          "szene": {
+            "to": {
+              "d": 1
+            },
+            "dur": 700,
+            "caption": "Weinrot der Abstand von $x$ zu $M$, türkis der von $y$. Um wie viel können sie sich unterscheiden?"
+          }
         },
         {
           "frage": "Was weißt du über $\\operatorname{dist}(x, M)$ im Vergleich zu einem einzelnen Abstand $d(x, m)$, $m \\in M$?",
@@ -269,7 +293,14 @@
           "stuetzt": [
             "def-dist",
             "def-supremum"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "m": 1
+            },
+            "dur": 600,
+            "caption": "Zu einem bestimmten $m \\in M$ ist es von $x$ aus mindestens so weit wie zu $M$ selbst."
+          }
         },
         {
           "frage": "Wie bringst du $y$ in die Abschätzung von $d(x, m)$?",
@@ -291,7 +322,14 @@
           "grund": "Dreiecksungleichung mit dem Zwischenpunkt $y$.",
           "stuetzt": [
             "def-metrik"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "u": 1
+            },
+            "dur": 600,
+            "caption": "Der Umweg über $y$ ist noch länger."
+          }
         },
         {
           "frage": "Es gilt $\\operatorname{dist}(x, M) - d(x, y) \\le d(y, m)$ für alle $m \\in M$. Was folgt daraus?",
@@ -314,7 +352,10 @@
           "stuetzt": [
             "def-supremum",
             "def-dist"
-          ]
+          ],
+          "szene": {
+            "caption": "Liegt $m$ möglichst nah an $y$, dann ist der Umweg genau $d(x, y) + \\operatorname{dist}(y, M)$."
+          }
         },
         {
           "frage": "Wie kommst du von dieser Ungleichung zum Betrag?",
@@ -336,7 +377,10 @@
           "grund": "Die Rechnung der Züge 2 bis 4 gilt für beliebige $x, y$; die Metrik ist symmetrisch.",
           "stuetzt": [
             "def-metrik"
-          ]
+          ],
+          "szene": {
+            "caption": "Von $y$ aus geht derselbe Vergleich mit dem Umweg über $x$."
+          }
         },
         {
           "frage": "Welche Wahl von $M$ liefert die untere Dreiecksungleichung?",
@@ -358,7 +402,14 @@
           "grund": "Das Infimum einer einpunktigen Menge ist ihr einziges Element.",
           "stuetzt": [
             "def-dist"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "r": 0.03
+            },
+            "dur": 1700,
+            "caption": "Schrumpft $M$ auf einen Punkt $z$, bleibt ein Dreieck, und die Aussage ist die untere Dreiecksungleichung."
+          }
         }
       ],
       "reinschrift": {
@@ -369,6 +420,170 @@
           "Beide Richtungen gezeigt, die zweite durch Vertauschen von $x$ und $y$ mit der Symmetrie von $d$.",
           "Sonderfall $M = \\{z\\}$ mit $\\operatorname{dist}(x, \\{z\\}) = d(x, z)$ für die untere Dreiecksungleichung."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            0,
+            5.6
+          ],
+          "y": [
+            0,
+            3.2
+          ],
+          "achsen": false,
+          "grid": false,
+          "height": 218,
+          "vars": [
+            {
+              "name": "r",
+              "value": 0.9,
+              "hidden": true
+            },
+            {
+              "name": "d",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "m",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "u",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "mo",
+              "expr": "(1.5) + sqrt(max(0, (r)^2 - (x - (4.4))^2))",
+              "domain": [
+                "(4.4) - (r)",
+                "(4.4) + (r)"
+              ],
+              "color": "accent",
+              "samples": 160
+            },
+            {
+              "name": "mu",
+              "expr": "(1.5) - sqrt(max(0, (r)^2 - (x - (4.4))^2))",
+              "domain": [
+                "(4.4) - (r)",
+                "(4.4) + (r)"
+              ],
+              "color": "accent",
+              "samples": 160
+            }
+          ],
+          "areas": [
+            {
+              "f": "mo",
+              "base": "mu",
+              "from": "(4.4) - (r)",
+              "to": "(4.4) + (r)",
+              "color": "accent",
+              "opacity": 0.2
+            }
+          ],
+          "lines": [
+            {
+              "from": [
+                0.6,
+                0.8
+              ],
+              "to": [
+                "4.4 - 0.983*r",
+                "1.5 - 0.181*r"
+              ],
+              "color": "accent",
+              "width": 3,
+              "op": "d"
+            },
+            {
+              "from": [
+                1.6,
+                2.6
+              ],
+              "to": [
+                "4.4 - 0.931*r",
+                "1.5 + 0.366*r"
+              ],
+              "color": "teal",
+              "width": 3,
+              "op": "d"
+            },
+            {
+              "from": [
+                0.6,
+                0.8
+              ],
+              "to": [
+                "4.4 - 0.931*r",
+                "1.5 + 0.366*r"
+              ],
+              "color": "gray",
+              "width": 2,
+              "dashed": true,
+              "op": "m"
+            },
+            {
+              "from": [
+                0.6,
+                0.8
+              ],
+              "to": [
+                1.6,
+                2.6
+              ],
+              "color": "orange",
+              "width": 3,
+              "op": "u"
+            }
+          ],
+          "labels": [
+            {
+              "x": 4.55,
+              "y": 1.45,
+              "text": "M",
+              "color": "accent",
+              "op": "r > 0.5 ? 1 : 0"
+            }
+          ],
+          "points": [
+            {
+              "x": 0.6,
+              "y": 0.8,
+              "color": "label",
+              "label": "x"
+            },
+            {
+              "x": 1.6,
+              "y": 2.6,
+              "color": "label",
+              "label": "y"
+            },
+            {
+              "x": "4.4 - 0.931*r",
+              "y": "1.5 + 0.366*r",
+              "color": "teal",
+              "label": "m",
+              "op": "r < 0.2 ? 0 : m"
+            },
+            {
+              "x": 4.4,
+              "y": 1.5,
+              "color": "accent",
+              "label": "z",
+              "op": "r < 0.2 ? 1 : 0"
+            }
+          ]
+        },
+        "caption": "Zwei Punkte $x$, $y$ und eine Menge $M$."
       }
     },
     {
@@ -389,6 +604,7 @@
       "szene": {
         "widget": "plot",
         "params": {
+          "stil": "fein",
           "x": [
             -1.4,
             2.4
@@ -644,6 +860,7 @@
       "szene": {
         "widget": "plot",
         "params": {
+          "stil": "fein",
           "x": [
             -2,
             6
@@ -683,7 +900,8 @@
                 0
               ],
               "color": "accent",
-              "width": 7
+              "width": 7,
+              "enden": "[]"
             }
           ],
           "points": [
@@ -855,7 +1073,14 @@
           "grund": "Die Aussage hängt von $n \\in \\N$ ab, und Teil (i) führt von zwei auf eine Menge mehr.",
           "stuetzt": [
             "ax-induktion"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "a": 1
+            },
+            "dur": 500,
+            "caption": "Bei einer Menge ist nichts zu zeigen."
+          }
         },
         {
           "frage": "Was nimmst du im Induktionsschritt an?",
@@ -877,7 +1102,14 @@
           "grund": "Induktionsannahme; der Schritt zeigt die Formel für $n + 1$.",
           "stuetzt": [
             "ax-induktion"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "b": 1
+            },
+            "dur": 500,
+            "caption": "Für die ersten $n$ Mengen, hier $n = 2$, gelte: Es zählt der kürzeste der einzelnen Abstände."
+          }
         },
         {
           "frage": "Wie zerlegst du die Vereinigung, damit Teil (i) greift?",
@@ -897,7 +1129,14 @@
           ],
           "zeile": "Es ist $\\bigcup_{i=1}^{n+1} M_i = P \\cup M_{n+1}$ mit $P := \\bigcup_{i=1}^{n} M_i$; beide Teile sind nichtleer.",
           "grund": "Die Vereinigung ist assoziativ, und $P \\supset M_1 \\ne \\emptyset$.",
-          "stuetzt": []
+          "stuetzt": [],
+          "szene": {
+            "to": {
+              "c": 1
+            },
+            "dur": 600,
+            "caption": "Eine weitere Menge kommt dazu. Die alten bilden zusammen den Teil $P$."
+          }
         },
         {
           "frage": "Was liefert Teil (i) für $P \\cup M_{n+1}$?",
@@ -919,7 +1158,14 @@
           "grund": "Teil (i) mit den nichtleeren Mengen $P$ und $M_{n+1}$.",
           "stuetzt": [
             "b6-1a"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "l": 1
+            },
+            "dur": 500,
+            "caption": "Verglichen wird nur noch der Abstand zu $P$ mit dem Abstand zur neuen Menge."
+          }
         },
         {
           "frage": "Wie wird daraus das Minimum über alle $n + 1$ Abstände?",
@@ -942,7 +1188,18 @@
           "stuetzt": [
             "ax-induktion",
             "def-dist"
-          ]
+          ],
+          "szene": {
+            "set": {
+              "g": 1,
+              "e": 0.1
+            },
+            "to": {
+              "e": 0.939
+            },
+            "dur": 1700,
+            "caption": "Ein Kreis um $x$ wächst, bis er die Vereinigung berührt. Er berührt sie bei der nächsten der Mengen."
+          }
         }
       ],
       "reinschrift": {
@@ -952,6 +1209,250 @@
           "Zerlegung $\\bigcup_{i=1}^{n+1} M_i = \\big(\\bigcup_{i=1}^{n} M_i\\big) \\cup M_{n+1}$ in zwei nichtleere Teile, dann Teil (i).",
           "Induktionsannahme eingesetzt und $\\min\\{\\min_{i \\le n} a_i, a_{n+1}\\} = \\min_{i \\le n+1} a_i$ benutzt."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            0,
+            5.2
+          ],
+          "y": [
+            0,
+            3.3
+          ],
+          "achsen": false,
+          "grid": false,
+          "height": 239,
+          "vars": [
+            {
+              "name": "a",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "b",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "c",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "l",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "g",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "e",
+              "value": 0.1,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "po",
+              "expr": "(2.6) + sqrt(max(0, (0.5)^2 - (x - (1.2))^2))",
+              "domain": [
+                "(1.2) - (0.5)",
+                "(1.2) + (0.5)"
+              ],
+              "color": "accent",
+              "samples": 160
+            },
+            {
+              "name": "pu",
+              "expr": "(2.6) - sqrt(max(0, (0.5)^2 - (x - (1.2))^2))",
+              "domain": [
+                "(1.2) - (0.5)",
+                "(1.2) + (0.5)"
+              ],
+              "color": "accent",
+              "samples": 160
+            },
+            {
+              "name": "qo",
+              "expr": "(2.3) + sqrt(max(0, (0.6)^2 - (x - (3.9))^2))",
+              "domain": [
+                "(3.9) - (0.6)",
+                "(3.9) + (0.6)"
+              ],
+              "color": "accent",
+              "samples": 160
+            },
+            {
+              "name": "qu",
+              "expr": "(2.3) - sqrt(max(0, (0.6)^2 - (x - (3.9))^2))",
+              "domain": [
+                "(3.9) - (0.6)",
+                "(3.9) + (0.6)"
+              ],
+              "color": "accent",
+              "samples": 160
+            },
+            {
+              "name": "so",
+              "expr": "(0.6) + sqrt(max(0, (0.45)^2 - (x - (3.4))^2))",
+              "domain": [
+                "(3.4) - (0.45)",
+                "(3.4) + (0.45)"
+              ],
+              "color": "teal",
+              "samples": 160,
+              "op": "c"
+            },
+            {
+              "name": "su",
+              "expr": "(0.6) - sqrt(max(0, (0.45)^2 - (x - (3.4))^2))",
+              "domain": [
+                "(3.4) - (0.45)",
+                "(3.4) + (0.45)"
+              ],
+              "color": "teal",
+              "samples": 160,
+              "op": "c"
+            },
+            {
+              "name": "ko",
+              "expr": "(1.3) + sqrt(max(0, (e)^2 - (x - (2.2))^2))",
+              "domain": [
+                "(2.2) - (e)",
+                "(2.2) + (e)"
+              ],
+              "color": "green",
+              "samples": 160,
+              "dashed": true,
+              "op": "g"
+            },
+            {
+              "name": "ku",
+              "expr": "(1.3) - sqrt(max(0, (e)^2 - (x - (2.2))^2))",
+              "domain": [
+                "(2.2) - (e)",
+                "(2.2) + (e)"
+              ],
+              "color": "green",
+              "samples": 160,
+              "dashed": true,
+              "op": "g"
+            }
+          ],
+          "areas": [
+            {
+              "f": "po",
+              "base": "pu",
+              "from": "(1.2) - (0.5)",
+              "to": "(1.2) + (0.5)",
+              "color": "accent",
+              "opacity": 0.2
+            },
+            {
+              "f": "qo",
+              "base": "qu",
+              "from": "(3.9) - (0.6)",
+              "to": "(3.9) + (0.6)",
+              "color": "accent",
+              "opacity": 0.2
+            },
+            {
+              "f": "so",
+              "base": "su",
+              "from": "(3.4) - (0.45)",
+              "to": "(3.4) + (0.45)",
+              "color": "teal",
+              "opacity": 0.2,
+              "op": "c"
+            },
+            {
+              "f": "ko",
+              "base": "ku",
+              "from": "(2.2) - (e)",
+              "to": "(2.2) + (e)",
+              "color": "green",
+              "opacity": 0.1,
+              "op": "g"
+            }
+          ],
+          "lines": [
+            {
+              "from": [
+                2.2,
+                1.3
+              ],
+              "to": [
+                1.5,
+                2.2
+              ],
+              "color": "accent",
+              "width": 3,
+              "op": "a"
+            },
+            {
+              "from": [
+                2.2,
+                1.3
+              ],
+              "to": [
+                3.383,
+                1.996
+              ],
+              "color": "accent",
+              "width": 3,
+              "op": "b"
+            },
+            {
+              "from": [
+                2.2,
+                1.3
+              ],
+              "to": [
+                3.011,
+                0.827
+              ],
+              "color": "teal",
+              "width": 3,
+              "op": "l"
+            }
+          ],
+          "labels": [
+            {
+              "x": 1.2,
+              "y": 2.62,
+              "text": "M₁",
+              "color": "accent"
+            },
+            {
+              "x": 3.95,
+              "y": 2.3,
+              "text": "M₂",
+              "color": "accent"
+            },
+            {
+              "x": 3.45,
+              "y": 0.58,
+              "text": "M₃",
+              "color": "teal",
+              "op": "c"
+            }
+          ],
+          "points": [
+            {
+              "x": 2.2,
+              "y": 1.3,
+              "color": "label",
+              "label": "x"
+            }
+          ]
+        },
+        "caption": "Ein Punkt $x$ und zwei Mengen."
       }
     },
     {
@@ -973,6 +1474,7 @@
       "szene": {
         "widget": "plot",
         "params": {
+          "stil": "fein",
           "x": [
             -1,
             2.2
@@ -1016,7 +1518,8 @@
                 0
               ],
               "color": "accent",
-              "width": 6
+              "width": 6,
+              "enden": "[]"
             }
           ],
           "hlines": [

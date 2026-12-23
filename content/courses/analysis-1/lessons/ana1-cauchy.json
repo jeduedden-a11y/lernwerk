@@ -31,6 +31,7 @@
       "md": "Die Folge $a_n = (-1)^n\\left(1 + \\tfrac1n\\right)$ springt hin und her. Gerade Glieder sind orange, ungerade weinrot.",
       "widget": "sequence",
       "params": {
+        "stil": "fein",
         "term": "(-1)^n*(1 + 1/n)",
         "highlight": "parity",
         "nMax": 40,
@@ -39,11 +40,33 @@
           -2.2,
           1.8
         ],
-        "readout": "$a_{{N|0}} = {a|4}$"
+        "readout": "$a_{{N|0}} = {a|4}$",
+        "op": "1 - 0.8*f*(1 - (-1)^n)/2",
+        "vars": [
+          {
+            "name": "f",
+            "value": 0,
+            "hidden": true
+          },
+          {
+            "name": "h",
+            "value": 0,
+            "hidden": true
+          }
+        ],
+        "ziele": [
+          {
+            "y": 1,
+            "label": "1",
+            "op": "h"
+          },
+          {
+            "y": -1,
+            "label": "−1",
+            "op": "h"
+          }
+        ]
       },
-      "int": [
-        "N"
-      ],
       "timeline": [
         {
           "caption": "$a_1 = -2$, $a_2 = 1{,}5$, $a_3 \\approx -1{,}33$ … Die Folge selbst konvergiert nicht: Sie springt immer zwischen zwei Bereichen.",
@@ -55,15 +78,18 @@
         {
           "caption": "Nimmt man aber nur die geraden Glieder, also $a_2, a_4, a_6, \\dots$, entsteht eine **Teilfolge**, die gegen $1$ konvergiert. Die ungeraden Glieder bilden eine Teilfolge, die gegen $-1$ konvergiert.",
           "to": {
-            "N": 24
+            "N": 24,
+            "f": 1
           },
           "dur": 2400,
           "hold": 6500
         },
         {
-          "caption": "$1$ und $-1$ heißen **Häufungspunkte** der Folge: Sie sind Grenzwerte von Teilfolgen. Die Folge selbst hat keinen Grenzwert, aber zwei Ziele.",
+          "caption": "$1$ und $-1$ heißen **Häufungspunkte** der Folge: Sie sind Grenzwerte von Teilfolgen. Rechts auf der Werteachse sieht man, wie sich die Marken dort drängen. Die Folge selbst hat keinen Grenzwert, aber zwei Ziele.",
           "to": {
-            "N": 40
+            "N": 40,
+            "f": 0,
+            "h": 1
           },
           "dur": 1600,
           "hold": 6000
@@ -94,6 +120,7 @@
       "md": "$a_n = (-1)^n \\dfrac{n}{n+1}$. Ziehe $n$ hoch und beobachte, wohin die orangen Punkte (gerade $n$) und die weinroten (ungerade $n$) streben.",
       "widget": "sequence",
       "params": {
+        "stil": "fein",
         "term": "(-1)^n*n/(n+1)",
         "highlight": "parity",
         "nMax": 40,
@@ -294,6 +321,7 @@
       "szene": {
         "widget": "index-raster",
         "params": {
+          "stil": "fein",
           "bis": 12,
           "reihen": [
             {
@@ -486,6 +514,7 @@
       "szene": {
         "widget": "sequence",
         "params": {
+          "stil": "fein",
           "term": "(-1)^n*(1 + 1/n)",
           "highlight": "parity",
           "nMax": 30,
@@ -722,7 +751,10 @@
           ],
           "zeile": "Für gerade $n$ ist $a_n = (\\tfrac52)^n$, für ungerade $n$ ist $a_n = (\\tfrac12)^n$.",
           "grund": "$\\tfrac32 + 1 = \\tfrac52$ und $\\tfrac32 - 1 = \\tfrac12$.",
-          "stuetzt": []
+          "stuetzt": [],
+          "szene": {
+            "caption": "Gerade $n$: $(\\frac52)^n$ wächst über alles. Ungerade $n$: $(\\frac12)^n$ fällt."
+          }
         },
         {
           "frage": "Welcher Häufungspunkt ist sofort zu sehen?",
@@ -745,7 +777,14 @@
           "stuetzt": [
             "s-geometrische-folge",
             "def-haeufungspunkt"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "h": 1
+            },
+            "dur": 600,
+            "caption": "Die ungeraden Glieder gehen gegen $0$."
+          }
         },
         {
           "frage": "Ist $H = \\set{0}$ damit gezeigt?",
@@ -789,7 +828,14 @@
           "grund": "Satz 9.6: Konvergente Folgen sind beschränkt.",
           "stuetzt": [
             "s-beschraenkt"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "c": 1
+            },
+            "dur": 600,
+            "caption": "Eine konvergente Teilfolge bleibt unter einer Schranke $C$."
+          }
         },
         {
           "frage": "Warum ist $n_k$ für große $k$ ungerade?",
@@ -812,7 +858,10 @@
           "stuetzt": [
             "s-teilindex",
             "s-geometrische-folge"
-          ]
+          ],
+          "szene": {
+            "caption": "Die geraden Glieder liegen ab einer Stelle alle darüber. Die Teilfolge kann nur endlich viele von ihnen enthalten."
+          }
         },
         {
           "frage": "Wie folgt jetzt $h = 0$?",
@@ -836,7 +885,10 @@
             "s-einschliessung",
             "s-teilindex",
             "s-eindeutig"
-          ]
+          ],
+          "szene": {
+            "caption": "Übrig bleiben ungerade Glieder, und die gehen gegen $0$."
+          }
         }
       ],
       "reinschrift": {
@@ -846,6 +898,47 @@
           "Für eine beliebige konvergente Teilfolge: beschränkt, also mit $n_k \\ge k$ ab einem $K$ nur ungerade Indizes.",
           "$h = 0$ folgt aus $(\\tfrac12)^{n_k} \\le (\\tfrac12)^k$ und der Eindeutigkeit; $\\infty$ zählt nicht als Häufungspunkt."
         ]
+      },
+      "szene": {
+        "widget": "sequence",
+        "params": {
+          "stil": "fein",
+          "term": "(1.5 + (-1)^n)^n",
+          "nMax": 14,
+          "n": 14,
+          "nSlider": false,
+          "highlight": "parity",
+          "yRange": [
+            -0.6,
+            8
+          ],
+          "vars": [
+            {
+              "name": "h",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "c",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "ziele": [
+            {
+              "y": 0,
+              "label": "0",
+              "op": "h"
+            },
+            {
+              "y": 5,
+              "label": "C",
+              "op": "c"
+            }
+          ],
+          "readout": "Orange die geraden, weinrot die ungeraden $n$"
+        },
+        "caption": "Zwei Muster in einer Folge: Die geraden Glieder verlassen das Bild schon ab $n = 4$ nach oben."
       }
     },
     {
@@ -865,6 +958,7 @@
       "szene": {
         "widget": "index-raster",
         "params": {
+          "stil": "fein",
           "bis": 12,
           "reihen": [
             {
@@ -952,6 +1046,7 @@
       "szene": {
         "widget": "index-raster",
         "params": {
+          "stil": "fein",
           "bis": 12,
           "reihen": [
             {
@@ -1079,6 +1174,7 @@
       "szene": {
         "widget": "index-raster",
         "params": {
+          "stil": "fein",
           "bis": 12,
           "reihen": [
             {
@@ -1147,6 +1243,7 @@
       "szene": {
         "widget": "index-raster",
         "params": {
+          "stil": "fein",
           "bis": 12,
           "reihen": [
             {
@@ -1267,6 +1364,7 @@
       "szene": {
         "widget": "index-raster",
         "params": {
+          "stil": "fein",
           "bis": 12,
           "reihen": [
             {
@@ -1476,6 +1574,7 @@
       "szene": {
         "widget": "metrik-folgen",
         "params": {
+          "stil": "fein",
           "modus": "ausreisser",
           "spur": 12,
           "eps": 1

@@ -32,6 +32,7 @@
       "md": "Die Glieder $a_n = \\tfrac{3n+1}{n+2}$ steigen von unten auf $3$ zu. Wie groß muss $N$ zu einer Toleranz $\\varepsilon$ sein? Man liest es nicht ab, man rechnet es aus.",
       "widget": "epsilon-band",
       "params": {
+        "stil": "fein",
         "f": "(3*n+1)/(n+2)",
         "limit": 3,
         "nMax": 40,
@@ -42,9 +43,6 @@
           3.6
         ]
       },
-      "int": [
-        "n0"
-      ],
       "timeline": [
         {
           "caption": "Der Abstand zum Grenzwert ist $|a_n - 3| = \\tfrac{5}{n+2}$. Bei $\\varepsilon = 0{,}5$ heißt $\\tfrac{5}{n+2} < 0{,}5$ dasselbe wie $n > 8$: Ab $N = 9$ liegt alles im Streifen.",
@@ -97,6 +95,7 @@
       "md": "Die Folge $a_n = \\tfrac{n+1}{n}$ konvergiert gegen 1. Bei festem $\\varepsilon = 0{,}08$: Wähle das **kleinste** $n_0$, ab dem alle Glieder im Band liegen.",
       "widget": "epsilon-band",
       "params": {
+        "stil": "fein",
         "f": "(n+1)/n",
         "limit": 1,
         "nMax": 30,
@@ -687,6 +686,7 @@
       "szene": {
         "widget": "epsilon-band",
         "params": {
+          "stil": "fein",
           "f": "(n^2+1)/(2*n^2+n)",
           "limit": 0.5,
           "nMax": 30,
@@ -938,6 +938,7 @@
       "szene": {
         "widget": "epsilon-band",
         "params": {
+          "stil": "fein",
           "f": "n^(1/n)",
           "limit": 1,
           "nMax": 60,
@@ -1142,7 +1143,15 @@
           "grund": "Aus $1 \\le a \\le n$ folgt die Kette, denn die $n$-te Wurzel erhält die Ordnung (Satz 4.6).",
           "stuetzt": [
             "s-potenzen"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "g": 1,
+              "n": 6
+            },
+            "dur": 900,
+            "caption": "Ab $n \\ge a$ liegt $\\sqrt[n]{a}$ zwischen $1$ und der grauen Kurve $\\sqrt[n]{n}$."
+          }
         },
         {
           "frage": "Teil (i) liefert zu $\\varepsilon > 0$ eine Schwelle $N_1$. Welche Schwelle nimmst du in Fall 1?",
@@ -1165,7 +1174,14 @@
           "stuetzt": [
             "def-konvergenz",
             "s-archimedes"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "n": 28
+            },
+            "dur": 2000,
+            "caption": "Die graue Kurve sinkt gegen $1$ und nimmt $\\sqrt[n]{a}$ mit."
+          }
         },
         {
           "frage": "Wie führst du den Fall $0 < a < 1$ auf Fall 1 zurück?",
@@ -1187,7 +1203,18 @@
           "grund": "Rechenregeln für Wurzeln (Satz 4.6); aus $a < 1$ folgt $\\sqrt[n]{a} < \\sqrt[n]{1} = 1$.",
           "stuetzt": [
             "s-potenzen"
-          ]
+          ],
+          "szene": {
+            "set": {
+              "g": 0,
+              "n": 1
+            },
+            "to": {
+              "a": 0.25
+            },
+            "dur": 1300,
+            "caption": "Für $a < 1$, hier $a = \\frac14$, kommt die Folge von unten."
+          }
         },
         {
           "frage": "Wie schätzt du $|\\sqrt[n]{a} - 1|$ in Fall 2 ab?",
@@ -1209,7 +1236,17 @@
           "grund": "$\\sqrt[n]{a}\\,\\sqrt[n]{b} = 1$ und $0 < \\sqrt[n]{a} < 1$; dann Vergleich mit einer Nullfolge (Bemerkung 9.19).",
           "stuetzt": [
             "def-konvergenz"
-          ]
+          ],
+          "szene": {
+            "set": {
+              "b": 1
+            },
+            "to": {
+              "n": 28
+            },
+            "dur": 2000,
+            "caption": "Türkis ist die Folge zu $b = \\frac1a$. Ihr Abstand zu $1$ ist immer der größere."
+          }
         }
       ],
       "reinschrift": {
@@ -1219,6 +1256,98 @@
           "In Fall 2 ist $b = \\tfrac1a$ gesetzt und $1 - \\sqrt[n]{a} \\le \\sqrt[n]{b} - 1$ begründet.",
           "Beide Fälle enden mit dem Vergleich gegen eine Nullfolge, aus Teil (i) beziehungsweise aus Fall 1."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            0,
+            30
+          ],
+          "y": [
+            0,
+            4.3
+          ],
+          "xLabel": "n",
+          "vars": [
+            {
+              "name": "a",
+              "value": 4,
+              "hidden": true
+            },
+            {
+              "name": "n",
+              "value": 1,
+              "hidden": true
+            },
+            {
+              "name": "g",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "b",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "f",
+              "expr": "a^(1/x)",
+              "domain": [
+                1,
+                30
+              ],
+              "label": "a^{1/n}",
+              "labelAt": 3
+            },
+            {
+              "name": "h",
+              "expr": "x^(1/x)",
+              "domain": [
+                1,
+                30
+              ],
+              "color": "gray",
+              "op": "g",
+              "label": "n^{1/n}",
+              "labelAt": 11
+            },
+            {
+              "name": "i",
+              "expr": "(1/a)^(1/x)",
+              "domain": [
+                1,
+                30
+              ],
+              "color": "teal",
+              "dashed": true,
+              "op": "b",
+              "label": "(1/a)^{1/n}",
+              "labelAt": 3
+            }
+          ],
+          "hlines": [
+            {
+              "y": 1,
+              "color": "green"
+            }
+          ],
+          "points": [
+            {
+              "x": "n",
+              "y": 0,
+              "color": "orange",
+              "on": "f",
+              "spur": {
+                "var": "n"
+              }
+            }
+          ]
+        },
+        "caption": "$\\sqrt[n]{a}$ für $a = 4$. Die grüne Linie liegt bei $1$."
       }
     },
     {
@@ -1240,6 +1369,7 @@
       "szene": {
         "widget": "metrik-folgen",
         "params": {
+          "stil": "fein",
           "spur": 7,
           "n": 3,
           "paare": 1
@@ -1500,7 +1630,14 @@
           "stuetzt": [
             "def-beschraenkt",
             "def-norm"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "c": 1
+            },
+            "dur": 600,
+            "caption": "Alle Werte bleiben zwischen $-C$ und $C$."
+          }
         },
         {
           "frage": "Womit beginnt die eigentliche Abschätzung?",
@@ -1544,7 +1681,14 @@
           "grund": "Homogenität der Norm, dann die Schranke $C$.",
           "stuetzt": [
             "def-norm"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "t": 1
+            },
+            "dur": 1800,
+            "caption": "Mit $r_n$ multipliziert wird jedes Glied gestaucht, und zwar umso stärker, je kleiner $|r_n|$ ist."
+          }
         },
         {
           "frage": "Welche Schranke brauchst du für $|r_n|$?",
@@ -1566,7 +1710,17 @@
           "grund": "$r_n \\to 0$, angewandt mit der Toleranz $\\tfrac{\\varepsilon}{C} > 0$. Deshalb musste $C > 0$ sein.",
           "stuetzt": [
             "def-konvergenz"
-          ]
+          ],
+          "szene": {
+            "set": {
+              "c": 0
+            },
+            "to": {
+              "e": 0.25
+            },
+            "dur": 800,
+            "caption": "Der Streifen mit Radius $\\varepsilon$ um $0$."
+          }
         },
         {
           "frage": "Welche Zeile schließt den Beweis?",
@@ -1588,7 +1742,10 @@
           "grund": "Homogenität und Schranke $C$ (Zeile 4), dann $|r_n| < \\tfrac{\\varepsilon}{C}$ für $n \\ge N$ (Zeile 5). Im Fall $v_n \\to 0$ tauschen $|r_n|$ und $\\|v_n\\|$ die Rollen: $|r_n| \\le C$ und $\\|v_n\\| < \\tfrac{\\varepsilon}{C}$.",
           "stuetzt": [
             "def-konvergenz"
-          ]
+          ],
+          "szene": {
+            "caption": "Ab einem $N$ liegen alle Produkte im Streifen."
+          }
         }
       ],
       "reinschrift": {
@@ -1608,6 +1765,53 @@
           "Die Homogenität $\\|r_n v_n\\| = |r_n|\\,\\|v_n\\|$ ist benutzt.",
           "$N$ kommt aus $r_n \\to 0$ mit der Toleranz $\\tfrac{\\varepsilon}{C}$, und für $n \\ge N$ steht $\\|r_n v_n\\| < \\varepsilon$ da."
         ]
+      },
+      "szene": {
+        "widget": "sequence",
+        "params": {
+          "stil": "fein",
+          "term": "cos(2*n)*((1 - t) + t*2.2/n)",
+          "nMax": 30,
+          "nSlider": false,
+          "yRange": [
+            -1.4,
+            1.4
+          ],
+          "vars": [
+            {
+              "name": "t",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "e",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "c",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "limit": 0,
+          "limitLabel": "0",
+          "eps": "e",
+          "ziele": [
+            {
+              "y": 1,
+              "label": "C",
+              "op": "c"
+            },
+            {
+              "y": -1,
+              "label": "−C",
+              "op": "c"
+            }
+          ],
+          "readout": "$n = 1, \\dots, {N|0}$"
+        },
+        "caption": "Eine beschränkte Folge $v_n$. Sie muss nicht konvergieren."
       }
     },
     {

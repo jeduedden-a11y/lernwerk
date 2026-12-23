@@ -329,6 +329,7 @@ Die Parameter stehen jeweils als Kommentar über dem Widget in `content/runtime/
 | `graph.js` | `plot` (Funktionen mit Reglern, ziehbare Punkte, Tangenten, Sekanten, Flächen, Riemann-Summen, ε-Bänder), `curves` (verschiebbare Geraden mit Schnittpunkten, Flächen, Punkt setzen, für Ökonomik) |
 | `analysis.js` | `numberline`, `epsilon-band`, `nested-intervals`, `truth-table`, `induction` |
 | `analysis2.js` | `sequence` (Folgen und Reihen), `venn`, `mapping`, `cantor` (Zickzack und Diagonale), `complex` (Summe, Produkt, Einheitswurzeln), `unitball` (Normen), `derivation` (Herleitung Zeile für Zeile) |
+| `ana-fein.js`, `ana-fein2.js` | Feiner Zeichenstil für `plot`, `sequence`, `epsilon-band`, `numberline`, `nested-intervals`, `venn`, `mapping`, `cantor`, `complex`, `unitball`, `induction` und die Abbildungen der geführten Beweise. Siehe »Feiner Zeichenstil« |
 | `metrik-folgen.js`, `rekursion.js`, `index-raster.js` | Abbildungen der geführten Beweise: `metrik-folgen`, `rekursion`, `index-raster` |
 | `linalg.js` | `vector-span`, `matrix-transform` (mit Kern und Eigenvektoren), `modtable`, `gauss` |
 | `cs50ai.js` | `maze-search` (DFS, BFS, Greedy, A*), `minimax` (mit Alpha-Beta) |
@@ -375,6 +376,22 @@ Werte für Ziele der Stochastik-Widgets:
 | `regression` | `sse`, `sseMin`, `ratio`, `a`, `b`, `ra`, `rb`, `r`, `n` |
 | `mosaic` | `pa`, `pba`, `pbna`, `pb`, `pab`, `prod`, `indep` |
 | `intervals` | `total`, `inside`, `rate`, `n`, `p` |
+
+### Feiner Zeichenstil
+
+Mit `"stil": "fein"` in den `params` zeichnet ein Widget aus der Zeile `ana-fein.js` dieselbe Abbildung hochwertiger: getöntes Blatt, weiche Kurven, gesetzte Beschriftungen, die Kurven ausweichen, ein Auftritt beim ersten Sehen. Ohne den Schlüssel bleibt alles, wie es war. Alle Abbildungen in Analysis I nutzen ihn. Bei reduzierter Bewegung stehen sofort die Endzustände da.
+
+Zusätzliche Parameter von `plot` (Werte dürfen Ausdrücke in den Variablen sein, die vollständige Liste steht im Kopf von `ana-fein.js`):
+
+- `lupe: { x, y, zoom, r, bei }` vergrößert die Umgebung eines Punktes, bei `zoom` 1 ist sie unsichtbar.
+- `streifen: { f, x, d, eps }` zeigt zu einem δ, welche Werte im ε-Streifen liegen (grün) und welche nicht (rot).
+- `dreiecke`, `stapel` (Lücken zwischen Ober- und Untersumme zu einem Turm), `functions[].ahnen` (frühere Kurven der Schar), `points[].spur`, `lines[].pfeil`, `enden` an Funktionen und Strecken, `op` als Deckkraft an fast jedem Element.
+- `achsen: false` für reine Lagebilder (Mengen, Abstände, Vektoren), `skala: false` für Achsen ohne Zahlen. Mit `grid: false` und symmetrischem `y` bis höchstens 0.6 entsteht eine Zahlengerade.
+- `seite` legt bei Punkten und Funktionen fest, wo die Beschriftung zuerst gesucht wird; `readoutOp` hält die Ablesezeile leer, solange der Wert 0 ist.
+
+`venn` kennt zusätzlich die Variable `feld` (Liste der schraffierten Felder wie `"110"`), `mapping` die Variablen `r` (Pfeile rückwärts) und `map`, dazu `marken: false` ohne die Urteile »injektiv« und »surjektiv«.
+
+In geführten Beweisen Zustände über `set` und `to` steuern, nicht über `do`: Nur Variablen stellt die App beim Zurückgehen wieder her. Eine Szene erscheint nach dem gelösten Zug und darf den nächsten nicht verraten; das gilt auch für den Untertitel und die Ablesezeile.
 
 ## Neues Widget
 

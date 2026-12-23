@@ -28,6 +28,7 @@
       "md": "Integrierbar heißt: Die orange Lücke zwischen Ober- und Untersumme lässt sich so klein machen, wie man will. Dafür genügt es, zu jeder Toleranz eine einzige passende Zerlegung zu finden.",
       "widget": "plot",
       "params": {
+        "stil": "fein",
         "x": [
           -0.05,
           2.1
@@ -687,7 +688,14 @@
           "grund": "Monotonie, angewandt auf $a \\le x \\le b$.",
           "stuetzt": [
             "def-monoton-funktion"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "h": 1
+            },
+            "dur": 600,
+            "caption": "Alle Werte liegen zwischen $f(a)$ und $f(b)$."
+          }
         },
         {
           "frage": "Welche Zerlegung bietet sich an?",
@@ -709,7 +717,14 @@
           "grund": "Gleich breite Teilintervalle lassen die Lücke zu einer Teleskopsumme zusammenfallen.",
           "stuetzt": [
             "def-zerlegung"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "r": 1
+            },
+            "dur": 700,
+            "caption": "Gleich breite Streifen. Orange ist die Lücke zwischen Ober- und Untersumme."
+          }
         },
         {
           "frage": "Wo liegen Infimum und Supremum von $f$ auf $I_k = [x_{k-1}, x_k]$?",
@@ -732,7 +747,10 @@
           "stuetzt": [
             "def-monoton-funktion",
             "def-obersumme"
-          ]
+          ],
+          "szene": {
+            "caption": "Weil $f$ wächst, steht der kleinste Wert immer am linken und der größte am rechten Rand."
+          }
         },
         {
           "frage": "Was ergibt $O(f, Z_n) - U(f, Z_n)$?",
@@ -754,7 +772,14 @@
           "grund": "Teleskopsumme: Alle inneren Werte heben sich weg.",
           "stuetzt": [
             "def-obersumme"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "t": 1
+            },
+            "dur": 2200,
+            "caption": "Die Lücken übereinandergeschoben ergeben einen Turm: Breite $h$, Höhe $f(b) - f(a)$."
+          }
         },
         {
           "frage": "Wie wählst du $n$ zu gegebenem $\\varepsilon > 0$?",
@@ -777,7 +802,17 @@
           "stuetzt": [
             "s-archimedes",
             "s-riemann-kriterium"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "n": 24
+            },
+            "dur": 2000,
+            "int": [
+              "n"
+            ],
+            "caption": "Mit mehr Streifen wird der Turm so schmal, wie man will."
+          }
         }
       ],
       "reinschrift": {
@@ -787,6 +822,98 @@
           "Die Teleskopsumme ergibt $O - U = \\tfrac{(b - a)(f(b) - f(a))}{n}$.",
           "$n$ ist mit Archimedes zu $\\varepsilon$ gewählt, der Schluss läuft über das Riemann-Kriterium."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            0,
+            3
+          ],
+          "y": [
+            0,
+            3.2
+          ],
+          "vars": [
+            {
+              "name": "n",
+              "value": 5,
+              "hidden": true
+            },
+            {
+              "name": "r",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "h",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "t",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "f",
+              "expr": "0.45*x + 0.3 + (x >= 1.1 ? 0.6 : 0) + (x >= 2.3 ? 0.5 : 0)",
+              "domain": [
+                0,
+                3
+              ],
+              "samples": 400,
+              "label": "f",
+              "labelAt": 1.6
+            }
+          ],
+          "riemann": [
+            {
+              "f": "f",
+              "from": 0,
+              "to": 3,
+              "n": "n",
+              "kind": "lower",
+              "color": "accent",
+              "name": "U",
+              "op": "r"
+            },
+            {
+              "f": "f",
+              "from": 0,
+              "to": 3,
+              "n": "n",
+              "kind": "upper",
+              "color": "orange",
+              "name": "O",
+              "op": "r"
+            }
+          ],
+          "stapel": {
+            "t": "t",
+            "x": 0
+          },
+          "hlines": [
+            {
+              "y": "f(0)",
+              "op": "h",
+              "color": "gray",
+              "label": "f(a)"
+            },
+            {
+              "y": "f(3)",
+              "op": "h",
+              "color": "gray",
+              "label": "f(b)"
+            }
+          ],
+          "readout": "$n = {n|0}$: $\\ O - U = {O - U|3}$",
+          "readoutOp": "r"
+        },
+        "caption": "Eine monoton wachsende Funktion. Sie darf auch springen."
       }
     },
     {

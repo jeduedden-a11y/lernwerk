@@ -28,6 +28,7 @@
       "md": "Die Menge $M = [0, 1) \\cup \\{2\\}$ auf der Zahlengeraden: dick das Intervall, dazu der einzelne Punkt $2$. Der grüne Streifen um den Testpunkt $x$ ist die Kugel $B_r(x) = (x - r, x + r)$. Was er trifft, entscheidet, wie $x$ zu $M$ liegt.",
       "widget": "plot",
       "params": {
+        "stil": "fein",
         "x": [
           -0.5,
           2.6
@@ -65,7 +66,8 @@
               0
             ],
             "color": "accent",
-            "width": 7
+            "width": 7,
+            "enden": "[)"
           }
         ],
         "vbands": [
@@ -274,6 +276,7 @@
       "szene": {
         "widget": "plot",
         "params": {
+          "stil": "fein",
           "x": [
             -0.3,
             1.4
@@ -689,7 +692,14 @@
           "grund": "Ist $a \\ge 0$ und $a < \\varepsilon$ für alle $\\varepsilon > 0$, so ist $a = 0$; sonst wähle $\\varepsilon = a$.",
           "stuetzt": [
             "def-dist"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "k": 1
+            },
+            "dur": 500,
+            "caption": "Eine Kugel mit Radius $\\varepsilon$ um $x$."
+          }
         },
         {
           "frage": "Sei $\\varepsilon > 0$. Was liefert $x \\in \\overline M$?",
@@ -712,7 +722,14 @@
           "stuetzt": [
             "def-abschluss",
             "def-kugel"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "p": 1
+            },
+            "dur": 500,
+            "caption": "Sie trifft $M$ in einem Punkt $m$."
+          }
         },
         {
           "frage": "Wie vergleichst du $\\operatorname{dist}(x, M)$ mit $d(x, m)$?",
@@ -735,7 +752,10 @@
           "stuetzt": [
             "def-supremum",
             "def-dist"
-          ]
+          ],
+          "szene": {
+            "caption": "Von $x$ zu $m$ ist es weniger als $\\varepsilon$, zu $M$ also auch."
+          }
         },
         {
           "frage": "Was folgt daraus, dass $\\varepsilon > 0$ beliebig war?",
@@ -755,7 +775,14 @@
           ],
           "zeile": "Da $\\varepsilon > 0$ beliebig war, ist $0 \\le \\operatorname{dist}(x, M) < \\varepsilon$ für alle $\\varepsilon > 0$, also $\\operatorname{dist}(x, M) = 0$.",
           "grund": "Das Kriterium aus dem ersten Zug; der Punkt $m$ darf zu jedem $\\varepsilon$ ein anderer sein.",
-          "stuetzt": []
+          "stuetzt": [],
+          "szene": {
+            "to": {
+              "e": 0.3
+            },
+            "dur": 1600,
+            "caption": "Auch jede kleinere Kugel trifft $M$. Für den Abstand bleibt nur $0$."
+          }
         }
       ],
       "reinschrift": {
@@ -765,6 +792,144 @@
           "Entscheidende Abschätzung: $\\operatorname{dist}(x, M) \\le d(x, m) < \\varepsilon$, mit dem Infimum als unterer Schranke.",
           "Schluss auf $\\operatorname{dist}(x, M) = 0$ aus der Beliebigkeit von $\\varepsilon$."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            0.4,
+            5.4
+          ],
+          "y": [
+            0,
+            3
+          ],
+          "achsen": false,
+          "grid": false,
+          "height": 227,
+          "vars": [
+            {
+              "name": "e",
+              "value": 1,
+              "hidden": true
+            },
+            {
+              "name": "k",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "p",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "mo",
+              "expr": "(1.5) + sqrt(max(0, (1.3)^2 - (x - (3.7))^2))",
+              "domain": [
+                "(3.7) - (1.3)",
+                "(3.7) + (1.3)"
+              ],
+              "color": "accent",
+              "samples": 160,
+              "dashed": true
+            },
+            {
+              "name": "mu",
+              "expr": "(1.5) - sqrt(max(0, (1.3)^2 - (x - (3.7))^2))",
+              "domain": [
+                "(3.7) - (1.3)",
+                "(3.7) + (1.3)"
+              ],
+              "color": "accent",
+              "samples": 160,
+              "dashed": true
+            },
+            {
+              "name": "bo",
+              "expr": "(1.5) + sqrt(max(0, (e)^2 - (x - (2.4))^2))",
+              "domain": [
+                "(2.4) - (e)",
+                "(2.4) + (e)"
+              ],
+              "color": "orange",
+              "samples": 160,
+              "op": "k"
+            },
+            {
+              "name": "bu",
+              "expr": "(1.5) - sqrt(max(0, (e)^2 - (x - (2.4))^2))",
+              "domain": [
+                "(2.4) - (e)",
+                "(2.4) + (e)"
+              ],
+              "color": "orange",
+              "samples": 160,
+              "op": "k"
+            }
+          ],
+          "areas": [
+            {
+              "f": "mo",
+              "base": "mu",
+              "from": "(3.7) - (1.3)",
+              "to": "(3.7) + (1.3)",
+              "color": "accent",
+              "opacity": 0.2
+            },
+            {
+              "f": "bo",
+              "base": "bu",
+              "from": "(2.4) - (e)",
+              "to": "(2.4) + (e)",
+              "color": "orange",
+              "opacity": 0.2,
+              "op": "k"
+            }
+          ],
+          "lines": [
+            {
+              "from": [
+                2.4,
+                1.5
+              ],
+              "to": [
+                "2.4 + 0.62*e",
+                "1.5 + 0.3*e"
+              ],
+              "color": "green",
+              "width": 3,
+              "op": "p"
+            }
+          ],
+          "labels": [
+            {
+              "x": 4,
+              "y": 1.45,
+              "text": "M",
+              "color": "accent"
+            }
+          ],
+          "points": [
+            {
+              "x": 2.4,
+              "y": 1.5,
+              "color": "label",
+              "label": "x"
+            },
+            {
+              "x": "2.4 + 0.62*e",
+              "y": "1.5 + 0.3*e",
+              "color": "green",
+              "label": "m",
+              "op": "p"
+            }
+          ]
+        },
+        "caption": "$x$ liegt im Abschluss von $M$, hier auf dem Rand der offenen Scheibe $M$."
       }
     },
     {
@@ -803,7 +968,14 @@
           "grund": "Das Ziel beginnt mit »für alle $\\varepsilon > 0$«.",
           "stuetzt": [
             "def-abschluss"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "k": 1
+            },
+            "dur": 500,
+            "caption": "Eine beliebige Kugel um $x$. Trifft sie $M$?"
+          }
         },
         {
           "frage": "Was sagt $\\varepsilon > 0 = \\operatorname{dist}(x, M)$ über die Zahl $\\varepsilon$?",
@@ -826,7 +998,10 @@
           "stuetzt": [
             "def-supremum",
             "def-dist"
-          ]
+          ],
+          "szene": {
+            "caption": "Wäre die Kugel leer von $M$, dann wäre jeder Punkt von $M$ mindestens $\\varepsilon$ entfernt, und der Abstand wäre nicht $0$."
+          }
         },
         {
           "frage": "Was heißt »keine untere Schranke« konkret?",
@@ -848,7 +1023,14 @@
           "grund": "Verneinung von »$\\varepsilon \\le d(x, m)$ für alle $m \\in M$«.",
           "stuetzt": [
             "def-kugel"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "p": 1
+            },
+            "dur": 500,
+            "caption": "Also liegt ein $m \\in M$ in der Kugel."
+          }
         },
         {
           "frage": "Welche Aussage über die Kugeln um $x$ ist damit gezeigt?",
@@ -870,7 +1052,14 @@
           "grund": "Definition des Abschlusses.",
           "stuetzt": [
             "def-abschluss"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "e": 0.3
+            },
+            "dur": 1600,
+            "caption": "Das gilt für jede Kugel um $x$. Damit liegt $x$ im Abschluss von $M$."
+          }
         }
       ],
       "reinschrift": {
@@ -880,6 +1069,132 @@
           "Kein nächster Punkt mit $d(x, m) = 0$ vorausgesetzt.",
           "Schluss: $B_\\varepsilon(x) \\cap M \\ne \\emptyset$ für alle $\\varepsilon > 0$, also $x \\in \\overline M$."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            0,
+            5.4
+          ],
+          "y": [
+            0,
+            3.1
+          ],
+          "achsen": false,
+          "grid": false,
+          "height": 219,
+          "vars": [
+            {
+              "name": "e",
+              "value": 0.95,
+              "hidden": true
+            },
+            {
+              "name": "k",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "p",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "top",
+              "expr": "3.1",
+              "hidden": true
+            },
+            {
+              "name": "w",
+              "expr": "1.35 + 0.3*sin(1.7*x)",
+              "dashed": true
+            },
+            {
+              "name": "bo",
+              "expr": "(1.35 + 0.3*sin(4.42)) + sqrt(max(0, (e)^2 - (x - (2.6))^2))",
+              "domain": [
+                "(2.6) - (e)",
+                "(2.6) + (e)"
+              ],
+              "color": "orange",
+              "samples": 160,
+              "op": "k"
+            },
+            {
+              "name": "bu",
+              "expr": "(1.35 + 0.3*sin(4.42)) - sqrt(max(0, (e)^2 - (x - (2.6))^2))",
+              "domain": [
+                "(2.6) - (e)",
+                "(2.6) + (e)"
+              ],
+              "color": "orange",
+              "samples": 160,
+              "op": "k"
+            }
+          ],
+          "areas": [
+            {
+              "f": "top",
+              "base": "w",
+              "from": 0,
+              "to": 5.4,
+              "color": "accent",
+              "opacity": 0.2
+            },
+            {
+              "f": "bo",
+              "base": "bu",
+              "from": "(2.6) - (e)",
+              "to": "(2.6) + (e)",
+              "color": "orange",
+              "opacity": 0.2,
+              "op": "k"
+            }
+          ],
+          "lines": [
+            {
+              "from": [
+                2.6,
+                1.063
+              ],
+              "to": [
+                "2.6 + 0.35*e",
+                "1.063 + 0.62*e"
+              ],
+              "color": "green",
+              "width": 3,
+              "op": "p"
+            }
+          ],
+          "labels": [
+            {
+              "x": 0.8,
+              "y": 2.6,
+              "text": "M",
+              "color": "accent"
+            }
+          ],
+          "points": [
+            {
+              "x": 2.6,
+              "y": 1.063,
+              "color": "label",
+              "label": "x"
+            },
+            {
+              "x": "2.6 + 0.35*e",
+              "y": "1.063 + 0.62*e",
+              "color": "green",
+              "label": "m",
+              "op": "p"
+            }
+          ]
+        },
+        "caption": "$M$ liegt über der gestrichelten Linie, ohne die Linie selbst. $x$ hat Abstand $0$ zu $M$."
       }
     },
     {
@@ -1015,7 +1330,14 @@
           "grund": "Lemma 8.24 für die nichtleere Menge $\\bigcup_{i=1}^n M_i$.",
           "stuetzt": [
             "s-abschluss-dist"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "k": 1
+            },
+            "dur": 600,
+            "caption": "Jede Kugel um $x$ trifft die Vereinigung: Der Abstand zu ihr ist $0$."
+          }
         },
         {
           "frage": "Was liefert Teil (ii) für diesen Abstand?",
@@ -1037,7 +1359,14 @@
           "grund": "Teil (ii) für die nichtleeren Mengen $M_1, \\dots, M_n$.",
           "stuetzt": [
             "b6-1b"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "l": 1
+            },
+            "dur": 600,
+            "caption": "Der Abstand zur Vereinigung ist der kleinere der beiden Abstände. Zu $M_2$ ist es ein ganzes Stück."
+          }
         },
         {
           "frage": "Wann ist ein Minimum endlich vieler nichtnegativer Zahlen gleich $0$?",
@@ -1057,7 +1386,14 @@
           ],
           "zeile": "Das Minimum endlich vieler Zahlen ist eine von ihnen, also: $\\min_i \\operatorname{dist}(x, M_i) = 0 \\iff \\operatorname{dist}(x, M_i) = 0$ für ein $i$.",
           "grund": "Alle Abstände sind $\\ge 0$, und das Minimum wird bei einem Index angenommen.",
-          "stuetzt": []
+          "stuetzt": [],
+          "szene": {
+            "to": {
+              "e": 0.35
+            },
+            "dur": 1600,
+            "caption": "Kleine Kugeln treffen $M_2$ nicht mehr. Es bleibt eine Menge übrig, die $x$ wirklich berührt."
+          }
         },
         {
           "frage": "Wie wird aus »$\\operatorname{dist}(x, M_i) = 0$ für ein $i$« eine Aussage über Abschlüsse?",
@@ -1080,7 +1416,10 @@
           "stuetzt": [
             "s-abschluss-dist",
             "def-abschluss"
-          ]
+          ],
+          "szene": {
+            "caption": "$x$ liegt im Abschluss dieser einen Menge."
+          }
         }
       ],
       "reinschrift": {
@@ -1090,6 +1429,173 @@
           "Entscheidender Schritt: Ein Minimum endlich vieler nichtnegativer Zahlen ist genau dann $0$, wenn eine von ihnen $0$ ist.",
           "Beide Inklusionen abgedeckt, da alle Schritte Äquivalenzen sind."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            0.2,
+            5.3
+          ],
+          "y": [
+            0,
+            2.6
+          ],
+          "achsen": false,
+          "grid": false,
+          "height": 197,
+          "vars": [
+            {
+              "name": "e",
+              "value": 1,
+              "hidden": true
+            },
+            {
+              "name": "k",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "l",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "mo",
+              "expr": "(1.3) + sqrt(max(0, (1)^2 - (x - (1.5))^2))",
+              "domain": [
+                "(1.5) - (1)",
+                "(1.5) + (1)"
+              ],
+              "color": "accent",
+              "samples": 160,
+              "dashed": true
+            },
+            {
+              "name": "mu",
+              "expr": "(1.3) - sqrt(max(0, (1)^2 - (x - (1.5))^2))",
+              "domain": [
+                "(1.5) - (1)",
+                "(1.5) + (1)"
+              ],
+              "color": "accent",
+              "samples": 160,
+              "dashed": true
+            },
+            {
+              "name": "no",
+              "expr": "(1.3) + sqrt(max(0, (0.9)^2 - (x - (4.1))^2))",
+              "domain": [
+                "(4.1) - (0.9)",
+                "(4.1) + (0.9)"
+              ],
+              "color": "teal",
+              "samples": 160,
+              "dashed": true
+            },
+            {
+              "name": "nu",
+              "expr": "(1.3) - sqrt(max(0, (0.9)^2 - (x - (4.1))^2))",
+              "domain": [
+                "(4.1) - (0.9)",
+                "(4.1) + (0.9)"
+              ],
+              "color": "teal",
+              "samples": 160,
+              "dashed": true
+            },
+            {
+              "name": "bo",
+              "expr": "(1.3) + sqrt(max(0, (e)^2 - (x - (2.5))^2))",
+              "domain": [
+                "(2.5) - (e)",
+                "(2.5) + (e)"
+              ],
+              "color": "orange",
+              "samples": 160,
+              "op": "k"
+            },
+            {
+              "name": "bu",
+              "expr": "(1.3) - sqrt(max(0, (e)^2 - (x - (2.5))^2))",
+              "domain": [
+                "(2.5) - (e)",
+                "(2.5) + (e)"
+              ],
+              "color": "orange",
+              "samples": 160,
+              "op": "k"
+            }
+          ],
+          "areas": [
+            {
+              "f": "mo",
+              "base": "mu",
+              "from": "(1.5) - (1)",
+              "to": "(1.5) + (1)",
+              "color": "accent",
+              "opacity": 0.2
+            },
+            {
+              "f": "no",
+              "base": "nu",
+              "from": "(4.1) - (0.9)",
+              "to": "(4.1) + (0.9)",
+              "color": "teal",
+              "opacity": 0.2
+            },
+            {
+              "f": "bo",
+              "base": "bu",
+              "from": "(2.5) - (e)",
+              "to": "(2.5) + (e)",
+              "color": "orange",
+              "opacity": 0.2,
+              "op": "k"
+            }
+          ],
+          "lines": [
+            {
+              "from": [
+                2.5,
+                1.3
+              ],
+              "to": [
+                3.2,
+                1.3
+              ],
+              "color": "teal",
+              "width": 3,
+              "op": "l"
+            }
+          ],
+          "labels": [
+            {
+              "x": 1.3,
+              "y": 1.3,
+              "text": "M₁",
+              "color": "accent"
+            },
+            {
+              "x": 4.25,
+              "y": 1.3,
+              "text": "M₂",
+              "color": "teal"
+            }
+          ],
+          "points": [
+            {
+              "x": 2.5,
+              "y": 1.3,
+              "color": "label",
+              "label": "x"
+            }
+          ]
+        },
+        "caption": "Zwei Mengen und ein Punkt $x$ auf dem Rand von $M_1$."
       }
     },
     {

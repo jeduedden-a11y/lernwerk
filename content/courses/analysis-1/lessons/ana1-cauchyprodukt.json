@@ -28,6 +28,7 @@
       "md": "Zwei Reihen werden multipliziert: $\\sum x^i$ mal $\\sum x^j$. Man kann die Produkte $x^i x^j$ im Quadrat sammeln oder entlang der Diagonalen $i + j = n$.",
       "widget": "plot",
       "params": {
+        "stil": "fein",
         "x": [
           -0.95,
           0.95
@@ -64,7 +65,18 @@
           {
             "name": "D",
             "expr": "(1 - (n+2)*x^(n+1) + (n+1)*x^(n+2))/(1 - x)^2",
-            "color": "blue"
+            "color": "blue",
+            "ahnen": {
+              "var": "n",
+              "werte": [
+                0,
+                1,
+                2,
+                3,
+                5,
+                7
+              ]
+            }
           }
         ],
         "readout": "Bis $n = {n|0}$, bei $x = 0{,}5$: Quadrat ${(2 - 0.5^n)^2|4}$, Diagonalen ${4 - (n+3)/2^n|4}$, Produkt $4$"
@@ -548,7 +560,14 @@
           "grund": "Die Paare mit $\\max(i,j) \\le n$ bilden ein Quadrat aus $(n+1)^2$ Paaren; $\\sigma$ zählt sie als die ersten $(n+1)^2$ auf, wie im Beweis von Satz 5.5.",
           "stuetzt": [
             "s-nxn"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "n": 1
+            },
+            "dur": 1200,
+            "caption": "Quadratweise abzählen: erst die Ecke, dann ein Winkel nach dem anderen."
+          }
         },
         {
           "frage": "Was ergibt die Partialsumme $P_m := \\sum_{k=0}^m S_k$ für $m = (n+1)^2 - 1$?",
@@ -570,7 +589,14 @@
           "grund": "Die ersten $(n+1)^2$ Glieder sind genau die Produkte im Quadrat; endliche Summen darf man umordnen und ausmultiplizieren.",
           "stuetzt": [
             "ax-koerper"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "n": 3
+            },
+            "dur": 1300,
+            "caption": "Ein volles Quadrat ist genau das Produkt zweier Teilsummen."
+          }
         },
         {
           "frage": "Die Teilfolge $\\bigl(P_{(n+1)^2-1}\\bigr)_n$ konvergiert nach der Produktregel gegen $AB$. Was brauchst du noch, um $\\sum S_k = AB$ zu schließen?",
@@ -593,7 +619,14 @@
           "stuetzt": [
             "s-grenzwertsaetze",
             "s-teilfolge-grenzwert"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "n": 5
+            },
+            "dur": 1300,
+            "caption": "Die Quadrate füllen das ganze Gitter. Ihre Summen gehen gegen $AB$."
+          }
         },
         {
           "frage": "Wie zeigst du, dass $\\sum S_k$ konvergiert, sogar absolut?",
@@ -616,7 +649,10 @@
           "stuetzt": [
             "s-reihe-beschraenkt",
             "s-absolut-konvergent"
-          ]
+          ],
+          "szene": {
+            "caption": "Mit Beträgen bleibt jedes Quadrat unter $A'B'$: Die Reihe konvergiert absolut."
+          }
         },
         {
           "frage": "Wie überträgst du das auf eine beliebige Bijektion $\\tau$ mit $T_k = a_{\\tau_1(k)} b_{\\tau_2(k)}$?",
@@ -639,7 +675,10 @@
           "stuetzt": [
             "s-umordnung",
             "def-bijektiv"
-          ]
+          ],
+          "szene": {
+            "caption": "Eine andere Abzählung besucht dieselben Punkte in anderer Reihenfolge."
+          }
         },
         {
           "frage": "Wie wird das Cauchy-Produkt zu einem Fall von Teil 1?",
@@ -662,7 +701,18 @@
           "stuetzt": [
             "def-cauchyprodukt",
             "s-teilfolge-grenzwert"
-          ]
+          ],
+          "szene": {
+            "set": {
+              "d": 1,
+              "n": -1
+            },
+            "to": {
+              "n": 3
+            },
+            "dur": 1800,
+            "caption": "Das Cauchy-Produkt sammelt entlang der Diagonalen $i + j = k$."
+          }
         },
         {
           "frage": "Warum konvergiert $\\sum C_k$ sogar absolut?",
@@ -685,7 +735,14 @@
           "stuetzt": [
             "s-dreieck-c",
             "s-reihe-beschraenkt"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "n": 5
+            },
+            "dur": 1200,
+            "caption": "Auch die Diagonalen erreichen jeden Punkt genau einmal."
+          }
         }
       ],
       "reinschrift": {
@@ -695,6 +752,728 @@
           "Eine beliebige Abzählung ist über $\\eta = \\sigma^{-1} \\circ \\tau$ als Umordnung erkannt und der Umordnungssatz zitiert.",
           "Das Cauchy-Produkt ist über die diagonale Abzählung in Blöcke zerlegt; Konvergenz über die Teilfolge, absolute Konvergenz über $|C_k| \\le \\sum_j |a_j|\\,|b_{k-j}|$."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            -1.4,
+            6.4
+          ],
+          "y": [
+            -1.2,
+            5.6
+          ],
+          "achsen": false,
+          "grid": false,
+          "height": 317,
+          "vars": [
+            {
+              "name": "n",
+              "value": -1,
+              "hidden": true
+            },
+            {
+              "name": "d",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "u",
+              "expr": "-0.45",
+              "hidden": true
+            },
+            {
+              "name": "o",
+              "expr": "min(5.45, n + 0.45)",
+              "hidden": true
+            },
+            {
+              "name": "dg",
+              "expr": "max(-0.45, n + 0.45 - x)",
+              "hidden": true
+            }
+          ],
+          "areas": [
+            {
+              "f": "o",
+              "base": "u",
+              "from": -0.45,
+              "to": "max(-0.45, min(5.45, n + 0.45))",
+              "color": "accent",
+              "opacity": 0.22,
+              "op": "1 - d"
+            },
+            {
+              "f": "dg",
+              "base": "u",
+              "from": -0.45,
+              "to": "max(-0.45, n + 0.9)",
+              "color": "orange",
+              "opacity": 0.24,
+              "op": "d"
+            }
+          ],
+          "points": [
+            {
+              "x": 0,
+              "y": 0,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 0,
+              "y": 1,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 0,
+              "y": 2,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 0,
+              "y": 3,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 0,
+              "y": 4,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 0,
+              "y": 5,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 1,
+              "y": 0,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 1,
+              "y": 2,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 1,
+              "y": 3,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 1,
+              "y": 4,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 1,
+              "y": 5,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 2,
+              "y": 0,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 2,
+              "y": 1,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 2,
+              "y": 2,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 2,
+              "y": 3,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 2,
+              "y": 4,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 2,
+              "y": 5,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 3,
+              "y": 0,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 3,
+              "y": 1,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 3,
+              "y": 2,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 3,
+              "y": 3,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 3,
+              "y": 4,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 3,
+              "y": 5,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 4,
+              "y": 0,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 4,
+              "y": 1,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 4,
+              "y": 2,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 4,
+              "y": 3,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 4,
+              "y": 4,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 4,
+              "y": 5,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 5,
+              "y": 0,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 5,
+              "y": 1,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 5,
+              "y": 2,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 5,
+              "y": 3,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 5,
+              "y": 4,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 5,
+              "y": 5,
+              "color": "gray",
+              "r": 3.8
+            },
+            {
+              "x": 0,
+              "y": 0,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= -0.3 ? 1 : 0"
+            },
+            {
+              "x": 0,
+              "y": 1,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 0.7 ? 1 : 0"
+            },
+            {
+              "x": 0,
+              "y": 2,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 1.7 ? 1 : 0"
+            },
+            {
+              "x": 0,
+              "y": 3,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 2.7 ? 1 : 0"
+            },
+            {
+              "x": 0,
+              "y": 4,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 3.7 ? 1 : 0"
+            },
+            {
+              "x": 0,
+              "y": 5,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 4.7 ? 1 : 0"
+            },
+            {
+              "x": 1,
+              "y": 0,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 0.7 ? 1 : 0"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 0.7 ? 1 : 0"
+            },
+            {
+              "x": 1,
+              "y": 2,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 1.7 ? 1 : 0"
+            },
+            {
+              "x": 1,
+              "y": 3,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 2.7 ? 1 : 0"
+            },
+            {
+              "x": 1,
+              "y": 4,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 3.7 ? 1 : 0"
+            },
+            {
+              "x": 1,
+              "y": 5,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 4.7 ? 1 : 0"
+            },
+            {
+              "x": 2,
+              "y": 0,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 1.7 ? 1 : 0"
+            },
+            {
+              "x": 2,
+              "y": 1,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 1.7 ? 1 : 0"
+            },
+            {
+              "x": 2,
+              "y": 2,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 1.7 ? 1 : 0"
+            },
+            {
+              "x": 2,
+              "y": 3,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 2.7 ? 1 : 0"
+            },
+            {
+              "x": 2,
+              "y": 4,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 3.7 ? 1 : 0"
+            },
+            {
+              "x": 2,
+              "y": 5,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 4.7 ? 1 : 0"
+            },
+            {
+              "x": 3,
+              "y": 0,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 2.7 ? 1 : 0"
+            },
+            {
+              "x": 3,
+              "y": 1,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 2.7 ? 1 : 0"
+            },
+            {
+              "x": 3,
+              "y": 2,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 2.7 ? 1 : 0"
+            },
+            {
+              "x": 3,
+              "y": 3,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 2.7 ? 1 : 0"
+            },
+            {
+              "x": 3,
+              "y": 4,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 3.7 ? 1 : 0"
+            },
+            {
+              "x": 3,
+              "y": 5,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 4.7 ? 1 : 0"
+            },
+            {
+              "x": 4,
+              "y": 0,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 3.7 ? 1 : 0"
+            },
+            {
+              "x": 4,
+              "y": 1,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 3.7 ? 1 : 0"
+            },
+            {
+              "x": 4,
+              "y": 2,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 3.7 ? 1 : 0"
+            },
+            {
+              "x": 4,
+              "y": 3,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 3.7 ? 1 : 0"
+            },
+            {
+              "x": 4,
+              "y": 4,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 3.7 ? 1 : 0"
+            },
+            {
+              "x": 4,
+              "y": 5,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 4.7 ? 1 : 0"
+            },
+            {
+              "x": 5,
+              "y": 0,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 4.7 ? 1 : 0"
+            },
+            {
+              "x": 5,
+              "y": 1,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 4.7 ? 1 : 0"
+            },
+            {
+              "x": 5,
+              "y": 2,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 4.7 ? 1 : 0"
+            },
+            {
+              "x": 5,
+              "y": 3,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 4.7 ? 1 : 0"
+            },
+            {
+              "x": 5,
+              "y": 4,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 4.7 ? 1 : 0"
+            },
+            {
+              "x": 5,
+              "y": 5,
+              "color": "accent",
+              "r": 5,
+              "op": "d < 0.5 && n >= 4.7 ? 1 : 0"
+            },
+            {
+              "x": 0,
+              "y": 0,
+              "color": "orange",
+              "r": 5,
+              "op": "d > 0.5 && n >= -0.3 ? 1 : 0"
+            },
+            {
+              "x": 0,
+              "y": 1,
+              "color": "orange",
+              "r": 5,
+              "op": "d > 0.5 && n >= 0.7 ? 1 : 0"
+            },
+            {
+              "x": 0,
+              "y": 2,
+              "color": "orange",
+              "r": 5,
+              "op": "d > 0.5 && n >= 1.7 ? 1 : 0"
+            },
+            {
+              "x": 0,
+              "y": 3,
+              "color": "orange",
+              "r": 5,
+              "op": "d > 0.5 && n >= 2.7 ? 1 : 0"
+            },
+            {
+              "x": 0,
+              "y": 4,
+              "color": "orange",
+              "r": 5,
+              "op": "d > 0.5 && n >= 3.7 ? 1 : 0"
+            },
+            {
+              "x": 0,
+              "y": 5,
+              "color": "orange",
+              "r": 5,
+              "op": "d > 0.5 && n >= 4.7 ? 1 : 0"
+            },
+            {
+              "x": 1,
+              "y": 0,
+              "color": "orange",
+              "r": 5,
+              "op": "d > 0.5 && n >= 0.7 ? 1 : 0"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "color": "orange",
+              "r": 5,
+              "op": "d > 0.5 && n >= 1.7 ? 1 : 0"
+            },
+            {
+              "x": 1,
+              "y": 2,
+              "color": "orange",
+              "r": 5,
+              "op": "d > 0.5 && n >= 2.7 ? 1 : 0"
+            },
+            {
+              "x": 1,
+              "y": 3,
+              "color": "orange",
+              "r": 5,
+              "op": "d > 0.5 && n >= 3.7 ? 1 : 0"
+            },
+            {
+              "x": 1,
+              "y": 4,
+              "color": "orange",
+              "r": 5,
+              "op": "d > 0.5 && n >= 4.7 ? 1 : 0"
+            },
+            {
+              "x": 2,
+              "y": 0,
+              "color": "orange",
+              "r": 5,
+              "op": "d > 0.5 && n >= 1.7 ? 1 : 0"
+            },
+            {
+              "x": 2,
+              "y": 1,
+              "color": "orange",
+              "r": 5,
+              "op": "d > 0.5 && n >= 2.7 ? 1 : 0"
+            },
+            {
+              "x": 2,
+              "y": 2,
+              "color": "orange",
+              "r": 5,
+              "op": "d > 0.5 && n >= 3.7 ? 1 : 0"
+            },
+            {
+              "x": 2,
+              "y": 3,
+              "color": "orange",
+              "r": 5,
+              "op": "d > 0.5 && n >= 4.7 ? 1 : 0"
+            },
+            {
+              "x": 3,
+              "y": 0,
+              "color": "orange",
+              "r": 5,
+              "op": "d > 0.5 && n >= 2.7 ? 1 : 0"
+            },
+            {
+              "x": 3,
+              "y": 1,
+              "color": "orange",
+              "r": 5,
+              "op": "d > 0.5 && n >= 3.7 ? 1 : 0"
+            },
+            {
+              "x": 3,
+              "y": 2,
+              "color": "orange",
+              "r": 5,
+              "op": "d > 0.5 && n >= 4.7 ? 1 : 0"
+            },
+            {
+              "x": 4,
+              "y": 0,
+              "color": "orange",
+              "r": 5,
+              "op": "d > 0.5 && n >= 3.7 ? 1 : 0"
+            },
+            {
+              "x": 4,
+              "y": 1,
+              "color": "orange",
+              "r": 5,
+              "op": "d > 0.5 && n >= 4.7 ? 1 : 0"
+            },
+            {
+              "x": 5,
+              "y": 0,
+              "color": "orange",
+              "r": 5,
+              "op": "d > 0.5 && n >= 4.7 ? 1 : 0"
+            }
+          ],
+          "labels": [
+            {
+              "x": 0,
+              "y": -0.85,
+              "text": "a₀",
+              "color": "label"
+            },
+            {
+              "x": 1,
+              "y": -0.85,
+              "text": "a₁",
+              "color": "label"
+            },
+            {
+              "x": 2,
+              "y": -0.85,
+              "text": "a₂",
+              "color": "label"
+            },
+            {
+              "x": -0.9,
+              "y": 0,
+              "text": "b₀",
+              "color": "label"
+            },
+            {
+              "x": -0.9,
+              "y": 1,
+              "text": "b₁",
+              "color": "label"
+            },
+            {
+              "x": -0.9,
+              "y": 2,
+              "text": "b₂",
+              "color": "label"
+            }
+          ]
+        },
+        "caption": "Jeder Punkt ist ein Produkt $a_i b_j$."
       }
     },
     {

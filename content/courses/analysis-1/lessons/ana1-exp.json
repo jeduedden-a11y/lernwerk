@@ -27,6 +27,7 @@
       "md": "Grau ist $e^x$. Blau sind die Teilsummen der Reihe $\\sum \\tfrac{x^k}{k!} = 1 + x + \\tfrac{x^2}{2} + \\tfrac{x^3}{6} + \\dots$, abgebrochen nach dem Glied $x^n$.",
       "widget": "plot",
       "params": {
+        "stil": "fein",
         "x": [
           -4,
           3
@@ -56,7 +57,19 @@
           {
             "name": "T",
             "expr": "1 + (n >= 1 ? x : 0) + (n >= 2 ? x^2/2 : 0) + (n >= 3 ? x^3/6 : 0) + (n >= 4 ? x^4/24 : 0) + (n >= 5 ? x^5/120 : 0) + (n >= 6 ? x^6/720 : 0) + (n >= 7 ? x^7/5040 : 0) + (n >= 8 ? x^8/40320 : 0) + (n >= 9 ? x^9/362880 : 0) + (n >= 10 ? x^10/3628800 : 0)",
-            "color": "blue"
+            "color": "blue",
+            "ahnen": {
+              "var": "n",
+              "werte": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                6,
+                8
+              ]
+            }
           }
         ],
         "readout": "Teilsumme bis $x^{{n|0}}$"
@@ -775,7 +788,14 @@
           "stuetzt": [
             "def-exp",
             "s-reihe-anfang"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "a": 1
+            },
+            "dur": 600,
+            "caption": "Mit $\\frac{1}{3!}$ kommt man bis $\\frac83$. Alles Weitere ist der Rest."
+          }
         },
         {
           "frage": "Was folgt sofort für die untere Schranke?",
@@ -797,7 +817,14 @@
           "grund": "Die Partialsummen des Rests sind $\\ge 0$, und Grenzwerte erhalten $\\le$ (Satz 9.17).",
           "stuetzt": [
             "s-ordnung"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "r": 1
+            },
+            "dur": 600,
+            "caption": "Der Rest ist positiv: $e$ liegt rechts von $\\frac83$."
+          }
         },
         {
           "frage": "Womit vergleichst du $\\tfrac{1}{k!}$ für $k \\ge 4$?",
@@ -842,7 +869,14 @@
           "stuetzt": [
             "s-majorante",
             "s-geometrische-reihe"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "g": 1
+            },
+            "dur": 1100,
+            "caption": "Der Rest passt in ein Stück der Länge $\\frac18$ (grün)."
+          }
         },
         {
           "frage": "Wie kommst du zu $\\tfrac52 < e < 3$?",
@@ -862,7 +896,14 @@
           ],
           "zeile": "Zusammen: $\\tfrac83 \\le e \\le \\tfrac83 + \\tfrac18 = \\tfrac{67}{24} < 3$; wegen $\\tfrac83 > \\tfrac52$ liegt $e$ in $\\bigl(\\tfrac52, 3\\bigr)$.",
           "grund": "$\\tfrac83 = \\tfrac{64}{24}$, $\\tfrac{67}{24} < \\tfrac{72}{24} = 3$ und $\\tfrac83 = \\tfrac{16}{6} > \\tfrac{15}{6} = \\tfrac52$.",
-          "stuetzt": []
+          "stuetzt": [],
+          "szene": {
+            "to": {
+              "t": 1
+            },
+            "dur": 600,
+            "caption": "Selbst mit dem ganzen grünen Stück bleibt man unter $3$."
+          }
         }
       ],
       "reinschrift": {
@@ -872,6 +913,128 @@
           "Der Vergleich mit $\\tfrac{1}{2^k}$ beginnt erst bei $k = 4$.",
           "Der Rest der geometrischen Reihe ist richtig zu $\\tfrac18$ summiert."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "y": [
+            -0.5,
+            0.5
+          ],
+          "grid": false,
+          "height": 132,
+          "x": [
+            2.44,
+            3.06
+          ],
+          "vars": [
+            {
+              "name": "a",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "r",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "g",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "t",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "lines": [
+            {
+              "from": [
+                2.44,
+                0
+              ],
+              "to": [
+                2.5,
+                0
+              ],
+              "color": "accent",
+              "width": 10
+            },
+            {
+              "from": [
+                2.5,
+                0
+              ],
+              "to": [
+                2.6667,
+                0
+              ],
+              "color": "orange",
+              "width": 10,
+              "op": "a"
+            },
+            {
+              "from": [
+                2.6667,
+                0
+              ],
+              "to": [
+                "2.6667 + 0.125*g",
+                0
+              ],
+              "color": "green",
+              "width": 10,
+              "op": "g > 0 ? 1 : 0"
+            },
+            {
+              "from": [
+                2.6667,
+                0
+              ],
+              "to": [
+                2.71828,
+                0
+              ],
+              "color": "accent",
+              "width": 10,
+              "op": "r"
+            }
+          ],
+          "points": [
+            {
+              "x": 2.6667,
+              "y": 0,
+              "color": "orange",
+              "label": "8/3",
+              "op": "a"
+            },
+            {
+              "x": 2.71828,
+              "y": 0,
+              "color": "label",
+              "label": "e",
+              "op": "r"
+            },
+            {
+              "x": 3,
+              "y": 0,
+              "color": "red",
+              "label": "3",
+              "op": "t"
+            },
+            {
+              "x": 2.5,
+              "y": 0,
+              "color": "red",
+              "label": "5/2",
+              "op": "t"
+            }
+          ]
+        },
+        "caption": "Die ersten drei Summanden $1 + 1 + \\frac12$ reichen bis $\\frac52$. Das Bild zeigt nur den Ausschnitt um $e$."
       }
     },
     {
@@ -880,6 +1043,7 @@
       "md": "Wie viele Summanden braucht man für $e^2 \\approx 7{,}389$? **Stelle den Grad $n$ so ein, dass die Teilsumme bei $x = 2$ weniger als $0{,}01$ von $e^2$ abweicht.**",
       "widget": "plot",
       "params": {
+        "stil": "fein",
         "x": [
           -1,
           3
@@ -907,7 +1071,18 @@
           },
           {
             "name": "T",
-            "expr": "1 + (n >= 1 ? x : 0) + (n >= 2 ? x^2/2 : 0) + (n >= 3 ? x^3/6 : 0) + (n >= 4 ? x^4/24 : 0) + (n >= 5 ? x^5/120 : 0) + (n >= 6 ? x^6/720 : 0) + (n >= 7 ? x^7/5040 : 0) + (n >= 8 ? x^8/40320 : 0) + (n >= 9 ? x^9/362880 : 0) + (n >= 10 ? x^10/3628800 : 0)"
+            "expr": "1 + (n >= 1 ? x : 0) + (n >= 2 ? x^2/2 : 0) + (n >= 3 ? x^3/6 : 0) + (n >= 4 ? x^4/24 : 0) + (n >= 5 ? x^5/120 : 0) + (n >= 6 ? x^6/720 : 0) + (n >= 7 ? x^7/5040 : 0) + (n >= 8 ? x^8/40320 : 0) + (n >= 9 ? x^9/362880 : 0) + (n >= 10 ? x^10/3628800 : 0)",
+            "ahnen": {
+              "var": "n",
+              "werte": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
           }
         ],
         "points": [

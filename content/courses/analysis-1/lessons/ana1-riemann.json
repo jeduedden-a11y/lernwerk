@@ -29,6 +29,7 @@
       "md": "Wie groß ist die Fläche unter $f(x) = x^2$ zwischen $0$ und $1$? Für krumme Ränder gibt es keine Formel. Also klemmen wir die Fläche zwischen zwei Treppen ein.",
       "widget": "plot",
       "params": {
+        "stil": "fein",
         "x": [
           -0.08,
           1.1
@@ -44,6 +45,11 @@
             "max": 60,
             "step": 1,
             "value": 2,
+            "hidden": true
+          },
+          {
+            "name": "t",
+            "value": 0,
             "hidden": true
           }
         ],
@@ -78,7 +84,11 @@
             "color": "accent"
           }
         ],
-        "readout": "$n = {n|0}$: Untersumme ${U|4}$, Obersumme ${O|4}$, Differenz ${O - U|4}$"
+        "readout": "$n = {n|0}$: Untersumme ${U|4}$, Obersumme ${O|4}$, Differenz ${O - U|4}$",
+        "stapel": {
+          "t": "t",
+          "x": 0
+        }
       },
       "int": [
         "n"
@@ -95,14 +105,22 @@
           "dur": 800
         },
         {
-          "caption": "Zehn Streifen: Untersumme $0{,}285$, Obersumme $0{,}385$. Die Fläche ist auf $0{,}1$ genau eingeklemmt.",
+          "caption": "Schiebt man die orangen Stufen nach links übereinander, entsteht ein Turm. Er ist $\\tfrac14$ breit und $f(1) - f(0) = 1$ hoch. Die Lücke zwischen Ober- und Untersumme ist also genau $\\tfrac1n$.",
+          "to": {
+            "t": 1
+          },
+          "dur": 2600,
+          "hold": 6000
+        },
+        {
+          "caption": "Zehn Streifen: Der Turm ist nur noch $\\tfrac1{10}$ breit. Untersumme $0{,}285$, Obersumme $0{,}385$, die Fläche ist auf $0{,}1$ genau eingeklemmt.",
           "to": {
             "n": 10
           },
           "dur": 1400
         },
         {
-          "caption": "Bei $40$ Streifen beträgt die Differenz nur noch $0{,}025$. Beide Summen streben gegen denselben Wert, $\\tfrac13$: Das Unterintegral ist gleich dem Oberintegral, und dieser gemeinsame Wert ist das **Integral** $\\int_0^1 x^2\\,dx = \\tfrac13$.",
+          "caption": "Bei $40$ Streifen ist die Lücke auf $\\tfrac1{40} = 0{,}025$ geschrumpft. Beide Summen streben gegen denselben Wert, $\\tfrac13$: Das Unterintegral ist gleich dem Oberintegral, und dieser gemeinsame Wert ist das **Integral** $\\int_0^1 x^2\\,dx = \\tfrac13$.",
           "to": {
             "n": 40
           },
@@ -289,7 +307,14 @@
           ],
           "zeile": "Wir nehmen zunächst nur einen Punkt $x' \\notin Z$ hinzu, $Z' = Z \\cup \\{x'\\}$ ($p = 1$). Für $p$ Punkte fügt man sie einen nach dem anderen ein und wendet diesen Fall $p$-mal an.",
           "grund": "Jede Verfeinerung entsteht aus $Z$, indem man die neuen Punkte einzeln hinzufügt.",
-          "stuetzt": []
+          "stuetzt": [],
+          "szene": {
+            "to": {
+              "p": 1
+            },
+            "dur": 500,
+            "caption": "Ein neuer Punkt $x'$ kommt dazu."
+          }
         },
         {
           "frage": "Welche Summanden von $U(f, Z)$ ändern sich durch den neuen Punkt $x'$?",
@@ -312,7 +337,10 @@
           "stuetzt": [
             "def-obersumme",
             "def-zerlegung"
-          ]
+          ],
+          "szene": {
+            "caption": "Er teilt den Streifen in $I'$ und $I''$. Jeder Teil bekommt seinen eigenen kleinsten Wert."
+          }
         },
         {
           "frage": "Wodurch schätzt du $\\inf_{I'} f$ und $\\inf_{I''} f$ nach unten ab, damit $U(f, Z') - U(f, Z) \\ge 0$ herauskommt?",
@@ -334,7 +362,14 @@
           "grund": "Ein Infimum über eine Teilmenge ist mindestens das über die ganze Menge; die Breiten addieren sich zu $x_k - x_{k-1}$.",
           "stuetzt": [
             "def-supremum"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "g": 1
+            },
+            "dur": 700,
+            "caption": "Über $I''$ darf der Balken höher stehen. Kleiner wird die Untersumme nie."
+          }
         },
         {
           "frage": "Wie schätzt du dieselbe Differenz nach oben ab?",
@@ -357,7 +392,14 @@
           "stuetzt": [
             "def-supnorm",
             "def-zerlegung"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "b": 1
+            },
+            "dur": 600,
+            "caption": "Der Zuwachs passt in einen Balken der Breite $x_k - x_{k-1}$. Deshalb ist er durch $\\delta(Z)$ beschränkt."
+          }
         },
         {
           "frage": "Wie kommst du von einem zu $p$ neuen Punkten?",
@@ -380,7 +422,14 @@
           "stuetzt": [
             "ax-induktion",
             "def-zerlegung"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "z": 1.5
+            },
+            "dur": 1500,
+            "caption": "Jeder weitere Punkt hebt die Untersumme wieder höchstens um so viel."
+          }
         },
         {
           "frage": "Wie überträgst du das Ergebnis auf die Obersummen?",
@@ -403,7 +452,10 @@
           "stuetzt": [
             "def-supremum",
             "def-obersumme"
-          ]
+          ],
+          "szene": {
+            "caption": "Bei der Obersumme ist es umgekehrt: Der höchste Wert eines Teilstücks kann nur kleiner werden."
+          }
         },
         {
           "frage": "Wie zeigst du $U(f, Z) \\le O(f, \\tilde Z)$ für zwei beliebige Zerlegungen?",
@@ -436,6 +488,173 @@
           "In der Induktion ist $\\delta(Z_{j-1}) \\le \\delta(Z)$ benutzt.",
           "$U(f, Z) \\le O(f, \\tilde Z)$ über die gemeinsame Verfeinerung $Z \\cup \\tilde Z$."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            0,
+            3.4
+          ],
+          "y": [
+            0,
+            4.6
+          ],
+          "vars": [
+            {
+              "name": "z",
+              "value": 2.1,
+              "hidden": true
+            },
+            {
+              "name": "p",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "g",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "b",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "f",
+              "expr": "0.4*x^2 + 0.5",
+              "label": "f",
+              "labelAt": 3.1
+            },
+            {
+              "name": "u",
+              "expr": "f(1)",
+              "hidden": true
+            },
+            {
+              "name": "v",
+              "expr": "f(z)",
+              "hidden": true
+            },
+            {
+              "name": "w",
+              "expr": "f(3)",
+              "hidden": true
+            }
+          ],
+          "areas": [
+            {
+              "f": "w",
+              "from": 1,
+              "to": 3,
+              "color": "gray",
+              "opacity": 0.14,
+              "op": "b"
+            },
+            {
+              "f": "u",
+              "from": 1,
+              "to": 3,
+              "color": "accent",
+              "opacity": 0.34
+            },
+            {
+              "f": "v",
+              "base": "u",
+              "from": "z",
+              "to": 3,
+              "color": "green",
+              "opacity": 0.4,
+              "op": "g"
+            }
+          ],
+          "lines": [
+            {
+              "from": [
+                1,
+                "f(1)"
+              ],
+              "to": [
+                3,
+                "f(1)"
+              ],
+              "color": "accent"
+            },
+            {
+              "from": [
+                1,
+                0
+              ],
+              "to": [
+                1,
+                "f(1)"
+              ],
+              "color": "accent"
+            },
+            {
+              "from": [
+                3,
+                0
+              ],
+              "to": [
+                3,
+                "f(1)"
+              ],
+              "color": "accent"
+            },
+            {
+              "from": [
+                "z",
+                0
+              ],
+              "to": [
+                "z",
+                "f(z)"
+              ],
+              "color": "orange",
+              "dashed": true,
+              "op": "p"
+            },
+            {
+              "from": [
+                "z",
+                "f(z)"
+              ],
+              "to": [
+                3,
+                "f(z)"
+              ],
+              "color": "green",
+              "op": "g"
+            },
+            {
+              "from": [
+                3,
+                "f(1)"
+              ],
+              "to": [
+                3,
+                "f(z)"
+              ],
+              "color": "green",
+              "op": "g"
+            }
+          ],
+          "points": [
+            {
+              "x": "z",
+              "y": 0,
+              "color": "orange",
+              "label": "x′",
+              "op": "p"
+            }
+          ]
+        },
+        "caption": "Ein Streifen $I_k$ der Zerlegung, hier von $1$ bis $3$. Sein Balken in der Untersumme ist so hoch wie der kleinste Wert von $f$ darin."
       }
     },
     {
@@ -445,6 +664,7 @@
       "md": "$f(x) = x^2$ auf $[0, 2]$. **Wähle die Zahl $n$ der Streifen so, dass Obersumme minus Untersumme kleiner als $0{,}2$ ist.**",
       "widget": "plot",
       "params": {
+        "stil": "fein",
         "x": [
           -0.1,
           2.15
@@ -548,6 +768,7 @@
       "szene": {
         "widget": "plot",
         "params": {
+          "stil": "fein",
           "x": [
             -0.08,
             1.1

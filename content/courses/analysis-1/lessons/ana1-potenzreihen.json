@@ -31,6 +31,7 @@
       "md": "Eine Potenzreihe ist ein Polynom, das nie aufhört. Für welche $x$ darf man damit rechnen?",
       "widget": "plot",
       "params": {
+        "stil": "fein",
         "x": [
           -1.6,
           1.6
@@ -46,6 +47,11 @@
             "max": 30,
             "step": 1,
             "value": 1,
+            "hidden": true
+          },
+          {
+            "name": "k",
+            "value": 0,
             "hidden": true
           }
         ],
@@ -69,10 +75,27 @@
             ],
             "label": "s",
             "labelAt": -1.3,
-            "color": "orange"
+            "color": "orange",
+            "ahnen": {
+              "var": "n",
+              "werte": [
+                1,
+                4,
+                8,
+                12,
+                20
+              ]
+            }
           }
         ],
-        "readout": "$n = {n|0}$: $s_n(0{,}5) = {(1 - 0.5^(n+1))/(1 - 0.5)|4}$ (Ziel $2$), $s_n(1{,}2) = {(1 - 1.2^(n+1))/(1 - 1.2)|1}$"
+        "readout": "$n = {n|0}$: $s_n(0{,}5) = {(1 - 0.5^(n+1))/(1 - 0.5)|4}$ (Ziel $2$), $s_n(1{,}2) = {(1 - 1.2^(n+1))/(1 - 1.2)|1}$",
+        "vbands": [
+          {
+            "x": 0,
+            "d": "k",
+            "color": "green"
+          }
+        ]
       },
       "int": [
         "n"
@@ -99,9 +122,10 @@
           "dur": 1800
         },
         {
-          "caption": "Bis $x^{30}$: Für $\\abs{x} < 1$ konvergiert die Reihe, für $\\abs{x} > 1$ nicht. Die Grenze $r = 1$ heißt **Konvergenzradius**. Jede Potenzreihe hat so eine Grenze, manche $0$, manche $\\infty$.",
+          "caption": "Bis $x^{30}$: Für $\\abs{x} < 1$, im grünen Bereich, konvergiert die Reihe, für $\\abs{x} > 1$ nicht. Die Grenze $r = 1$ heißt **Konvergenzradius**. Jede Potenzreihe hat so eine Grenze, manche $0$, manche $\\infty$.",
           "to": {
-            "n": 30
+            "n": 30,
+            "k": 1
           },
           "dur": 2000,
           "hold": 8000
@@ -128,6 +152,7 @@
       "md": "Bei $x = 0{,}9$ liegt der Grenzwert bei $\\tfrac{1}{1 - 0{,}9} = 10$. **Stelle den Grad $n$ so ein, dass die Teilsumme bis auf weniger als $0{,}1$ an $10$ herankommt.**",
       "widget": "plot",
       "params": {
+        "stil": "fein",
         "x": [
           -1,
           1
@@ -832,7 +857,10 @@
           "grund": "Form $\\sum a_n (x - a)^n$ aus Definition 16.9.",
           "stuetzt": [
             "def-potenzreihe"
-          ]
+          ],
+          "szene": {
+            "caption": "Sicher im Entwicklungspunkt $1$. Der Bereich liegt symmetrisch um ihn herum."
+          }
         },
         {
           "frage": "Welchen Radius hat sie?",
@@ -855,7 +883,14 @@
           "stuetzt": [
             "s-cauchy-hadamard",
             "b6-4"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "r": 2
+            },
+            "dur": 1300,
+            "caption": "Der Radius ist $2$, nach beiden Seiten."
+          }
         },
         {
           "frage": "Was weißt du damit schon, und was noch nicht?",
@@ -877,7 +912,14 @@
           "grund": "Satz 16.14, Teile 1 und 4; die Ränder bleiben offen.",
           "stuetzt": [
             "s-potenzreihe"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "a": 1
+            },
+            "dur": 600,
+            "caption": "Innen konvergiert sie, außen (rot) divergiert sie. Über die beiden Randpunkte sagt der Satz nichts."
+          }
         },
         {
           "frage": "Was passiert bei $x = 3$?",
@@ -899,7 +941,14 @@
           "grund": "Harmonische Reihe (Beispiel 10.6).",
           "stuetzt": [
             "s-harmonische-reihe"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "b": 1
+            },
+            "dur": 500,
+            "caption": "Rechts am Rand steht die harmonische Reihe: $3$ gehört nicht dazu."
+          }
         },
         {
           "frage": "Und bei $x = -1$?",
@@ -921,7 +970,14 @@
           "grund": "Leibniz-Kriterium (Bemerkung 10.16).",
           "stuetzt": [
             "s-leibniz"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "c": 1
+            },
+            "dur": 500,
+            "caption": "Links am Rand steht die alternierende harmonische Reihe: $-1$ gehört dazu."
+          }
         }
       ],
       "reinschrift": {
@@ -931,6 +987,125 @@
           "Beide Ränder sind einzeln untersucht: $x = 3$ harmonische Reihe, $x = -1$ Leibniz.",
           "Das Ergebnis $[-1, 3)$ steht mit den richtigen Klammern da."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "y": [
+            -0.5,
+            0.5
+          ],
+          "grid": false,
+          "height": 132,
+          "x": [
+            -2.4,
+            4.4
+          ],
+          "vars": [
+            {
+              "name": "r",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "a",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "b",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "c",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "lines": [
+            {
+              "from": [
+                -2.4,
+                0
+              ],
+              "to": [
+                -1,
+                0
+              ],
+              "color": "red",
+              "width": 5,
+              "op": "a"
+            },
+            {
+              "from": [
+                3,
+                0
+              ],
+              "to": [
+                4.4,
+                0
+              ],
+              "color": "red",
+              "width": 5,
+              "op": "a"
+            },
+            {
+              "from": [
+                "1 - r",
+                0
+              ],
+              "to": [
+                "1 + r",
+                0
+              ],
+              "color": "green",
+              "width": 9,
+              "op": "r > 0 ? 1 : 0"
+            }
+          ],
+          "points": [
+            {
+              "x": 1,
+              "y": 0,
+              "color": "label",
+              "label": "1"
+            },
+            {
+              "x": -1,
+              "y": 0,
+              "color": "gray",
+              "label": "?",
+              "op": "a*(1 - c)",
+              "hohl": true
+            },
+            {
+              "x": 3,
+              "y": 0,
+              "color": "gray",
+              "label": "?",
+              "op": "a*(1 - b)",
+              "hohl": true
+            },
+            {
+              "x": 3,
+              "y": 0,
+              "color": "red",
+              "label": "3",
+              "hohl": true,
+              "op": "b"
+            },
+            {
+              "x": -1,
+              "y": 0,
+              "color": "green",
+              "label": "−1",
+              "op": "c"
+            }
+          ]
+        },
+        "caption": "Für welche $x$ konvergiert die Reihe?"
       }
     },
     {

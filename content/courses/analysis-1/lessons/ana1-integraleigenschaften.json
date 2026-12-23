@@ -24,6 +24,7 @@
       "md": "Unter- und Obersumme nehmen auf jedem Streifen den kleinsten und den größten Wert. Eine **Riemann-Summe** nimmt irgendeinen Wert aus dem Streifen, hier den in der Mitte. Was passiert mit ihr, wenn die Streifen schmal werden?",
       "widget": "plot",
       "params": {
+        "stil": "fein",
         "x": [
           -0.1,
           3.1
@@ -48,6 +49,16 @@
             "step": 1,
             "value": 0,
             "hidden": true
+          },
+          {
+            "name": "w",
+            "value": 0,
+            "hidden": true
+          },
+          {
+            "name": "k",
+            "value": 0,
+            "hidden": true
           }
         ],
         "functions": [
@@ -60,58 +71,95 @@
             "name": "f",
             "label": "f",
             "labelAt": 2.6
+          },
+          {
+            "name": "h",
+            "expr": "(1 - w)*(1 + 0.5*sin(2*x) + 0.2*x) + w*1.3033192",
+            "hidden": true
           }
         ],
         "riemann": [
           {
             "f": "f",
             "from": 0,
-            "to": "3*(1 - q)",
+            "to": 3,
             "n": "n",
             "kind": "lower",
             "name": "U",
-            "color": "accent"
+            "color": "accent",
+            "op": "1 - q"
           },
           {
             "f": "f",
             "from": 0,
-            "to": "3*(1 - q)",
+            "to": 3,
             "n": "n",
             "kind": "mid",
             "name": "R",
-            "color": "green"
+            "color": "green",
+            "op": "1 - q"
           },
           {
             "f": "f",
             "from": 0,
-            "to": "3*(1 - q)",
+            "to": 3,
             "n": "n",
             "kind": "upper",
             "name": "O",
-            "color": "orange"
+            "color": "orange",
+            "op": "1 - q"
           }
         ],
         "areas": [
           {
-            "f": "f",
+            "f": "h",
             "from": 0,
-            "to": "3*q"
+            "to": 3,
+            "color": "green",
+            "opacity": 0.32,
+            "op": "q"
           }
         ],
         "hlines": [
           {
-            "y": "q > 0.5 ? 1.3033 : -9",
-            "color": "green"
+            "y": "k > 0.5 ? 1.3033192 : -9",
+            "color": "green",
+            "label": "m",
+            "links": true
           }
         ],
         "vlines": [
           {
-            "x": "q > 0.5 ? 0.2627 : -9",
-            "color": "green"
+            "x": "k > 0.5 ? 0.2627 : -9",
+            "color": "orange",
+            "label": "ξ"
           }
         ],
-        "readout": "$U = {q > 0.5 ? 0/0 : U|3}$, $R = {q > 0.5 ? 0/0 : R|3}$, $O = {q > 0.5 ? 0/0 : O|3}$",
-        "aria": "Unter-, Mittelpunkt- und Obersumme einer Funktion auf dem Intervall von 0 bis 3"
+        "readout": "$U = {U|3}$, $R = {R|3}$, $O = {O|3}$",
+        "aria": "Unter-, Mittelpunkt- und Obersumme einer Funktion auf dem Intervall von 0 bis 3",
+        "points": [
+          {
+            "x": 0.2627,
+            "on": "f",
+            "color": "orange",
+            "op": "k",
+            "hohl": false
+          },
+          {
+            "x": 1.58435,
+            "on": "f",
+            "color": "orange",
+            "op": "k",
+            "hohl": true
+          },
+          {
+            "x": 2.85833,
+            "on": "f",
+            "color": "orange",
+            "op": "k",
+            "hohl": true
+          }
+        ]
       },
       "int": [
         "n"
@@ -135,10 +183,26 @@
           "dur": 1800
         },
         {
-          "caption": "Dieselbe Fläche als Rechteck über $[0, 3]$: Seine Höhe ist der Mittelwert $m = \\tfrac13 \\int_0^3 f \\approx 1{,}303$. Die stetige Funktion $f$ erreicht diese Höhe an einer Stelle $\\xi \\approx 0{,}263$ (und an zwei weiteren). Das ist der Mittelwertsatz der Integralrechnung.",
-          "set": {
+          "caption": "Im Grenzwert bleibt die Fläche unter dem Graphen, das Integral $\\int_0^3 f \\approx 3{,}910$.",
+          "to": {
             "q": 1
-          }
+          },
+          "dur": 900
+        },
+        {
+          "caption": "Jetzt ebnen wir die Fläche ein, ohne ihre Größe zu ändern: Was oben fehlt, kommt unten dazu. Es entsteht ein Rechteck über $[0, 3]$. Seine Höhe ist der **Mittelwert** $m = \\tfrac13 \\int_0^3 f \\approx 1{,}303$.",
+          "to": {
+            "w": 1
+          },
+          "dur": 2600,
+          "hold": 6000
+        },
+        {
+          "caption": "Die stetige Funktion $f$ erreicht diese Höhe an einer Stelle $\\xi \\approx 0{,}263$ (und an zwei weiteren). Das ist der Mittelwertsatz der Integralrechnung.",
+          "set": {
+            "k": 1
+          },
+          "hold": 7000
         }
       ]
     },
@@ -342,7 +406,14 @@
           "grund": "Umgekehrte Dreiecksungleichung, dann das Supremum über $x, y \\in I_k$ (Bemerkung 14.2).",
           "stuetzt": [
             "def-oszillation"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "t": 1
+            },
+            "dur": 1700,
+            "caption": "Für $|f|$ klappt der negative Teil nach oben. Der Unterschied zweier Werte wird dabei nie größer."
+          }
         },
         {
           "frage": "Was folgt für die Lücke von $|f|$ zur selben Zerlegung?",
@@ -365,7 +436,10 @@
           "stuetzt": [
             "def-oszillation",
             "s-riemann-kriterium"
-          ]
+          ],
+          "szene": {
+            "caption": "In jedem Streifen schwankt $|f|$ höchstens so stark wie $f$. Deshalb genügt dieselbe Zerlegung."
+          }
         },
         {
           "frage": "Welche punktweise Ungleichung liefert $\\left|\\int f\\right| \\le \\int |f|$?",
@@ -387,7 +461,10 @@
           "grund": "Satz 14.14, Teile 1 und 3, angewandt auf die integrierbaren Funktionen $f$ und $|f|$.",
           "stuetzt": [
             "s-integral-linear"
-          ]
+          ],
+          "szene": {
+            "caption": "Unter $|f|$ zählt jede Fläche positiv. Bei $f$ hebt sich ein Teil weg."
+          }
         }
       ],
       "reinschrift": {
@@ -397,6 +474,73 @@
           "Die Lücke von $|f|$ ist über Bemerkung 14.6 durch die von $f$ abgeschätzt.",
           "$\\left|\\int f\\right| \\le \\int |f|$ folgt aus $-|f| \\le f \\le |f|$ erst, nachdem $|f| \\in R(I)$ gezeigt ist."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            0,
+            3.2
+          ],
+          "y": [
+            -1.4,
+            1.8
+          ],
+          "vars": [
+            {
+              "name": "t",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "f",
+              "expr": "1.3*sin(2*x) + 0.15",
+              "color": "gray",
+              "dashed": true,
+              "op": "t"
+            },
+            {
+              "name": "g",
+              "expr": "(1 - t)*f(x) + t*abs(f(x))"
+            }
+          ],
+          "labels": [
+            {
+              "x": 0.25,
+              "y": 1.4,
+              "text": "f",
+              "color": "accent",
+              "op": "1 - t"
+            },
+            {
+              "x": 2.36,
+              "y": 1.45,
+              "text": "|f|",
+              "color": "accent",
+              "op": "t"
+            },
+            {
+              "x": 2.36,
+              "y": -0.85,
+              "text": "f",
+              "color": "gray",
+              "op": "t"
+            }
+          ],
+          "areas": [
+            {
+              "f": "g",
+              "from": 0,
+              "to": 3.2,
+              "color": "accent",
+              "opacity": 0.24
+            }
+          ]
+        },
+        "caption": "$f$ wechselt das Vorzeichen."
       }
     },
     {
@@ -590,7 +734,14 @@
           ],
           "zeile": "Für $x \\in [0, \\tfrac12]$ ist $1 + x \\ge 1$ und $0 \\le x^n \\le (\\tfrac12)^n$, also $0 \\le \\frac{x^n}{1 + x} \\le (\\tfrac12)^n$.",
           "grund": "Ein größerer Nenner verkleinert den Bruch; $x^n$ wächst auf $[0, \\tfrac12]$.",
-          "stuetzt": []
+          "stuetzt": [],
+          "szene": {
+            "to": {
+              "r": 1
+            },
+            "dur": 600,
+            "caption": "Der Integrand bleibt unter der Höhe $(\\frac12)^n$."
+          }
         },
         {
           "frage": "Wie kommst du von der Schranke des Integranden zur Schranke des Integrals?",
@@ -612,7 +763,10 @@
           "grund": "$\\left|\\int_a^b f\\right| \\le \\|f\\|_\\infty (b - a)$ mit $\\|f\\|_\\infty \\le (\\tfrac12)^n$ und $b - a = \\tfrac12$.",
           "stuetzt": [
             "s-standardabschaetzung"
-          ]
+          ],
+          "szene": {
+            "caption": "Die Fläche passt in ein Rechteck der Breite $\\frac12$."
+          }
         },
         {
           "frage": "Wie schließt du auf $a_n \\to 0$?",
@@ -635,7 +789,14 @@
           "stuetzt": [
             "s-geometrische-folge",
             "s-einschliessung"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "n": 6
+            },
+            "dur": 2200,
+            "caption": "Mit wachsendem $n$ wird das Rechteck flach und mit ihm die Fläche."
+          }
         }
       ],
       "reinschrift": {
@@ -645,6 +806,100 @@
           "Die Standardabschätzung steht mit der Intervalllänge $\\tfrac12$ da.",
           "Der Grenzübergang läuft über $(\\tfrac12)^{n+1} \\to 0$ und Einschließung."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            0,
+            0.62
+          ],
+          "y": [
+            0,
+            0.62
+          ],
+          "vars": [
+            {
+              "name": "n",
+              "value": 1,
+              "hidden": true
+            },
+            {
+              "name": "r",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "f",
+              "expr": "x^n/(1 + x)",
+              "label": "f",
+              "labelAt": 0.58,
+              "ahnen": {
+                "var": "n",
+                "werte": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              }
+            },
+            {
+              "name": "h",
+              "expr": "0.5^n",
+              "hidden": true
+            }
+          ],
+          "areas": [
+            {
+              "f": "h",
+              "from": 0,
+              "to": 0.5,
+              "color": "orange",
+              "opacity": 0.2,
+              "op": "r"
+            },
+            {
+              "f": "f",
+              "from": 0,
+              "to": 0.5,
+              "color": "accent",
+              "opacity": 0.34
+            }
+          ],
+          "lines": [
+            {
+              "from": [
+                0,
+                "0.5^n"
+              ],
+              "to": [
+                0.5,
+                "0.5^n"
+              ],
+              "color": "orange",
+              "op": "r"
+            },
+            {
+              "from": [
+                0.5,
+                0
+              ],
+              "to": [
+                0.5,
+                "0.5^n"
+              ],
+              "color": "orange",
+              "op": "r"
+            }
+          ],
+          "readout": "Fläche des Rechtecks für $n = {n|0}$: $(\\frac12)^{n+1} = {0.5^(n + 1)|3}$"
+        },
+        "caption": "$a_1$ ist die Fläche unter $f(x) = \\frac{x}{1 + x}$ zwischen $0$ und $\\frac12$."
       }
     },
     {

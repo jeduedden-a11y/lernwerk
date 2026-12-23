@@ -23,6 +23,7 @@
       "md": "Komplexe Zahlen sind Punkte der Ebene: $z = x + iy$ liegt bei $(x \\mid y)$. Addieren ist leicht. Das Besondere ist die Multiplikation.",
       "widget": "complex",
       "params": {
+        "stil": "fein",
         "mode": "sum",
         "z": [
           1,
@@ -247,6 +248,7 @@
       "szene": {
         "widget": "complex",
         "params": {
+          "stil": "fein",
           "mode": "sum",
           "z": [
             2,
@@ -484,6 +486,7 @@
       "md": "$z = 1 + i$ bleibt fest. **Ziehe $w$ so, dass $z \\cdot w = i$ wird.** Du darfst $w = \\tfrac{i}{1 + i}$ auch zuerst ausrechnen und dann einstellen.",
       "widget": "complex",
       "params": {
+        "stil": "fein",
         "mode": "product",
         "z": [
           1,
@@ -565,7 +568,14 @@
           "grund": "Dreiecksungleichung für $u = z - w$ und $v = w$, dann $|w|$ auf beiden Seiten abziehen.",
           "stuetzt": [
             "s-dreieck-c"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "t": 1
+            },
+            "dur": 500,
+            "caption": "Der Unterschied $|z| - |w|$ ist die Breite des Rings zwischen den Kreisen (türkis)."
+          }
         },
         {
           "frage": "Was fehlt nach $|z| - |w| \\le |z - w|$ noch zur Behauptung?",
@@ -585,7 +595,15 @@
           ],
           "zeile": "Für $|z| < |w|$ ist $|z| - |w|$ negativ und die Zeile sagt wenig; zu zeigen bleibt $|w| - |z| \\le |z - w|$.",
           "grund": "Der Betrag einer reellen Zahl $a$ ist $a$ oder $-a$; beide Fälle müssen abgedeckt sein.",
-          "stuetzt": []
+          "stuetzt": [],
+          "szene": {
+            "to": {
+              "rz": 1.0,
+              "rw": 2.0
+            },
+            "dur": 1300,
+            "caption": "Jetzt ist $w$ weiter außen, und $|z| - |w|$ ist negativ."
+          }
         },
         {
           "frage": "Wie zeigst du $|w| - |z| \\le |z - w|$?",
@@ -608,7 +626,10 @@
           "stuetzt": [
             "s-dreieck-c",
             "def-komplex"
-          ]
+          ],
+          "szene": {
+            "caption": "Mit vertauschten Rollen: Die Breite des Rings ist nun $|w| - |z|$."
+          }
         },
         {
           "frage": "Wie schließt du aus den beiden Ungleichungen auf die Behauptung?",
@@ -630,7 +651,14 @@
           "grund": "Für reelle $a$ gilt $|a| = \\max\\set{a, -a}$ (Bemerkung 6.4), und beide Kandidaten sind höchstens $|z - w|$.",
           "stuetzt": [
             "def-komplex"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "f": 0.35
+            },
+            "dur": 2000,
+            "caption": "Von einem Kreis zum anderen ist es nie kürzer als quer durch den Ring. Gleich lang wird es, wenn $z$ und $w$ in dieselbe Richtung zeigen."
+          }
         }
       ],
       "reinschrift": {
@@ -639,6 +667,171 @@
           "Die zweite Ungleichung $|w| - |z| \\le |z - w|$ ist gezeigt, mit $|w - z| = |z - w|$ begründet.",
           "Beide sind über $|a| = \\max\\set{a, -a}$ zur Behauptung zusammengeführt."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            -3,
+            3
+          ],
+          "y": [
+            -2.4,
+            2.4
+          ],
+          "achsen": false,
+          "grid": false,
+          "height": 294,
+          "vars": [
+            {
+              "name": "rz",
+              "value": 2.2,
+              "hidden": true
+            },
+            {
+              "name": "rw",
+              "value": 1.2,
+              "hidden": true
+            },
+            {
+              "name": "f",
+              "value": 2.1,
+              "hidden": true
+            },
+            {
+              "name": "t",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "kzo",
+              "expr": "(0) + sqrt(max(0, (rz)^2 - (x - (0))^2))",
+              "domain": [
+                "(0) - (rz)",
+                "(0) + (rz)"
+              ],
+              "color": "accent",
+              "samples": 160,
+              "dashed": true,
+              "width": 1.6
+            },
+            {
+              "name": "kzu",
+              "expr": "(0) - sqrt(max(0, (rz)^2 - (x - (0))^2))",
+              "domain": [
+                "(0) - (rz)",
+                "(0) + (rz)"
+              ],
+              "color": "accent",
+              "samples": 160,
+              "dashed": true,
+              "width": 1.6
+            },
+            {
+              "name": "kwo",
+              "expr": "(0) + sqrt(max(0, (rw)^2 - (x - (0))^2))",
+              "domain": [
+                "(0) - (rw)",
+                "(0) + (rw)"
+              ],
+              "color": "orange",
+              "samples": 160,
+              "dashed": true,
+              "width": 1.6
+            },
+            {
+              "name": "kwu",
+              "expr": "(0) - sqrt(max(0, (rw)^2 - (x - (0))^2))",
+              "domain": [
+                "(0) - (rw)",
+                "(0) + (rw)"
+              ],
+              "color": "orange",
+              "samples": 160,
+              "dashed": true,
+              "width": 1.6
+            }
+          ],
+          "lines": [
+            {
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                "rz*cos(f)",
+                "rz*sin(f)"
+              ],
+              "color": "accent",
+              "width": 3,
+              "pfeil": true
+            },
+            {
+              "from": [
+                0,
+                0
+              ],
+              "to": [
+                "rw*cos(0.35)",
+                "rw*sin(0.35)"
+              ],
+              "color": "orange",
+              "width": 3,
+              "pfeil": true
+            },
+            {
+              "from": [
+                "rw*cos(0.35)",
+                "rw*sin(0.35)"
+              ],
+              "to": [
+                "rz*cos(f)",
+                "rz*sin(f)"
+              ],
+              "color": "green",
+              "width": 3
+            },
+            {
+              "from": [
+                "rw*cos(-0.5)",
+                "rw*sin(-0.5)"
+              ],
+              "to": [
+                "rz*cos(-0.5)",
+                "rz*sin(-0.5)"
+              ],
+              "color": "teal",
+              "width": 5,
+              "op": "t"
+            }
+          ],
+          "points": [
+            {
+              "x": "rz*cos(f)",
+              "y": "rz*sin(f)",
+              "color": "accent",
+              "label": "z"
+            },
+            {
+              "x": "rw*cos(0.35)",
+              "y": "rw*sin(0.35)",
+              "color": "orange",
+              "label": "w"
+            },
+            {
+              "x": 0,
+              "y": 0,
+              "color": "label",
+              "label": "0",
+              "r": 3.6
+            }
+          ],
+          "readout": "$|z - w| = {sqrt(rz^2 + rw^2 - 2*rz*rw*cos(f - 0.35))|2}$, Unterschied der Beträge ${abs(rz - rw)|2}$"
+        },
+        "caption": "$z$ und $w$ mit ihren Kreisen um $0$. Grün ist der Abstand $|z - w|$."
       }
     },
     {
@@ -686,6 +879,7 @@
       "md": "Die markierten Punkte auf dem Einheitskreis sind alle Lösungen von $x^n = 1$, die **$n$-ten Einheitswurzeln**. **Stelle $n$ so ein, dass $i$ eine von ihnen ist.**",
       "widget": "complex",
       "params": {
+        "stil": "fein",
         "mode": "roots",
         "z": [
           1,

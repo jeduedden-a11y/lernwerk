@@ -28,6 +28,7 @@
       "md": "$\\exp$ und $\\ln$ mit der Winkelhalbierenden (gestrichelt). An $\\exp$ liegt die Tangente im Punkt $a$, an $\\ln$ die Tangente im gespiegelten Punkt $e^a$.",
       "widget": "plot",
       "params": {
+        "stil": "fein",
         "x": [
           -2,
           3
@@ -42,6 +43,11 @@
             "min": -1.5,
             "max": 1,
             "value": -1,
+            "hidden": true
+          },
+          {
+            "name": "s",
+            "value": 0,
             "hidden": true
           }
         ],
@@ -72,14 +78,14 @@
             "f": "f",
             "at": "a",
             "color": "orange",
-            "length": 0.9,
+            "length": 1.3,
             "slopeName": "m1"
           },
           {
             "f": "g",
             "at": "exp(a)",
             "color": "green",
-            "length": 0.9,
+            "length": 1.3,
             "slopeName": "m2"
           }
         ],
@@ -95,14 +101,63 @@
             "color": "green"
           }
         ],
-        "readout": "Steigung von exp in $a$: {exp(a)|3}, von ln in $e^a$: {exp(-a)|3}"
+        "readout": "Steigung von exp in $a$: {exp(a)|3}, von ln in $e^a$: {exp(-a)|3}",
+        "dreiecke": [
+          {
+            "a": [
+              "a",
+              "exp(a)"
+            ],
+            "b": [
+              "a + 1",
+              "2*exp(a)"
+            ],
+            "dx": "Δx",
+            "dy": "Δy",
+            "color": "orange",
+            "op": "s"
+          },
+          {
+            "a": [
+              "exp(a)",
+              "a"
+            ],
+            "b": [
+              "2*exp(a)",
+              "a + 1"
+            ],
+            "dx": "Δy",
+            "dy": "Δx",
+            "color": "green",
+            "op": "s"
+          }
+        ],
+        "lines": [
+          {
+            "from": [
+              "a",
+              "exp(a)"
+            ],
+            "to": [
+              "exp(a)",
+              "a"
+            ],
+            "color": "gray",
+            "dashed": true,
+            "width": 1.6
+          }
+        ]
       },
       "timeline": [
         {
           "caption": "$\\ln$ ist die Umkehrfunktion von $\\exp$. Ihr Graph ist das Spiegelbild an der Geraden $y = x$: Aus dem Punkt $(a, e^a)$ wird $(e^a, a)$."
         },
         {
-          "caption": "Mit dem Graphen wird auch die Tangente gespiegelt. Im Steigungsdreieck tauschen Breite und Höhe die Rollen, aus der Steigung $m$ wird $\\tfrac1m$."
+          "caption": "Mit dem Graphen wird auch die Tangente gespiegelt. Im Steigungsdreieck tauschen Breite und Höhe die Rollen, aus der Steigung $m$ wird $\\tfrac1m$.",
+          "to": {
+            "s": 1
+          },
+          "dur": 700
         },
         {
           "caption": "Wir lassen $a$ wandern. Die Steigung von $\\exp$ in $a$ ist $e^a$, die von $\\ln$ in $e^a$ ist $e^{-a}$: immer Kehrwerte.",
@@ -119,7 +174,11 @@
           "dur": 1400
         },
         {
-          "caption": "Wo eine Funktion waagerechte Tangente hat, etwa $x^3$ in $0$, wird die gespiegelte Tangente senkrecht: $\\sqrt[3]{y}$ ist in $0$ nicht differenzierbar."
+          "caption": "Wo eine Funktion waagerechte Tangente hat, etwa $x^3$ in $0$, wird die gespiegelte Tangente senkrecht: $\\sqrt[3]{y}$ ist in $0$ nicht differenzierbar.",
+          "to": {
+            "s": 0
+          },
+          "dur": 500
         }
       ]
     },
@@ -454,7 +513,14 @@
           "grund": "Quotientenregel (Satz 13.6) und $\\cos^2 + \\sin^2 = 1$.",
           "stuetzt": [
             "s-ableitungsregeln"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "s": 1
+            },
+            "dur": 500,
+            "caption": "Die Steigung ist überall positiv."
+          }
         },
         {
           "frage": "Warum ist $\\tan$ auf $(-\\tfrac\\pi2, \\tfrac\\pi2)$ injektiv?",
@@ -477,7 +543,14 @@
           "stuetzt": [
             "s-monotonie-ableitung",
             "def-monoton-funktion"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "t": -0.9
+            },
+            "dur": 1500,
+            "caption": "Der Graph steigt also streng."
+          }
         },
         {
           "frage": "Warum nimmt $\\tan$ jeden reellen Wert an?",
@@ -500,7 +573,10 @@
           "stuetzt": [
             "s-zws",
             "s-surjektiv-rand"
-          ]
+          ],
+          "szene": {
+            "caption": "An den beiden Rändern geht er gegen $-\\infty$ und $\\infty$. Jede Höhe kommt genau einmal vor."
+          }
         },
         {
           "frage": "Welche Voraussetzung von Satz 13.8 fehlt noch, und woher kommt sie?",
@@ -523,7 +599,15 @@
           "stuetzt": [
             "s-umkehr-stetig",
             "s-umkehr-ableitung"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "g": 1,
+              "t": 0.5
+            },
+            "dur": 1300,
+            "caption": "An der Diagonalen gespiegelt entsteht $\\arctan$. Die Steigungen werden zu Kehrwerten."
+          }
         },
         {
           "frage": "Wie drückst du $\\cos^2(\\arctan y)$ durch $y$ aus?",
@@ -543,7 +627,14 @@
           ],
           "zeile": "Mit $\\cos^2 + \\sin^2 = 1$ ist $\\cos^2 = \\frac{\\cos^2}{\\cos^2 + \\sin^2} = \\frac{1}{1 + \\tan^2}$, also $\\arctan'(y) = \\frac{1}{1 + \\tan^2(\\arctan y)} = \\frac{1}{1 + y^2}$.",
           "grund": "Zähler und Nenner durch $\\cos^2 \\ne 0$ geteilt; $\\tan(\\arctan y) = y$.",
-          "stuetzt": []
+          "stuetzt": [],
+          "szene": {
+            "to": {
+              "t": 1.2
+            },
+            "dur": 1600,
+            "caption": "Weit außen wird $\\arctan$ flach: Die Steigung $\\frac{1}{1 + y^2}$ geht gegen $0$."
+          }
         }
       ],
       "reinschrift": {
@@ -554,6 +645,108 @@
           "Die Stetigkeit von $\\arctan$ ist mit Satz 12.33 begründet, bevor Satz 13.8 angewandt wird.",
           "$\\cos^2 = \\frac{1}{1 + \\tan^2}$ und $\\tan(\\arctan y) = y$ führen auf $\\frac{1}{1 + y^2}$."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            -4,
+            4
+          ],
+          "y": [
+            -3,
+            3
+          ],
+          "height": 276,
+          "vars": [
+            {
+              "name": "t",
+              "value": 0.5,
+              "hidden": true
+            },
+            {
+              "name": "s",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "g",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "f",
+              "expr": "tan(x)",
+              "domain": [
+                -1.56,
+                1.56
+              ],
+              "label": "tan",
+              "labelAt": 1.05
+            },
+            {
+              "name": "h",
+              "expr": "atan(x)",
+              "color": "orange",
+              "label": "arctan",
+              "labelAt": -2.9,
+              "op": "g"
+            },
+            {
+              "expr": "x",
+              "color": "gray",
+              "dashed": true,
+              "op": "g"
+            }
+          ],
+          "vlines": [
+            {
+              "x": "pi/2",
+              "label": "π/2"
+            },
+            {
+              "x": "-pi/2",
+              "label": "−π/2"
+            }
+          ],
+          "tangents": [
+            {
+              "f": "f",
+              "at": "t",
+              "length": 0.55,
+              "color": "green",
+              "op": "s"
+            },
+            {
+              "f": "h",
+              "at": "tan(t)",
+              "length": 0.9,
+              "color": "green",
+              "op": "g"
+            }
+          ],
+          "points": [
+            {
+              "x": "t",
+              "y": 0,
+              "color": "green",
+              "on": "f",
+              "op": "s"
+            },
+            {
+              "x": "tan(t)",
+              "y": "t",
+              "color": "green",
+              "op": "g"
+            }
+          ],
+          "readout": "Steigungen: $\\tan$ ${1/cos(t)^2|2}$, $\\ \\arctan$ ${cos(t)^2|2}$",
+          "readoutOp": "g"
+        },
+        "caption": "$\\tan$ auf $(-\\frac\\pi2, \\frac\\pi2)$."
       }
     },
     {
@@ -591,7 +784,14 @@
           "grund": "$e^x + e^{-x} - 2 = (e^{x/2} - e^{-x/2})^2 \\ge 0$.",
           "stuetzt": [
             "s-monotonie-ableitung"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "s": 1
+            },
+            "dur": 500,
+            "caption": "Die Steigung $\\cosh x$ ist nirgends kleiner als $1$."
+          }
         },
         {
           "frage": "Warum trifft $\\sinh$ jede reelle Zahl?",
@@ -614,7 +814,14 @@
           "stuetzt": [
             "s-zws",
             "s-surjektiv-rand"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "t": -1.2
+            },
+            "dur": 1500,
+            "caption": "Rechts geht der Graph über jede, links unter jede Schranke. Jede Höhe kommt vor."
+          }
         },
         {
           "frage": "Was liefert Satz 13.8 für $\\operatorname{arsinh}$?",
@@ -637,7 +844,14 @@
           "stuetzt": [
             "s-umkehr-stetig",
             "s-umkehr-ableitung"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "g": 1
+            },
+            "dur": 700,
+            "caption": "Gespiegelt an der Diagonalen: $\\operatorname{arsinh}$, mit den Kehrwerten als Steigungen."
+          }
         },
         {
           "frage": "Wie drückst du $\\cosh(\\operatorname{arsinh} y)$ durch $y$ aus?",
@@ -659,7 +873,14 @@
           "grund": "Satz 11.12 und $\\sinh(\\operatorname{arsinh} y) = y$.",
           "stuetzt": [
             "s-cosh-sinh"
-          ]
+          ],
+          "szene": {
+            "to": {
+              "t": 1.35
+            },
+            "dur": 2000,
+            "caption": "Je größer $|y|$, desto flacher. Bei $y = 0$ ist die Steigung $1$."
+          }
         }
       ],
       "reinschrift": {
@@ -669,6 +890,94 @@
           "Die Stetigkeit von $\\operatorname{arsinh}$ (Satz 12.33) ist genannt, bevor Satz 13.8 an der Stelle $\\operatorname{arsinh} y$ angewandt wird.",
           "$\\cosh = +\\sqrt{1 + \\sinh^2}$, das Vorzeichen aus $\\cosh > 0$."
         ]
+      },
+      "szene": {
+        "widget": "plot",
+        "params": {
+          "stil": "fein",
+          "x": [
+            -4,
+            4
+          ],
+          "y": [
+            -3,
+            3
+          ],
+          "height": 276,
+          "vars": [
+            {
+              "name": "t",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "s",
+              "value": 0,
+              "hidden": true
+            },
+            {
+              "name": "g",
+              "value": 0,
+              "hidden": true
+            }
+          ],
+          "functions": [
+            {
+              "name": "f",
+              "expr": "(exp(x) - exp(-x))/2",
+              "label": "sinh",
+              "labelAt": 1.5
+            },
+            {
+              "name": "h",
+              "expr": "ln(x + sqrt(x^2 + 1))",
+              "color": "orange",
+              "label": "arsinh",
+              "labelAt": -3,
+              "op": "g"
+            },
+            {
+              "expr": "x",
+              "color": "gray",
+              "dashed": true,
+              "op": "g"
+            }
+          ],
+          "tangents": [
+            {
+              "f": "f",
+              "at": "t",
+              "length": 0.6,
+              "color": "green",
+              "op": "s"
+            },
+            {
+              "f": "h",
+              "at": "f(t)",
+              "length": 0.9,
+              "color": "green",
+              "op": "g"
+            }
+          ],
+          "points": [
+            {
+              "x": "t",
+              "y": 0,
+              "color": "green",
+              "on": "f",
+              "op": "s"
+            },
+            {
+              "x": "f(t)",
+              "y": "t",
+              "color": "green",
+              "op": "g"
+            }
+          ],
+          "readout": "Steigungen: $\\sinh$ ${(exp(t) + exp(-t))/2|2}$, $\\ \\operatorname{arsinh}$ ${2/(exp(t) + exp(-t))|2}$",
+          "readoutOp": "g"
+        },
+        "caption": "Der Graph von $\\sinh$."
       }
     },
     {
