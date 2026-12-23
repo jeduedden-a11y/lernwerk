@@ -245,6 +245,13 @@ struct LessonWebView: UIViewRepresentable {
             onMessage(RuntimeMessage.parse(message.body))
         }
 
+        /// iOS ends the process of the page when memory runs short. The page is blank then and answers nothing any more:
+        /// say so, instead of leaving a player whose buttons do nothing.
+        func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+            CrashLog.shared.note("Lektionsseite von iOS beendet")
+            onMessage(.error("iOS hat die Lektionsseite beendet, meist weil der Speicher knapp war. Schließe sie und öffne sie noch einmal."))
+        }
+
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
             controller.didLoad()
             guard !started else { return }

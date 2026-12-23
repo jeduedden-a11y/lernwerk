@@ -188,10 +188,11 @@ struct LessonPlayerView: View {
         guard FinishProbe.isOn else { return }
         while !Task.isCancelled {
             try? await Task.sleep(nanoseconds: 350_000_000)
+            FinishProbe.state = "Schritt \(stepIndex + 1) von \(stepTotal), Knopf »\(primary.label)« (\(primary.style), \(primary.enabled ? "an" : "aus")), fertig: \(isFinished), Meldung: \(runtimeError ?? "keine")"
             if finished != nil {
                 FinishProbe.log("Abschluss \(session.title)")
                 try? await Task.sleep(nanoseconds: 1_800_000_000)
-                FinishProbe.takePicture()
+                FinishProbe.takePicture("abschluss")
                 if session.mode == .practice, FinishProbe.wantsRound { startRound(session.level) } else { leave() }
                 return
             }
@@ -267,7 +268,10 @@ struct LessonPlayerView: View {
                     }
                     // while a note is typed the buttons step aside, so the question keeps as much room as possible
                     if !(noteInline && keyboardUp) {
+                        // the summary has its own buttons; the bar would show at its rounded corners
                         bottomBar
+                            .opacity(finished == nil ? 1 : 0)
+                            .accessibilityHidden(finished != nil)
                     }
                 }
                 .padding(.bottom, geo.safeAreaInsets.bottom > 0 ? 0 : 12)
@@ -933,7 +937,8 @@ struct CompletionView: View {
                         }
                     }
                     if session.mode == .exam {
-                        HStack(spacing: 10) {
+                        // below each other: side by side neither label has room on an iPhone
+                        VStack(spacing: 10) {
                             Button {
                                 onReview()
                             } label: {

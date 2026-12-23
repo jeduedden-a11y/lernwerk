@@ -178,20 +178,24 @@ enum FinishProbe {
         return rounds % 2 == 0
     }
 
-    /// The first summary as a picture. The app takes it itself: on a slow runner simctl comes long after the card is gone.
-    static func takePicture() {
-        guard !pictured, let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first,
+    /// The screen as a picture, once per name. The app takes it itself: on a slow runner simctl comes long after the
+    /// summary is gone.
+    static func takePicture(_ name: String) {
+        guard !pictures.contains(name), let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first,
               let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first,
               let window = scene.windows.first(where: { $0.isKeyWindow }) ?? scene.windows.first else { return }
-        pictured = true
+        pictures.insert(name)
         let image = UIGraphicsImageRenderer(bounds: window.bounds).image { _ in
             _ = window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
         }
-        try? image.pngData()?.write(to: dir.appendingPathComponent("abschluss.png"))
+        try? image.pngData()?.write(to: dir.appendingPathComponent("bild-\(name).png"))
     }
 
+    /// Where the player stands, for the log when a session does not come to its end.
+    static var state = ""
+
     private static var rounds = 0
-    private static var pictured = false
+    private static var pictures: Set<String> = []
     private static var lines: [String] = []
 
     /// The keyboard opens for every question; the log keeps one line per session and outcome.
@@ -238,6 +242,11 @@ enum FinishProbe {
             for (name, start) in kinds {
                 log("Start \(name) \(pass)")
                 model.selectedTab = pass == 1 ? .learn : .review
+                if pass == 2 {
+                    // the test cards, with the choice between test level and master level
+                    try? await Task.sleep(nanoseconds: 1_500_000_000)
+                    takePicture("ueben")
+                }
                 start()
                 guard model.presentedLesson != nil else { log("nicht gestartet: \(name)"); continue }
                 // closed for good once nothing is on screen for longer than the pause before a follow-up round
@@ -247,7 +256,7 @@ enum FinishProbe {
                     waited += 1
                     quiet = model.presentedLesson == nil ? quiet + 1 : 0
                 }
-                log(waited < 240 ? "Zu \(name) \(pass)" : "Zeit abgelaufen: \(name) \(pass)")
+                log(waited < 240 ? "Zu \(name) \(pass)" : "Zeit abgelaufen: \(name) \(pass), \(state)")
                 model.presentedLesson = nil
                 try? await Task.sleep(nanoseconds: 800_000_000)
             }

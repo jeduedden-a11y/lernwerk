@@ -117,7 +117,10 @@ if [ "$DEVICE" = "ipad" ]; then
   exit 0
 fi
 
-UDID="$(python3 scripts/pick-simulator.py)"
+# the simulator the finish probe has already started: two at a time are too much for the runner, the second one did not
+# come up within its quarter of an hour. What the probe left in the app goes first.
+UDID="$(python3 scripts/pick-simulator.py oldest)"
+limit 60 xcrun simctl uninstall "$UDID" "$BUNDLE_ID" >/dev/null 2>&1 || true
 if ! boot "$UDID"; then
   echo "warning: iPhone simulator did not boot"
   exit 0

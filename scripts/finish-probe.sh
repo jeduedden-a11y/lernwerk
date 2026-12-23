@@ -67,8 +67,10 @@ if [ "$result" = "ABGESTÜRZT" ]; then
   } | tee -a "$OUT/probe.txt"
 fi
 find "$REPORTS" -name 'Lernwerk*' -newer /tmp/probe-start -exec cp {} "$OUT/" \; 2>/dev/null
-# the first summary, photographed by the app itself
-cp "$DATA/Documents/abschluss.png" "$OUT/probe-abschluss.png" 2>/dev/null || echo "kein Bild der Abschlusskarte"
+# the first summary and the test cards, photographed by the app itself
+for name in abschluss ueben; do
+  cp "$DATA/Documents/bild-$name.png" "$OUT/probe-$name.png" 2>/dev/null || echo "kein Bild: $name"
+done
 ls "$OUT" | grep -i '\.ips$' || echo "kein Absturzbericht"
 rm -f "$OUT/simulator.txt"
 limit 30 xcrun simctl terminate "$UDID" "$BUNDLE_ID" >/dev/null 2>&1 || true
