@@ -953,24 +953,54 @@ final class AppModel {
         return seen
     }
 
-    /// The topics of the next round at test pace: weak ones first, then those that came up longest ago; ties at random,
-    /// so every round mixes the question types anew.
-    func drillTopics(_ course: Course) -> [PracticeTopic] {
+    /// The chapter a course's rounds at test pace are limited to, kept on this device: course id to chapter id.
+    private(set) var storedDrillChapters: [String: String] = UserDefaults.standard.dictionary(forKey: "drillChapters") as? [String: String] ?? [:]
+
+    func setDrillChapter(_ course: Course, _ chapter: Chapter?) {
+        storedDrillChapters[course.id] = chapter?.id
+        UserDefaults.standard.set(storedDrillChapters, forKey: "drillChapters")
+    }
+
+    /// The chosen chapter, or nil (all finished lessons) when it has nothing to ask any more.
+    func drillChapter(_ course: Course) -> Chapter? {
+        guard let id = storedDrillChapters[course.id] else { return nil }
+        return drillChapters(course).first { $0.id == id }
+    }
+
+    /// Everything a round may ask: topics with generators from finished lessons.
+    private func drillPool(_ course: Course, chapter: Chapter? = nil) -> [MixTopic] {
+        let finished = state.finishedLessonIDs
+        guard course.lessons.contains(where: { finished.contains($0.id) }) else { return [] }
+        return state.drillTopics(in: course, chapter: chapter, lessonsByGen: lessonsByGen(course))
+    }
+
+    /// Chapters with something to ask, for the choice in the test card.
+    func drillChapters(_ course: Course) -> [Chapter] {
+        let ids = Set(drillPool(course).compactMap(\.topic.chapter))
+        return course.chapters.filter { ids.contains($0.id) }
+    }
+
+    /// False until a lesson with tasks for the round is finished.
+    func canStartDrill(_ course: Course) -> Bool { !drillPool(course).isEmpty }
+
+    /// The topics of the next round at test pace, finished lessons only: weak ones first, then those that came up longest
+    /// ago; ties at random, so every round mixes the question types anew.
+    func drillTopics(_ course: Course) -> [MixTopic] {
         guard let drill = course.drill else { return [] }
-        let allowed: Set<String>? = drill.topics.map { Set($0) }
-        let topics = course.practiceTopics.filter { isUnlocked($0) && (allowed?.contains($0.id) ?? true) }
+        let topics = drillPool(course, chapter: drillChapter(course))
         let weak = Set(weakSpots.compactMap { spot -> String? in
             if case .topic(let c, let t) = spot.kind, c == course.id { return t }
             return nil
         })
         let seen = lastSeen(course)
-        let jitter = Dictionary(topics.map { ($0.id, Double.random(in: 0..<1)) }, uniquingKeysWith: { first, _ in first })
-        let ranked = topics.sorted { a, b in
-            let wa = weak.contains(a.id), wb = weak.contains(b.id)
+        let jitter = Dictionary(topics.map { ($0.topic.id, Double.random(in: 0..<1)) }, uniquingKeysWith: { first, _ in first })
+        let ranked = topics.sorted { x, y in
+            let a = x.topic.id, b = y.topic.id
+            let wa = weak.contains(a), wb = weak.contains(b)
             if wa != wb { return wa }
-            let la = seen[a.id] ?? .distantPast, lb = seen[b.id] ?? .distantPast
+            let la = seen[a] ?? .distantPast, lb = seen[b] ?? .distantPast
             if la != lb { return la < lb }
-            return (jitter[a.id] ?? 0) < (jitter[b.id] ?? 0)
+            return (jitter[a] ?? 0) < (jitter[b] ?? 0)
         }
         return Array(ranked.prefix(max(1, drill.count)))
     }
@@ -980,7 +1010,7 @@ final class AppModel {
         guard let drill = course.drill else { return }
         let topics = drillTopics(course)
         let picks = topics.flatMap { t in
-            t.gens.map { GenPick(gen: $0, level: drill.level ?? 3, topicId: t.id, topicTitle: t.title, courseId: course.id) }
+            t.gens.map { GenPick(gen: $0, level: drill.level ?? 3, topicId: t.topic.id, topicTitle: t.topic.title, courseId: course.id) }
         }
         guard !picks.isEmpty else { return }
         var session = LessonSession(mode: .exam, course: course, title: drill.title ?? "Tagesrunde", accentHex: course.color, picks: picks,

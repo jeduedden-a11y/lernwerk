@@ -762,6 +762,27 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(state.mixTopics(in: course, chapter: course.chapters[0], lessonsByGen: users).map(\.topic.id), ["t1"])
     }
 
+    /// The round at test pace follows the same rule and stays within the topics it draws from.
+    func testDrillTopicsComeFromFinishedLessons() {
+        var course = mixCourse()
+        let users = ["g-a": ["a"], "g-b": ["b"], "g-d": ["d"], "g-e": ["e"]]
+        var state = LearnerState()
+        for id in ["a", "d"] {
+            var p = LessonProgress(courseId: "c")
+            p.completedAt = Date()
+            state.lessons[id] = p
+        }
+        state.skip(lessonID: "b", courseID: "c")
+        XCTAssertTrue(state.drillTopics(in: course, lessonsByGen: users).isEmpty)
+        course.drill = Drill(count: 5, minutes: 19, topics: ["t2", "t3"])
+        XCTAssertEqual(state.drillTopics(in: course, lessonsByGen: users).map(\.topic.id), ["t3"])
+        XCTAssertEqual(state.drillTopics(in: course, lessonsByGen: users).first?.gens, ["g-d"])
+        XCTAssertTrue(state.drillTopics(in: course, chapter: course.chapters[0], lessonsByGen: users).isEmpty)
+        course.drill = Drill(count: 5, minutes: 19)
+        XCTAssertEqual(state.drillTopics(in: course, lessonsByGen: users).map(\.topic.id), ["t1", "t3"])
+        XCTAssertEqual(state.drillTopics(in: course, chapter: course.chapters[1], lessonsByGen: users).map(\.topic.id), ["t3"])
+    }
+
     func testMixCardsComeFromFinishedLessons() {
         let course = mixCourse()
         let now = Date(timeIntervalSince1970: 1_800_000_000)

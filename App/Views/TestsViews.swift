@@ -49,6 +49,23 @@ struct TestCard: View {
         }
     }
 
+    /// All finished lessons, or one chapter. Only chapters with something to ask are offered.
+    private var chapterMenu: some View {
+        let chosen = model.drillChapter(course)
+        let title = chosen?.title ?? "Alle abgeschlossenen Lektionen"
+        return Menu {
+            Toggle("Alle abgeschlossenen Lektionen", isOn: Binding(get: { chosen == nil }, set: { _ in model.setDrillChapter(course, nil) }))
+            Divider()
+            ForEach(model.drillChapters(course)) { chapter in
+                Toggle(chapter.title, isOn: Binding(get: { chosen?.id == chapter.id }, set: { _ in model.setDrillChapter(course, chapter) }))
+            }
+        } label: {
+            ScopeMenuLabel(title: title)
+        }
+        .accessibilityLabel("Umfang der Tagesrunde")
+        .accessibilityValue(title)
+    }
+
     var body: some View {
         let today = model.drillsToday(course)
         let scores = model.latestRawScores(course)
@@ -67,6 +84,15 @@ struct TestCard: View {
             }
 
             if let drill = course.drill {
+                let ready = model.canStartDrill(course)
+                if ready {
+                    chapterMenu
+                } else {
+                    Text("Die \(drill.title ?? "Tagesrunde") fragt nur, was du schon gelernt hast. Schließe eine Lektion dieses Kurses ab, dann kommen ihre Aufgaben hierher.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 Button {
                     model.startDrill(course)
                 } label: {
@@ -77,7 +103,8 @@ struct TestCard: View {
                 .buttonStyle(.glassProminent)
                 .tint(course.plate)
                 .controlSize(.large)
-                .accessibilityHint("Startet eine kurze Runde im Testtempo, schwache Fragetypen zuerst")
+                .disabled(!ready)
+                .accessibilityHint("Startet eine kurze Runde im Testtempo aus abgeschlossenen Lektionen, schwache Fragetypen zuerst")
             }
 
             if !scores.isEmpty {

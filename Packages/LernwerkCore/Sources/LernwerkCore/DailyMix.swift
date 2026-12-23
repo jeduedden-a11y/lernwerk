@@ -73,6 +73,14 @@ extension LearnerState {
         }
     }
 
+    /// The topics a round at test pace (TMUA, TARA) may ask: those the round draws from, by the same rule as the mix.
+    public func drillTopics(in course: Course, chapter: Chapter? = nil, lessonsByGen: [String: [String]]) -> [MixTopic] {
+        guard let drill = course.drill else { return [] }
+        let topics = mixTopics(in: course, chapter: chapter, lessonsByGen: lessonsByGen)
+        guard let allowed = drill.topics.map({ Set($0) }) else { return topics }
+        return topics.filter { allowed.contains($0.topic.id) }
+    }
+
     /// Review cards of finished lessons, the longest due first. Formula cards exist only for formulas of finished
     /// lessons; in a chapter only those of its lessons count (chapterFormulas).
     /// due: false gives the cards that still wait for their day, the next one first.

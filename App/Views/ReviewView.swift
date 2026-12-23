@@ -142,24 +142,7 @@ struct MixCard: View {
                 }
             }
         } label: {
-            HStack(spacing: 8) {
-                Image(systemName: "line.3.horizontal.decrease")
-                    .foregroundStyle(.secondary)
-                    .accessibilityHidden(true)
-                Text(model.mixScopeTitle(model.mixScope) ?? "Alle abgeschlossenen Lektionen")
-                    .lineLimit(1)
-                Spacer(minLength: 8)
-                Image(systemName: "chevron.up.chevron.down")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                    .accessibilityHidden(true)
-            }
-            .font(.subheadline.weight(.medium))
-            .foregroundStyle(.primary)
-            .padding(.horizontal, 14)
-            .frame(minHeight: 44)
-            .background(Color.primary.opacity(0.06), in: .rect(cornerRadius: 12, style: .continuous))
-            .contentShape(.rect)
+            ScopeMenuLabel(title: model.mixScopeTitle(model.mixScope) ?? "Alle abgeschlossenen Lektionen")
         }
         .accessibilityLabel("Umfang des Tagesmix")
         .accessibilityValue(model.mixScopeTitle(model.mixScope) ?? "Alle abgeschlossenen Lektionen")
@@ -177,6 +160,32 @@ struct MixCard: View {
             parts.append((fresh == 1 ? "1 neue Aufgabe" : "\(fresh) neue Aufgaben") + (courses > 1 ? " aus \(courses) Kursen" : ""))
         }
         return parts.joined(separator: " und ")
+    }
+}
+
+/// Label of the menu that limits a round to a course or chapter (daily mix, round at test pace).
+struct ScopeMenuLabel: View {
+    var title: String
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "line.3.horizontal.decrease")
+                .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
+            Text(title)
+                .lineLimit(1)
+            Spacer(minLength: 8)
+            Image(systemName: "chevron.up.chevron.down")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
+        }
+        .font(.subheadline.weight(.medium))
+        .foregroundStyle(.primary)
+        .padding(.horizontal, 14)
+        .frame(minHeight: 44)
+        .background(Color.primary.opacity(0.06), in: .rect(cornerRadius: 12, style: .continuous))
+        .contentShape(.rect)
     }
 }
 
