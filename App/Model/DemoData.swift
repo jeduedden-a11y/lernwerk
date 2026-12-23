@@ -177,7 +177,14 @@ enum FinishProbe {
         return rounds % 2 == 0
     }
 
+    /// How long a summary stays up: the first one until the CI has taken its picture.
+    static var cardPause: UInt64 {
+        defer { cards += 1 }
+        return cards == 0 ? 25_000_000_000 : 1_800_000_000
+    }
+
     private static var rounds = 0
+    private static var cards = 0
     private static var lines: [String] = []
 
     /// The keyboard opens for every question; the log keeps one line per session and outcome.

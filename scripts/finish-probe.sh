@@ -42,9 +42,15 @@ DATA="$(limit 60 xcrun simctl get_app_container "$UDID" "$BUNDLE_ID" data)"
 LOG="$DATA/Documents/probe.txt"
 
 result="Zeit abgelaufen"
+card=""
 BEGIN=$SECONDS
 while [ $((SECONDS - BEGIN)) -lt "$LIMIT" ]; do
   sleep 5
+  # the first summary stays up long enough for a picture
+  if [ -z "$card" ] && grep -q '^Abschluss' "$LOG" 2>/dev/null; then
+    card=1
+    limit 45 xcrun simctl io "$UDID" screenshot "$OUT/probe-abschluss.png" >/dev/null 2>&1 || true
+  fi
   if grep -q '^ENDE' "$LOG" 2>/dev/null; then result="durchgelaufen"; break; fi
   if ! kill -0 "$PID" 2>/dev/null; then result="ABGESTÜRZT"; break; fi
 done
@@ -73,12 +79,28 @@ limit 30 xcrun simctl terminate "$UDID" "$BUNDLE_ID" >/dev/null 2>&1 || true
 
 # the crash log: one run that crashes, one that reads what the first one left
 STORE="$DATA/Library/Application Support/Lernwerk"
-limit 120 xcrun simctl launch "$UDID" "$BUNDLE_ID" -LWDemo YES -LWCrashLog YES -LWCrashTest YES >/dev/null 2>&1 || true
-sleep 20
+# a slow runner takes its time for each start: wait for the process to be gone, then for the log
+rm -f "$STORE/absturz.txt"
+sleep 3
+CRASHED="$(limit 120 xcrun simctl launch "$UDID" "$BUNDLE_ID" -LWDemo YES -LWCrashLog YES -LWCrashTest YES 2>&1 | sed -n "s/^$BUNDLE_ID: \([0-9][0-9]*\)$/\1/p" | tail -1)"
+ended="nicht gestartet"
+if [ -n "$CRASHED" ]; then
+  ended="läuft noch nach 120 s"
+  for _ in $(seq 60); do
+    kill -0 "$CRASHED" 2>/dev/null || { ended="beendet"; break; }
+    sleep 2
+  done
+fi
+left="$(ls -l "$STORE" 2>&1 | tail -n +2)"
+limit 30 xcrun simctl terminate "$UDID" "$BUNDLE_ID" >/dev/null 2>&1 || true
 limit 120 xcrun simctl launch "$UDID" "$BUNDLE_ID" -LWDemo YES -LWCrashLog YES >/dev/null 2>&1 || true
-sleep 10
+for _ in $(seq 45); do
+  [ -s "$STORE/absturz.txt" ] && break
+  sleep 2
+done
 {
-  echo "--- Absturzprotokoll nach einem absichtlichen Absturz"
+  echo "--- Absturzprotokoll nach einem absichtlichen Absturz (App $ended)"
+  if [ ! -s "$STORE/absturz.txt" ]; then echo "kein Bericht; nach dem Absturz lagen hier:"; echo "$left"; fi
   if grep -q "^SIG" "$STORE/absturz.txt" 2>/dev/null; then echo "Absturzstelle festgehalten"; else echo "OHNE Absturzstelle"; fi
   head -c 6000 "$STORE/absturz.txt" 2>/dev/null
 } | tee -a "$OUT/probe.txt"

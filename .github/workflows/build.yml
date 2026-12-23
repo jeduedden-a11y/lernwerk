@@ -49,8 +49,32 @@ jobs:
       - name: Kern testen (LernwerkCore)
         id: coretests
         continue-on-error: true
+        timeout-minutes: 24
         working-directory: Packages/LernwerkCore
-        run: swift test 2>&1 | tee ../../coretests.log | tail -120; exit ${PIPESTATUS[0]}
+        # usually two minutes; a run that hangs is ended after ten, named in the log and tried once more
+        run: |
+          log=../../coretests.log
+          for attempt in 1 2; do
+            swift test > "$log" 2>&1 &
+            pid=$!
+            for _ in $(seq 120); do kill -0 "$pid" 2>/dev/null || break; sleep 5; done
+            if ! kill -0 "$pid" 2>/dev/null; then
+              code=0
+              wait "$pid" || code=$?
+              tail -120 "$log"
+              exit "$code"
+            fi
+            last="$(grep -a -v '^ *$' "$log" | tail -1)"
+            ps -axo pid,ppid,etime,command | grep -i -E "swift|xctest" | grep -v grep | cut -c1-200 || true
+            pkill -9 -i xctest || true
+            pkill -9 swift || true
+            kill -9 "$pid" 2>/dev/null || true
+            wait "$pid" 2>/dev/null || true
+            tail -40 "$log"
+            echo "::warning::Kern-Tests hängen (Versuch $attempt), zuletzt: ${last:0:300}"
+          done
+          echo "error: Kern-Tests hängen, zuletzt: $last" >> "$log"
+          exit 1
 
       - name: Inhalte und KaTeX bündeln
         run: bash scripts/bundle-content.sh
