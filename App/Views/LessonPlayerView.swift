@@ -192,7 +192,7 @@ struct LessonPlayerView: View {
             if finished != nil {
                 FinishProbe.log("Abschluss \(session.title)")
                 try? await Task.sleep(nanoseconds: 1_800_000_000)
-                FinishProbe.takePicture("abschluss")
+                await FinishProbe.takePicture("abschluss")
                 if session.mode == .practice, FinishProbe.wantsRound { startRound(session.level) } else { leave() }
                 return
             }

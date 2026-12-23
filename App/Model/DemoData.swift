@@ -179,8 +179,10 @@ enum FinishProbe {
     }
 
     /// The screen as a picture, once per name. The app takes it itself: on a slow runner simctl comes long after the
-    /// summary is gone.
-    static func takePicture(_ name: String) {
+    /// summary is gone. It waits first: there the screen follows seconds behind the state.
+    static func takePicture(_ name: String) async {
+        guard !pictures.contains(name) else { return }
+        try? await Task.sleep(nanoseconds: 6_000_000_000)
         guard !pictures.contains(name), let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first,
               let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first,
               let window = scene.windows.first(where: { $0.isKeyWindow }) ?? scene.windows.first else { return }
@@ -244,8 +246,7 @@ enum FinishProbe {
                 model.selectedTab = pass == 1 ? .learn : .review
                 if pass == 2 {
                     // the test cards, with the choice between test level and master level
-                    try? await Task.sleep(nanoseconds: 1_500_000_000)
-                    takePicture("ueben")
+                    await takePicture("ueben")
                 }
                 start()
                 guard model.presentedLesson != nil else { log("nicht gestartet: \(name)"); continue }
