@@ -783,6 +783,29 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(state.drillTopics(in: course, chapter: course.chapters[1], lessonsByGen: users).map(\.topic.id), ["t3"])
     }
 
+    /// The round at master level takes over what it does not name itself, and draws only from its own topics.
+    func testMasterRound() throws {
+        let json = ##"{"title":"Tagesrunde","count":5,"minutes":9,"level":3,"format":"tara","topics":["t1","t3"],"meister":{"minutes":10,"topics":["t3"]}}"##
+        let drill = try JSONDecoder().decode(Drill.self, from: Data(json.utf8))
+        let master = try XCTUnwrap(drill.masterRound)
+        XCTAssertEqual(master, Drill(title: "Meisterrunde", count: 5, minutes: 10, level: 4, format: "tara", topics: ["t3"]))
+        XCTAssertEqual(drill.names, ["Tagesrunde", "Meisterrunde"])
+        XCTAssertNil(Drill(count: 5, minutes: 9).masterRound)
+        XCTAssertEqual(Drill(count: 5, minutes: 9).names, ["Tagesrunde"])
+
+        var course = mixCourse()
+        course.drill = drill
+        let users = ["g-a": ["a"], "g-b": ["b"], "g-d": ["d"], "g-e": ["e"]]
+        var state = LearnerState()
+        for id in ["a", "d"] {
+            var p = LessonProgress(courseId: "c")
+            p.completedAt = Date()
+            state.lessons[id] = p
+        }
+        XCTAssertEqual(state.drillTopics(in: course, lessonsByGen: users).map(\.topic.id), ["t1", "t3"])
+        XCTAssertEqual(state.drillTopics(in: course, drill: master, lessonsByGen: users).map(\.topic.id), ["t3"])
+    }
+
     func testMixCardsComeFromFinishedLessons() {
         let course = mixCourse()
         let now = Date(timeIntervalSince1970: 1_800_000_000)

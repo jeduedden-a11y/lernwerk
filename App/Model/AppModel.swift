@@ -130,6 +130,10 @@ final class AppModel {
     var presentedLesson: LessonSession?
     var selectedTab: AppTab = .learn
     var toast: String?
+    /// What follows once the player has left the screen: another round, the next puzzle.
+    @ObservationIgnored var afterPlayer: (() -> Void)?
+    /// A message about the session that just ended. It waits for the player to go: nobody sees it below the cover.
+    @ObservationIgnored private var closingToast: String?
     /// Read-only offline copy of the vault's wiki. Tagwerk Bridge uploads it for Tagwerk; Lernwerk reads the same copy.
     let wiki = WikiStore()
     /// The books of the vault (Bücher/), scanned books, reading progress and the questions in the notes.
@@ -967,11 +971,27 @@ final class AppModel {
         return drillChapters(course).first { $0.id == id }
     }
 
+    /// Courses whose round is set to the master level, kept on this device.
+    private(set) var masterRounds: Set<String> = Set(UserDefaults.standard.stringArray(forKey: "masterRounds") ?? [])
+
+    func setMasterRound(_ course: Course, _ on: Bool) {
+        if on { masterRounds.insert(course.id) } else { masterRounds.remove(course.id) }
+        UserDefaults.standard.set(masterRounds.sorted(), forKey: "masterRounds")
+    }
+
+    /// The round is set to the master level, and the course has one.
+    func isMasterRound(_ course: Course) -> Bool { masterRounds.contains(course.id) && course.drill?.masterRound != nil }
+
+    /// The round the test card starts: the usual one at test level, or the one at master level.
+    func activeDrill(_ course: Course) -> Drill? {
+        isMasterRound(course) ? course.drill?.masterRound : course.drill
+    }
+
     /// Everything a round may ask: topics with generators from finished lessons.
     private func drillPool(_ course: Course, chapter: Chapter? = nil) -> [MixTopic] {
         let finished = state.finishedLessonIDs
         guard course.lessons.contains(where: { finished.contains($0.id) }) else { return [] }
-        return state.drillTopics(in: course, chapter: chapter, lessonsByGen: lessonsByGen(course))
+        return state.drillTopics(in: course, drill: activeDrill(course), chapter: chapter, lessonsByGen: lessonsByGen(course))
     }
 
     /// Chapters with something to ask, for the choice in the test card.
@@ -986,7 +1006,7 @@ final class AppModel {
     /// The topics of the next round at test pace, finished lessons only: weak ones first, then those that came up longest
     /// ago; ties at random, so every round mixes the question types anew.
     func drillTopics(_ course: Course) -> [MixTopic] {
-        guard let drill = course.drill else { return [] }
+        guard let drill = activeDrill(course) else { return [] }
         let topics = drillPool(course, chapter: drillChapter(course))
         let weak = Set(weakSpots.compactMap { spot -> String? in
             if case .topic(let c, let t) = spot.kind, c == course.id { return t }
@@ -1007,24 +1027,24 @@ final class AppModel {
 
     /// A round at test pace: a few tasks with a clock, no feedback until the end, as in the test.
     func startDrill(_ course: Course) {
-        guard let drill = course.drill else { return }
+        guard let drill = activeDrill(course) else { return }
         let topics = drillTopics(course)
         let picks = topics.flatMap { t in
             t.gens.map { GenPick(gen: $0, level: drill.level ?? 3, topicId: t.topic.id, topicTitle: t.topic.title, courseId: course.id) }
         }
         guard !picks.isEmpty else { return }
-        var session = LessonSession(mode: .exam, course: course, title: drill.title ?? "Tagesrunde", accentHex: course.color, picks: picks,
+        var session = LessonSession(mode: .exam, course: course, title: drill.name, accentHex: course.color, picks: picks,
                                     taskCount: drill.count, minutes: drill.minutes)
         session.format = drill.format
         session.logMistakes = course.mistakeLog == true
         presentedLesson = session
     }
 
-    /// Rounds at test pace written today.
+    /// Rounds at test pace written today, at either level.
     func drillsToday(_ course: Course) -> Int {
-        let title = course.drill?.title ?? "Tagesrunde"
+        let names = course.drill?.names ?? []
         let start = Calendar.current.startOfDay(for: Date())
-        return state.exams.filter { $0.courseId == course.id && $0.title == title && $0.date >= start }.count
+        return state.exams.filter { $0.courseId == course.id && names.contains($0.title) && $0.date >= start }.count
     }
 
     /// The latest result of a whole module or paper of an admission test, for the comparison of the raw scores:
@@ -1266,6 +1286,12 @@ final class AppModel {
 
     @discardableResult
     func finish(_ session: LessonSession, result: FinishedLesson) -> Int {
+        defer {
+            if let message = toast {
+                closingToast = message
+                toast = nil
+            }
+        }
         // a free lab is a playground, a video proof only explains a logged mistake: nothing is recorded
         if session.labURL != nil || session.videoProofTask != nil { return 0 }
         // a puzzle keeps its own record (points, level, streak); no cards, no lesson points
@@ -1306,6 +1332,24 @@ final class AppModel {
         saveNow()
         CrashLog.shared.note("Ergebnis gespeichert: \(session.title)")
         return xp
+    }
+
+    /// The player has left the screen for good: only now the follow-up session starts and the message appears.
+    func playerClosed() {
+        CrashLog.shared.note("wieder in der Übersicht")
+        let message = closingToast
+        closingToast = nil
+        if let next = afterPlayer {
+            afterPlayer = nil
+            next()
+            return
+        }
+        Task {
+            try? await Task.sleep(nanoseconds: 700_000_000)
+            guard presentedLesson == nil else { return }
+            if let message { toast = message }
+            CrashLog.shared.note("Übersicht steht")
+        }
     }
 
     // MARK: notes

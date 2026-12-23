@@ -66,6 +66,16 @@ struct TestCard: View {
         .accessibilityValue(title)
     }
 
+    /// The round as hard as the test, or one step above it.
+    private var levelPicker: some View {
+        Picker("Niveau der Runde", selection: Binding(get: { model.isMasterRound(course) }, set: { model.setMasterRound(course, $0) })) {
+            Text("Testniveau").tag(false)
+            Text("Meister").tag(true)
+        }
+        .pickerStyle(.segmented)
+        .sensoryFeedback(.selection, trigger: model.isMasterRound(course))
+    }
+
     var body: some View {
         let today = model.drillsToday(course)
         let scores = model.latestRawScores(course)
@@ -83,12 +93,15 @@ struct TestCard: View {
                 Spacer(minLength: 0)
             }
 
-            if let drill = course.drill {
+            if let drill = model.activeDrill(course) {
                 let ready = model.canStartDrill(course)
+                if course.drill?.masterRound != nil {
+                    levelPicker
+                }
                 if ready {
                     chapterMenu
                 } else {
-                    Text("Die \(drill.title ?? "Tagesrunde") fragt nur, was du schon gelernt hast. Schließe eine Lektion dieses Kurses ab, dann kommen ihre Aufgaben hierher.")
+                    Text("Die \(drill.name) fragt nur, was du schon gelernt hast. Schließe eine Lektion dieses Kurses ab, dann kommen ihre Aufgaben hierher.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -96,7 +109,7 @@ struct TestCard: View {
                 Button {
                     model.startDrill(course)
                 } label: {
-                    Label("\(drill.title ?? "Tagesrunde"): \(drill.count) Aufgaben, \(drill.minutes) Min.", systemImage: "timer")
+                    Label("\(drill.name): \(drill.count) Aufgaben, \(drill.minutes) Min.", systemImage: "timer")
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                 }
@@ -104,7 +117,9 @@ struct TestCard: View {
                 .tint(course.plate)
                 .controlSize(.large)
                 .disabled(!ready)
-                .accessibilityHint("Startet eine kurze Runde im Testtempo aus abgeschlossenen Lektionen, schwache Fragetypen zuerst")
+                .accessibilityHint(model.isMasterRound(course)
+                    ? "Startet eine kurze Runde über Testniveau aus abgeschlossenen Lektionen, schwache Fragetypen zuerst"
+                    : "Startet eine kurze Runde im Testtempo aus abgeschlossenen Lektionen, schwache Fragetypen zuerst")
             }
 
             if !scores.isEmpty {

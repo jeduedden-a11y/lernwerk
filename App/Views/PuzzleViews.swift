@@ -503,13 +503,13 @@ struct PuzzleRow: View {
 /// After a puzzle: points, level, streak and the next one.
 struct PuzzleCompletionView: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.dismiss) private var dismiss
     let puzzle: PuzzleRef
     let info: PuzzleInfo?
     let gained: Int
     /// Drawn at random by level: the next one is drawn the same way.
     var random = false
     var onNext: (PuzzleRef) -> Void
+    var onClose: () -> Void
 
     var body: some View {
         let lv = model.state.puzzleLevel
@@ -563,7 +563,7 @@ struct PuzzleCompletionView: View {
                         .accessibilityHint(random ? PuzzleText.random(level: lv.level) : "\(next.title), \(next.level.name)")
                     }
                     Button {
-                        dismiss()
+                        onClose()
                     } label: {
                         Text("Fertig").font(.headline).frame(maxWidth: .infinity)
                     }

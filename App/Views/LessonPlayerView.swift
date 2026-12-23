@@ -45,14 +45,11 @@ struct LessonPlayerView: View {
     @State private var finished: FinishedSheet?
     @State private var showNote = false
     @State private var runtimeError: String?
-    @State private var noteAfterFinish = false
     @State private var isFinished = false
-    @State private var nextRound: Int?
-    @State private var trainAfterFinish: PracticeTopic?
-    @State private var reviewAfterFinish = false
-    /// Puzzle: points of this attempt (given at the solve), and the puzzle to open after this one.
+    /// The player is on its way out; a second tap on a closing button does nothing.
+    @State private var leaving = false
+    /// Puzzle: points of this attempt (given at the solve).
     @State private var puzzleGain = 0
-    @State private var puzzleAfterFinish: PuzzleRef?
     @State private var showPad = false
     /// iPhone: the vault note is written in a panel above the buttons, the lesson stays readable above it.
     @State private var notePanel = false
@@ -121,6 +118,14 @@ struct LessonPlayerView: View {
             .animation(reduceMotion ? nil : .smooth(duration: 0.35), value: splitOpen)
             .animation(reduceMotion ? nil : .smooth(duration: 0.25), value: paletteInset)
         }
+        // The summary is a part of the player, not a sheet of its own: closing a sheet and right after it the cover it
+        // stands on are two dismissals on top of each other. This way there is only one.
+        .overlay { finishLayer }
+        // the palette only takes room while the notepad column is open
+        .onChange(of: column) { _, now in
+            if now != .pad { paletteInset = 0 }
+        }
+        .onChange(of: padOpen) { _, open in CrashLog.shared.note(open ? "Notizblatt auf" : "Notizblatt zu") }
         .onChange(of: splitOpen) { _, _ in
             // once the lesson has its new size, the current step moves back into view
             Task { @MainActor in
@@ -162,36 +167,10 @@ struct LessonPlayerView: View {
             speaker.stop()
             CrashLog.shared.note("Spieler weg")
         }
-        .sheet(isPresented: $showNote, onDismiss: { if isFinished { dismiss() } }) {
+        .sheet(isPresented: $showNote) {
             if let course = session.course, let lesson = session.lesson {
                 NoteEditor(course: course, lesson: lesson, meta: session.meta, stepID: session.meta?.stepIDs[safe: stepIndex], existing: model.notes(for: lesson.id).first)
                     .environment(model)
-            }
-        }
-        .sheet(item: $finished, onDismiss: afterCompletion) { f in
-            if session.mode == .puzzle, let puzzle = session.puzzle {
-                PuzzleCompletionView(puzzle: puzzle, info: f.result.puzzle, gained: f.xp, random: session.puzzleRandom, onNext: { next in
-                    puzzleAfterFinish = next
-                    finished = nil
-                })
-                .environment(model)
-                .presentationDetents([.medium, .large])
-            } else {
-                CompletionView(session: session, result: f.result, xp: f.xp, onNote: {
-                    noteAfterFinish = true
-                    finished = nil
-                }, onRound: { level in
-                    nextRound = level
-                    finished = nil
-                }, onTrain: { topic in
-                    trainAfterFinish = topic
-                    finished = nil
-                }, onReview: {
-                    reviewAfterFinish = true
-                    finished = nil
-                })
-                .environment(model)
-                .presentationDetents([.medium, .large])
             }
         }
         .alert("Fehler in der Lektion", isPresented: Binding(get: { runtimeError != nil }, set: { if !$0 { runtimeError = nil } })) {
@@ -212,11 +191,14 @@ struct LessonPlayerView: View {
             if finished != nil {
                 FinishProbe.log("Abschluss \(session.title)")
                 try? await Task.sleep(nanoseconds: 1_800_000_000)
-                if session.mode == .practice, FinishProbe.wantsRound { nextRound = session.level }
-                finished = nil
+                if session.mode == .practice, FinishProbe.wantsRound { startRound(session.level) } else { leave() }
                 return
             }
             guard !isFinished else { continue }
+            // a round at test pace is played with the notepad open, as on the way that ended the app
+            if session.format != nil, !padOpen {
+                if padAsColumn { column = .pad } else { showPad = true }
+            }
             // the page takes a give-up for an open question at any time, the button only shows after a first try
             if primary.style == "check" {
                 await openKeyboardForProbe()
@@ -345,38 +327,85 @@ struct LessonPlayerView: View {
         }
     }
 
-    private func afterCompletion() {
-        CrashLog.shared.note("Abschlusskarte zu")
-        if noteAfterFinish {
-            noteAfterFinish = false
-            showNote = true
-        } else if let level = nextRound, let course = session.course, let topic = session.topic {
-            nextRound = nil
-            dismiss()
-            Task { @MainActor in
-                try? await Task.sleep(nanoseconds: 550_000_000)
-                model.startPractice(course, topic, level: level)
+    /// The summary of the finished session over the dimmed page.
+    private var finishLayer: some View {
+        ZStack(alignment: padAsColumn ? .center : .bottom) {
+            if finished != nil {
+                Color.black.opacity(0.42)
+                    .ignoresSafeArea()
+                    .contentShape(.rect)
+                    .accessibilityHidden(true)
+                    .transition(.opacity)
             }
-        } else if let topic = trainAfterFinish, let course = session.course {
-            trainAfterFinish = nil
-            dismiss()
-            Task { @MainActor in
-                try? await Task.sleep(nanoseconds: 550_000_000)
-                model.startPractice(course, topic, level: model.examLevel(course, topic))
+            if let sheet = finished {
+                FinishPanel { completion(sheet) }
+                    .accessibilityAction(.escape) { leave() }
+                    .transition(reduceMotion ? AnyTransition.opacity : AnyTransition.move(edge: .bottom).combined(with: .opacity))
             }
-        } else if let next = puzzleAfterFinish {
-            puzzleAfterFinish = nil
-            dismiss()
-            Task { @MainActor in
-                try? await Task.sleep(nanoseconds: 550_000_000)
-                model.startPuzzle(next, random: session.puzzleRandom)
-            }
-        } else if reviewAfterFinish {
-            // the evaluated exam stays open: every task with its solution, the table per topic on top
-            reviewAfterFinish = false
+        }
+    }
+
+    /// What stands on the summary, and where its buttons lead.
+    @ViewBuilder private func completion(_ f: FinishedSheet) -> some View {
+        if session.mode == .puzzle, let puzzle = session.puzzle {
+            PuzzleCompletionView(puzzle: puzzle, info: f.result.puzzle, gained: f.xp, random: session.puzzleRandom, onNext: { next in
+                let model = model, random = session.puzzleRandom
+                leave { model.startPuzzle(next, random: random) }
+            }, onClose: { leave() })
         } else {
+            CompletionView(session: session, result: f.result, xp: f.xp, onNote: {
+                // the summary waits below the note editor
+                showNote = true
+            }, onRound: { startRound($0) }, onTrain: { topic in
+                guard let course = session.course else { return }
+                let model = model
+                leave { model.startPractice(course, topic, level: model.examLevel(course, topic)) }
+            }, onReview: {
+                // the evaluated exam stays open: every task with its solution, the table per topic on top
+                CrashLog.shared.note("Lösungen ansehen")
+                withAnimation(reduceMotion ? nil : .smooth(duration: 0.3)) { finished = nil }
+            }, onClose: { leave() })
+        }
+    }
+
+    /// Another round of the same training topic.
+    private func startRound(_ level: Int) {
+        guard let course = session.course, let topic = session.topic else { return }
+        let model = model
+        leave { model.startPractice(course, topic, level: level) }
+    }
+
+    /// Every way out of the player: the aids close first while their window is still there (the PencilKit palette and the
+    /// keyboard hang on it), then the cover goes, once. What comes after it starts when the player has left the screen.
+    private func leave(then next: (() -> Void)? = nil) {
+        guard !leaving else { return }
+        leaving = true
+        CrashLog.shared.note("schließt")
+        speaker.stop()
+        controller.endEditing()
+        model.afterPlayer = next
+        let hadAids = closeAids(animated: false)
+        Task { @MainActor in
+            if hadAids { try? await Task.sleep(nanoseconds: 150_000_000) }
             dismiss()
         }
+    }
+
+    /// Closes the notepad, calculator, note and formulas; true when one of them was open.
+    @discardableResult
+    private func closeAids(animated: Bool) -> Bool {
+        guard showPad || notePanel || calcPanel || column != nil || showFormulaSheet || vaultNote != nil else { return false }
+        var change = Transaction()
+        change.disablesAnimations = !animated
+        withTransaction(change) {
+            showPad = false
+            notePanel = false
+            calcPanel = false
+            column = nil
+            showFormulaSheet = false
+            vaultNote = nil
+        }
+        return true
     }
 
     // MARK: chrome
@@ -385,7 +414,7 @@ struct LessonPlayerView: View {
         GlassEffectContainer(spacing: 10) {
             HStack(spacing: 10) {
                 Button {
-                    dismiss()
+                    leave()
                 } label: {
                     Image(systemName: "xmark")
                         .font(.body.weight(.semibold))
@@ -563,7 +592,7 @@ struct LessonPlayerView: View {
                 }
                 Button {
                     tap += 1
-                    if isFinished { dismiss() } else { controller.primary() }
+                    if isFinished { leave() } else { controller.primary() }
                 } label: {
                     Text(primary.label)
                         .font(.headline)
@@ -700,8 +729,10 @@ struct LessonPlayerView: View {
             completed += 1
             speaker.stop()
             primary = PrimaryState(label: "Schließen", enabled: true, style: "finish")
-            finished = FinishedSheet(result: result, xp: xp)
+            controller.endEditing()
+            closeAids(animated: true)
             CrashLog.shared.note("Abschlusskarte auf")
+            withAnimation(reduceMotion ? nil : .smooth(duration: 0.35)) { finished = FinishedSheet(result: result, xp: xp) }
         case .vault(let path, _):
             vaultNote = VaultNoteTarget(path: model.wikiPath(forVaultPath: path))
         case .gang(let outcome):
@@ -753,10 +784,30 @@ struct StepBars: View {
     }
 }
 
+/// The panel the summary stands on, at the bottom of the player or in the middle of an iPad. It is as tall as its
+/// content; with large text it scrolls.
+private struct FinishPanel<Content: View>: View {
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        ViewThatFits(in: .vertical) {
+            content.fixedSize(horizontal: false, vertical: true)
+            ScrollView { content }
+        }
+        .frame(maxWidth: 520)
+        .background(Color(uiColor: .secondarySystemBackground), in: .rect(cornerRadius: 34, style: .continuous))
+        .clipShape(.rect(cornerRadius: 34, style: .continuous))
+        .shadow(color: .black.opacity(0.25), radius: 24, y: 8)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 8)
+        .accessibilityElement(children: .contain)
+        .accessibilityAddTraits(.isModal)
+    }
+}
+
 /// Shown when the runtime reports the end of a lesson, review, training round, exam or daily mix.
 struct CompletionView: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var scheme
     let session: LessonSession
     let result: FinishedLesson
@@ -765,6 +816,7 @@ struct CompletionView: View {
     var onRound: (Int) -> Void = { _ in }
     var onTrain: (PracticeTopic) -> Void = { _ in }
     var onReview: () -> Void = {}
+    var onClose: () -> Void
 
     private var level: Level { Level(session.level) }
     private var accent: Color { session.mode == .practice ? level.colors[1] : Color(hex: session.accentHex) }
@@ -906,7 +958,7 @@ struct CompletionView: View {
                         }
                     }
                     Button {
-                        dismiss()
+                        onClose()
                     } label: {
                         Text("Fertig").font(.headline).frame(maxWidth: .infinity)
                     }
@@ -929,8 +981,7 @@ struct CompletionView: View {
 
     /// A round at test pace of an admission test.
     private var isDrill: Bool {
-        session.mode == .exam && session.examURL == nil && session.course?.drill != nil
-            && session.title == (session.course?.drill?.title ?? "Tagesrunde")
+        session.mode == .exam && session.examURL == nil && session.course?.drill?.names.contains(session.title) == true
     }
 
     /// The middle of the ring: the grade of an exam file, otherwise the share of correct answers.

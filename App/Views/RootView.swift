@@ -30,10 +30,8 @@ struct RootView: View {
         }
         .tabViewStyle(.sidebarAdaptable)
         .tabBarMinimizeBehavior(.onScrollDown)
-        .tabViewBottomAccessory {
-            ContinueAccessory()
-        }
-        .fullScreenCover(item: $model.presentedLesson) { session in
+        .modifier(ContinueBar())
+        .fullScreenCover(item: $model.presentedLesson, onDismiss: { model.playerClosed() }) { session in
             LessonPlayerView(session: session)
                 .environment(model)
         }
@@ -42,12 +40,19 @@ struct RootView: View {
         .preferredColorScheme((Appearance(rawValue: appearance) ?? .dark).scheme)
         // a light tick when the tab changes
         .sensoryFeedback(.selection, trigger: model.selectedTab)
+        .onChange(of: model.selectedTab) { _, tab in CrashLog.shared.note("Tab: \(tab.rawValue)") }
         // lernwerk://weiter, lernwerk://wiederholen, lernwerk://tagesmix (for shortcuts on the home screen)
         .onOpenURL { model.open($0) }
         .onChange(of: model.presentedLesson?.id) { _, _ in
             CrashLog.shared.note(model.presentedLesson.map { "geöffnet: \($0.title) (\($0.mode))" } ?? "geschlossen")
         }
         .task {
+            #if DEBUG
+            if UserDefaults.standard.bool(forKey: "LWCrashTest") {
+                try? await Task.sleep(nanoseconds: 3_000_000_000)
+                CrashLog.shared.crashForTest()
+            }
+            #endif
             if CrashLog.shared.endedUnexpectedly { model.toast = "Zuletzt unerwartet beendet. Bericht in den Einstellungen." }
             model.openLaunchTarget()
             await model.syncProgress()
@@ -55,6 +60,7 @@ struct RootView: View {
             await model.pushNotes(quiet: true)
         }
         .onChange(of: scenePhase, initial: true) { _, phase in
+            CrashLog.shared.note(phase == .active ? "App vorn" : phase == .inactive ? "App inaktiv" : "App im Hintergrund")
             CrashLog.shared.setActive(phase == .active)
         }
         .onChange(of: scenePhase) { _, phase in
@@ -74,6 +80,19 @@ struct RootView: View {
             default:
                 break
             }
+        }
+    }
+}
+
+/// The bar above the tab bar, from iOS 26.1 on. In iOS 26.0 the accessory of the tab bar has known update faults, and
+/// here its lesson changes while a full-screen cover lies over it: finishing a round does just that. There the bar stays
+/// away; "Als Nächstes" on the start page leads the same way.
+private struct ContinueBar: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(iOS 26.1, *) {
+            content.tabViewBottomAccessory { ContinueAccessory() }
+        } else {
+            content
         }
     }
 }

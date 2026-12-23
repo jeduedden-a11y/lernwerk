@@ -196,7 +196,23 @@ enum FinishProbe {
             for c in model.courses { if let t = c.practiceTopics.first(where: { $0.id == id }) { return (c, t) } }
             return nil
         }
+        // rounds at test pace ask finished lessons only: two of each test count as finished here
+        for id in ["tm-implikation", "tm-notwendig", "tara-ct-conclusion", "tara-ct-evidence", "tara-ps-procedures"] {
+            guard let hit = DemoData.find(model, id) else { continue }
+            var p = LessonProgress(courseId: hit.course.id)
+            p.completedAt = Date()
+            model.state.lessons[id] = p
+        }
+        func round(_ id: String, master: Bool) {
+            guard let c = model.course(id) else { return }
+            model.setMasterRound(c, master)
+            model.startDrill(c)
+        }
         let kinds: [(String, () -> Void)] = [
+            // first of all: closing this round was the last thing the app did before it ended
+            ("Tagesrunde TARA", { round("tara", master: false) }),
+            ("Tagesrunde TMUA", { round("tmua", master: false) }),
+            ("Meisterrunde TARA", { round("tara", master: true) }),
             ("Lektion", { if let hit = DemoData.find(model, "eth-gabe") { model.start(hit.course, hit.lesson, fromStart: true) } }),
             ("Training", { if let hit = topic("folgen") { model.startPractice(hit.0, hit.1, level: 2) } }),
             ("Klausur", { if let c = model.course("analysis-1") { model.startExam(c) } }),

@@ -1,7 +1,9 @@
 #!/bin/bash
-# Finish probe: starts the demo build in the simulator with -LWProbe YES. The app then plays a lesson, a training
-# round, an exam, a daily mix, a review and a puzzle to their end and closes each one, twice (FinishProbe in
-# App/Model/DemoData.swift). A crash on the way leaves a crash report; both go into the output folder.
+# Finish probe: starts the demo build in the simulator with -LWProbe YES. The app then plays rounds at test pace, a
+# lesson, a training round, an exam, a daily mix, a review and a puzzle to their end and closes each one, twice
+# (FinishProbe in App/Model/DemoData.swift). A crash on the way leaves a crash report; both go into the output folder.
+# It runs on the oldest iOS 26 of the machine: that is where faults of the first versions show.
+# After it the crash log is checked: the app crashes on purpose, the next start has to name the place.
 #   scripts/finish-probe.sh <Lernwerk.app> [out] [seconds]
 set -uo pipefail
 APP="$1"
@@ -17,7 +19,7 @@ limit() {
   perl -e 'alarm shift; exec @ARGV' "$seconds" "$@"
 }
 
-UDID="$(python3 scripts/pick-simulator.py)" || exit 0
+UDID="$(python3 scripts/pick-simulator.py oldest 2> >(tee "$OUT/simulator.txt" >&2))" || exit 0
 limit 60 xcrun simctl boot "$UDID" 2>/dev/null || true
 limit 900 xcrun simctl bootstatus "$UDID" -b >/dev/null || { echo "warning: simulator did not boot"; exit 0; }
 limit 300 xcrun simctl install "$UDID" "$APP" || exit 0
@@ -47,7 +49,7 @@ while [ $((SECONDS - BEGIN)) -lt "$LIMIT" ]; do
   if ! kill -0 "$PID" 2>/dev/null; then result="ABGESTÜRZT"; break; fi
 done
 {
-  echo "Abschluss-Probe: $result nach $((SECONDS - BEGIN)) s"
+  echo "Abschluss-Probe: $result nach $((SECONDS - BEGIN)) s, $(cat "$OUT/simulator.txt" 2>/dev/null)"
   cat "$LOG" 2>/dev/null
 } | tee "$OUT/probe.txt"
 if [ "$result" = "ABGESTÜRZT" ]; then
@@ -66,6 +68,20 @@ if [ "$result" = "ABGESTÜRZT" ]; then
 fi
 find "$REPORTS" -name 'Lernwerk*' -newer /tmp/probe-start -exec cp {} "$OUT/" \; 2>/dev/null
 ls "$OUT" | grep -i '\.ips$' || echo "kein Absturzbericht"
+rm -f "$OUT/simulator.txt"
+limit 30 xcrun simctl terminate "$UDID" "$BUNDLE_ID" >/dev/null 2>&1 || true
+
+# the crash log: one run that crashes, one that reads what the first one left
+STORE="$DATA/Library/Application Support/Lernwerk"
+limit 120 xcrun simctl launch "$UDID" "$BUNDLE_ID" -LWDemo YES -LWCrashLog YES -LWCrashTest YES >/dev/null 2>&1 || true
+sleep 20
+limit 120 xcrun simctl launch "$UDID" "$BUNDLE_ID" -LWDemo YES -LWCrashLog YES >/dev/null 2>&1 || true
+sleep 10
+{
+  echo "--- Absturzprotokoll nach einem absichtlichen Absturz"
+  if grep -q "^SIG" "$STORE/absturz.txt" 2>/dev/null; then echo "Absturzstelle festgehalten"; else echo "OHNE Absturzstelle"; fi
+  head -c 6000 "$STORE/absturz.txt" 2>/dev/null
+} | tee -a "$OUT/probe.txt"
 limit 30 xcrun simctl terminate "$UDID" "$BUNDLE_ID" >/dev/null 2>&1 || true
 if [ "$result" != "durchgelaufen" ]; then
   echo "::error::Abschluss-Probe: $result nach »$(tail -1 "$LOG" 2>/dev/null)«"

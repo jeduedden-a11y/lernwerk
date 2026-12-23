@@ -271,13 +271,47 @@ public struct Drill: Codable, Hashable, Sendable {
     public var format: String?
     /// The training topics a round draws from; all of the course when nil.
     public var topics: [String]?
+    /// The same round above test level, offered beside the usual one.
+    public var meister: DrillVariant?
 
-    public init(title: String? = nil, count: Int, minutes: Int, level: Int? = nil, format: String? = nil, topics: [String]? = nil) {
+    public init(title: String? = nil, count: Int, minutes: Int, level: Int? = nil, format: String? = nil, topics: [String]? = nil,
+                meister: DrillVariant? = nil) {
         self.title = title
         self.count = count
         self.minutes = minutes
         self.level = level
         self.format = format
+        self.topics = topics
+        self.meister = meister
+    }
+
+    /// The name of the round, also in the list of results.
+    public var name: String { title ?? "Tagesrunde" }
+
+    /// The round at master level, with the values of the usual one where `meister` names none; nil when there is none.
+    public var masterRound: Drill? {
+        guard let meister else { return nil }
+        return Drill(title: meister.title ?? "Meisterrunde", count: meister.count ?? count, minutes: meister.minutes ?? minutes,
+                     level: meister.level ?? 4, format: format, topics: meister.topics ?? topics)
+    }
+
+    /// The names results of this course's rounds can have.
+    public var names: Set<String> { Set([name, masterRound?.name].compactMap { $0 }) }
+}
+
+/// What the round at master level does differently from the usual one.
+public struct DrillVariant: Codable, Hashable, Sendable {
+    public var title: String?
+    public var count: Int?
+    public var minutes: Int?
+    public var level: Int?
+    public var topics: [String]?
+
+    public init(title: String? = nil, count: Int? = nil, minutes: Int? = nil, level: Int? = nil, topics: [String]? = nil) {
+        self.title = title
+        self.count = count
+        self.minutes = minutes
+        self.level = level
         self.topics = topics
     }
 }

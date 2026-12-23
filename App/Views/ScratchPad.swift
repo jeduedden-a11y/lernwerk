@@ -93,10 +93,12 @@ struct CanvasView: UIViewRepresentable {
             // the double tap on the Pencil switches tools the way the system settings say
             canvas.drawingPolicy = .default
             canvas.alwaysBounceVertical = true
-            coordinator.picker.addObserver(canvas)
-            coordinator.picker.addObserver(coordinator)
-            coordinator.picker.setVisible(true, forFirstResponder: canvas)
-            Task { @MainActor in canvas.becomeFirstResponder() }
+            let picker = PKToolPicker()
+            coordinator.picker = picker
+            picker.addObserver(canvas)
+            picker.addObserver(coordinator)
+            picker.setVisible(true, forFirstResponder: canvas)
+            Task { @MainActor [weak canvas] in canvas?.becomeFirstResponder() }
         } else {
             canvas.drawingPolicy = .anyInput
             canvas.tool = tool.pkTool
@@ -120,16 +122,23 @@ struct CanvasView: UIViewRepresentable {
         }
     }
 
+    /// Nothing is reported back from here: the views around the canvas may be on their way out as well, and writing
+    /// their state then is not allowed. The player sets the inset back itself when the sheet closes.
     static func dismantleUIView(_ canvas: PKCanvasView, coordinator: Coordinator) {
-        coordinator.picker.setVisible(false, forFirstResponder: canvas)
-        coordinator.picker.removeObserver(canvas)
-        coordinator.picker.removeObserver(coordinator)
-        canvas.resignFirstResponder()
-        coordinator.onPaletteInset(0)
+        coordinator.onPaletteInset = { _ in }
+        canvas.delegate = nil
+        if let picker = coordinator.picker {
+            picker.removeObserver(coordinator)
+            picker.setVisible(false, forFirstResponder: canvas)
+            picker.removeObserver(canvas)
+            coordinator.picker = nil
+        }
+        if canvas.isFirstResponder { canvas.resignFirstResponder() }
     }
 
     final class Coordinator: NSObject, PKCanvasViewDelegate, PKToolPickerObserver {
-        let picker = PKToolPicker()
+        /// Only there with the system palette (iPad).
+        var picker: PKToolPicker?
         var drawing: Binding<PKDrawing>
         var onPaletteInset: (CGFloat) -> Void
         var tool: PadTool = .pen

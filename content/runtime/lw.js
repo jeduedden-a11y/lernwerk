@@ -958,6 +958,8 @@
     }
     // a bar or line chart as data of a task: { type: "bar" | "line", labels, series: [{ title, data }] }
     if (step.chart) card.append(chartEl(step.chart));
+    // a drawing made by a generator (trusted code, never lesson text): step.svg, and option.svg with option.md as its description
+    if (step.svg) card.append(el("figure", { class: "lw-task-fig", style: "margin:12px 0", html: step.svg }));
     return card;
   }
 
@@ -1163,7 +1165,7 @@
     const buttons = opts.map((o, i) => {
       const b = el("button", { class: "lw-option" + (multi ? " multi" : ""), type: "button", role: multi ? "checkbox" : "radio", "aria-checked": "false" });
       const mark = el("span", { class: "mark", text: multi ? "" : String.fromCharCode(65 + i) });
-      const body = el("span", { class: "body" }, [mdEl(o.md)]);
+      const body = el("span", { class: "body" }, [o.svg ? el("span", { role: "img", "aria-label": o.md, style: "display:block", html: o.svg }) : mdEl(o.md)]);
       if (o.why) body.append(el("div", { class: "why lw-md", html: md(o.why) }));
       b.append(mark, body);
       b.addEventListener("click", () => {

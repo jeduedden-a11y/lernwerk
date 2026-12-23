@@ -222,6 +222,15 @@ LW.proofGen("beweis-zahlen", "Beweise mit ganzen Zahlen", [
 
 **TARA Writing Task** (`essay`, aus `generators/tara.js`): Den Text schreibt man hier oder auf Papier. Danach fragt die App den Kern der Aufgabe ab: Welche der vier Aussagen ist ein begründetes Argument gegen die gewählte These? Zur Wahl stehen der Einwand aus der Mustergliederung, ihre Paraphrase, die eigene Position und ein Einwand gegen eine andere These. Die Frage steht pro These unter `prompts[i].check` oder für alle unter `check`. Erst danach erscheint die Mustergliederung. In einer TARA-Probeklausur zählt die Writing Task nicht zu den Fragen.
 
+**TARA-Fragen auf Testniveau** (`generators/tara-texte.js`, `generators/tara-test.js`): Auf Stufe 1 und 2 stehen die kurzen Aufgaben aus `tara.js`, auf Stufe 2 dazu einzelne lange. Stufe 3 ist Testniveau, Stufe 4 liegt darüber (Meister); beide Stufen bestehen nur aus den neuen Aufgaben.
+
+- **Critical Thinking:** `LW.taraTexte` ist eine Liste von Texten `{ p, c | a | w | s | d | f | r: { o, e, l } }`. `p` ist der Text (100 bis 150 Wörter, wie im Test), die Buchstaben stehen für Main Conclusion, Assumption, weakens, strengthens, Drawing a Conclusion, Flaw, Principle. `o` sind fünf Optionen, die **erste** ist richtig, gemischt wird beim Ziehen; `e` ist die deutsche Erklärung; `l: 4` heißt Meister. Die richtige Option soll nicht regelmäßig die längste sein. Ein Text mit mehreren Fragen kommt erst nach etwa 36 anderen wieder.
+- **Matching Arguments:** `LW.taraFormen` ordnet Argumente von etwa 35 Wörtern nach ihrer logischen Form; `t` sind sprachlich verkleidete Fassungen für Meister.
+- **Problem Solving:** Jede Vorlage rechnet ihre Lösung selbst aus oder findet sie durch Probieren aller Fälle und gibt `null` zurück, wenn die gewürfelten Zahlen nichts taugen. Zahlen stehen aufsteigend (`num`), Bilder als `option.svg` mit `option.md` als Beschreibung, eine Zeichnung zur Aufgabe als `step.svg`. `params.von` schränkt auf Vorlagen ein.
+- Alle Texte sind eigene Texte. Fragen aus veröffentlichten Tests dürfen nicht übernommen werden, auch nicht umformuliert.
+
+**Tagesrunde und Meisterrunde** (`drill` in `course.json`): `title`, `count`, `minutes`, `level`, `format` (`tmua` oder `tara`) und `topics` beschreiben die Tagesrunde. Mit `"meister": { "title": "Meisterrunde", "level": 4 }` lässt sich im Bereich Tests auf eine schwerere Runde umschalten; was dort fehlt (`count`, `minutes`, `topics`), gilt wie in `drill`. Die Titel müssen verschieden sein.
+
 ## Geführte Beweise
 
 Ein `gang` führt Zug für Zug durch einen Beweis. Oben steht, was man hat (`haben`), unten das Ziel (`wollen`); dazwischen wächst die Kette der Beweiszeilen. Bei jedem Zug wählt man den nächsten Schritt. Der gewählte Zug wird zur Zeile mit Begründung, und die Abbildung folgt.
@@ -331,6 +340,8 @@ Die Parameter stehen jeweils als Kommentar über dem Widget in `content/runtime/
 | `chemie.js` | `atom` (Schalenmodell der Elemente 1 bis 20 mit Ionenladung; Werte `Z`, `q`, `e`, `valence`, `period`, `group`, `full`) |
 | `philo.js` | `balance` (Waage für Abwägungen: Gewichte links und rechts, verstellbar oder zuzuordnen; Werte `L`, `R`, `diff`, `right`, `w_<id>`) |
 | `python.js` | `codetrace` (Programm Zeile für Zeile mit Variablentabelle und Ausgabe; `trace: [{ line, vars, out, note }]`, Wert `k`) |
+| `schaubild.js`, `schaubild-formen.js` | `schaubild` (gezeichnete Bühne in Szenen für Buchlektionen: Himmel, Figuren in Posen, rund 80 Symbole, Sprechblasen, Pfeile, Licht; als `anim` mit `timeline` oder als Frage mit `goal.tippen`). Eine Aussage je Szene, Text ab 13 px, `alt` nennt alle Szenen |
+| `buch-hegel.js`, `buch-spengler.js` | `gestaltenweg` (Weg durch die Phänomenologie), `kulturuhr` (Spenglers Tafeln über den Jahreszeiten, `tafel`: `geist`, `kunst`, `politik`), `ursymbol` (Raumgefühl der Kulturen zum Hineinsehen) |
 
 Für Abläufe Zeile für Zeile, etwa einen Beweis als Film, eignet sich `derivation` aus `analysis2.js` (`lines: [{ tex, why }]`, `start: 0`, Szenen setzen `k`).
 

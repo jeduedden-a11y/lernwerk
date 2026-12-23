@@ -960,6 +960,18 @@ def main() -> int:
             for tp in (drill.get("topics") or []) if isinstance(drill, dict) else []:
                 if tp not in topic_ids:
                     problem(where, f"drill: Trainingsthema {tp} gibt es nicht")
+            master = drill.get("meister") if isinstance(drill, dict) else None
+            if master is not None:
+                # harder round next to the daily one; what it leaves out it takes from drill
+                if not isinstance(master, dict) or any(not isinstance(master.get(k, 1), int) or master.get(k, 1) < 1 for k in ("count", "minutes")):
+                    problem(where, "drill.meister: count und minutes sind ganze Zahlen ab 1")
+                elif not isinstance(master.get("level", 4), int) or not 1 <= master.get("level", 4) <= 4:
+                    problem(where, "drill.meister: level 1 bis 4")
+                elif (master.get("title") or "Meisterrunde") == drill.get("title", "Tagesrunde"):
+                    problem(where, "drill.meister braucht einen anderen title als drill, sonst zählen beide Runden zusammen")
+                for tp in (master.get("topics") or []) if isinstance(master, dict) else []:
+                    if tp not in topic_ids:
+                        problem(where, f"drill.meister: Trainingsthema {tp} gibt es nicht")
         if course.get("testDate") is not None and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(course["testDate"])):
             problem(where, "testDate muss JJJJ-MM-TT sein")
         check_exams(cid, cdir, course, listed, widgets)
