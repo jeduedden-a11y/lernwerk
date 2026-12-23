@@ -42,15 +42,9 @@ DATA="$(limit 60 xcrun simctl get_app_container "$UDID" "$BUNDLE_ID" data)"
 LOG="$DATA/Documents/probe.txt"
 
 result="Zeit abgelaufen"
-card=""
 BEGIN=$SECONDS
 while [ $((SECONDS - BEGIN)) -lt "$LIMIT" ]; do
   sleep 5
-  # the first summary stays up long enough for a picture
-  if [ -z "$card" ] && grep -q '^Abschluss' "$LOG" 2>/dev/null; then
-    card=1
-    limit 45 xcrun simctl io "$UDID" screenshot "$OUT/probe-abschluss.png" >/dev/null 2>&1 || true
-  fi
   if grep -q '^ENDE' "$LOG" 2>/dev/null; then result="durchgelaufen"; break; fi
   if ! kill -0 "$PID" 2>/dev/null; then result="ABGESTÜRZT"; break; fi
 done
@@ -73,6 +67,8 @@ if [ "$result" = "ABGESTÜRZT" ]; then
   } | tee -a "$OUT/probe.txt"
 fi
 find "$REPORTS" -name 'Lernwerk*' -newer /tmp/probe-start -exec cp {} "$OUT/" \; 2>/dev/null
+# the first summary, photographed by the app itself
+cp "$DATA/Documents/abschluss.png" "$OUT/probe-abschluss.png" 2>/dev/null || echo "kein Bild der Abschlusskarte"
 ls "$OUT" | grep -i '\.ips$' || echo "kein Absturzbericht"
 rm -f "$OUT/simulator.txt"
 limit 30 xcrun simctl terminate "$UDID" "$BUNDLE_ID" >/dev/null 2>&1 || true
@@ -101,10 +97,16 @@ done
 {
   echo "--- Absturzprotokoll nach einem absichtlichen Absturz (App $ended)"
   if [ ! -s "$STORE/absturz.txt" ]; then echo "kein Bericht; nach dem Absturz lagen hier:"; echo "$left"; fi
-  if grep -q "^SIG" "$STORE/absturz.txt" 2>/dev/null; then echo "Absturzstelle festgehalten"; else echo "OHNE Absturzstelle"; fi
+  # exactly one place, and the app is gone: a handler that never lets go would write the same place again and again
+  places="$(grep -c "^SIG" "$STORE/absturz.txt" 2>/dev/null)"
+  if [ "$ended" = "beendet" ] && [ "${places:-0}" = 1 ]; then echo "Absturzstelle festgehalten, App beendet"; else echo "FEHLER: App $ended, Absturzstellen: ${places:-0}"; fi
   head -c 6000 "$STORE/absturz.txt" 2>/dev/null
 } | tee -a "$OUT/probe.txt"
 limit 30 xcrun simctl terminate "$UDID" "$BUNDLE_ID" >/dev/null 2>&1 || true
+if grep -q "^FEHLER: App" "$OUT/probe.txt"; then
+  echo "::error::Absturzprotokoll: $(grep "^FEHLER: App" "$OUT/probe.txt")"
+  [ "$result" = "durchgelaufen" ] && exit 1
+fi
 if [ "$result" != "durchgelaufen" ]; then
   echo "::error::Abschluss-Probe: $result nach »$(tail -1 "$LOG" 2>/dev/null)«"
   exit 1

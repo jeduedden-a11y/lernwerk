@@ -14,9 +14,11 @@ private let traceMask: UInt = 0x7F_FFFF_FFFF
 
 /// Writes "!05" (the signal) and the call stack of the interrupted thread to the trace file. For a crash the handler
 /// is gone after one use: the thread runs into the same instruction again and iOS ends the app and writes its own report.
-private func writeTrace(_ signal: Int32, _ info: UnsafeMutablePointer<siginfo_t>?, _ context: UnsafeMutableRawPointer?) {
+private func writeTrace(_ number: Int32, _ info: UnsafeMutablePointer<siginfo_t>?, _ context: UnsafeMutableRawPointer?) {
+    // SA_RESETHAND does not count for SIGILL and SIGTRAP: without this the thread would crash into the handler for ever
+    if number != SIGUSR2 { signal(number, SIG_DFL) }
     guard traceFile >= 0, let frames = traceFrames else { return }
-    var head: (UInt8, UInt8, UInt8, UInt8) = (33, UInt8(truncatingIfNeeded: 48 + (signal / 10) % 10), UInt8(truncatingIfNeeded: 48 + signal % 10), 10)
+    var head: (UInt8, UInt8, UInt8, UInt8) = (33, UInt8(truncatingIfNeeded: 48 + (number / 10) % 10), UInt8(truncatingIfNeeded: 48 + number % 10), 10)
     withUnsafeBytes(of: &head) { _ = write(traceFile, $0.baseAddress, $0.count) }
 
     var pc: UInt = 0, link: UInt = 0, frame: UInt = 0
@@ -198,7 +200,9 @@ final class CrashLog: NSObject, MXMetricManagerSubscriber, @unchecked Sendable {
 
     /// What the handler wrote in the last run; nil when it wrote nothing. A look at a hanging main thread is no crash.
     private static func lastTrace() -> (text: String, fatal: Bool)? {
-        guard let data = try? Data(contentsOf: signalURL) else { return nil }
+        guard let file = try? FileHandle(forReadingFrom: signalURL) else { return nil }
+        defer { try? file.close() }
+        guard let data = try? file.read(upToCount: 65_536) else { return nil }
         let names: [Int32: String] = [
             SIGTRAP: "SIGTRAP, eine Laufzeitprüfung von Swift oder SwiftUI", SIGILL: "SIGILL, eine Laufzeitprüfung",
             SIGABRT: "SIGABRT, Abbruch durch eine Systembibliothek oder eine Ausnahme",

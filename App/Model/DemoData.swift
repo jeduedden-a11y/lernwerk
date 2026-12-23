@@ -1,5 +1,6 @@
 import Foundation
 import LernwerkCore
+import UIKit
 
 /// Plausible progress for screenshots and the first look (-LWDemo YES). Nothing of it is saved or sent.
 @MainActor
@@ -177,14 +178,20 @@ enum FinishProbe {
         return rounds % 2 == 0
     }
 
-    /// How long a summary stays up: the first one until the CI has taken its picture.
-    static var cardPause: UInt64 {
-        defer { cards += 1 }
-        return cards == 0 ? 25_000_000_000 : 1_800_000_000
+    /// The first summary as a picture. The app takes it itself: on a slow runner simctl comes long after the card is gone.
+    static func takePicture() {
+        guard !pictured, let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first,
+              let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first,
+              let window = scene.windows.first(where: { $0.isKeyWindow }) ?? scene.windows.first else { return }
+        pictured = true
+        let image = UIGraphicsImageRenderer(bounds: window.bounds).image { _ in
+            _ = window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+        }
+        try? image.pngData()?.write(to: dir.appendingPathComponent("abschluss.png"))
     }
 
     private static var rounds = 0
-    private static var cards = 0
+    private static var pictured = false
     private static var lines: [String] = []
 
     /// The keyboard opens for every question; the log keeps one line per session and outcome.
