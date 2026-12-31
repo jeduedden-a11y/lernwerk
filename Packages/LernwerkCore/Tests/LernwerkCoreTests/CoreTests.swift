@@ -335,7 +335,7 @@ final class CoreTests: XCTestCase {
 
     func testPathMessages() {
         XCTAssertEqual(RuntimeMessage.parse(["type": "open", "courseId": "ethnologie", "lessonId": "eth-gabe"]), .open(courseId: "ethnologie", lessonId: "eth-gabe"))
-        XCTAssertEqual(RuntimeMessage.parse(["type": "practice", "courseId": "stochastik", "topicId": "schaetzen", "level": 7]), .practice(courseId: "stochastik", topicId: "schaetzen", level: 4))
+        XCTAssertEqual(RuntimeMessage.parse(["type": "practice", "courseId": "stochastik", "topicId": "schaetzen", "level": 7]), .practice(courseId: "stochastik", topicId: "schaetzen", level: 5))
         XCTAssertEqual(RuntimeMessage.parse(["type": "vault", "path": "02 Wiki/A.md", "title": "A"]), .vault(path: "02 Wiki/A.md", title: "A"))
         XCTAssertEqual(RuntimeMessage.parse(["type": "vault"]), .unknown)
         XCTAssertEqual(RuntimeMessage.parse(["type": "open", "courseId": "x"]), .unknown)
@@ -477,12 +477,12 @@ final class CoreTests: XCTestCase {
         XCTAssertTrue(phone.lessons["b"]?.isSkipped ?? false)
         XCTAssertEqual(pad.cards, phone.cards)
         XCTAssertEqual(pad.cards.count, 1)
-        XCTAssertEqual(phone.practice["stochastik/binomial"]?.tasks, [0, 0, 3, 0])
+        XCTAssertEqual(phone.practice["stochastik/binomial"]?.tasks, [0, 0, 3, 0, 0])
         XCTAssertEqual(phone.peers[pad.deviceID]?.name, "iPad")
         // a second round on the phone counts once more on the pad
         phone.record(try practiceRound(), course: nil, meta: nil, now: now)
         pad.merge([(ProgressSnapshot(state: phone, name: "iPhone"), "f9")], now: now)
-        XCTAssertEqual(pad.practice["stochastik/binomial"]?.tasks, [0, 0, 6, 0])
+        XCTAssertEqual(pad.practice["stochastik/binomial"]?.tasks, [0, 0, 6, 0, 0])
         XCTAssertEqual(pad.practice["stochastik/binomial"]?.rounds, 2)
         // the later change wins: the skip taken back on the pad reaches the phone
         pad.unskip(lessonID: "b", now: now.addingTimeInterval(60))
