@@ -1,5 +1,10 @@
 import Foundation
 
+fileprivate extension String {
+    var trimmed: String { trimmingCharacters(in: .whitespacesAndNewlines) }
+    var nilIfEmpty: String? { let t = trimmed; return t.isEmpty ? nil : t }
+}
+
 // The essay workshop: topics from content/essays/index.json, essays written on paper and photographed, their way to
 // the vault (Tagwerk Bridge 1.6, feature "essays"), and the feedback that comes back with the copy of the vault.
 
