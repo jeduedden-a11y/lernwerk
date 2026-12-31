@@ -136,6 +136,67 @@ enum DemoData {
     }
 }
 
+extension DemoData {
+    /// One graded essay, one that waits for feedback, and the profile that follows from them.
+    static func fillEssays(_ model: AppModel) {
+        guard let index = model.essays.index, let prompt = index.prompt("tara-luck"), let part = index.part("ganz") else { return }
+        let criteria = index.criteria.map(\.id)
+        let today = DayKey.key(for: Date())
+        let graded = """
+        ---
+        title: "Hypocrites can be right"
+        type: essay
+        essay: "demo-graded"
+        created: \(today)
+        thema: "tara-hypocrisy"
+        format: tara
+        teil: ganz
+        sprache: en
+        status: bewertet
+        punkte_frage: 4
+        punkte_position: 4
+        punkte_argument: 3
+        punkte_gegen: 2
+        punkte_beispiel: 3
+        punkte_aufbau: 4
+        punkte_sprache: 3
+        staerke: "Die Position steht im ersten Absatz und nennt ihre Bedingung."
+        naechster_schritt: "Den Einwand so stark machen, dass seine Vertreter zustimmen würden."
+        ---
+        ## Feedback
+        **Urteil:** Eine klare These mit einem schwachen Gegenargument.
+
+        ### Absatz 2
+        > Some people say that hypocrites are bad.
+
+        Das ist noch kein Einwand gegen deine These, sondern ein Urteil über Personen. Der stärkere Einwand lautet: Wer ein Prinzip selbst nicht lebt, liefert einen Hinweis, dass es sich nicht leben lässt.
+
+        ## Abschrift
+        Whether a principle is true does not depend on who states it.
+        """
+        let profile = """
+        ---
+        type: essayprofil
+        schwerpunkte: [gegen, argument]
+        hinweis: "Deine Einwände bleiben zu schwach, um deine These zu prüfen."
+        uebung: gegen
+        themen: [tara-price, ppe-obey]
+        ---
+        """
+        model.essays.loadDemo(notes: [EssayNote(path: "Essays/Demo.md", markdown: graded, criteria: criteria)].compactMap { $0 },
+                              profile: EssayProfile(markdown: profile))
+        let draft = EssayDraft(promptId: prompt.id, format: prompt.format, part: part.id, lang: prompt.lang, title: prompt.title,
+                               task: index.task(prompt, part: part), minutes: 40, startedAt: Date().addingTimeInterval(-38 * 60))
+        let sheet = UIGraphicsImageRenderer(size: CGSize(width: 600, height: 800)).image { c in
+            UIColor.white.setFill()
+            c.fill(CGRect(x: 0, y: 0, width: 600, height: 800))
+            UIColor.systemBlue.withAlphaComponent(0.6).setFill()
+            for i in 0..<16 { c.fill(CGRect(x: 50, y: 70 + i * 42, width: i % 5 == 4 ? 260 : 490, height: 5)) }
+        }
+        if let data = sheet.jpegData(compressionQuality: 0.7) { _ = model.essays.submit(draft, pages: [data], note: "") }
+    }
+}
+
 extension AppModel {
     /// Launch arguments for screenshots and quick checks: -LWLesson <id> [-LWStep <n>] opens a lesson,
     /// -LWReview YES a review of the due cards.

@@ -58,6 +58,7 @@ struct RootView: View {
             await model.syncProgress()
             await model.syncContent()
             await model.pushNotes(quiet: true)
+            await model.pushEssays()
         }
         .onChange(of: scenePhase, initial: true) { _, phase in
             CrashLog.shared.note(phase == .active ? "App vorn" : phase == .inactive ? "App inaktiv" : "App im Hintergrund")
@@ -71,6 +72,7 @@ struct RootView: View {
                     await Reminders.shared.refresh(state: model.state)
                     await model.syncContent()
                     await model.pushNotes(quiet: true)
+                    await model.pushEssays()
                 }
             case .background:
                 model.saveNow()

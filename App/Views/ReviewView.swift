@@ -7,14 +7,17 @@ struct ReviewView: View {
     @Environment(AppModel.self) private var model
     @State private var practiceTarget: PracticeTarget?
     @State private var examTarget: ExamTarget?
+    @State private var path = NavigationPath()
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     MixCard()
                         .appearOnce(0)
                     TestsSection(examTarget: $examTarget)
+                        .appearOnce(1)
+                    EssaySection()
                         .appearOnce(1)
                     if model.state.cards.isEmpty {
                         ContentUnavailableView {
@@ -54,6 +57,30 @@ struct ReviewView: View {
             .navigationTitle("Üben")
             .navigationDestination(for: PuzzleRoute.self) { route in
                 PuzzleListView(route: route)
+            }
+            .navigationDestination(for: EssayRoute.self) { route in
+                switch route {
+                case .home: EssayHomeView()
+                case .prompt(let id): EssayPromptView(promptId: id)
+                case .own: EssayOwnView()
+                case .writing: EssayWritingPage()
+                case .essay(let id): EssayDetailView(essayId: id)
+                }
+            }
+            .onChange(of: model.pendingEssays, initial: true) { _, open in
+                guard open else { return }
+                model.pendingEssays = false
+                path = NavigationPath([EssayRoute.home])
+            }
+            .task {
+                // -LWEssay home | essay | <topic id> for screenshots
+                guard model.isDemo, path.isEmpty, let target = UserDefaults.standard.string(forKey: "LWEssay") else { return }
+                path.append(EssayRoute.home)
+                if target == "essay" {
+                    if let id = model.essays.items.first(where: { $0.stage == .graded })?.id { path.append(EssayRoute.essay(id)) }
+                } else if target != "home" {
+                    path.append(EssayRoute.prompt(target))
+                }
             }
             .practiceLauncher($practiceTarget)
             .examLauncher($examTarget)

@@ -152,8 +152,12 @@ final class AppModel {
     let wiki = WikiStore()
     /// The books of the vault (Bücher/), scanned books, reading progress and the questions in the notes.
     let library: LibraryStore
+    /// Essays written on paper: topics, photos on their way to the vault, feedback from there.
+    let essays: EssayStore
     /// A wiki note the Vault tab should open next, e.g. from a lesson.
     var pendingVaultNote: String?
+    /// Set to open the essay workshop in the Üben tab (lernwerk://essay).
+    var pendingEssays = false
     private(set) var vault: VaultSettings
     private(set) var contentSource: ContentSource
     let isDemo: Bool
@@ -178,6 +182,7 @@ final class AppModel {
         stateURL = base.appendingPathComponent(demo ? "state-demo.json" : "state.json")
         cacheRoot = base.appendingPathComponent("Content", isDirectory: true)
         library = LibraryStore(directory: demo ? nil : base.appendingPathComponent("Library", isDirectory: true))
+        essays = EssayStore(directory: demo ? nil : base.appendingPathComponent("Essays", isDirectory: true))
         locator = ContentLocator(cacheRoot: demo ? base.appendingPathComponent("NoCache") : cacheRoot,
                                  bundleRoot: Bundle.main.url(forResource: "Content", withExtension: nil))
         let defaults = UserDefaults.standard
@@ -200,7 +205,10 @@ final class AppModel {
         runtimeHeld = manifest.runtimeHeld
         reloadCourses()
         refreshSecrets()
-        if demo { DemoData.fill(self) }
+        if demo {
+            DemoData.fill(self)
+            DemoData.fillEssays(self)
+        }
         let wiki = self.wiki
         ContentSchemeHandler.vaultAsset = { name in wiki.asset(named: name) }
     }
@@ -237,6 +245,7 @@ final class AppModel {
         }
         labExtras = extras
         reloadPuzzles()
+        essays.index = locator.decode(EssayIndex.self, "essays/index.json")
     }
 
     // MARK: puzzles
@@ -1308,7 +1317,8 @@ final class AppModel {
 
     // MARK: links for shortcuts on the home screen
 
-    /// lernwerk://weiter, lernwerk://wiederholen, lernwerk://tagesmix, lernwerk://puzzle, lernwerk://zufallsraetsel
+    /// lernwerk://weiter, lernwerk://wiederholen, lernwerk://tagesmix, lernwerk://puzzle, lernwerk://zufallsraetsel,
+    /// lernwerk://essay
     func open(_ url: URL) {
         guard url.scheme == "lernwerk", presentedLesson == nil else { return }
         switch url.host() ?? "" {
@@ -1320,6 +1330,9 @@ final class AppModel {
         case "puzzle":
             selectedTab = .review
             if let next = nextPuzzle() { startPuzzle(next) }
+        case "essay":
+            selectedTab = .review
+            pendingEssays = true
         case "zufallsraetsel":
             selectedTab = .review
             startRandomPuzzle()
@@ -1481,7 +1494,7 @@ final class AppModel {
 
     var bridgeReady: Bool { state.bridgeFeatures.contains(LearnBridge.feature) }
 
-    private func connection() -> VaultConnection? {
+    func connection() -> VaultConnection? {
         guard isVaultConfigured else { return nil }
         let gh = GitHubClient(config: GitHubConfig(owner: vault.owner, repo: vault.repo, branch: vault.branch), token: token)
         let salt = Data(base64Encoded: state.deviceSalt) ?? TagwerkCrypto.randomBytes(16)

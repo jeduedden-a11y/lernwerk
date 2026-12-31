@@ -760,6 +760,48 @@ def check_puzzles(widgets: set[str]) -> None:
             problem(f"puzzles/{f.name}", "steht nicht in puzzles/index.json")
 
 
+def check_essays() -> None:
+    """The essay workshop: content/essays/index.json with criteria, parts, formats and topics (LernwerkCore EssayIndex)."""
+    path = ROOT / "essays" / "index.json"
+    if not path.is_file():
+        return
+    data = load(path)
+    if not isinstance(data, dict):
+        return
+    where = "essays/index.json"
+    ids: dict[str, set[str]] = {}
+    fields = {
+        "criteria": ("id", "title", "about"),
+        "parts": ("id", "title", "symbol", "criteria", "tips"),
+        "formats": ("id", "title", "lang", "symbol", "minutes", "words", "task", "about"),
+        "prompts": ("id", "format", "lang", "area", "title", "text", "thesis", "think", "terms"),
+    }
+    for kind, keys in fields.items():
+        ids[kind] = set()
+        for entry in data.get(kind) or []:
+            eid = str(entry.get("id"))
+            # the bridge accepts only these names in an event
+            if not re.fullmatch(r"[a-z0-9-]{1,60}", eid) or eid in ids[kind]:
+                problem(where, f"{kind}: id {eid!r} doppelt oder mit anderen Zeichen als a-z, 0-9 und -")
+            ids[kind].add(eid)
+            for key in keys:
+                if not entry.get(key):
+                    problem(where, f"{eid}: {key} fehlt")
+            if EMOJI.search(json.dumps(entry, ensure_ascii=False)):
+                problem(where, f"{eid}: Emoji gefunden")
+        if not ids[kind]:
+            problem(where, f"{kind} fehlt")
+    for part in data.get("parts") or []:
+        for c in part.get("criteria") or []:
+            if c not in ids["criteria"]:
+                problem(where, f"{part.get('id')}: Kriterium {c} gibt es nicht")
+    for p in data.get("prompts") or []:
+        if p.get("format") not in ids["formats"]:
+            problem(where, f"{p.get('id')}: Format {p.get('format')} gibt es nicht")
+        if p.get("lang") not in ("de", "en"):
+            problem(where, f"{p.get('id')}: lang muss de oder en sein")
+
+
 def main() -> int:
     runtime = ROOT / "runtime"
     widget_files = sorted((runtime / "widgets").glob("*.js"))
@@ -1061,6 +1103,7 @@ def main() -> int:
                 problem("courses/index.json", f"Kurs {cid} liegt in keinem Fach")
 
     check_puzzles(widgets)
+    check_essays()
 
     if problems:
         print(f"{len(problems)} Probleme:")

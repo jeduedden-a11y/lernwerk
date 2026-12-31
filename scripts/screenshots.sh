@@ -95,6 +95,9 @@ iphone_set() {
   shot "$udid" "$appearance-lernpfad-ethnologie" -LWTab learn -LWPath YES -LWSubject ethnologie
   shot "$udid" "$appearance-einstellungen" -LWTab learn -LWSettings YES
   shot "$udid" "$appearance-wiederholung" -LWReview YES
+  shot "$udid" "$appearance-essays" -LWTab review -LWEssay home
+  shot "$udid" "$appearance-essay-thema" -LWTab review -LWEssay tara-luck
+  shot "$udid" "$appearance-essay-feedback" -LWTab review -LWEssay essay
   lessons "$udid" "$appearance"
 }
 
