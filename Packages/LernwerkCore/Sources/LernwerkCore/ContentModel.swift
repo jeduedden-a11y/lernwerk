@@ -114,8 +114,11 @@ public struct Paper: Codable, Hashable, Identifiable, Sendable {
     public var topics: [String]
     /// "tmua" (the default: options A to H, estimated score 1 to 9) or "tara" (options A to E, raw score).
     public var format: String?
+    /// "test": the levels rise from Mittel to Experte as in the test, instead of `level` for every task.
+    public var profile: String?
 
-    public init(id: String, title: String, subtitle: String? = nil, minutes: Int, count: Int, level: Int? = nil, topics: [String], format: String? = nil) {
+    public init(id: String, title: String, subtitle: String? = nil, minutes: Int, count: Int, level: Int? = nil, topics: [String], format: String? = nil,
+                profile: String? = nil) {
         self.id = id
         self.title = title
         self.subtitle = subtitle
@@ -124,6 +127,7 @@ public struct Paper: Codable, Hashable, Identifiable, Sendable {
         self.level = level
         self.topics = topics
         self.format = format
+        self.profile = profile
     }
 
     public var testFormat: String { format ?? "tmua" }
@@ -141,14 +145,17 @@ public struct ExamRef: Codable, Hashable, Identifiable, Sendable {
     public var minutes: Int
     /// What the exam covers, a sentence or two for the start sheet.
     public var about: String?
+    /// Every task comes from a generator, so the whole exam can also run on one chosen level.
+    public var levels: Bool?
 
-    public init(id: String, title: String, subtitle: String? = nil, format: String, minutes: Int, about: String? = nil) {
+    public init(id: String, title: String, subtitle: String? = nil, format: String, minutes: Int, about: String? = nil, levels: Bool? = nil) {
         self.id = id
         self.title = title
         self.subtitle = subtitle
         self.format = format
         self.minutes = minutes
         self.about = about
+        self.levels = levels
     }
 
     public init(from decoder: Decoder) throws {
@@ -159,6 +166,7 @@ public struct ExamRef: Codable, Hashable, Identifiable, Sendable {
         format = (try? c.decode(String.self, forKey: .format)) ?? "abitur"
         minutes = (try? c.decode(Int.self, forKey: .minutes)) ?? 60
         about = try? c.decodeIfPresent(String.self, forKey: .about)
+        levels = try? c.decodeIfPresent(Bool.self, forKey: .levels)
     }
 
     public static func path(course: String, exam: String) -> String { "courses/\(course)/exams/\(exam).json" }
@@ -295,6 +303,16 @@ public struct Drill: Codable, Hashable, Sendable {
                      level: meister.level ?? 4, format: format, topics: meister.topics ?? topics)
     }
 
+    /// The round on a chosen level: from the level of the master round on it is that round, below it the usual one with
+    /// its tasks on the level. Without a choice the usual round.
+    public func round(level: Int?) -> Drill {
+        guard let level else { return self }
+        if let master = masterRound, level >= (master.level ?? 4) { return master }
+        var round = self
+        round.level = level
+        return round
+    }
+
     /// The names results of this course's rounds can have.
     public var names: Set<String> { Set([name, masterRound?.name].compactMap { $0 }) }
 }
@@ -333,7 +351,7 @@ public enum TMUAScale {
 }
 
 /// A training topic: generated tasks on one theme, unlocked by finishing the lesson `after`.
-/// The runtime turns the generator names into fresh tasks on each of the four levels.
+/// The runtime turns the generator names into fresh tasks on each level of the course.
 public struct PracticeTopic: Codable, Hashable, Identifiable, Sendable {
     public var id: String
     public var title: String
@@ -379,6 +397,11 @@ public struct Course: Codable, Hashable, Identifiable, Sendable {
     public var labs: [LabRef]?
     /// The course map of theorems and proofs (Satz-Netz), a file in the course folder: "netz.json".
     public var netz: String?
+    /// How many levels its generated tasks have: 5 with Meister (TMUA, TARA), otherwise 4.
+    public var levels: Int?
+
+    /// The highest level of training and exams: 4 (Experte) or 5 (Meister).
+    public var topLevel: Int { levels == 5 ? 5 : 4 }
 
     public var lessons: [LessonRef] { chapters.flatMap(\.lessons) }
     public var examFiles: [ExamRef] { exams ?? [] }
@@ -540,7 +563,7 @@ public enum RuntimeMessage: Sendable, Equatable {
             return .open(courseId: course, lessonId: lesson)
         case "practice":
             guard let course = dict["courseId"] as? String, let topic = dict["topicId"] as? String else { return .unknown }
-            return .practice(courseId: course, topicId: topic, level: max(1, min(4, int("level"))))
+            return .practice(courseId: course, topicId: topic, level: max(1, min(PracticeStat.levels, int("level"))))
         case "tools":
             let calculator = (dict["calculator"] as? NSNumber)?.boolValue ?? true
             let formulas = (dict["formulas"] as? NSNumber)?.boolValue ?? true
@@ -691,9 +714,12 @@ public struct ExamInfo: Codable, Sendable, Equatable {
     public var grade: String?
     public var passed: Bool?
     public var parts: [ExamPartScore]?
+    /// The level chosen for every task; nil when the levels came from the exam itself.
+    public var level: Int?
 
     public init(title: String, courseId: String? = nil, chapterId: String? = nil, timeUp: Bool = false, minutes: Int? = nil, format: String? = nil,
-                examId: String? = nil, points: Double? = nil, maxPoints: Double? = nil, grade: String? = nil, passed: Bool? = nil, parts: [ExamPartScore]? = nil) {
+                examId: String? = nil, points: Double? = nil, maxPoints: Double? = nil, grade: String? = nil, passed: Bool? = nil, parts: [ExamPartScore]? = nil,
+                level: Int? = nil) {
         self.title = title
         self.courseId = courseId
         self.chapterId = chapterId
@@ -706,6 +732,7 @@ public struct ExamInfo: Codable, Sendable, Equatable {
         self.grade = grade
         self.passed = passed
         self.parts = parts
+        self.level = level
     }
 
     public init(from decoder: Decoder) throws {
@@ -722,6 +749,7 @@ public struct ExamInfo: Codable, Sendable, Equatable {
         grade = try? c.decodeIfPresent(String.self, forKey: .grade)
         passed = try? c.decodeIfPresent(Bool.self, forKey: .passed)
         parts = try? c.decodeIfPresent([ExamPartScore].self, forKey: .parts)
+        level = try? c.decodeIfPresent(Int.self, forKey: .level)
     }
 }
 

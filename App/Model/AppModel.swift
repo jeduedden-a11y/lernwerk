@@ -43,6 +43,16 @@ struct GenPick: Equatable, Hashable {
     var json: [String: Any] { ["gen": gen, "level": level, "topicId": topicId, "topicTitle": topicTitle, "courseId": courseId] }
 }
 
+/// What the learner chose for an exam of the app. Nil leaves it to the app: a level per topic by the training so far,
+/// all unlocked topics, two tasks per topic.
+struct ExamChoice: Equatable {
+    /// One level for every task, 1 (Leicht) to 5 (Meister).
+    var level: Int? = nil
+    /// Ids of the training topics to ask.
+    var topics: Set<String>? = nil
+    var count: Int? = nil
+}
+
 /// One run of the lesson player: a single lesson, a mixed review, a training round, an exam or the daily mix.
 struct LessonSession: Identifiable, Equatable {
     enum Mode: Equatable { case lesson, review, practice, exam, mix, puzzle }
@@ -68,6 +78,10 @@ struct LessonSession: Identifiable, Equatable {
     /// An exam from a file (courses/<course>/exams/<id>.json) instead of generated tasks.
     var examURL: String? = nil
     var examId: String? = nil
+    /// The level chosen for every task of an exam; nil when topics, paper or file decide.
+    var examLevel: Int? = nil
+    /// "test": the levels of an exam rise as in the test.
+    var examProfile: String? = nil
     /// A short test from the questions of a skipped lesson (its id): 80 percent make the lesson count in full.
     var skipTest: String? = nil
     /// A free lab (courses/<course>/labs/<id>.json): a playground, nothing is recorded.
@@ -356,13 +370,13 @@ final class AppModel {
             let recent = lastActivity(in: course) ?? .distantPast
             for topic in course.practiceTopics where isUnlocked(topic) {
                 let mastered = practiceStat(course, topic).highestMastered
-                if mastered >= 4 { continue }
+                if mastered >= course.topLevel { continue }
                 if let b = best, mastered > b.mastered || (mastered == b.mastered && recent <= b.recent) { continue }
                 best = (course, topic, mastered, recent)
             }
         }
         guard let best else { return nil }
-        return (best.course, best.topic, min(4, best.mastered + 1))
+        return (best.course, best.topic, min(best.course.topLevel, best.mastered + 1))
     }
 
     func progress(of subject: Subject) -> Double {
@@ -719,23 +733,27 @@ final class AppModel {
 
     func startPractice(_ course: Course, _ topic: PracticeTopic, level: Int) {
         var session = LessonSession(mode: .practice, course: course, title: topic.title, accentHex: course.color,
-                                    topic: topic, level: max(1, min(4, level)))
+                                    topic: topic, level: max(1, min(course.topLevel, level)))
         session.logMistakes = course.mistakeLog == true
         presentedLesson = session
     }
 
     // MARK: papers and the mistake log (TMUA)
 
-    /// A timed paper: tasks from its topics, each generator about equally often, on the paper's level.
-    func startPaper(_ course: Course, _ paper: Paper) {
+    /// A timed paper: tasks from its topics, each generator about equally often. Without a chosen level they are as hard
+    /// as in the test: rising to the end (profile "test"), or on the paper's level.
+    func startPaper(_ course: Course, _ paper: Paper, level: Int? = nil) {
         let topics = paper.topics.compactMap { id in course.practiceTopics.first { $0.id == id } }
+        let asked = level ?? paper.level ?? 4
         let picks = topics.flatMap { t in
-            t.gens.map { GenPick(gen: $0, level: paper.level ?? 4, topicId: t.id, topicTitle: t.title, courseId: course.id) }
+            t.gens.map { GenPick(gen: $0, level: asked, topicId: t.id, topicTitle: t.title, courseId: course.id) }
         }
         guard !picks.isEmpty else { return }
         var session = LessonSession(mode: .exam, course: course, title: paper.title, accentHex: course.color, picks: picks,
                                     taskCount: paper.count, minutes: paper.minutes)
         session.format = paper.testFormat
+        session.examLevel = level
+        session.examProfile = level == nil ? paper.profile : nil
         session.logMistakes = course.mistakeLog == true
         presentedLesson = session
     }
@@ -925,10 +943,12 @@ final class AppModel {
     func examURL(_ course: Course, _ exam: ExamRef) -> String { "lw://app/" + ExamRef.path(course: course.id, exam: exam.id) }
 
     /// An exam from a file: the runtime loads it, runs its parts with their own clocks and marks it at the end.
-    func startExamFile(_ course: Course, _ exam: ExamRef) {
+    /// level: every task on this one instead of the levels of the file.
+    func startExamFile(_ course: Course, _ exam: ExamRef, level: Int? = nil) {
         var session = LessonSession(mode: .exam, course: course, title: exam.title, accentHex: course.color, minutes: exam.minutes)
         session.examURL = examURL(course, exam)
         session.examId = exam.id
+        session.examLevel = exam.levels == true ? level : nil
         session.format = exam.format
         session.logMistakes = course.mistakeLog == true
         presentedLesson = session
@@ -965,32 +985,39 @@ final class AppModel {
         UserDefaults.standard.set(storedDrillChapters, forKey: "drillChapters")
     }
 
-    /// The chosen chapter, or nil (all finished lessons) when it has nothing to ask any more.
+    /// The chosen chapter, or nil (all finished and skipped lessons) when it has nothing to ask any more.
     func drillChapter(_ course: Course) -> Chapter? {
         guard let id = storedDrillChapters[course.id] else { return nil }
         return drillChapters(course).first { $0.id == id }
     }
 
-    /// Courses whose round is set to the master level, kept on this device.
-    private(set) var masterRounds: Set<String> = Set(UserDefaults.standard.stringArray(forKey: "masterRounds") ?? [])
+    /// The level chosen for a course's rounds, kept on this device: course id to level. Earlier versions only knew
+    /// "master level or not"; such a choice becomes Meister.
+    private(set) var storedDrillLevels: [String: Int] = {
+        if let levels = UserDefaults.standard.dictionary(forKey: "drillLevels") as? [String: Int] { return levels }
+        let masters = Set(UserDefaults.standard.stringArray(forKey: "masterRounds") ?? [])
+        return Dictionary(uniqueKeysWithValues: masters.map { ($0, 5) })
+    }()
 
-    func setMasterRound(_ course: Course, _ on: Bool) {
-        if on { masterRounds.insert(course.id) } else { masterRounds.remove(course.id) }
-        UserDefaults.standard.set(masterRounds.sorted(), forKey: "masterRounds")
+    /// level: 1 to 5, nil for the level of the test.
+    func setDrillLevel(_ course: Course, _ level: Int?) {
+        storedDrillLevels[course.id] = level
+        UserDefaults.standard.set(storedDrillLevels, forKey: "drillLevels")
     }
 
-    /// The round is set to the master level, and the course has one.
-    func isMasterRound(_ course: Course) -> Bool { masterRounds.contains(course.id) && course.drill?.masterRound != nil }
+    /// The level the next round runs on.
+    func drillLevel(_ course: Course) -> Int { activeDrill(course)?.level ?? 3 }
 
-    /// The round the test card starts: the usual one at test level, or the one at master level.
+    func setMasterRound(_ course: Course, _ on: Bool) { setDrillLevel(course, on ? course.topLevel : nil) }
+
+    /// The round the test card starts: the usual one at test level, or the one on the chosen level.
     func activeDrill(_ course: Course) -> Drill? {
-        isMasterRound(course) ? course.drill?.masterRound : course.drill
+        course.drill?.round(level: storedDrillLevels[course.id].map { min(course.topLevel, $0) })
     }
 
-    /// Everything a round may ask: topics with generators from finished lessons.
+    /// Everything a round may ask: topics with generators from finished or skipped lessons.
     private func drillPool(_ course: Course, chapter: Chapter? = nil) -> [MixTopic] {
-        let finished = state.finishedLessonIDs
-        guard course.lessons.contains(where: { finished.contains($0.id) }) else { return [] }
+        guard course.lessons.contains(where: { state.isSettled($0.id) }) else { return [] }
         return state.drillTopics(in: course, drill: activeDrill(course), chapter: chapter, lessonsByGen: lessonsByGen(course))
     }
 
@@ -1000,11 +1027,11 @@ final class AppModel {
         return course.chapters.filter { ids.contains($0.id) }
     }
 
-    /// False until a lesson with tasks for the round is finished.
+    /// False until a lesson with tasks for the round is finished or skipped.
     func canStartDrill(_ course: Course) -> Bool { !drillPool(course).isEmpty }
 
-    /// The topics of the next round at test pace, finished lessons only: weak ones first, then those that came up longest
-    /// ago; ties at random, so every round mixes the question types anew.
+    /// The topics of the next round at test pace, from finished and skipped lessons: weak ones first, then those that
+    /// came up longest ago; ties at random, so every round mixes the question types anew.
     func drillTopics(_ course: Course) -> [MixTopic] {
         guard let drill = activeDrill(course) else { return [] }
         let topics = drillPool(course, chapter: drillChapter(course))
@@ -1036,6 +1063,7 @@ final class AppModel {
         var session = LessonSession(mode: .exam, course: course, title: drill.name, accentHex: course.color, picks: picks,
                                     taskCount: drill.count, minutes: drill.minutes)
         session.format = drill.format
+        session.examLevel = drill.level
         session.logMistakes = course.mistakeLog == true
         presentedLesson = session
     }
@@ -1048,10 +1076,12 @@ final class AppModel {
     }
 
     /// The latest result of a whole module or paper of an admission test, for the comparison of the raw scores:
-    /// TMUA papers with at least 20 questions, TARA module parts with at least 20 questions.
+    /// TMUA papers with at least 20 questions, TARA module parts with at least 20 questions. Attempts on a chosen level
+    /// do not count, they are easier or harder than the test.
     func latestRawScores(_ course: Course) -> [(label: String, got: Double, max: Double, date: Date)] {
         var out: [(label: String, got: Double, max: Double, date: Date)] = []
-        let records = state.exams.filter { $0.courseId == course.id }
+        let papers = Set((course.papers ?? []).map(\.title))
+        let records = state.exams.filter { $0.courseId == course.id && $0.level == nil && ($0.examId != nil || papers.contains($0.title)) }
         if course.drill?.format == "tara" {
             for title in ["Critical Thinking", "Problem Solving"] {
                 if let r = records.last(where: { ($0.parts ?? []).contains { $0.title == title && $0.max >= 20 } }),
@@ -1099,7 +1129,7 @@ final class AppModel {
     /// The level a topic is asked on in exams: Mittel at first, one above the highest mastered level later.
     func examLevel(_ course: Course, _ topic: PracticeTopic) -> Int {
         let mastered = practiceStat(course, topic).highestMastered
-        return max(2, min(4, mastered + 1))
+        return max(2, min(course.topLevel, mastered + 1))
     }
 
     /// Unlocked training topics of a chapter, or of the whole course.
@@ -1108,26 +1138,47 @@ final class AppModel {
         return topics.filter(isUnlocked)
     }
 
-    /// What an exam covers: the unlocked topics, two tasks per topic (6 to 12), 90 seconds per task.
-    func examPlan(_ course: Course, chapter: Chapter? = nil) -> (topics: [PracticeTopic], count: Int, minutes: Int) {
-        let topics = examTopics(course, chapter: chapter)
-        let count = min(12, max(6, 2 * topics.count))
-        return (topics, count, Int((Double(count) * 1.5).rounded(.up)))
+    /// What an exam covers: the chosen ones of the unlocked topics (all by default), two tasks per topic (6 to 12) or the
+    /// chosen number, 90 seconds per task; in the admission tests the time per question of the test.
+    func examPlan(_ course: Course, chapter: Chapter? = nil, choice: ExamChoice = ExamChoice()) -> (topics: [PracticeTopic], count: Int, minutes: Int) {
+        var topics = examTopics(course, chapter: chapter)
+        if let chosen = choice.topics { topics = topics.filter { chosen.contains($0.id) } }
+        let count = choice.count ?? min(12, max(6, 2 * topics.count))
+        var perTask = 1.5
+        if let drill = course.drill, drill.count > 0 { perTask = Double(drill.minutes) / Double(drill.count) }
+        return (topics, count, Int((Double(count) * perTask).rounded(.up)))
     }
 
-    /// Earlier exams over the same chapter (or the whole course), newest first.
+    /// Earlier exams over the same chapter (or the whole course), newest first. The whole course keeps its papers, exam
+    /// files and rounds at test pace elsewhere.
     func examHistory(_ course: Course, chapter: Chapter? = nil) -> [ExamRecord] {
-        state.exams.filter { $0.courseId == course.id && $0.chapterId == chapter?.id }.reversed()
+        state.exams.filter { $0.courseId == course.id && $0.chapterId == chapter?.id && $0.examId == nil && $0.title.hasPrefix("Klausur") }.reversed()
     }
 
-    func startExam(_ course: Course, chapter: Chapter? = nil) {
-        let plan = examPlan(course, chapter: chapter)
-        guard !plan.topics.isEmpty else { return }
-        let picks = plan.topics.flatMap { t in
-            t.gens.map { GenPick(gen: $0, level: examLevel(course, t), topicId: t.id, topicTitle: t.title, courseId: course.id) }
+    /// Name of an exam, also in the results: its only topic, the number of chosen topics, the chapter or the course.
+    private func examTitle(_ course: Course, chapter: Chapter?, topics: [PracticeTopic], choice: ExamChoice) -> String {
+        if choice.topics != nil && topics.count < examTopics(course, chapter: chapter).count {
+            return topics.count == 1 ? "Klausur: \(topics[0].title)" : "Klausur: \(topics.count) Themen"
         }
-        presentedLesson = LessonSession(mode: .exam, course: course, title: chapter.map { "Klausur: \($0.title)" } ?? "Klausur: \(course.title)",
-                                        accentHex: course.color, picks: picks, chapterId: chapter?.id, taskCount: plan.count, minutes: plan.minutes)
+        return "Klausur: " + (chapter?.title ?? course.title)
+    }
+
+    func startExam(_ course: Course, chapter: Chapter? = nil, choice: ExamChoice = ExamChoice()) {
+        let plan = examPlan(course, chapter: chapter, choice: choice)
+        guard !plan.topics.isEmpty else { return }
+        let chosen = choice.level.map { max(1, min(course.topLevel, $0)) }
+        let picks = plan.topics.flatMap { t in
+            t.gens.map { GenPick(gen: $0, level: chosen ?? examLevel(course, t), topicId: t.id, topicTitle: t.title, courseId: course.id) }
+        }
+        var session = LessonSession(mode: .exam, course: course, title: examTitle(course, chapter: chapter, topics: plan.topics, choice: choice),
+                                    accentHex: course.color, picks: picks, chapterId: chapter?.id, taskCount: plan.count, minutes: plan.minutes)
+        session.examLevel = chosen
+        if let drill = course.drill {
+            // an exam of an admission test looks like the test: its letters, no calculator, the mistake log
+            session.format = drill.format
+            session.logMistakes = course.mistakeLog == true
+        }
+        presentedLesson = session
     }
 
     /// What the daily mix is about, kept on this device: everything finished, one course or one chapter.
@@ -1227,7 +1278,7 @@ final class AppModel {
         var rng = SystemRandomNumberGenerator()
         let picks = DailyMix.draw(Array(ranked.prefix(6)), count: 6, using: &rng).map { entry -> GenPick in
             let t = entry.topic
-            let level = max(1, min(4, stat(t).highestMastered + 1))
+            let level = max(1, min(course(t.courseId)?.topLevel ?? 4, stat(t).highestMastered + 1))
             let courseTitle = course(t.courseId)?.title ?? t.courseId
             return GenPick(gen: entry.gen, level: level, topicId: t.topic.id, topicTitle: "\(courseTitle) · \(t.topic.title)", courseId: t.courseId)
         }

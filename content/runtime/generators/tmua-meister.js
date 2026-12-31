@@ -5,7 +5,9 @@
 //   tmua-jahr         Aufgaben rund um die Jahreszahl 2027 (prim, Testjahr)
 // Weitere params für Papers, damit zwei Fragen derselben Vorlage verschiedenes prüfen: teil 0 oder 1 (Hälfte eines
 // Aussagenvorrats), ziel (quadratbedingung, 0 bis 4), beweis (beweiszeile: wurzel, irrational, bruch, parität, …).
-// Stufe 1 und 2 ziehen aus den zugänglicheren Vorlagen, Stufe 3 aus allen, Stufe 4 aus den schweren.
+// Stufe 1 und 2 ziehen aus den zugänglicheren Vorlagen, Stufe 3 aus allen, Stufe 4 und 5 (Meister) aus den schweren.
+// Weitere Vorlagen stehen in tmua-mehr.js und tmua-logik.js; sie nutzen das Werkzeug von hier (LW.tmuaKit) und tragen
+// sich in dieselben Sammlungen ein (LW.tmuaVorlagen.P1 und .P2).
 // LW.tmuaProbe = true hängt an jede Aufgabe ihre Parameter (step.probe), damit ein Prüfskript nachrechnen kann.
 (function () {
   const LETTERS = "ABCDEFGH";
@@ -55,7 +57,8 @@
     explain: "**" + LETTERS[options.findIndex((o) => o.correct)] + ".** " + explain });
 
   /** Zahlenoptionen, aufsteigend: die richtige, dazu die Denkfehler in ihrer Reihenfolge, bis es acht sind. Reichen sie
-   *  nicht, kommen Nachbarwerte dazu; ihre Begründung ist q.near. */
+   *  nicht, kommen Nachbarwerte dazu (right.nb(d), sonst der Bruch oder die ganze Zahl daneben); ihre Begründung ist
+   *  q.near. */
   function zahlen(q) {
     const right = typeof q.right === "number" ? N(q.right) : q.right;
     const all = [{ o: right, correct: true }];
@@ -66,18 +69,22 @@
       if (!isFinite(o.v) || o.v < min || o.v > max || all.length >= 8 || all.some((x) => Math.abs(x.o.v - o.v) < 1e-9)) return;
       all.push({ o, why });
     };
-    // Die ersten vier Denkfehler stehen immer da; danach kommen zuerst die von einer zufälligen Seite, damit die richtige
-    // Antwort nicht fast immer in der Mitte der aufsteigenden Liste landet.
+    // Die ersten drei Denkfehler stehen immer da. Die übrigen Plätze füllen weitere Denkfehler und Nachbarwerte so auf,
+    // dass die richtige Antwort jeden Platz der aufsteigenden Liste einnehmen kann, nicht fast immer einen in der Mitte.
     const list = (q.wrong || []).filter((w) => w[0] != null).map(([o, why]) => [typeof o === "number" ? N(o) : o, why]);
-    const seite = q.G.sign();
-    const passt = (o) => (o.v - right.v) * seite > 0;
-    const rest = list.slice(4);
-    list.slice(0, 4).concat(rest.filter((w) => passt(w[0])), rest.filter((w) => !passt(w[0]))).forEach(([o, why]) => add(o, why));
-    const steps = seite > 0 ? [1, -1, 2, -2, 3, 4, -3, 5, -4, 6, 7, -5, 8, -6, -7, -8] : [-1, 1, -2, 2, -3, -4, 3, -5, 4, -6, 5, 6, 7, -7, -8, 8];
-    for (const d of steps) {
-      if (all.length >= 8) break;
-      add(right.q ? F(right.p + d, right.q) : Number.isInteger(right.v) ? right.v + d * (q.schritt || 1) : null, q.near);
-    }
+    const nachbar = (d) => (right.nb ? right.nb(d) : right.q ? F(right.p + d, right.q) : Number.isInteger(right.v) ? right.v + d * (q.schritt || 1) : null);
+    list.slice(0, 3).forEach(([o, why]) => add(o, why));
+    let unten = q.G.int(0, 7) - all.filter((x) => x.o.v < right.v).length;
+    const seite = (s, n) => {
+      const ziel = all.length + n;
+      for (const [o, why] of list.slice(3)) if (all.length < Math.min(8, ziel) && (o.v - right.v) * s > 0) add(o, why);
+      for (let d = 1; d <= 9 && all.length < Math.min(8, ziel); d++) add(nachbar(s * d), q.near);
+    };
+    if (unten > 0) seite(-1, unten);
+    seite(1, 8 - all.length);
+    seite(-1, 8 - all.length);
+    // ein Bruch in einem engen Bereich (Wahrscheinlichkeiten): Nachbarn mit feinerem Nenner
+    for (let d = 1; right.q && d <= 5; d++) for (const s of [1, -1]) add(F(2 * right.p + s * d, 2 * right.q), q.near);
     if (all.length < 8) throw new Error("Nur " + all.length + " Optionen: " + q.md);
     const options = all.sort((a, b) => a.o.v - b.o.v).map((x) => (x.correct ? { md: "$" + x.o.t + "$", correct: true } : { md: "$" + x.o.t + "$", why: x.why }));
     return base(q.label, q.md, options, q.hint, q.explain);
@@ -1610,31 +1617,39 @@
   // ================================================================== Generatoren
 
   const aus = (map, keys) => keys.filter((k) => map[k]);
+  /** Eine Aufgabe aus einer Vorlage; ihr Name geht mit, damit eine Runde nicht zweimal dieselbe Vorlage bringt. */
+  function bau(map, k, G, params, level) {
+    let m = null;
+    // eine unglückliche Ziehung (zu wenige verschiedene Optionen) wird neu gewürfelt; das Prüfskript soll sie sehen
+    for (let i = 0; !m; i++) try { m = map[k].make(G, params || {}, level); } catch (e) { if (i > 8 || LW.tmuaProbe) throw e; }
+    if (!m.vorlage) m.vorlage = k;
+    return m;
+  }
   /** Eine Vorlage nach Stufe und params.von; params.teil teilt Aussagenvorräte, damit zwei Fragen eines Papers sich nicht doppeln. */
   function ziehe(map, level, G, params) {
     let keys = params && params.von ? aus(map, [].concat(params.von)) : Object.keys(map);
     if (!(params && params.von)) {
-      const leicht = keys.filter((k) => map[k].leicht), schwer = keys.filter((k) => !map[k].leicht);
-      if (level <= 2 && leicht.length) keys = leicht;
-      if (level >= 4 && schwer.length) keys = schwer;
+      // eine Vorlage nennt ihre Stufen selbst (lv), sonst gilt: leicht bis Stufe 3, schwer ab Stufe 3
+      const passt = keys.filter((k) => { const v = map[k]; return v.lv ? v.lv.includes(level) : level <= 2 ? v.leicht : level === 3 || !v.leicht; });
+      if (passt.length) keys = passt;
     }
-    return map[G.pick(keys)].make(G, params || {});
+    return bau(map, G.pick(keys), G, params, level);
   }
-  LW.generator("tmua-meister-p1", { title: "Paper 1, Meister", make: (level, G, params) => ziehe(P1, level, G, params) });
-  LW.generator("tmua-meister-p2", { title: "Paper 2, Meister", make: (level, G, params) => ziehe(P2, level, G, params) });
+  LW.generator("tmua-meister-p1", { title: "Paper 1, Meister", meister: true, make: (level, G, params) => ziehe(P1, level, G, params) });
+  LW.generator("tmua-meister-p2", { title: "Paper 2, Meister", meister: true, make: (level, G, params) => ziehe(P2, level, G, params) });
   const JAHR = {};
   for (const m of [P1, P2]) for (const k of Object.keys(m)) if (m[k].jahr) JAHR[k] = m[k];
-  LW.generator("tmua-jahr", { title: "2027", make: (level, G, params) => ziehe(JAHR, level, G, params) });
+  LW.generator("tmua-jahr", { title: "2027", meister: true, make: (level, G, params) => ziehe(JAHR, level, G, params) });
   LW.tmuaVorlagen = { p1: Object.keys(P1), p2: Object.keys(P2), jahr: Object.keys(JAHR), P1, P2 };
+  LW.tmuaKit = { gcd, N, F, sgn, lin, quad, probe, base, zahlen, texte, aussagen, dreiAus, mengen, wert, powmod, faktoren, ftxt, teiler, qs, bau, ziehe, LETTERS, ROMAN };
 
-  // Dieselben Vorlagen in den Trainingsthemen, zu denen sie gehören: ab Stufe 3, die zugänglichen ab Stufe 2.
+  // Dieselben Vorlagen in den Trainingsthemen, zu denen sie gehören: die zugänglichen auf Stufe 2 bis 4, die schweren auf
+  // Stufe 4 und 5.
   const zu = (name, map, keys) => {
-    const byLevel = { 2: [], 3: [], 4: [] };
+    const byLevel = { 2: [], 3: [], 4: [], 5: [] };
     for (const k of keys) {
-      const t = (level, G) => map[k].make(G, {});
-      if (map[k].leicht) byLevel[2].push(t);
-      byLevel[3].push(t);
-      byLevel[4].push(t);
+      const t = (level, G) => bau(map, k, G, null, level);
+      (map[k].leicht ? [2, 3, 4] : [4, 5]).forEach((lv) => byLevel[lv].push(t));
     }
     LW.extend(name, byLevel);
   };
@@ -1660,6 +1675,6 @@
   // Die festen Aufgaben auf Testniveau wären schnell durch: Jede zweite Ziehung kommt aus den Vorlagen.
   for (const [name, map] of [["tmua-test-p1", P1], ["tmua-test-p2", P2]]) {
     const t = (level, G) => ziehe(map, level, G, null);
-    LW.extend(name, { 1: [t], 2: [t], 3: [t], 4: [t] });
+    LW.extend(name, { 1: [t], 2: [t], 3: [t], 4: [t], 5: [t] });
   }
 })();

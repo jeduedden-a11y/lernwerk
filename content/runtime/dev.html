@@ -58,7 +58,7 @@
     <button id="validate">Alle Lektionen prüfen</button>
     <select id="topic" title="Trainingsthema"></select>
     <select id="level" title="Schwierigkeit">
-      <option value="1">Leicht</option><option value="2" selected>Mittel</option><option value="3">Schwer</option><option value="4">Experte</option>
+      <option value="1">Leicht</option><option value="2" selected>Mittel</option><option value="3">Schwer</option><option value="4">Experte</option><option value="5">Meister</option>
     </select>
     <button id="practice">Training starten</button>
     <select id="exam" title="Klausur"></select>
@@ -384,7 +384,8 @@
     for (const name of Object.keys(LW.generators).sort()) {
       const errs = [];
       const card = name === "formelkarte";
-      for (let level = 1; level <= 4; level++) {
+      for (let level = 1; level <= 5; level++) {
+        if (level === 5 && !LW.generators[name].meister && !(((LW.extensions || {})[name] || {})[5] || []).length) continue;
         for (let seed = 0; seed < (card ? Math.max(40, allFormulas.length * 2) : 40); seed++) {
           total++;
           let made;
@@ -399,7 +400,7 @@
       }
       // every extra task from LW.extend, fixed ones once, templates with twelve seeds
       const ext = (LW.extensions || {})[name];
-      for (let level = 1; ext && level <= 4; level++) {
+      for (let level = 1; ext && level <= 5; level++) {
         (ext[level] || []).forEach((x, k) => {
           const runs = typeof x === "function" ? 12 : 1;
           for (let seed = 0; seed < runs; seed++) {
@@ -528,6 +529,8 @@
         if (raw.points != null && !(raw.points > 0)) errs.push(at + ": points muss positiv sein");
         if (st.type !== "text") questions++;
         errs.push(...checkStep(st, at + " (" + st.type + ")", LW));
+        // generators that may take the place of this one
+        for (const x of raw.oder || []) errs.push(...checkStep(Object.assign({}, raw, { oder: undefined, params: undefined }, x), at + " oder " + x.gen, LW));
       }
     }
     if (!questions) errs.push("keine Aufgaben");

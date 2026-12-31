@@ -293,6 +293,10 @@ def check_netz(cid: str, cdir: Path, course: dict, listed: set) -> None:
         problem(where, f"veraltet gegenüber den geführten Beweisen: py -X utf8 tools/netz.py {cid}")
 
 
+# highest level of the generated tasks of the course being checked: "levels" in course.json, 4 or 5 (Meister)
+TOP_LEVEL = [4]
+
+
 def check_step(where: str, s: dict, widgets: set[str]) -> None:
     t = s.get("type")
     if t not in TYPES:
@@ -305,8 +309,8 @@ def check_step(where: str, s: dict, widgets: set[str]) -> None:
     if t == "gen":
         if s.get("gen") not in GENERATORS:
             problem(where, f"Generator {s.get('gen')!r} gibt es in der Runtime nicht")
-        if not isinstance(s.get("level", 1), int) or not 1 <= s.get("level", 1) <= 4:
-            problem(where, "level muss 1 bis 4 sein")
+        if not isinstance(s.get("level", 1), int) or not 1 <= s.get("level", 1) <= TOP_LEVEL[0]:
+            problem(where, f"level muss 1 bis {TOP_LEVEL[0]} sein")
         return
     if t == "anim":
         if s.get("widget") and s.get("widget") not in widgets:
@@ -572,6 +576,8 @@ def check_exams(cid: str, cdir: Path, course: dict, listed: set, widgets: set[st
         seen.add(eid)
         if not entry.get("title") or entry.get("format") not in EXAM_FORMATS or not isinstance(entry.get("minutes"), int) or entry["minutes"] < 1:
             problem(where, f"Klausur {eid}: title, format ({', '.join(sorted(EXAM_FORMATS))}) und minutes sind Pflicht")
+        if entry.get("levels") not in (None, True, False):
+            problem(where, f"Klausur {eid}: levels ist true oder false")
         path = cdir / "exams" / f"{eid}.json"
         ewhere = f"courses/{cid}/exams/{eid}.json"
         if not path.is_file():
@@ -625,6 +631,18 @@ def check_exams(cid: str, cdir: Path, course: dict, listed: set, widgets: set[st
                 if raw.get("type") != "text":
                     questions += 1
                 check_step(swhere, raw, widgets)
+                # "oder": other question types for the same place, one is drawn in every attempt
+                other = raw.get("oder")
+                if other is not None and (raw.get("type") != "gen" or not isinstance(other, list) or not other):
+                    problem(swhere, "oder ist eine Liste von Generatoren und steht nur bei type gen")
+                for alt in other if isinstance(other, list) else []:
+                    if not isinstance(alt, dict) or alt.get("gen") not in GENERATORS:
+                        problem(swhere, f"oder: Generator {alt.get('gen') if isinstance(alt, dict) else alt!r} gibt es in der Runtime nicht")
+                for tid in [raw.get("topicId")] + [a.get("topicId") for a in other or [] if isinstance(a, dict)]:
+                    if tid is not None and course.get("practice") and tid not in {t.get("id") for t in course["practice"]}:
+                        problem(swhere, f"Trainingsthema {tid} gibt es nicht")
+                if entry.get("levels") and raw.get("type") not in ("gen", "text"):
+                    problem(swhere, "levels in course.json: dann müssen alle Fragen aus Generatoren kommen")
         if not questions:
             problem(ewhere, "keine Aufgaben")
     folder = cdir / "exams"
@@ -789,6 +807,9 @@ def main() -> int:
             problem(where, "color muss #RRGGBB sein")
         if not course.get("symbol"):
             problem(where, "symbol fehlt")
+        if course.get("levels") not in (None, 4, 5):
+            problem(where, "levels ist 4 oder 5 (mit Meister)")
+        TOP_LEVEL[0] = 5 if course.get("levels") == 5 else 4
         listed = set()
         for ch in course.get("chapters", []):
             for ref in ch.get("lessons", []):
@@ -949,12 +970,16 @@ def main() -> int:
                 problem(where, f"Paper {pid}: keine Themen")
             if paper.get("format") not in (None, "tmua", "tara"):
                 problem(where, f"Paper {pid}: format ist tmua oder tara")
+            if paper.get("profile") not in (None, "test"):
+                problem(where, f"Paper {pid}: profile ist test oder fehlt")
+            if not isinstance(paper.get("level", 3), int) or not 1 <= paper.get("level", 3) <= TOP_LEVEL[0]:
+                problem(where, f"Paper {pid}: level 1 bis {TOP_LEVEL[0]}")
         drill = course.get("drill")
         if drill is not None:
             if not isinstance(drill, dict) or not isinstance(drill.get("count"), int) or drill["count"] < 1 or not isinstance(drill.get("minutes"), int) or drill["minutes"] < 1:
                 problem(where, "drill braucht count und minutes (ganze Zahlen ab 1)")
-            elif drill.get("format") not in (None, "tmua", "tara") or not 1 <= drill.get("level", 3) <= 4:
-                problem(where, "drill: format ist tmua oder tara, level 1 bis 4")
+            elif drill.get("format") not in (None, "tmua", "tara") or not 1 <= drill.get("level", 3) <= TOP_LEVEL[0]:
+                problem(where, f"drill: format ist tmua oder tara, level 1 bis {TOP_LEVEL[0]}")
             if not topic_ids:
                 problem(where, "drill braucht Trainingsthemen")
             for tp in (drill.get("topics") or []) if isinstance(drill, dict) else []:
@@ -965,8 +990,8 @@ def main() -> int:
                 # harder round next to the daily one; what it leaves out it takes from drill
                 if not isinstance(master, dict) or any(not isinstance(master.get(k, 1), int) or master.get(k, 1) < 1 for k in ("count", "minutes")):
                     problem(where, "drill.meister: count und minutes sind ganze Zahlen ab 1")
-                elif not isinstance(master.get("level", 4), int) or not 1 <= master.get("level", 4) <= 4:
-                    problem(where, "drill.meister: level 1 bis 4")
+                elif not isinstance(master.get("level", 4), int) or not 1 <= master.get("level", 4) <= TOP_LEVEL[0]:
+                    problem(where, f"drill.meister: level 1 bis {TOP_LEVEL[0]}")
                 elif (master.get("title") or "Meisterrunde") == drill.get("title", "Tagesrunde"):
                     problem(where, "drill.meister braucht einen anderen title als drill, sonst zählen beide Runden zusammen")
                 for tp in (master.get("topics") or []) if isinstance(master, dict) else []:

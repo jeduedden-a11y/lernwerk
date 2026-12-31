@@ -1,0 +1,68 @@
+/* Running exams: the bar with overview and clock, the question numbers, marks on the cards, the card before handing in.
+   The summary after the end stays in lw.css. */
+
+.lw-exam-bar {
+  position: sticky; top: calc(var(--inset-top) + 4px); z-index: 6;
+  display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin: -6px 0 6px; pointer-events: none;
+}
+.lw-exam-bar > * { pointer-events: auto; }
+.lw-exam-bar .lw-exam-clock { position: static; margin: 0; min-height: 36px; display: flex; align-items: center; }
+.lw-lesson:not(.lw-exam-running) .lw-exam-bar { display: none; }
+
+.lw-exam-nav {
+  display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px; border: 0; border-radius: 999px;
+  font: inherit; font-weight: 650; color: var(--accent-text); background: var(--card); box-shadow: var(--shadow);
+  backdrop-filter: blur(20px) saturate(1.4); -webkit-backdrop-filter: blur(20px) saturate(1.4); cursor: pointer;
+}
+.lw-exam-nav .count { color: var(--label-2); font-variant-numeric: tabular-nums; }
+.lw-exam-nav:focus-visible, .lw-exam-no:focus-visible, .lw-exam-flag:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: 2px; }
+
+.lw-exam-panel {
+  position: absolute; top: calc(100% + 8px); right: 0; width: min(380px, 100%); max-height: 60vh; overflow: auto; padding: 14px;
+  border-radius: 22px; background: var(--card-solid); border: 0.5px solid var(--separator); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+}
+.lw-exam-panel[hidden] { display: none; }
+.lw-exam-panel-title { font-weight: 700; margin: 0 2px 10px; }
+
+.lw-exam-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 8px; margin: 10px 0; }
+.lw-exam-no {
+  position: relative; box-sizing: border-box; min-height: 44px; padding: 0; border-radius: 12px; border: 1.5px solid transparent;
+  font: inherit; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--label); background: var(--fill); cursor: pointer;
+}
+.lw-exam-no.given { background: var(--accent-soft); color: var(--accent-text); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.lw-exam-no.open { background: transparent; border: 1.5px dashed var(--label-2); }
+.lw-exam-no.new { color: var(--label-2); }
+.lw-exam-no.now { box-shadow: 0 0 0 2.5px var(--accent); }
+/* marked: a folded corner, so it does not depend on colour alone */
+.lw-exam-no.flag::after {
+  content: ""; position: absolute; top: -1.5px; right: -1.5px; width: 14px; height: 14px; border-top-right-radius: 11px;
+  background: linear-gradient(to top right, transparent 50%, var(--orange) 50%);
+}
+.lw-exam-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.82em; color: var(--label-2); }
+.lw-exam-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.lw-exam-legend i { display: inline-block; width: 16px; min-height: 16px; height: 16px; border-radius: 5px; cursor: default; }
+.lw-exam-legend .flag::after { width: 9px; height: 9px; border-top-right-radius: 4px; }
+
+/* the cards of a running exam */
+.lw-exam-flag {
+  margin-left: auto; min-height: 32px; padding: 4px 12px; border: 0; border-radius: 999px; font: inherit; font-size: 0.92em; font-weight: 600;
+  color: var(--label-2); background: var(--fill); cursor: pointer; text-transform: none; letter-spacing: 0;
+}
+.lw-exam-flag[aria-pressed="true"] { color: var(--label); background: color-mix(in srgb, var(--orange) 28%, transparent); }
+.lw-step.exam-given .lw-step-label::after, .lw-step.exam-later .lw-step-label::after { font-size: 0.85em; font-weight: 600; margin-left: 8px; }
+.lw-step.exam-given .lw-step-label::after { content: "beantwortet"; color: var(--accent-text); }
+.lw-step.exam-later .lw-step-label::after { content: "offen"; color: var(--label-2); }
+.lw-exam-running .lw-step.exam-closed { opacity: 0.72; }
+.lw-step.exam-skipped .lw-step-label::after { content: "nicht beantwortet"; }
+.lw-step.exam-late .lw-step-label::after { content: "nicht erreicht"; }
+.lw-exam-control .lw-md { margin-bottom: 2px; }
+/* a task gone to stands below the bar, not under it */
+.lw-exam-running .lw-step { scroll-margin-top: calc(var(--inset-top) + 50px) !important; }
+.ov-btn.lv5 { background: linear-gradient(100deg, var(--lv-a), var(--lv-b)); color: var(--lv-fg); }
+
+/* Tables of the TMUA and TARA tasks: tighter on a phone, and what is still too wide scrolls inside the card. */
+@media (max-width: 480px) {
+  .lang-en .lw-md table { display: block; max-width: 100%; overflow-x: auto; }
+  .lang-en .lw-md table:has(th:nth-child(5)) { font-size: 0.82em; }
+  .lang-en .lw-md table:has(th:nth-child(5)) :is(th, td) { padding: 6px 5px; }
+}

@@ -1,4 +1,5 @@
-/* TARA at test level (level 3) and above it (level 4, "Meister"). Replaces the short tasks of tara.js on these levels.
+/* TARA at test level (level 3), above it (level 4) and well above it (level 5, "Meister"). Replaces the short tasks of
+   tara.js on these levels. Further passages, forms and templates stand in tara-mehr.js.
    Critical Thinking: the long passages of tara-texte.js, a guard against meeting a passage twice in a short time,
    and arguments matched by their logical form. Problem Solving: templates with new numbers every time; every answer
    is computed or found by going through all cases, stems of the length used in the test, with tables, charts and
@@ -55,17 +56,18 @@
       const only = params && params.art ? [params.art] : kinds;
       const all = [];
       for (const t of LW.taraTexte) for (const k of only) if (t[k]) all.push({ t, k, x: t[k], l: t[k].l || 3 });
-      // the test level takes its own passages; Meister mostly the harder ones, one in four from the test level
-      let pool = all.filter((q) => (level >= 4 ? q.l === 4 : q.l === 3));
+      // the test level takes its own passages; the levels above mostly theirs, one in four from the level below
+      const top = Math.max(3, Math.min(level, Math.max(...all.map((q) => q.l))));
+      let pool = all.filter((q) => q.l === top);
       const old = metList();
       const fresh = (list) => list.filter((q) => !old.includes(idOf(q.t)));
-      if (level >= 4 && (G.chance(0.25) || !fresh(pool).length)) pool = all.filter((q) => q.l === 3);
+      if (top >= 4 && (G.chance(0.25) || !fresh(pool).length)) pool = all.filter((q) => q.l === top - 1);
       if (fresh(pool).length) pool = fresh(pool);
       else pool = pool.slice().sort((p, q) => old.indexOf(idOf(p.t)) - old.indexOf(idOf(q.t))).slice(0, 3); // the ones met longest ago
       const q = G.pick(pool);
       meet(idOf(q.t));
       return {
-        type: "choice", lang: "en", label: LABEL[q.k],
+        type: "choice", lang: "en", label: LABEL[q.k], vorlage: "text." + idOf(q.t),
         md: "> " + q.t.p + "\n\n**" + STEM[q.k] + "**",
         options: q.x.o.map((o, i) => ({ md: o, correct: i === 0 })),
         explain: q.x.e,
@@ -77,10 +79,10 @@
     const F = LW.taraFormen, keys = Object.keys(F);
     // the four conditional forms are the ones that are easily confused: every second task is about one of them
     const cond = keys.filter((k) => F[k].fam === "wenn");
-    const k = G.chance(level >= 4 ? 0.65 : 0.45) ? G.pick(cond) : G.pick(keys.filter((x) => !cond.includes(x)));
+    const k = G.chance(level >= 5 ? 0.75 : level >= 4 ? 0.65 : 0.45) ? G.pick(cond) : G.pick(keys.filter((x) => !cond.includes(x)));
     const say = (key, avoid) => {
       const tricky = F[key].t || [];
-      const from = level >= 4 && tricky.length && G.chance(0.6) ? tricky : F[key].n;
+      const from = level >= 4 && tricky.length && G.chance(level >= 5 ? 0.85 : 0.6) ? tricky : F[key].n;
       const free = from.filter((x) => !avoid.includes(x));
       return G.pick(free.length ? free : F[key].n.filter((x) => !avoid.includes(x)));
     };
@@ -91,7 +93,7 @@
     // at least two options look like conditionals, so that the wording alone gives nothing away
     const others = near.slice(0, F[k].fam === "wenn" ? 3 : 2).concat(rest.filter((x) => F[x].fam !== "wenn")).slice(0, 4);
     return {
-      type: "choice", lang: "en", label: LABEL.m,
+      type: "choice", lang: "en", label: LABEL.m, vorlage: "form." + k,
       md: "> " + stem + "\n\n**" + STEM.m + "**",
       options: [{ md: right, correct: true }].concat(others.map((x) => ({ md: say(x, []), why: "Form: " + F[x].de + "." }))),
       explain: "Ersetze die Sätze durch Buchstaben: **" + F[k].de + "**. Nur eine Option hat denselben Aufbau. Thema und Stimmigkeit des Inhalts spielen keine Rolle; auch ein Fehlschluss muss mit demselben Fehlschluss verglichen werden.",
@@ -1086,10 +1088,10 @@
   }
 
   // ================================================================ register
-  // Levels 3 and 4 are replaced; level 2 mixes the new tasks at test level with the shorter ones, level 1 stays short.
+  // Levels 3 to 5 are replaced; level 2 mixes the new tasks at test level with the shorter ones, level 1 stays short.
   const add = (name, list) => {
     const at = (lv) => list.map((f) => (level, G, params) => f(lv, G, params));
-    LW.extend(name, { 2: [(level, G, params) => G.pick(list)(3, G, params)], 3: at(3), 4: at(4) }, { replace: [3, 4] });
+    LW.extend(name, { 2: [(level, G, params) => G.pick(list)(3, G, params)], 3: at(3), 4: at(4), 5: at(5) }, { replace: [3, 4, 5] });
   };
   add("tara-ct-conclusion", [text(["c"])]);
   add("tara-ct-assumption", [text(["a"])]);
@@ -1112,17 +1114,21 @@
     similarity: { regel, diagramm, kachel, wuerfelnetz, anzeige, geheimwort, angebote, wegzeit, wegenetz },
   };
   LW.taraVorlagen = PS;
+  // Meister: three in four come from the templates that get truly harder there (names per type, filled in tara-mehr.js)
+  LW.taraMeister = LW.taraMeister || { relevant: [], procedures: [], similarity: [] };
   // One template per generator draws among the forms: params.von narrows them, and no form comes twice in a row.
   const last = {};
   for (const type of Object.keys(PS)) {
     const wrap = (lv) => (level, G, params) => {
-      const names = Object.keys(PS[type]).filter((k) => (!params || !params.von || params.von.includes(k)) && !(lv < 4 && k === "termin"));
+      let names = Object.keys(PS[type]).filter((k) => (!params || !params.von || params.von.includes(k)) && !(lv < 4 && k === "termin"));
+      const hard = names.filter((k) => LW.taraMeister[type].includes(k));
+      if (lv === 5 && hard.length && G.chance(0.75)) names = hard;
       const recent = last[type] || (last[type] = []);
       const free = names.filter((k) => !recent.includes(k));
       const k = G.pick(free.length ? free : names);
-      last[type] = recent.concat(k).slice(-Math.max(1, names.length - 2));
-      return until(PS[type][k], 4000)(lv, G);
+      last[type] = recent.concat(k).slice(-Math.max(1, Object.keys(PS[type]).length - 2));
+      return Object.assign(until(PS[type][k], 4000)(lv, G), { vorlage: "ps." + k });
     };
-    LW.extend("tara-ps-" + type, { 2: [wrap(3)], 3: [wrap(3)], 4: [wrap(4)] }, { replace: [3, 4] });
+    LW.extend("tara-ps-" + type, { 2: [wrap(3)], 3: [wrap(3)], 4: [wrap(4)], 5: [wrap(5)] }, { replace: [3, 4, 5] });
   }
 })();

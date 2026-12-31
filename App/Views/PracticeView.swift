@@ -32,7 +32,7 @@ extension View {
     func practiceLauncher(_ target: Binding<PracticeTarget?>) -> some View { modifier(PracticeLauncher(target: target)) }
 }
 
-/// Choose a level: four tiles from green to purple, each with what it asks and how far you got.
+/// Choose a level: four tiles from green to purple (with Meister five), each with what it asks and how far you got.
 struct PracticeSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -55,10 +55,10 @@ struct PracticeSheet: View {
                     if let s = topic.summary {
                         Text(s).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                     }
-                    LevelScaleBar(mastered: stat.highestMastered)
+                    LevelScaleBar(mastered: stat.highestMastered, top: course.topLevel)
 
                     VStack(spacing: 12) {
-                        ForEach(Level.all) { lv in
+                        ForEach(Level.upTo(course.topLevel)) { lv in
                             Button {
                                 onStart(lv.value)
                             } label: {
@@ -88,7 +88,7 @@ struct PracticeSheet: View {
     }
 
     /// The first level not yet mastered.
-    private func recommended(_ stat: PracticeStat) -> Int { min(4, stat.highestMastered + 1) }
+    private func recommended(_ stat: PracticeStat) -> Int { min(course.topLevel, stat.highestMastered + 1) }
 }
 
 struct LevelTile: View {
@@ -107,7 +107,7 @@ struct LevelTile: View {
                             .font(.caption.weight(.bold))
                             .padding(.horizontal, 8)
                             .padding(.vertical, 3)
-                            .background(.white.opacity(0.25), in: .capsule)
+                            .background(level.badgeText.opacity(0.25), in: .capsule)
                     }
                 }
                 Text(level.blurb).font(.subheadline).opacity(0.92).multilineTextAlignment(.leading)
@@ -119,12 +119,12 @@ struct LevelTile: View {
             }
             Spacer(minLength: 0)
             ZStack {
-                Circle().fill(.white.opacity(0.22)).frame(width: 46, height: 46)
+                Circle().fill(level.badgeText.opacity(0.22)).frame(width: 46, height: 46)
                 Image(systemName: stat.mastered(level.value) ? "checkmark" : "play.fill")
                     .font(.headline.weight(.bold))
             }
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(level.badgeText)
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(level.gradient, in: .rect(cornerRadius: 24, style: .continuous))
@@ -141,25 +141,26 @@ struct LevelTile: View {
 /// The whole scale as one bar; the levels mastered so far are bright, the rest faded.
 struct LevelScaleBar: View {
     var mastered: Int
+    var top: Int = 4
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
-                    Capsule().fill(Level.scale).opacity(0.28)
-                    Capsule().fill(Level.scale)
+                    Capsule().fill(Level.courseScale(top)).opacity(0.28)
+                    Capsule().fill(Level.courseScale(top))
                         .mask(alignment: .leading) {
-                            Rectangle().frame(width: geo.size.width * CGFloat(mastered) / 4)
+                            Rectangle().frame(width: geo.size.width * CGFloat(mastered) / CGFloat(top))
                         }
                 }
             }
             .frame(height: 8)
             HStack {
-                ForEach(Level.all) { lv in
+                ForEach(Level.upTo(top)) { lv in
                     Text(lv.name)
                         .font(.caption2.weight(.semibold))
                         .foregroundStyle(lv.value <= mastered ? lv.colors[0] : Color.secondary)
-                        .frame(maxWidth: .infinity, alignment: lv.value == 1 ? .leading : lv.value == 4 ? .trailing : .center)
+                        .frame(maxWidth: .infinity, alignment: lv.value == 1 ? .leading : lv.value == top ? .trailing : .center)
                 }
             }
         }
@@ -184,7 +185,7 @@ struct PracticeTopicRow: View {
             } else {
                 Image(systemName: "dumbbell.fill")
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Level(max(1, stat.highestMastered)).badgeText)
                     .frame(width: 36, height: 36)
                     .background(Level(max(1, stat.highestMastered)).gradient, in: .rect(cornerRadius: 10, style: .continuous))
                     .opacity(unlocked ? 1 : 0.4)
@@ -202,7 +203,7 @@ struct PracticeTopicRow: View {
             }
             Spacer(minLength: 8)
             if unlocked {
-                LevelBars(filled: stat.highestMastered)
+                LevelBars(filled: stat.highestMastered, top: course.topLevel)
             } else {
                 Image(systemName: "lock.fill").font(.footnote).foregroundStyle(.tertiary)
             }
@@ -232,7 +233,7 @@ struct TrainingSection: View {
         VStack(alignment: .leading, spacing: 12) {
             SectionTitle(title: "Trainieren", trailing: topics.isEmpty ? nil : "\(topics.count) Themen")
             VStack(alignment: .leading, spacing: 10) {
-                Text("Neue Aufgaben zu allem, was du schon gelernt hast, in vier Stufen.")
+                Text("Neue Aufgaben zu allem, was du schon gelernt hast, in vier Stufen; bei TMUA und TARA kommt Meister dazu.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                 Capsule().fill(Level.scale).frame(height: 6)

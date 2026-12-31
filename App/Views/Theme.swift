@@ -421,7 +421,7 @@ struct GoalRing: View {
     }
 }
 
-/// The four training levels and, for puzzles, a fifth. Their colours run like a heat scale: green, amber, red,
+/// The four training levels and, for puzzles and the admission tests (TMUA, TARA), a fifth. Their colours run like a heat scale: green, amber, red,
 /// purple. Meister has no hue at all, like the black belt after the coloured ones: graphite in light appearance,
 /// near-white in dark, so it can never be mistaken for the purple of Experte.
 struct Level: Identifiable, Hashable {
@@ -430,8 +430,10 @@ struct Level: Identifiable, Hashable {
     var id: Int { value }
     /// The training levels Leicht to Experte.
     static let all: [Level] = (1...4).map { Level($0) }
-    /// The puzzle tiers, Leicht to Meister.
+    /// The puzzle tiers and the levels of the admission tests, Leicht to Meister.
     static let tiers: [Level] = (1...5).map { Level($0) }
+    /// The levels of a course, see Course.topLevel.
+    static func upTo(_ top: Int) -> [Level] { top > 4 ? tiers : all }
 
     var name: String { ["Leicht", "Mittel", "Schwer", "Experte", "Meister"][value - 1] }
 
@@ -441,7 +443,7 @@ struct Level: Identifiable, Hashable {
             "Zwei, drei Schritte und weniger glatte Werte.",
             "Umgekehrt gefragt, mehrere Ideen verbunden.",
             "Transfer, Begründen, Fallen erkennen.",
-            "Wettbewerbsniveau: eine Zahl als Antwort, davor eine tiefe Idee.",
+            "Über Testniveau, wie die schwersten Fragen eines Papers.",
         ][value - 1]
     }
 
@@ -481,19 +483,29 @@ struct Level: Identifiable, Hashable {
         LinearGradient(colors: [Color(hex: "#26A65B"), Color(hex: "#E8930C"), Color(hex: "#E5484D"), Color(hex: "#5B5BD6")],
                        startPoint: .leading, endPoint: .trailing)
     }
+
+    /// The whole scale of a course, with the graphite of Meister at its end where there is a fifth level.
+    static func courseScale(_ top: Int) -> LinearGradient {
+        guard top > 4 else { return scale }
+        return LinearGradient(colors: [Color(hex: "#26A65B"), Color(hex: "#E8930C"), Color(hex: "#E5484D"), Color(hex: "#5B5BD6"), Self.ink],
+                              startPoint: .leading, endPoint: .trailing)
+    }
 }
 
-/// Four rising bars; the first `filled` take the colours of their level.
+/// Rising bars, four or five; the first `filled` take the colours of their level.
 struct LevelBars: View {
     var filled: Int
     var height: CGFloat = 14
+    var top: Int = 4
 
     var body: some View {
+        // five bars rise in smaller steps, so the last one still fits the same height
+        let step: CGFloat = top > 4 ? 0.16 : 0.2
         HStack(alignment: .bottom, spacing: 2) {
-            ForEach(Level.all) { lv in
+            ForEach(Level.upTo(top)) { lv in
                 RoundedRectangle(cornerRadius: 1.5, style: .continuous)
                     .fill(lv.value <= filled ? AnyShapeStyle(lv.gradient) : AnyShapeStyle(Color.primary.opacity(0.14)))
-                    .frame(width: height * 0.26, height: height * (0.4 + 0.2 * CGFloat(lv.value)))
+                    .frame(width: height * 0.26, height: height * (0.4 + step * CGFloat(lv.value)))
             }
         }
         .frame(height: height * 1.2, alignment: .bottom)
@@ -522,6 +534,56 @@ struct LevelBadge: View {
         .background(LinearGradient(colors: level.badgeColors, startPoint: .topLeading, endPoint: .bottomTrailing), in: .capsule)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Schwierigkeit \(level.name)")
+    }
+}
+
+/// Choice of one level for an exam: a chip per level of the course, before them one that leaves the levels as they are
+/// ("Automatisch", "Wie im Test"). nil stands for that first chip.
+struct LevelChoice: View {
+    @Binding var selection: Int?
+    var top: Int
+    var automatic: String
+
+    var body: some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 104), spacing: 8)], spacing: 8) {
+            chip(nil)
+            ForEach(Level.upTo(top)) { lv in
+                chip(lv)
+            }
+        }
+        .sensoryFeedback(.selection, trigger: selection)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("Schwierigkeit")
+    }
+
+    private func chip(_ level: Level?) -> some View {
+        let on = selection == level?.value
+        return Button {
+            selection = level?.value
+        } label: {
+            Text(level?.name ?? automatic)
+                .font(.subheadline.weight(.semibold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .foregroundStyle(textColor(level, on: on))
+                .padding(.horizontal, 10)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .background(fill(level, on: on), in: .rect(cornerRadius: 12, style: .continuous))
+                .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(on ? .isSelected : [])
+    }
+
+    private func textColor(_ level: Level?, on: Bool) -> Color {
+        guard on else { return .primary }
+        return level?.badgeText ?? Color(uiColor: .systemBackground)
+    }
+
+    private func fill(_ level: Level?, on: Bool) -> AnyShapeStyle {
+        guard on else { return AnyShapeStyle(Color.primary.opacity(0.06)) }
+        guard let level else { return AnyShapeStyle(Color.primary) }
+        return AnyShapeStyle(LinearGradient(colors: level.badgeColors, startPoint: .topLeading, endPoint: .bottomTrailing))
     }
 }
 

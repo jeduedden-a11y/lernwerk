@@ -104,34 +104,63 @@ public struct DayStat: Codable, Hashable, Sendable {
     }
 }
 
-/// Training on one topic, per level 1 (Leicht) to 4 (Experte).
+/// Training on one topic, per level 1 (Leicht) to 5 (Meister). Only courses with five levels use the fifth.
 public struct PracticeStat: Codable, Hashable, Sendable {
-    public var tasks: [Int] = [0, 0, 0, 0]
-    public var correct: [Int] = [0, 0, 0, 0]
-    public var best: [Double] = [0, 0, 0, 0]
+    public static let levels = 5
+
+    public var tasks: [Int] = [0, 0, 0, 0, 0]
+    public var correct: [Int] = [0, 0, 0, 0, 0]
+    public var best: [Double] = [0, 0, 0, 0, 0]
     public var rounds: Int = 0
     public var lastLevel: Int = 1
     public var lastAt: Date?
+
+    /// Meister is stored beside the four other levels: an app from before it reads only lists of four.
+    private struct Master: Codable {
+        var tasks: Int
+        var correct: Int
+        var best: Double
+    }
+
+    enum CodingKeys: String, CodingKey {
+        case tasks, correct, best, rounds, lastLevel, lastAt, meister
+    }
 
     public init() {}
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
-        func four<T: Decodable>(_ key: CodingKeys, _ fallback: T) -> [T] {
+        let master = try? c.decodeIfPresent(Master.self, forKey: .meister)
+        func perLevel<T: Decodable>(_ key: CodingKeys, _ zero: T, _ fifth: T?) -> [T] {
             let v = (try? c.decode([T].self, forKey: key)) ?? []
-            return v.count == 4 ? v : [fallback, fallback, fallback, fallback]
+            if v.count == PracticeStat.levels { return v }
+            let four: [T] = v.count == 4 ? v : [zero, zero, zero, zero]
+            return four + [fifth ?? zero]
         }
-        tasks = four(.tasks, 0)
-        correct = four(.correct, 0)
-        best = four(.best, 0.0)
+        tasks = perLevel(.tasks, 0, master?.tasks)
+        correct = perLevel(.correct, 0, master?.correct)
+        best = perLevel(.best, 0.0, master?.best)
         rounds = (try? c.decode(Int.self, forKey: .rounds)) ?? 0
         lastLevel = (try? c.decode(Int.self, forKey: .lastLevel)) ?? 1
         lastAt = try? c.decodeIfPresent(Date.self, forKey: .lastAt)
     }
 
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(Array(tasks.prefix(4)), forKey: .tasks)
+        try c.encode(Array(correct.prefix(4)), forKey: .correct)
+        try c.encode(Array(best.prefix(4)), forKey: .best)
+        if tasks.count == PracticeStat.levels, correct.count == PracticeStat.levels, best.count == PracticeStat.levels, tasks[4] > 0 || best[4] > 0 {
+            try c.encode(Master(tasks: tasks[4], correct: correct[4], best: best[4]), forKey: .meister)
+        }
+        try c.encode(rounds, forKey: .rounds)
+        try c.encode(lastLevel, forKey: .lastLevel)
+        try c.encodeIfPresent(lastAt, forKey: .lastAt)
+    }
+
     /// A level counts as mastered after a round with at least 80 % at the first try.
-    public func mastered(_ level: Int) -> Bool { (1...4).contains(level) && best[level - 1] >= 0.8 }
-    public var highestMastered: Int { (1...4).last { mastered($0) } ?? 0 }
+    public func mastered(_ level: Int) -> Bool { level >= 1 && level <= best.count && best[level - 1] >= 0.8 }
+    public var highestMastered: Int { (1...PracticeStat.levels).last { mastered($0) } ?? 0 }
     public var totalTasks: Int { tasks.reduce(0, +) }
 
     public static func key(course: String, topic: String) -> String { "\(course)/\(topic)" }
@@ -170,9 +199,13 @@ public struct ExamRecord: Codable, Hashable, Sendable, Identifiable {
     public var grade: String? = nil
     public var passed: Bool? = nil
     public var parts: [ExamPartScore]? = nil
+    /// The level chosen for every task (1 Leicht to 5 Meister); nil when the levels came from the exam itself.
+    public var level: Int? = nil
 
     public init(date: Date, title: String, courseId: String?, chapterId: String?, correct: Int, total: Int, seconds: Int, timeUp: Bool, topics: [String: Tally], format: String? = nil,
-                examId: String? = nil, points: Double? = nil, maxPoints: Double? = nil, grade: String? = nil, passed: Bool? = nil, parts: [ExamPartScore]? = nil) {
+                examId: String? = nil, points: Double? = nil, maxPoints: Double? = nil, grade: String? = nil, passed: Bool? = nil, parts: [ExamPartScore]? = nil,
+                level: Int? = nil) {
+        self.level = level
         self.format = format
         self.examId = examId
         self.points = points
@@ -525,7 +558,7 @@ public struct LearnerState: Codable, Sendable {
         for (key, after) in practice where practiceBefore[key] != after {
             let before = practiceBefore[key] ?? PracticeStat()
             var mine = ownPractice[key] ?? PracticeStat()
-            for i in 0..<4 {
+            for i in 0..<PracticeStat.levels {
                 mine.tasks[i] += after.tasks[i] - before.tasks[i]
                 mine.correct[i] += after.correct[i] - before.correct[i]
                 mine.best[i] = max(mine.best[i], after.best[i])
@@ -546,7 +579,7 @@ public struct LearnerState: Codable, Sendable {
         var xp = 0
         if finished.mode == "practice" {
             // training: no cards, the tasks are new every time; harder levels earn more
-            let level = max(1, min(4, finished.practice?.level ?? 1))
+            let level = max(1, min(PracticeStat.levels, finished.practice?.level ?? 1))
             let first = finished.results.filter { $0.firstTry || ($0.isSelfCheck && $0.correct) }.count
             let later = finished.results.filter { $0.correct && !$0.firstTry && !$0.isSelfCheck }.count
             xp = first * (1 + level) + later
@@ -586,7 +619,7 @@ public struct LearnerState: Codable, Sendable {
                                     correct: correct, total: finished.results.count, seconds: finished.seconds ?? 0,
                                     timeUp: info?.timeUp ?? false, topics: topics, format: info?.format,
                                     examId: info?.examId, points: info?.points, maxPoints: info?.maxPoints, grade: info?.grade,
-                                    passed: info?.passed, parts: info?.parts))
+                                    passed: info?.passed, parts: info?.parts, level: info?.level))
             if exams.count > 50 { exams.removeFirst(exams.count - 50) }
         } else if finished.mode == "mix" {
             // daily mix: repetitions move their cards, new tasks count towards the topic's hit rate on their level
@@ -597,7 +630,7 @@ public struct LearnerState: Codable, Sendable {
                     xp += 2 + (r.quality >= 4 ? 1 : 0)
                     stat.reviews += 1
                 } else if let topic = r.topicId, let courseID = r.courseId {
-                    let level = max(1, min(4, r.level ?? 1))
+                    let level = max(1, min(PracticeStat.levels, r.level ?? 1))
                     let key = PracticeStat.key(course: courseID, topic: topic)
                     var p = practice[key] ?? PracticeStat()
                     p.tasks[level - 1] += 1

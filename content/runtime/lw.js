@@ -618,12 +618,13 @@
 
   // ------------------------------------------------------------------ difficulty levels
   //
-  // Generated tasks come in four levels. The colours run from green to purple (lw.css, --lv1 … --lv4). Puzzles have a
-  // fifth, Meister, in graphite and near-white (--lv5); only the chip and the puzzle header know it.
+  // Generated tasks come in four levels. The colours run from green to purple (lw.css, --lv1 … --lv4). Puzzles and the
+  // admission tests (TMUA, TARA) have a fifth, Meister, in graphite and near-white (--lv5). A generator has it when
+  // LW.extend gives it tasks on level 5 or its definition says meister: true; the others stay at Experte.
 
   const LEVELS = [null, { name: "Leicht" }, { name: "Mittel" }, { name: "Schwer" }, { name: "Experte" }, { name: "Meister" }];
   LW.levels = LEVELS;
-  const clampLevel = (l) => Math.max(1, Math.min(4, Math.round(+l || 1)));
+  const clampLevel = (l) => Math.max(1, Math.min(5, Math.round(+l || 1)));
   const clampTier = (l) => Math.max(1, Math.min(5, Math.round(+l || 1)));
 
   function levelChip(level) {
@@ -649,15 +650,18 @@
   // generator's own make() and these entries together; "any" adds entries to every level.
   // o.replace lists levels on which the generator's own make() no longer takes part: those levels draw only from the
   // entries (used where the deep tasks of a course take over level 4 completely).
+  // o.own: how many kinds of task the generator's own make() draws from (default 1), so that a generator with ten kinds
+  // is not crowded out by single templates. "any" does not reach level 5: Meister tasks are written for it.
   LW.extensions = LW.extensions || {};
   LW.extend = function (name, byLevel, o) {
-    const ext = LW.extensions[name] || (LW.extensions[name] = { 1: [], 2: [], 3: [], 4: [] });
+    const ext = LW.extensions[name] || (LW.extensions[name] = { 1: [], 2: [], 3: [], 4: [], 5: [] });
     for (const key of Object.keys(byLevel || {})) {
       const items = [].concat(byLevel[key] || []);
       const levels = key === "any" ? [1, 2, 3, 4] : [clampLevel(+key)];
       for (const lv of levels) ext[lv].push(...items);
     }
     for (const lv of (o && o.replace) || []) (ext.replace || (ext.replace = {}))[clampLevel(+lv)] = true;
+    if (o && o.own) ext.own = Math.max(ext.own || 1, o.own);
   };
 
   // Task forms from content pools: one pool of statements, term pairs or grouped items becomes several task types
@@ -905,15 +909,16 @@
   function realize(step, seedStr) {
     const def = LW.generators[step.gen];
     if (!def) return null;
-    const level = clampLevel(step.level || (step.params && step.params.level) || 1);
+    const asked = clampLevel(step.level || (step.params && step.params.level) || 1);
     const G = genKit(rng(hash(seedStr)));
     const params = step.params || {};
-    // The generator's own make() weighs like three entries, a template too, a fixed task like one.
+    // The generator's own make() weighs like three entries (per kind it draws from), a template too, a fixed task like one.
     const ext = LW.extensions[step.gen] || {};
+    const level = asked === 5 && !def.meister && !(ext[5] || []).length ? 4 : asked;
     const extra = ext[level] || [];
     let made = null;
     if (extra.length && !params.noExtend) {
-      const own = ext.replace && ext.replace[level] ? 0 : 3;
+      const own = (ext.replace && ext.replace[level]) || (level === 5 && !def.meister) ? 0 : 3 * (ext.own || 1);
       let total = own;
       for (const x of extra) total += typeof x === "function" ? 3 : 1;
       let t = G.r() * total;
@@ -946,7 +951,7 @@
     if (step.from && (ctx.mode === "review" || ctx.mode === "mix")) card.append(el("div", { class: "lw-subtitle", style: "margin:-4px 0 8px;font-size:0.82em", text: step.from }));
     if (step.md) card.append(mdEl(step.md));
     // after the renderer has added options and inputs; a timer also runs when the page is in the background
-    if (step.lang === "en") setTimeout(() => glossify(card), 0);
+    if (step.lang === "en") { card.classList.add("lang-en"); setTimeout(() => glossify(card), 0); }
     if (step.image) {
       const img = el("img", { src: ctx.asset(step.image), alt: step.alt || "", class: "lw-step-img" });
       // a graphic from the vault shows once the vault is connected; until then a short note stands in its place
@@ -4201,15 +4206,17 @@
   const S = {
     lesson: null, mode: "lesson", steps: [], cur: -1, inst: null, phase: "idle", root: null,
     attempts: 0, results: [], seed: "", base: "", startedAt: 0, run: 0, practice: null, variants: 0,
-    seen: new Set(), insts: [], helped: false,
-    // exam: { title, courseId, chapterId, deadline, answered: Set of step indices, timer }
+    seen: new Set(), kinds: new Set(), insts: [], helped: false,
+    // exam: { title, courseId, chapterId, deadline, answered: Set of step indices, flags: Set, front, timer }
     exam: null,
   };
 
   // ---- no repeats: generated tasks are compared by a fingerprint. Within one round a task never comes twice
   // while the generator has others; across rounds the last ones per generator and level are avoided where possible.
+  // Tasks may also name their template ("vorlage"): the same template with other numbers is the same kind of task, so a
+  // round takes each template once while there are others, and starts with those not met for the longest time.
 
-  const RECENT_KEY = "lw.recent.v1", RECENT_MAX = 48;
+  const RECENT_KEY = "lw.recent.v1", RECENT_MAX = 48, KINDS_KEY = "~vorlagen", KINDS_MAX = 120;
   let recentCache = null;
   function recentStore() {
     if (recentCache) return recentCache;
@@ -4234,26 +4241,37 @@
    *  turns up that this round has not shown and, if possible, that was not among the recent ones. */
   function realizeFresh(step, seedStr) {
     const sources = [step].concat((step.alt || []).filter((a) => a.gen !== step.gen).map((a) => Object.assign({}, step, { gen: a.gen, params: a.params })));
-    const store = recentStore();
-    let firstNew = null, first = null;
-    for (let si = 0; si < sources.length; si++) {
+    const store = recentStore(), kinds = store[KINDS_KEY] || [];
+    // 0: new in every respect; from 1: a kind met lately, the longer ago the lower; 2: this kind was in the round already;
+    // 3: this very task came lately; 4: this very task was in the round already
+    const rankOf = (m, sig, key) => {
+      if (S.seen.has(sig)) return 4;
+      if ((store[key] || []).includes(sig)) return 3;
+      if (!m.vorlage) return 0;
+      if (S.kinds.has(m.vorlage)) return 2;
+      const at = kinds.lastIndexOf(m.vorlage);
+      return at < 0 ? 0 : 1 + (0.9 * at) / kinds.length;
+    };
+    let best = null;
+    for (let si = 0; si < sources.length && !(best && best.rank < 2); si++) {
       const src = sources[si];
-      const tries = si === 0 ? 10 : 5;
+      const tries = si === 0 ? 14 : 5;
       for (let k = 0; k < tries; k++) {
         const m = realize(src, k || si ? seedStr + "#" + si + "." + k : seedStr);
         if (!m) break;
-        const sig = taskSig(m), key = m.gen + "|" + m.level;
-        if (!first) first = { m, sig, key };
-        if (S.seen.has(sig)) continue;
-        if (!(store[key] || []).includes(sig)) { S.seen.add(sig); rememberTask(key, sig); return m; }
-        if (!firstNew) firstNew = { m, sig, key };
+        const sig = taskSig(m), key = m.gen + "|" + m.level, rank = rankOf(m, sig, key);
+        if (!best || rank < best.rank) best = { m, sig, key, rank };
+        if (rank === 0) break;
       }
     }
-    const pick = firstNew || first;
-    if (!pick) return null;
-    S.seen.add(pick.sig);
-    rememberTask(pick.key, pick.sig);
-    return pick.m;
+    if (!best) return null;
+    S.seen.add(best.sig);
+    if (best.m.vorlage) {
+      S.kinds.add(best.m.vorlage);
+      store[KINDS_KEY] = kinds.filter((x) => x !== best.m.vorlage).concat(best.m.vorlage).slice(-KINDS_MAX);
+    }
+    rememberTask(best.key, best.sig);
+    return best.m;
   }
   LW.realizeFresh = realizeFresh;
 
@@ -4264,11 +4282,18 @@
     if (S.mode === "exam") {
       if (S.phase === "finished") return { label: "Fertig", enabled: false, style: "finish" };
       if (S.phase === "assessing") return { label: "Bewertung abschließen", enabled: true, style: "finish" };
-      if (S.phase === "answering" && inst.question) {
-        // no feedback during the exam: hand in the answer, or skip; both move on
-        return { label: last ? "Abgeben und auswerten" : "Antwort abgeben", enabled: !!inst.canCheck(), style: "check", canGiveUp: true, giveUpLabel: "Überspringen" };
+      const E = S.exam;
+      if (S.phase === "control") {
+        const open = examOpen();
+        return { label: examNextPart() ? "Teil abschließen" : "Abgeben und auswerten", enabled: true, style: "finish", canGiveUp: open.length > 0, giveUpLabel: "Offene" };
       }
-      return { label: last ? "Abgeben und auswerten" : "Weiter", enabled: true, style: last ? "finish" : "continue" };
+      // a task gone back to: its answer counts as it stands, the button leads on to where the learner was
+      if (examIsBack()) return { label: E.checked ? "Zur Übersicht" : "Weiter zu " + examNr(E.front), enabled: true, style: "continue" };
+      if (S.phase === "answering" && inst.question) {
+        // no feedback during the exam: move on with an answer, or skip; both can be changed until the end
+        return { label: "Weiter", enabled: !!inst.canCheck(), style: "check", canGiveUp: !E.answered.has(S.cur), giveUpLabel: "Überspringen" };
+      }
+      return { label: "Weiter", enabled: true, style: "continue" };
     }
     if (S.phase === "answering" && inst.question) {
       const label = inst.primaryLabel ? inst.primaryLabel() : S.attempts > 0 ? "Erneut prüfen" : "Prüfen";
@@ -4290,38 +4315,232 @@
   }
 
   // ------------------------------------------------------------------ exam
-  // Tasks are handed in without feedback. At the end (or when the time is up) every task is checked at once, wrong
-  // ones show their solution, and a table sums up the result per topic.
+  // No feedback before the end, and nothing is final before it: every task stays open for changes until the exam (or its
+  // part) is handed in. S.cur is the task in focus, E.front the furthest one reached. The overview at the clock leads to
+  // any task of the part, also to those not reached yet; tasks can be marked to come back to. After the last task a
+  // card shows what is answered, open or marked, and only from there the exam is handed in. At the end (or when the
+  // time is up) every task is checked at once with the answer standing there, wrong ones show their solution, and a
+  // table sums up the result per topic.
 
   function fmtClock(sec) {
     sec = Math.max(0, Math.round(sec));
     return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
   }
 
-  function examNext() {
-    const inst = S.inst;
-    if (inst) {
-      if (inst.lock) inst.lock();
-      inst.el.classList.add("done");
-      if (inst.question) inst.el.classList.add(S.exam && S.exam.answered.has(S.cur) ? "exam-locked" : "exam-skipped");
+  /** Level by place when an exam runs as in the test: easier questions first, the hardest at the end. */
+  function rampLevel(i, n) {
+    const x = (i + 0.5) / Math.max(1, n);
+    return x < 0.25 ? 2 : x < 0.65 ? 3 : 4;
+  }
+
+  /** First and last step of the part that is open (the whole exam when it has no parts). */
+  function examRange() {
+    const E = S.exam;
+    if (!E.spec) return [0, S.steps.length - 1];
+    const k = Math.max(0, E.curPart), next = E.parts[k + 1];
+    return [E.parts[k].first, (next ? next.first : S.steps.length) - 1];
+  }
+  const examNextPart = () => (S.exam.spec ? S.exam.parts[Math.max(0, S.exam.curPart) + 1] || null : null);
+  const examIsQ = (i) => (S.exam.spec ? !!(S.exam.meta[i] && S.exam.meta[i].question) : true);
+  function examQuestions() {
+    const [a, b] = examRange(), list = [];
+    for (let i = a; i <= b; i++) if (examIsQ(i)) list.push(i);
+    return list;
+  }
+  /** The number of a question within its part. */
+  const examNr = (i) => Math.max(1, examQuestions().filter((k) => k <= i).length);
+  const examOpen = () => examQuestions().filter((i) => !S.exam.answered.has(i));
+  const examIsBack = () => S.phase !== "control" && (S.cur < S.exam.front || !!S.exam.checked);
+
+  /** The numbers of the part as buttons: answered, open, marked, not seen yet. */
+  function examGrid() {
+    const E = S.exam;
+    return el("div", { class: "lw-exam-grid" }, examQuestions().map((i, k) => {
+      const given = E.answered.has(i), flag = E.flags.has(i), seen = !!S.insts[i], now = S.phase !== "control" && S.cur === i;
+      const b = el("button", { type: "button", text: String(k + 1),
+        class: "lw-exam-no" + (given ? " given" : seen ? " open" : " new") + (flag ? " flag" : "") + (now ? " now" : ""),
+        "aria-label": "Aufgabe " + (k + 1) + ", " + (given ? "beantwortet" : seen ? "offen" : "noch nicht gesehen") + (flag ? ", vorgemerkt" : "") });
+      if (now) b.setAttribute("aria-current", "true");
+      b.addEventListener("click", () => examGoto(i));
+      return b;
+    }));
+  }
+  const examLegend = () => el("div", { class: "lw-exam-legend", "aria-hidden": "true" }, [["given", "beantwortet"], ["open", "offen"], ["flag open", "vorgemerkt"]]
+    .map(([cls, t]) => el("span", null, [el("i", { class: "lw-exam-no " + cls }), t])));
+
+  /** Clock and overview button; they stay at the top while the exam runs. Returns the clock. */
+  function examBar(minutes) {
+    const E = S.exam;
+    const clock = el("div", { class: "lw-exam-clock", role: "timer", "aria-live": "off", text: fmtClock(minutes * 60) });
+    const count = el("span", { class: "count" });
+    const btn = el("button", { class: "lw-exam-nav", type: "button", "aria-expanded": "false" }, [el("span", { text: "Übersicht" }), count]);
+    const panel = el("div", { class: "lw-exam-panel", role: "dialog", "aria-label": "Übersicht der Aufgaben" });
+    panel.hidden = true;
+    E.nav = { count, panel, open(on) {
+      panel.hidden = !on;
+      btn.setAttribute("aria-expanded", on ? "true" : "false");
+      examPaint();
+    } };
+    btn.addEventListener("click", (e) => { e.stopPropagation(); E.nav.open(panel.hidden); });
+    panel.addEventListener("click", (e) => e.stopPropagation());
+    E.away = (e) => { if (!panel.hidden && (e.type !== "keydown" || e.key === "Escape")) E.nav.open(false); };
+    document.addEventListener("click", E.away);
+    document.addEventListener("keydown", E.away);
+    S.root.append(el("div", { class: "lw-exam-bar" }, [btn, clock, panel]));
+    return clock;
+  }
+
+  /** Number and mark button on a task card of an exam. */
+  function examDress(i, inst) {
+    const E = S.exam, label = inst.el.querySelector(".lw-step-label");
+    if (!label) return;
+    if (!E.spec) {
+      const name = label.querySelector("span:not(.dot)");
+      inst.examTitle = name ? name.textContent : "";
+      if (name) name.textContent = (E.format === "tmua" || E.format === "tara" ? "Question " : "Aufgabe ") + (i + 1);
+      // as in the test, nothing tells how hard a question is meant to be
+      if (E.format) label.querySelectorAll(".lw-level").forEach((x) => x.remove());
     }
-    if (S.cur >= S.steps.length - 1) { finishExam(false); return; }
-    showStep(S.cur + 1);
+    if (E.over) return;
+    const b = el("button", { class: "lw-exam-flag", type: "button", "aria-pressed": "false", text: "Vormerken" });
+    b.addEventListener("click", () => {
+      const on = !E.flags.has(i);
+      if (on) E.flags.add(i); else E.flags.delete(i);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.textContent = on ? "Vorgemerkt" : "Vormerken";
+      examPaint();
+    });
+    label.append(b);
+  }
+
+  /** Brings cards, overview and control card in line with the answers. */
+  function examPaint() {
+    const E = S.exam;
+    if (!E || E.over || !E.nav) return;
+    const list = examQuestions(), given = list.filter((i) => E.answered.has(i)).length;
+    for (const i of list) {
+      const inst = S.insts[i];
+      if (!inst) continue;
+      inst.el.classList.toggle("exam-given", E.answered.has(i));
+      inst.el.classList.toggle("exam-later", !E.answered.has(i) && (i < E.front || !!E.checked));
+    }
+    E.nav.count.textContent = given + "/" + list.length;
+    if (!E.nav.panel.hidden) {
+      E.nav.panel.innerHTML = "";
+      E.nav.panel.append(el("div", { class: "lw-exam-panel-title", text: given + " von " + list.length + " beantwortet" }), examGrid(), examLegend());
+    }
+    if (E.control) {
+      const open = list.length - given, flags = list.filter((i) => E.flags.has(i)).length;
+      const last = !examNextPart();
+      const text = (open ? "**" + (open === 1 ? "Eine Aufgabe ist" : open + " Aufgaben sind") + " noch offen.** " : "**Alle Aufgaben sind beantwortet.** ") +
+        (flags ? (flags === 1 ? "Eine ist vorgemerkt. " : flags + " sind vorgemerkt. ") : "") +
+        "Tippe auf eine Nummer, um die Antwort zu ändern oder nachzuholen. " +
+        (last ? "Nach dem Abgeben ist nichts mehr zu ändern." : "Nach dem Abschließen kommst du in diesen Teil nicht mehr zurück.") +
+        (open && (E.format === "tmua" || E.format === "tara") ? " Falsche Antworten kosten nichts: Rate lieber, als etwas offen zu lassen." : "");
+      E.control.body.innerHTML = "";
+      E.control.body.append(el("div", { class: "lw-md", html: md(text) }), examGrid(), examLegend());
+    }
+  }
+
+  /** An answer was changed, in the task in focus or in any other one still open. */
+  function examTouched(i) {
+    const E = S.exam, inst = S.insts[i];
+    if (!inst || !inst.question || E.over || i < examRange()[0]) { announce(); return; }
+    let ok = false;
+    try { ok = !!inst.canCheck(); } catch (e) { /* counts as open */ }
+    if (ok) E.answered.add(i); else E.answered.delete(i);
+    if (S.cur !== i || S.phase === "control") examFocus(i, false);
+    else { examPaint(); announce(); }
+  }
+
+  /** Puts a task that is already on the page in focus. */
+  function examFocus(i, scroll) {
+    const inst = S.insts[i];
+    if (!inst) return;
+    if (S.inst && S.inst !== inst && S.inst.leave) S.inst.leave();
+    S.cur = i;
+    S.inst = inst;
+    S.phase = inst.question ? "answering" : "done";
+    examPaint();
+    if (scroll) requestAnimationFrame(() => inst.el.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" }));
+    announce();
+  }
+
+  /** From the overview to any task of the part; those in between not seen yet appear as open ones. */
+  function examGoto(i) {
+    const E = S.exam;
+    if (!E || E.over) return;
+    if (E.nav) E.nav.open(false);
+    if (!S.insts[i]) {
+      while (E.front < i) showStep(E.front + 1, E.front + 1 < i);
+      return;
+    }
+    examFocus(i, true);
+  }
+
+  /** On from the task in focus: to the furthest one reached, to the next new one, or to the control card. */
+  function examNext() {
+    const E = S.exam;
+    if (!E.checked && S.cur < E.front) { examFocus(E.front, true); return; }
+    if (!E.checked && S.cur < examRange()[1]) { showStep(S.cur + 1); return; }
+    examControl();
+  }
+
+  /** The card before handing in. */
+  function examControl() {
+    const E = S.exam;
+    if (S.inst && S.inst.leave) S.inst.leave();
+    E.checked = true;
+    if (!E.control) {
+      const body = el("div");
+      const card = el("section", { class: "lw-step lw-exam-control" }, [
+        el("div", { class: "lw-step-label" }, [el("span", { class: "dot" }), el("span", { text: "Vor dem Abgeben" })]), body]);
+      card.style.scrollMarginTop = "calc(var(--inset-top) + 8px)";
+      E.control = { el: card, body };
+      S.root.append(card);
+    }
+    S.inst = { el: E.control.el, question: false };
+    S.phase = "control";
+    examPaint();
+    requestAnimationFrame(() => E.control && E.control.el.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" }));
+    announce();
+  }
+
+  /** Takes the tools of the running exam off the page. */
+  function examTidy() {
+    const E = S.exam;
+    S.root.classList.remove("lw-exam-running");
+    if (E.away) { document.removeEventListener("click", E.away); document.removeEventListener("keydown", E.away); }
+    if (E.nav) E.nav.panel.hidden = true;
+    if (E.control) { E.control.el.remove(); E.control = null; }
+    S.root.querySelectorAll(".lw-exam-flag").forEach((x) => x.remove());
+    S.insts.forEach((inst, i) => {
+      if (!inst) return;
+      if (inst.leave) inst.leave();
+      if (inst.lock) inst.lock();
+      inst.el.classList.remove("exam-open", "exam-given", "exam-later");
+      inst.el.classList.add("done");
+      if (inst.question && !E.answered.has(i)) inst.el.classList.add("exam-skipped");
+      const name = inst.examTitle && inst.el.querySelector(".lw-step-label span:not(.dot)");
+      if (name) name.textContent += " · " + inst.examTitle;
+    });
   }
 
   function finishExam(timeUp) {
     const E = S.exam;
     if (!E || S.phase === "finished") return;
     if (E.spec) { specFinish(timeUp); return; }
+    if (E.over) return;
+    E.over = true;
     clearInterval(E.timer);
-    if (S.inst && S.inst.lock) S.inst.lock();
-    S.root.classList.remove("lw-exam-running");
+    examTidy();
+    // tasks the time did not reach come with their solution too
+    for (let i = 0; i < S.steps.length; i++) if (!S.insts[i]) renderLate(i);
     S.results = [];
     for (let i = 0; i < S.steps.length; i++) {
       const inst = S.insts[i];
       if (!inst) { record({ correct: false, skipped: true, attempts: 1 }, i); continue; }
       if (!inst.question) continue;
-      inst.el.classList.remove("exam-open");
       if (E.answered.has(i)) {
         let r = { correct: false };
         try { r = inst.check() || r; } catch (e) { /* a broken task counts as wrong */ }
@@ -4330,6 +4549,7 @@
         if (!r.correct && inst.reveal) inst.reveal();
       } else {
         if (inst.reveal) inst.reveal();
+        if (inst.lock) inst.lock();
         inst.el.classList.add("state-wrong");
         record({ correct: false, skipped: true, attempts: 1 }, i);
       }
@@ -4355,7 +4575,7 @@
       el("div", { class: "lw-exam-score", text: ok + " von " + total + " richtig" }),
       el("div", { class: "lw-subtitle", text: (timeUp ? "Die Zeit ist abgelaufen. " : "") + "Gebraucht: " + fmtClock(used) + " von " + fmtClock(E.minutes * 60) + " Minuten." }),
       el("div", { class: "lw-exam-table" }, rows),
-      E.format === "tmua" ? el("div", { class: "lw-md lw-tmua-score", html: md(tmuaScoreText(ok, total)) }) : null,
+      E.format === "tmua" ? el("div", { class: "lw-md lw-tmua-score", html: md(tmuaScoreText(ok, total) + levelNote(E.level)) }) : null,
       E.format === "tara" ? el("div", { class: "lw-md lw-tmua-score", html: md(taraPaceText(used, total)) }) : null,
       el("div", { class: "lw-md", html: md(ok === total ? "Alles richtig. Diese Themen sitzen." : "Unten stehen alle Aufgaben mit Lösung. Rot markierte Themen lohnen eine Trainingsrunde." + (S.logMistakes ? " Falsch beantwortete Aufgaben stehen im **Fehlerprotokoll** und kommen wieder." : "")) }),
     ]);
@@ -4375,6 +4595,11 @@
     return 9;
   }
   LW.tmuaScore = tmuaScore;
+  /** An estimate from tasks easier or harder than the test says so; "Schwer" is the level of the test. */
+  function levelNote(level) {
+    if (!level || level === 3) return "";
+    return " Alle Aufgaben liefen auf Stufe **" + LEVELS[level].name + "**, " + (level < 3 ? "leichter als im Test: Der Wert liegt darum zu hoch." : "schwerer als im Test: Der Wert liegt darum zu niedrig.");
+  }
   /** TARA: time per question against the test, 40 minutes for 22 questions. */
   function taraPaceText(used, total) {
     if (!total) return "";
@@ -4449,7 +4674,7 @@
     const unit = format === "uni" ? "P." : test ? "" : "BE";
     const parts = spec.parts && spec.parts.length ? spec.parts : [{ steps: spec.steps || [] }];
     const lessons = new Map();
-    const steps = [], meta = [], partInfo = [];
+    const steps = [], meta = [], partInfo = [], drawn = new Map();
     for (let pi = 0; pi < parts.length; pi++) {
       const P = parts[pi];
       const pid = P.id || String.fromCharCode(65 + pi);
@@ -4459,6 +4684,19 @@
       const resolved = [];
       for (const raw of P.steps || []) {
         let st = raw;
+        if (raw.type === "gen" && Array.isArray(raw.oder)) {
+          // one of several question types at this place, drawn anew every time; those used least so far come first
+          const all = [raw].concat(raw.oder).filter((x) => LW.generators[x.gen]);
+          const least = Math.min(...all.map((x) => drawn.get(x.gen) || 0));
+          const x = shuffled(all.filter((y) => (drawn.get(y.gen) || 0) === least), "oder" + S.run + "." + pi + "." + resolved.length)[0] || raw;
+          st = Object.assign({}, raw, { gen: x.gen, params: x.params, topicId: x.topicId, topicTitle: x.topicTitle });
+          delete st.oder;
+        }
+        if (st.type === "gen") {
+          drawn.set(st.gen, (drawn.get(st.gen) || 0) + 1);
+          // a level chosen in the app replaces the levels of the file
+          if (X.level && !isEssay(st)) st = Object.assign({}, st, { level: clampLevel(X.level) });
+        }
         if (raw.type === "ref") {
           // a task taken word for word from a lesson; points, part and label may be set anew
           const url = base + "../lessons/" + raw.lesson + ".json";
@@ -4498,11 +4736,10 @@
     const maxPoints = partInfo.reduce((sum, x) => sum + x.max, 0);
     S.steps = steps;
     S.exam = { title: spec.title || X.title || "Klausur", courseId: X.courseId, chapterId: null, examId: spec.id || X.examId || null,
-      minutes, topics: {}, answered: new Set(), deadline: Date.now() + minutes * 60000, timer: null, timeUp: false, format,
-      spec: true, unit, meta, parts: partInfo, curPart: -1, maxPoints, over: false };
+      minutes, topics: {}, answered: new Set(), flags: new Set(), front: 0, checked: false, deadline: Date.now() + minutes * 60000, timer: null,
+      timeUp: false, format, level: X.level || null, spec: true, unit, meta, parts: partInfo, curPart: -1, maxPoints, over: false };
     S.lesson = { id: "exam", title: S.exam.title };
     S.base = base + "../lessons/";
-    const clock = el("div", { class: "lw-exam-clock", role: "timer", "aria-live": "off", text: fmtClock(minutes * 60) });
     S.root.classList.add("lw-exam-running");
     if (test) S.root.classList.add("lw-paper");
     const size = format === "tara" ? (partInfo.length > 1 ? partInfo.length + " Module" : null)
@@ -4510,9 +4747,9 @@
     S.root.append(el("header", { class: "lw-head exam" }, [
       el("div", { class: "lw-kicker", text: X.kicker || EXAM_KICKER[format] || "Klausur" }),
       el("div", { class: "lw-title", text: S.exam.title }),
-      el("div", { class: "lw-subtitle", text: [spec.subtitle, minutes + " Minuten", size].filter(Boolean).join(" · ") + ". Bewertet wird erst am Ende." }),
-    ]), clock);
-    S.exam.clock = clock;
+      el("div", { class: "lw-subtitle", text: [spec.subtitle, minutes + " Minuten", size].filter(Boolean).join(" · ") + ". Bewertet wird erst am Ende, bis dahin lässt sich jede Antwort ändern." }),
+    ]));
+    S.exam.clock = examBar(minutes);
     S.exam.timer = setInterval(examTick, 1000);
   }
 
@@ -4530,16 +4767,25 @@
     else if (partLeft <= 0) closePart();
   }
 
-  /** A part with its own time is over: its open tasks stay unanswered, the next part begins. */
+  /** A part is over, by its clock or by hand: its open tasks stay unanswered, the next part begins. There is no way back. */
   function closePart() {
     const E = S.exam;
+    const [a, b] = examRange();
     E.parts[E.curPart].deadline = 0;
     const next = E.parts[E.curPart + 1];
-    if (S.inst) {
-      if (S.inst.lock) S.inst.lock();
-      S.inst.el.classList.add("done");
-    }
     if (!next) { finishExam(true); return; }
+    if (E.nav) E.nav.open(false);
+    for (let i = a; i <= b; i++) {
+      const inst = S.insts[i];
+      if (!inst) continue;
+      if (inst.leave) inst.leave();
+      if (inst.lock) inst.lock();
+      inst.el.classList.add("done", "exam-closed");
+      inst.el.querySelectorAll(".lw-exam-flag").forEach((x) => x.remove());
+    }
+    if (E.control) { E.control.el.remove(); E.control = null; }
+    E.checked = false;
+    E.front = next.first;
     showStep(next.first);
   }
 
@@ -4556,7 +4802,7 @@
 
   /** Exam tasks are named by number with their points, whatever their source called them. */
   function examDecorate(i, inst) {
-    const m = S.exam.meta[i];
+    const m = S.exam.spec ? S.exam.meta[i] : null;
     if (!m || !m.question) return;
     const label = inst.el.querySelector(".lw-step-label");
     if (!label) return;
@@ -4584,6 +4830,7 @@
     if (!inst) return;
     S.insts[i] = inst;
     examDecorate(i, inst);
+    if (inst.question) examDress(i, inst);
     inst.el.classList.add("done");
     if (inst.question) inst.el.classList.add("exam-late");
     let after = null;
@@ -4597,11 +4844,7 @@
     E.over = true;
     clearInterval(E.timer);
     E.timeUp = !!timeUp;
-    if (S.inst) {
-      if (S.inst.lock) S.inst.lock();
-      S.inst.el.classList.add("done");
-    }
-    S.root.classList.remove("lw-exam-running");
+    examTidy();
     const free = E.format !== "tmua" && E.format !== "tara";
     post({ type: "tools", calculator: free, formulas: free });
     for (let i = 0; i < S.steps.length; i++) if (!S.insts[i]) renderLate(i);
@@ -4610,7 +4853,6 @@
     for (let i = 0; i < S.steps.length; i++) {
       const m = E.meta[i], inst = S.insts[i];
       if (!m || !m.question || !inst) continue;
-      inst.el.classList.remove("exam-open");
       const answered = E.answered.has(i);
       const item = { i, m, inst, answered, max: m.points, points: 0, correct: false, self: m.self && typeof inst.assess === "function" };
       if (item.self && answered) {
@@ -4760,13 +5002,20 @@
     if (S.phase === "assessing" && S.exam && S.exam.paint) S.exam.paint(false);
     const p = primaryState();
     post(Object.assign({ type: "primary" }, p));
-    post({ type: "progress", index: Math.max(0, S.cur), total: S.steps.length, answered: S.phase !== "answering" });
+    // in an exam the bar shows how far it has come, also while the learner looks at an earlier task again
+    const at = S.mode === "exam" && S.exam && S.phase !== "finished" ? Math.max(S.exam.front, S.cur) : S.cur;
+    post({ type: "progress", index: Math.max(0, at), total: S.steps.length, answered: S.phase !== "answering" });
   }
 
-  function stepContext() {
+  /** i: the step the context belongs to; in an exam every task on the page can still be changed. */
+  function stepContext(i) {
     return {
       mode: S.mode, seed: S.seed, theme: S.theme,
-      changed: () => { S.needsChange = false; announce(); },
+      changed: () => {
+        S.needsChange = false;
+        if (S.mode === "exam" && S.exam && i != null && S.phase !== "assessing" && S.phase !== "finished") examTouched(i);
+        else announce();
+      },
       primaryFromPage: () => LW.primary(),
       asset: (p) => (/^vault:/i.test(p) ? LW.vaultBase + encodeURIComponent(p.slice(6)).replace(/%2F/g, "/") : /^[a-z]+:/i.test(p) ? p : S.base + p),
     };
@@ -4849,9 +5098,11 @@
     return head;
   }
 
-  function showStep(i) {
+  /** quiet: one of several steps shown at once (a jump in an exam); no scrolling, no message to the app. */
+  function showStep(i, quiet) {
     if (S.inst && S.inst.leave) S.inst.leave();
     S.cur = i;
+    if (S.exam) S.exam.front = Math.max(S.exam.front || 0, i);
     if (S.exam && S.exam.spec) examEnter(i);
     S.attempts = 0;
     S.needsChange = false;
@@ -4874,7 +5125,7 @@
     }
     const render = R[step.type];
     try {
-      inst = render ? render(step, stepContext()) : null;
+      inst = render ? render(step, stepContext(i)) : null;
     } catch (e) {
       inst = null;
       post({ type: "error", message: "Schritt " + (i + 1) + ": " + e.message });
@@ -4889,11 +5140,16 @@
     S.insts[i] = inst;
     if (S.exam && S.exam.spec) examDecorate(i, inst);
     S.phase = inst.question ? "answering" : "done";
-    if (S.mode === "exam" && inst.question) inst.el.classList.add("exam-open");
+    if (S.mode === "exam" && inst.question) {
+      inst.el.classList.add("exam-open");
+      examDress(i, inst);
+    }
     const head = teilHead(i);
     if (head) S.root.append(head);
     S.root.append(inst.el);
     if (inst.shown) inst.shown();
+    if (S.mode === "exam") examPaint();
+    if (quiet) return;
     if (i > 0) {
       const target = head || inst.el;
       requestAnimationFrame(() => target.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" }));
@@ -4951,7 +5207,7 @@
     if (S.puzzle) msg.puzzle = puzzleInfo();
     if (S.practice) msg.practice = { topicId: S.practice.topicId || null, courseId: S.practice.courseId || null, level: S.practice.level };
     if (S.exam) {
-      msg.exam = { title: S.exam.title, courseId: S.exam.courseId || null, chapterId: S.exam.chapterId || null, timeUp: !!S.exam.timeUp, minutes: S.exam.minutes, format: S.exam.format || null };
+      msg.exam = { title: S.exam.title, courseId: S.exam.courseId || null, chapterId: S.exam.chapterId || null, timeUp: !!S.exam.timeUp, minutes: S.exam.minutes, format: S.exam.format || null, level: S.exam.level || null };
       if (S.exam.spec) Object.assign(msg.exam, { examId: S.exam.examId, points: S.exam.points, maxPoints: S.exam.maxPoints, grade: S.exam.grade, passed: !!S.exam.passed, parts: S.exam.partScores || [] });
     }
     post(msg);
@@ -4964,7 +5220,11 @@
     if (!inst || S.phase === "finished") return;
     if (S.mode === "exam") {
       if (S.phase === "assessing") { finalizeExam(); return; }
-      if (S.phase === "answering" && inst.question) {
+      if (S.phase === "control") {
+        if (examNextPart()) closePart(); else finishExam(false);
+        return;
+      }
+      if (S.phase === "answering" && inst.question && (!examIsBack() || inst.selfCheck)) {
         if (!inst.canCheck()) return;
         S.exam.answered.add(S.cur);
       }
@@ -5016,8 +5276,13 @@
   /** Reveals the solution of the current question without counting it as solved. */
   LW.giveUp = function () {
     const inst = S.inst;
+    // in an exam the second button skips the task, which stays open, or leads from the control card to the first open one
+    if (S.mode === "exam" && S.phase === "control") {
+      const open = examOpen();
+      if (open.length) examGoto(open[0]);
+      return;
+    }
     if (!inst || S.phase !== "answering" || !inst.question) return;
-    // in an exam the second button skips the task; it counts as not solved
     if (S.mode === "exam") { examNext(); return; }
     // a step with its own help shows a part of the solution and stays open
     if (inst.help) { inst.help(); announce(); return; }
@@ -5319,7 +5584,8 @@
    * options: { lesson | lessonUrl, mode: "lesson" | "review" | "practice" | "exam" | "mix" | "puzzle", items: [{lessonUrl, stepId}],
    *            puzzle: {url, id, kicker, points, hintsShown, revealedBefore, solvedBefore},
    *            practice: {title, kicker, topicId, courseId, gens: [name | {gen, params}], level, count},
-   *            exam: {title, kicker, courseId, chapterId, minutes, count, gens: [{gen, level, topicId, topicTitle, courseId}]}
+   *            exam: {title, kicker, courseId, chapterId, minutes, count, gens: [{gen, level, topicId, topicTitle, courseId}],
+   *                   level (all tasks on this one, kept with the result), profile: "test" (levels rise from 2 to 4 as in the test)}
    *                  or {url | spec, examId, title, kicker, courseId, format} for an exam from a file,
    *            mix: {title, items: [{lessonUrl, stepId}], gens: [{gen, level, topicId, topicTitle, courseId}]},
    *            videoProof: {dist, n, p, ask, k | a, b, answer, note} with mode "videoproof" (from task.videoProof of a
@@ -5338,6 +5604,7 @@
     S.practice = null;
     S.variants = 0;
     S.seen = new Set();
+    S.kinds = new Set();
     S.inst = null;
     S.insts = [];
     S.helped = false;
@@ -5405,23 +5672,24 @@
           const g = gens[k];
           // other generators of the same topic may stand in, so the topic stays the same
           const alt = gens.filter((x) => x.topicId === g.topicId).map((x) => ({ gen: x.gen, params: x.params }));
-          return { id: "e" + (i + 1), type: "gen", gen: g.gen, params: g.params, level: clampLevel(g.level || 2), topicId: g.topicId, courseId: g.courseId || X.courseId, lessonId: null, review: false, alt };
+          return { id: "e" + (i + 1), type: "gen", gen: g.gen, params: g.params, level: X.profile === "test" ? rampLevel(i, count) : clampLevel(g.level || 2), topicId: g.topicId, courseId: g.courseId || X.courseId, lessonId: null, review: false, alt };
         });
         const minutes = Math.max(1, X.minutes || Math.ceil(count * 1.5));
-        S.exam = { title: X.title || "Klausur", courseId: X.courseId, chapterId: X.chapterId, minutes, topics, answered: new Set(), deadline: Date.now() + minutes * 60000, timer: null, timeUp: false, format: X.format || null };
+        S.exam = { title: X.title || "Klausur", courseId: X.courseId, chapterId: X.chapterId, minutes, topics, answered: new Set(), flags: new Set(), front: 0, checked: false,
+          deadline: Date.now() + minutes * 60000, timer: null, timeUp: false, over: false, format: X.format || null, level: X.level || null };
         S.lesson = { id: "exam", title: S.exam.title };
         S.base = "";
-        const clock = el("div", { class: "lw-exam-clock", role: "timer", "aria-live": "off", text: fmtClock(minutes * 60) });
         S.root.classList.add("lw-exam-running");
         S.root.append(el("header", { class: "lw-head exam" }, [
           el("div", { class: "lw-kicker", text: X.kicker || "Klausur" }),
           el("div", { class: "lw-title", text: S.exam.title }),
           el("div", { class: "lw-subtitle", text: X.format === "tmua"
-            ? count + " questions, " + minutes + " minutes, no calculator. Wie im Test: eine Antwort von A bis H, Lösungen erst am Ende."
+            ? count + " questions, " + minutes + " minutes, no calculator. Wie im Test: eine Antwort von A bis H, bis zur Abgabe änderbar, Lösungen erst am Ende."
             : X.format === "tara"
-              ? count + " questions, " + minutes + " minutes, no calculator. Wie im Test: eine Antwort von A bis E, Lösungen erst am Ende."
-              : count + " Aufgaben, " + minutes + " Minuten. Rückmeldung und Lösungen gibt es erst am Ende." }),
-        ]), clock);
+              ? count + " questions, " + minutes + " minutes, no calculator. Wie im Test: eine Antwort von A bis E, bis zur Abgabe änderbar, Lösungen erst am Ende."
+              : count + " Aufgaben, " + minutes + " Minuten. Rückmeldung und Lösungen gibt es erst am Ende, bis dahin lässt sich jede Antwort ändern." }),
+        ]));
+        const clock = examBar(minutes);
         if (X.format === "tmua" || X.format === "tara") S.root.classList.add("lw-paper");
         const E = S.exam;
         E.timer = setInterval(() => {
@@ -5536,5 +5804,5 @@
   };
 
   // features: modes and messages beyond api 1 that this runtime understands
-  post({ type: "loaded", version: LW.version, api: LW.api, features: ["videoproof", "vaultLinks", "gang", "teile"] });
+  post({ type: "loaded", version: LW.version, api: LW.api, features: ["videoproof", "vaultLinks", "gang", "teile", "examEdit", "meister"] });
 })();

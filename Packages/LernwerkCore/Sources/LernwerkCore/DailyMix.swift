@@ -38,10 +38,14 @@ public struct MixTopic: Hashable, Sendable {
 }
 
 /// The daily mix asks only what has been learnt: material of finished lessons. A skipped lesson does not count, it was
-/// never worked through here.
+/// never worked through here. The rounds of the admission tests (TMUA, TARA) are different: who skips a lesson knows its
+/// material, so its question types come up there as well.
 extension LearnerState {
     /// Ids of all finished lessons.
     public var finishedLessonIDs: Set<String> { Set(lessons.filter { $0.value.isCompleted }.keys) }
+
+    /// Ids of all lessons finished or skipped.
+    public var settledLessonIDs: Set<String> { Set(lessons.filter { $0.value.isSettled }.keys) }
 
     /// The topics of a course with at least one generator from a finished lesson.
     /// - A topic that belongs to a lesson (`after`) opens with it.
@@ -49,8 +53,9 @@ extension LearnerState {
     ///   topic's chapter is finished. Lessons of the topic's own chapter decide first; the rest of the course only
     ///   counts when no lesson of the chapter uses the generator.
     /// lessonsByGen: generator name to the ids of the course's lessons that use it.
-    public func mixTopics(in course: Course, chapter: Chapter? = nil, lessonsByGen: [String: [String]]) -> [MixTopic] {
-        let finished = finishedLessonIDs
+    /// skippedToo: skipped lessons open their topics like finished ones (rounds of the admission tests).
+    public func mixTopics(in course: Course, chapter: Chapter? = nil, lessonsByGen: [String: [String]], skippedToo: Bool = false) -> [MixTopic] {
+        let finished = skippedToo ? settledLessonIDs : finishedLessonIDs
         let topics = chapter.map { course.practiceTopics(in: $0) } ?? course.practiceTopics
         return topics.compactMap { topic -> MixTopic? in
             var gens: [String]
@@ -73,11 +78,12 @@ extension LearnerState {
         }
     }
 
-    /// The topics a round at test pace (TMUA, TARA) may ask: those the round draws from, by the same rule as the mix.
+    /// The topics a round at test pace (TMUA, TARA) may ask: those the round draws from, by the same rule as the mix,
+    /// only that skipped lessons count as well.
     /// drill: the round at master level, when it is that one; otherwise the usual round of the course.
     public func drillTopics(in course: Course, drill: Drill? = nil, chapter: Chapter? = nil, lessonsByGen: [String: [String]]) -> [MixTopic] {
         guard let drill = drill ?? course.drill else { return [] }
-        let topics = mixTopics(in: course, chapter: chapter, lessonsByGen: lessonsByGen)
+        let topics = mixTopics(in: course, chapter: chapter, lessonsByGen: lessonsByGen, skippedToo: true)
         guard let allowed = drill.topics.map({ Set($0) }) else { return topics }
         return topics.filter { allowed.contains($0.topic.id) }
     }

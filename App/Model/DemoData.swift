@@ -216,7 +216,7 @@ enum FinishProbe {
             for c in model.courses { if let t = c.practiceTopics.first(where: { $0.id == id }) { return (c, t) } }
             return nil
         }
-        // rounds at test pace ask finished lessons only: two of each test count as finished here
+        // rounds at test pace ask finished and skipped lessons: a few of each test count as finished here
         for id in ["tm-implikation", "tm-notwendig", "tara-ct-conclusion", "tara-ct-evidence", "tara-ps-procedures"] {
             guard let hit = DemoData.find(model, id) else { continue }
             var p = LessonProgress(courseId: hit.course.id)

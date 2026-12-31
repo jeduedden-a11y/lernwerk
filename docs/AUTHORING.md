@@ -84,7 +84,7 @@ Fragen kommen nach der Lektion in die Wiederholung. `"review": false` nimmt eine
 | `note` | Vault-Notiz als Aufgabe (von `tools/notizen.py` geschrieben): `title`, `path`, `sections: [{ title, blocks }]` und `check`, eine Frage zur Notiz in einem der geprüften Typen (`choice`, `multi`, `truefalse`, `numeric`, `cloze`, `order`, `match`, `sort`, `spot`, `estimate`, `timeline`, `quadrant`). Die Frage erscheint, wenn alle Abschnitte gelesen sind, und wird wie eine eigene Aufgabe ausgewertet. Im TMUA-Kurs ist sie eine Auswahl mit genau 8 Optionen. |
 | `widget` | `widget`, `params`, optional `goal`, `after` (Text unter der Grafik) |
 | `anim` | `widget`, `params`, `timeline` (Szenen), optional `int`; siehe unten |
-| `gen` | `gen` (Name des Generators), `level` 1 bis 4, optional `params`; siehe unten |
+| `gen` | `gen` (Name des Generators), `level` 1 bis 4 (in TMUA und TARA bis 5), optional `params`; siehe unten |
 | `spot` | **Fehler finden:** `lines` (Text oder `{ md, why }`), `answer` (Index ab 0 oder Liste). `why` erklärt eine Zeile, beim Fehler was schiefgeht, sonst warum sie stimmt. Auch für »Welche Aussage urteilt ethnozentrisch?« |
 | `proof` | **Beweis bauen:** `given`, `claim`, `steps` in richtiger Reihenfolge, `distractors: [{ md, why }]` als falsche Bausteine. Gezeigt wird der erste falsche Schritt mit seinem `why`. Mit `"mode": "gaps"` steht der Beweis da und nur die Zeilen in `gaps` (ab 0) werden aus Bausteinen gefüllt; mit `"mode": "justify"` wählt man zu jeder Zeile mit `by` die Begründung aus einem Menü (alle `by` plus `reasons`). Siehe »Beweisaufgaben«. |
 | `gang` | **Geführter Beweis:** `titel`, `md`, `haben`, `wollen`, `zuege`, `reinschrift`, optional `szene`, `knoten`, `durchgang`. Siehe »Geführte Beweise«. |
@@ -133,6 +133,8 @@ Welche Werte und Befehle ein Widget kennt, steht in seinem Kommentar (`scope`, `
 
 Ein `gen`-Schritt erzeugt bei jedem Durchgang eine neue Aufgabe, mit anderen Zahlen oder anderen Fällen. Die vier Stufen haben eigene Farbverläufe: **Leicht** (grün), **Mittel** (orange), **Schwer** (rot), **Experte** (violett).
 
+TMUA und TARA haben eine fünfte Stufe, **Meister** (Graphit). Ein Kurs schaltet sie mit `"levels": 5` in `course.json` ein; dann reichen Training, Themenklausuren und Lernpfad bis Meister. Ein Generator hat die Stufe, wenn `LW.extend` ihm Aufgaben auf Stufe 5 gibt oder seine Beschreibung `meister: true` sagt; sonst bleibt er auch dort bei Experte.
+
 ```json
 { "id": "neu3", "type": "gen", "gen": "stoch-binom", "level": 3, "label": "Neue Werte" }
 ```
@@ -157,7 +159,10 @@ LW.generator("stoch-binom", {
 
 ### Mehr Aufgaben für einen Generator
 
-`LW.extend(name, { 1: [...], 2: [...], 3: [...], 4: [...], any: [...] })` hängt an einen bestehenden Generator weitere Aufgaben je Stufe. Ein Objekt ist eine feste Aufgabe, eine Funktion `(level, G, params) => schritt` eine Vorlage mit eigenen Zufallswerten. Die Laufzeit mischt die eigene `make`-Funktion und die Zusätze (Gewicht 3 für `make` und jede Vorlage, 1 für jede feste Aufgabe).
+`LW.extend(name, { 1: [...], 2: [...], 3: [...], 4: [...], any: [...] })` hängt an einen bestehenden Generator weitere Aufgaben je Stufe. Ein Objekt ist eine feste Aufgabe, eine Funktion `(level, G, params) => schritt` eine Vorlage mit eigenen Zufallswerten. Die Laufzeit mischt die eigene `make`-Funktion und die Zusätze (Gewicht 3 für `make` und jede Vorlage, 1 für jede feste Aufgabe). `any` erreicht die Stufen 1 bis 4, nicht Meister.
+
+- `LW.extend(name, …, { own: 8 })` sagt, aus wie vielen Aufgabenarten die eigene `make`-Funktion schöpft; sie wiegt dann entsprechend mehr.
+- Eine Aufgabe kann mit `vorlage` ihre Bauart nennen. Innerhalb einer Runde und über Runden hinweg kommen Bauarten zuerst, die am längsten nicht dran waren; so wiederholt sich in einer Klausur nicht nur keine Aufgabe, sondern möglichst auch keine Art von Aufgabe.
 
 Für Wissensfragen gibt es `LW.forms`, das aus einem Pool viele verschiedene Aufgabenformen baut:
 
@@ -222,14 +227,19 @@ LW.proofGen("beweis-zahlen", "Beweise mit ganzen Zahlen", [
 
 **TARA Writing Task** (`essay`, aus `generators/tara.js`): Den Text schreibt man hier oder auf Papier. Danach fragt die App den Kern der Aufgabe ab: Welche der vier Aussagen ist ein begründetes Argument gegen die gewählte These? Zur Wahl stehen der Einwand aus der Mustergliederung, ihre Paraphrase, die eigene Position und ein Einwand gegen eine andere These. Die Frage steht pro These unter `prompts[i].check` oder für alle unter `check`. Erst danach erscheint die Mustergliederung. In einer TARA-Probeklausur zählt die Writing Task nicht zu den Fragen.
 
-**TARA-Fragen auf Testniveau** (`generators/tara-texte.js`, `generators/tara-test.js`): Auf Stufe 1 und 2 stehen die kurzen Aufgaben aus `tara.js`, auf Stufe 2 dazu einzelne lange. Stufe 3 ist Testniveau, Stufe 4 liegt darüber (Meister); beide Stufen bestehen nur aus den neuen Aufgaben.
+**TARA-Fragen auf Testniveau** (`generators/tara-texte.js`, `generators/tara-test.js`): Auf Stufe 1 und 2 stehen die kurzen Aufgaben aus `tara.js`, auf Stufe 2 dazu einzelne lange. Stufe 3 ist Testniveau, Stufe 4 liegt darüber, Stufe 5 (Meister) deutlich darüber; diese Stufen bestehen nur aus den neuen Aufgaben. Weitere Texte, Argumentformen und Vorlagen stehen in `generators/tara-mehr.js`.
 
-- **Critical Thinking:** `LW.taraTexte` ist eine Liste von Texten `{ p, c | a | w | s | d | f | r: { o, e, l } }`. `p` ist der Text (100 bis 150 Wörter, wie im Test), die Buchstaben stehen für Main Conclusion, Assumption, weakens, strengthens, Drawing a Conclusion, Flaw, Principle. `o` sind fünf Optionen, die **erste** ist richtig, gemischt wird beim Ziehen; `e` ist die deutsche Erklärung; `l: 4` heißt Meister. Die richtige Option soll nicht regelmäßig die längste sein. Ein Text mit mehreren Fragen kommt erst nach etwa 36 anderen wieder.
-- **Matching Arguments:** `LW.taraFormen` ordnet Argumente von etwa 35 Wörtern nach ihrer logischen Form; `t` sind sprachlich verkleidete Fassungen für Meister.
-- **Problem Solving:** Jede Vorlage rechnet ihre Lösung selbst aus oder findet sie durch Probieren aller Fälle und gibt `null` zurück, wenn die gewürfelten Zahlen nichts taugen. Zahlen stehen aufsteigend (`num`), Bilder als `option.svg` mit `option.md` als Beschreibung, eine Zeichnung zur Aufgabe als `step.svg`. `params.von` schränkt auf Vorlagen ein.
+- **Critical Thinking:** `LW.taraTexte` ist eine Liste von Texten `{ p, c | a | w | s | d | f | r: { o, e, l } }`. `p` ist der Text (100 bis 150 Wörter, wie im Test), die Buchstaben stehen für Main Conclusion, Assumption, weakens, strengthens, Drawing a Conclusion, Flaw, Principle. `o` sind fünf Optionen, die **erste** ist richtig, gemischt wird beim Ziehen; `e` ist die deutsche Erklärung; `l` ist die Stufe: 3 Testniveau (ohne Angabe), 4 darüber, 5 Meister. Die richtige Option soll nicht regelmäßig die längste sein. Ein Text mit mehreren Fragen kommt erst nach etwa 36 anderen wieder.
+- **Matching Arguments:** `LW.taraFormen` ordnet Argumente von etwa 35 Wörtern nach ihrer logischen Form; `t` sind sprachlich verkleidete Fassungen für die Stufen 4 und 5.
+- **Problem Solving:** Jede Vorlage rechnet ihre Lösung selbst aus oder findet sie durch Probieren aller Fälle und gibt `null` zurück, wenn die gewürfelten Zahlen nichts taugen. Zahlen stehen aufsteigend (`num`), Bilder als `option.svg` mit `option.md` als Beschreibung, eine Zeichnung zur Aufgabe als `step.svg`. `params.von` schränkt auf Vorlagen ein. `LW.taraMeister` nennt je Fragetyp die Vorlagen, die auf Stufe 5 wirklich schwerer werden; drei von vier Meisteraufgaben kommen aus ihnen.
 - Alle Texte sind eigene Texte. Fragen aus veröffentlichten Tests dürfen nicht übernommen werden, auch nicht umformuliert.
 
-**Tagesrunde und Meisterrunde** (`drill` in `course.json`): `title`, `count`, `minutes`, `level`, `format` (`tmua` oder `tara`) und `topics` beschreiben die Tagesrunde. Mit `"meister": { "title": "Meisterrunde", "level": 4 }` lässt sich im Bereich Tests auf eine schwerere Runde umschalten; was dort fehlt (`count`, `minutes`, `topics`), gilt wie in `drill`. Die Titel müssen verschieden sein.
+**TMUA-Vorlagen** (`generators/tmua-meister.js`, `tmua-mehr.js` für Paper 1, `tmua-logik.js` für Paper 2): Jede Vorlage baut eine Frage mit acht Optionen und rechnet ihre Lösung selbst nach.
+
+- `LW.tmuaKit` enthält das Werkzeug: Brüche, Terme als TeX, `zahlen` und `texte` für die Optionen, `mengen` für »I and II only«.
+- Eine Vorlage wird mit Namen, Trainingsgeneratoren und Stufen angelegt: `def("inkreis", ["tmua-r-geometrie", "tmua-kreis"], [3, 4, 5], (G, p, level) => …)`. `K.eintragen(NEU, LW.tmuaVorlagen.P1, "tmua-test-p1")` hängt sie an diese Generatoren und an das Paper; auf den Stufen 4 und 5 steht sie auch für die Meisterpapers bereit (`params.von`).
+
+**Tagesrunde und Meisterrunde** (`drill` in `course.json`): `title`, `count`, `minutes`, `level`, `format` (`tmua` oder `tara`) und `topics` beschreiben die Tagesrunde. Gefragt wird, was zu abgeschlossenen oder übersprungenen Lektionen gehört (der Tagesmix fragt nur Abgeschlossenes). Die Stufe lässt sich im Bereich Tests von Leicht bis Meister wählen; `level` ist das Testniveau. Ab der Stufe von `"meister": { "title": "Meisterrunde", "level": 5 }` läuft die Meisterrunde; was dort fehlt (`count`, `minutes`, `topics`), gilt wie in `drill`. Die Titel müssen verschieden sein.
 
 ## Geführte Beweise
 
@@ -293,7 +303,7 @@ Die Teile stehen in dieser Reihenfolge, jeder als ein Block; die `summary` steht
 
 Diese Funktionen steuert der native Rahmen; Lektionen brauchen dafür nichts Besonderes.
 
-- `LW.start({ mode: "exam", exam: { title, kicker, courseId, chapterId, minutes, count, gens: [{ gen, level, topicId, topicTitle, courseId }] } })`: gemischte Aufgaben ohne Rückmeldung, Uhr oben, am Ende Auswertung pro Thema. Der Knopf »Lösung« heißt dort »Überspringen« (`giveUpLabel`).
+- `LW.start({ mode: "exam", exam: { title, kicker, courseId, chapterId, minutes, count, gens: [{ gen, level, topicId, topicTitle, courseId }] } })`: gemischte Aufgaben ohne Rückmeldung, Uhr oben, am Ende Auswertung pro Thema. Der Knopf »Lösung« heißt dort »Überspringen« (`giveUpLabel`). Bis zur Abgabe bleibt jede Antwort änderbar: Die Übersicht oben und die Karte vor dem Abgeben zeigen offene und vorgemerkte Aufgaben, ein Tipp auf die Nummer führt hin. Bei Klausuren mit mehreren Teilen gilt das bis zum Ende des laufenden Teils. `level` legt alle Aufgaben auf eine Stufe und steht im Ergebnis (`exam.level`); `profile: "test"` lässt die Stufen wie im Test von Mittel bis Experte steigen.
 - `LW.start({ mode: "mix", mix: { title, items: [{ lessonUrl, stepId }], gens: [...] } })`: abwechselnd Wiederholungen und neue Aufgaben.
 - `LW.speech()` liefert den aktuellen Schritt als Text zum Vorlesen; Formeln werden in Worte übersetzt (`\frac` wird »durch«, `^` wird »hoch«). Deshalb trägt jede gerenderte Formel ihren TeX-Quelltext in `data-tex`.
 - Zahlenfelder bekommen eine Reihe mit Rechenzeichen. Setzt die App die Tastaturleiste (`theme.nativeKeys`), bleibt die Reihe verborgen; die App schreibt über `LW.insertText` ins Feld. Fehlt die Leiste einmal (etwa bei der schwebenden iPad-Tastatur), schaltet die App `nativeKeys` aus und die Reihe erscheint.
@@ -452,6 +462,7 @@ Daraus entstehen ohne weitere Arbeit: die Formelspalte neben jeder Lektion (iPad
 
 - Kapitel mit `from`/`to` (JJJJ-MM-TT) zeigen ihre Woche; die laufende ist markiert und steht oben auf der Kursseite.
 - Trainingsthemen ohne `after` können mit `chapter` in ein Kapitel gesetzt werden; sie sind sofort offen.
-- `papers`: `{ id, title, subtitle, minutes, count, level, topics: [Trainingsthemen] }` laufen als Klausur im TMUA-Format (A bis H, kein Taschenrechner, geschätzter Wert 1 bis 9).
+- `papers`: `{ id, title, subtitle, minutes, count, level, profile, topics: [Trainingsthemen] }` laufen als Klausur im TMUA-Format (A bis H, kein Taschenrechner, geschätzter Wert 1 bis 9). Mit `"profile": "test"` steigen die Stufen zum Ende hin; vor dem Start lässt sich stattdessen eine Stufe wählen.
+- Klausurdateien (`exams/*.json`): Ein `gen`-Schritt kann mit `"oder": [{ "gen", "params", "topicId", "topicTitle" }]` weitere Fragetypen für denselben Platz nennen; bei jedem Versuch wird einer gezogen, zuerst die in dieser Klausur seltensten. `"levels": true` am Eintrag in `course.json` erlaubt die Wahl einer Stufe für die ganze Klausur; dann müssen alle Fragen aus Generatoren kommen. Vorbild ist `tmua/exams/tmua-komplett.json`.
 - `"mistakeLog": true` am Kurs: falsch gelöste generierte Aufgaben aus Training und Papers landen mit ihrem Wortlaut im Fehlerprotokoll und werden später genau so wieder gestellt.
 - Aufgaben auf Englisch setzen `"lang": "en"`: Begriffe aus `LW.glossary` lassen sich antippen und zeigen das deutsche Wort.

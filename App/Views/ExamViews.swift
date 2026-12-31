@@ -1,13 +1,20 @@
 import SwiftUI
 import LernwerkCore
 
-/// A chapter, or a whole course when chapter is nil, picked for an exam; or an exam from a file.
+/// A chapter, or a whole course when chapter is nil, picked for an exam; or an exam from a file, or a timed paper.
 struct ExamTarget: Identifiable {
     var course: Course
     var chapter: Chapter?
     /// An exam from a file (Abitur, university, TARA) instead of generated tasks.
     var exam: ExamRef? = nil
-    var id: String { course.id + "/" + (exam.map { "file:" + $0.id } ?? chapter?.id ?? "*") }
+    /// A paper of an admission test, made of generated tasks.
+    var paper: Paper? = nil
+
+    var id: String {
+        if let exam { return course.id + "/file:" + exam.id }
+        if let paper { return course.id + "/paper:" + paper.id }
+        return course.id + "/" + (chapter?.id ?? "*")
+    }
 }
 
 /// Presents the exam sheet and starts the exam once the sheet is gone.
@@ -19,9 +26,17 @@ struct ExamLauncher: ViewModifier {
         content.sheet(item: $target) { t in
             Group {
                 if let exam = t.exam {
-                    ExamFileSheet(course: t.course, exam: exam) { start(t) }
+                    ExamFileSheet(course: t.course, exam: exam, history: model.examFileHistory(t.course, exam)) { level in
+                        launch { model.startExamFile(t.course, exam, level: level) }
+                    }
+                } else if let paper = t.paper {
+                    ExamFileSheet(course: t.course, exam: Self.sheetInfo(paper), history: model.paperHistory(t.course, paper)) { level in
+                        launch { model.startPaper(t.course, paper, level: level) }
+                    }
                 } else {
-                    ExamSheet(course: t.course, chapter: t.chapter) { start(t) }
+                    ExamSheet(course: t.course, chapter: t.chapter) { choice in
+                        launch { model.startExam(t.course, chapter: t.chapter, choice: choice) }
+                    }
                 }
             }
             .environment(model)
@@ -29,16 +44,19 @@ struct ExamLauncher: ViewModifier {
         }
     }
 
-    private func start(_ t: ExamTarget) {
+    private func launch(_ start: @escaping @MainActor () -> Void) {
         target = nil
         Task { @MainActor in
             try? await Task.sleep(nanoseconds: 450_000_000)
-            if let exam = t.exam {
-                model.startExamFile(t.course, exam)
-            } else {
-                model.startExam(t.course, chapter: t.chapter)
-            }
+            start()
         }
+    }
+
+    /// A paper as the sheet of the exam files shows it.
+    private static func sheetInfo(_ paper: Paper) -> ExamRef {
+        let mix = paper.profile == "test" ? "Die Fragen werden zum Ende hin schwerer, wie im Test." : "Alle Fragen liegen auf einer Stufe."
+        let about = "\(paper.count) Fragen in \(paper.minutes) Minuten, bei jedem Versuch andere. " + mix
+        return ExamRef(id: paper.id, title: paper.title, subtitle: paper.subtitle, format: paper.testFormat, minutes: paper.minutes, about: about, levels: true)
     }
 }
 
@@ -49,10 +67,13 @@ struct ExamFileSheet: View {
     @Environment(\.colorScheme) private var scheme
     let course: Course
     let exam: ExamRef
-    var onStart: () -> Void
+    let history: [ExamRecord]
+    /// The level chosen for every task, or nil for the levels of the exam itself.
+    var onStart: (Int?) -> Void
+    @State private var level: Int?
 
     var body: some View {
-        let history = Array(model.examFileHistory(course, exam).prefix(5))
+        let history = Array(self.history.prefix(5))
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
@@ -76,6 +97,20 @@ struct ExamFileSheet: View {
                             .font(.callout)
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
+                    }
+
+                    if exam.levels == true {
+                        VStack(alignment: .leading, spacing: 12) {
+                            Text("Schwierigkeit").font(.headline)
+                            LevelChoice(selection: $level, top: course.topLevel, automatic: "Wie im Test")
+                            if exam.format == "tmua", let level, level != 3 {
+                                Text(level < 3 ? "Leichter als im Test: Der geschätzte Wert liegt dann zu hoch." : "Schwerer als im Test: Der geschätzte Wert liegt dann zu niedrig.")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                        .card()
                     }
 
                     VStack(alignment: .leading, spacing: 12) {
@@ -105,7 +140,7 @@ struct ExamFileSheet: View {
             }
             .safeAreaInset(edge: .bottom) {
                 Button {
-                    onStart()
+                    onStart(level)
                 } label: {
                     Label(exam.format == "tara" || exam.format == "tmua" ? "Test starten" : "Klausur starten", systemImage: "play.fill")
                         .font(.headline)
@@ -138,12 +173,15 @@ struct ExamFileSheet: View {
         }
     }
 
+    private static let changeRule = ("arrow.uturn.backward", "Jede Antwort lässt sich ändern oder nachholen, solange der Teil offen ist. Die Übersicht am Ende zeigt, was noch fehlt.")
+
     static func rules(_ format: String) -> [(String, String)] {
         switch format {
         case "tara":
             return [
                 ("timer", "Jedes Modul hat seine eigene Uhr wie im Test. Ist sie abgelaufen, beginnt das nächste; zurück geht es nicht."),
                 ("character.textbox", "Fünf Antworten von A bis E, genau eine stimmt. Falsche Antworten kosten nichts, also nichts leer lassen."),
+                changeRule,
                 ("plus.forwardslash.minus", "Kein Taschenrechner, wie im Test. Das Notizblatt ist dein Schmierpapier."),
                 ("text.alignleft", "Writing Task: eine von drei Aussagen wählen, höchstens 750 Wörter. Am Ende prüfst du selbst an den drei Teilen der Aufgabe."),
                 ("chart.bar", "Ergebnis: Rohwert je Modul. UAT-UK rechnet ihn auf 1,0 bis 9,0 um, eine offizielle Tabelle dafür gibt es nicht."),
@@ -152,11 +190,13 @@ struct ExamFileSheet: View {
             return [
                 ("timer", "Die Uhr läuft ab dem Start, ohne Taschenrechner."),
                 ("character.textbox", "Eine Antwort von A bis H; falsche Antworten kosten nichts."),
+                changeRule,
                 ("chart.bar", "Am Ende ein geschätzter Wert von 1 bis 9 und alle Lösungen."),
             ]
         case "uni":
             return [
                 ("eye.slash", "Keine Rückmeldung zwischendurch. Was du nicht weißt, überspringst du."),
+                changeRule,
                 ("timer", "Die Zeit läuft oben mit. Teile mit eigener Zeit schließen von selbst."),
                 ("checklist", "Auswahl-, Rechen- und Beweisbausteine bewertet die App. Schriftliche Beweise bewertest du am Ende selbst nach dem Erwartungshorizont."),
                 ("graduationcap", "Note von 1,0 bis 5,0, bestanden ab 50 Prozent der Punkte."),
@@ -164,6 +204,7 @@ struct ExamFileSheet: View {
         default:
             return [
                 ("eye.slash", "Keine Rückmeldung zwischendurch. Was du nicht weißt, überspringst du."),
+                changeRule,
                 ("timer", "Teile mit eigener Zeit schließen von selbst. Im Teil ohne Hilfsmittel sind Rechner und Formeln gesperrt."),
                 ("checklist", "Auswahl- und Rechenaufgaben bewertet die App. Schriftliche Aufgaben bewertest du am Ende selbst nach dem Erwartungshorizont."),
                 ("graduationcap", "Bewertungseinheiten werden nach dem Schlüssel der Oberstufe in Notenpunkte umgerechnet."),
@@ -176,17 +217,21 @@ extension View {
     func examLauncher(_ target: Binding<ExamTarget?>) -> some View { modifier(ExamLauncher(target: target)) }
 }
 
-/// Before an exam: what it covers, how long it takes, how it is marked, and how earlier attempts went.
+/// Before an exam: what it covers, how long it takes, how it is marked, and how earlier attempts went. In the
+/// admission tests (TMUA, TARA) the level, the topics and the number of tasks can be chosen.
 struct ExamSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var scheme
     let course: Course
     let chapter: Chapter?
-    var onStart: () -> Void
+    var onStart: (ExamChoice) -> Void
+    @State private var choice = ExamChoice()
 
     var body: some View {
-        let plan = model.examPlan(course, chapter: chapter)
+        let plan = model.examPlan(course, chapter: chapter, choice: choice)
+        let unlocked = model.examTopics(course, chapter: chapter)
+        let canChoose = course.drill != nil
         let all = chapter.map { course.practiceTopics(in: $0) } ?? course.practiceTopics
         let history = Array(model.examHistory(course, chapter: chapter).prefix(5))
         NavigationStack {
@@ -205,28 +250,58 @@ struct ExamSheet: View {
                         StatPill(value: "\(plan.minutes) Min.", label: "Zeit", symbol: "timer", tint: course.ink(scheme))
                     }
 
+                    if canChoose {
+                        VStack(alignment: .leading, spacing: 12) {
+                            Text("Schwierigkeit").font(.headline)
+                            LevelChoice(selection: $choice.level, top: course.topLevel, automatic: "Automatisch")
+                            Text("Aufgaben").font(.headline).padding(.top, 4)
+                            Picker("Anzahl der Aufgaben", selection: $choice.count) {
+                                Text("Auto").tag(Int?.none)
+                                Text("5").tag(Int?.some(5))
+                                Text("10").tag(Int?.some(10))
+                                Text("20").tag(Int?.some(20))
+                            }
+                            .pickerStyle(.segmented)
+                        }
+                        .card()
+                    }
+
                     VStack(alignment: .leading, spacing: 12) {
                         Text("So läuft die Klausur").font(.headline)
                         rule("eye.slash", "Keine Rückmeldung zwischendurch. Was du nicht weißt, überspringst du.")
+                        rule("arrow.uturn.backward", "Jede Antwort lässt sich bis zur Abgabe ändern oder nachholen. Die Übersicht am Ende zeigt, was noch fehlt.")
                         rule("timer", "Die Zeit läuft oben mit. Ist sie um, wird abgegeben, was da ist.")
                         rule("checklist", "Am Ende stehen alle Lösungen da und eine Auswertung pro Thema. Schwache Themen erscheinen im Fortschritt.")
-                        rule("arrow.up.right", "Jedes Thema kommt eine Stufe über dem, was du im Training bestanden hast, mindestens auf Mittel.")
+                        if let level = choice.level {
+                            rule("arrow.up.right", "Alle Aufgaben kommen auf Stufe \(Level(level).name).")
+                        } else {
+                            rule("arrow.up.right", "Jedes Thema kommt eine Stufe über dem, was du im Training bestanden hast, mindestens auf Mittel.")
+                        }
                     }
                     .card()
 
                     VStack(alignment: .leading, spacing: 10) {
-                        Text("Themen").font(.headline)
-                        ForEach(plan.topics) { topic in
-                            HStack(spacing: 10) {
-                                Text(topic.title)
-                                    .font(.subheadline)
-                                    .lineLimit(2)
-                                Spacer(minLength: 8)
-                                LevelBadge(level: Level(model.examLevel(course, topic)))
+                        HStack {
+                            Text("Themen").font(.headline)
+                            Spacer(minLength: 8)
+                            if canChoose && unlocked.count > 1 {
+                                Button(choice.topics == nil ? "Alle abwählen" : "Alle wählen") {
+                                    if choice.topics == nil { choice.topics = Set<String>() } else { choice.topics = nil }
+                                }
+                                .font(.subheadline.weight(.semibold))
                             }
                         }
-                        if all.count > plan.topics.count {
-                            let locked = all.count - plan.topics.count
+                        if canChoose && unlocked.count > 1 {
+                            ForEach(unlocked) { topic in
+                                topicToggle(topic, among: unlocked)
+                            }
+                        } else {
+                            ForEach(unlocked) { topic in
+                                topicLine(topic)
+                            }
+                        }
+                        if all.count > unlocked.count {
+                            let locked = all.count - unlocked.count
                             Text(locked == 1 ? "1 weiteres Thema kommt dazu, sobald seine Lektion abgeschlossen ist." : "\(locked) weitere Themen kommen dazu, sobald ihre Lektionen abgeschlossen sind.")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
@@ -249,7 +324,7 @@ struct ExamSheet: View {
             }
             .safeAreaInset(edge: .bottom) {
                 Button {
-                    onStart()
+                    onStart(choice)
                 } label: {
                     Label("Klausur starten", systemImage: "play.fill")
                         .font(.headline)
@@ -272,6 +347,38 @@ struct ExamSheet: View {
                 }
             }
         }
+    }
+
+    /// A topic with the level its tasks come on.
+    private func topicLine(_ topic: PracticeTopic) -> some View {
+        HStack(spacing: 10) {
+            Text(topic.title)
+                .font(.subheadline)
+                .lineLimit(2)
+                .multilineTextAlignment(.leading)
+            Spacer(minLength: 8)
+            LevelBadge(level: Level(choice.level ?? model.examLevel(course, topic)))
+        }
+    }
+
+    /// The same line with a tick: only the ticked topics are asked. All of them again means no choice.
+    private func topicToggle(_ topic: PracticeTopic, among unlocked: [PracticeTopic]) -> some View {
+        let on = choice.topics?.contains(topic.id) ?? true
+        return Button {
+            var picked = choice.topics ?? Set(unlocked.map(\.id))
+            if on { picked.remove(topic.id) } else { picked.insert(topic.id) }
+            choice.topics = picked.count == unlocked.count ? nil : picked
+        } label: {
+            HStack(spacing: 10) {
+                Image(systemName: on ? "checkmark.circle.fill" : "circle")
+                    .foregroundStyle(on ? course.ink(scheme) : Color.secondary)
+                topicLine(topic)
+            }
+            .frame(minHeight: 44)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(on ? .isSelected : [])
     }
 
     private func rule(_ symbol: String, _ text: String) -> some View {
@@ -307,6 +414,9 @@ struct ExamResultRow: View {
                     Text(Format.relative(exam.date))
                 }
                 Text(SummaryGrid.duration(exam.seconds))
+                if let level = exam.level {
+                    Text("Stufe \(Level(level).name)")
+                }
                 if exam.timeUp {
                     Label("Zeit abgelaufen", systemImage: "timer").labelStyle(.titleAndIcon)
                 }
@@ -322,7 +432,7 @@ struct ExamResultRow: View {
         guard exam.examId != nil, let grade = exam.grade else { return "\(exam.correct) von \(exam.total)" }
         switch exam.format {
         case "uni": return "Note " + grade
-        case "tmua": return grade + " von 9,0"
+        case "tmua": return exam.level == nil ? grade + " von 9,0" : "\(exam.correct) von \(exam.total)"
         default: return grade
         }
     }
@@ -382,7 +492,8 @@ struct ExamHistoryCard: View {
                         Button {
                             if let course {
                                 let file = exam.examId.flatMap { id in course.examFiles.first { $0.id == id } }
-                                target = ExamTarget(course: course, chapter: course.chapters.first { $0.id == exam.chapterId }, exam: file)
+                                let paper = file == nil ? (course.papers ?? []).first { $0.title == exam.title } : nil
+                                target = ExamTarget(course: course, chapter: course.chapters.first { $0.id == exam.chapterId }, exam: file, paper: paper)
                             }
                         } label: {
                             ExamResultRow(exam: exam, tint: course?.tint ?? .accentColor)

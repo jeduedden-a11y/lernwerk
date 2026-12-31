@@ -466,7 +466,7 @@
     return [
       { lv: 1, claim: "$1 = 2$.", claimTrue: false, lines: ["Let $a$ and $b$ be real numbers with $a = b$.", "Then $a^2 = ab$, so $a^2 - b^2 = ab - b^2$.", "Factorising, $(a + b)(a - b) = b(a - b)$.", "Dividing both sides by $a - b$ gives $a + b = b$.", "Since $a = b$, this says $2b = b$, so $2 = 1$."],
         err: 3, why: "In Zeile IV wird durch $a - b = 0$ geteilt." },
-      { lv: 2, claim: "The equation $\\sqrt{x + " + p + "} = x - " + q + "$ has two real solutions.", claimTrue: false, lines: ["Squaring both sides gives $x + " + p + " = (x - " + q + ")^2$.", "Expanding: $x^2 - " + (2 * q + 1) + "x + " + (q * q - p) + " = 0$.", "Factorising: $(x - " + v + ")(x " + (e < 0 ? "+ " + -e : "- " + e) + ") = 0$, so $x = " + v + "$ or $x = " + e + "$.", "Both values satisfy the squared equation, so both are solutions of the original equation."],
+      { lv: 2, claim: "The equation $\\sqrt{x " + (p < 0 ? "- " + -p : "+ " + p) + "} = x - " + q + "$ has two real solutions.", claimTrue: false, lines: ["Squaring both sides gives $x " + (p < 0 ? "- " + -p : "+ " + p) + " = (x - " + q + ")^2$.", "Expanding: $x^2 - " + (2 * q + 1) + "x " + (q * q - p < 0 ? "- " + (p - q * q) : "+ " + (q * q - p)) + " = 0$.", "Factorising: $(x - " + v + ")(x " + (e < 0 ? "+ " + -e : "- " + e) + ") = 0$, so $x = " + v + "$ or $x = " + e + "$.", "Both values satisfy the squared equation, so both are solutions of the original equation."],
         err: 3, why: "Quadrieren ist keine Äquivalenzumformung: $x = " + e + "$ ergibt rechts $" + (e - q) + " < 0$, eine Wurzel ist aber nie negativ. Zeile IV schließt falsch, die Probe fehlt." },
       { lv: 2, claim: "If $a < b$, then $\\frac{1}{a} > \\frac{1}{b}$, for all non-zero real numbers $a$ and $b$.", claimTrue: false, lines: ["Suppose $a < b$, where $a$ and $b$ are non-zero.", "Dividing both sides by $ab$ gives $\\frac{1}{b} < \\frac{1}{a}$.", "Hence $\\frac{1}{a} > \\frac{1}{b}$."],
         err: 1, why: "Zeile II: ist $ab < 0$ (etwa $a = -1$, $b = 1$), dreht sich das Ungleichheitszeichen beim Teilen um." },
@@ -1515,7 +1515,7 @@
       const icpt = fr(q * a - b * p, a);
       const opts = nopts(icpt, [fr(q * a + b * p, a), fr(q * b - a * p, b), [q, 1], fr(-(q * a - b * p), a)], fracOr);
       return step("The line through $(" + p + ", " + q + ")$ perpendicular to $" + a + "x " + pm(b) + "y = " + c + "$ crosses the $y$-axis at $y =$", opts,
-        "**" + answer(opts) + ".** Gegebene Gerade: $y = " + ftex(fr(-a, b)) + "x + \\ldots$, Steigung $" + ftex(fr(-a, b)) + "$. Senkrecht: Steigung $" + ftex(fr(b, a)) + "$ (negativer Kehrwert). Durch $(" + p + ", " + q + ")$: $y = " + q + " + " + ftex(fr(b, a)) + "(x - " + (p < 0 ? "(" + p + ")" : p) + ")$, bei $x = 0$: $" + ftex(icpt) + "$.");
+        "**" + answer(opts) + ".** Gegebene Gerade: $y = " + ftex(fr(-a, b)) + "x + \\ldots$, Steigung $" + ftex(fr(-a, b)) + "$. Senkrecht: Steigung $" + ftex(fr(b, a)) + "$ (negativer Kehrwert). Durch $(" + p + ", " + q + ")$: $y = " + q + " " + ftex(fr(b, a)).replace(/^(-?)/, (m) => (m ? "- " : "+ ")) + "(x " + (p < 0 ? "+ " + -p : "- " + p) + ")$, bei $x = 0$: $" + ftex(icpt) + "$.");
     }
     if (level === 3) {
       const x1 = G.int(-3, 3), y1 = G.int(-3, 3), x2 = x1 + 2 * G.int(1, 3) * G.sign(), y2 = y1 + 2 * G.int(1, 3) * G.sign();
@@ -1820,7 +1820,7 @@
   });
 
   // groups of calculation types for training topics and papers (they name generators without params)
-  const trGroup = (title, list) => ({ title, make: (level, G) => TR[G.pick(list.filter((k) => TR[k]))](level, G) });
+  const trGroup = (title, list) => ({ title, arten: list.length, make(level, G) { const k = G.pick(list.filter((x) => TR[x])); return Object.assign(TR[k](level, G), { vorlage: "tr." + k }); } });
   LW.generator("tmua-r-algebra", trGroup("Algebra", ["potenz", "surd", "diskriminante", "qungleichung", "ergaenzung", "restsatz", "umstellen", "betrag", "qform", "lgs"]));
   LW.generator("tmua-r-zahlen", trGroup("Numbers and ratio", ["prozent", "teiler", "proportional", "einheiten", "verhaeltnis"]));
   LW.generator("tmua-r-graphen", trGroup("Logarithms and graphs", ["logwert", "loggleichung", "expsub", "transformation", "anzahl", "graphmerkmal"]));
@@ -1828,6 +1828,8 @@
   LW.generator("tmua-r-koordinaten", trGroup("Coordinates and trigonometry", ["gerade", "kreis", "dreieckflaeche", "sektor", "trigperiode", "trigextrem"]));
   LW.generator("tmua-r-statistik", trGroup("Statistics and probability", ["mittelwert", "bedingt", "ohnezurueck"]));
   LW.generator("tmua-r-geometrie", trGroup("Geometry and vectors", ["raum", "vieleck", "aehnlich", "zusammengesetzt", "vektor"]));
+  // each kind weighs like one template, so that further templates do not crowd them out
+  Object.keys(LW.generators).forEach((name) => { const n = LW.generators[name].arten; if (n) LW.extend(name, {}, { own: n }); });
 
   // ---------------------------------------------------------------- eight options in every TMUA task
   // A task with fewer gets more: the right answer with one of its numbers changed a little is a wrong answer of the

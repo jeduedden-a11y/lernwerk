@@ -35,7 +35,6 @@ struct TestCard: View {
     @Environment(AppModel.self) private var model
     var course: Course
     @Binding var examTarget: ExamTarget?
-    @State private var confirm: Paper?
     @State private var showAll = false
 
     private enum Entry: Identifiable {
@@ -49,12 +48,12 @@ struct TestCard: View {
         }
     }
 
-    /// All finished lessons, or one chapter. Only chapters with something to ask are offered.
+    /// All finished and skipped lessons, or one chapter. Only chapters with something to ask are offered.
     private var chapterMenu: some View {
         let chosen = model.drillChapter(course)
-        let title = chosen?.title ?? "Alle abgeschlossenen Lektionen"
+        let title = chosen?.title ?? "Alle gelernten und übersprungenen"
         return Menu {
-            Toggle("Alle abgeschlossenen Lektionen", isOn: Binding(get: { chosen == nil }, set: { _ in model.setDrillChapter(course, nil) }))
+            Toggle("Alle gelernten und übersprungenen", isOn: Binding(get: { chosen == nil }, set: { _ in model.setDrillChapter(course, nil) }))
             Divider()
             ForEach(model.drillChapters(course)) { chapter in
                 Toggle(chapter.title, isOn: Binding(get: { chosen?.id == chapter.id }, set: { _ in model.setDrillChapter(course, chapter) }))
@@ -66,14 +65,25 @@ struct TestCard: View {
         .accessibilityValue(title)
     }
 
-    /// The round as hard as the test, or one step above it.
-    private var levelPicker: some View {
-        Picker("Niveau der Runde", selection: Binding(get: { model.isMasterRound(course) }, set: { model.setMasterRound(course, $0) })) {
-            Text("Testniveau").tag(false)
-            Text("Meister").tag(true)
+    /// The level of the round, from Leicht to Meister; the one of the test is named.
+    private var levelMenu: some View {
+        let chosen = model.drillLevel(course)
+        let test = course.drill?.level ?? 3
+        return Menu {
+            ForEach(Level.upTo(course.topLevel)) { lv in
+                Toggle(levelTitle(lv.value, test: test), isOn: Binding(get: { chosen == lv.value },
+                                                                       set: { _ in model.setDrillLevel(course, lv.value == test ? nil : lv.value) }))
+            }
+        } label: {
+            ScopeMenuLabel(title: "Stufe: " + levelTitle(chosen, test: test))
         }
-        .pickerStyle(.segmented)
-        .sensoryFeedback(.selection, trigger: model.isMasterRound(course))
+        .accessibilityLabel("Schwierigkeit der Tagesrunde")
+        .accessibilityValue(levelTitle(chosen, test: test))
+        .sensoryFeedback(.selection, trigger: chosen)
+    }
+
+    private func levelTitle(_ value: Int, test: Int) -> String {
+        value == test ? Level(value).name + " (Testniveau)" : Level(value).name
     }
 
     var body: some View {
@@ -95,13 +105,11 @@ struct TestCard: View {
 
             if let drill = model.activeDrill(course) {
                 let ready = model.canStartDrill(course)
-                if course.drill?.masterRound != nil {
-                    levelPicker
-                }
+                levelMenu
                 if ready {
                     chapterMenu
                 } else {
-                    Text("Die \(drill.name) fragt nur, was du schon gelernt hast. Schließe eine Lektion dieses Kurses ab, dann kommen ihre Aufgaben hierher.")
+                    Text("Die \(drill.name) fragt nur, was du schon kennst. Schließe eine Lektion dieses Kurses ab oder überspringe sie, dann kommen ihre Aufgaben hierher.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -117,9 +125,28 @@ struct TestCard: View {
                 .tint(course.plate)
                 .controlSize(.large)
                 .disabled(!ready)
-                .accessibilityHint(model.isMasterRound(course)
-                    ? "Startet eine kurze Runde über Testniveau aus abgeschlossenen Lektionen, schwache Fragetypen zuerst"
-                    : "Startet eine kurze Runde im Testtempo aus abgeschlossenen Lektionen, schwache Fragetypen zuerst")
+                .accessibilityHint("Startet eine kurze Runde im Testtempo auf Stufe \(Level(drill.level ?? 3).name) aus abgeschlossenen und übersprungenen Lektionen, schwache Fragetypen zuerst")
+            }
+
+            if !model.examTopics(course).isEmpty {
+                Button {
+                    examTarget = ExamTarget(course: course, chapter: nil)
+                } label: {
+                    HStack(spacing: 12) {
+                        Label("Themenklausur", systemImage: "slider.horizontal.3")
+                            .font(.subheadline.weight(.semibold))
+                        Spacer(minLength: 8)
+                        Text("Themen und Stufe wählen")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                        Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                    }
+                    .frame(minHeight: 44)
+                    .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint("Zeigt Themen, Schwierigkeit und Zahl der Aufgaben, dann startet die Klausur")
             }
 
             if !scores.isEmpty {
@@ -176,16 +203,6 @@ struct TestCard: View {
             .buttonStyle(.plain)
         }
         .card()
-        .confirmationDialog(confirm.map { "\($0.title) starten?" } ?? "", isPresented: Binding(get: { confirm != nil }, set: { if !$0 { confirm = nil } }), titleVisibility: .visible) {
-            if let paper = confirm {
-                Button("Jetzt starten (\(paper.minutes) Minuten)") { model.startPaper(course, paper) }
-                Button("Abbrechen", role: .cancel) {}
-            }
-        } message: {
-            if let paper = confirm {
-                Text("\(paper.count) Aufgaben in \(paper.minutes) Minuten, ohne Taschenrechner. Die Uhr läuft ab dem Start.")
-            }
-        }
     }
 
     /// Exam files first (TARA modules), then the papers, whole papers before the short ones.
@@ -200,7 +217,7 @@ struct TestCard: View {
         switch entry {
         case .paper(let paper):
             Button {
-                confirm = paper
+                examTarget = ExamTarget(course: course, chapter: nil, paper: paper)
             } label: {
                 EntryRow(title: paper.title, detail: [paper.subtitle, "\(paper.count) Aufgaben, \(paper.minutes) Min."].compactMap { $0 }.joined(separator: " · "),
                          result: model.paperHistory(course, paper).first.map { Self.paperResult($0, paper) })
@@ -217,8 +234,9 @@ struct TestCard: View {
         }
     }
 
+    /// The estimated score of a TMUA paper; the raw result for TARA and for a paper easier or harder than the test.
     static func paperResult(_ record: ExamRecord, _ paper: Paper) -> String {
-        if paper.testFormat == "tmua" {
+        if paper.testFormat == "tmua" && record.level == nil {
             return String(format: "%.1f", TMUAScale.score(correct: record.correct, total: record.total)).replacingOccurrences(of: ".", with: ",")
         }
         return "\(record.correct)/\(record.total)"

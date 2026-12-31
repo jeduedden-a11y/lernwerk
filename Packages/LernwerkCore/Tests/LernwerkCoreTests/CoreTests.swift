@@ -127,11 +127,51 @@ final class CoreTests: XCTestCase {
         let xp = state.record(finished, course: nil, meta: nil)
         XCTAssertEqual(xp, 1 * (1 + 3) + 1)
         let stat = try XCTUnwrap(state.practice["stochastik/binomial"])
-        XCTAssertEqual(stat.tasks, [0, 0, 3, 0])
-        XCTAssertEqual(stat.correct, [0, 0, 1, 0])
+        XCTAssertEqual(stat.tasks, [0, 0, 3, 0, 0])
+        XCTAssertEqual(stat.correct, [0, 0, 1, 0, 0])
         XCTAssertTrue(stat.mastered(3))
         XCTAssertEqual(stat.highestMastered, 3)
         XCTAssertTrue(state.cards.isEmpty)
+    }
+
+    /// Meister is a level of its own; it is stored beside the lists of four an earlier app reads and writes.
+    func testMasterLevelIsStoredBesideTheFourLevels() throws {
+        var state = LearnerState()
+        let round = FinishedLesson(lessonId: nil, mode: "practice", results: [
+            StepResult(stepId: "p1", lessonId: nil, type: "choice", correct: true, firstTry: true, attempts: 1, revealed: false),
+        ], score: 1, practice: PracticeInfo(topicId: "e1", courseId: "tmua", level: 5))
+        XCTAssertEqual(state.record(round, course: nil, meta: nil), 6)
+        let stat = try XCTUnwrap(state.practice["tmua/e1"])
+        XCTAssertEqual(stat.tasks, [0, 0, 0, 0, 1])
+        XCTAssertEqual(stat.highestMastered, 5)
+        XCTAssertEqual(state.ownPractice["tmua/e1"], stat)
+
+        let data = try JSONEncoder().encode(stat)
+        let raw = try XCTUnwrap(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+        XCTAssertEqual((raw["tasks"] as? [Int])?.count, 4)
+        XCTAssertEqual((raw["best"] as? [Double])?.count, 4)
+        XCTAssertEqual(try JSONDecoder().decode(PracticeStat.self, from: data), stat)
+
+        let old = try JSONDecoder().decode(PracticeStat.self, from: Data(#"{"tasks":[6,6,0,0],"correct":[5,3,0,0],"best":[0.8,0.5,0,0],"rounds":2,"lastLevel":2}"#.utf8))
+        XCTAssertEqual(old.tasks, [6, 6, 0, 0, 0])
+        XCTAssertEqual(old.highestMastered, 1)
+        XCTAssertEqual((old + stat).tasks, [6, 6, 0, 0, 1])
+        XCTAssertEqual((old + stat).highestMastered, 5)
+    }
+
+    func testCourseLevelsAndExamChoices() throws {
+        let json = ##"{"id":"t","title":"T","color":"#000000","symbol":"x","chapters":[],"levels":5,"papers":[{"id":"p","title":"P","minutes":75,"count":20,"level":4,"profile":"test","topics":["a"]}],"exams":[{"id":"e","title":"E","format":"tmua","minutes":150,"levels":true}]}"##
+        let course = try JSONDecoder().decode(Course.self, from: Data(json.utf8))
+        XCTAssertEqual(course.topLevel, 5)
+        XCTAssertEqual(course.papers?.first?.profile, "test")
+        XCTAssertEqual(course.examFiles.first?.levels, true)
+        let plain = try JSONDecoder().decode(Course.self, from: Data(##"{"id":"t","title":"T","color":"#000000","symbol":"x","chapters":[]}"##.utf8))
+        XCTAssertEqual(plain.topLevel, 4)
+
+        // the chosen level of an exam is kept with its result
+        var state = LearnerState()
+        state.record(FinishedLesson(lessonId: nil, mode: "exam", results: [], score: 0, exam: ExamInfo(title: "Klausur: A", courseId: "t", level: 2)), course: nil, meta: nil)
+        XCTAssertEqual(state.exams.first?.level, 2)
     }
 
     func testCourseWithPracticeTopics() throws {
@@ -762,8 +802,9 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(state.mixTopics(in: course, chapter: course.chapters[0], lessonsByGen: users).map(\.topic.id), ["t1"])
     }
 
-    /// The round at test pace follows the same rule and stays within the topics it draws from.
-    func testDrillTopicsComeFromFinishedLessons() {
+    /// The round at test pace follows the same rule and stays within the topics it draws from; there skipped lessons
+    /// count as well.
+    func testDrillTopicsComeFromSettledLessons() {
         var course = mixCourse()
         let users = ["g-a": ["a"], "g-b": ["b"], "g-d": ["d"], "g-e": ["e"]]
         var state = LearnerState()
@@ -775,11 +816,13 @@ final class CoreTests: XCTestCase {
         state.skip(lessonID: "b", courseID: "c")
         XCTAssertTrue(state.drillTopics(in: course, lessonsByGen: users).isEmpty)
         course.drill = Drill(count: 5, minutes: 19, topics: ["t2", "t3"])
-        XCTAssertEqual(state.drillTopics(in: course, lessonsByGen: users).map(\.topic.id), ["t3"])
-        XCTAssertEqual(state.drillTopics(in: course, lessonsByGen: users).first?.gens, ["g-d"])
-        XCTAssertTrue(state.drillTopics(in: course, chapter: course.chapters[0], lessonsByGen: users).isEmpty)
+        XCTAssertEqual(state.drillTopics(in: course, lessonsByGen: users).map(\.topic.id), ["t2", "t3"])
+        XCTAssertEqual(state.drillTopics(in: course, lessonsByGen: users).last?.gens, ["g-d"])
+        XCTAssertEqual(state.drillTopics(in: course, chapter: course.chapters[0], lessonsByGen: users).map(\.topic.id), ["t2"])
         course.drill = Drill(count: 5, minutes: 19)
-        XCTAssertEqual(state.drillTopics(in: course, lessonsByGen: users).map(\.topic.id), ["t1", "t3"])
+        XCTAssertEqual(state.drillTopics(in: course, lessonsByGen: users).map(\.topic.id), ["t1", "t2", "t3"])
+        // the daily mix still leaves the skipped lesson out
+        XCTAssertEqual(state.mixTopics(in: course, lessonsByGen: users).map(\.topic.id), ["t1", "t3"])
         XCTAssertEqual(state.drillTopics(in: course, chapter: course.chapters[1], lessonsByGen: users).map(\.topic.id), ["t3"])
     }
 
@@ -792,6 +835,12 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(drill.names, ["Tagesrunde", "Meisterrunde"])
         XCTAssertNil(Drill(count: 5, minutes: 9).masterRound)
         XCTAssertEqual(Drill(count: 5, minutes: 9).names, ["Tagesrunde"])
+        // a chosen level: below the master round the usual one on that level, from there on the master round
+        XCTAssertEqual(drill.round(level: nil), drill)
+        XCTAssertEqual(drill.round(level: 1).level, 1)
+        XCTAssertEqual(drill.round(level: 1).topics, ["t1", "t3"])
+        XCTAssertEqual(drill.round(level: 5), master)
+        XCTAssertEqual(Drill(count: 5, minutes: 9).round(level: 5).level, 5)
 
         var course = mixCourse()
         course.drill = drill

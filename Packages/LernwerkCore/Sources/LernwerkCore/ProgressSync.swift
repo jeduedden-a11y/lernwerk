@@ -116,7 +116,7 @@ extension PracticeStat {
     /// Training of two devices together: counts add up, the best rounds and the latest level stay.
     static func + (a: PracticeStat, b: PracticeStat) -> PracticeStat {
         var s = PracticeStat()
-        for i in 0..<4 {
+        for i in 0..<levels {
             s.tasks[i] = a.tasks[i] + b.tasks[i]
             s.correct[i] = a.correct[i] + b.correct[i]
             s.best[i] = max(a.best[i], b.best[i])

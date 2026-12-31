@@ -2,7 +2,7 @@
  * the "requires" of the lessons in course.json (cross-course "links" are listed as connections).
  *
  * LW.start({ mode: "overview", subject, progress: { done: [lessonId], skipped: [lessonId], started: {lessonId: step},
- *            practice: {"courseId/topicId": best level passed 0..4}, xp, streak }, theme, insets })
+ *            practice: {"courseId/topicId": best level passed 0..4, or 0..5}, xp, streak }, theme, insets })
  * A skipped lesson counts as settled: it opens the lessons that build on it and its training topic.
  * posts { type: "open", courseId, lessonId } and { type: "practice", courseId, topicId, level }.
  * labStations: true (a shell that can open labs from here) draws every lab of course.json with an "after" lesson as
@@ -19,7 +19,7 @@
     if (parent) parent.appendChild(n);
     return n;
   };
-  const LEVEL_NAMES = ["", "Leicht", "Mittel", "Schwer", "Experte"];
+  const LEVEL_NAMES = ["", "Leicht", "Mittel", "Schwer", "Experte", "Meister"];
   /** Lab stations: their look lives here, beside the code that draws them (the rest of the overview is in lw.css). */
   const LAB_CSS =
     ".ov-line.lab{stroke:var(--label-3);stroke-dasharray:0.07 0.06;opacity:0.8;animation:ov-fade-in 0.6s ease-out both;animation-delay:var(--d,0ms)}" +
@@ -230,9 +230,11 @@
       const stationLevel = (x) => (x.lab.tasks && x.lab.tasks.length ? best(x.course, { id: "lab-" + x.lab.id }) : null);
       const stationState = (x) => (!settled(x.after.id) ? "later" : stationLevel(x) > 0 ? "used" : "open");
       const stateOf = (l) => (done.has(l.id) ? "done" : skipped.has(l.id) ? "skipped" : started[l.id] > 0 ? "started" : l.req.every(settled) ? "ready" : "later");
-      const best = (c, t) => Math.max(0, Math.min(4, +practice[c.id + "/" + t.id] || 0));
+      // a course has four levels of training, or as many as its course.json says (TMUA and TARA: 5, up to Meister)
+      const topLevel = (c) => (c.levels === 5 ? 5 : 4);
+      const best = (c, t) => Math.max(0, Math.min(topLevel(c), +practice[c.id + "/" + t.id] || 0));
       const levelsOf = (list) => list.reduce((s, c) => s + c.topics.reduce((a, t) => a + best(c, t), 0), 0);
-      const maxLevelsOf = (list) => list.reduce((s, c) => s + c.topics.length * 4, 0);
+      const maxLevelsOf = (list) => list.reduce((s, c) => s + c.topics.length * topLevel(c), 0);
 
       // ---------------------------------------------------------------- header and subject cards
       const allLessons = courses.reduce((s, c) => s + c.lessonsFlat.length, 0);
@@ -368,11 +370,11 @@
             }
             sv("circle", { r: 16, class: "ov-focus-ring" }, g);
             const topic = c.topics.find((t) => t.after === l.id);
-            // training levels: four small dots in an arc above the star
+            // training levels: four or five small dots in an arc above the star
             if (topic) {
-              const lvl = best(c, topic);
-              for (let k = 1; k <= 4; k++) {
-                const ang = (-150 + (k - 1) * 40) * Math.PI / 180;
+              const lvl = best(c, topic), top = topLevel(c);
+              for (let k = 1; k <= top; k++) {
+                const ang = (-150 + (k - 1) * 120 / (top - 1)) * Math.PI / 180;
                 const dot = sv("circle", { cx: (Math.cos(ang) * 15).toFixed(1), cy: (Math.sin(ang) * 15).toFixed(1), r: 1.9, class: "ov-pip" + (k <= lvl ? " on" : "") }, g);
                 if (k <= lvl) dot.style.fill = "var(--lv" + k + "-a)";
               }
@@ -478,7 +480,7 @@
         go.addEventListener("click", () => LW.post({ type: "open", courseId: c.id, lessonId: l.id }));
         actions.append(go);
         if (topic && (st === "done" || st === "skipped")) {
-          const lvl = best(c, topic), next = Math.min(4, lvl + 1);
+          const lvl = best(c, topic), next = Math.min(topLevel(c), lvl + 1);
           const tr = el("button", { class: "ov-btn lv" + next, type: "button", text: "Training · " + LEVEL_NAMES[next] });
           tr.addEventListener("click", () => LW.post({ type: "practice", courseId: c.id, topicId: topic.id, level: next }));
           actions.append(tr);

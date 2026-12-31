@@ -81,7 +81,7 @@ struct SubjectView: View {
                         }
                         if let topic = trainingTopic(course) {
                             Button {
-                                model.startPractice(course, topic, level: min(4, model.practiceStat(course, topic).highestMastered + 1))
+                                model.startPractice(course, topic, level: min(course.topLevel, model.practiceStat(course, topic).highestMastered + 1))
                             } label: {
                                 Label("Training: \(topic.title)", systemImage: "dumbbell")
                             }
@@ -122,7 +122,7 @@ struct SubjectView: View {
     /// An unlocked training topic of the course with the lowest level passed.
     private func trainingTopic(_ course: Course) -> PracticeTopic? {
         course.practiceTopics
-            .filter { model.isUnlocked($0) && model.practiceStat(course, $0).highestMastered < 4 }
+            .filter { model.isUnlocked($0) && model.practiceStat(course, $0).highestMastered < course.topLevel }
             .min { model.practiceStat(course, $0).highestMastered < model.practiceStat(course, $1).highestMastered }
     }
 }

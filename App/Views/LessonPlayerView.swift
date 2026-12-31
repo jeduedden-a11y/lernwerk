@@ -667,6 +667,7 @@ struct LessonPlayerView: View {
                 "url": url, "examId": session.examId ?? "", "title": session.title, "courseId": course.id, "minutes": session.minutes,
             ]
             if let format = session.format { exam["format"] = format }
+            if let level = session.examLevel { exam["level"] = level }
             options["exam"] = exam
         case .exam:
             guard let course = session.course else { return options }
@@ -676,6 +677,8 @@ struct LessonPlayerView: View {
                 "minutes": session.minutes, "count": session.taskCount, "gens": session.picks.map(\.json),
             ]
             if let chapter = session.chapterId { exam["chapterId"] = chapter }
+            if let level = session.examLevel { exam["level"] = level }
+            if let profile = session.examProfile { exam["profile"] = profile }
             if let format = session.format {
                 exam["format"] = format
                 exam["kicker"] = course.title + " · ohne Taschenrechner"
@@ -833,6 +836,16 @@ struct CompletionView: View {
         session.mode == .exam ? result.results.filter(\.correct).count : result.results.filter { $0.quality >= 4 }.count
     }
     private var passed: Bool { result.score >= 0.8 }
+    /// The highest training level of the course; the build tasks of a lab stop at Experte.
+    private var topLevel: Int {
+        if let topic = session.topic, topic.id.hasPrefix("lab-") { return 4 }
+        return session.course?.topLevel ?? 4
+    }
+    /// An estimate from tasks easier or harder than the test says so; Schwer is the level of the test.
+    private var levelNote: String {
+        guard let level = session.examLevel, level != 3 else { return "" }
+        return " Alle Aufgaben liefen auf Stufe \(Level(level).name), " + (level < 3 ? "leichter als im Test." : "schwerer als im Test.")
+    }
 
     /// The topic of the exam with the lowest share of correct answers, when it is below 60 percent.
     private var weakestTopic: (topic: PracticeTopic, ok: Int, total: Int)? {
@@ -922,7 +935,7 @@ struct CompletionView: View {
                             }
                             .buttonStyle(.glass)
                             .controlSize(.large)
-                            if passed && session.level < 4 {
+                            if passed && session.level < topLevel {
                                 Button {
                                     onRound(session.level + 1)
                                 } label: {
@@ -1044,7 +1057,7 @@ struct CompletionView: View {
         }
         switch session.mode {
         case .practice:
-            if passed && session.level < 4 { return "\(correct) von \(n) Aufgaben sofort gelöst. Bereit für \(Level(session.level + 1).name)." }
+            if passed && session.level < topLevel { return "\(correct) von \(n) Aufgaben sofort gelöst. Bereit für \(Level(session.level + 1).name)." }
             if passed { return "\(correct) von \(n) Aufgaben sofort gelöst, auf der höchsten Stufe." }
             return "\(correct) von \(n) Aufgaben sofort gelöst. Ab 80 Prozent gilt eine Stufe als bestanden, jede Runde bringt neue Aufgaben."
         case .exam:
@@ -1061,7 +1074,7 @@ struct CompletionView: View {
                 case "uni":
                     return "\(time)\(Self.points(got)) von \(Self.points(full)) Punkten, Note \(info.grade ?? "–")" + (info.passed == true ? ", bestanden." : ", nicht bestanden.")
                 case "tmua":
-                    return "\(time)\(correct) von \(n) richtig, geschätzter TMUA-Wert \(info.grade ?? "–")."
+                    return "\(time)\(correct) von \(n) richtig, geschätzter TMUA-Wert \(info.grade ?? "–")." + levelNote
                 default:
                     return "\(time)\(Self.points(got)) von \(Self.points(full)) BE, \(info.grade ?? "–")." + (info.passed == true ? " Ausreichend oder besser." : " Unter 5 Punkten.")
                 }
@@ -1071,7 +1084,7 @@ struct CompletionView: View {
             }
             if session.format == "tmua" {
                 let score = String(format: "%.1f", TMUAScale.score(correct: correct, total: n)).replacingOccurrences(of: ".", with: ",")
-                return "\(time)\(correct) von \(n) richtig, geschätzter TMUA-Wert \(score). Falsche Aufgaben stehen im Fehlerprotokoll."
+                return "\(time)\(correct) von \(n) richtig, geschätzter TMUA-Wert \(score)." + levelNote + " Falsche Aufgaben stehen im Fehlerprotokoll."
             }
             if let weak = weakestTopic {
                 return "\(time)\(correct) von \(n) Aufgaben richtig. Am meisten Übung braucht \(weak.topic.title) (\(weak.ok) von \(weak.total))."
