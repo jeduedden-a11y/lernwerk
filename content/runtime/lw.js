@@ -5009,8 +5009,10 @@
 
   /** i: the step the context belongs to; in an exam every task on the page can still be changed. */
   function stepContext(i) {
+    // a generated task puts its options in a new order in every run, otherwise the place alone would give the letter away
+    const made = i != null && S.steps[i] && S.steps[i].gen;
     return {
-      mode: S.mode, seed: S.seed, theme: S.theme,
+      mode: S.mode, seed: made ? S.seed + "|" + S.run : S.seed, theme: S.theme,
       changed: () => {
         S.needsChange = false;
         if (S.mode === "exam" && S.exam && i != null && S.phase !== "assessing" && S.phase !== "finished") examTouched(i);

@@ -1882,6 +1882,9 @@
   reg("procedures", { tore, sitzordnung, pruefungsplan, becken, zusammen, takte, wurf, route, muenzen });
   reg("similarity", { faltung, tuerme, verschiebung, wegbeschreibung, mischung, gefaess, summenkurve, rabatt });
 
+  // the tools for the templates of the areas (tara-bereiche.js and the files after it)
+  LW.taraKit = { LABEL, NUMW, PEOPLE, money, clock, dur, durDe, de, sum, uniq, cap, table, turned, list, perms, subsets, groupings, num, pickOne, inOrder, svg, line, word };
+
   /** Templates that really become harder at level 5 (Meister), not only longer. */
   LW.taraMeister = {
     relevant: ["fluege", "paesse", "zweidiagramme", "farbe", "wohnung", "pakete", "zutaten"],
